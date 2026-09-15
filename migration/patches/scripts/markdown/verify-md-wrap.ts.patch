@@ -1,6 +1,6 @@
 --- source/scripts/verify-md-wrap.ts
 +++ seed/scripts/markdown/verify-md-wrap.ts
-@@ -9,24 +9,21 @@
+@@ -9,24 +9,22 @@
  import { readFileSync } from 'node:fs'
  import { relative, resolve } from 'node:path'
  import type { Nodes } from 'mdast'
@@ -30,6 +30,7 @@
 -  'packages/AGENTS.md',
 -  'snapshots/AGENTS.md',
 +  'migration/*.md',
++  'migration/designs/**/*.md',
  ]
  
  /** A located hard-wrap: a prose paragraph spanning more than one source line. */

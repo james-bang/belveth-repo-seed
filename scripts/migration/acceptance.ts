@@ -90,6 +90,15 @@ try {
     write('scripts/shared/README.md', original('scripts/shared/README.md') + '\nA script paragraph split\nacross physical lines.\n')
     pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
+  const migrationDesign = 'migration/designs/2026_09_15-01-第一批迁移内容与验收设计.md'
+  mutate(migrationDesign, () => {
+    write(migrationDesign, original(migrationDesign) + '\n[Broken](missing-migration-design.md)\n')
+    pnpm('migration design links scanned', 'test:docs', [], 1, 'missing-migration-design.md')
+  })
+  mutate(migrationDesign, () => {
+    write(migrationDesign, original(migrationDesign) + '\nA design paragraph\nsplit across lines.\n')
+    pnpm('migration design paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
+  })
   mutate('docs/acceptance/workflow.zh.md', () => {
     write('docs/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')
     pnpm('structural mismatch rejected', 'verify-translation-pairing', ['docs/acceptance/workflow.md'], 1, 'workflow')

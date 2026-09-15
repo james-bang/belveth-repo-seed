@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-09-15-notes-lifecycle.md
-2026-09-15-notes-lifecycle.md: 1c7c7f1eed52635011d8db6297054d39e99bc4af
-2026-09-15-notes-lifecycle.zh.md: 7470e0c7027288d30b57a90a3fecdaa79dee7a04
+2026-09-15-notes-lifecycle.md: 858a05f6b8be41b734c456d5d920b59c37e6b541
+2026-09-15-notes-lifecycle.zh.md: 1bdd42feddabfe5cec73e9975d09ffcbf70d445c

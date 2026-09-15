@@ -63,7 +63,7 @@
 +| `pnpm run test:tools` | Preserved upstream parser, discovery, link, metadata, and pairing tests |
 +| `pnpm run test:acceptance` | Isolated Git-repository workflow and negative cases; results under `.artifacts/acceptance.json` |
 +
-+Markdown link and paragraph checks cover root entries, `docs/**/*.md`, `scripts/**/*.md`, `.agents/skills/**/*.md`, active `.agents/notes/**/*.md`, and `migration/*.md`. Pairing covers ordinary documentation and READMEs; [the manifest](scripts/i18n/translation-pairing.manifest.json) names exact exceptions, including the accepted Chinese design records. Budgets cover only configured files. Invocation metadata checks only skills with `agents/openai.yaml`; they do not validate every skill's semantics.
++Markdown link and paragraph checks cover root entries, `docs/**/*.md`, `scripts/**/*.md`, `.agents/skills/**/*.md`, active `.agents/notes/**/*.md`, and `migration/*.md` and `migration/designs/**/*.md`. Pairing covers ordinary documentation and READMEs; [the manifest](scripts/i18n/translation-pairing.manifest.json) names exact exceptions, including the accepted Chinese design records. Budgets cover only configured files. Invocation metadata checks only skills with `agents/openai.yaml`; they do not validate every skill's semantics.
 +
 +Read the [Agent Note rules](.agents/notes/README.md) before changing non-trivial behavior or decisions. `pnpm run test:acceptance:notes` verifies Notes lifecycle and frozen archives in an independent Git repository.
 +
@@ -73,7 +73,7 @@
 +
 +## Source and limits
 +
-+The source is fixed at DSH commit `c291e7961a515f6d7af9304e7fd1d257929aef26`. [Migration changes](migration/changes.md) records original requirements, adaptations, reasons, capability effects, and evidence. Byte-preserved `.txt` originals and exact patches are provenance, not active seed instructions or project history. Follow [the first-batch design](docs/designs/2026_09_15-01-第一批迁移内容与验收设计.md) for delivery boundaries and [the acceptance record](migration/acceptance.md) for actual verification and uncovered branches.
++The source is fixed at DSH commit `c291e7961a515f6d7af9304e7fd1d257929aef26`. [Migration changes](migration/changes.md) records original requirements, adaptations, reasons, capability effects, and evidence. Byte-preserved `.txt` originals and exact patches are provenance, not active seed instructions or project history. Follow [the first-batch design](migration/designs/2026_09_15-01-第一批迁移内容与验收设计.md) for delivery boundaries and [the acceptance record](migration/acceptance.md) for actual verification and uncovered branches.
 +
 +<a id="dev-note"></a>
 +

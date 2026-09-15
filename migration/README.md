@@ -1,0 +1,38 @@
+---
+description: "Find the seed migration designs, adaptations, original sources, and versioned acceptance evidence."
+---
+
+# Migration materials
+
+English | [中文](README.zh.md)
+
+## Summary
+
+Find the seed migration designs, adaptations, original sources, and versioned acceptance evidence.
+
+## Table of Contents
+
+- [Reading path](#reading)
+- [Ownership](#ownership)
+
+<a id="reading"></a>
+
+## Reading path
+
+Start with the overall scope, read the batch design, then compare adaptations with actual acceptance results.
+
+- [Overall design](designs/2026_09_11-01-belveth-repo-seed-设计与移植打磨指南.md)
+- [Batch one: documentation foundation and i18n](designs/2026_09_15-01-第一批迁移内容与验收设计.md)
+- [Batch two: Notes lifecycle](designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md)
+
+[Adaptation records](changes.md) explain changes; the [file ledger](files.json) links targets to originals and patches. Results belong to their recorded versions: [batch one](acceptance.md), [script documentation](scripts-readme-acceptance.md), and [Notes](notes-acceptance.md).
+
+<a id="ownership"></a>
+
+## Ownership
+
+Read [migration rules](AGENTS.md) before creating or moving migration material. Full migration designs live in migration/designs; adopted project documentation follows the docs rules. [Scripts](../scripts/README.md) own tool usage and tests; [Agent Notes](../.agents/notes/README.md) own maintained decision rationale. Source snapshots provide evidence, not active instructions.
+
+## Dev Note
+
+None.

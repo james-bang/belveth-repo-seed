@@ -1,6 +1,6 @@
 --- source/scripts/verify-md-links.ts
 +++ seed/scripts/markdown/verify-md-links.ts
-@@ -10,22 +10,21 @@
+@@ -10,22 +10,22 @@
  import { existsSync, readFileSync } from 'node:fs'
  import { dirname, relative, resolve } from 'node:path'
  import type { Nodes } from 'mdast'
@@ -29,6 +29,7 @@
 -  'packages/AGENTS.md',
 -  '.agents/skills/**/*.md',
 +  'migration/*.md',
++  'migration/designs/**/*.md',
  ]
  
  /** A broken relative link: a missing target path or a missing anchor on it. */

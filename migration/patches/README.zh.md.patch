@@ -63,7 +63,7 @@
 +| `pnpm run test:tools` | 保留的上游解析、文件发现、链接、元数据与配对测试 |
 +| `pnpm run test:acceptance` | 隔离 Git 仓库中的完整流程与负例；结果写入 `.artifacts/acceptance.json` |
 +
-+Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`scripts/**/*.md`、`.agents/skills/**/*.md`、活动的 `.agents/notes/**/*.md` 和 `migration/*.md`。配对检查覆盖普通文档和 README；[清单](scripts/i18n/translation-pairing.manifest.json)按精确路径列出例外，包括已验收的中文设计记录。预算只检查配置中的文件。调用元数据检查只覆盖具有 `agents/openai.yaml` 的 skills，不能验证所有 skill 的语义。
++Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`scripts/**/*.md`、`.agents/skills/**/*.md`、活动的 `.agents/notes/**/*.md` 和 `migration/*.md`、`migration/designs/**/*.md`。配对检查覆盖普通文档和 README；[清单](scripts/i18n/translation-pairing.manifest.json)按精确路径列出例外，包括已验收的中文设计记录。预算只检查配置中的文件。调用元数据检查只覆盖具有 `agents/openai.yaml` 的 skills，不能验证所有 skill 的语义。
 +
 +修改非琐碎行为或决定前阅读 [Agent Note 规则](.agents/notes/README.zh.md)。`pnpm run test:acceptance:notes` 在独立 Git 仓库中验证 Notes 生命周期与冻结归档。
 +
@@ -73,7 +73,7 @@
 +
 +## 来源与限制
 +
-+来源固定为 DSH 提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。[迁移差异](migration/changes.md)记录原要求、适配、理由、能力影响和证据。逐字节保留的 `.txt` 原文和精确补丁用于追溯，不是 seed 的活动指令或项目历史。交付边界见[第一批设计](docs/designs/2026_09_15-01-第一批迁移内容与验收设计.md)，实际验证与未覆盖分支见[验收记录](migration/acceptance.md)。
++来源固定为 DSH 提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。[迁移差异](migration/changes.md)记录原要求、适配、理由、能力影响和证据。逐字节保留的 `.txt` 原文和精确补丁用于追溯，不是 seed 的活动指令或项目历史。交付边界见[第一批设计](migration/designs/2026_09_15-01-第一批迁移内容与验收设计.md)，实际验证与未覆盖分支见[验收记录](migration/acceptance.md)。
 +
 +<a id="dev-note"></a>
 +

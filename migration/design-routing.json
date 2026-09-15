@@ -1,0 +1,29 @@
+{
+  "change": "R01",
+  "moves": [
+    {
+      "previousPath": "docs/designs/2026_09_11-01-belveth-repo-seed-设计与移植打磨指南.md",
+      "target": "migration/designs/2026_09_11-01-belveth-repo-seed-设计与移植打磨指南.md",
+      "beforeHash": "77b7b4f17084c15d0e35bcdff43308932532f2e5e835b044f9538ffbb0f33e55",
+      "afterHash": "77b7b4f17084c15d0e35bcdff43308932532f2e5e835b044f9538ffbb0f33e55",
+      "reason": "迁移设计由 migration 模块维护，原设计正文保留，活动链接同步修复",
+      "verification": "链接、段落检查与新目录负例；来源和目标哈希核对"
+    },
+    {
+      "previousPath": "docs/designs/2026_09_15-01-第一批迁移内容与验收设计.md",
+      "target": "migration/designs/2026_09_15-01-第一批迁移内容与验收设计.md",
+      "beforeHash": "a3da19451304017e1b5d060889c2c3bce962fd05b91d257ceb9705cc006144b1",
+      "afterHash": "a3da19451304017e1b5d060889c2c3bce962fd05b91d257ceb9705cc006144b1",
+      "reason": "迁移设计由 migration 模块维护，原设计正文保留，活动链接同步修复",
+      "verification": "链接、段落检查与新目录负例；来源和目标哈希核对"
+    },
+    {
+      "previousPath": "docs/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md",
+      "target": "migration/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md",
+      "beforeHash": "3312b49554e519c2943bce7c22045f3635aa78e8bd9009e9dc2702f6e6e1dd76",
+      "afterHash": "3312b49554e519c2943bce7c22045f3635aa78e8bd9009e9dc2702f6e6e1dd76",
+      "reason": "迁移设计由 migration 模块维护，原设计正文保留，活动链接同步修复",
+      "verification": "链接、段落检查与新目录负例；来源和目标哈希核对"
+    }
+  ]
+}
