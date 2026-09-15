@@ -1,6 +1,6 @@
 # Template: package-reference
 
-DSH package template retained for reference. Apply only to a project that adopts the matching DSH package model; batch one does not create such packages.
+DSH package template retained for reference. Apply only to a project that adopts the matching DSH package model; the first release does not create such packages.
 
 Use this template for a package whose entry is a Cordis plugin — a service default export or an `apply` function — mounted in a composition. This is the default for `packages/<group>/<pkg>/README.md`. The `session-persistence-jsonl` README pair is the worked example of this template.
 

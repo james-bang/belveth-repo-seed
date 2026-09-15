@@ -319,6 +319,12 @@ describe('translation scope discovery', () => {
     '.agents/notes/proposed/feature.md',
     'docs/guide.md',
     'python/guide.md',
+    'migration/adoption.md',
+    'migration/adoption.zh.md',
+    'migration/adoption.i18n.yaml',
+    'scripts/i18n/merge-setup.md',
+    'scripts/i18n/merge-setup.zh.md',
+    'scripts/i18n/merge-setup.i18n.yaml',
   ])('includes %s', (file) => {
     expect(isTranslationScopeFile(file)).toBe(true)
   })
@@ -328,6 +334,9 @@ describe('translation scope discovery', () => {
     'packages/example/CONTRIBUTING.md',
     'packages/example/BRAND_GUIDELINES.md',
     'other/tutorial.md',
+    'migration/designs/accepted.md',
+    'migration/adoption-extra.md',
+    'migration/upstream/docs/README.md.txt',
     'website/reference.md',
     'packages/example/README.txt',
     'vendor/example/README.md',

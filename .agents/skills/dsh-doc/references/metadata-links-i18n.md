@@ -1,10 +1,10 @@
 # Metadata, links, and bilingual pairs
 
-Seed applicability: shared writing, evidence, links, and bilingual rules apply in batch one. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
+Seed applicability: shared writing, evidence, links, and bilingual rules apply in the first release. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
 
 ## Summary
 
-README metadata is a retrieval and template-selection interface, not a miniature report or advertisement. The `kind` field selects exactly one README template that exists in this skill and maps to the document standard; the frontmatter carries no field that a filename convention or an executed gate already owns. Bilingual pages keep equal authority, one-to-one structure, and exact physical line alignment. The `*.i18n.yaml` sidecar records the last-confirmed pair ; automatic merges belong to the deferred DSH merge-driver capability. Link syntax must render correctly on GitHub and the documentation site, so repository links stay renderer-valid relative URLs.
+README metadata is a retrieval and template-selection interface, not a miniature report or advertisement. The `kind` field selects exactly one README template that exists in this skill and maps to the document standard; the frontmatter carries no field that a filename convention or an executed gate already owns. Bilingual pages keep equal authority, one-to-one structure, and exact physical line alignment. The `*.i18n.yaml` sidecar records the last-confirmed pair; automatic merges belong to the explicitly configured pairing merge driver. Link syntax must render correctly on GitHub and the documentation site, so repository links stay renderer-valid relative URLs.
 
 ## Table of Contents
 
@@ -69,7 +69,7 @@ Line equality is a structural check, not proof of faithful meaning. Review still
 
 ## Bilingual consistency records
 
-Keep the `*.i18n.yaml` sidecar for every bilingual pair. `verify-translation-pairing` consumes its Git blob hashes for last-confirmed-text recovery, verifies its structural signature and records generated regions. Exact physical line alignment remains a review obligation; automatic merging and archive sealing belong to deferred tools. Re-record it with `pnpm run verify-translation-pairing --write <pair>` after either language changes. Do not copy content hashes into README frontmatter: independent edits would change the same header line and turn otherwise mergeable prose into an owner-file conflict.
+Keep the `*.i18n.yaml` sidecar for every bilingual pair. `verify-translation-pairing` consumes its Git blob hashes for last-confirmed-text recovery, verifies its structural signature and records generated regions. Exact physical line alignment remains a review obligation; automatic merging and archive sealing belong to their separately invoked tools. Re-record it with `pnpm run verify-translation-pairing --write <pair>` after either language changes. Do not copy content hashes into README frontmatter: independent edits would change the same header line and turn otherwise mergeable prose into an owner-file conflict.
 
 ## Dev Note
 

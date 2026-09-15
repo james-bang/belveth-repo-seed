@@ -1,6 +1,6 @@
 --- /dev/null
-+++ seed/scripts/i18n/README.zh.md
-@@ -0,0 +1,57 @@
++++ scripts/i18n/README.zh.md
+@@ -0,0 +1,63 @@
 +---
 +description: "检查双语文档，确认已审查内容，并对照最后确认的正文查看变化。"
 +---
@@ -51,9 +51,15 @@
 +
 +## 验证
 +
-+同目录的[配对](translation-pairing.spec.ts)、[简报](translation-brief.spec.ts)和[链接](translation-links.spec.ts)测试通过 `pnpm run test:tools` 执行。[隔离验收流程](../migration/README.zh.md)验证已提交及未提交内容恢复、单侧变化、对象缺失和机械更新。
++同目录的[配对](translation-pairing.spec.ts)、[简报](translation-brief.spec.ts)和[链接](translation-links.spec.ts)测试通过 `pnpm run test:tools` 执行。[隔离验收流程](../../migration/scripts/README.zh.md)验证已提交及未提交内容恢复、单侧变化、对象缺失和机械更新。
 +
 +<a id="dev-note"></a>
++
++## 配对合并与提示词工具
++
++按[合并配置](merge-setup.zh.md)显式注册 Git，了解恢复与撤销。[合并核心](translation-pairing-merge.ts)及其 Git 测试保留正文冲突并拒绝无法验证的记录。对停止的合并运行 `pnpm run resolve-translation-pairing-conflicts`，仍需审查与确认。
++
++[提示词渲染](translation-prompt.ts)组装两个翻译方向并解析三段响应；`pnpm run verify-translation-prompt` 检查约定与记录样例，不调用模型。保留的测试包含可运行请求与响应快照，仅按 seed 术语适配。
 +
 +## 开发备注
 +

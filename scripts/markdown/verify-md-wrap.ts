@@ -25,6 +25,7 @@ const PATTERNS = [
   '.agents/notes/**/*.md',
   'migration/*.md',
   'migration/designs/**/*.md',
+  'migration/scripts/**/*.md',
 ]
 
 /** A located hard-wrap: a prose paragraph spanning more than one source line. */

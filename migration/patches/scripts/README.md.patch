@@ -1,6 +1,6 @@
 --- /dev/null
-+++ seed/scripts/README.md
-@@ -0,0 +1,60 @@
++++ scripts/README.md
+@@ -0,0 +1,66 @@
 +---
 +description: "Find documentation checks, bilingual maintenance commands, and the tools used to validate changes to this seed."
 +---
@@ -28,7 +28,7 @@
 +| [Markdown](markdown/README.md) | Check links, paragraph layout, and configured document budgets |
 +| [i18n](i18n/README.md) | Check bilingual pairs, record reviewed text, and recover confirmation baselines |
 +| [Skills](skills/README.md) | Check cross-product skill invocation policies |
-+| [Migration](migration/README.md) | Verify provenance and run an isolated acceptance workflow |
++| [Migration](../migration/scripts/README.md) | Verify provenance and run an isolated acceptance workflow |
 +| [Notes](notes/README.md) | Check record lifecycles, structure, and frozen archives |
 +| [Shared](shared/README.md) | Maintain internal parsing, file discovery, and fixture cleanup |
 +
@@ -52,11 +52,17 @@
 +pnpm run test:tools
 +```
 +
-+The first command checks documentation and provenance, the second checks TypeScript types, and the third runs tool tests. Module pages describe focused checks. The [migration module](migration/README.md) owns the separate isolated acceptance workflow.
++The first command checks documentation and provenance, the second checks TypeScript types, and the third runs tool tests. Module pages describe focused checks. The [migration module](../migration/scripts/README.md) owns the separate isolated acceptance workflow.
 +
 +Keep tests and configuration beside their owning tool. Put reusable internal helpers in shared; it has no public CLI. Update both languages and their confirmation record when editing a README. Changes to files tracked by the [migration ledger](../migration/files.json) also require reviewed hashes and patches; [adaptation records](../migration/changes.md) explain the requirement, reason, and verification.
 +
 +<a id="dev-note"></a>
++
++## Continuous protection
++
++`pnpm run test:all` is the seed CI entry: documentation checks, tool types and tests, first-batch acceptance, Notes lifecycle acceptance, and independent module adoption. The [migration tools](../migration/scripts/README.md) own clean-install Python-host combinations and negative controls. Domain tests stay beside their tools.
++
++Checks protect discovered links, structure, confirmation hashes and archive seals; semantic review owns meaning and business tests own host behavior. A passing count is not coverage. Remote CI execution, branch protection and untested platforms must be reported separately.
 +
 +## Dev Note
 +

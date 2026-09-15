@@ -18,10 +18,6 @@ jobs:
           node-version: '24'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run test:docs
+      - run: pnpm run test:all
         env:
           DSH_ARCHIVE_BASE_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
-      - run: pnpm run lint
-      - run: pnpm run test:tools
-      - run: pnpm run test:acceptance
-      - run: pnpm run test:acceptance:notes

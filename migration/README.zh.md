@@ -27,6 +27,8 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 [适配记录](changes.md)解释变化，[逐文件清单](files.json)关联目标、原文与补丁。结果属于其记录版本：[第一批](acceptance.md)、[脚本文档](scripts-readme-acceptance.md)和 [Notes](notes-acceptance.md)。
 
+[最后一批设计](designs/2026_09_15-03-最后一批迁移与首版验收设计.md)、[接入清单](adoption.zh.md)、[迁移工具](scripts/README.zh.md)和[首版验收](final-acceptance.md)承接模板、方法与组合验证。
+
 <a id="ownership"></a>
 
 ## 材料归属

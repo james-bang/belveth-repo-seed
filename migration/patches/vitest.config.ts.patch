@@ -1,8 +1,8 @@
 --- /dev/null
-+++ seed/vitest.config.ts
++++ vitest.config.ts
 @@ -0,0 +1,5 @@
 +import { defineConfig } from 'vitest/config'
 +
 +export default defineConfig({
-+  test: { include: ['scripts/**/*.spec.ts'] },
++  test: { include: ['scripts/**/*.spec.ts', 'migration/scripts/**/*.spec.ts'] },
 +})

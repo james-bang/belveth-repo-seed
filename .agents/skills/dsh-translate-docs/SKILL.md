@@ -13,7 +13,7 @@ Run this extended workflow only when the user explicitly invokes `dsh-translate-
 
 ## What this skill is
 
-Batch-one environment: this extended workflow requires an agent runtime with subagent delegation. Keep that requirement; if unavailable, report the extended branch as unverified rather than silently replacing it. Routine bilingual maintenance is owned by `docs/AGENTS.md`. The DSH merge driver and prompt renderer are retained as references, not executable batch-one capabilities.
+Runtime requirement: this extended workflow requires an agent runtime with subagent delegation. Keep that requirement; if unavailable, report the extended branch as unverified rather than silently replacing it. Routine bilingual maintenance is owned by `docs/AGENTS.md`. Pairing merges and prompt rendering are available under scripts/i18n; this skill does not automatically invoke either.
 
 **This skill is guidance, not a translation memory.** It is the workflow map for keeping `foo.md ↔ foo.zh.md` pairs consistent and natural in both languages. Both languages carry equal authority — a change is authored in either one, and that side is the source for that update. You are the translator: the rules below say what must hold, not how to phrase any particular sentence — phrasing judgment is yours, terminology is not.
 
@@ -68,9 +68,9 @@ When translations need to be written from scratch, the orchestrating agent does 
 1. Switcher: `[English](foo.md) | 中文` immediately after the Chinese file's H1, `English | [中文](foo.zh.md)` after the English file's H1 — add both if this is a new pair, except that a generator-owned English source stays byte-identical to generator output and omits its switcher while the Chinese counterpart still links back.
 2. Record consistency: `pnpm run verify-translation-pairing --write <pair>` recomputes and records both sides' full blob hashes in `foo.i18n.yaml`. The yaml diff in your PR is the reviewable statement "I confirmed these two say the same thing" — only run it after you actually have.
 3. No manifest entry is needed for an ordinary document: every in-scope source requires a pair. Change [scripts/i18n/translation-pairing.manifest.json](../../../scripts/i18n/translation-pairing.manifest.json) only when the owning policy documents a genuine generated, instructional, or bilingual-by-construction exclusion.
-4. Before the PR: the touched pairs are green under the scoped check; `pnpm run test:docs` (which includes the corpus-wide pairing check plus `verify-md-wrap`/`verify-md-links`) runs once at PR level per [dsh-pre-push-checks](../../../migration/upstream/.agents/skills/dsh-pre-push-checks/SKILL.md.txt), not inside each translation task.
+4. Before the PR: the touched pairs are green under the scoped check; `pnpm run test:docs` (which includes the corpus-wide pairing check plus `verify-md-wrap`/`verify-md-links`) runs once at PR level per [dsh-pre-push-checks](../dsh-pre-push-checks/SKILL.md), not inside each translation task.
 5. Keep the PR reviewable: state which pairs are new versus minimally updated and list 「待定术语」 prominently.
 
 ## How to respond to translation review
 
-Follow the [code-review reporting guidance](../../../migration/upstream/.agents/skills/dsh-code-review/SKILL.md.txt): evaluate each comment on its merits, and for terminology comments, remember the terminology table is the contract — apply a reviewer's rendering decision to [terminology.md](../../../docs/i18n/terminology.md), not only to one file.
+Follow the [code-review reporting guidance](../dsh-code-review/SKILL.md): evaluate each comment on its merits, and for terminology comments, remember the terminology table is the contract — apply a reviewer's rendering decision to [terminology.md](../../../docs/i18n/terminology.md), not only to one file.

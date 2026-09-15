@@ -48,9 +48,15 @@ The brief command prints change context rather than translating prose. Its optio
 
 ## Validation
 
-The colocated [pairing](translation-pairing.spec.ts), [brief](translation-brief.spec.ts), and [link](translation-links.spec.ts) tests run through `pnpm run test:tools`. The [isolated acceptance workflow](../migration/README.md) verifies committed and uncommitted recovery, one-sided drift, missing objects, and mechanical updates.
+The colocated [pairing](translation-pairing.spec.ts), [brief](translation-brief.spec.ts), and [link](translation-links.spec.ts) tests run through `pnpm run test:tools`. The [isolated acceptance workflow](../../migration/scripts/README.md) verifies committed and uncommitted recovery, one-sided drift, missing objects, and mechanical updates.
 
 <a id="dev-note"></a>
+
+## Pairing merges and prompt tools
+
+Follow [merge setup](merge-setup.md) for explicit Git registration, recovery and undo. [Merge composition](translation-pairing-merge.ts) and its Git tests preserve owner conflicts and reject unverifiable records. Run `pnpm run resolve-translation-pairing-conflicts` for a stopped merge; review and confirmation remain required.
+
+[Prompt rendering](translation-prompt.ts) assembles either direction and parses the three response sections; `pnpm run verify-translation-prompt` checks the contract and recorded examples. It does not call a model. The preserved tests include a runnable request/response snapshot adapted only to the seed terminology.
 
 ## Dev Note
 

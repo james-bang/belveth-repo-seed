@@ -1,0 +1,9 @@
+--- /dev/null
++++ docs/guide/README.i18n.yaml
+@@ -0,0 +1,6 @@
++# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
++# side as of the last confirmed-consistent state. Both languages carry equal authority;
++# after editing either side, bring the other along and re-record with:
++#   pnpm run verify-translation-pairing --write docs/guide/README.md
++README.md: e5af8c0b6a38f8aa1cf94907691de412cb4d2c41
++README.zh.md: b7ded9cb8e29b2c8604e9dd8051e1a94aa282667

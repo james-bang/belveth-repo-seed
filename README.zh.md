@@ -8,7 +8,7 @@ description: "使用和维护仓库的文档规则、写作 skills 与双语检�
 
 ## 摘要
 
-为 AI agent 协作提供基础，沉淀共同实践与长期项目知识。第一批提供仓库入口规则、共享文档方法和中英双语维护。你可以在本仓库内检查文档、确认已审查的译文，并恢复最后确认的正文。Agent Notes 保存提案与决定，并提供冻结归档。网站、自动配对合并和提示词渲染不在活动范围内。
+为 AI agent 协作提供基础，沉淀共享实践与长期项目知识。提供双语内容模板、Notes 生命周期、写作与开发 skills、配对合并和提示词工具。按项目需要选择模块，业务代码可以使用其他语言。
 
 ## 目录
 
@@ -16,6 +16,7 @@ description: "使用和维护仓库的文档规则、写作 skills 与双语检�
 - [维护文档](#maintain-documents)
 - [检查及其范围](#checks-and-scope)
 - [来源与限制](#source-and-limits)
+- [接入模块](#adopt-modules)
 - [开发备注](#dev-note)
 
 <a id="start"></a>
@@ -70,9 +71,17 @@ Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`scripts/**/*.m
 
 ## 来源与限制
 
-来源固定为 DSH 提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。[迁移差异](migration/changes.md)记录原要求、适配、理由、能力影响和证据。逐字节保留的 `.txt` 原文和精确补丁用于追溯，不是 seed 的活动指令或项目历史。交付边界见[第一批设计](migration/designs/2026_09_15-01-第一批迁移内容与验收设计.md)，实际验证与未覆盖分支见[验收记录](migration/acceptance.md)。
+来源固定为 DSH 提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。[迁移差异](migration/changes.md)记录原要求、适配、理由、能力影响和证据。逐字节保留的 `.txt` 原文和精确补丁用于追溯，不是 seed 的活动指令或项目历史。交付边界见[首版设计](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md)，实际验证与未覆盖分支见[验收记录](migration/final-acceptance.md)。
 
 <a id="dev-note"></a>
+
+<a id="adopt-modules"></a>
+
+## 接入模块
+
+遵循[接入清单](migration/adoption.zh.md)和[模块文件清单](migration/modules.json)。[架构](docs/architecture.zh.md)、[开发](docs/development.zh.md)、[测试](docs/testing.zh.md)、[子系统](docs/subsystems/README.zh.md)、[指南](docs/guide/README.zh.md)、[实践](docs/cookbook/README.zh.md)和[复盘](docs/postmortem/README.zh.md)提供面向宿主的模板与规则，不是 seed 业务事实。Python 3 仅用于 seed 接入验收。运行 `pnpm run test:all` 完成 seed 自检，职责见 [scripts](scripts/README.zh.md)。
+
+首版不包含网站、TypeScript 业务文档检查器、DSH 产品生成器和模块安装器。[最终设计](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md)与[最终验收](migration/final-acceptance.md)分别记录要求和实际证据。
 
 ## 开发备注
 

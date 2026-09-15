@@ -1,0 +1,27 @@
+# Agent Note: Cross-language module adoption
+
+Status: implemented
+
+English | [中文](2026-09-15-cross-language-adoption.zh.md)
+
+## Problem
+
+A reusable seed must distinguish host facts from templates and its own migration machinery. Copying the whole seed into a host can impose absent-module rules or replace business commands with documentation checks.
+
+## Decision
+
+Content modules share documentation and bilingual tools, while host code keeps its own language and verification commands. Module adoption follows an explicit checklist. Migration-only tools and Python acceptance fixtures live under migration/scripts; reusable tools stay in scripts. Git pairing drivers are configured explicitly, never by dependency installation.
+
+## Alternatives considered
+
+**Start from a complete sample and extract modules:** not selected because sample assumptions can leak into templates and independently selected combinations still require proof. Each module is adapted and verified before combination acceptance.
+
+**Ship DSH generators and TypeScript business-document checks:** not selected because they bind host adoption to a product runtime or language. Source references remain available; hosts supply their own business checks.
+
+## Consequences
+
+Adoption requires reviewed configuration merging and filling templates. Shared source references remain evidence rather than active host instructions. Mechanical checks do not prove semantic fidelity or business correctness; the Python fixture demonstrates the distinction. The [Notes lifecycle](2026-09-15-notes-lifecycle.md) remains independently authoritative for frozen records.
+
+## Verification
+
+The [adoption workflow](../../../../migration/scripts/adoption-acceptance.ts) covers selected combinations, clean dependency installation, business regression and checker bypass controls. The [release report](../../../../migration/final-acceptance.md) owns executed evidence and limits; the [accepted design](../../../../migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md) owns scope.

@@ -14,15 +14,19 @@
     "verify-skill-invocation-metadata": "tsx scripts/skills/verify-skill-invocation-metadata.ts",
     "verify-translation-pairing": "tsx scripts/i18n/verify-translation-pairing.ts",
     "gen-translation-brief": "tsx scripts/i18n/gen-translation-brief.ts",
-    "verify-migration": "tsx scripts/migration/verify-migration.ts",
-    "test:docs": "pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes",
+    "verify-migration": "tsx migration/scripts/verify-migration.ts",
+    "test:docs": "pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt",
     "lint": "tsc --noEmit",
     "test:tools": "vitest run",
-    "test:acceptance": "tsx scripts/migration/acceptance.ts",
+    "test:acceptance": "tsx migration/scripts/acceptance.ts",
     "verify-agent-note-classification": "tsx scripts/notes/verify-agent-note-classification.ts",
     "verify-agent-note-format": "tsx scripts/notes/verify-agent-note-format.ts",
     "verify-archived-agent-notes": "tsx scripts/notes/verify-archived-agent-notes.ts",
-    "test:acceptance:notes": "tsx scripts/notes/acceptance.ts"
+    "test:acceptance:notes": "tsx scripts/notes/acceptance.ts",
+    "resolve-translation-pairing-conflicts": "tsx scripts/i18n/merge-translation-pairing.ts --resolve",
+    "verify-translation-prompt": "tsx scripts/i18n/verify-translation-prompt.ts",
+    "test:acceptance:adoption": "tsx migration/scripts/adoption-acceptance.ts",
+    "test:all": "pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",

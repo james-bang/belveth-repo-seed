@@ -1,0 +1,68 @@
+--- migration/upstream/docs/postmortem/README.md.txt
++++ docs/postmortem/template.md
+@@ -1,18 +1,53 @@
+-# Post-mortems
++---
++description: "Record subtle, systemic failures that are costly to rediscover, with evidence and concrete guardrails."
++---
+ 
+-English | [中文](README.zh.md)
++# Postmortems template
+ 
+-Incident write-ups: a bug reached a place it shouldn't have (a real user, a merged PR, a release), and the interesting part is *why our process let it through*, not just the one-line fix.
++English | [中文](template.zh.md)
+ 
+-A post-mortem is NOT an [Agent Note](../../.agents/notes/README.md) (which records a deliberate design decision and its rejected alternatives, or proposes future work). It is a backward-looking record of a failure: what broke, the mechanism, why every safety net missed it, and the concrete guardrails added so the same class of bug fails loudly next time.
++## Summary
+ 
+-Write one when a bug is **subtle** (the mechanism is non-obvious and a careful engineer would re-derive it the hard way), **systemic** (the reason it escaped is a gap in tests/tooling/conventions, not a one-off typo), and **costly to rediscover** (it cost real debugging time, and would cost it again). Link the guardrails (tests, AGENTS.md rules, ADRs) the post-mortem motivated.
++Record subtle, systemic failures that are costly to rediscover, with evidence and concrete guardrails.
+ 
+-Every post-mortem opens with an **Executive summary**: one short paragraph a busy reader can absorb in thirty seconds — what broke, the root cause in plain terms, why it escaped, and the durable lesson — before the detailed Summary / Timeline / Root cause / Guardrails sections that follow.
++## Table of Contents
+ 
+-| # | Title |
+-|---|---|
+-| [0001](0001-acp-default-export-drops-inject.md) | ACP server crashed on connect: `export default` dropped the plugin's `inject` |
+-| [0002](0002-js-expression-disabled-filesystem-tools.md) | Filesystem snapshot tools were permanently disabled by a literal `!!js` object |
+-| [0003](0003-web-agent-gui-feedback-loop.md) | Web agent validated a replacement server instead of the GUI hosting its session |
+-| [0004](0004-landlock-partial-notice-misclassified-child-failures.md) | Landlock partial-enforcement notice misclassified child failures |
++- [Template status](#section-1)
++- [Executive summary](#section-2)
++- [Summary and timeline](#section-3)
++- [Root cause](#section-4)
++- [Guardrails](#section-5)
++
++<a id="section-1"></a>
++
++## Template status
++
++Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
++
++<a id="section-2"></a>
++
++## Executive summary
++
++Fill in one short paragraph: what broke, the root cause, why checks missed it and the durable lesson. Mark an exercise explicitly; never present it as a real incident.
++
++<a id="section-3"></a>
++
++## Summary and timeline
++
++Record affected users or artifacts, impact, detection, mitigation and evidence in causal order. Link logs and relevant revisions without exposing secrets. Distinguish observations from hypotheses.
++
++<a id="section-4"></a>
++
++## Root cause
++
++Explain the failing mechanism and why each relevant safety net missed it. A one-line fix is not an explanation. Use source and reproduction evidence; distinguish contributing factors.
++
++<a id="section-5"></a>
++
++## Guardrails
++
++Link implemented tests, tools or rules and show that they fail on the original defect and pass after correction. Label pending improvements honestly. Keep deliberate design decisions with the project decision owner.
++
++## Dev Note
++
++None.

@@ -4,11 +4,12 @@ This file defines document structure, Markdown tiers, writing rules, and `verify
 
 ## Seed applicability
 
-The active modules are the repository entry, shared documentation, bilingual maintenance, and Agent Notes. DSH package, generated-reference, postmortem, website, and product rules below apply only when that capability is adopted; their linked originals are provenance, not seed project facts. Use `pnpm run test:docs` for the active checks and `pnpm run lint` plus `pnpm run test:tools` for tool validation. The accepted Chinese design records and migration evidence preserve decisions, alternatives, chronology, and verification details; current-state-only rules must not erase that evidence. Design records use their accepted format rather than the tutorial/reference page skeleton.
+Shared documentation, i18n, Notes and content templates are available. Apply only selected modules. Templates require verified host facts; a passing check does not mean they are filled. DSH products, TypeScript business-document checks, generators and websites are not seed capabilities. Use host commands for business verification and seed commands for documentation tools. Migration designs and evidence preserve decisions, chronology and results under their own format.
+
 
 ## Document structure
 
-These rules apply to human-facing documentation; [Agent Notes](../.agents/notes/README.md) remain outside their scope. A [postmortem](../migration/upstream/docs/postmortem/README.md.txt) is an incident-scoped reference; chronology records evidence, not a teaching sequence. A document's subject and tree position fix its scope: describe its own subject at appropriate detail and direct children only by purpose, responsibility, and high-level behavior; link to the owning descendant for lower-level detail. Document type does not widen that scope. A reference may be exhaustive only about its own subject. Testing mechanisms, fixtures, and harnesses belong at the lowest owning level; higher documents link there.
+These rules apply to human-facing documentation; [Agent Notes](../.agents/notes/README.md) remain outside their scope. A [postmortem](postmortem/README.md) is an incident-scoped reference; chronology records evidence, not a teaching sequence. A document's subject and tree position fix its scope: describe its own subject at appropriate detail and direct children only by purpose, responsibility, and high-level behavior; link to the owning descendant for lower-level detail. Document type does not widen that scope. A reference may be exhaustive only about its own subject. Testing mechanisms, fixtures, and harnesses belong at the lowest owning level; higher documents link there.
 
 Classify every in-scope document as a tutorial or reference. Tutorials follow an ordered path to an outcome and introduce only what each step needs. References define a lookup scope and current behavior without a teaching sequence. Separate substantial tutorial and reference content; label a section when either part is small.
 
@@ -24,22 +25,21 @@ Each fact has one home: the tier whose job it is; elsewhere, link there.
 |---|---|---|
 | Root `AGENTS.md` | Standing orders: rules an agent needs in context in every session, one to three lines each, linking its home | Stories, worked examples, situational procedures, anything restated from a linked home |
 | Subtree `AGENTS.md` (`packages/`, `docs/`, `.agents/notes/`) | Orders specific to that subtree | Repo-wide rules the root file already carries |
-| [postmortem/](../migration/upstream/docs/postmortem/README.md.txt) | Incident stories — the only tier where war-story narrative belongs | — |
-| [cookbook/](../migration/upstream/docs/cookbook/adding-a-package.md.txt) | Step-by-step how-tos with numbered verify steps | Design rationale (→ the Agent Note each guide links) |
-| Package README | The per-package contract: config, semantics, limitations, extension points, and [Model Experience](../migration/upstream/docs/cookbook/adding-a-package.md.txt) | JSDoc restatement, generated-catalog restatement (event/tool tables), other packages' concerns |
+| [postmortem/](postmortem/README.md) | Incident stories — the only tier where war-story narrative belongs | — |
+| [cookbook/](cookbook/README.md) | Step-by-step how-tos with numbered verify steps | Design rationale (→ the Agent Note each guide links) |
+| Package README | The per-package contract: config, semantics, limitations, extension points, and [Model Experience](cookbook/README.md) | JSDoc restatement, generated-catalog restatement (event/tool tables), other packages' concerns |
 | Skills (`.agents/skills/`) | Reusable workflows and specialized decision standards | Product and runtime contracts (→ docs or source) |
 
-DSH architecture, subsystem, product-guide, contributor-guide, and generated-reference tiers are deferred. Their complete responsibilities and boundaries remain in the [original taxonomy](../migration/upstream/docs/AGENTS.md.txt); adopt them with their owning modules.
+Architecture owns composition; [subsystems](subsystems/README.md) own interfaces; [guides](guide/README.md) own user tasks; [development](development.md) and [testing](testing.md) own verified contributor commands. [Cookbooks](cookbook/README.md) own repeatable practices; [postmortems](postmortem/README.md) own failure evidence. These are host templates, not seed engineering reports.
 
 Placement: bugs → postmortems; rationale → Agent Notes; procedures → cookbooks; type definitions → subsystems; package contracts → READMEs; standing orders → root `AGENTS.md` with a rationale link.
 
 ## Writing rules
 
 - **Document current state, not change history.** Name live mechanisms, not PRs, commits, stack positions, or "previously/now/no longer". Keep history in commits, PRs, Agent Notes, or postmortems. General Session-format prose links [version/status authority](../migration/upstream/docs/session-format-status.md.txt); retain numbers for version-specific contracts, examples, or evidence.
-- **Every non-trivial change includes at least one Agent Note in the same PR.** Update the owning note or add one; only mechanical/local edits are exempt ([scope](../.agents/notes/README.md)).
+- **When Notes is selected, every non-trivial change includes at least one Agent Note in the same PR.** Update the owning note or add one; only mechanical/local edits are exempt ([scope](../.agents/notes/README.md)).
 - **One physical line per paragraph** (`verify-md-wrap`): use editor soft-wrap. Code blocks, tables, and list structure keep their formatting; code comments stay under the linter's column limit.
-- **When DSH code-documentation tooling is adopted, fenced `ts` blocks must compile** (`doc-typecheck`); a pasted type declaration and its original JSDoc use ` ```ts type-equiv `, while a body-stripped public class declaration uses ` ```ts public-api `; register either in the manifest so neither can drift ([mechanics](../migration/upstream/docs/development.md.txt)).
-- **When Subsystems is adopted, the owning [subsystems page](../migration/upstream/docs/subsystems/README.md.txt) updates in the same change** that reshapes a documented type. `verify-type-equiv` catches drifted pastes, not never-documented new types; a type is documented on its declaring package group's page ([page scoping](../migration/upstream/.agents/notes/implemented/process/2026-08-03-package-anchored-subsystem-pages.md.txt)).
+- **Update the owning subsystem page when its documented interface changes.** Verify excerpts and examples against source using the host language’s tools; seed does not supply business code compilation or API generation.
 - **Pairs update together**: [Terminology-guided](i18n/terminology.md), single-pass active-agent work repositions first-use annotations, preserves untouched prose, and re-records; `dsh-translate-docs` remains user-invoked ([contract](i18n/README.md)).
 - **Comments and JSDoc state complete contracts, not reasoning transcripts.** Preserve behavior, failure, timing, ownership, modality, exceptions, consequences, and non-obvious orientation; delete narration, test walkthroughs, review analysis, and code restatement. Keep the local contract and link its rationale. Use [dsh-prose-standard](../.agents/skills/dsh-prose-standard/SKILL.md) for details.
 - Write directly: name actors and facts ([decision](../migration/upstream/.agents/notes/implemented/process/2026-08-09-concrete-prose-names-actors-and-recorded-facts.md.txt)). Reserve `seam` for the defined capability. Name the exact check, type, API, operation, or behavior instead of metaphorical "gate", "vocabulary", or "surface".

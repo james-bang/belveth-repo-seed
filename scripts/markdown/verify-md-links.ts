@@ -26,6 +26,7 @@ const PATTERNS = [
   '.agents/notes/**/*.md',
   'migration/*.md',
   'migration/designs/**/*.md',
+  'migration/scripts/**/*.md',
 ]
 
 /** A broken relative link: a missing target path or a missing anchor on it. */

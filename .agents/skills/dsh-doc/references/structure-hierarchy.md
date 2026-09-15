@@ -1,6 +1,6 @@
 # Page structure and hierarchy
 
-Seed applicability: shared writing, evidence, links, and bilingual rules apply in batch one. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
+Seed applicability: shared writing, evidence, links, and bilingual rules apply in the first release. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
 
 ## Summary
 

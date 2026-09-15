@@ -13,6 +13,7 @@
   },
   "include": [
     "scripts/**/*.ts",
-    "vitest.config.ts"
+    "vitest.config.ts",
+    "migration/scripts/**/*.ts"
   ]
 }

@@ -1,6 +1,6 @@
 # Website publication
 
-Seed applicability: shared writing, evidence, links, and bilingual rules apply in batch one. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
+Seed applicability: shared writing, evidence, links, and bilingual rules apply in the first release. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
 
 ## Summary
 
@@ -86,7 +86,7 @@ pnpm run lint
 git diff --check
 ```
 
-Use [dsh-pre-push-checks](../../../../migration/upstream/.agents/skills/dsh-pre-push-checks/SKILL.md.txt) before pushing. Report the canonical files changed, manifest entries added or removed, public routes affected, and the exact checks run.
+Use [dsh-pre-push-checks](../../dsh-pre-push-checks/SKILL.md) before pushing. Report the canonical files changed, manifest entries added or removed, public routes affected, and the exact checks run.
 
 ## Keep deployment separate
 

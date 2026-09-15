@@ -1,9 +1,9 @@
---- source/.agents/skills/dsh-doc/references/review.md
-+++ seed/.agents/skills/dsh-doc/references/review.md
+--- migration/upstream/.agents/skills/dsh-doc/references/review.md.txt
++++ .agents/skills/dsh-doc/references/review.md
 @@ -1,4 +1,6 @@
  # Review criteria
 +
-+Seed applicability: shared writing, evidence, links, and bilingual rules apply in batch one. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
++Seed applicability: shared writing, evidence, links, and bilingual rules apply in the first release. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
  
  ## Summary
  

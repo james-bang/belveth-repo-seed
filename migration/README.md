@@ -27,6 +27,8 @@ Start with the overall scope, read the batch design, then compare adaptations wi
 
 [Adaptation records](changes.md) explain changes; the [file ledger](files.json) links targets to originals and patches. Results belong to their recorded versions: [batch one](acceptance.md), [script documentation](scripts-readme-acceptance.md), and [Notes](notes-acceptance.md).
 
+[Final-batch design](designs/2026_09_15-03-最后一批迁移与首版验收设计.md), [adoption](adoption.md), [migration tools](scripts/README.md), and [release acceptance](final-acceptance.md) cover templates, methods and combinations.
+
 <a id="ownership"></a>
 
 ## Ownership

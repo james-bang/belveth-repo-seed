@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-A foundation for AI agent collaboration, with shared practices and lasting project knowledge. Batch one provides repository entry rules, shared documentation methods, and English–Chinese maintenance. You can check documents, confirm reviewed translations, and recover their last-confirmed text inside this repository. Agent Notes preserve proposals and decisions with frozen archives. Websites, automatic pairing merges, and prompt rendering are outside the active scope.
+A foundation for AI agent collaboration, with shared practices and lasting project knowledge. Use bilingual content templates, Notes lifecycle rules, writing and development skills, pairing merges, and prompt tools. Adopt only the modules your project needs; business code can use another language.
 
 ## Table of Contents
 
@@ -16,6 +16,7 @@ A foundation for AI agent collaboration, with shared practices and lasting proje
 - [Maintain documents](#maintain-documents)
 - [Checks and scope](#checks-and-scope)
 - [Source and limits](#source-and-limits)
+- [Adopt modules](#adopt-modules)
 - [Dev Note](#dev-note)
 
 <a id="start"></a>
@@ -60,7 +61,7 @@ Each command has a distinct responsibility. A local file or a green check does n
 | `pnpm run test:tools` | Preserved upstream parser, discovery, link, metadata, and pairing tests |
 | `pnpm run test:acceptance` | Isolated Git-repository workflow and negative cases; results under `.artifacts/acceptance.json` |
 
-Markdown link and paragraph checks cover root entries, `docs/**/*.md`, `scripts/**/*.md`, `.agents/skills/**/*.md`, active `.agents/notes/**/*.md`, and `migration/*.md` and `migration/designs/**/*.md`. Pairing covers ordinary documentation and READMEs; [the manifest](scripts/i18n/translation-pairing.manifest.json) names exact exceptions, including the accepted Chinese design records. Budgets cover only configured files. Invocation metadata checks only skills with `agents/openai.yaml`; they do not validate every skill's semantics.
+Markdown link and paragraph checks cover root entries, `docs/**/*.md`, `scripts/**/*.md`, `.agents/skills/**/*.md`, active `.agents/notes/**/*.md`, and `migration/*.md`, `migration/designs/**/*.md`, and `migration/scripts/**/*.md`. Pairing covers ordinary documentation and READMEs; [the manifest](scripts/i18n/translation-pairing.manifest.json) names exact exceptions, including the accepted Chinese design records. Budgets cover only configured files. Invocation metadata checks only skills with `agents/openai.yaml`; they do not validate every skill's semantics.
 
 Read the [Agent Note rules](.agents/notes/README.md) before changing non-trivial behavior or decisions. `pnpm run test:acceptance:notes` verifies Notes lifecycle and frozen archives in an independent Git repository.
 
@@ -70,9 +71,17 @@ See the [script overview](scripts/README.md) for command entry points, domain re
 
 ## Source and limits
 
-The source is fixed at DSH commit `c291e7961a515f6d7af9304e7fd1d257929aef26`. [Migration changes](migration/changes.md) records original requirements, adaptations, reasons, capability effects, and evidence. Byte-preserved `.txt` originals and exact patches are provenance, not active seed instructions or project history. Follow [the first-batch design](migration/designs/2026_09_15-01-第一批迁移内容与验收设计.md) for delivery boundaries and [the acceptance record](migration/acceptance.md) for actual verification and uncovered branches.
+The source is fixed at DSH commit `c291e7961a515f6d7af9304e7fd1d257929aef26`. [Migration changes](migration/changes.md) records original requirements, adaptations, reasons, capability effects, and evidence. Byte-preserved `.txt` originals and exact patches are provenance, not active seed instructions or project history. Follow [the release design](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md) for delivery boundaries and [the acceptance record](migration/final-acceptance.md) for actual verification and uncovered branches.
 
 <a id="dev-note"></a>
+
+<a id="adopt-modules"></a>
+
+## Adopt modules
+
+Follow the [adoption checklist](migration/adoption.md) and [module file inventory](migration/modules.json). The [architecture](docs/architecture.md), [development](docs/development.md), [testing](docs/testing.md), [subsystems](docs/subsystems/README.md), [guides](docs/guide/README.md), [cookbooks](docs/cookbook/README.md) and [postmortems](docs/postmortem/README.md) contain host-facing templates and rules, not seed business facts. Python 3 is required only for seed adoption acceptance. Run `pnpm run test:all` for seed self-validation; see [scripts](scripts/README.md) for its responsibilities.
+
+Websites, TypeScript business-document checkers, DSH product generators and module installers are outside this release. The [final design](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md) and [final acceptance](migration/final-acceptance.md) distinguish requirements from executed evidence.
 
 ## Dev Note
 

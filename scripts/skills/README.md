@@ -33,7 +33,7 @@ Skills without agents/openai.yaml are outside this check. A pass proves metadata
 
 ## Implementation and validation
 
-[verify-skill-invocation-metadata.ts](verify-skill-invocation-metadata.ts) uses js-yaml to parse metadata and collects policy violations. [Its tests](verify-skill-invocation-metadata.spec.ts) run through `pnpm run test:tools`; the [acceptance workflow](../migration/README.md) also injects a manual-only mismatch into the public aggregate. Correct the owning metadata files together, then rerun the check.
+[verify-skill-invocation-metadata.ts](verify-skill-invocation-metadata.ts) uses js-yaml to parse metadata and collects policy violations. [Its tests](verify-skill-invocation-metadata.spec.ts) run through `pnpm run test:tools`; the [acceptance workflow](../../migration/scripts/README.md) also injects a manual-only mismatch into the public aggregate. Correct the owning metadata files together, then rerun the check.
 
 <a id="dev-note"></a>
 

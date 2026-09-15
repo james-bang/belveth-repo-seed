@@ -33,7 +33,7 @@ pnpm run verify-skill-invocation-metadata
 
 ## 实现与验证
 
-[verify-skill-invocation-metadata.ts](verify-skill-invocation-metadata.ts)使用 js-yaml 解析元数据并收集策略违规。[对应测试](verify-skill-invocation-metadata.spec.ts)通过 `pnpm run test:tools` 执行；[验收流程](../migration/README.zh.md)还会注入仅手动调用策略不一致的情况，验证公开聚合命令。同步修正所属元数据文件后，重新检查。
+[verify-skill-invocation-metadata.ts](verify-skill-invocation-metadata.ts)使用 js-yaml 解析元数据并收集策略违规。[对应测试](verify-skill-invocation-metadata.spec.ts)通过 `pnpm run test:tools` 执行；[验收流程](../../migration/scripts/README.zh.md)还会注入仅手动调用策略不一致的情况，验证公开聚合命令。同步修正所属元数据文件后，重新检查。
 
 <a id="dev-note"></a>
 

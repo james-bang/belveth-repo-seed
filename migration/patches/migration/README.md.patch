@@ -1,6 +1,6 @@
 --- /dev/null
-+++ seed/migration/README.md
-@@ -0,0 +1,38 @@
++++ migration/README.md
+@@ -0,0 +1,40 @@
 +---
 +description: "Find the seed migration designs, adaptations, original sources, and versioned acceptance evidence."
 +---
@@ -29,6 +29,8 @@
 +- [Batch two: Notes lifecycle](designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md)
 +
 +[Adaptation records](changes.md) explain changes; the [file ledger](files.json) links targets to originals and patches. Results belong to their recorded versions: [batch one](acceptance.md), [script documentation](scripts-readme-acceptance.md), and [Notes](notes-acceptance.md).
++
++[Final-batch design](designs/2026_09_15-03-最后一批迁移与首版验收设计.md), [adoption](adoption.md), [migration tools](scripts/README.md), and [release acceptance](final-acceptance.md) cover templates, methods and combinations.
 +
 +<a id="ownership"></a>
 +

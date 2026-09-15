@@ -1,5 +1,13 @@
 --- /dev/null
 +++ seed/.gitignore
-@@ -0,0 +1,2 @@
+@@ -0,0 +1,10 @@
++# Node.js dependencies
 +node_modules/
++
++# Local validation and acceptance output
 +.artifacts/
++
++# Python host fixture bytecode
++__pycache__/
++*.pyc
++*.pyo

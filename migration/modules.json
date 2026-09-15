@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "foundation": {
+    "files": ["docs/AGENTS.md", "docs/i18n", "scripts/markdown", "scripts/i18n", "scripts/shared", "scripts/skills", ".agents/skills/dsh-doc", ".agents/skills/dsh-prose-standard", ".agents/skills/dsh-trim-cot-leakage", ".agents/skills/dsh-translate-docs"],
+    "checks": ["verify-md-links", "verify-md-wrap", "verify-doc-budgets", "verify-skill-invocation-metadata", "verify-translation-pairing", "verify-translation-prompt"]
+  },
+  "modules": {
+    "base-docs": {"requires": [], "files": ["docs/architecture.md", "docs/architecture.zh.md", "docs/architecture.i18n.yaml", "docs/development.md", "docs/development.zh.md", "docs/development.i18n.yaml", "docs/testing.md", "docs/testing.zh.md", "docs/testing.i18n.yaml"]},
+    "subsystems": {"requires": [], "files": ["docs/subsystems"]},
+    "guide": {"requires": [], "files": ["docs/guide"]},
+    "cookbook": {"requires": [], "files": ["docs/cookbook"]},
+    "postmortem": {"requires": [], "files": ["docs/postmortem"]},
+    "notes": {"requires": [], "files": [".agents/notes/AGENTS.md", ".agents/notes/README.md", ".agents/notes/README.zh.md", ".agents/notes/README.i18n.yaml", ".agents/notes/implemented/AGENTS.md", ".agents/notes/archived/AGENTS.md", ".agents/notes/archived/manifest.json", ".agents/skills/dsh-archive-agent-notes", "scripts/notes"], "checks": ["verify-agent-note-classification", "verify-agent-note-format", "verify-archived-agent-notes"]},
+    "development-methods": {"requires": ["base-docs"], "files": [".agents/skills/dsh-find-simplifications", ".agents/skills/dsh-pre-push-checks", ".agents/skills/dsh-code-review"]}
+  }
+}

@@ -1,9 +1,9 @@
---- source/.agents/skills/dsh-doc/references/website-sync.md
-+++ seed/.agents/skills/dsh-doc/references/website-sync.md
+--- migration/upstream/.agents/skills/dsh-doc/references/website-sync.md.txt
++++ .agents/skills/dsh-doc/references/website-sync.md
 @@ -1,8 +1,10 @@
  # Website publication
 +
-+Seed applicability: shared writing, evidence, links, and bilingual rules apply in batch one. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
++Seed applicability: shared writing, evidence, links, and bilingual rules apply in the first release. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
  
  ## Summary
  
@@ -30,7 +30,7 @@
  
  - `source`: repository-relative canonical Markdown path. For a complete bilingual pair, add the English `.md` path through `pairedPages()`; it derives the sibling `.zh.md`, the content locales, and counterpart aliases.
  - `route`: public VitePress path including the `.md` suffix.
-@@ -79,12 +81,12 @@
+@@ -79,7 +81,7 @@
  
  ```sh
  pnpm run test:docs
@@ -39,9 +39,3 @@
  pnpm run lint
  git diff --check
  ```
- 
--Use [dsh-pre-push-checks](../../dsh-pre-push-checks/SKILL.md) before pushing. Report the canonical files changed, manifest entries added or removed, public routes affected, and the exact checks run.
-+Use [dsh-pre-push-checks](../../../../migration/upstream/.agents/skills/dsh-pre-push-checks/SKILL.md.txt) before pushing. Report the canonical files changed, manifest entries added or removed, public routes affected, and the exact checks run.
- 
- ## Keep deployment separate
- 

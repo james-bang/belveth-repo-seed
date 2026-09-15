@@ -1,0 +1,11 @@
+--- migration/upstream/scripts/translation-prompt.spec.ts.txt
++++ scripts/i18n/translation-prompt.spec.ts
+@@ -11,7 +11,7 @@
+   renderTranslationResponse,
+ } from './translation-prompt.ts'
+ 
+-const root = resolve(import.meta.dirname, '..')
++const root = resolve(import.meta.dirname, '../..')
+ const document = readFileSync(join(root, 'docs/i18n/translation-prompt.md'), 'utf8')
+ const terminology = '| English | 中文 |\n|---|---|\n| agent | agent |'
+ 

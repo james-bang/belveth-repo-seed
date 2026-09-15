@@ -1,6 +1,6 @@
 # Template: package-library
 
-DSH package template retained for reference. Apply only to a project that adopts the matching DSH package model; batch one does not create such packages.
+DSH package template retained for reference. Apply only to a project that adopts the matching DSH package model; the first release does not create such packages.
 
 Use this template for a package with no plugin surface: its entry exports a plain module API and it registers nothing into a composition. Examples: `boot/app-boot`, `util/*`, `sdk/protocol`, `typert/generator`. The `boot/app-boot` README pair is the worked example.
 

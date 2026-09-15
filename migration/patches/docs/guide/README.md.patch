@@ -1,0 +1,59 @@
+--- migration/upstream/docs/user/guide/index.md.txt
++++ docs/guide/README.md
+@@ -1,30 +1,39 @@
+-# Use the Web UI
++---
++description: "Help a user complete a task from stated prerequisites to an observable result."
++---
+ 
+-English | [中文](index.zh.md)
++# Task guides
+ 
+-Start the Web UI through the [root README](../../../README.md#run); the command prints its URL. This guide begins after that server is running. The `dsh` process uses its invoking directory as the default filesystem location, but a fresh Web UI has no selected workspace until you add one.
++English | [中文](README.zh.md)
+ 
+-## Configure a model
++## Summary
+ 
+-Open **Settings → Models**, enter a [DeepSeek API key](https://platform.deepseek.com/), and save it. The model route becomes usable immediately without restarting the server.
++Help a user complete a task from stated prerequisites to an observable result.
+ 
+-The [model configuration guide](./providers.md) covers other providers and custom OpenAI-compatible endpoints.
++## Table of Contents
+ 
+-## Choose a workspace
++- [Use and placement](#section-1)
++- [Dependencies and maintenance](#section-2)
++- [Acceptance](#section-3)
+ 
+-Click **Choose workspace**, add the project directory where you started `dsh`, and select it. The session composer remains unavailable until a workspace is selected.
++<a id="section-1"></a>
+ 
+-## Run a task
++## Use and placement
+ 
+-Start a session and send:
++Copy the [template](template.md), choose a descriptive filename and replace its instructions with verified facts. Keep detailed facts here and link other owners; source, project decisions and incident evidence have different responsibilities. Do not import DSH product facts or history.
+ 
+-> Summarize this repository and identify its main packages.
++<a id="section-2"></a>
+ 
+-The agent can read and edit workspace files, run commands, delegate work, and maintain a plan. The Web UI asks before operations that require approval under the active permission policy.
++## Dependencies and maintenance
+ 
+-## Continue
++Adopt shared documentation and i18n together. Follow the [document standard](../AGENTS.md) and [pairing rules](../i18n/README.md). Update owning pages when behavior changes; Notes requirements apply only when Notes is selected.
+ 
+-- [Configure models](./providers.md)
+-- [Use the Python SDK](./python-sdk.md)
+-- [Use other CLI modes](../../../apps/cli/README.md)
+-- [Develop a plugin](../develop/basic/index.md)
++<a id="section-3"></a>
++
++## Acceptance
++
++Review every template instruction, compare references with source and execute applicable steps. Check links, paragraph format and bilingual pairs. A complete heading skeleton alone does not establish accuracy or usable instructions.
++
++## Dev Note
++
++None.

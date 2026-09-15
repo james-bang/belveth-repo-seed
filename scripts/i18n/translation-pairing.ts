@@ -187,6 +187,7 @@ export function isTranslationScopeFile(file: string): boolean {
     && !isTranslationSourceExcluded(file) && (README_ARTIFACT.test(file)
     || ROOT_PAIRED_DOCUMENT_ARTIFACT.test(file)
     || file.startsWith('.agents/notes/')
+    || /^(?:migration\/adoption|scripts\/i18n\/merge-setup)(?:\.md|\.zh\.md|\.i18n\.yaml)$/.test(file)
     || file.startsWith('docs/')
     || file.startsWith('python/'))
 }

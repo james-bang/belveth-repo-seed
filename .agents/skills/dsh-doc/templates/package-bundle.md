@@ -1,6 +1,6 @@
 # Template: package-bundle
 
-DSH package template retained for reference. Apply only to a project that adopts the matching DSH package model; batch one does not create such packages.
+DSH package template retained for reference. Apply only to a project that adopts the matching DSH package model; the first release does not create such packages.
 
 Use this template for a package whose manifest declares `dsh.bundle.patch` — an installable profile layer: `packages/bundle/*`, `dsh-subagent-codex`, `dsh-subagent-claude-code`. The `bundle/base` README pair is the worked example.
 
