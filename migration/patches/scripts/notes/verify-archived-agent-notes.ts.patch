@@ -1,0 +1,30 @@
+--- source/scripts/verify-archived-agent-notes.ts
++++ seed/scripts/notes/verify-archived-agent-notes.ts
+@@ -16,7 +16,7 @@
+ const args = process.argv.slice(2)
+ const writeMode = args.length === 1 && args[0] === '--write'
+ if (args.length > 0 && !writeMode) {
+-  console.error('verify-archived-agent-notes: usage: tsx scripts/verify-archived-agent-notes.ts [--write]')
++  console.error('verify-archived-agent-notes: usage: tsx scripts/notes/verify-archived-agent-notes.ts [--write]')
+   process.exit(1)
+ }
+ 
+@@ -53,9 +53,6 @@
+     artifacts.set(rel, readFileSync(resolve(archiveRoot, rel)))
+   }
+ }
+-for (const kind of AGENT_NOTE_CLASSES) {
+-  if (!kinds.has(kind)) errors.push(`archived/${kind}/: required kind directory is missing`)
+-}
+ errors.push(...validateArchiveArtifacts(artifacts))
+ 
+ function runGit(args: string[]): string {
+@@ -83,7 +80,7 @@
+   errors.push('archived/manifest.json is required; seal new artifacts with `pnpm run verify-archived-agent-notes --write`')
+ }
+ 
+-// CI supplies its trusted pre-change commit; local writes compare with committed HEAD.
++// CI supplies its trusted pre-change commit; an empty value must not fall back to HEAD.
+ const baselineRef = process.env.DSH_ARCHIVE_BASE_REF ?? 'HEAD'
+ try {
+   const baseline = readBaselineManifest(baselineRef)

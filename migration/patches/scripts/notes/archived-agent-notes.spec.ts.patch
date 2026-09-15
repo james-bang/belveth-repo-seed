@@ -1,0 +1,11 @@
+--- source/scripts/archived-agent-notes.spec.ts
++++ seed/scripts/notes/archived-agent-notes.spec.ts
+@@ -8,7 +8,7 @@
+   validateArchiveManifestExtension,
+   type ArchiveManifest,
+ } from './archived-agent-notes.ts'
+-import { isArchivedAgentNotePath } from './repo-files.ts'
++import { isArchivedAgentNotePath } from '../shared/repo-files.ts'
+ 
+ function fixture(): Map<string, Buffer> {
+   const base = '2026-07-26-example'

@@ -26,6 +26,7 @@ description: "按任务查找文档检查、双语维护命令，以及验证 se
 | [i18n](i18n/README.zh.md) | 检查双语配对、记录已审查正文和恢复确认基线 |
 | [Skills](skills/README.zh.md) | 检查跨产品 skill 调用策略 |
 | [Migration](migration/README.zh.md) | 校验来源追溯并执行隔离验收流程 |
+| [Notes](notes/README.zh.md) | 检查记录生命周期、结构和冻结归档 |
 | [Shared](shared/README.zh.md) | 维护内部解析、文件发现和测试样例清理能力 |
 
 <a id="environment"></a>

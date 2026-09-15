@@ -5,7 +5,7 @@ description: Use when auditing or fixing prose that reads like a leaked reasonin
 
 # Trimming Chain-of-Thought Leakage
 
-Batch-one scope: apply the shared prose and documentation method to the explicitly requested seed files. DSH package, Session, generated-content, Notes, website, and UI-specific branches require their owning module; preserved source references do not activate those branches. For this repository, use `pnpm run test:docs`, `pnpm run lint`, and `pnpm run test:tools`; preserve the accepted design and migration evidence formats.
+Seed scope: apply the shared prose and documentation method to the explicitly requested seed files. DSH package, Session, generated-content, website, and UI-specific branches require their owning module; preserved source references do not activate those branches. For this repository, use `pnpm run test:docs`, `pnpm run lint`, and `pnpm run test:tools`; preserve the accepted design and migration evidence formats.
 
 Chain-of-thought leakage is prose whose vantage is the authoring session rather than the repository: it cites artifacts only that session could see, narrates the change instead of the state, or argues with a reviewer who has left. The fix is never deletion alone when a passage carries factual clauses — restate each so it stands at HEAD, then delete the transcript around it; a passage carrying none (an audit code, control-flow narration) is deleted outright. **REQUIRED BACKGROUND:** [dsh-prose-standard](../dsh-prose-standard/SKILL.md) owns the complete-proposition rule this skill applies; the [committed-artifact-citations note](../../../migration/upstream/.agents/notes/implemented/process/2026-08-09-committed-artifact-citations.md.txt) owns the citation rule's rationale. It is guidance, not a script.
 

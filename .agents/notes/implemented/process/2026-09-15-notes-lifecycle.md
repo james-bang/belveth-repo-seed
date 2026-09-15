@@ -1,0 +1,29 @@
+# Agent Note: Notes lifecycle and archive baseline
+
+Status: implemented
+
+English | [中文](2026-09-15-notes-lifecycle.zh.md)
+
+## Problem
+
+The seed needs durable decision rationale and a way to retire records without silently rewriting history. An archive hash file alone cannot detect edits to both the archived text and that hash file.
+
+## Decision
+
+Notes keep the original lifecycle, six classes, bilingual triplets, and non-trivial-change policy. Their dedicated checks run in test:docs. Local archive checks compare with HEAD; CI supplies the pull request base or push-before commit through DSH_ARCHIVE_BASE_REF. Missing or unreadable event baselines fail rather than falling back to the checked commit.
+
+Empty archive classes may be absent because Git does not store empty directories. Present files still undergo full class, triplet, metadata, and seal validation. Source history remains in migration snapshots; active records describe this seed. Complete designs remain in docs/designs and link to durable decisions when useful.
+
+## Alternatives considered
+
+**Separate mandatory test:notes:** not selected because it adds another required daily entry point and increases the chance of missed validation. Dedicated Notes commands remain available for diagnosis.
+
+**Require all empty class directories:** not selected because a fresh Git clone cannot retain them without placeholders or invented records. Optional empty classes preserve validation of all real archive contents.
+
+## Consequences
+
+The aggregate checks more files, and meaningful changes require maintained bilingual rationale. Archive protection depends on the trusted pre-change baseline; local HEAD alone cannot detect a forgery already committed into HEAD. Frozen outgoing links are historical evidence and remain excluded from ordinary maintenance.
+
+## Verification
+
+The [Notes acceptance workflow](../../../../scripts/notes/acceptance.ts) exercises an independent clone, state changes, append-only seals, invalid baselines, and committed content-plus-manifest forgery. The [migration report](../../../../migration/notes-acceptance.md) records actual results and platform limits. The [accepted design](../../../../docs/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md) owns the full migration scope.

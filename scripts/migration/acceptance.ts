@@ -9,7 +9,7 @@ import { dirname, join, resolve } from 'node:path'
 const seed = resolve(import.meta.dirname, '../..')
 const root = mkdtempSync(join(tmpdir(), 'belveth-seed-acceptance-'))
 const results: { name: string; command: string; expectedExit: number; actualExit: number | null; output: string }[] = []
-const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_DEFAULT_HASH: 'sha1' }
+const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_DEFAULT_HASH: 'sha1', DSH_ARCHIVE_BASE_REF: 'HEAD' }
 const run = (name: string, executable: string, args: string[], expectedExit = 0, contains?: string): string => {
   const result = spawnSync(executable, args, { cwd: root, env, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
   if (result.error) throw result.error

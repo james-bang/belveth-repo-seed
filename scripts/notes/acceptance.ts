@@ -1,0 +1,208 @@
+/** Exercise Notes through public commands in independent Git history and a fresh clone. */
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { basename, dirname, join, resolve } from 'node:path'
+import { gitBlobHash } from './archived-agent-notes.ts'
+
+const seed = resolve(import.meta.dirname, '../..')
+const workspace = mkdtempSync(join(tmpdir(), 'seed-notes-acceptance-'))
+let root = join(workspace, 'origin')
+const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_DEFAULT_HASH: 'sha1', DSH_ARCHIVE_BASE_REF: 'HEAD' }
+const results: { name: string; command: string; cwd: string; expectedExit: number; actualExit: number | null; output: string }[] = []
+function run(name: string, exe: string, args: string[], expectedExit = 0, contains?: string): string {
+  const result = spawnSync(exe, args, { cwd: root, env, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+  if (result.error) throw result.error
+  const output = result.stdout + result.stderr
+  results.push({ name, command: [exe, ...args].join(' '), cwd: root, expectedExit, actualExit: result.status, output })
+  assert.equal(result.status, expectedExit, `${name}\n${output}`)
+  if (contains) assert.ok(output.includes(contains), `${name}: missing ${contains}\n${output}`)
+  console.log(`PASS ${name}`)
+  return output
+}
+const command = (name: string, cmd: string, args: string[] = [], code = 0, contains?: string): string => run(name, 'pnpm', ['run', cmd, ...args], code, contains)
+const read = (path: string): string => readFileSync(join(root, path), 'utf8')
+function write(path: string, body: string): void {
+  mkdirSync(dirname(join(root, path)), { recursive: true })
+  writeFileSync(join(root, path), body)
+}
+function mutate(path: string, body: () => void): void {
+  const before = read(path)
+  try { body() } finally { write(path, before) }
+}
+const suffixes = ['.md', '.zh.md', '.i18n.yaml']
+function move(from: string, to: string): void {
+  mkdirSync(dirname(join(root, to)), { recursive: true })
+  for (const suffix of suffixes) renameSync(join(root, from + suffix), join(root, to + suffix))
+}
+function mechanicalRecord(stem: string): void {
+  write(stem + '.i18n.yaml', ['.md', '.zh.md'].map(suffix => `${basename(stem)}${suffix}: ${gitBlobHash(Buffer.from(read(stem + suffix)))}`).join('\n') + '\n')
+}
+function commit(name: string): string {
+  run(`stage ${name}`, 'git', ['add', '.'])
+  run(`commit ${name}`, 'git', ['commit', '--quiet', '-m', name])
+  return run(`identify ${name}`, 'git', ['rev-parse', 'HEAD']).trim()
+}
+function proposal(stem: string): void {
+  write(stem + '.md', `# Agent Note: Fixture\n\nStatus: proposed\n\nEnglish | [中文](${basename(stem)}.zh.md)\n\n## Problem\n\nThe isolated fixture needs a repeatable choice.\n\n## Proposal\n\nUse a local fixture file.\n\n## Alternatives considered\n\n**External service:** rejected because the exercise must run independently.\n\n## Acceptance criteria\n\nThe local fixture can be checked.\n\n## Risks\n\nThe fixture does not represent product history.\n`)
+  write(stem + '.zh.md', `# Agent Note: 样例\n\nStatus: proposed\n\n[English](${basename(stem)}.md) | 中文\n\n## 问题\n\n隔离样例需要可重复的选择。\n\n## 提案\n\n使用本地样例文件。\n\n## 曾考虑的替代方案\n\n**外部服务：**演练必须独立运行，因此不采用。\n\n## 验收标准\n\n本地样例可以检查。\n\n## 风险\n\n样例不代表产品历史。\n`)
+}
+const archiveManifest = '.agents/notes/archived/manifest.json'
+let complete = false
+let baselineRevision = ''
+try {
+  mkdirSync(root)
+  for (const name of ['scripts', 'docs', '.agents', '.github', 'migration', 'node_modules']) cpSync(join(seed, name), join(root, name), { recursive: true })
+  for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vitest.config.ts', '.gitignore']) cpSync(join(seed, name), join(root, name))
+  run('initialize own Git database', 'git', ['init', '--quiet', '--initial-branch=main'])
+  run('set author', 'git', ['config', 'user.name', 'Notes acceptance'])
+  run('set email', 'git', ['config', 'user.email', 'notes@example.invalid'])
+  baselineRevision = commit('seed snapshot')
+  const origin = root
+  run('clone committed seed without empty directories', 'git', ['clone', '--quiet', '--no-local', origin, join(workspace, 'clone')])
+  root = join(workspace, 'clone')
+  cpSync(join(origin, 'node_modules'), join(root, 'node_modules'), { recursive: true })
+  run('set clone author', 'git', ['config', 'user.name', 'Notes acceptance'])
+  run('set clone email', 'git', ['config', 'user.email', 'notes@example.invalid'])
+  assert.ok(!existsSync(join(root, '.agents/notes/archived/feature')))
+  command('fresh clone aggregate', 'test:docs')
+  command('empty archive append is valid', 'verify-archived-agent-notes', ['--write'])
+  rmSync(join(root, archiveManifest))
+  const noManifest = commit('before archive adoption')
+  write(archiveManifest, '{"version":1,"files":{}}\n')
+  env.DSH_ARCHIVE_BASE_REF = noManifest
+  command('valid baseline without manifest', 'verify-archived-agent-notes')
+  commit('adopt empty archive')
+  env.DSH_ARCHIVE_BASE_REF = 'HEAD'
+  for (const ref of ['', '0'.repeat(40), 'missing-baseline']) {
+    env.DSH_ARCHIVE_BASE_REF = ref
+    command(`invalid baseline rejected ${JSON.stringify(ref)}`, 'verify-archived-agent-notes', [], 1, 'cannot read baseline')
+  }
+  env.DSH_ARCHIVE_BASE_REF = 'HEAD'
+  const proposed = '.agents/notes/proposed/process/2026-09-15-fixture'
+  const implemented = proposed.replace('/proposed/', '/implemented/')
+  const archived = proposed.replace('/proposed/', '/archived/')
+  proposal(proposed)
+  command('new proposal missing record rejected', 'verify-translation-pairing', [proposed + '.md'], 1)
+  command('confirm proposal', 'verify-translation-pairing', ['--write', proposed + '.md'])
+  command('proposal aggregate', 'test:docs')
+  mutate(proposed + '.md', () => {
+    write(proposed + '.md', read(proposed + '.md').replace('repeatable choice.', 'repeatable choice with review.'))
+    command('one-sided note drift rejected', 'verify-translation-pairing', [proposed + '.md'], 1)
+    command('recover confirmed note', 'gen-translation-brief', [proposed + '.md'], 0, 'repeatable choice.')
+  })
+  mutate(proposed + '.md', () => {
+    write(proposed + '.md', read(proposed + '.md').replace('Status: proposed', 'Status: implemented'))
+    command('status folder mismatch rejected', 'verify-agent-note-format', [], 1, 'status grammar')
+  })
+  mutate(proposed + '.md', () => {
+    write(proposed + '.md', read(proposed + '.md').replace('## Alternatives considered', '## Other'))
+    command('missing alternatives rejected', 'verify-agent-note-format', [], 1, 'Alternatives considered')
+  })
+  write('.agents/notes/proposed/unknown/2026-09-15-bad.md', '# Invalid\n')
+  command('unknown active class rejected', 'verify-agent-note-classification', [], 1, 'unknown class')
+  rmSync(join(root, '.agents/notes/proposed/unknown'), { recursive: true })
+  mutate(proposed + '.md', () => {
+    write(proposed + '.md', read(proposed + '.md') + '\n[Broken](missing.md)\n')
+    command('active note links scanned', 'test:docs', [], 1, 'missing.md')
+  })
+  mutate(proposed + '.md', () => {
+    write(proposed + '.md', read(proposed + '.md') + '\nHard wrapped\nparagraph.\n')
+    command('active note paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
+  })
+  move(proposed, archived)
+  command('proposal cannot be archived', 'verify-archived-agent-notes', ['--write'], 1, 'Status: implemented')
+  move(archived, proposed)
+  const rejected = '.agents/notes/rejected/process/2026-09-15-rejected'
+  const rejectionProposal = rejected.replace('/rejected/', '/proposed/')
+  proposal(rejectionProposal)
+  command('confirm second proposal', 'verify-translation-pairing', ['--write', rejectionProposal + '.md'])
+  move(rejectionProposal, rejected)
+  for (const suffix of ['.md', '.zh.md']) write(rejected + suffix, read(rejected + suffix).replace('Status: proposed', 'Status: rejected — duplicate fixture'))
+  command('confirm rejected proposal', 'verify-translation-pairing', ['--write', rejected + '.md'])
+  command('rejected proposal valid', 'verify-agent-note-format')
+  for (const suffix of suffixes) rmSync(join(root, rejected + suffix))
+  command('obsolete rejected triplet removed', 'test:docs')
+  move(proposed, implemented)
+  for (const suffix of ['.md', '.zh.md']) {
+    let body = read(implemented + suffix).replace('Status: proposed', 'Status: implemented')
+    body = body.replace('## Proposal', '## Decision').replace('## Acceptance criteria', '## Consequences').replace('## Risks', '## Testing')
+      .replace('## 提案', '## 决定').replace('## 验收标准', '## 后果').replace('## 风险', '## 测试')
+      .replace('Use a local fixture file.', 'The exercise uses a local fixture file.').replace('使用本地样例文件。', '演练使用本地样例文件。')
+    write(implemented + suffix, body)
+  }
+  command('confirm implemented decision', 'verify-translation-pairing', ['--write', implemented + '.md'])
+  command('implemented aggregate', 'test:docs')
+  commit('implemented fixture')
+  // This link becomes historical; only archive metadata changes after this point.
+  for (const suffix of ['.md', '.zh.md']) write(implemented + suffix, read(implemented + suffix) + '\n[Historical](historical-target.md)\n\nHistorical prose\nwith a hard wrap.\n')
+  const beforeArchive = new Map(['.md', '.zh.md'].map(suffix => [suffix, read(implemented + suffix)]))
+  move(implemented, archived)
+  for (const suffix of ['.md', '.zh.md']) {
+    write(archived + suffix, read(archived + suffix).replace('Status: implemented\n', 'Status: implemented\nArchived: 2026-09-15\n'))
+    assert.equal(read(archived + suffix).replace('Archived: 2026-09-15\n', ''), beforeArchive.get(suffix))
+  }
+  mechanicalRecord(archived)
+  command('unsealed archive rejected', 'verify-archived-agent-notes', [], 1, 'not sealed')
+  command('seal complete triplet', 'verify-archived-agent-notes', ['--write'])
+  command('frozen outgoing links and wrap skipped', 'test:docs')
+  const sealed = commit('sealed fixture')
+  const guide = 'scripts/notes/README.md'
+  mutate(guide, () => {
+    write(guide, read(guide) + '\n[History](../../' + archived + '.md)\n')
+    command('active link into archive resolves', 'verify-md-links')
+    write(guide, read(guide).replace(archived + '.md', archived + '.md#missing-anchor'))
+    command('invalid inbound archive anchor rejected', 'verify-md-links', [], 1, 'missing-anchor')
+  })
+  mutate(archived + '.md', () => {
+    write(archived + '.md', read(archived + '.md') + '\nChanged\n')
+    command('frozen body edit rejected', 'verify-archived-agent-notes', [], 1, 'sealed content hash changed')
+    command('write cannot repair changed seal', 'verify-archived-agent-notes', ['--write'], 1, 'sealed content hash changed')
+  })
+  const side = read(archived + '.zh.md')
+  rmSync(join(root, archived + '.zh.md'))
+  command('frozen deletion rejected', 'verify-archived-agent-notes', [], 1, 'sealed artifact is missing')
+  write(archived + '.zh.md', side)
+  move(archived, archived.replace('/process/', '/testing/'))
+  command('frozen move rejected', 'verify-archived-agent-notes', [], 1, 'sealed artifact is missing')
+  move(archived.replace('/process/', '/testing/'), archived)
+  write('.agents/notes/archived/unknown/file.md', '# Invalid\n')
+  command('nonempty unknown archive class rejected', 'verify-archived-agent-notes', [], 1, 'unknown Agent Note kind')
+  rmSync(join(root, '.agents/notes/archived/unknown'), { recursive: true })
+  const secondArchive = archived.replace('fixture', 'second')
+  for (const suffix of suffixes) write(secondArchive + suffix, read(archived + suffix).replaceAll('2026-09-15-fixture', '2026-09-15-second'))
+  mechanicalRecord(secondArchive)
+  command('append another archive', 'verify-archived-agent-notes', ['--write'])
+  const appended = JSON.parse(read(archiveManifest)) as { files: Record<string, string> }
+  const originalSeals = JSON.parse(run('read sealed manifest', 'git', ['show', `${sealed}:${archiveManifest}`])) as { files: Record<string, string> }
+  for (const [path, hash] of Object.entries(originalSeals.files)) assert.equal(appended.files[path], hash)
+  command('valid second seal', 'verify-archived-agent-notes')
+  const cleanManifest = read(archiveManifest)
+  const cleanBody = read(archived + '.md')
+  const cleanPair = read(archived + '.i18n.yaml')
+  write(archived + '.md', cleanBody.replace('The isolated fixture', 'The tampered fixture'))
+  mechanicalRecord(archived)
+  const forged = JSON.parse(cleanManifest) as { files: Record<string, string> }
+  for (const suffix of suffixes) forged.files['process/' + basename(archived) + suffix] = 'sha256:' + createHash('sha256').update(read(archived + suffix)).digest('hex')
+  write(archiveManifest, JSON.stringify(forged, null, 2) + '\n')
+  command('body plus manifest forgery rejected locally', 'verify-archived-agent-notes', [], 1, 'sealed manifest hash changed')
+  command('write rejects forged manifest', 'verify-archived-agent-notes', ['--write'], 1, 'sealed manifest hash changed')
+  commit('forged fixture for CI simulation')
+  env.DSH_ARCHIVE_BASE_REF = sealed
+  command('PR base catches committed forgery', 'verify-archived-agent-notes', [], 1, 'sealed manifest hash changed')
+  write('event-marker.txt', 'second commit in push\n')
+  commit('second push commit')
+  command('push-before catches multi-commit forgery', 'verify-archived-agent-notes', [], 1, 'sealed manifest hash changed')
+  write(archived + '.md', cleanBody)
+  write(archived + '.i18n.yaml', cleanPair)
+  write(archiveManifest, cleanManifest)
+  command('restored aggregate against trusted baseline', 'test:docs')
+  complete = true
+} finally {
+  mkdirSync(join(seed, '.artifacts'), { recursive: true })
+  writeFileSync(join(seed, '.artifacts/notes-acceptance.json'), JSON.stringify({ complete, baselineRevision, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'migration/files.json'))).digest('hex'), node: process.version, workspace, results }, null, 2) + '\n')
+  if (complete) rmSync(workspace, { recursive: true })
+  else console.error(`Failed Notes fixture retained: ${workspace}`)
+}

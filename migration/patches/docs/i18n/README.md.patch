@@ -54,13 +54,13 @@
 -- [cordis-api/inherited.md](../cordis-api/inherited.md) — generated without a reviewed Chinese counterpart, so both website locales project the English source.
 -- `docs/AGENTS.md`, `.agents/notes/**/AGENTS.md`, and their `CLAUDE.md` instruction symlinks — agent instructions, maintained in English only like the root `AGENTS.md`.
 +- (DSH module only) [cordis-api/inherited.md](../../migration/upstream/docs/cordis-api/inherited.md.txt) — generated without a reviewed Chinese counterpart, so both website locales project the English source.
-+- `docs/AGENTS.md` — the English documentation instruction file; the root instructions follow the host language. DSH Notes instruction exclusions are adopted only with Notes.
++- `docs/AGENTS.md` — the English documentation instruction file; the root instructions follow the host language. Notes instruction files .agents/notes/AGENTS.md and .agents/notes/implemented/AGENTS.md are also English-only.
  - `docs/i18n/terminology.md` and [style-samples.md](style-samples.md) — both are bilingual by construction.
  - [translation-prompt.md](translation-prompt.md) — the automated pipeline's prompt template; its body is machine-consumed verbatim, so a paired translation would change pipeline behavior.
 -- [review-ownership/README.md](../../.github/review-ownership/README.md) — repository-internal approval policy maintained in English only.
 -- `.agents/notes/archived/` — frozen historical triplets. [`verify-archived-agent-notes`](../../scripts/verify-archived-agent-notes.ts) validates their completeness and content seals; translation maintenance must never rewrite them.
 +- (DSH module only) [review-ownership/README.md](../../migration/upstream/.github/review-ownership/README.md.txt) — repository-internal approval policy maintained in English only.
-+- (DSH module only) `.agents/notes/archived/` — frozen historical triplets. [`verify-archived-agent-notes`](../../migration/upstream/scripts/verify-archived-agent-notes.ts.txt) validates their completeness and content seals; translation maintenance must never rewrite them.
++- `.agents/notes/archived/` — frozen historical triplets. [`verify-archived-agent-notes`](../../scripts/notes/verify-archived-agent-notes.ts) validates their completeness and content seals; translation maintenance must never rewrite them.
  
 -**Universal requirement**: every current or future document in scope must merge as a complete bilingual pair. [scripts/translation-pairing.manifest.json](../../scripts/translation-pairing.manifest.json) contains only explicit exclusions; there is no per-file rollout list, date cutoff, or README-specific policy class.
 +**Universal requirement**: every current or future document in scope must merge as a complete bilingual pair. [scripts/i18n/translation-pairing.manifest.json](../../scripts/i18n/translation-pairing.manifest.json) contains only explicit exclusions; there is no per-file rollout list, date cutoff, or README-specific policy class.

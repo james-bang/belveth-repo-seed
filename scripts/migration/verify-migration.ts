@@ -36,7 +36,7 @@ export function verifyMigration(root: string): string[] {
     if (!file.change) violations.push(`${file.target}: missing change record`)
   }
   for (const reference of manifest.references) check(reference.path, reference.hash)
-  for (const file of uniqueRepoFiles(root, ['scripts/**/*.ts', '.agents/skills/**/*.md', '.agents/skills/*/agents/*.yaml', 'docs/i18n/*.md', 'docs/i18n/*.yaml'])) {
+  for (const file of uniqueRepoFiles(root, ['scripts/**/*.ts', '.agents/skills/**/*.md', '.agents/skills/*/agents/*.yaml', 'docs/i18n/*.md', 'docs/i18n/*.yaml', '.agents/notes/AGENTS.md', '.agents/notes/README*', '.agents/notes/*/AGENTS.md'])) {
     const relative = file.abs.slice(resolve(root).length + 1)
     if (!recorded.has(relative)) violations.push(`${relative}: migration-owned file is absent from the ledger`)
   }

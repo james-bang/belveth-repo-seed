@@ -1,0 +1,11 @@
+--- source/scripts/agent-note-tree.ts
++++ seed/scripts/notes/agent-note-tree.ts
+@@ -6,7 +6,7 @@
+ import { globSync, readdirSync } from 'node:fs'
+ import { resolve, sep } from 'node:path'
+ 
+-export const agentNoteRoot = resolve(import.meta.dirname, '../.agents/notes')
++export const agentNoteRoot = resolve(import.meta.dirname, '../../.agents/notes')
+ 
+ /** The closed set of active Agent Note lifecycles (top-level folders under .agents/notes/). */
+ const AGENT_NOTE_LIFECYCLES = ['proposed', 'implemented', 'rejected'] as const

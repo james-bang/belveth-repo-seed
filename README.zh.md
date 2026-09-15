@@ -8,7 +8,7 @@ description: "使用和维护仓库的文档规则、写作 skills 与双语检�
 
 ## 摘要
 
-为 AI agent 协作提供基础，沉淀共同实践与长期项目知识。第一批提供仓库入口规则、共享文档方法和中英双语维护。你可以在本仓库内检查文档、确认已审查的译文，并恢复最后确认的正文。Notes 生命周期、网站、自动配对合并和提示词渲染不在本批范围内。
+为 AI agent 协作提供基础，沉淀共同实践与长期项目知识。第一批提供仓库入口规则、共享文档方法和中英双语维护。你可以在本仓库内检查文档、确认已审查的译文，并恢复最后确认的正文。Agent Notes 保存提案与决定，并提供冻结归档。网站、自动配对合并和提示词渲染不在活动范围内。
 
 ## 目录
 
@@ -55,12 +55,14 @@ pnpm run test:docs
 
 | 命令 | 范围 |
 |---|---|
-| `pnpm run test:docs` | 链接、段落格式、配置的预算、适用的 skill 调用元数据、双语配对和迁移来源追溯 |
+| `pnpm run test:docs` | 链接、段落格式、配置的预算、适用的 skill 调用元数据、双语配对、迁移来源追溯及 Notes 分类、格式和归档 |
 | `pnpm run lint` | 对所有迁入及新增 TypeScript 工具进行类型检查，无需 DSH 产品构建 |
 | `pnpm run test:tools` | 保留的上游解析、文件发现、链接、元数据与配对测试 |
 | `pnpm run test:acceptance` | 隔离 Git 仓库中的完整流程与负例；结果写入 `.artifacts/acceptance.json` |
 
-Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`scripts/**/*.md`、`.agents/skills/**/*.md` 和 `migration/*.md`。配对检查覆盖普通文档和 README；[清单](scripts/i18n/translation-pairing.manifest.json)按精确路径列出例外，包括两份已验收的中文设计记录。预算只检查配置中的文件。调用元数据检查只覆盖具有 `agents/openai.yaml` 的 skills，不能验证所有 skill 的语义。
+Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`scripts/**/*.md`、`.agents/skills/**/*.md`、活动的 `.agents/notes/**/*.md` 和 `migration/*.md`。配对检查覆盖普通文档和 README；[清单](scripts/i18n/translation-pairing.manifest.json)按精确路径列出例外，包括已验收的中文设计记录。预算只检查配置中的文件。调用元数据检查只覆盖具有 `agents/openai.yaml` 的 skills，不能验证所有 skill 的语义。
+
+修改非琐碎行为或决定前阅读 [Agent Note 规则](.agents/notes/README.zh.md)。`pnpm run test:acceptance:notes` 在独立 Git 仓库中验证 Notes 生命周期与冻结归档。
 
 脚本入口、领域职责与维护方式见[脚本总览](scripts/README.zh.md)。
 

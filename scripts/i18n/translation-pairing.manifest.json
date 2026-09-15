@@ -5,6 +5,9 @@
     "docs/i18n/terminology.md",
     "docs/i18n/translation-prompt.md",
     "docs/designs/2026_09_11-01-belveth-repo-seed-设计与移植打磨指南.md",
-    "docs/designs/2026_09_15-01-第一批迁移内容与验收设计.md"
+    "docs/designs/2026_09_15-01-第一批迁移内容与验收设计.md",
+    "docs/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md",
+    ".agents/notes/AGENTS.md",
+    ".agents/notes/implemented/AGENTS.md"
   ]
 }

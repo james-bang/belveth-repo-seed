@@ -1,0 +1,19 @@
+--- source/.agents/skills/dsh-archive-agent-notes/SKILL.md
++++ seed/.agents/skills/dsh-archive-agent-notes/SKILL.md
+@@ -6,6 +6,8 @@
+ # Archive DeepSeek Harness Agent Notes
+ 
+ Reduce the active decision corpus without erasing history that can still guide work. Judge every note semantically; word count and age are discovery aids, never archive criteria.
++
++Seed scope: apply this complete Notes method to seed records. DSH examples below calibrate judgment; they are not seed history. Product catalogs and additional DSH checks apply only to adopted modules. Use the active seed commands; source snapshots are reference evidence.
+ 
+ ## Read the contracts
+ 
+@@ -63,6 +65,6 @@
+ 
+ ## Validate and report
+ 
+-Run the archive verifier's focused test, `pnpm run verify-archived-agent-notes`, `pnpm run doc-sync`, `pnpm run lint`, and `git diff --check`; select any additional evidence through [dsh-pre-push-checks](../dsh-pre-push-checks/SKILL.md).
++Run the archive verifier's focused test, `pnpm run verify-archived-agent-notes`, `pnpm run test:docs`, `pnpm run lint`, and `git diff --check`; use `pnpm run test:tools` and `pnpm run test:acceptance:notes` for tool and lifecycle evidence; the original [dsh-pre-push-checks](../../../migration/upstream/.agents/skills/dsh-pre-push-checks/SKILL.md.txt) remains reference material.
+ 
+ Report active implemented notes kept, implemented notes archived, rejected notes kept/deleted, proposed notes rejected if any, and every genuinely borderline case with its word count and chosen outcome. Do not claim archived outbound links are valid: the archive verifier intentionally never checks them.

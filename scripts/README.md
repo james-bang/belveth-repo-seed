@@ -26,6 +26,7 @@ Find documentation checks, bilingual maintenance commands, and the tools used to
 | [i18n](i18n/README.md) | Check bilingual pairs, record reviewed text, and recover confirmation baselines |
 | [Skills](skills/README.md) | Check cross-product skill invocation policies |
 | [Migration](migration/README.md) | Verify provenance and run an isolated acceptance workflow |
+| [Notes](notes/README.md) | Check record lifecycles, structure, and frozen archives |
 | [Shared](shared/README.md) | Maintain internal parsing, file discovery, and fixture cleanup |
 
 <a id="environment"></a>

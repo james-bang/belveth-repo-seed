@@ -1,6 +1,6 @@
 --- source/seed-before/AGENTS.md
 +++ seed/AGENTS.md
-@@ -1,3 +1,14 @@
+@@ -1,3 +1,15 @@
  # 迁移参考
  
 -借鉴项目为 `deepseek-harness`，本地路径：`/data/repos/deepseek-harness`。
@@ -13,6 +13,7 @@
 +- 文档组织与事实核对：[dsh-doc](.agents/skills/dsh-doc/SKILL.md)。
 +- 文字完整性与审查：[dsh-prose-standard](.agents/skills/dsh-prose-standard/SKILL.md)。
 +- 会话残留清理：[dsh-trim-cot-leakage](.agents/skills/dsh-trim-cot-leakage/SKILL.md)。
++- 非琐碎改动在同一变更中新增或更新相关 [Agent Note](.agents/notes/README.md)，按 [Notes 入口](.agents/notes/AGENTS.md)检查替代关系；归档记录永久冻结。
 +- 日常双语更新按 [i18n 规则](docs/i18n/README.md) 执行；扩展翻译 skill 仅在用户显式调用时使用。
 +- 修改迁移材料时维护 [差异清单](migration/changes.md)；本批必需能力缺失时不得宣称完成。来源快照只作证据，不是 seed 的活动规则或项目事实。
-+- 文档改动运行 `pnpm run test:docs`；工具改动还运行 `pnpm run lint` 和 `pnpm run test:tools`。第一批外层验收使用 `pnpm run test:acceptance`。
++- 文档改动运行 `pnpm run test:docs`；工具改动还运行 `pnpm run lint` 和 `pnpm run test:tools`。第一批外层验收使用 `pnpm run test:acceptance`，Notes 生命周期验收使用 `pnpm run test:acceptance:notes`。

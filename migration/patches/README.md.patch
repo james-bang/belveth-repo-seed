@@ -1,6 +1,6 @@
 --- /dev/null
 +++ seed/README.md
-@@ -0,0 +1,77 @@
+@@ -0,0 +1,79 @@
 +---
 +description: "Use and maintain the repository's documentation rules, writing skills, and bilingual checks."
 +---
@@ -11,7 +11,7 @@
 +
 +## Summary
 +
-+A foundation for AI agent collaboration, with shared practices and lasting project knowledge. Batch one provides repository entry rules, shared documentation methods, and English–Chinese maintenance. You can check documents, confirm reviewed translations, and recover their last-confirmed text inside this repository. Notes lifecycle, websites, automatic pairing merges, and prompt rendering are outside this batch.
++A foundation for AI agent collaboration, with shared practices and lasting project knowledge. Batch one provides repository entry rules, shared documentation methods, and English–Chinese maintenance. You can check documents, confirm reviewed translations, and recover their last-confirmed text inside this repository. Agent Notes preserve proposals and decisions with frozen archives. Websites, automatic pairing merges, and prompt rendering are outside the active scope.
 +
 +## Table of Contents
 +
@@ -58,12 +58,14 @@
 +
 +| Command | Scope |
 +|---|---|
-+| `pnpm run test:docs` | Links, paragraph formatting, configured budgets, applicable skill invocation metadata, bilingual pairing, and migration provenance |
++| `pnpm run test:docs` | Links, paragraph formatting, configured budgets, applicable skill invocation metadata, bilingual pairing, migration provenance, and Notes classification, format, and archives |
 +| `pnpm run lint` | Type-check all migrated and added TypeScript tools without a DSH product build |
 +| `pnpm run test:tools` | Preserved upstream parser, discovery, link, metadata, and pairing tests |
 +| `pnpm run test:acceptance` | Isolated Git-repository workflow and negative cases; results under `.artifacts/acceptance.json` |
 +
-+Markdown link and paragraph checks cover root entries, `docs/**/*.md`, `scripts/**/*.md`, `.agents/skills/**/*.md`, and `migration/*.md`. Pairing covers ordinary documentation and READMEs; [the manifest](scripts/i18n/translation-pairing.manifest.json) names exact exceptions, including the two accepted Chinese design records. Budgets cover only configured files. Invocation metadata checks only skills with `agents/openai.yaml`; they do not validate every skill's semantics.
++Markdown link and paragraph checks cover root entries, `docs/**/*.md`, `scripts/**/*.md`, `.agents/skills/**/*.md`, active `.agents/notes/**/*.md`, and `migration/*.md`. Pairing covers ordinary documentation and READMEs; [the manifest](scripts/i18n/translation-pairing.manifest.json) names exact exceptions, including the accepted Chinese design records. Budgets cover only configured files. Invocation metadata checks only skills with `agents/openai.yaml`; they do not validate every skill's semantics.
++
++Read the [Agent Note rules](.agents/notes/README.md) before changing non-trivial behavior or decisions. `pnpm run test:acceptance:notes` verifies Notes lifecycle and frozen archives in an independent Git repository.
 +
 +See the [script overview](scripts/README.md) for command entry points, domain responsibilities, and maintenance guidance.
 +

@@ -2,13 +2,13 @@
 
 This file defines document structure, Markdown tiers, writing rules, and `verify-doc-budgets` ceilings. Use [dsh-doc](../.agents/skills/dsh-doc/SKILL.md) for placement and validation, and [dsh-prose-standard](../.agents/skills/dsh-prose-standard/SKILL.md) for required coverage and editorial judgment; the [doc-tiers Agent Note](../migration/upstream/.agents/notes/implemented/process/2026-07-04-doc-tiers-and-budgets.md.txt) owns rationale.
 
-## Batch-one applicability
+## Seed applicability
 
-The active modules are the repository entry, shared documentation, and bilingual maintenance. DSH package, generated-reference, Notes, postmortem, website, and product rules below apply only when that capability is adopted; their linked originals are provenance, not seed project facts. Use `pnpm run test:docs` for the six active checks and `pnpm run lint` plus `pnpm run test:tools` for tool validation. The accepted Chinese design records and migration evidence preserve decisions, alternatives, chronology, and verification details; current-state-only rules must not erase that evidence. Design records use their accepted format rather than the tutorial/reference page skeleton.
+The active modules are the repository entry, shared documentation, bilingual maintenance, and Agent Notes. DSH package, generated-reference, postmortem, website, and product rules below apply only when that capability is adopted; their linked originals are provenance, not seed project facts. Use `pnpm run test:docs` for the active checks and `pnpm run lint` plus `pnpm run test:tools` for tool validation. The accepted Chinese design records and migration evidence preserve decisions, alternatives, chronology, and verification details; current-state-only rules must not erase that evidence. Design records use their accepted format rather than the tutorial/reference page skeleton.
 
 ## Document structure
 
-These rules apply to human-facing documentation; [Agent Notes](../migration/upstream/.agents/notes/README.md.txt) remain outside their scope. A [postmortem](../migration/upstream/docs/postmortem/README.md.txt) is an incident-scoped reference; chronology records evidence, not a teaching sequence. A document's subject and tree position fix its scope: describe its own subject at appropriate detail and direct children only by purpose, responsibility, and high-level behavior; link to the owning descendant for lower-level detail. Document type does not widen that scope. A reference may be exhaustive only about its own subject. Testing mechanisms, fixtures, and harnesses belong at the lowest owning level; higher documents link there.
+These rules apply to human-facing documentation; [Agent Notes](../.agents/notes/README.md) remain outside their scope. A [postmortem](../migration/upstream/docs/postmortem/README.md.txt) is an incident-scoped reference; chronology records evidence, not a teaching sequence. A document's subject and tree position fix its scope: describe its own subject at appropriate detail and direct children only by purpose, responsibility, and high-level behavior; link to the owning descendant for lower-level detail. Document type does not widen that scope. A reference may be exhaustive only about its own subject. Testing mechanisms, fixtures, and harnesses belong at the lowest owning level; higher documents link there.
 
 Classify every in-scope document as a tutorial or reference. Tutorials follow an ordered path to an outcome and introduce only what each step needs. References define a lookup scope and current behavior without a teaching sequence. Separate substantial tutorial and reference content; label a section when either part is small.
 
@@ -29,14 +29,14 @@ Each fact has one home: the tier whose job it is; elsewhere, link there.
 | Package README | The per-package contract: config, semantics, limitations, extension points, and [Model Experience](../migration/upstream/docs/cookbook/adding-a-package.md.txt) | JSDoc restatement, generated-catalog restatement (event/tool tables), other packages' concerns |
 | Skills (`.agents/skills/`) | Reusable workflows and specialized decision standards | Product and runtime contracts (→ docs or source) |
 
-DSH architecture, subsystem, Notes, product-guide, contributor-guide, and generated-reference tiers are deferred. Their complete responsibilities and boundaries remain in the [original taxonomy](../migration/upstream/docs/AGENTS.md.txt); adopt them with their owning modules.
+DSH architecture, subsystem, product-guide, contributor-guide, and generated-reference tiers are deferred. Their complete responsibilities and boundaries remain in the [original taxonomy](../migration/upstream/docs/AGENTS.md.txt); adopt them with their owning modules.
 
 Placement: bugs → postmortems; rationale → Agent Notes; procedures → cookbooks; type definitions → subsystems; package contracts → READMEs; standing orders → root `AGENTS.md` with a rationale link.
 
 ## Writing rules
 
 - **Document current state, not change history.** Name live mechanisms, not PRs, commits, stack positions, or "previously/now/no longer". Keep history in commits, PRs, Agent Notes, or postmortems. General Session-format prose links [version/status authority](../migration/upstream/docs/session-format-status.md.txt); retain numbers for version-specific contracts, examples, or evidence.
-- **When the Notes module is adopted, every non-trivial change includes at least one Agent Note in the same PR.** Update the owning note or add one; only mechanical/local edits are exempt ([scope](../migration/upstream/.agents/notes/README.md.txt)).
+- **Every non-trivial change includes at least one Agent Note in the same PR.** Update the owning note or add one; only mechanical/local edits are exempt ([scope](../.agents/notes/README.md)).
 - **One physical line per paragraph** (`verify-md-wrap`): use editor soft-wrap. Code blocks, tables, and list structure keep their formatting; code comments stay under the linter's column limit.
 - **When DSH code-documentation tooling is adopted, fenced `ts` blocks must compile** (`doc-typecheck`); a pasted type declaration and its original JSDoc use ` ```ts type-equiv `, while a body-stripped public class declaration uses ` ```ts public-api `; register either in the manifest so neither can drift ([mechanics](../migration/upstream/docs/development.md.txt)).
 - **When Subsystems is adopted, the owning [subsystems page](../migration/upstream/docs/subsystems/README.md.txt) updates in the same change** that reshapes a documented type. `verify-type-equiv` catches drifted pastes, not never-documented new types; a type is documented on its declaring package group's page ([page scoping](../migration/upstream/.agents/notes/implemented/process/2026-08-03-package-anchored-subsystem-pages.md.txt)).
@@ -68,7 +68,7 @@ Hunt these in any doc; [dsh-doc](../.agents/skills/dsh-doc/SKILL.md) runs this l
 - Rationale repeated beside sibling methods instead of once at the owning capability or helper.
 - Paragraph walls: one paragraph carrying several rules and parenthetical asides. Split it or demote the detail to its home.
 - Emphasis inflation: bold, CAPS, or "critically" everywhere means nothing stands out. Reserve emphasis for the clause that changes behavior.
-- Spec-speak in `implemented/` Agent Notes: "should", migration plans, acceptance checklists. An implemented Agent Note describes what is, per the [implemented-note instructions](../migration/upstream/.agents/notes/implemented/AGENTS.md.txt).
+- Spec-speak in `implemented/` Agent Notes: "should", migration plans, acceptance checklists. An implemented Agent Note describes what is, per the [implemented-note instructions](../.agents/notes/implemented/AGENTS.md).
 
 ## Cross-reference with machine-checkable links, never free prose
 

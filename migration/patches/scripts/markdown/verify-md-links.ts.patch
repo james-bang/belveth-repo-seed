@@ -1,6 +1,6 @@
 --- source/scripts/verify-md-links.ts
 +++ seed/scripts/markdown/verify-md-links.ts
-@@ -10,22 +10,20 @@
+@@ -10,22 +10,21 @@
  import { existsSync, readFileSync } from 'node:fs'
  import { dirname, relative, resolve } from 'node:path'
  import type { Nodes } from 'mdast'
@@ -17,15 +17,17 @@
  const PATTERNS = [
    'README.md',
    'README.zh.md',
--  '.agents/notes/**/*.md',
 +  'AGENTS.md',
-   'docs/**/*.md',
++  'docs/**/*.md',
++  'scripts/**/*.md',
++  '.agents/skills/**/*.md',
+   '.agents/notes/**/*.md',
+-  'docs/**/*.md',
 -  'packages/*/*.md',
 -  'packages/*/*/*.md',
 -  'AGENTS.md',
 -  'packages/AGENTS.md',
-+  'scripts/**/*.md',
-   '.agents/skills/**/*.md',
+-  '.agents/skills/**/*.md',
 +  'migration/*.md',
  ]
  

@@ -52,11 +52,11 @@
 **排除**（永不配对，门禁拒绝为它们建 `.zh.md` 或 `.i18n.yaml`）：
 
 - （仅 DSH 对应模块）[cordis-api/inherited.md](../../migration/upstream/docs/cordis-api/inherited.md.txt)：该生成文档没有经评审的中文对侧，因此网站的两个 locale 都投影英文源文件。
-- `docs/AGENTS.md`：英文文档指令文件；根指令遵循宿主语言。DSH 的 Notes 指令排除项仅在接入 Notes 时采用。
+- `docs/AGENTS.md`：英文文档指令文件；根指令遵循宿主语言。Notes 指令文件 .agents/notes/AGENTS.md 与 .agents/notes/implemented/AGENTS.md 同样仅用英文。
 - `docs/i18n/terminology.md` 与 [style-samples.md](style-samples.md)：二者本身即为中英对照文档。
 - [translation-prompt.md](translation-prompt.md)：自动翻译流水线的提示词模板；正文逐字进入模型请求，配对翻译会改变流水线行为。
 - （仅 DSH 对应模块）[review-ownership/README.md](../../migration/upstream/.github/review-ownership/README.md.txt)：仓库内部审批策略，只以英文维护。
-- （仅 DSH 对应模块）`.agents/notes/archived/`：冻结的历史三文件配对。[`verify-archived-agent-notes`](../../migration/upstream/scripts/verify-archived-agent-notes.ts.txt) 校验其完整性和内容封存记录；翻译维护绝不能重写这些文件。
+- `.agents/notes/archived/`：冻结的历史三文件配对。[`verify-archived-agent-notes`](../../scripts/notes/verify-archived-agent-notes.ts) 校验其完整性和内容封存记录；翻译维护绝不能重写这些文件。
 
 **统一要求**：当前及今后纳入范围的每篇文档，合并时都必须构成完整的双语配对。[scripts/i18n/translation-pairing.manifest.json](../../scripts/i18n/translation-pairing.manifest.json) 只包含显式排除项；不存在逐文件推进清单、日期分界或 README 专用政策类别。
 
