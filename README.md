@@ -60,9 +60,9 @@ Each command has a distinct responsibility. A local file or a green check does n
 | `pnpm run test:tools` | Preserved upstream parser, discovery, link, metadata, and pairing tests |
 | `pnpm run test:acceptance` | Isolated Git-repository workflow and negative cases; results under `.artifacts/acceptance.json` |
 
-Markdown link and paragraph checks cover root entries, `docs/**/*.md`, `.agents/skills/**/*.md`, and `migration/*.md`. Pairing covers ordinary documentation and READMEs; [the manifest](scripts/i18n/translation-pairing.manifest.json) names exact exceptions, including the two accepted Chinese design records. Budgets cover only configured files. Invocation metadata checks only skills with `agents/openai.yaml`; they do not validate every skill's semantics.
+Markdown link and paragraph checks cover root entries, `docs/**/*.md`, `scripts/**/*.md`, `.agents/skills/**/*.md`, and `migration/*.md`. Pairing covers ordinary documentation and READMEs; [the manifest](scripts/i18n/translation-pairing.manifest.json) names exact exceptions, including the two accepted Chinese design records. Budgets cover only configured files. Invocation metadata checks only skills with `agents/openai.yaml`; they do not validate every skill's semantics.
 
-Scripts are grouped by responsibility: `scripts/markdown/` for general Markdown checks, `scripts/i18n/` for bilingual maintenance, `scripts/skills/` for invocation metadata, `scripts/migration/` for provenance and acceptance, and `scripts/shared/` for parsing, discovery, and test helpers. Tests and configuration stay beside their owning tools; public pnpm command names remain stable.
+See the [script overview](scripts/README.md) for command entry points, domain responsibilities, and maintenance guidance.
 
 <a id="source-and-limits"></a>
 

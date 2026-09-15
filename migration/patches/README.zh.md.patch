@@ -63,9 +63,9 @@
 +| `pnpm run test:tools` | 保留的上游解析、文件发现、链接、元数据与配对测试 |
 +| `pnpm run test:acceptance` | 隔离 Git 仓库中的完整流程与负例；结果写入 `.artifacts/acceptance.json` |
 +
-+Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`.agents/skills/**/*.md` 和 `migration/*.md`。配对检查覆盖普通文档和 README；[清单](scripts/i18n/translation-pairing.manifest.json)按精确路径列出例外，包括两份已验收的中文设计记录。预算只检查配置中的文件。调用元数据检查只覆盖具有 `agents/openai.yaml` 的 skills，不能验证所有 skill 的语义。
++Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`scripts/**/*.md`、`.agents/skills/**/*.md` 和 `migration/*.md`。配对检查覆盖普通文档和 README；[清单](scripts/i18n/translation-pairing.manifest.json)按精确路径列出例外，包括两份已验收的中文设计记录。预算只检查配置中的文件。调用元数据检查只覆盖具有 `agents/openai.yaml` 的 skills，不能验证所有 skill 的语义。
 +
-+脚本按职责分组：`scripts/markdown/` 负责通用 Markdown 检查，`scripts/i18n/` 负责双语维护，`scripts/skills/` 负责调用元数据，`scripts/migration/` 负责追溯与验收，`scripts/shared/` 提供解析、文件发现和测试辅助。测试与配置随所属工具放置，公开 pnpm 命令名称保持稳定。
++脚本入口、领域职责与维护方式见[脚本总览](scripts/README.zh.md)。
 +
 +<a id="source-and-limits"></a>
 +

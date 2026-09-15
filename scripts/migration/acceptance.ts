@@ -82,6 +82,14 @@ try {
     write('docs/acceptance/workflow.md', en3 + '\nA paragraph split\nacross physical lines.\n')
     pnpm('hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
+  mutate('scripts/shared/README.md', () => {
+    write('scripts/shared/README.md', original('scripts/shared/README.md') + '\n[Broken](missing-script-doc.md)\n')
+    pnpm('nested script README broken link rejected by aggregate', 'test:docs', [], 1, 'missing-script-doc.md')
+  })
+  mutate('scripts/shared/README.md', () => {
+    write('scripts/shared/README.md', original('scripts/shared/README.md') + '\nA script paragraph split\nacross physical lines.\n')
+    pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
+  })
   mutate('docs/acceptance/workflow.zh.md', () => {
     write('docs/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')
     pnpm('structural mismatch rejected', 'verify-translation-pairing', ['docs/acceptance/workflow.md'], 1, 'workflow')

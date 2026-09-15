@@ -1,0 +1,62 @@
+--- /dev/null
++++ seed/scripts/README.zh.md
+@@ -0,0 +1,59 @@
++---
++description: "按任务查找文档检查、双语维护命令，以及验证 seed 改动的工具。"
++---
++
++# 仓库脚本
++
++[English](README.md) | 中文
++
++## 摘要
++
++按任务查找文档检查、双语维护命令，以及验证 seed 改动的工具。
++
++## 目录
++
++- [选择模块](#modules)
++- [环境与依赖](#environment)
++- [验证改动](#validation)
++
++<a id="modules"></a>
++
++## 选择模块
++
++| 模块 | 用途 |
++|---|---|
++| [Markdown](markdown/README.zh.md) | 检查链接、段落格式和配置的文档预算 |
++| [i18n](i18n/README.zh.md) | 检查双语配对、记录已审查正文和恢复确认基线 |
++| [Skills](skills/README.zh.md) | 检查跨产品 skill 调用策略 |
++| [Migration](migration/README.zh.md) | 校验来源追溯并执行隔离验收流程 |
++| [Shared](shared/README.zh.md) | 维护内部解析、文件发现和测试样例清理能力 |
++
++<a id="environment"></a>
++
++## 环境与依赖
++
++先完成[仓库安装](../README.zh.md#start)，再从仓库根目录运行命令。[package.json](../package.json)维护命令定义和依赖版本范围，[锁文件](../pnpm-lock.yaml)固定实际安装版本。
++
++日常检查使用 Node.js、pnpm 和 tsx；Markdown/GFM 库解析文档结构，js-yaml 解析 skill 元数据。TypeScript、类型声明和 Vitest 用于开发与测试。这些包全部声明为 devDependencies，其中也包含日常检查需要的依赖。阅读文档无需安装它们。
++
++<a id="validation"></a>
++
++## 验证改动
++
++修改工具或其说明后，运行以下命令：
++
++```sh
++pnpm run test:docs
++pnpm run lint
++pnpm run test:tools
++```
++
++第一个命令检查文档与来源追溯，第二个检查 TypeScript 类型，第三个运行工具测试。模块页面介绍针对性的检查。[迁移模块](migration/README.zh.md)维护独立的隔离验收流程。
++
++测试与配置放在所属工具旁边，可复用的内部辅助能力放在 shared；shared 没有公开 CLI。修改 README 时同步两种语言及确认记录。[迁移清单](../migration/files.json)追踪的文件发生变化时，还需审查并更新哈希与补丁；[适配记录](../migration/changes.md)说明原要求、理由和验证方式。
++
++<a id="dev-note"></a>
++
++## 开发备注
++
++无。

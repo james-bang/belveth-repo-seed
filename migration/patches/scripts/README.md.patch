@@ -1,0 +1,62 @@
+--- /dev/null
++++ seed/scripts/README.md
+@@ -0,0 +1,59 @@
++---
++description: "Find documentation checks, bilingual maintenance commands, and the tools used to validate changes to this seed."
++---
++
++# Repository scripts
++
++English | [中文](README.zh.md)
++
++## Summary
++
++Find documentation checks, bilingual maintenance commands, and the tools used to validate changes to this seed.
++
++## Table of Contents
++
++- [Choose a module](#modules)
++- [Environment and dependencies](#environment)
++- [Validate a change](#validation)
++
++<a id="modules"></a>
++
++## Choose a module
++
++| Module | Use it to |
++|---|---|
++| [Markdown](markdown/README.md) | Check links, paragraph layout, and configured document budgets |
++| [i18n](i18n/README.md) | Check bilingual pairs, record reviewed text, and recover confirmation baselines |
++| [Skills](skills/README.md) | Check cross-product skill invocation policies |
++| [Migration](migration/README.md) | Verify provenance and run an isolated acceptance workflow |
++| [Shared](shared/README.md) | Maintain internal parsing, file discovery, and fixture cleanup |
++
++<a id="environment"></a>
++
++## Environment and dependencies
++
++Follow the [repository setup](../README.md#start), then run commands from the repository root. [package.json](../package.json) owns command definitions and dependency versions; [the lockfile](../pnpm-lock.yaml) fixes the installed resolution.
++
++Daily checks use Node.js, pnpm, and tsx; Markdown/GFM libraries parse document structure, and js-yaml parses skill metadata. TypeScript, type declarations, and Vitest support development and tests. All are declared as devDependencies, including packages needed to run daily checks. Reading the documentation does not require installing them.
++
++<a id="validation"></a>
++
++## Validate a change
++
++Run the following commands after changing tools or their documentation:
++
++```sh
++pnpm run test:docs
++pnpm run lint
++pnpm run test:tools
++```
++
++The first command checks documentation and provenance, the second checks TypeScript types, and the third runs tool tests. Module pages describe focused checks. The [migration module](migration/README.md) owns the separate isolated acceptance workflow.
++
++Keep tests and configuration beside their owning tool. Put reusable internal helpers in shared; it has no public CLI. Update both languages and their confirmation record when editing a README. Changes to files tracked by the [migration ledger](../migration/files.json) also require reviewed hashes and patches; [adaptation records](../migration/changes.md) explain the requirement, reason, and verification.
++
++<a id="dev-note"></a>
++
++## Dev Note
++
++None.

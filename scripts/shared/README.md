@@ -1,0 +1,42 @@
+---
+description: "Reuse Markdown parsing, repository file discovery, and safe fixture cleanup when maintaining scripts."
+---
+
+# Shared internal helpers
+
+English | [中文](README.zh.md)
+
+## Summary
+
+Reuse Markdown parsing, repository file discovery, and safe fixture cleanup when maintaining scripts.
+
+## Table of Contents
+
+- [Responsibilities and consumers](#modules)
+- [Validation and changes](#validation)
+
+<a id="modules"></a>
+
+## Responsibilities and consumers
+
+| Source | Responsibility and consumers |
+|---|---|
+| [markdown.ts](markdown.ts) | GFM parsing and traversal, destinations, headings, fences, and prose ranges for Markdown checks and i18n tools |
+| [repo-files.ts](repo-files.ts) | Repository-relative discovery, exclusions, and symlink deduplication for Markdown and migration checks |
+| [test-fixture-cleanup.ts](test-fixture-cleanup.ts) | Remove fixture links before directory cleanup so tests do not traverse linked external contents |
+
+These are internal TypeScript modules with no standalone command. Callers supply source text or repository paths and consume parsed structures or discovered files; imports do not run the public checks. Keep domain-specific pairing, invocation-policy, and provenance logic in its owning module.
+
+<a id="validation"></a>
+
+## Validation and changes
+
+[repo-files.spec.ts](repo-files.spec.ts) exercises discovery and fixture cleanup. Markdown and i18n tests exercise the parser through their consumers. Run `pnpm run lint` and `pnpm run test:tools` after changing shared behavior, then `pnpm run test:docs` to check current repository documents and provenance.
+
+Inspect callers before changing shared behavior: parser changes can affect both link checks and bilingual structural comparisons. Source contracts and tests own API details; this page provides the module map rather than a second API catalog.
+
+<a id="dev-note"></a>
+
+## Dev Note
+
+None.

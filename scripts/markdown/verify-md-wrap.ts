@@ -20,6 +20,7 @@ const PATTERNS = [
   'README.zh.md',
   'AGENTS.md',
   'docs/**/*.md',
+  'scripts/**/*.md',
   '.agents/skills/**/*.md',
   'migration/*.md',
 ]
