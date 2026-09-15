@@ -1,0 +1,11 @@
+--- source/scripts/translation-pairing.ts
++++ seed/scripts/i18n/translation-pairing.ts
+@@ -123,7 +123,7 @@
+   ].join('\n')
+ }
+ 
+-/** Validated fields of `scripts/translation-pairing.manifest.json`. */
++/** Validated fields of `scripts/i18n/translation-pairing.manifest.json`. */
+ export interface TranslationPairingManifest {
+   /** Source documents exempt from pairing because they are generated, instructional, or bilingual by construction. */
+   excluded: string[]

@@ -1,0 +1,9 @@
+--- source/.agents/skills/dsh-doc/references/style.md
++++ seed/.agents/skills/dsh-doc/references/style.md
+@@ -1,4 +1,6 @@
+ # Page style
++
++Seed applicability: shared writing, evidence, links, and bilingual rules apply in batch one. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
+ 
+ ## Summary
+ 

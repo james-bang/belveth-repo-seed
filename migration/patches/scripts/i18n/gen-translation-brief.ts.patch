@@ -1,0 +1,22 @@
+--- source/scripts/gen-translation-brief.ts
++++ seed/scripts/i18n/gen-translation-brief.ts
+@@ -7,7 +7,7 @@
+  * the narrowest safe granularity — code-fence-only splice, changed
+  * Markdown units, heading sections, whole document — and `--apply` writes
+  * the computed counterpart for pairs whose change is code-fence-only.
+- * The briefing rules live in `scripts/translation-brief.ts`; the
++ * The briefing rules live in `scripts/i18n/translation-brief.ts`; the
+  * consuming workflow is `.agents/skills/dsh-translate-docs/SKILL.md`.
+  */
+ 
+@@ -41,8 +41,8 @@
+   type MarkdownSpan,
+ } from './translation-brief.ts'
+ 
+-const root = resolve(import.meta.dirname, '..')
+-const manifest = parseTranslationPairingManifest(readFileSync(join(root, 'scripts/translation-pairing.manifest.json'), 'utf8'))
++const root = resolve(import.meta.dirname, '../..')
++const manifest = parseTranslationPairingManifest(readFileSync(join(root, 'scripts/i18n/translation-pairing.manifest.json'), 'utf8'))
+ const isTranslationPairSource = translationPairSourcePredicate(manifest)
+ const terminology = readFileSync(join(root, 'docs/i18n/terminology.md'), 'utf8')
+ 

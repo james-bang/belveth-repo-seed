@@ -1,0 +1,18 @@
+--- source/scripts/verify-skill-invocation-metadata.ts
++++ seed/scripts/skills/verify-skill-invocation-metadata.ts
+@@ -1,13 +1,13 @@
+ /**
+  * Keep Claude Code and Codex invocation metadata aligned for repository skills.
+- * @module scripts/verify-skill-invocation-metadata
++ * @module scripts/skills/verify-skill-invocation-metadata
+  */
+ 
+ import { existsSync, readFileSync, readdirSync } from 'node:fs'
+ import { resolve } from 'node:path'
+ import { load } from 'js-yaml'
+ 
+-const ROOT = resolve(import.meta.dirname, '..')
++const ROOT = resolve(import.meta.dirname, '../..')
+ 
+ /** Return an object-shaped YAML value, or undefined for every other shape. */
+ function asRecord(value: unknown): Record<string, unknown> | undefined {

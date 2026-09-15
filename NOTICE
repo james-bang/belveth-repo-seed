@@ -1,0 +1,6 @@
+This repository includes documentation, skills, and tools from deepseek-harness.
+Upstream commit: c291e7961a515f6d7af9304e7fd1d257929aef26
+Copyright (c) 2026 DeepSeek
+Distributed under the MIT License; the complete upstream notice and license
+are preserved in migration/upstream/LICENSE.txt. The root LICENSE retains
+the seed project copyright. migration/files.json maps imported materials.

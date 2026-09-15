@@ -1,0 +1,11 @@
+--- source/scripts/translation-links.ts
++++ seed/scripts/i18n/translation-links.ts
+@@ -10,7 +10,7 @@
+   splitMarkdownUrlTarget,
+   visitMarkdown,
+   type MarkdownDestination,
+-} from './markdown.ts'
++} from '../shared/markdown.ts'
+ 
+ /** Repository and source document used to resolve one relative link. */
+ export interface TranslationLinkContext {

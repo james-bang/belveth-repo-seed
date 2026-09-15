@@ -1,0 +1,23 @@
+--- source/scripts/verify-translation-pairing.ts
++++ seed/scripts/i18n/verify-translation-pairing.ts
+@@ -43,7 +43,7 @@
+   translationLinkLocaleViolations,
+ } from './translation-links.ts'
+ 
+-const root = resolve(import.meta.dirname, '..')
++const root = resolve(import.meta.dirname, '../..')
+ let request: ReturnType<typeof parseTranslationPairingCliArgs>
+ try {
+   request = parseTranslationPairingCliArgs(process.argv.slice(2))
+@@ -83,9 +83,9 @@
+   '.agents/notes/**/*.i18n.yaml',
+ ]
+ 
+-const manifestContent = readRepositoryFile('scripts/translation-pairing.manifest.json')
++const manifestContent = readRepositoryFile('scripts/i18n/translation-pairing.manifest.json')
+ if (manifestContent === undefined) {
+-  throw new Error('scripts/translation-pairing.manifest.json is missing from the selected content plane')
++  throw new Error('scripts/i18n/translation-pairing.manifest.json is missing from the selected content plane')
+ }
+ const manifest = parseTranslationPairingManifest(manifestContent.toString('utf8'))
+ const isTranslationPairSource = translationPairSourcePredicate(manifest)

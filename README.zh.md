@@ -1,0 +1,77 @@
+---
+description: "使用和维护仓库的文档规则、写作 skills 与双语检查。"
+---
+
+# belveth-repo-seed
+
+[English](README.md) | 中文
+
+## 摘要
+
+为 AI agent 协作提供基础，沉淀共同实践与长期项目知识。第一批提供仓库入口规则、共享文档方法和中英双语维护。你可以在本仓库内检查文档、确认已审查的译文，并恢复最后确认的正文。Notes 生命周期、网站、自动配对合并和提示词渲染不在本批范围内。
+
+## 目录
+
+- [开始使用](#start)
+- [维护文档](#maintain-documents)
+- [检查及其范围](#checks-and-scope)
+- [来源与限制](#source-and-limits)
+- [开发备注](#dev-note)
+
+<a id="start"></a>
+
+## 开始使用
+
+使用 Node.js `^22.19.0 || >=24.0.0`、pnpm `11.7.0`，以及采用 SHA-1 对象数据库的 Git。业务代码无需使用 Node.js。在本仓库的克隆中安装锁定的工具依赖：
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run test:docs
+```
+
+编辑文档前，阅读 [AGENTS.md](AGENTS.md) 了解任务入口，并阅读[文档规范](docs/AGENTS.md)。安装过程只允许 esbuild 执行必要的原生转换器构建脚本。
+
+<a id="maintain-documents"></a>
+
+## 维护文档
+
+阅读[配对约定](docs/i18n/README.zh.md)、[翻译规则](docs/i18n/translation-rules.zh.md)和[术语表](docs/i18n/terminology.md)。任一语言都可以先修改。最小更新另一侧，审查含义与结构后，只为确实确认过的配对写入记录：
+
+```sh
+pnpm run verify-translation-pairing --write README.md
+pnpm run verify-translation-pairing README.md
+pnpm run test:docs
+```
+
+对于未同步的配对，`pnpm run gen-translation-brief README.md` 会恢复最后确认的正文并展示变化上下文；配对已经同步时，该命令会失败。确认操作将精确内容保存到本仓库的 Git 数据库。两种语言的文件及 sidecar 应一起提交，使新克隆包含已确认的内容；普通 clone 不会传递仅在本地存在的快照引用。旧对象缺失时，必须从拥有它的仓库恢复，不能用当前正文代替。
+
+日常翻译由当前工作的 agent 完成。扩展翻译 skill 需要用户显式调用，并要求 agent 运行环境支持委派。配对检查成功证明结构一致、内容与记录的哈希匹配；语义忠实必须通过审查确认。
+
+<a id="checks-and-scope"></a>
+
+## 检查及其范围
+
+各命令承担不同职责。文件存在或检查通过，不能证明未经验证的能力。
+
+| 命令 | 范围 |
+|---|---|
+| `pnpm run test:docs` | 链接、段落格式、配置的预算、适用的 skill 调用元数据、双语配对和迁移来源追溯 |
+| `pnpm run lint` | 对所有迁入及新增 TypeScript 工具进行类型检查，无需 DSH 产品构建 |
+| `pnpm run test:tools` | 保留的上游解析、文件发现、链接、元数据与配对测试 |
+| `pnpm run test:acceptance` | 隔离 Git 仓库中的完整流程与负例；结果写入 `.artifacts/acceptance.json` |
+
+Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`.agents/skills/**/*.md` 和 `migration/*.md`。配对检查覆盖普通文档和 README；[清单](scripts/i18n/translation-pairing.manifest.json)按精确路径列出例外，包括两份已验收的中文设计记录。预算只检查配置中的文件。调用元数据检查只覆盖具有 `agents/openai.yaml` 的 skills，不能验证所有 skill 的语义。
+
+脚本按职责分组：`scripts/markdown/` 负责通用 Markdown 检查，`scripts/i18n/` 负责双语维护，`scripts/skills/` 负责调用元数据，`scripts/migration/` 负责追溯与验收，`scripts/shared/` 提供解析、文件发现和测试辅助。测试与配置随所属工具放置，公开 pnpm 命令名称保持稳定。
+
+<a id="source-and-limits"></a>
+
+## 来源与限制
+
+来源固定为 DSH 提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。[迁移差异](migration/changes.md)记录原要求、适配、理由、能力影响和证据。逐字节保留的 `.txt` 原文和精确补丁用于追溯，不是 seed 的活动指令或项目历史。交付边界见[第一批设计](docs/designs/2026_09_15-01-第一批迁移内容与验收设计.md)，实际验证与未覆盖分支见[验收记录](migration/acceptance.md)。
+
+<a id="dev-note"></a>
+
+## 开发备注
+
+无。

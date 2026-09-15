@@ -1,0 +1,18 @@
+--- source/docs/i18n/terminology.md
++++ seed/docs/i18n/terminology.md
+@@ -1,4 +1,6 @@
+ # Terminology
++
++本表保留 DSH 的原版术语。DSH、Cordis、Session 等产品词条仅约束涉及这些原概念的文本，不表示 seed 已实现对应能力；seed 新术语应在实际使用时明确审定。
+ 
+ 本表约定本仓库的中英术语统一译法。
+ 
+@@ -40,7 +42,7 @@
+ | coding agent | coding agent | coding agent（编程智能体） | | agent 组合词，正文保留英文 |
+ | Cordis | Cordis | | | |
+ | dispose | dispose | dispose（资源释放） | | |
+-| doc-sync | doc-sync | doc-sync（文档同步门禁） | | |
++| test:docs | test:docs | test:docs（文档同步门禁） | | |
+ | fiber | fiber | | | |
+ | fixture | fixture | fixture（测试前置数据） | | |
+ | fork | fork | | | |
