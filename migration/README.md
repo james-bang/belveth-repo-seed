@@ -29,6 +29,8 @@ Start with the overall scope, read the batch design, then compare adaptations wi
 
 [Final-batch design](designs/2026_09_15-03-最后一批迁移与首版验收设计.md), [adoption](adoption.md), [migration tools](scripts/README.md), and [release acceptance](final-acceptance.md) cover templates, methods and combinations.
 
+The [module SCHEMA design](designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md), [distillation record](schema-distillation.md) and [acceptance](schema-acceptance.md) cover module writing contracts and their evidence.
+
 <a id="ownership"></a>
 
 ## Ownership

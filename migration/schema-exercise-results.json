@@ -1,0 +1,277 @@
+{
+  "date": "2026-09-16",
+  "purpose": "Isolated SCHEMA writing exercises, not a real incident or new semantic checker",
+  "environment": {
+    "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:27:36) [GCC 11.2.0]",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31"
+  },
+  "sources": {
+    "migration/scripts/fixtures/python-host/report.py": "94ac458206aabc6d8a825634ea6b77632cb2439a105019ab653169cb7249e4bd",
+    "migration/scripts/fixtures/python-host/test_report.py": "54fa8ef00cd3f114051ad282f43a692ad0edf18e0dcaba0635846adcd974704f"
+  },
+  "records": [
+    {
+      "label": "unit coverage",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "test_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... ok\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+    },
+    {
+      "label": "tutorial success",
+      "command": [
+        "python3",
+        "report.py"
+      ],
+      "stdin": "[2, -1, 3]\n",
+      "exitCode": 0,
+      "stdout": "{\"count\": 3, \"total\": 4}\n",
+      "stderr": ""
+    },
+    {
+      "label": "tutorial reject",
+      "command": [
+        "python3",
+        "report.py"
+      ],
+      "stdin": "[true]\n",
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "expected a JSON list of integers\n"
+    },
+    {
+      "label": "tutorial recovery",
+      "command": [
+        "python3",
+        "report.py"
+      ],
+      "stdin": "[1]\n",
+      "exitCode": 0,
+      "stdout": "{\"count\": 1, \"total\": 1}\n",
+      "stderr": ""
+    },
+    {
+      "label": "reference empty",
+      "command": [
+        "python3",
+        "report.py"
+      ],
+      "stdin": "[]\n",
+      "exitCode": 0,
+      "stdout": "{\"count\": 0, \"total\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "label": "reference float",
+      "command": [
+        "python3",
+        "report.py"
+      ],
+      "stdin": "[1.5]\n",
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "expected a JSON list of integers\n"
+    },
+    {
+      "label": "reference object",
+      "command": [
+        "python3",
+        "report.py"
+      ],
+      "stdin": "{\"value\": 1}\n",
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "expected a JSON list of integers\n"
+    },
+    {
+      "label": "subsystem ownership",
+      "command": [
+        "python3",
+        "-c",
+        "from report import summarize; values=[2,-1,3]; result=summarize(values); assert values==[2,-1,3]; assert result=={\"count\":3,\"total\":4}; print(\"input unchanged; result verified\")"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "input unchanged; result verified\n",
+      "stderr": ""
+    },
+    {
+      "label": "cookbook setup",
+      "command": [
+        "bash",
+        "-c",
+        "printf '[2, -1, 3]\\n' > input.json"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "cookbook produce",
+      "command": [
+        "bash",
+        "-c",
+        "python3 report.py < input.json > output.json"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "cookbook final goal",
+      "command": [
+        "python3",
+        "-c",
+        "import json; from pathlib import Path; assert json.loads(Path(\"output.json\").read_text())=={\"count\":3,\"total\":4}; assert Path(\"input.json\").read_text()==\"[2, -1, 3]\"+chr(10); print(\"result correct; input preserved\")"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "result correct; input preserved\n",
+      "stderr": ""
+    },
+    {
+      "label": "cookbook repeat",
+      "command": [
+        "bash",
+        "-c",
+        "python3 report.py < input.json > output.json"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "cookbook repeated goal",
+      "command": [
+        "python3",
+        "-c",
+        "import json; from pathlib import Path; assert json.loads(Path(\"output.json\").read_text())=={\"count\":3,\"total\":4}; assert Path(\"input.json\").read_text()==\"[2, -1, 3]\"+chr(10); print(\"result correct; input preserved\")"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "result correct; input preserved\n",
+      "stderr": ""
+    },
+    {
+      "label": "cookbook redirected rejection",
+      "command": [
+        "bash",
+        "-c",
+        "printf '[true]\\n' | python3 report.py > output.json"
+      ],
+      "stdin": null,
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "expected a JSON list of integers\n"
+    },
+    {
+      "label": "cookbook rejected output state",
+      "command": [
+        "python3",
+        "-c",
+        "from pathlib import Path; assert Path(\"output.json\").read_bytes()==b\"\"; print(\"output empty after rejection\")"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "output empty after rejection\n",
+      "stderr": ""
+    },
+    {
+      "label": "cookbook recover output",
+      "command": [
+        "bash",
+        "-c",
+        "python3 report.py < input.json > output.json"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "cookbook recovered goal",
+      "command": [
+        "python3",
+        "-c",
+        "import json; from pathlib import Path; assert json.loads(Path(\"output.json\").read_text())=={\"count\":3,\"total\":4}; assert Path(\"input.json\").read_text()==\"[2, -1, 3]\"+chr(10); print(\"result correct; input preserved\")"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "result correct; input preserved\n",
+      "stderr": ""
+    },
+    {
+      "label": "postmortem flawed real entry",
+      "command": [
+        "python3",
+        "report.py"
+      ],
+      "stdin": "[true]\n",
+      "exitCode": 0,
+      "stdout": "{\"count\": 1, \"total\": 1}\n",
+      "stderr": ""
+    },
+    {
+      "label": "postmortem regression detects original mechanism",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_report.ReportTests.test_reject_boolean"
+      ],
+      "stdin": null,
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "test_reject_boolean (test_report.ReportTests.test_reject_boolean) ... FAIL\n\n======================================================================\nFAIL: test_reject_boolean (test_report.ReportTests.test_reject_boolean)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/seed-schema-8aoetrke/test_report.py\", line 13, in test_reject_boolean\n    with self.assertRaisesRegex(ValueError, \"integers\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "label": "postmortem corrected real entry",
+      "command": [
+        "python3",
+        "report.py"
+      ],
+      "stdin": "[true]\n",
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "expected a JSON list of integers\n"
+    },
+    {
+      "label": "postmortem corrected regression",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_report.ReportTests.test_reject_boolean"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "test_reject_boolean (test_report.ReportTests.test_reject_boolean) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "label": "cookbook cleanup",
+      "command": [
+        "python3",
+        "-c",
+        "from pathlib import Path; Path(\"output.json\").unlink(); assert not Path(\"output.json\").exists(); assert Path(\"input.json\").exists(); print(\"output removed; input retained\")"
+      ],
+      "stdin": null,
+      "exitCode": 0,
+      "stdout": "output removed; input retained\n",
+      "stderr": ""
+    }
+  ],
+  "assertions": "All expected exit codes, specified outputs/diagnostics, input preservation and source restoration matched.",
+  "isolation": "Temporary copy removed after the run; tracked source never modified."
+}

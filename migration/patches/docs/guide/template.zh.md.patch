@@ -34,7 +34,7 @@
 +## 模板状态
  
 -启动一个会话并发送：
-+模板——发布前以已核实的项目事实替换填写说明。格式或配对检查通过不代表本文已经填写完成。
++填写与审查判断见 [SCHEMA](SCHEMA.zh.md)。模板——发布前以已核实的项目事实替换填写说明。格式或配对检查通过不代表本文已经填写完成。
  
 -> Summarize this repository and identify its main packages.
 +<a id="section-2"></a>

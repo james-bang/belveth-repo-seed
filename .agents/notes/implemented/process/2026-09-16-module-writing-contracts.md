@@ -1,0 +1,27 @@
+# Agent Note: Module writing contracts
+
+Status: implemented
+
+English | [中文](2026-09-16-module-writing-contracts.zh.md)
+
+## Problem
+
+A heading skeleton does not tell authors when a document belongs in a module, what conditional facts matter or what evidence establishes completion. Shared writing rules cannot replace these module-specific judgments.
+
+## Decision
+
+Subsystems, Guide, Cookbook and Postmortem each own a bilingual SCHEMA for writing and review. The documentation instructions route authors there; module READMEs provide reader navigation and templates supply starting structure. Guide has separate tutorial and reference templates. Shared prose, evidence and bilingual rules retain their existing owners.
+
+## Alternatives considered
+
+**A global SCHEMA with short module deltas:** adds a rule layer that overlaps the documentation standard. Complete local methods with links to shared rules keep placement and exceptions discoverable together.
+
+**Only README and template prompts:** leaves conditional requirements and completion judgments implicit. Dedicated SCHEMAs explain those judgments without making every possible heading mandatory.
+
+## Consequences
+
+Authors maintain method contracts alongside templates. No semantic checker or automatic synchronization is implied: an author or reviewer must evaluate evidence and missing content. Host code can use any language. The [adoption decision](2026-09-15-cross-language-adoption.md) still owns optional modules and host verification, and the [Notes lifecycle](2026-09-15-notes-lifecycle.md) still owns frozen archives; neither decision is superseded.
+
+## Verification
+
+The [accepted design](../../../../migration/designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md) defines scope. [Distillation evidence](../../../../migration/schema-distillation.md) distinguishes upstream rules, example-derived judgments and seed conventions. The [exercise and acceptance record](../../../../migration/schema-acceptance.md) records independent module reviews, actual operations and verification limits; structural checks alone do not establish semantic completeness.

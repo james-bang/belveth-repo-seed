@@ -34,7 +34,7 @@
 +## Template status
  
 -Start a session and send:
-+Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
++Read the [SCHEMA](SCHEMA.md) for filling and review decisions. Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
  
 -> Summarize this repository and identify its main packages.
 +<a id="section-2"></a>

@@ -71,7 +71,7 @@ Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`scripts/**/*.m
 
 ## 来源与限制
 
-来源固定为 DSH 提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。[迁移差异](migration/changes.md)记录原要求、适配、理由、能力影响和证据。逐字节保留的 `.txt` 原文和精确补丁用于追溯，不是 seed 的活动指令或项目历史。交付边界见[首版设计](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md)，实际验证与未覆盖分支见[验收记录](migration/final-acceptance.md)。
+前三批迁移采用 DSH 提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。模块 SCHEMA 另从 `27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb` 蒸馏方法，单独保留[来源证据](migration/schema-distillation.md)。[迁移差异](migration/changes.md)记录原要求、适配、理由、能力影响和证据。逐字节保留的 `.txt` 原文和精确补丁用于追溯，不是 seed 的活动指令或项目历史。交付边界见[首版设计](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md)，实际验证与未覆盖分支见[验收记录](migration/final-acceptance.md)。
 
 <a id="dev-note"></a>
 

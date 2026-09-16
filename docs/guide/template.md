@@ -21,7 +21,7 @@ Help a user complete a task from stated prerequisites to an observable result.
 
 ## Template status
 
-Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
+Read the [SCHEMA](SCHEMA.md) for filling and review decisions. Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
 
 <a id="section-2"></a>
 

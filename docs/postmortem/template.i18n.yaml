@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/postmortem/template.md
-template.md: 0197e955884ed04b9a3c52ac2aeb80a9efcccbbc
-template.zh.md: 3d6f16eb4382b94dc12380a1a255dd1a98d3d53e
+template.md: e3baa8d12fa55ebbd4ec9e1d3a2b9d1f38f46c45
+template.zh.md: b24ad558322c8ce23f317fb8300aaea97026ca85

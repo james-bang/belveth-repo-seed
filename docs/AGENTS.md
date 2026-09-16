@@ -6,6 +6,7 @@ This file defines document structure, Markdown tiers, writing rules, and `verify
 
 Shared documentation, i18n, Notes and content templates are available. Apply only selected modules. Templates require verified host facts; a passing check does not mean they are filled. DSH products, TypeScript business-document checks, generators and websites are not seed capabilities. Use host commands for business verification and seed commands for documentation tools. Migration designs and evidence preserve decisions, chronology and results under their own format.
 
+Before creating, editing or reviewing content in a selected module, read its SCHEMA: [Subsystems](subsystems/SCHEMA.md), [Guide](guide/SCHEMA.md), [Cookbook](cookbook/SCHEMA.md), or [Postmortem](postmortem/SCHEMA.md). Module READMEs provide navigation; templates are starting points, not separate rule owners.
 
 ## Document structure
 

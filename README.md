@@ -71,7 +71,7 @@ See the [script overview](scripts/README.md) for command entry points, domain re
 
 ## Source and limits
 
-The source is fixed at DSH commit `c291e7961a515f6d7af9304e7fd1d257929aef26`. [Migration changes](migration/changes.md) records original requirements, adaptations, reasons, capability effects, and evidence. Byte-preserved `.txt` originals and exact patches are provenance, not active seed instructions or project history. Follow [the release design](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md) for delivery boundaries and [the acceptance record](migration/final-acceptance.md) for actual verification and uncovered branches.
+The first three migration batches use DSH commit `c291e7961a515f6d7af9304e7fd1d257929aef26`. The module SCHEMAs additionally distill methods from `27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb`, with separate [source evidence](migration/schema-distillation.md). [Migration changes](migration/changes.md) records original requirements, adaptations, reasons, capability effects, and evidence. Byte-preserved `.txt` originals and exact patches are provenance, not active seed instructions or project history. Follow [the release design](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md) for delivery boundaries and [the acceptance record](migration/final-acceptance.md) for actual verification and uncovered branches.
 
 <a id="dev-note"></a>
 

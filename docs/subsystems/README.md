@@ -1,5 +1,5 @@
 ---
-description: "Describe one real subsystem per page: responsibility, interfaces, dependencies and limits."
+description: "Look up subsystem responsibilities, interfaces and limits."
 ---
 
 # Subsystem references
@@ -8,31 +8,33 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Describe one real subsystem per page: responsibility, interfaces, dependencies and limits.
+Look up subsystem responsibilities, interfaces and limits.
 
 ## Table of Contents
 
-- [Use and placement](#section-1)
-- [Dependencies and maintenance](#section-2)
-- [Acceptance](#section-3)
+- [Contents](#section-1)
+- [For authors](#section-2)
+- [Shared dependencies](#section-3)
 
 <a id="section-1"></a>
 
-## Use and placement
+## Contents
 
-Copy the [template](template.md), choose a descriptive filename and replace its instructions with verified facts. Keep detailed facts here and link other owners; source, project decisions and incident evidence have different responsibilities. Do not import DSH product facts or history.
+Use the [template](template.md) to start a page; replace prompts with verified host facts. Add published pages to this module’s navigation with a short description of their purpose.
+
 
 <a id="section-2"></a>
 
-## Dependencies and maintenance
+## For authors
 
-Adopt shared documentation and i18n together. Follow the [document standard](../AGENTS.md) and [pairing rules](../i18n/README.md). Update owning pages when behavior changes; Notes requirements apply only when Notes is selected.
+Before creating, updating or reviewing a page, read the module [SCHEMA](SCHEMA.md). It owns placement, required information, conditional requirements, maintenance and completion criteria. Templates provide starting structure.
+
 
 <a id="section-3"></a>
 
-## Acceptance
+## Shared dependencies
 
-Review every template instruction, compare references with source and execute applicable steps. Check links, paragraph format and bilingual pairs. A complete heading skeleton alone does not establish accuracy or usable instructions.
+Adopt shared documentation and i18n together. Follow the [document standard](../AGENTS.md) and [pairing rules](../i18n/README.md); Notes applies only when selected. These materials require host facts, not imported product history.
 
 ## Dev Note
 

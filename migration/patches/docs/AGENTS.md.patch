@@ -1,6 +1,6 @@
 --- migration/upstream/docs/AGENTS.md.txt
 +++ docs/AGENTS.md
-@@ -1,6 +1,11 @@
+@@ -1,6 +1,12 @@
  # AGENTS.md — The documentation standard
  
 -This file defines document structure, Markdown tiers, writing rules, and `verify-doc-budgets` ceilings. Use [dsh-doc](../.agents/skills/dsh-doc/SKILL.md) for placement and validation, and [dsh-prose-standard](../.agents/skills/dsh-prose-standard/SKILL.md) for required coverage and editorial judgment; the [doc-tiers Agent Note](../.agents/notes/implemented/process/2026-07-04-doc-tiers-and-budgets.md) owns rationale.
@@ -10,10 +10,11 @@
 +
 +Shared documentation, i18n, Notes and content templates are available. Apply only selected modules. Templates require verified host facts; a passing check does not mean they are filled. DSH products, TypeScript business-document checks, generators and websites are not seed capabilities. Use host commands for business verification and seed commands for documentation tools. Migration designs and evidence preserve decisions, chronology and results under their own format.
 +
++Before creating, editing or reviewing content in a selected module, read its SCHEMA: [Subsystems](subsystems/SCHEMA.md), [Guide](guide/SCHEMA.md), [Cookbook](cookbook/SCHEMA.md), or [Postmortem](postmortem/SCHEMA.md). Module READMEs provide navigation; templates are starting points, not separate rule owners.
  
  ## Document structure
  
-@@ -20,33 +25,28 @@
+@@ -20,33 +26,28 @@
  |---|---|---|
  | Root `AGENTS.md` | Standing orders: rules an agent needs in context in every session, one to three lines each, linking its home | Stories, worked examples, situational procedures, anything restated from a linked home |
  | Subtree `AGENTS.md` (`packages/`, `docs/`, `.agents/notes/`) | Orders specific to that subtree | Repo-wide rules the root file already carries |
@@ -56,7 +57,7 @@
  
  When the gate goes red:
  
-@@ -54,7 +54,7 @@
+@@ -54,7 +55,7 @@
  2. **Condense** content that belongs here but can be shorter.
  3. **Raise** the ceiling only when the words need the space; justify the manifest diff in the PR. A too-low ceiling is a budget bug.
  

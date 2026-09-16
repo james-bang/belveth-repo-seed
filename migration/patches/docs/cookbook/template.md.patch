@@ -1,6 +1,6 @@
 --- migration/upstream/docs/cookbook/adding-a-package.md.txt
 +++ docs/cookbook/template.md
-@@ -1,117 +1,46 @@
+@@ -1,117 +1,53 @@
 -# Cookbook: adding a workspace package
 +---
 +description: "Record a bounded maintenance practice with prerequisites, actions and observable verification."
@@ -36,6 +36,7 @@
 -package.json invariants (enforced by `pnpm run constraints` / `scripts/check-workspace-constraints.ts`): `private: true`, a `version` matching the root `package.json`, `type: module`, `main: "lib/index.js"`, `types: "lib/types/index.d.ts"`, `exports["."].types: "./lib/types/index.d.ts"`, `exports["."].default: "./lib/index.js"`, `@deepseek-ai/cordis` in BOTH peerDependencies and devDependencies (same range). Mirror every dsh peer dependency in devDependencies. `@deepseek-ai/schemastery` goes in `dependencies` (it is a runtime validator), matching agent-loop. The `files` list contains exactly `lib/index.js`, `lib/types/**/*.d.ts`, and package-specific runtime artifacts recognized by the gate; a package that publishes `./invariant` also includes `lib/invariant.js`. A package whose runtime export points into the emitted tree also includes `lib/types/**/*.js`. Do not publish `src`, declaration maps, JS maps, or stale root declaration files. CLI app packages with a package `bin` include `lib/bin.js` immediately after `lib/index.js` in `files`.
 +- [Template status](#section-1)
 +- [When to use this practice](#section-2)
++- [Prerequisites](#prerequisites)
 +- [Actions and verification](#section-3)
 +- [Recovery and maintenance](#section-4)
  
@@ -49,7 +50,7 @@
 -|---|---|
 -| `tsconfig.base.json` | no edit for an existing group; for a new group, add a `./packages/<group>/*/src` candidate to the `@deepseek-ai/dsh-*` wildcard |
 -| `tsconfig.host.json` (Host package) or `tsconfig.client.json` (Client package) | add `{ "path": "./packages/<group>/<pkg>" }` to `references` — an ordinary package belongs to exactly one aggregate, never both. `api/remotes` uses a repository-specific split because the Host generates a contract that the Client consumes in a later phase; new packages must not copy it ([layout](../development.md#typescript-project-layout)) |
-+Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
++Read the [SCHEMA](SCHEMA.md) for filling and review decisions. Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
  
 -A `packages/client/*` package additionally extends `tsconfig.base.client.json` instead of `tsconfig.base.json`, and a client plugin package declares `dsh.client` in package.json, exports `./client`, and calls the shared tsdown preset (`packages/client/tsdown.client.ts`) — see [packages/client/AGENTS.md](../../packages/client/AGENTS.md) for the client-side contract.
 +<a id="section-2"></a>
@@ -61,16 +62,16 @@
 +Explain the problem this practice solves, prerequisites, permissions and when it does not apply. Link the project decision owner for rationale instead of duplicating it.
  
 -For a swappable capability, separate Service Definition / Service Provider / Consumer roles into packages when they evolve independently (see docs/architecture.md § "Capability seams" — the shell trio is the template). A single-purpose plugin stays one package.
-+<a id="section-3"></a>
++<a id="prerequisites"></a>
  
 -### Name the role that exists
-+## Actions and verification
++## Prerequisites
  
 -Name the stable current responsibility. Do not name the first implementation, a possible future expansion, or the Cordis base class. An interface package names the capability. An implementation package adds the mechanism, protocol, environment, or vendor that distinguishes it. Use `local` only when same-host execution is part of the contract.
-+Use numbered steps through the real entry point. For each material mutation record its expected state and how to verify it. Execute the practice and retain evidence of its result.
++State the initial checkout or data, environment, working directory, inputs and placeholder meanings. Include permissions, credentials and backup conditions when relevant.
  
 -Use a singular `ctx` key for one engine, runtime, policy, controller, resolver, store, or current configuration. Use a plural key for a registry or a service that owns multiple named members. The class role and key number must agree. Do not reuse one Cordis `Context` key for incompatible host and client declarations. TypeScript declaration merging sees both faces even when they use separate runtime contexts. Add the role suffix when the natural plural already belongs to another face.
-+<a id="section-4"></a>
++<a id="section-3"></a>
  
 -| Word | Use it when | Do not use it when |
 -|---|---|---|
@@ -91,21 +92,24 @@
 -| `Handle` | It refers to one live resource and controls or observes that resource. | It creates and manages the complete resource pool. |
 -| `Config` | It owns one resolved configuration value or one tightly bounded record and its update contract. | It stores a general collection, executes work, or exposes unrelated settings. |
 -| `Service` | It owns a cohesive domain service that no sharper role above states honestly. | The name exists only because the class extends Cordis `Service`. |
-+## Recovery and maintenance
++## Actions and verification
  
 -Use `SDK` only for the JSON-RPC client/server protocol used by the supported Python and TypeScript SDKs. DeepSeek Harness itself is an agent harness, not an SDK project. Use the canonical product spelling `Typert`, never `TypeRT` or `typeRT`.
-+Document rollback or cleanup where needed, irreversible effects before the operation, and how to update the practice when its commands change. Do not claim private schedulers or tools are included.
++Use numbered steps through the real entry point. For each material mutation record its expected state and how to verify it. Distinguish required, conditional and automatic actions. Separately verify the final goal and retain execution evidence with its status: not executed, blocked, partially verified or verified complete.
  
 -## 4. Write the package README
-+## Dev Note
++<a id="section-4"></a>
  
 -Keep package-specific service API, config, events, extension points, and design notes first. Choose the frontmatter `kind` from the four kind labels in the [dsh-doc metadata reference](../../.agents/skills/dsh-doc/references/metadata-links-i18n.md#the-kind-system) — group, reference, library, or bundle — matching the package's repository position and entry shape; each kind selects one README template. The limitations section records durable consumer gaps and non-obvious maintainer constraints owned by this package; ordinary cleanup stays in its source TODO or Agent Note. An indirect Model Experience sentence may name the consumer that surfaces this package's contribution, but it does not restate that consumer's implementation. End a package README with this canonical sequence:
--
++## Recovery and maintenance
+ 
 -````markdown
 -## Model Experience
--
++Document rollback or cleanup where needed, irreversible effects before the operation, and how to update the practice when its commands change. Explain whether repeating the operation continues, overwrites, duplicates or is rejected. A read-only check needs no rollback.
+ 
 -### Request context and condition
--
++## Dev Note
+ 
 -#### What the model sees
 -
 -The exact data-dependent fields, an anchored generated-catalog link, or an introduction to the verbatim literal below.

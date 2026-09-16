@@ -1,0 +1,9 @@
+--- /dev/null
++++ docs/subsystems/SCHEMA.i18n.yaml
+@@ -0,0 +1,6 @@
++# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
++# side as of the last confirmed-consistent state. Both languages carry equal authority;
++# after editing either side, bring the other along and re-record with:
++#   pnpm run verify-translation-pairing --write docs/subsystems/SCHEMA.md
++SCHEMA.md: f9c6e6b9a6680090d4491af7cdc2d20294619f20
++SCHEMA.zh.md: 77946cad21500867c9e2e6e4147fa5d57b1471df

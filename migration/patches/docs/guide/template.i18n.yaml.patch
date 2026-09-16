@@ -5,5 +5,5 @@
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
 +#   pnpm run verify-translation-pairing --write docs/guide/template.md
-+template.md: b3a879203a6e8e178f87a092a4933f8ed83c9472
-+template.zh.md: 86ac3ed507517c28602baa867c9eaf5b7e2f8e4c
++template.md: e4782eacaecc75cf072929f78fb6afc19d2311a4
++template.zh.md: 61cbbd83c46fd83d23728d9767ff852543327661

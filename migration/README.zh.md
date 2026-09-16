@@ -29,6 +29,8 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 [最后一批设计](designs/2026_09_15-03-最后一批迁移与首版验收设计.md)、[接入清单](adoption.zh.md)、[迁移工具](scripts/README.zh.md)和[首版验收](final-acceptance.md)承接模板、方法与组合验证。
 
+[模块 SCHEMA 设计](designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)、[蒸馏记录](schema-distillation.md)及[验收](schema-acceptance.md)维护模块写作约定及其证据。
+
 <a id="ownership"></a>
 
 ## 材料归属

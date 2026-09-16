@@ -5,5 +5,5 @@
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
 +#   pnpm run verify-translation-pairing --write docs/cookbook/README.md
-+README.md: 59040dc31eac8c318d8522a69be9c09898f2e692
-+README.zh.md: da04f58cb062095428f9e86c2485eeee8aec5990
++README.md: 86ca776bde9b148a25494174a9a3b198ed257a21
++README.zh.md: c66ff499fe316a5e43395cf6799a95d7b5a0d292

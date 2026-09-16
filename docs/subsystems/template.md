@@ -21,7 +21,7 @@ Describe one real subsystem per page: responsibility, interfaces, dependencies a
 
 ## Template status
 
-Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
+Read the [SCHEMA](SCHEMA.md) for filling and review decisions. Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
 
 <a id="section-2"></a>
 
@@ -33,7 +33,7 @@ Fill in the subsystem purpose, source entry, consumers and excluded responsibili
 
 ## Interfaces and data flow
 
-Document inputs, outputs, data ownership, errors, timing and lifecycle where relevant. Trace a real call across the boundary. Use the host language’s verification tools for examples; no TypeScript checker is implied.
+Document inputs, outputs, data ownership, errors, timing, lifecycle, concurrency and durability where relevant. For a write, specify success state, partial failure effects, caller ordering and resource release ownership. Trace a real call across the boundary. Use the host language’s verification tools for examples; no TypeScript checker is implied.
 
 <a id="section-4"></a>
 
