@@ -34,3 +34,16 @@
  ]
  
  /** A broken relative link: a missing target path or a missing anchor on it. */
+@@ -87,10 +88,8 @@
+ /**
+  * GitHub's heading-slug algorithm (lowercase; drop everything but letters,
+  * numbers, underscores, spaces, hyphens; spaces become hyphens). Underscores
+- * survive (`## Showcase: web_fetch` → `#showcase-web_fetch`), unlike
+- * `gen-cordis-catalog`'s region-anchor slugs — the generator's headings are
+- * always reachable through its explicit `<a id>` anchors, so the two need not
+- * share one rule.
++ * survive (`## Showcase: web_fetch` → `#showcase-web_fetch`). Explicit `<a id>`
++ * anchors are collected separately and need not follow the heading-slug rule.
+  * @param heading - the RENDERED heading text (Markdown syntax already gone).
+  * @returns the anchor GitHub assigns the first occurrence of the heading.
+  */

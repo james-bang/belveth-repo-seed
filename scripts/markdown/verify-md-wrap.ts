@@ -14,7 +14,7 @@ import { isArchivedAgentNotePath, uniqueRepoFiles } from '../shared/repo-files.t
 
 const root = resolve(import.meta.dirname, '../..')
 
-/** Files to check: doc-typecheck's scope, system-prompt expected outputs, and the AGENTS.md pair. */
+/** Repo-authored Markdown checked for paragraph layout. */
 const PATTERNS = [
   'README.md',
   'README.zh.md',

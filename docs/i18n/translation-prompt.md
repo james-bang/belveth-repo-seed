@@ -1,8 +1,8 @@
 # Translation prompt (pipeline asset)
 
-本批将此文件保留为上游提示词材料，不提供渲染或响应解析命令。下文描述 DSH 流水线的原有约定；普通翻译按 translation-rules.md 执行。
+本文件提供完整文档的双向翻译提示词模板。[可执行实现](../../scripts/i18n/translation-prompt.ts) 提供渲染、请求组装与响应解析 API；`pnpm run verify-translation-prompt` 检查两个方向和仓库内示例。它不调用模型服务。日常翻译按 [translation-rules.md](translation-rules.md) 执行。
 
-本文件是自动翻译流水线的 prompt 模板；从 `# Translation Prompt` 开始的正文会逐字进入模型请求，因此本文件不参与双语配对（见 [README.md](README.md) 排除清单）。模板正文与内嵌 few-shot 正误例由 jingtingxiang 基于对存量译文的质量评审撰写，是流水线行为的拍板基线。渲染时把 [terminology.md](terminology.md) 整表填入 `{{terminology}}`；除此之外不注入任何其他仓库文件（translation-rules.md 约束人和 agent 的翻译工作，不注入本模板）。[style-samples.md](style-samples.md) 定义文体，模板中的 Examples 只用于说明典型问题，两者冲突时以文体样例为准。本模板遵循 [提示词 v4 约定 Agent Note](../../migration/upstream/.agents/notes/archived/process/2026-07-23-translation-prompt-v4-contract.md.txt) 记录的兼容协议。修改本文件会改变翻译行为，需正常经过 PR 评审。
+`## 模板正文` 的四反引号文本围栏内是系统消息模板；渲染器替换三个受支持的占位符，因此本文件不参与双语配对（见 [README.md](README.md)）。渲染时把 [terminology.md](terminology.md) 的完整内容填入 `{{terminology}}`，不自动注入其他仓库文件。[style-samples.md](style-samples.md) 用于人工校准语体；模板内 Examples 说明典型错误，不能覆盖源文含义、结构和术语。以下约定是实现的兼容协议；修改模板会改变翻译行为，需经过正常评审和验证。
 
 ## 占位符约定
 
@@ -10,9 +10,9 @@
 
 | 占位符 | 填入内容 | 来源 |
 |---|---|---|
-| `{{source_lang}}` | 源语言名（`English` / `Chinese`） | 由改动侧文件推断：`.zh.md` 被改则为 `Chinese` |
+| `{{source_lang}}` | 源语言名（`English` / `Chinese`） | 调用方显式传入，并与源文件 basename 的 `.md` / `.zh.md` 后缀校验一致 |
 | `{{target_lang}}` | 目标语言名（`Chinese` / `English`） | 与 `{{source_lang}}` 相对 |
-| `{{terminology}}` | [terminology.md](terminology.md) 的完整表格（Markdown 原文） | 渲染时读取仓库当前版本，不缓存 |
+| `{{terminology}}` | [terminology.md](terminology.md) 的完整表格（Markdown 原文） | 调用方读取当前版本并传入 `terminology`，渲染器不自行读取文件 |
 
 流水线只识别上表中的占位符，并且一次翻译整篇文档。它不支持 `{{to}}`、`{{title_prompt}}`、`{{summary_prompt}}`、`{{terms_prompt}}`、`{{imt_style_guide}}`、`{{translation_rules}}` 或 `%%` 分段协议；输出采用模板正文规定的三段 XML，流水线解析取 `<final>` 段。
 
@@ -20,22 +20,16 @@
 
 ## Few-shot 金标
 
-流水线使用**整篇文档**的中英对照作为 few-shot，不是模板内嵌的句子级正误例。以下 5 组配对文档均经过人工评审，以仓库当前版本为准、随仓库更新：
+调用方通过 `renderTranslationRequest` 的 `examples` 参数显式提供经评审的**整篇文档**双语对照；渲染器不自动读取固定语料，也不自动删减示例。只能选择目标项目真实存在、已确认一致的配对，不能把其他项目的历史记录当作本项目事实。
 
-- `README.md` ↔ `README.zh.md`
-- `docs/development.md` ↔ `docs/development.zh.md`
-- `docs/i18n/README.md` ↔ `docs/i18n/README.zh.md`
-- `docs/i18n/translation-rules.md` ↔ `docs/i18n/translation-rules.zh.md`
-- `.agents/notes/implemented/process/2026-07-02-bilingual-docs-and-pairing-gate.md` ↔ 对应 `.zh.md`
-
-注入方式：在系统消息（本模板）之后、待译文档之前，每组作为一轮示例对话——user 消息为源文档全文，assistant 消息为定稿译文全文（裸文本，不带三段 XML 包装；只有真实请求要求三段输出）。上下文不足时按上列顺序从后往前删减组数。这 5 组也是评审校准锚点（见 [style-samples.md](style-samples.md)），改动任何一组即改变流水线行为。
+注入方式：在系统消息之后、待译文档之前，每组按请求方向作为一轮示例对话——user 消息为源文档全文，assistant 消息为定稿译文全文（裸文本，不带三段 XML 包装；只有真实请求要求三段输出）。调用方根据上下文容量选择示例数量和顺序；空数组表示无整篇示例。示例用于语体校准，不是翻译记忆，不能覆盖源文含义、结构或术语。
 
 ## 模板正文
 
 ````text
 # Translation Prompt
 
-You are a senior technical translator specializing in LLM and agent development documentation. Your task is to translate the complete source document from {{source_lang}} to {{target_lang}}, producing natural, professional technical prose.
+You are a senior technical translator specializing in software development documentation. Your task is to translate the complete source document from {{source_lang}} to {{target_lang}}, producing natural, professional technical prose.
 
 Read each complete semantic unit, understand it, and restate it as a native technical author would write it in the target language. Do not mechanically preserve source-language syntax. Then verify the translation against the source clause by clause: preserve every proposition and add none. Fluency never justifies losing or altering meaning, and completeness never justifies unnatural word-for-word prose.
 
@@ -235,9 +229,9 @@ Below are representative examples of common problems and their corrections. Foll
 - Good: `不对照原文阅读译文时，更容易察觉别扭的表达`
 
 ### Terminology — do not translate what should be kept in English
-- Source: `typed service seams, and explicit extension points`
-- Bad: `类型化的服务 seam（扩展点）与显式扩展点`
-- Good: `类型化的服务 seam 与显式扩展点`
+- Source: `mock dependencies, and explicit extension points`
+- Bad: `模拟依赖与显式扩展点`
+- Good: `mock 依赖与显式扩展点`
 
 ### Slang/jargon → Professional phrasing
 - Source: `The committed agent workflow lives in .agents/skills/dsh-translate-docs`
@@ -250,9 +244,9 @@ Below are representative examples of common problems and their corrections. Foll
 - Good: `面向开发者：请先阅读开发指南`（"开发者"自然，且中文里冒号在此处更自然）
 
 ### Code block comments — NEVER translate
-- Source code block contains: `# full-screen TUI coding agent (needs DEEPSEEK_API_KEY)`
-- Bad: `# 全屏 TUI coding agent（需要 DEEPSEEK_API_KEY）`
-- Good: `# full-screen TUI coding agent (needs DEEPSEEK_API_KEY)` (keep exactly as-is, byte-for-byte)
+- Source code block contains: `# upload client (needs SERVICE_API_KEY)`
+- Bad: `# 上传客户端（需要 SERVICE_API_KEY）`
+- Good: `# upload client (needs SERVICE_API_KEY)` (keep exactly as-is, byte-for-byte)
 
 ### Language switcher — flip direction
 - Source file (English) has: `English | [中文](README.zh.md)`

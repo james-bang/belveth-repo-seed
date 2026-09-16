@@ -1,6 +1,24 @@
 --- migration/upstream/scripts/translation-pairing-merge.ts.txt
 +++ scripts/i18n/translation-pairing-merge.ts
-@@ -290,7 +290,7 @@
+@@ -17,7 +17,6 @@
+   languageSwitcherTargets,
+   parseTranslationMarkdown,
+   parseTranslationPairingManifest,
+-  requiresSourceLanguageSwitcher,
+   translationPairSourcePredicate,
+   translationStructureDiff,
+   translationStructureSignature,
+@@ -183,8 +182,7 @@
+   const repositoryFileExists = (path: string): boolean => indexFiles.has(path)
+   const sourceSwitcherTargets = languageSwitcherTargets(paths.source)
+   const zhSwitcherTargets = languageSwitcherTargets(paths.zh)
+-  if (requiresSourceLanguageSwitcher(paths.source)
+-    && !hasLanguageSwitcher(sourceTree, sourceText, zhSwitcherTargets)) {
++  if (!hasLanguageSwitcher(sourceTree, sourceText, zhSwitcherTargets)) {
+     throw new Error(`${paths.source} clean merge lost its language-switcher link to ${basename(paths.zh)}`)
+   }
+   if (!hasLanguageSwitcher(zhTree, zhText, sourceSwitcherTargets)) {
+@@ -290,7 +288,7 @@
  
  /** Read the repository manifest and return its active bilingual-source predicate. */
  export function repositoryTranslationPairSource(root: string): (sourcePath: string) => boolean {

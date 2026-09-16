@@ -1,18 +1,110 @@
---- source/docs/i18n/terminology.md
-+++ seed/docs/i18n/terminology.md
+--- migration/upstream/docs/i18n/terminology.md.txt
++++ docs/i18n/terminology.md
 @@ -1,4 +1,6 @@
  # Terminology
 +
-+本表保留 DSH 的原版术语。DSH、Cordis、Session 等产品词条仅约束涉及这些原概念的文本，不表示 seed 已实现对应能力；seed 新术语应在实际使用时明确审定。
++本表约束共享文档与工具中的通用术语。目标项目的产品术语应依据自身定义补充，不能把其他项目的架构角色或协议含义当作默认要求。
  
  本表约定本仓库的中英术语统一译法。
  
-@@ -40,7 +42,7 @@
+@@ -25,7 +27,7 @@
+ | MCP | MCP | | | |
+ | PR | PR | PR（Pull Request） | | |
+ | RAG | RAG | RAG（检索增强生成） | | |
+-| SDK | SDK | | | 只指受支持的 Python 与 TypeScript SDK 所使用的 JSON-RPC 客户端／服务器协议；DeepSeek Harness 项目本身不是 SDK |
++| SDK | SDK | | | 软件开发工具包；具体语言、协议和支持范围由目标项目定义 |
+ | SSE | SSE | SSE（Server-Sent Events） | | |
+ 
+ ## 英文类（中英文文本中均使用英文）
+@@ -38,9 +40,8 @@
+ | agent loop | agent loop | agent loop（智能体循环） | | |
+ | blob hash | blob hash | | | `git hash-object` 的结果 |
  | coding agent | coding agent | coding agent（编程智能体） | | agent 组合词，正文保留英文 |
- | Cordis | Cordis | | | |
+-| Cordis | Cordis | | | |
  | dispose | dispose | dispose（资源释放） | | |
 -| doc-sync | doc-sync | doc-sync（文档同步门禁） | | |
 +| test:docs | test:docs | test:docs（文档同步门禁） | | |
  | fiber | fiber | | | |
  | fixture | fixture | fixture（测试前置数据） | | |
  | fork | fork | | | |
+@@ -53,11 +54,8 @@
+ | loader | loader | | | |
+ | manifest | manifest | manifest（元数据清单） | | |
+ | monorepo | monorepo | | | |
+-| Round | Round | | 回合、目标回合、Ralph 回合 | 外层策略使用 Round 时，领域层级为 Session > Round > Turn（轮次） > Step（步骤）；Round 是可选的外层策略迭代，并非每个会话轮次都具有的通用层级。Goal Round 与 Ralph Round 均保留英文。一个 Round 承载一个轮次，步骤隶属于该轮次；明确的零步骤轮次仍保持原义。 |
+ | schema | schema | | | |
+ | schema DSL | schema DSL | | | |
+-| seam | seam | | 接缝 | 一个可替换能力的整体，包含 Service Definition / Service Provider / Consumer 三种角色；角色需要独立演化时才拆包，也可由同一包承担多个角色。以 `packages/shell` 为范例；Service Definition 是 Cordis `Service`（抽象类或具体 registry 服务），不是 TypeScript interface。任何单一角色、普通边界或扩展点都不能称为 seam。本仓库正文保留英文；与 `extension point` 是不同概念 |
+-| Service Provider | Service Provider | | Service provider | 能力 seam 的命名角色；单数固定写作 Service Provider，复数写作 Service Providers。泛指提供服务的 provider 不适用本词条 |
+ | skill | skill | skill（技能） | | |
+ | slot | slot | | 坑位、孔位 | 客户端架构中的具名可注册位置，保留英文 |
+ | spill | spill | | | 工具输出超限落盘机制；组合词写 `spill 文件`、`spill 路径` |
+@@ -66,7 +64,6 @@
+ | job id | job id | | 任务 id | 保留英文 |
+ | subagent | subagent | | | |
+ | transcript | transcript | transcript（文本记录） | | 指会话渲染给用户或编辑器的完整文本，区别于事件日志 |
+-| Typert | Typert | | TypeRT、typeRT、Type RT | DeepSeek Harness 类型图、生成器、loader 与运行时 registry 的产品拼写 |
+ | waterfall | waterfall | waterfall（瀑布式事件） | | |
+ | wheel | wheel 包 | | | Python 打包格式 |
+ | worktree | worktree | | | git 工作区概念 |
+@@ -98,31 +95,25 @@
+ | cancel | 取消 | | | |
+ | canary test | canary 测试 | | 金丝雀测试 | 本仓库保留 `canary` |
+ | capability | 能力 | | | 必须与 `feature` → `功能` 区分 |
+-| capability seam | 能力 seam | | 功能 seam、能力接缝 | 本仓库 Service Definition、Service Provider 与 Consumer 三种角色组成完整可替换能力的命名架构概念；普通 `seam` 仍按其词条处理 |
+-| feature | 功能 | | 能力 | SDK 产品与工程模型中的可管理产品单元 |
+-| feature option | 功能选项 | | variant | 一项 SDK 功能内有限、可选择的实现或配置 |
++| feature | 功能 | | 能力 | 面向使用者的功能；不隐含特定产品模型 |
++| feature option | 功能选项 | | variant | 一项功能内有限、可选择的实现或配置 |
+ | checkpoint | 检查点 | | | |
+ | chunk | 分片 | | | |
+ | compaction | 压缩 | 压缩（compaction） | | |
+ | companion tool | 配套工具 | | | |
+ | composition bundle | 组合包 | | | 只约束应用或插件的组合语境，不约束所有 `bundle` |
+-| Cordis plugin config | Cordis 插件配置 | | | Cordis 插件公开的 `Config` 对象或配置结构 |
+-| config key | 配置键 | | | Cordis 插件配置中的单个字段 |
++| config key | 配置键 | | | 配置中的单个字段 |
+ | consumer | 消费方 | | 消费者 | |
+ | content block | 内容块 | | | |
+ | Cookbook | 实操手册 | | | 文档标题用语 |
+ | context | 上下文 | | | |
+ | counterpart | 对侧文件 | | 对应物、配对物 | 双语配对语境；泛指"另一侧"时可写「另一侧」 |
+-| configurable-provider directory | 可配置提供方目录 | | | llm seam 中 `registerConfigurableProviders()` 维护的目录；沿用 Service Catalog →「服务目录」先例 |
+ | context compaction | 上下文压缩 | 上下文压缩（context compaction） | | |
+ | contract | 约定 | | | 如：`pairing contract` →`配对约定` |
+-| Cordis config entry | Cordis 配置项 | | | 指 `cordis.yml` 插件列表中的一项；插件实现本身写`Cordis 插件` |
+-| Cordis plugin | Cordis 插件 | | | Cordis 加载的插件实现，不指 `cordis.yml` 中的一项配置 |
+ | crash recovery | 崩溃恢复 | | | |
+ | deploy root | 部署根目录 | | | |
+ | dormant | 休眠 | | 睡眠、蛰伏 | 指已声明可配置但当前未注册路由的提供方 |
+ | durability | 持久性 | | | |
+-| feature requirement | 功能依赖 | | | 功能或功能选项通过 `requires` 声明的关系 |
+ | event | 事件 | | | |
+ | event log | 事件日志 | | | |
+ | event stream | 事件流 | | | |
+@@ -131,7 +122,7 @@
+ | executor | 执行器 | | | |
+ | expected output | 预期输出 | | 金标 | 指 snapshot 比较产物；翻译语料的人工校准样例不在此列 |
+ | extension | 扩展 | | | |
+-| extension point | 扩展点 | | | 注意与 `seam` 区分 |
++| extension point | 扩展点 | | | 供调用方或实现方扩展行为的位置 |
+ | fail-fast | 快速失败 | | | |
+ | fenced code block | 围栏代码块 | | | 沿用 MDN 中文翻译 |
+ | fingerprint | 指纹 | | | 通用内容指纹；双语配对机制使用 sidecar record 记录两侧 blob hash |
+@@ -158,7 +149,7 @@
+ | opt-out ratio | opt-out 比例 | | 退出检查比例 | |
+ | orphan | 遗留 | | 孤儿、孤立 | 指英文源已不存在的 `.zh.md`（如「遗留译文」）；进程语境按 OS 惯用语译「孤儿进程」 |
+ | orphan branch | 孤立分支 | | 孤儿分支 | 沿用 git 官方中文翻译 |
+-| package | 包 | | | 指 npm 包（`@deepseek-ai/dsh-*`）；`package.json` 等代码标识保持原样 |
++| package | 包 | | | 按目标项目的语言与包管理器解释；`package.json` 等代码标识保持原样 |
+ | pairing | 配对 | | | |
+ | parent-subset grants | 父级子集授权 | | 父集合授权 | 指授权范围仅限于父级所持授权的子集 |
+ | peer dependency | 对等依赖 | 对等依赖（peer dependency） | | |
+@@ -184,7 +175,6 @@
+ | serving interface | 对外服务接口 | | | |
+ | session | 会话 | | | |
+ | session event | 会话事件 | | | |
+-| setup card | 设置卡片 | | | 首次运行时代替行卡直接展开的配置卡 |
+ | sidecar file | 伴随文件 | | | 指与文档同目录的普通伴随文件 |
+ | sidecar record | 伴随记录 | | 旁挂记录 | 指与文档同目录的伴随记录文件 |
+ | smoke test | 冒烟测试 | | | |

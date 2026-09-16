@@ -1,11 +1,21 @@
---- source/scripts/verify-agent-note-classification.ts
-+++ seed/scripts/notes/verify-agent-note-classification.ts
-@@ -12,7 +12,7 @@
+--- migration/upstream/scripts/verify-agent-note-classification.ts.txt
++++ scripts/notes/verify-agent-note-classification.ts
+@@ -4,18 +4,9 @@
+  * in `.agents/notes/README.md`.
+  */
  
- // Keep the former homes unavailable so new notes cannot silently escape this tree.
- for (const legacyRoot of ['docs/rfc', 'docs/rfcs']) {
+-import { existsSync } from 'node:fs'
+-import { resolve } from 'node:path'
+ import { walkAgentNoteTree } from './agent-note-tree.ts'
+ 
+ const { notes, errors } = walkAgentNoteTree()
+-
+-// Keep the former homes unavailable so new notes cannot silently escape this tree.
+-for (const legacyRoot of ['docs/rfc', 'docs/rfcs']) {
 -  if (existsSync(resolve(import.meta.dirname, '..', legacyRoot))) {
-+  if (existsSync(resolve(import.meta.dirname, '../..', legacyRoot))) {
-     errors.push(`legacy-path: ${legacyRoot}/ is forbidden — put Agent Notes under .agents/notes/`)
-   }
- }
+-    errors.push(`legacy-path: ${legacyRoot}/ is forbidden — put Agent Notes under .agents/notes/`)
+-  }
+-}
+ 
+ if (errors.length === 0) {
+   console.log(`verify-agent-note-classification: ${notes.length} Agent Note(s) checked, structure consistent.`)

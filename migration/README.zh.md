@@ -31,6 +31,8 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 [模块 SCHEMA 设计](designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)、[蒸馏记录](schema-distillation.md)及[验收](schema-acceptance.md)维护模块写作约定及其证据。
 
+[去耦设计](designs/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)、[逐项蒸馏](decoupling-distillation.md)及[验收](decoupling-acceptance.md)维护独立方法与不携带来源快照的项目接入。
+
 <a id="ownership"></a>
 
 ## 材料归属

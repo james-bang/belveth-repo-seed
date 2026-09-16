@@ -31,6 +31,8 @@ Start with the overall scope, read the batch design, then compare adaptations wi
 
 The [module SCHEMA design](designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md), [distillation record](schema-distillation.md) and [acceptance](schema-acceptance.md) cover module writing contracts and their evidence.
 
+The [decoupling design](designs/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md), [clause-level adaptations](decoupling-distillation.md) and [acceptance](decoupling-acceptance.md) cover independent methods and source-free project adoption.
+
 <a id="ownership"></a>
 
 ## Ownership

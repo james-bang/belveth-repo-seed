@@ -1,10 +1,10 @@
 # AGENTS.md — The documentation standard
 
-This file defines document structure, Markdown tiers, writing rules, and `verify-doc-budgets` ceilings. Use [dsh-doc](../.agents/skills/dsh-doc/SKILL.md) for placement and validation, and [dsh-prose-standard](../.agents/skills/dsh-prose-standard/SKILL.md) for required coverage and editorial judgment; the [doc-tiers Agent Note](../migration/upstream/.agents/notes/implemented/process/2026-07-04-doc-tiers-and-budgets.md.txt) owns rationale.
+This file defines document structure, Markdown tiers, writing rules, and `verify-doc-budgets` ceilings. Use [dsh-doc](../.agents/skills/dsh-doc/SKILL.md) for placement and validation, and [dsh-prose-standard](../.agents/skills/dsh-prose-standard/SKILL.md) for required coverage and editorial judgment. One home per fact keeps rules consistent; standing instructions link to details so every session need not load the full corpus.
 
 ## Seed applicability
 
-Shared documentation, i18n, Notes and content templates are available. Apply only selected modules. Templates require verified host facts; a passing check does not mean they are filled. DSH products, TypeScript business-document checks, generators and websites are not seed capabilities. Use host commands for business verification and seed commands for documentation tools. Migration designs and evidence preserve decisions, chronology and results under their own format.
+Apply only selected documentation, i18n, Notes and content modules. Templates require verified target-project facts; a passing check does not mean they are filled. Use the target project’s actual commands for business verification and the adopted commands for documentation tools. Generators and websites require their own project configuration and verification. Design and evidence records preserve decisions, chronology and results under their own format. When Notes is not selected, use the project’s existing decision owner; do not create Notes or run its checks implicitly.
 
 Before creating, editing or reviewing content in a selected module, read its SCHEMA: [Subsystems](subsystems/SCHEMA.md), [Guide](guide/SCHEMA.md), [Cookbook](cookbook/SCHEMA.md), or [Postmortem](postmortem/SCHEMA.md). Module READMEs provide navigation; templates are starting points, not separate rule owners.
 
@@ -27,23 +27,23 @@ Each fact has one home: the tier whose job it is; elsewhere, link there.
 | Root `AGENTS.md` | Standing orders: rules an agent needs in context in every session, one to three lines each, linking its home | Stories, worked examples, situational procedures, anything restated from a linked home |
 | Subtree `AGENTS.md` (`packages/`, `docs/`, `.agents/notes/`) | Orders specific to that subtree | Repo-wide rules the root file already carries |
 | [postmortem/](postmortem/README.md) | Incident stories — the only tier where war-story narrative belongs | — |
-| [cookbook/](cookbook/README.md) | Step-by-step how-tos with numbered verify steps | Design rationale (→ the Agent Note each guide links) |
-| Package README | The per-package contract: config, semantics, limitations, extension points, and [Model Experience](cookbook/README.md) | JSDoc restatement, generated-catalog restatement (event/tool tables), other packages' concerns |
+| [cookbook/](cookbook/README.md) | Step-by-step how-tos with numbered verify steps | Design rationale (→ the project decision record each guide links) |
+| Package README | The per-package contract: config, semantics, limitations, extension points, and effects visible to its consumers (including model-visible behavior when applicable) | JSDoc restatement, generated-catalog restatement (event/tool tables), other packages' concerns |
 | Skills (`.agents/skills/`) | Reusable workflows and specialized decision standards | Product and runtime contracts (→ docs or source) |
 
 Architecture owns composition; [subsystems](subsystems/README.md) own interfaces; [guides](guide/README.md) own user tasks; [development](development.md) and [testing](testing.md) own verified contributor commands. [Cookbooks](cookbook/README.md) own repeatable practices; [postmortems](postmortem/README.md) own failure evidence. These are host templates, not seed engineering reports.
 
-Placement: bugs → postmortems; rationale → Agent Notes; procedures → cookbooks; type definitions → subsystems; package contracts → READMEs; standing orders → root `AGENTS.md` with a rationale link.
+Placement: bugs → postmortems; rationale → the project decision owner (Agent Notes when selected); procedures → cookbooks; type definitions → subsystems; package contracts → READMEs; standing orders → root `AGENTS.md` with a rationale link.
 
 ## Writing rules
 
-- **Document current state, not change history.** Name live mechanisms, not PRs, commits, stack positions, or "previously/now/no longer". Keep history in commits, PRs, Agent Notes, or postmortems. General Session-format prose links [version/status authority](../migration/upstream/docs/session-format-status.md.txt); retain numbers for version-specific contracts, examples, or evidence.
+- **Document current state, not change history.** Name live mechanisms, not PRs, commits, stack positions, or "previously/now/no longer". Keep history in commits, PRs, Agent Notes, or postmortems. General format prose links to the project’s owning version/status definition instead of duplicating a changing version number; retain numbers for version-specific contracts, examples, or evidence.
 - **When Notes is selected, every non-trivial change includes at least one Agent Note in the same PR.** Update the owning note or add one; only mechanical/local edits are exempt ([scope](../.agents/notes/README.md)).
 - **One physical line per paragraph** (`verify-md-wrap`): use editor soft-wrap. Code blocks, tables, and list structure keep their formatting; code comments stay under the linter's column limit.
 - **Update the owning subsystem page when its documented interface changes.** Verify excerpts and examples against source using the host language’s tools; seed does not supply business code compilation or API generation.
 - **Pairs update together**: [Terminology-guided](i18n/terminology.md), single-pass active-agent work repositions first-use annotations, preserves untouched prose, and re-records; `dsh-translate-docs` remains user-invoked ([contract](i18n/README.md)).
 - **Comments and JSDoc state complete contracts, not reasoning transcripts.** Preserve behavior, failure, timing, ownership, modality, exceptions, consequences, and non-obvious orientation; delete narration, test walkthroughs, review analysis, and code restatement. Keep the local contract and link its rationale. Use [dsh-prose-standard](../.agents/skills/dsh-prose-standard/SKILL.md) for details.
-- Write directly: name actors and facts ([decision](../migration/upstream/.agents/notes/implemented/process/2026-08-09-concrete-prose-names-actors-and-recorded-facts.md.txt)). Reserve `seam` for the defined capability. Name the exact check, type, API, operation, or behavior instead of metaphorical "gate", "vocabulary", or "surface".
+- Write directly: name actors and facts so a reader can identify who acts and what is verified. Use project-defined terms only with their owning definition. Name the exact check, type, API, operation, or behavior instead of metaphorical "gate", "vocabulary", or "surface".
 
 ## Wordcount Budgets
 
@@ -55,7 +55,7 @@ When the gate goes red:
 2. **Condense** content that belongs here but can be shorter.
 3. **Raise** the ceiling only when the words need the space; justify the manifest diff in the PR. A too-low ceiling is a budget bug.
 
-Ceilings are guardrails, not reduction targets. At or below target, retain at least 5% headroom; above target, freeze the ceiling until relocation or condensation brings the document under target. Lower a ceiling only when the document still has room. Active targets: root `AGENTS.md` ≤ 1,950 and this file ≤ 1,320. Other DSH file budgets remain in the source snapshot and are adopted with their owning modules. Review governs unbudgeted tiers.
+Ceilings are guardrails, not reduction targets. At or below target, retain at least 5% headroom; above target, freeze the ceiling until relocation or condensation brings the document under target. Lower a ceiling only when the document still has room. Active targets: root `AGENTS.md` ≤ 1,950 and this file ≤ 1,320. Review governs unbudgeted tiers.
 
 ## The slop checklist
 

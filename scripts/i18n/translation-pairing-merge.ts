@@ -17,7 +17,6 @@ import {
   languageSwitcherTargets,
   parseTranslationMarkdown,
   parseTranslationPairingManifest,
-  requiresSourceLanguageSwitcher,
   translationPairSourcePredicate,
   translationStructureDiff,
   translationStructureSignature,
@@ -183,8 +182,7 @@ function assertMergedPairStructure(
   const repositoryFileExists = (path: string): boolean => indexFiles.has(path)
   const sourceSwitcherTargets = languageSwitcherTargets(paths.source)
   const zhSwitcherTargets = languageSwitcherTargets(paths.zh)
-  if (requiresSourceLanguageSwitcher(paths.source)
-    && !hasLanguageSwitcher(sourceTree, sourceText, zhSwitcherTargets)) {
+  if (!hasLanguageSwitcher(sourceTree, sourceText, zhSwitcherTargets)) {
     throw new Error(`${paths.source} clean merge lost its language-switcher link to ${basename(paths.zh)}`)
   }
   if (!hasLanguageSwitcher(zhTree, zhText, sourceSwitcherTargets)) {

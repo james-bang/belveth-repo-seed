@@ -1,0 +1,33 @@
+# Agent Note: Independent adopted methods
+
+Status: implemented
+
+English | [中文](2026-09-16-independent-adopted-methods.zh.md)
+
+## Problem
+
+A project cannot use shared methods independently when their operative rules delegate to another product's history or assume its paths, hooks and architecture. Conditional prefaces alone leave conflicting instructions inside the workflow, while product-specific checker exceptions can change a project's validation results.
+
+## Decision
+
+Adopted rules and skills contain their complete reusable methods and necessary rationale. Project-specific commands, branches, hooks and facts come from the target project's actual owners. The seed retains complete upstream originals and clause-level adaptations under migration; adopted projects retain licensing without requiring that source corpus.
+
+Language switchers use relative counterpart links. Pairing has no upstream repository URL or generated-filename exceptions; source discovery does not assume every lib directory is generated. Notes validate their own tree and current format without forbidding a project's separate RFC tree or inheriting another repository's historical cutoff date. Existing historical records can remain in their own system instead of inventing missing alternatives to convert them.
+
+## Alternatives considered
+
+**Keep product branches behind a general applicability preface:** leaves local mandatory instructions and assumed guarantees for the reader to filter, so it does not make methods independently usable.
+
+**Ship a source-reference package with every adopted module:** preserves explanations with less rewriting, but makes projects carry another product's historical context. Complete distilled methods plus source evidence in the seed preserve both independent use and traceability.
+
+**Configure absolute language-switcher URLs:** adds configuration for external README rendering outside the current repository-reading use case. Relative links work within the repository and across branches; external publishing support can be designed when needed.
+
+## Consequences
+
+Distillation requires per-clause review to preserve conditions, exceptions and examples; a smaller file or green test count is not sufficient. Absolute upstream switcher support and product-specific exemptions are intentionally removed. Compatibility identifiers and the documentation toolchain remain, while shared methods use the project's own verification commands.
+
+The [adoption decision](2026-09-15-cross-language-adoption.md), [Notes lifecycle](2026-09-15-notes-lifecycle.md) and [module writing contracts](2026-09-16-module-writing-contracts.md) remain active: module selection, trusted archive baselines and local SCHEMAs still constrain changes. This decision refines source independence, not those mechanisms; none is fully superseded or archived.
+
+## Verification
+
+The [accepted design](../../../../migration/designs/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md) owns scope. [Clause-level distillation](../../../../migration/decoupling-distillation.md) records original requirements, retained methods and capability changes. The [acceptance record](../../../../migration/decoupling-acceptance.md) distinguishes actual checks, new/existing-project exercises, semantic review and uncovered environments.

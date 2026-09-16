@@ -1,10 +1,8 @@
 # Metadata, links, and bilingual pairs
 
-Seed applicability: shared writing, evidence, links, and bilingual rules apply in the first release. DSH package kinds, package-specific gates, website publication, generated references, and automatic pairing merges below are preserved reference branches, enabled only with their owning capability. Use the seed commands in the root README for active verification.
-
 ## Summary
 
-README metadata is a retrieval and template-selection interface, not a miniature report or advertisement. The `kind` field selects exactly one README template that exists in this skill and maps to the document standard; the frontmatter carries no field that a filename convention or an executed gate already owns. Bilingual pages keep equal authority, one-to-one structure, and exact physical line alignment. The `*.i18n.yaml` sidecar records the last-confirmed pair; automatic merges belong to the explicitly configured pairing merge driver. Link syntax must render correctly on GitHub and the documentation site, so repository links stay renderer-valid relative URLs.
+README metadata supports retrieval where the project’s format owner requires it. Template selection follows the actual document job and consumer entry path. Bilingual pages keep equal authority, one-to-one structure, and exact physical line alignment. The sidecar records the last-confirmed pair; automatic merges require a separately configured pairing merge driver. Repository links use renderer-valid relative URLs.
 
 ## Table of Contents
 
@@ -18,48 +16,25 @@ README metadata is a retrieval and template-selection interface, not a miniature
 
 ## README metadata
 
-Start every authored README with YAML frontmatter. Permit custom fields, but keep common fields stable enough for search and indexing.
-
-```yaml
----
-description: "Example capability for users and maintainers choosing, configuring, or debugging the package."
-kind: "package-reference"
----
-```
-
-`description` and `kind` are required for package README pairs. The page title and package manifest already own the name, while the document job and its reader path express the audience; duplicating either in frontmatter adds no retrieval value. The counterpart path comes from the sibling filename (`README.zh.md`), and the sidecar owns pair state, so README-local `i18n` metadata is redundant. Do not add `tags` until a repository-owned taxonomy and search consumer justify them beyond description and full-text search. Keep keys lowercase and hyphenated unless an existing owner defines another spelling, and do not copy volatile code inventories into frontmatter.
+Use the metadata required by the owning module or parser. If it uses a `description`, state what the page covers and when to read it. Avoid duplicating the title, manifest name, or reader path merely to fill fields. Sibling filenames and the sidecar own bilingual pairing; README-local hashes or pairing metadata create competing owners. Do not add `tags` without a governed taxonomy and a real search consumer. Keep keys consistent with the existing format and omit volatile code inventories.
 
 ## The kind system
 
-`kind` selects the document template directly; every kind maps to exactly one template that exists in this skill, and no template exists without a kind. Derive the kind mechanically, in this order:
-
-1. The README is `packages/README.md` or `packages/<group>/README.md` → `package-group`.
-2. The package manifest declares `dsh.bundle.patch` → `package-bundle`.
-3. The package is in the audited library registry of `scripts/doc-standard.spec.ts` → `package-library`.
-4. Everything else — a service default export or an `apply` plugin — is `package-reference`.
-
-| `kind` | Repository position | Template | Standard |
-|---|---|---|---|
-| `package-group` | `packages/README.md`, `packages/<group>/README.md` | [package-group.md](../templates/package-group.md) | Group map: orient the capability family, map its direct packages, explain composition relationships, and link package-owned details. |
-| `package-reference` | `packages/<group>/<package>/README.md` with a plugin entry | [package-reference.md](../templates/package-reference.md) | Package contract: follow the [package README review standard](review.md#package-readme-review) and the canonical [package documentation requirements](../../../../migration/upstream/docs/cookbook/adding-a-package.md.txt). |
-| `package-library` | `packages/<group>/<package>/README.md` with a plain module entry | [package-library.md](../templates/package-library.md) | Library contract: consumer entry points and boundaries; no profile-install path and no mount configuration. |
-| `package-bundle` | `packages/<group>/<package>/README.md` declaring `dsh.bundle.patch` | [package-bundle.md](../templates/package-bundle.md) | Installable layer: the verified `dsh plugin` install path, layer semantics, and patch document. |
-
-Before assigning `package-library` or `package-bundle`, inspect the facts: read `package.json` for `dsh.bundle.patch` and `src/index.ts` for the entry shape (`apply` export or a default service export is a plugin; a plain module API is a library). `dsh plugin --profile <name> add <package>` installs any npm dependency, but the profile reconcile activates a layer only for a package that declares `dsh.bundle`; never present that command as an install path for a library or a plain plugin. The documentation check derives the expected kind from these same facts, rejects another value, and rejects `name`, `audience`, `tags`, and README-local `i18n` metadata. Add a new kind only with a distinct template, an unambiguous repository position or declared owner, and a focused check that maps documents to it.
+The [optional templates](../SKILL.md#kind-system-and-templates) distinguish a group map, component reference, library, and configuration bundle by consumer behavior. They do not require `kind` frontmatter. If the target project already selects templates by `kind`, read its actual mapping and use only supported values. A new value requires a distinct template, an unambiguous owner, and the project’s focused mapping check. Verify the manifest, entry, loader, and activation before classifying; folder names and dependency installation alone are insufficient.
 
 ## Description quality
 
 Agents search frontmatter `description` values to shortlist pages before loading full documents. Write each value like a Skill description: state what the page covers and when a reader should open it. Use one or two concrete sentences, include searchable domain terms, and distinguish the page from nearby owners. Do not summarize every section, claim superiority, repeat the title, advertise vaguely, preserve change history, or write a technical status report.
 
-Good: `The shipped JSONL session-persistence backend for deployments and maintainers choosing, configuring, or debugging per-session durable logs with optional Zstandard compression.`
+Good: `An append-only audit-log library for maintainers choosing retention, reading records, or diagnosing flush failures.`
 
-Weak: `The best and most advanced session storage implementation with lots of optimizations.`
+Weak: `The best and most advanced storage implementation with lots of optimizations.`
 
 ## Repository links and path mentions
 
 Keep link destinations machine-checkable and mentions context-relative. Use fragment-only links for the current page's menu. Use full URLs for external resources.
 
-The desired internal-link model names a target from the repository root, but a leading `/docs/...` Markdown URL resolves outside the repository on GitHub, remains untouched by the website projector, and is skipped by `verify-md-links`. Until a repository-owned resolver supports root paths in every renderer, use the current renderer-valid relative URL in Markdown links and write logical path mentions such as `docs/` or `packages/session/` relative to the discussion. Never adopt an unchecked leading-slash link merely to resemble an absolute path.
+A leading `/docs/...` Markdown URL can resolve outside the repository on GitHub and escape local link checks. Use relative URLs from the current file for repository documents, including both language switchers. Write logical path mentions relative to the discussion. If the project publishes a website, verify its link projection separately; do not replace canonical repository links with site-specific routes.
 
 ## Bilingual line alignment
 

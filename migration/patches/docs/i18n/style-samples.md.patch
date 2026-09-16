@@ -1,14 +1,76 @@
---- source/docs/i18n/style-samples.md
-+++ seed/docs/i18n/style-samples.md
-@@ -14,9 +14,9 @@
+--- migration/upstream/docs/i18n/style-samples.md.txt
++++ docs/i18n/style-samples.md
+@@ -1,50 +1,46 @@
+ # 翻译语体样例（style samples）
  
- 依赖约束规范：各类扩展插件仅依赖抽象接口，严禁直接依赖 `dsh-agent-loop`（该主循环支持替换实现）；`dsh-base` 与 `dsh-sdk-minimal` 等组合包可以组装具体循环。
+-本文件是翻译语体的校准锚点：每组样例是一段英文原文与一段人工定稿的中文译文，覆盖本仓库文档的主要文体。**译文的语体以这些样例为准**——文体样例的效力高于对语气的文字描述，但术语表、忠实性与结构规则仍然优先。翻译或评审时对照最接近的文体样例。本文件中英对照、自成双语，不参与配对（见 [README.md](README.md) 排除清单）。
++本文件是翻译语体的校准锚点：每组样例是一段英文原文与一段用于评审校准的中文译文，覆盖本仓库文档的主要文体。以下产品与测试场景是独立示例，不声明目标项目已采用这些架构、政策或接口。**译文的语体以这些样例为准**——文体样例的效力高于对语气的文字描述，但术语表、忠实性与结构规则仍然优先。翻译或评审时对照最接近的文体样例。本文件中英对照、自成双语，不参与配对（见 [README.md](README.md) 排除清单）。
+ 
+ 维护方式：人工评审校准出新的金标段落后追加到对应文体；发现语义、结构或术语错误时直接修正。新增或修正样例都需经过 PR 评审。
+ 
+ ## ① 架构叙述
+ 
+-> This document describes the architecture of the DeepSeek Harness — the foundation of **DeepSeek Code**. The governing principle, from the microkernel design discussion: **everything is a plugin**. The core is deliberately tiny — a handful of abstract services plus one concrete loop plugin (`dsh-agent-loop`) — and every product feature is a plugin against the extension API described here, without modifying the loop.
++> This example system uses plugins to extend a small processing core. The core owns task scheduling; plugins implement optional transformations through declared interfaces. Adding a transformation does not require changing the scheduler.
+ 
+-本文介绍 DeepSeek Harness 整体架构，它是 **DeepSeek Code** 的底层基座。微内核设计讨论中确立了核心设计准则：**一切皆插件**。内核刻意做得极精简，仅包含少量抽象服务，外加一个实体循环插件 `dsh-agent-loop`。所有产品功能均基于本文定义的扩展接口开发为独立插件，无需改动主循环逻辑。
++示例系统通过插件扩展小型处理内核。内核负责调度任务，插件通过已声明的接口实现可选转换。添加转换功能不需要修改调度器。
+ 
+-> Dependency rule: extension plugins depend on interfaces, never on `dsh-agent-loop` (the loop is swappable); composition bundles such as `dsh-base` and `dsh-sdk-minimal` may assemble the concrete loop.
++> Dependency rule: transformation plugins depend on interfaces, never on the concrete scheduler, so the scheduler can be replaced. The application's composition module may assemble the concrete scheduler and its plugins.
+ 
+-依赖约束规范：各类扩展插件仅依赖抽象接口，严禁直接依赖 `dsh-agent-loop`（该主循环支持替换实现）；`dsh-base` 与 `dsh-sdk-minimal` 等组合包可以组装具体循环。
++依赖规则：转换插件依赖接口，不能依赖具体调度器，以便替换调度器实现。应用的组合模块可以组装具体调度器及其插件。
  
 -> This document covers **behavior**; type definitions live in [subsystems/](../subsystems/core.md), the per-event/service reference lives in the generated regions of [subsystems/](../subsystems/core.md), and package contracts in the package READMEs state each package's required configuration and behavior ([map](../../packages/README.md)).
-+> This document covers **behavior**; type definitions live in [subsystems/](../../migration/upstream/docs/subsystems/core.md.txt), the per-event/service reference lives in the generated regions of [subsystems/](../../migration/upstream/docs/subsystems/core.md.txt), and package contracts in the package READMEs state each package's required configuration and behavior ([map](../../migration/upstream/packages/README.md.txt)).
++> This overview covers behavior and composition. The subsystem reference owns interface definitions; package READMEs own each package's required configuration and consumer-visible behavior. Link those owners instead of copying their contracts into the overview.
  
 -本文档描述整体行为逻辑；类型定义存放于 [subsystems/](../subsystems/core.zh.md)；各类事件、服务的详细参考见 [subsystems/](../subsystems/core.zh.md) 中的生成区块；相应的 README 说明每个包（package）要求的配置和行为（[索引](../../packages/README.zh.md)）。
-+本文档描述整体行为逻辑；类型定义存放于 [subsystems/](../../migration/upstream/docs/subsystems/core.zh.md.txt)；各类事件、服务的详细参考见 [subsystems/](../../migration/upstream/docs/subsystems/core.zh.md.txt) 中的生成区块；相应的 README 说明每个包（package）要求的配置和行为（[索引](../../migration/upstream/packages/README.zh.md.txt)）。
++本概览介绍行为与组合方式。子系统参考文档负责定义接口，包的 README 负责说明各包必需的配置和使用者可观察的行为。请链接到这些内容的归属位置，不要把它们的约定复制到概览中。
  
  ## ② 防御模式规则
  
+-> Hard-won bug-class rules: each pattern below is a class of defect that actually shipped or nearly shipped here, stated as the rule that prevents its recurrence. Read this before writing lifecycle, concurrency, subprocess, or teardown code.
++> The following rules describe failure mechanisms in a hypothetical worker service. Review the relevant lifecycle, concurrency, subprocess, and cleanup contracts before applying these rules to another system.
+ 
+-这些都是踩坑总结得出的缺陷分类规范：下文每种范式都对应一类曾上线、或险些流入线上的问题，每条规范旨在杜绝同类问题复现。编写生命周期、并发、子进程、资源销毁相关代码前，请务必阅读本文档。
++以下规则描述假设的工作进程服务中的失败机制。将这些规则应用于其他系统前，请核对相关的生命周期、并发、子进程及清理约定。
+ 
+-> **Dispose must reach quiescence, not just request it** — A teardown that issues kills/aborts but returns before the work stops leaves orphans. Make cleanup async and await the children's exit (kill → await `done`), and close listener/notification registries BEFORE killing so late completions stay silent. Tests prove disposal waited (pid gone right after `await fiber.dispose()`), not merely that the process eventually dies.
++> **Dispose must reach quiescence, not just request it** — A teardown that issues kills/aborts but returns before the work stops leaves orphans. Make cleanup async and await the children's exit (kill → await `done`), and close listener/notification registries BEFORE killing so late completions stay silent. Tests prove disposal waited (pid gone right after `await worker.dispose()`), not merely that the process eventually dies.
+ 
+-**dispose（资源释放）必须等待所有任务完全停稳，不能仅下发终止指令就返回**：如果清理过程只发出终止或中断信号，却不等任务停止就返回，就会留下孤儿进程。清理应采用异步方式，等待所有子任务彻底退出（先发出终止信号，再等待退出）；发出信号前应先关闭监听器与通知注册表，使延迟到达的完成事件不再触发通知。测试要证明 dispose 的确等到清理完成：执行完 `await fiber.dispose()` 后进程 PID 立即消失，不能只检查进程最终会自行消亡。
++**dispose（资源释放）必须等待所有任务完全停稳，不能仅下发终止指令就返回**：如果清理过程只发出终止或中断信号，却不等任务停止就返回，就会留下孤儿进程。清理应采用异步方式，等待所有子任务彻底退出（先发出终止信号，再等待退出）；发出信号前应先关闭监听器与通知注册表，使延迟到达的完成事件不再触发通知。测试要证明 dispose 的确等到清理完成：执行完 `await worker.dispose()` 后进程 PID 立即消失，不能只检查进程最终会自行消亡。
+ 
+-> **Async state is not synchronous state** — `agent.followup()` does not flip status before returning; a background job's completion races turn boundaries; `reader.close()` fires for both EOF and disposal. Never gate control flow on a status you only just requested — drive lifecycle off the events/promises that actually fire (`agent/status`, `task.done`), and observe the transition (saw `running` THEN `idle`) instead of treating status as a per-follow-up result: several queued follow-ups run as consecutive turns under one `running` interval, while cancellation or disposal can discard unstarted items.
++> **Async state is not synchronous state** — `queue.submit()` does not flip status before returning; a background job's completion races task boundaries; `reader.close()` fires for both EOF and disposal. Never gate control flow on a status you only just requested — drive lifecycle off the events/promises that actually fire (`worker/status`, `task.done`), and observe the transition (saw `running` THEN `idle`) instead of treating status as a per-submission result: several queued submissions run as consecutive tasks under one `running` interval, while cancellation or disposal can discard unstarted items.
+ 
+-**异步状态不等同于同步瞬时状态**：调用 `agent.followup()` 不会在返回前同步更新状态；后台任务的完成时间与轮次边界存在竞态；`reader.close()` 既会在读到文件末尾时触发，也会在资源释放时触发。切勿把刚刚发起的状态变更当成已经生效，据此控制流程；生命周期逻辑应以实际触发的事件和已完成的 promise（`agent/status`、`task.done`）为准，并观察完整的状态变化（先 `running`，再 `idle`），不要把状态当作逐次 `followup()` 的结果：多次排队的 `followup()` 会作为连续轮次运行，但可能共用一个 `running` 区间；取消或资源释放还可能丢弃尚未启动的队列项。
++**异步状态不等同于同步瞬时状态**：调用 `queue.submit()` 不会在返回前同步更新状态；后台任务的完成时间与任务边界存在竞态；`reader.close()` 既会在读到文件末尾时触发，也会在资源释放时触发。切勿把刚刚发起的状态变更当成已经生效，据此控制流程；生命周期逻辑应以实际触发的事件和已完成的 promise（`worker/status`、`task.done`）为准，并观察完整的状态变化（先 `running`，再 `idle`），不要把状态当作逐次 `submit()` 的结果：多次排队的 `submit()` 会作为连续任务运行，但可能共用一个 `running` 区间；取消或资源释放还可能丢弃尚未启动的队列项。
+ 
+ ## ③ 测试政策清单
+ 
+-> **Coverage gate** (`pnpm run test:coverage`): the gating run, per-file 100% on `packages/*/*/src`. An uncovered line is often dead code the gate is correctly flagging for deletion, not a missing test to bolt on. Line coverage is necessary, never sufficient — it proves lines ran, not that the feature works as shipped.
++> **Coverage gate**: use the target project's configured scope and threshold. Investigate each uncovered line before adding a test: it may be dead code that should be deleted. A passing line-coverage check proves that lines ran, not that the feature works through its actual entry point.
+ 
+-覆盖率门禁（`pnpm run test:coverage`）：作为合入门禁校验，要求 `packages/*/*/src` 目录下每个文件行覆盖率达到 100%。未覆盖代码行大多是无用死代码，门禁标记这类代码是提示删除，而非单纯补充测试。行覆盖率是必要条件，但远不充分：它仅能证明代码被执行过，无法保证功能符合线上预期。
++**覆盖率门禁**：使用目标项目配置的范围与阈值。补充测试前，应先调查每条未覆盖代码：它可能是应当删除的死代码。行覆盖率检查通过只能证明代码行已执行，不能证明功能通过真实入口正常工作。
+ 
+-> We are DeepSeek — do not ration real-API tests. A no-key test proves the plumbing; only a with-key run proves the agent works against a real model. Write many: real prompts that write files, multi-turn conversations, tool use, cancellation mid-stream. Cheapest and highest-value are **smoke tests** that boot the real example, send one real prompt, and check the world — they catch the "green unit tests, broken product" class that mocks structurally cannot. The self-skip exists only so secretless CI and keyless contributors aren't blocked; it is not a cost signal.
++> A credential-free test can prove local request handling, but only an authenticated run proves integration with the real service. Choose cases for the claimed behavior: successful requests, file output, repeated requests, and cancellation during streaming. A smoke test should start the real example, send a real request, and inspect externally observable results; mocks cannot establish that the deployed integration works. If missing credentials cause a skip, report that integration as unverified.
+ 
+-我们是 DeepSeek：真实接口相关测试不得刻意缩减用例数量。无密钥测试仅能验证底层通路；只有携带有效密钥执行的用例，才能确认 agent（智能体）可正常对接真实模型。请大量编写此类测试：包含文件写入类真实提示词、多轮对话、工具调用、流式中途取消等场景。
+-
+-成本最低、收益最高的是**冒烟测试**：拉起完整真实示例，发送一条真实提示，并检查文件、进程等外部可观察结果。这类用例能捕获一类问题——单元测试全部绿灯，但产品实际运行故障，单靠 mock 完全无法发现这类缺陷。
+-
+-自带自动跳过逻辑，仅用于保障无密钥 CI 环境、无权限贡献者不会被流程拦截，不代表可以以此为由削减真实接口测试投入。
++无凭据测试可以证明本地请求处理逻辑正常，但只有经过身份验证的运行才能证明与真实服务的集成有效。应根据所声称的行为选择用例，包括成功请求、文件输出、重复请求及流式处理中途取消。冒烟测试应启动真实示例、发送真实请求，并检查外部可观察的结果；mock 不能证明部署后的集成可用。如果缺少凭据导致跳过测试，应将该集成报告为未验证。
+ 
+ > **Prefer the real implementation over a mock** — Mock only genuinely expensive or non-deterministic dependencies (the LLM adapter, the network, the clock); keep everything downstream real. A hand-rolled stand-in proves the bridge moves bytes, not that the shipping tool behaves as asserted — the two drift while the test stays green.
+ 
+@@ -84,4 +80,4 @@
+ - 长段按语义单元拆段，一段一件事；名词短语展开为动词句。
+ - 母语重写不等于删减：原文每个语义成分都要落地。
+ - 样例与 [terminology.md](terminology.md) 冲突时，以术语表为准：收录样例前按表修正术语（例如 agent、mock、LLM 保留英文，cancellation 译「取消」）。
+-- 代码体标识符（事件名 `agent/status`、状态值 `running`、包名 `dsh-bash-local` 等）在译文中保留 code span 原文，不得口语化改写；Pass 2 必须逐句核验。
++- 代码体标识符（事件名 `worker/status`、状态值 `running`、包名 `example-worker` 等）在译文中保留 code span 原文，不得口语化改写；Pass 2 必须逐句核验。

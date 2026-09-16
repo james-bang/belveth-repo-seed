@@ -1,11 +1,11 @@
---- source/.agents/notes/README.md
-+++ seed/.agents/notes/README.md
+--- migration/upstream/.agents/notes/README.md.txt
++++ .agents/notes/README.md
 @@ -16,11 +16,13 @@
  
  The date in the filename is when the topic was **first proposed** (per git history). Cross-references between Agent Notes use relative markdown links (`[topic](../../implemented/architecture/2026-…-….md)`) — never bare prose or numbers — so they are mechanically checkable and survive moves between folders.
  
 -The active lifecycle tree is the working inventory: browse its lifecycle/class folders or search the repository. Do not add a centralized `INDEX.md`; the [no-index Agent Note](implemented/process/2026-07-19-remove-generated-agent-note-index.md) owns the rationale. Low-future-value implemented records move to the separate frozen [`archived/`](archived/AGENTS.md) tree described below.
-+The active lifecycle tree is the working inventory: browse its lifecycle/class folders or search the repository. Do not add a centralized `INDEX.md`; the [no-index Agent Note](../../migration/upstream/.agents/notes/implemented/process/2026-07-19-remove-generated-agent-note-index.md.txt) owns the rationale. Low-future-value implemented records move to the separate frozen [`archived/`](archived/AGENTS.md) tree described below.
++The active lifecycle tree is the working inventory: browse its lifecycle/class folders or search the repository. Do not add a centralized `INDEX.md`: it duplicates path, date, and title facts and makes unrelated additions and moves contend on one file. Regenerating an index does not remove that contention; an on-demand renderer adds a command without improving on tree navigation, and a handwritten index also risks omission and ordering errors. Readers use the tree or search rather than a single chronological page. Low-future-value implemented records move to the separate frozen [`archived/`](archived/AGENTS.md) tree described below.
 +
 +<a id="classification"></a>
  
@@ -21,7 +21,7 @@
  The archive is path-encoded as `archived/{class}/yyyy-mm-dd-topic-title.md`; `implemented` is deliberately absent because only implemented notes can enter it. An archival change moves the complete English/Chinese/sidecar triplet, retains `Status: implemented`, inserts the same `Archived: YYYY-MM-DD` line immediately below that status in both language files, re-records the sidecar, and repairs or deletes inbound links. These are the only permitted content changes during archival.
  
 -Once sealed, every archived triplet is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../scripts/verify-archived-agent-notes.ts) enforces the closed class tree, complete triplets, archive metadata, sidecar hashes, and the append-only frozen-content manifest. The [archive-policy Agent Note](implemented/process/2026-07-26-frozen-agent-note-archive.md) owns the rationale.
-+Once sealed, every archived triplet is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../scripts/notes/verify-archived-agent-notes.ts) enforces the closed class tree, complete triplets, archive metadata, sidecar hashes, and the append-only frozen-content manifest. The [archive-policy Agent Note](../../migration/upstream/.agents/notes/implemented/process/2026-07-26-frozen-agent-note-archive.md.txt) owns the rationale.
++Once sealed, every archived triplet is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../scripts/notes/verify-archived-agent-notes.ts) enforces the closed class tree, complete triplets, archive metadata, sidecar hashes, and the append-only frozen-content manifest. Frozen history preserves evidence without the factual, translation, and link maintenance cost of active guidance. Continuing ordinary checks or allowing factual refreshes would recreate that burden and blur historical truth; deleting every completed note would erase useful evidence. Search the archive explicitly when investigating history rather than treating it as the active decision inventory.
 +
 +<a id="when-to-write-one"></a>
  
@@ -36,7 +36,20 @@
  ## The file format
  
 -Every active Agent Note follows one in-file format, enforced by `pnpm run verify-agent-note-format` ([scripts/verify-agent-note-format.ts](../../scripts/verify-agent-note-format.ts), part of `doc-sync`); the rationale for the format — and the alternatives it rejected — is [the uniform-format Agent Note](implemented/process/2026-07-05-uniform-agent-note-format.md). Archived notes retain the format they had when sealed plus the archive-date line above.
-+Every active Agent Note follows one in-file format, enforced by `pnpm run verify-agent-note-format` ([scripts/notes/verify-agent-note-format.ts](../../scripts/notes/verify-agent-note-format.ts), part of `test:docs`); the rationale for the format — and the alternatives it rejected — is [the uniform-format Agent Note](../../migration/upstream/.agents/notes/implemented/process/2026-07-05-uniform-agent-note-format.md.txt). Archived notes retain the format they had when sealed plus the archive-date line above.
++Every active Agent Note follows one in-file format, enforced by `pnpm run verify-agent-note-format` ([scripts/notes/verify-agent-note-format.ts](../../scripts/notes/verify-agent-note-format.ts), part of `test:docs`). Canonical headers and lifecycle sections prevent copied templates and lifecycle moves from leaving mixed formats; header-only normalization would leave body ambiguity, while a rigid complete template would erase necessary technical sections. Folder-checked status and the title prefix keep files self-describing outside the tree; filename dates and Git history carry chronology. A single README keeps the contract discoverable, and mechanical checks enforce what conventions alone can miss. Archived notes retain the format they had when sealed plus the archive-date line above.
  
  ### The header block
+ 
+@@ -110,11 +116,7 @@
+ 
+ Every Agent Note carries an `## Alternatives considered` section: each genuine alternative and why it lost, one bold-led paragraph per alternative or a `### Why not <X>?` subsection per contested one. A decision recorded without what it beat invites re-litigation — the failure Agent Notes exist to prevent.
+ 
+-Alternatives are recorded, never invented. An Agent Note dated before 2026-07-05 whose alternatives are not reconstructible from the record carries this exact comment in place of the section, which the gate accepts for pre-format files only:
+-
+-```markdown
+-<!-- agent-note-format: alternatives-not-recorded (pre-format Agent Note) -->
+-```
++Alternatives are recorded, never invented. Every active Note follows this format regardless of its filename date; a historical exemption comment cannot replace the required section. Existing project ADRs, RFCs, and other decisions may remain in their original homes and be linked from Notes. Do not bulk-convert them or fabricate alternatives to satisfy the gate. Deliberate import requires an explicit, truthful migration rule based on the actual source records; this format supplies no date-based exemption or automatic history converter.
+ 
+ ### Moving between lifecycles
  

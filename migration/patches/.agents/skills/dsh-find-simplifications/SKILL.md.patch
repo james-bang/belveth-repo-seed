@@ -1,59 +1,152 @@
 --- migration/upstream/.agents/skills/dsh-find-simplifications/SKILL.md.txt
 +++ .agents/skills/dsh-find-simplifications/SKILL.md
-@@ -1,17 +1,26 @@
+@@ -1,18 +1,19 @@
  ---
  name: dsh-find-simplifications
 -description: 'Use when working in the deepseek-harness repo to find non-obvious simplification candidates, remove redundant comments or implementation-heavy documentation, write proposed Agent Notes or inline TODO/FIXME/XXX notes, audit or coalesce superseded Agent Notes, or fold worthwhile simplification ideas from another PR; especially for dead, duplicated, speculative, over-built, added-then-removed, or hand-rolled-where-a-dependency-exists surfaces.'
 +description: 'Use when working in a repository adopting this seed to find non-obvious simplification candidates, remove redundant comments or implementation-heavy documentation, write proposed Agent Notes or inline TODO/FIXME/XXX notes, audit or coalesce superseded Agent Notes, or fold worthwhile simplification ideas from another PR; especially for dead, duplicated, speculative, over-built, added-then-removed, or hand-rolled-where-a-dependency-exists surfaces.'
  ---
  
- # Finding DeepSeek Harness Simplifications
-+
-+## Seed applicability
-+
-+Use this method with the adopting project’s current source, architecture and documented business checks. Read [project development](../../../docs/development.md) and [testing](../../../docs/testing.md); an unfilled template is missing evidence, not a command to guess. The [adoption checklist](../../../migration/adoption.md) owns module dependencies and command merging.
-+
-+DSH package names, Cordis, Session, invariant companions, Remote types, UI dictionaries, hooks, stack commands and product test lanes below are source-calibrated branches: apply them only if the host implements that contract and documents its commands. They are not requirements to install DSH tooling. Preserved `.txt` links are evidence and complete reference methods, not active host rules. For ordinary Git scope inspect the verified base-to-head diff plus staged, unstaged and untracked paths; use a host scope tool only if supplied.
-+
-+When Notes is selected, use its active lifecycle and record meaningful decisions. Otherwise use the host’s documented decision owner; do not invoke Notes checks, create Notes as an implicit dependency, or read an absent Notes entry. A missing owner or required business check is an explicit handoff gap. Seed documentation checks are `pnpm run test:docs`; tool changes also require `pnpm run lint` and `pnpm run test:tools`. Business checks remain separate.
-+
+-# Finding DeepSeek Harness Simplifications
++# Finding Project Simplifications
  
- This skill helps turn a broad "find things to simplify" request into evidence-backed Agent Notes that remove or collapse existing harness surface area. It is guidance, not a checklist: follow the code, keep judgment active, and prefer a few well-proven candidates over a pile of thin guesses.
+-This skill helps turn a broad "find things to simplify" request into evidence-backed Agent Notes that remove or collapse existing harness surface area. It is guidance, not a checklist: follow the code, keep judgment active, and prefer a few well-proven candidates over a pile of thin guesses.
++## Project context
  
- ## Start With Repo Context
+-## Start With Repo Context
++Read root and affected-directory `AGENTS.md`, [development](../../../docs/development.md), [testing](../../../docs/testing.md), and [architecture](../../../docs/architecture.md). Verify current consumers, supported platforms, compatibility promises, release status, and the project's recorded rationale before proposing removal. An unfilled template is missing evidence, not permission to assume a pre-release policy or discard compatibility.
  
 -- Read `AGENTS.md`, especially the pre-release stance and the conventions (including the tests-are-not-golden-truth and Agent Notes-are-not-golden-truth doctrines), plus [docs/defensive-patterns.md](../../../docs/defensive-patterns.md) and [docs/testing.md](../../../docs/testing.md).
-+- Read `AGENTS.md`, especially the pre-release stance and the conventions (including the tests-are-not-golden-truth and Agent Notes-are-not-golden-truth doctrines), plus [docs/defensive-patterns.md](../../../migration/upstream/docs/defensive-patterns.md.txt) and [docs/testing.md](../../../docs/testing.md).
- - Skim [docs/architecture.md](../../../docs/architecture.md) before judging anything under `packages/`; simplifications that fight the service map or event taxonomy need extra evidence.
+-- Skim [docs/architecture.md](../../../docs/architecture.md) before judging anything under `packages/`; simplifications that fight the service map or event taxonomy need extra evidence.
 -- Use the Agent Note tree and its [rules](../../notes/README.md) to understand intentional architecture. The most relevant implemented examples are [drop mutable session summary](../../notes/archived/simplification/2026-06-19-drop-mutable-session-summary.md), [handle-based session persistence](../../notes/implemented/architecture/2026-08-27-handle-based-session-persistence.md), [JSONL-only first-party Session persistence](../../notes/implemented/simplification/2026-08-30-jsonl-only-session-persistence.md), [capability seams](../../notes/implemented/architecture/2026-06-13-capability-seams.md), and the twin-adapter Agent Notes.
-+- Use the Agent Note tree and its [rules](../../notes/README.md) to understand intentional architecture. The most relevant implemented examples are [drop mutable session summary](../../../migration/upstream/.agents/notes/archived/simplification/2026-06-19-drop-mutable-session-summary.md.txt), [handle-based session persistence](../../../migration/upstream/.agents/notes/implemented/architecture/2026-08-27-handle-based-session-persistence.md.txt), [JSONL-only first-party Session persistence](../../../migration/upstream/.agents/notes/implemented/simplification/2026-08-30-jsonl-only-session-persistence.md.txt), [capability seams](../../../migration/upstream/.agents/notes/implemented/architecture/2026-06-13-capability-seams.md.txt), and the twin-adapter Agent Notes.
- - Treat dual LLM adapters as intentional by default. Session persistence is different: JSONL is the sole first-party provider, while the backend-neutral service remains available to out-of-tree providers. Do not propose deleting an LLM twin or the persistence seam as "low effort" unless the user explicitly overrides that constraint. Removing an unused method or hook inside a protected seam can still be valid if it does not collapse the protected design.
+-- Treat dual LLM adapters as intentional by default. Session persistence is different: JSONL is the sole first-party provider, while the backend-neutral service remains available to out-of-tree providers. Do not propose deleting an LLM twin or the persistence seam as "low effort" unless the user explicitly overrides that constraint. Removing an unused method or hook inside a protected seam can still be valid if it does not collapse the protected design.
++Use the project's existing decision owner. When Notes is adopted, read its existing `.agents/notes/README.md` and lifecycle entry; the Notes-specific sections below apply only then. Otherwise record proposals in the project's established format, without creating Notes or executing its checks. Report missing decision ownership explicitly.
++
++This skill turns a broad simplification request into evidence-backed proposals that remove or collapse maintained surface area. It is guidance, not a checklist: prefer a few proven candidates over many guesses. Tests and decision records explain behavior and rationale; neither makes an obsolete requirement immune to evidence-based reconsideration.
++
++Identify intentional extension points and independent implementations before surveying. A provider absent from this checkout may still serve a supported external consumer. Do not collapse a documented architectural choice without evidence addressing its reason or explicit authorization to change the requirement. An unused method inside that boundary may still be removable without eliminating the extension contract.
  
  ## What Counts As A Strong Candidate
-@@ -25,7 +34,7 @@
+ 
+@@ -20,29 +21,29 @@
+ 
+ - A public method, event, config knob, registry notification, helper, package, durable event, or test artifact has no production consumer.
+ - Tests or docs are the only consumers, and the behavior they pin is not load-bearing.
+-- Two representations mirror the same fact, especially across durable session events and transient `agent/*` events.
++- Two representations mirror the same fact, especially across persisted records and transient notifications.
+ - A seam has methods every implementation must support but no consumer uses.
  - A separate package exists only for test/demo/support code and adds publish or dependency overhead.
- - A feature implements speculative product generality: multi-session/session-load, background job rosters, live registry invalidation, mid-turn steering, tool-owned UI rendering, and similar designs with no product owner.
+-- A feature implements speculative product generality: multi-session/session-load, background job rosters, live registry invalidation, mid-turn steering, tool-owned UI rendering, and similar designs with no product owner.
++- A feature implements speculative product generality: such as background job inventories, live invalidation, or pluggable presentation with no supported consumer.
  - An invariant, rollback path, set of expected outputs, or special-case test exists only to protect an unused API.
 -- Hand-rolled code reimplements what a well-maintained external package or a Node builtin at the engine floor already provides, and the swap would delete the implementation plus its dedicated tests ([dependency policy](../../notes/implemented/process/2026-07-26-dependencies-over-hand-rolling.md)).
-+- Hand-rolled code reimplements what a well-maintained external package or a Node builtin at the engine floor already provides, and the swap would delete the implementation plus its dedicated tests ([dependency policy](../../../migration/upstream/.agents/notes/implemented/process/2026-07-26-dependencies-over-hand-rolling.md.txt)).
++- Hand-rolled code reimplements what a well-maintained external package or a standard-library feature at the supported runtime floor already provides, and the swap would delete the implementation plus its dedicated tests.
  - The simplified behavior may differ slightly, but the new behavior is still reasonable and easier to explain.
  
  Thin candidates are not enough for an Agent Note: deleting one typo, running `knip` once, removing an intentionally documented backend/adapter, or flagging "this looks complex" without call-site proof.
-@@ -63,7 +72,7 @@
+ 
+-### Audit invariant companions
++### Audit runtime consistency checks
+ 
+-Treat an invariant companion as useful only when it compares independently produced observations that can diverge. Remove empty installers and checks that merely inspect service presence, plugin metadata, fixed examples, or the result of calling the same mutation they claim to verify. For every omission, remove the export, build entry, invariant-only compiler reference or dependency, and companion-only test, then record the package-specific reason in both package READMEs. Keep a companion when it compares distinct event producers, durable history, or independently mutable data, even if the package also validates inputs synchronously.
++Keep a checker when it compares independently produced observations that can diverge, such as distinct event producers, persisted history, or independently mutable data, even if inputs are also validated synchronously. Empty installers and checks that only inspect service presence, metadata, fixed examples, or the result of the same mutation they claim to verify do not establish such a relationship. Move useful load or unit checks to their appropriate tests. When removing a checker, remove unused exports, build entries, dependencies, and checker-only tests, and record the component-specific reason in its documentation.
+ 
+ ## Survey Broadly
+ 
+ Use parallel subagents when the user asks for breadth or many candidates. Give each agent a domain and require evidence, not guesses. Useful domains:
+ 
+-- Agent loop and session log: turn/step boundaries, steering, abort/cancel, durable events, replay, load/resume.
+-- ACP automation and human UI APIs: prompt settlement and teardown on the protocol side; transcript rendering and interaction state on the UI side.
+-- LLM/tools/system prompt: stream/generate APIs, assemblers, registries, tool schema defaults, presentation hooks.
+-- Bash and tool execution: foreground/background split, job ownership, output spill files, executor methods.
+-- Packages/examples/scripts/tests: package splits, static inventories, redundant snapshot expected outputs, support packages.
++- State and persistence: lifecycle transitions, cancellation, durable records, replay, and recovery.
++- Protocol and UI: request settlement, teardown, rendering, and interaction state.
++- Public APIs and configuration: consumers, defaults, registries, and extension points.
++- Processes and task execution: foreground/background work, resource ownership, and retained output.
++- Components, examples, scripts, and tests: packaging, generated inventories, expected outputs, and support code.
+ 
+ If subagents are unavailable, simulate the same breadth yourself. Do not let the first good candidate stop the survey.
+ 
+@@ -57,39 +58,41 @@
+ 
+ ## Audit Trust And Lifecycle Boundaries
+ 
+-For every defensive copy, freeze, validator, and callback capture, name where the value came from and who owns it next. Same-process typed service/plugin calls ordinarily borrow readonly values; parsers, config loaders, queues, model/tool JSON, durable files, workers, processes, and wire decoders own or validate their data. Tests built around hostile getters, fake typed objects, callback replacement, or mutation after a same-process handoff are evidence of a potentially speculative contract, not automatic justification for keeping it.
++For every defensive copy, freeze, validator, and callback capture, name where the value came from and who owns it next. Use the project's actual ownership and type guarantees: same-process calls that explicitly borrow readonly values do not need duplicate validation, while parsers, config loaders, queues, external JSON, durable files, workers, processes, and wire decoders may cross validation or ownership boundaries. Tests built around hostile getters, fake typed objects, callback replacement, or mutation after a same-process handoff are evidence of a potentially speculative contract, not automatic justification for keeping it.
+ 
+ For complex asynchronous code, draw the ownership graph and map each sentinel, readiness promise, cancellation path, disposer, and state flag to a distinct owner or transition. When several mechanisms mirror the same liveness or settlement fact, propose one transaction or lifecycle controller instead. Preserve separate machinery where it protects synchronous publication and rollback, callback containment, first-terminal-outcome arbitration, worker/process ownership, or dispose-to-quiescence.
  
  ## Hand-Rolled Code Versus A Dependency
  
 -Introducing a dependency is a valid simplification move, not a policy exception: the [dependency policy](../../notes/implemented/process/2026-07-26-dependencies-over-hand-rolling.md) owns the bar. When surveying, ask of protocol parsers, framers, retry/backoff loops, glob matchers, diff engines, and similar infrastructure: does a well-maintained npm package or a Node builtin at the repo's engine floor already do this?
-+Introducing a dependency is a valid simplification move, not a policy exception: the [dependency policy](../../../migration/upstream/.agents/notes/implemented/process/2026-07-26-dependencies-over-hand-rolling.md.txt) owns the bar. When surveying, ask of protocol parsers, framers, retry/backoff loops, glob matchers, diff engines, and similar infrastructure: does a well-maintained npm package or a Node builtin at the repo's engine floor already do this?
++A dependency can simplify code when permitted by the project's dependency policy. Check whether a maintained library or a standard-library facility at the supported runtime floor covers the actual parser, framing, retry, matching, or diff contract.
  
- Prove a dependency-swap candidate like any other, plus:
+-Prove a dependency-swap candidate like any other, plus:
++Prove the candidate, including these costs:
  
-@@ -143,7 +152,7 @@
+-- Read the hand-rolled implementation and name the exact surface the package covers; residual semantics the package does not cover count against the swap and stay in the Agent Note.
+-- Check the package's health honestly (maintenance, adoption, transitive footprint) and prefer builtins when the engine floor has them.
+-- Check the Agent Note tree first: schemastery, vendored Cordis, the twin adapters, and other recorded seams are settled — a swap that collapses one needs to beat the recorded rationale, not just cite the policy.
+-- Weigh net deletion: implementation plus dedicated tests plus docs, minus the glue that remains. A wrapper that relocates the same complexity is not a win.
++- Read the existing implementation and name the exact behavior covered; residual semantics and compatibility requirements count against the swap and remain explicit in the proposal.
++- Check maintenance, adoption, licensing, security exposure, transitive footprint, and supported platforms from current evidence. Prefer an adequate builtin when available at the minimum supported runtime.
++- Read current decision records first. A replacement must address the recorded architectural reason; availability of a package alone does not overturn it.
++- Weigh net deletion: implementation, dedicated tests, and docs removed, minus glue and new maintenance obligations. A wrapper that relocates the same complexity is not a win.
+ 
+ ## Prove Or Reject Each Candidate
+ 
+ For every symbol or behavior, classify consumers before writing:
+ 
+-- Production corpus: `packages/*/src`, `examples/*/src`, `examples/**/*.yml`, runtime scripts, and loader/config paths.
++- Production corpus: actual shipped source, configuration, runtime scripts, exported interfaces, and dynamic entry paths. Derive locations from this project's build and execution configuration.
+ - Non-production corpus: tests, README/docs, Agent Notes, snapshots, generated expected outputs, and comments.
+ - Ambiguous corpus: examples and scripts that may be product smoke paths. Inspect usage before classifying.
+ 
+-Use `rg` first. Good searches include the exact symbol, event name, package name, config key, method name with both `.name(` and `name(`, and any wire strings. Then read the call sites, public interfaces, dynamic event names, tests, docs, and Cordis loader paths.
++Use `rg` first. Good searches include the exact symbol, event name, package name, config key, method name with both `.name(` and `name(`, and any wire strings. Then read the call sites, public interfaces, dynamic event names, tests, docs, and configured dynamic-loading paths.
+ 
+ Reject or downgrade a candidate when:
+ 
+ - A production caller exists and the simplification would be a feature decision rather than a cleanup.
+-- The API is explicitly justified by an implemented Agent Note or a hard-won defensive pattern, and the new evidence does not beat that reason.
++- The API is explicitly justified by a current decision record or a demonstrated failure-prevention pattern, and the new evidence does not beat that reason.
+ - The removal would force unrelated churn without actually reducing the public API or required behavior.
+ - The idea is correct but tiny. Add a targeted TODO/FIXME/XXX instead, using the urgency semantics in [docs/development.md](../../../docs/development.md).
+ 
+ ## Coalesce Superseded Agent Notes
++
++This section applies only when Notes is adopted. For another decision system, preserve the same evidence and surviving obligations using its own lifecycle and retention policy.
+ 
+ Audit the Agent Note tree when the user asks to reduce or coalesce it, or when the simplification being implemented makes an owning note obsolete. Do not expand every code-simplification survey into a repository-wide note audit.
+ 
+@@ -108,6 +111,8 @@
+ Reject consolidation when the removal is only one transport, default, implementation, or presentation of a feature; when persisted data or compatibility handling survives; or when the removal note does not yet carry enough rationale to prevent accidental reintroduction. A current negative design decision may legitimately need its own note even though the removed implementation is gone.
+ 
+ ## Write The Agent Note
++
++When Notes is adopted, use its current template as the required format; the prompts below supplement it and do not replace required lifecycle or alternatives sections. Otherwise use the existing project decision format.
+ 
+ Create one file per durable proposal under `.agents/notes/<lifecycle>/<class>/yyyy-mm-dd-topic.md`, following the lifecycle and classification rules in `.agents/notes/README.md`. Keep prose paragraphs on one physical line and use relative Markdown links.
+ 
+@@ -133,17 +138,17 @@
+ 
+ ## When Folding Another PR Or Branch
+ 
+-Diff the sibling branch against `origin/master`, not against the current PR branch, so you see its independent contribution. For each item:
++Verify and fetch the sibling branch's actual PR base or documented branch point, then inspect its merge-base diff against that reference. Do not assume the default branch or compare against an unrelated current PR; a stacked branch must be compared with its actual parent to isolate its contribution. For each item:
+ 
+ - Port non-overlapping Agent Notes or TODOs that meet the quality bar.
+ - Consolidate overlapping material into the existing Agent Note that owns the topic.
+ - Do not port duplicate or lower-confidence proposals just to preserve the count.
+ - Update the PR body so reviewers see the true candidate count and scope.
+-- Close the duplicate PR only when the user asked you to, or when you clearly own that housekeeping.
++- Close a duplicate PR only within the user-authorized scope.
  
  ## Validation And PR Hygiene
  
 -For docs-only Agent Note work, run at least `pnpm run doc-sync`, `pnpm run lint`, and `git diff --check`. For code comments or skill changes, also run the relevant validator when one exists. Select any other evidence from the outgoing diff; the pre-push hook contributes typecheck only.
-+For docs-only Agent Note work, run at least `pnpm run test:docs`, `pnpm run lint`, and `git diff --check`. For code comments or skill changes, also run the relevant validator when one exists. Select any other evidence from the outgoing diff; the pre-push hook contributes typecheck only.
++Run the project's required documentation checks, applicable lint and skill validators, and `git diff --check`. Select additional evidence from the actual outgoing diff using [pre-push checks](../dsh-pre-push-checks/SKILL.md). Confirm installed hook behavior before crediting it with any validation; business checks remain separate from documentation checks.
  
  When opening or updating a PR, summarize:
  

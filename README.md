@@ -83,6 +83,8 @@ Follow the [adoption checklist](migration/adoption.md) and [module file inventor
 
 Websites, TypeScript business-document checkers, DSH product generators and module installers are outside this release. The [final design](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md) and [final acceptance](migration/final-acceptance.md) distinguish requirements from executed evidence.
 
+Adopted rules and methods are self-contained; projects do not need the upstream snapshot corpus. Use relative links for language switching. The [decoupling record](migration/decoupling-distillation.md) explains product-specific removals, preserved methods and capability changes; [current acceptance](migration/decoupling-acceptance.md) reports the exercised new-project and existing-project paths.
+
 ## Dev Note
 
 None.

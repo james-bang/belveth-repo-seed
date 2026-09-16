@@ -1,13 +1,60 @@
 --- migration/upstream/.agents/skills/dsh-archive-agent-notes/SKILL.md.txt
 +++ .agents/skills/dsh-archive-agent-notes/SKILL.md
-@@ -6,6 +6,8 @@
- # Archive DeepSeek Harness Agent Notes
+@@ -1,11 +1,13 @@
+ ---
+ name: dsh-archive-agent-notes
+-description: Use when adding, auditing, pruning, archiving, restoring, or reviewing Agent Notes in deepseek-harness; checks every new note for superseded active records, classifies implemented notes by future decision value, deletes rejected notes that no longer prevent a tempting fallacy, and applies the frozen archived/{kind} triplet and manifest rules.
++description: Use when adding, auditing, pruning, archiving, restoring, or reviewing Agent Notes in a repository adopting this method; checks every new note for superseded active records, classifies implemented notes by future decision value, deletes rejected notes that no longer prevent a tempting fallacy, and applies the frozen archived/{kind} triplet and manifest rules.
+ ---
+ 
+-# Archive DeepSeek Harness Agent Notes
++# Archive Agent Notes
  
  Reduce the active decision corpus without erasing history that can still guide work. Judge every note semantically; word count and age are discovery aids, never archive criteria.
 +
-+Seed scope: apply this complete Notes method to seed records. DSH examples below calibrate judgment; they are not seed history. Product catalogs and additional DSH checks apply only to adopted modules. Use the active seed commands; source snapshots are reference evidence.
++Apply this workflow when the project adopts Notes. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
  
  ## Read the contracts
+ 
+@@ -29,27 +31,27 @@
+ 
+ ## Calibrated examples
+ 
+-These examples set the bar; the word counts demonstrate that size is not the test.
++These hypothetical examples calibrate future decision value; neither length nor age decides the result.
+ 
+ Archive implemented notes such as:
+ 
+-- collapsed sidebar control rail — 533 words: closed, minor UI behavior;
+-- Commander argument adapter — 1,498 words: substantial implementation detail with little future design leverage;
+-- documentation graph atlas — 920 words: completed documentation machinery whose current generators are authoritative.
++- a finished sidebar layout adjustment: its current UI fully describes the behavior, with no remaining accessibility, ownership, or other decision constraint;
++- an argument adapter whose callers and interfaces now document all required behavior: implementation detail alone adds no future decision value;
++- a completed documentation navigation generator: current tooling owns its behavior, and the note retains no unique design trade-off.
+ 
+ Keep implemented notes such as:
+ 
+-- event-sourced sessions — 248 words: foundational authority and durability boundary;
+-- single Harness-home resolver — 596 words: cross-product ownership rule;
+-- project session directories — 628 words: durable storage and identity policy;
+-- parallel pre-push gates — 400 words: borderline, but still guides gate scheduling and resource tuning;
+-- dropped image content block — 334 words: keep until multimodal support lands, because it states the coordinated reintroduction condition.
++- a short event-log decision defining which data is authoritative and when it becomes durable: those boundaries constrain future storage changes;
++- one shared configuration-root resolver: separate components must not silently choose different homes;
++- workspace data-directory identity rules: changing paths can affect durable data and ownership;
++- parallel validation scheduling: borderline if it merely describes commands, but keep it while resource limits and ordering rationale still guide tuning;
++- removal of unsupported media input: keep the coordinated conditions for reintroducing that input until those conditions have been fulfilled or superseded.
+ 
+ For rejected notes:
+ 
+-- keep folding the compaction package split — 426 words: the temptation to merge the packages remains meaningful;
+-- delete streaming workflow progress through tool calls — 972 words: its ACP/UI premise is obsolete;
+-- delete dropping ACP terminal metadata — 362 words: the later automation-only ACP decision resolved the question.
++- keep a rejected package merge while the shared-looking code still tempts maintainers to collapse a necessary ownership boundary;
++- delete a rejected streaming-display proposal when the display architecture on which it depended no longer exists and the rationale protects no surviving contract;
++- delete a rejected terminal-metadata removal when a later decision has fully absorbed every useful rationale and resolved the question; apply consolidation and inbound-link rules before deletion.
+ 
+ ## Archive one implemented triplet
  
 @@ -63,6 +65,6 @@
  

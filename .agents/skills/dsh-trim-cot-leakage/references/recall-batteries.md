@@ -1,11 +1,11 @@
 # Recall batteries
 
-Probes for [the taxonomy](../SKILL.md#taxonomy), tuned during the 2026-08 purge. Every hit needs semantic judgment — the batteries over-match by design, and they under-match by nature: each review round of the purge found cases no battery caught, so pair them with an unpatterned read of the densest prose in scope.
+Probes for [the taxonomy](../SKILL.md#taxonomy). Every hit needs semantic judgment — the batteries over-match by design, and they under-match by nature: semantic errors can occur without matching any pattern, so pair them with an unpatterned read of the densest prose in scope.
 
 ## Invocation rules
 
-- Add `--hidden --glob '!.git/**'` so `.agents/` is searched; ripgrep skips dot-directories by default and the purge's biggest miss risk was Agent Notes.
-- Exclusions go last so a later include cannot re-admit them: `--glob '!vendor/**' --glob '!node_modules/**' --glob '!.agents/notes/archived/**' --glob '!.agents/skills/dsh-trim-cot-leakage/**'` (the skill's own files quote leaked wording as calibration), plus recorded fixture and snapshot directories in scope. The [owning note](../../../../migration/upstream/.agents/notes/implemented/process/2026-08-09-committed-artifact-citations.md.txt) also self-hits through its quoted evidence; judge it as evidence, not usage.
+- Add `--hidden --glob '!.git/**'` so `.agents/` is searched; ripgrep skips dot-directories by default including any selected Agent Notes.
+- Exclusions go last so a later include cannot re-admit them: `--glob '!vendor/**' --glob '!node_modules/**' --glob '!.agents/notes/archived/**' --glob '!.agents/skills/dsh-trim-cot-leakage/**'` (the skill's own files quote leaked wording as calibration), plus recorded fixture and snapshot directories in scope. Decision records may quote suspect text as evidence; distinguish quotation from active instruction.
 - Natural-language lines carry `-i` so sentence-initial capitals hit ("This PR adds…", "Probably fine…"); the first line, which matches code patterns, stays case-sensitive — `-i` would turn `\bT\d\b` and `\bP-I\b` into noise.
 - Bound complete phrases. `\bthis PR\b` must match "this PR adds" without matching "this project", "this process", or "this provider".
 - A zero-hit pattern proves nothing until it matches a known positive, and a noisy pattern proves nothing until it rejects a near-miss negative. Calibrate both before trusting a corpus result.
@@ -39,7 +39,7 @@ rg -n --hidden '#[^\r\n]*(设计稿|评审|上一?轮|旧版|老的|不再|以�
 
 ## Known false-positive families
 
-Judged and kept during the purge; expect them again:
+Judge these families by their meaning, not the pattern alone:
 
 - **Instrumental "used to"** — "the key used to sign requests" is instrumental, not temporal. The temporal form has a subject state before it ("colors used to come from…").
 - **Runtime old/new** — "the old connection drains before the new one accepts" names live objects during handover, not repo states.

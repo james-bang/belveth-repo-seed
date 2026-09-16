@@ -149,7 +149,7 @@ const otherSource = baseSource.replace('Beta base.', 'Beta other.')
 const otherZh = baseZh.replace('乙基础。', '乙对侧。')
 const mergedSource = currentSource.replace('Beta base.', 'Beta other.')
 const mergedZh = currentZh.replace('乙基础。', '乙对侧。')
-const generatedBaseSource = '# Module graph\n\nAlpha base.\n\nBeta base.\n'
+const generatedBaseSource = '# Module graph\n\nEnglish | [中文](module-graph.zh.md)\n\nAlpha base.\n\nBeta base.\n'
 const generatedBaseZh = '# 模块图\n\n[English](module-graph.md) | 中文\n\n甲基础。\n\n乙基础。\n'
 const generatedCurrentSource = generatedBaseSource.replace('Alpha base.', 'Alpha current.')
 const generatedCurrentZh = generatedBaseZh.replace('甲基础。', '甲当前。')
@@ -263,12 +263,6 @@ function expectMergedPair(fixture: Fixture): void {
 
 // Every case in this suite drives real `git` invocations against a scratch
 // repository, so it is bound by process creation rather than by its assertions.
-// The value matches DSH_COVERAGE_TEST_TIMEOUT_MS, which the Windows coverage
-// lane passes as --testTimeout: a describe value overrides that flag rather than
-// yielding to it, so a smaller one here lowers what the lane grants every case
-// in this file, none of which carries an allowance of its own. Measurements and
-// the rejected alternatives are in
-// .agents/notes/archived/testing/2026-08-27-translation-pairing-merge-budget.md.
 describe('translation pairing merge composition', { timeout: 90_000 }, () => {
   it('rejects a pairing-record path outside the repository', () => {
     const fixture = createFixture(false)
@@ -356,7 +350,7 @@ describe('translation pairing merge composition', { timeout: 90_000 }, () => {
     )).toThrow('docs/guide.zh.md:5 clean merge uses "reference.md"; expected "reference.zh.md"')
   })
 
-  it('merges a generated source without an English language switcher', () => {
+  it('merges a source at a formerly exempt path with reciprocal switchers', () => {
     const fixture = createFixture(false)
     const ancestor = record(fixture.root, 'docs/module-graph.md', generatedBaseSource, generatedBaseZh)
     const current = record(fixture.root, 'docs/module-graph.md', generatedCurrentSource, generatedCurrentZh)
@@ -375,6 +369,18 @@ describe('translation pairing merge composition', { timeout: 90_000 }, () => {
     )
     expect(result.zhContent.toString('utf8')).toBe(generatedCurrentZh.replace('乙基础。', '乙对侧。'))
   })
+
+  it.each(['docs/config-catalog.md', 'docs/cordis-api/context.md', 'docs/module-graph.md'])(
+    'rejects hand-written %s without its English language switcher', (sourcePath) => {
+      const fixture = createFixture(false)
+      const source = '# Reference\n\nHand-written content.\n'
+      const zh = '# 参考\n\n[English](' + sourcePath.split('/').at(-1) + ') | 中文\n\n手写内容。\n'
+      const snapshot = record(fixture.root, sourcePath, source, zh)
+      expect(() => mergeTranslationPairingRecords(
+        fixture.root, sourcePath.replace(/\.md$/, '.i18n.yaml'), snapshot, snapshot, snapshot,
+      )).toThrow(`${sourcePath} clean merge lost its language-switcher link`)
+    },
+  )
 
   it('rejects an authored source without an English language switcher', () => {
     const fixture = createFixture(false)

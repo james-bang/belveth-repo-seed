@@ -1,6 +1,6 @@
 # Few-shot leakage examples
 
-Distilled from the 2026-08 repo-wide purge and its review rounds. Use them to identify the governing principle, not as text templates. This file deliberately quotes leaked wording as calibration material — the [recall batteries](recall-batteries.md) exclude the skill's directory, and its wording is not a license elsewhere.
+These independent examples illustrate prose decisions; they do not describe the target project’s history. Use them to identify the governing principle, not as text templates. This file deliberately quotes leaked wording as calibration material — the [recall batteries](recall-batteries.md) exclude the skill's directory, and its wording is not a license elsewhere.
 
 ## Dead citations
 
@@ -8,7 +8,7 @@ Distilled from the 2026-08 repo-wide purge and its review rounds. Use them to id
 
 **Leaked:** "Slash input resolves against the visible catalog (decision 21)."
 
-**Fixed:** "Slash input resolves against the visible catalog — the plain-text-reference decision, owned by [the web input-machine note](../../../../migration/upstream/.agents/notes/archived/architecture/2026-07-25-web-input-machine-and-slash-pipeline.md.txt)."
+**Fixed:** "Slash input resolves against the visible catalog." If a committed decision owns additional rationale, add its real relative link. Otherwise keep the factual clause self-contained; do not invent a decision file.
 
 The ordinal resolves nowhere at HEAD; the decision's name and owning note path do. Name the owning note's path at least once per file — as a link where the surface supports one — and later mentions may use the searchable name alone.
 
@@ -232,7 +232,7 @@ The prompt asks about the runtime clock; "today" does not contrast repository st
 
 ## Overcorrection traps
 
-Every trap below shipped in the original purge and was caught in review. Enumerate a passage's propositions before trimming it.
+The examples below demonstrate how a trim can lose information. Enumerate a passage's propositions before trimming it.
 
 ### Flipping an obligation into an endorsement
 
@@ -256,19 +256,19 @@ Deleting the future-marker alone turns a design illustration into a claim that t
 
 ### Deleting a true fact with the transcript around it
 
-**Original:** "The gate notice narrates the check order; the notice text is also what `verify-doc-typecheck` compiles against."
+**Original:** "The gate notice narrates the check order; the notice text is also what the project’s documentation type checker compiles against."
 
 **Overcorrected:** "…" (whole sentence deleted as narration.)
 
-**Right:** "The notice text is what `verify-doc-typecheck` compiles against."
+**Right:** "The notice text is what the project’s documentation type checker compiles against."
 
 Half the sentence was narration; the other half was a load-bearing coupling. Delete clauses, not sentences, when propositions share a line.
 
 ### Dropping provenance while keeping the number
 
-**Original:** "The 4 MiB ceiling is measured: the largest generated `py-types` module is 3.1 MiB."
+**Original:** "The 4 MiB ceiling is measured: the largest generated type module is 3.1 MiB."
 
-**Overcorrected:** "The ceiling is 4 MiB; the largest generated `py-types` module is 3.1 MiB."
+**Overcorrected:** "The ceiling is 4 MiB; the largest generated type module is 3.1 MiB."
 
 **Right:** keep "measured".
 

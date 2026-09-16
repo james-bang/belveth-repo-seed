@@ -83,6 +83,8 @@ Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`scripts/**/*.m
 
 首版不包含网站、TypeScript 业务文档检查器、DSH 产品生成器和模块安装器。[最终设计](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md)与[最终验收](migration/final-acceptance.md)分别记录要求和实际证据。
 
+采用的规则与方法可独立理解，目标项目不需要携带上游快照。语言切换使用相对链接。[去耦记录](migration/decoupling-distillation.md)说明产品特例移除、保留方法及能力变化；[本次验收](migration/decoupling-acceptance.md)记录实际验证的新建与已有项目接入路径。
+
 ## 开发备注
 
 无。

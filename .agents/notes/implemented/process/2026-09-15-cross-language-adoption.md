@@ -20,7 +20,7 @@ Content modules share documentation and bilingual tools, while host code keeps i
 
 ## Consequences
 
-Adoption requires reviewed configuration merging and filling templates. Shared source references remain evidence rather than active host instructions. Mechanical checks do not prove semantic fidelity or business correctness; the Python fixture demonstrates the distinction. The [Notes lifecycle](2026-09-15-notes-lifecycle.md) remains independently authoritative for frozen records.
+Adoption requires reviewed configuration merging and filling templates. Source snapshots remain seed evidence; adopted methods are self-contained under the [independent-methods decision](2026-09-16-independent-adopted-methods.md). Mechanical checks do not prove semantic fidelity or business correctness; the Python fixture demonstrates the distinction. The [Notes lifecycle](2026-09-15-notes-lifecycle.md) remains independently authoritative for frozen records.
 
 ## Verification
 

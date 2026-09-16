@@ -1,6 +1,6 @@
 --- /dev/null
 +++ README.md
-@@ -0,0 +1,88 @@
+@@ -0,0 +1,90 @@
 +---
 +description: "Use and maintain the repository's documentation rules, writing skills, and bilingual checks."
 +---
@@ -85,6 +85,8 @@
 +Follow the [adoption checklist](migration/adoption.md) and [module file inventory](migration/modules.json). The [architecture](docs/architecture.md), [development](docs/development.md), [testing](docs/testing.md), [subsystems](docs/subsystems/README.md), [guides](docs/guide/README.md), [cookbooks](docs/cookbook/README.md) and [postmortems](docs/postmortem/README.md) contain host-facing templates and rules, not seed business facts. Python 3 is required only for seed adoption acceptance. Run `pnpm run test:all` for seed self-validation; see [scripts](scripts/README.md) for its responsibilities.
 +
 +Websites, TypeScript business-document checkers, DSH product generators and module installers are outside this release. The [final design](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md) and [final acceptance](migration/final-acceptance.md) distinguish requirements from executed evidence.
++
++Adopted rules and methods are self-contained; projects do not need the upstream snapshot corpus. Use relative links for language switching. The [decoupling record](migration/decoupling-distillation.md) explains product-specific removals, preserved methods and capability changes; [current acceptance](migration/decoupling-acceptance.md) reports the exercised new-project and existing-project paths.
 +
 +## Dev Note
 +

@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write migration/adoption.md
-adoption.md: 4d260f1c3bb78828718cb56bbd606907be03740d
-adoption.zh.md: dcda98234f8dd6393ec3a743899c092624ab173b
+adoption.md: 029b42bd77ab7548d3daf9f647db68d84bbca7bd
+adoption.zh.md: 43134a29723aba739558532b559929043345baaa

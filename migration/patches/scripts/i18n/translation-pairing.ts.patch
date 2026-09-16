@@ -9,11 +9,101 @@
  export interface TranslationPairingManifest {
    /** Source documents exempt from pairing because they are generated, instructional, or bilingual by construction. */
    excluded: string[]
-@@ -187,6 +187,7 @@
+@@ -133,14 +133,10 @@
+ const ROOT_PAIRED_DOCUMENT_ARTIFACT = /^(?:brand_guidelines|contributing|safety)(?:\.md|\.zh\.md|\.i18n\.yaml)$/i
+ const NON_SOURCE_DIRECTORIES = new Set([
+   'node_modules',
+-  'lib',
+   '.pnpm-store',
+   '.cache',
+   'coverage',
+-  '.sessions',
+-  '.storages',
+   'tmp',
+-  'dist-exe',
+   '__pycache__',
+   '.pytest_cache',
+   '.artifacts',
+@@ -151,34 +147,20 @@
+ export const TRANSLATION_SCOPE_GLOB_EXCLUDES = [
+   '.agents/notes/archived/**',
+   '**/node_modules/**',
+-  '**/lib/**',
+   '**/.pnpm-store/**',
+   '**/.cache/**',
+   '**/coverage/**',
+-  '**/.doc-typecheck-*/**',
+-  '**/.node-next-types-*/**',
+-  '**/.sessions/**',
+-  '**/.storages/**',
+   '**/tmp/**',
+-  '**/dist-exe/**',
+   '**/__pycache__/**',
+   '**/.pytest_cache/**',
+-  'apps/web/dist/**',
+   '.artifacts/**',
+-  'python/sdk-runtime/src/deepseek_harness_runtime/runtime/deepseek-harness-sdk-runtime-*/**',
+-  'python/sdk-runtime/src/deepseek_harness_runtime/runtime/node/**',
+   'vendor/**',
+ ]
+ 
+ /** Whether a repository-relative path belongs to a dependency or generated tree. */
+ function isTranslationSourceExcluded(file: string): boolean {
+   const segments = file.split('/')
+-  return segments.some(segment => NON_SOURCE_DIRECTORIES.has(segment)
+-      || segment.startsWith('.doc-typecheck-')
+-    || segment.startsWith('.node-next-types-'))
+-    || file.startsWith('apps/web/dist/')
+-    || file.startsWith('python/sdk-runtime/src/deepseek_harness_runtime/runtime/deepseek-harness-sdk-runtime-')
+-    || file.startsWith('python/sdk-runtime/src/deepseek_harness_runtime/runtime/node/')
++  return segments.some(segment => NON_SOURCE_DIRECTORIES.has(segment))
+ }
+ 
+ /** Whether one discovered Markdown or sidecar path belongs to the bilingual source corpus. */
+@@ -187,8 +169,8 @@
      && !isTranslationSourceExcluded(file) && (README_ARTIFACT.test(file)
      || ROOT_PAIRED_DOCUMENT_ARTIFACT.test(file)
      || file.startsWith('.agents/notes/')
+-    || file.startsWith('docs/')
+-    || file.startsWith('python/'))
 +    || /^(?:migration\/adoption|scripts\/i18n\/merge-setup)(?:\.md|\.zh\.md|\.i18n\.yaml)$/.test(file)
-     || file.startsWith('docs/')
-     || file.startsWith('python/'))
++    || file.startsWith('docs/'))
  }
+ 
+ /** Read the manifest exclusion list or fail before enforcement starts. */
+@@ -323,33 +305,9 @@
+   return fromMarkdown(content, { extensions: [gfm()], mdastExtensions: [gfmFromMarkdown()] })
+ }
+ 
+-const PUBLIC_REPOSITORY_BLOB_ROOT = 'https://github.com/deepseek-ai/deepseek-harness/blob/master/'
+-
+-/** Return the accepted relative and public-repository links to one counterpart. */
++/** Return the relative link to the same-directory counterpart. */
+ export function languageSwitcherTargets(counterpart: string): string[] {
+-  return [basename(counterpart), `${PUBLIC_REPOSITORY_BLOB_ROOT}${counterpart}`]
+-}
+-
+-/** Generated English sources cannot carry a switcher without making their generator stale. */
+-export function requiresSourceLanguageSwitcher(source: string): boolean {
+-  return ![
+-    'docs/agent-lifecycle.md',
+-    'docs/capability-seams.md',
+-    'docs/config-catalog.md',
+-    'docs/cordis-api/context.md',
+-    'docs/cordis-api/events.md',
+-    'docs/cordis-api/fiber.md',
+-    // Excluded from pairing, but kept here for generated-category completeness and direct spec coverage.
+-    'docs/cordis-api/inherited.md',
+-    'docs/cordis-api/registry.md',
+-    'docs/cordis-api/service.md',
+-    'docs/event-producer-consumer.md',
+-    'docs/graph-atlas.md',
+-    'docs/module-graph.md',
+-    'docs/persistence-catalog.md',
+-    'docs/tool-catalog.md',
+-    'docs/tool-execution-pipeline.md',
+-  ].includes(source)
++  return [basename(counterpart)]
+ }
+ 
+ /** Collect the ordered structural signature, skipping accepted switcher targets. */

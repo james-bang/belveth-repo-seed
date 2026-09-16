@@ -1,6 +1,6 @@
 --- /dev/null
-+++ seed/scripts/notes/acceptance.ts
-@@ -0,0 +1,208 @@
++++ scripts/notes/acceptance.ts
+@@ -0,0 +1,223 @@
 +/** Exercise Notes through public commands in independent Git history and a fresh clone. */
 +import assert from 'node:assert/strict'
 +import { spawnSync } from 'node:child_process'
@@ -104,9 +104,24 @@
 +    write(proposed + '.md', read(proposed + '.md').replace('## Alternatives considered', '## Other'))
 +    command('missing alternatives rejected', 'verify-agent-note-format', [], 1, 'Alternatives considered')
 +  })
++  const oldProposal = proposed.replace('2026-09-15', '2020-01-01')
++  move(proposed, oldProposal)
++  command('old date with complete format accepted', 'verify-agent-note-format')
++  mutate(oldProposal + '.md', () => {
++    write(oldProposal + '.md', read(oldProposal + '.md').replace('## Alternatives considered', '<!-- agent-note-format: alternatives-not-recorded (pre-format Agent Note) -->'))
++    command('old date does not waive alternatives', 'verify-agent-note-format', [], 1, 'missing `## Alternatives considered`')
++  })
++  mutate(oldProposal + '.md', () => {
++    write(oldProposal + '.md', read(oldProposal + '.md') + '\nHistorical evidence quotes `XXX: legacy ADR/RFC body format`; this is not a format exemption.\n')
++    command('historical marker text does not change valid format', 'verify-agent-note-format')
++  })
++  move(oldProposal, proposed)
++  for (const folder of ['docs/rfc', 'docs/rfcs']) write(folder + '/existing.md', '# Existing project decision\n')
++  command('project RFC directories coexist with Notes', 'verify-agent-note-classification')
 +  write('.agents/notes/proposed/unknown/2026-09-15-bad.md', '# Invalid\n')
 +  command('unknown active class rejected', 'verify-agent-note-classification', [], 1, 'unknown class')
 +  rmSync(join(root, '.agents/notes/proposed/unknown'), { recursive: true })
++  for (const folder of ['docs/rfc', 'docs/rfcs']) rmSync(join(root, folder), { recursive: true })
 +  mutate(proposed + '.md', () => {
 +    write(proposed + '.md', read(proposed + '.md') + '\n[Broken](missing.md)\n')
 +    command('active note links scanned', 'test:docs', [], 1, 'missing.md')

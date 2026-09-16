@@ -1,7 +1,7 @@
 {
   "version": 1,
   "foundation": {
-    "files": ["docs/AGENTS.md", "docs/i18n", "scripts/markdown", "scripts/i18n", "scripts/shared", "scripts/skills", ".agents/skills/dsh-doc", ".agents/skills/dsh-prose-standard", ".agents/skills/dsh-trim-cot-leakage", ".agents/skills/dsh-translate-docs"],
+    "files": ["LICENSE", "NOTICE", "docs/AGENTS.md", "docs/i18n", "scripts/markdown", "scripts/i18n", "scripts/shared", "scripts/skills", ".agents/skills/dsh-doc", ".agents/skills/dsh-prose-standard", ".agents/skills/dsh-trim-cot-leakage", ".agents/skills/dsh-translate-docs"],
     "checks": ["verify-md-links", "verify-md-wrap", "verify-doc-budgets", "verify-skill-invocation-metadata", "verify-translation-pairing", "verify-translation-prompt"]
   },
   "modules": {

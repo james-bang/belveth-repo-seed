@@ -16,7 +16,7 @@
 
 文件名中的日期是该主题**首次提出**的时间（以 git 历史为准）。Agent Note 之间的交叉引用使用相对 Markdown 链接（`[topic](../../implemented/architecture/2026-…-….md)`），从不使用纯文字或编号，这样既可机械检查，也能在文件夹间移动时保持有效。
 
-活跃生命周期目录树就是工作清单：浏览其生命周期/类别文件夹，或搜索仓库即可。请勿添加集中式 `INDEX.md`；设计理由见[不设索引的 Agent Note](../../migration/upstream/.agents/notes/implemented/process/2026-07-19-remove-generated-agent-note-index.md.txt)。未来指导价值较低的已实施记录会移至下文所述、单独冻结的 [`archived/`](archived/AGENTS.md) 目录树。
+活跃生命周期目录树就是工作清单：浏览其生命周期/类别文件夹，或搜索仓库即可。请勿添加集中式 `INDEX.md`：它重复路径、日期和标题事实，让无关的新增和移动争用同一文件。重新生成索引不能消除争用；按需渲染器增加命令，却没有超越目录浏览的收益；手写索引还会遗漏或排序错误。读者使用目录树或搜索，而非单一时间顺序页面。未来指导价值较低的已实施记录会移至下文所述、单独冻结的 [`archived/`](archived/AGENTS.md) 目录树。
 
 <a id="classification"></a>
 
@@ -41,7 +41,7 @@
 
 归档路径编码为 `archived/{class}/yyyy-mm-dd-topic-title.md`；其中有意省略 `implemented`，因为只有 implemented Agent Note 可以进入归档。归档变更会移动完整的英文、中文和伴随记录三个文件，保留 `Status: implemented`，在两种语言的文件中紧接该状态行插入相同的 `Archived: YYYY-MM-DD` 行，重新记录伴随记录，并修复或删除入站链接。归档时只允许对内容做这些更改。
 
-封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../scripts/notes/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、完整的三文件配对、归档元数据、伴随记录 hash，以及仅追加的冻结内容 manifest（元数据清单）。[归档政策 Agent Note](../../migration/upstream/.agents/notes/implemented/process/2026-07-26-frozen-agent-note-archive.md.txt) 记录了设计依据。
+封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../scripts/notes/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、完整的三文件配对、归档元数据、伴随记录 hash，以及仅追加的冻结内容 manifest（元数据清单）。冻结历史保留证据，同时避免活跃规则的事实、翻译和链接维护成本。继续执行普通检查或允许事实刷新会重建这种负担，并模糊历史真实性；删除所有已完成记录则会抹掉有用证据。调查历史时显式搜索归档，不将其当作活跃决策清单。
 
 <a id="when-to-write-one"></a>
 
@@ -59,7 +59,7 @@
 
 ## 文件格式
 
-每份活跃 Agent Note 遵循统一的文件内格式，由 `pnpm run verify-agent-note-format`（[scripts/notes/verify-agent-note-format.ts](../../scripts/notes/verify-agent-note-format.ts)，`test:docs`（文档同步门禁）的一环）强制执行；该格式的设计动机及其否决的替代方案见[统一格式 Agent Note](../../migration/upstream/.agents/notes/implemented/process/2026-07-05-uniform-agent-note-format.md.txt)。归档记录保留封存时的格式，并增加上述归档日期行。
+每份活跃 Agent Note 遵循统一的文件内格式，由 `pnpm run verify-agent-note-format`（[scripts/notes/verify-agent-note-format.ts](../../scripts/notes/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
 
 ### 头部块
 
@@ -116,11 +116,7 @@ Status: <status>
 
 每份 Agent Note 都必须包含 `## Alternatives considered` 章节：每个真实的替代方案及其落选原因，每个替代方案用一个加粗引导的段落，或对争议较大的替代方案用 `### Why not <X>?` 子节。记录决策时不记录它击败了什么，就是在邀请反复争论——这正是 Agent Note 旨在防止的问题。
 
-替代方案是记录下来的，不是凭空编造的。日期早于 2026-07-05 且替代方案无法从记录中重建的 Agent Note，用以下精确注释代替该章节，门禁仅对格式规范之前的文件接受此注释：
-
-```markdown
-<!-- agent-note-format: alternatives-not-recorded (pre-format Agent Note) -->
-```
+替代方案是记录下来的，不是凭空编造的。所有活跃 Note 都遵守此格式，不因文件名日期而豁免；历史豁免注释不能替代必需章节。目标项目已有的 ADR、RFC 和其他决策可以保留原位置，并由 Notes 链接关联。不应批量转换，也不能为了通过门禁编造替代方案。主动迁入需要依据真实来源记录确定明确、诚实的迁入规则；此格式不提供基于日期的豁免或自动历史转换器。
 
 ### 在生命周期之间移动
 

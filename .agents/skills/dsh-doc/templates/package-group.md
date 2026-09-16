@@ -1,61 +1,31 @@
-# Template: package-group
+# Template: Capability family
 
-DSH package template retained for reference. Apply only to a project that adopts the matching DSH package model; the first release does not create such packages.
+Use for a map of related components, regardless of directory layout. Link direct children by responsibility; each child owns its detailed contract.
 
-Use this template for `packages/README.md` and every `packages/<group>/README.md`. The page is a map: it orients the capability family, lists its direct packages with one-line roles, and links package-owned details. It never restates a package's contract.
+This is an optional writing skeleton, not a machine-checked package kind. Use the target format’s metadata if required; a description should say what the page covers and when to read it. Replace placeholders with verified project facts and retain only applicable sections. Use the [hierarchy rules](../references/structure-hierarchy.md#documentation-hierarchy); this navigation page has no runtime contract of its own.
 
-## Frontmatter
+## Suggested page
 
-```yaml
----
-description: "The <group> package group: what the packages under packages/<group>/ own, for readers choosing or navigating the family."
-kind: "package-group"
----
-```
+### Title and language links
 
-## Skeleton
+Name the actual subject. A bilingual README uses `English | [中文](README.zh.md)` and `[English](README.md) | 中文` in its counterpart immediately below H1.
 
-```markdown
-# <group>/ — <one-line subject>
+### Summary and contents
 
-English | [中文](README.zh.md)
+Write three to five sentences covering reader-visible capability, when to choose it, main cost, and the most important boundary. Add links to the actual sections. Honor the owning format’s size constraints; no product-specific Summary gate is assumed.
 
-## Summary
+## Components
 
-Three to five sentences and at most 100 `wc -w`-style words: what the family provides, what a reader can DO with it, which package owns which half, and the main boundary. Apply the [Summary voice rules](../SKILL.md#voice-rules).
+Explain the family’s purpose and composition relationships. List each direct component, what it lets a reader do, and a relative link to its owner. Do not repeat child configuration, APIs, or failure details.
 
-## Table of Contents
+## Further Exploration
 
-- [Packages](#packages)
-- [Related documentation](#related-documentation)
-- [Dev Note](#dev-note)
+Link useful adjacent owners, closest prerequisite first. Avoid repeating their rules.
 
------
-
-<a id="packages"></a>
-## Packages
-
-One short orienting sentence, then the package map:
-
-| Package | Role |
-|---|---|
-| [`<pkg>`](<pkg>/README.md) | One-line role: what it contributes |
-
-<a id="related-documentation"></a>
-## Related documentation
-
-- [Adjacent owner](../../<path>.md) — what it adds to this family.
-
-<a id="dev-note"></a>
 ## Dev Note
 
-None.
-```
+Keep active hypotheses or rough alternatives explicitly non-authoritative. Promote resolved facts and durable rationale to their owners, then remove resolved chatter. Use `None.` when empty.
 
-## Rules
+## Verification
 
-- One row per direct package; role text states the package's contribution, never its internals.
-- Add a `ctx key`, package shape, or npm-name column only when that distinction helps readers choose among the direct packages.
-- Related documentation links adjacent owners (group maps, subsystem pages, Agent Notes) with a short phrase per link.
-- Do not add a Model Experience or Known Limitations section; the group map owns no runtime behavior.
-- Re-run `pnpm run verify-translation-pairing --write packages/<group>/README.md` after editing the pair.
+Execute each claimed operation against the current checkout; record unavailable prerequisites and the verification owner rather than assert an unobserved outcome. Run applicable behavior and documentation checks. Update both languages and re-record with `pnpm run verify-translation-pairing --write <pair>` only after semantic review. Templates do not prove the target project’s behavior.

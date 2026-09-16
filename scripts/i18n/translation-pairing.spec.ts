@@ -1,7 +1,7 @@
 /** Regression tests for bilingual snapshots, corpus scope, and structure. */
 
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -26,7 +26,6 @@ import {
   parseTranslationPairingCliArgs,
   parseTranslationPairingManifest,
   partitionGeneratedRegions,
-  requiresSourceLanguageSwitcher,
   translationPairSourcePredicate,
   translationStructureDiff,
   translationStructureSignature,
@@ -199,35 +198,17 @@ describe('translation pairing manifest', () => {
 })
 
 describe('translation pairing switchers', () => {
-  it('exempts only paired generated English sources from reciprocal switchers', () => {
-    expect(requiresSourceLanguageSwitcher('docs/config-catalog.md')).toBe(false)
-    expect(requiresSourceLanguageSwitcher('docs/cordis-api/context.md')).toBe(false)
-    expect(requiresSourceLanguageSwitcher('docs/cordis-api/inherited.md')).toBe(false)
-    expect(requiresSourceLanguageSwitcher('docs/architecture.md')).toBe(true)
-    expect(requiresSourceLanguageSwitcher('packages/core/session/README.md')).toBe(true)
-  })
-
-  it('accepts only the canonical public URL for an absolute switcher', () => {
+  it.each([
+    'https://github.com/deepseek-ai/deepseek-harness/blob/master/python/sdk/README.zh.md',
+    'https://github.com/example/project/blob/main/python/sdk/README.zh.md',
+  ])('does not treat absolute URL %s as a language switcher', (url) => {
+    const markdown = `# README\n\nEnglish | [中文](${url})\n`
     const targets = languageSwitcherTargets('python/sdk/README.zh.md')
-    const canonicalMarkdown = '# README\n\nEnglish | [中文](https://github.com/deepseek-ai/deepseek-harness/blob/master/python/sdk/README.zh.md)\n'
-    const canonical = parseTranslationMarkdown(canonicalMarkdown)
-    const wrongMarkdown = '# README\n\nEnglish | [中文](https://github.com/deepseek-ai/deepseek-harness/blob/master/other/README.zh.md)\n'
-    const wrongPath = parseTranslationMarkdown(wrongMarkdown)
-
-    expect(translationStructureSignature(canonical, targets, {
-      repoRoot: process.cwd(),
-      sourcePath: 'python/sdk/README.md',
-      isTranslationPairSource: fixturePairSource,
-      markdown: canonicalMarkdown,
-    }).links).toEqual([])
-    expect(translationStructureSignature(wrongPath, targets, {
-      repoRoot: process.cwd(),
-      sourcePath: 'python/sdk/README.md',
-      isTranslationPairSource: fixturePairSource,
-      markdown: wrongMarkdown,
-    }).links).toEqual([
-      'https://github.com/deepseek-ai/deepseek-harness/blob/master/other/README.zh.md',
-    ])
+    expect(targets).toEqual(['README.zh.md'])
+    expect(translationStructureSignature(parseTranslationMarkdown(markdown), targets, {
+      repoRoot: process.cwd(), sourcePath: 'python/sdk/README.md',
+      isTranslationPairSource: fixturePairSource, markdown,
+    }).links).toEqual([url])
   })
 
   it('excludes only the header switcher from the structural links', () => {
@@ -316,9 +297,15 @@ describe('translation scope discovery', () => {
     'future/subtree/readme.md',
     'packages/example/README.zh.md',
     'native/example/README.i18n.yaml',
+    'python/README.md',
+    'rust/README.md',
+    'typescript/README.md',
+    'python/sdk-runtime/src/deepseek_harness_runtime/runtime/deepseek-harness-sdk-runtime-macos-arm64/README.md',
+    'python/sdk-runtime/src/deepseek_harness_runtime/runtime/node/README.md',
     '.agents/notes/proposed/feature.md',
     'docs/guide.md',
-    'python/guide.md',
+    'packages/example/lib/README.md',
+    'apps/web/dist/README.md',
     'migration/adoption.md',
     'migration/adoption.zh.md',
     'migration/adoption.i18n.yaml',
@@ -334,6 +321,9 @@ describe('translation scope discovery', () => {
     'packages/example/CONTRIBUTING.md',
     'packages/example/BRAND_GUIDELINES.md',
     'other/tutorial.md',
+    'python/guide.md',
+    'rust/guide.md',
+    'typescript/guide.md',
     'migration/designs/accepted.md',
     'migration/adoption-extra.md',
     'migration/upstream/docs/README.md.txt',
@@ -341,10 +331,7 @@ describe('translation scope discovery', () => {
     'packages/example/README.txt',
     'vendor/example/README.md',
     'packages/example/node_modules/dependency/README.md',
-    'packages/example/lib/README.md',
     'coverage/report/README.md',
-    'python/sdk-runtime/src/deepseek_harness_runtime/runtime/deepseek-harness-sdk-runtime-macos-arm64/README.md',
-    'python/sdk-runtime/src/deepseek_harness_runtime/runtime/node/README.md',
   ])('excludes non-source or non-README path %s', (file) => {
     expect(isTranslationScopeFile(file)).toBe(false)
   })
@@ -523,8 +510,8 @@ describe('pair CLI arguments', () => {
 })
 
 describe('generated regions', () => {
-  const BEGIN = '<!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->'
-  const END = '<!-- END GENERATED cordis-surface -->'
+  const BEGIN = '<!-- BEGIN GENERATED api-surface (generate-api.ts) — do not edit between markers -->'
+  const END = '<!-- END GENERATED api-surface -->'
 
   it('partitions marker-delimited regions from the hand-owned remainder', () => {
     const doc = `# T\n\nprose\n\n${BEGIN}\ninjected\n${END}\ntail\n`
@@ -558,5 +545,52 @@ describe('generated regions', () => {
     // `git hash-object` of the empty file and of "x\n" — pinned upstream values.
     expect(blobHash(Buffer.from(''))).toBe('e69de29bb2d1d6434b8b29ae775ad8c2e48c5391')
     expect(blobHash(Buffer.from('x\n'))).toBe('587be6b4c3f93f93c489c0111bba5596147a26cb')
+  })
+})
+
+
+describe('translation scope CLI', () => {
+  it('checks lib README and former generated paths without imposing a Python-only scope', () => {
+    const root = mkdtempSync(join(tmpdir(), 'seed-pairing-scope-'))
+    try {
+      mkdirSync(join(root, 'scripts'), { recursive: true })
+      cpSync(import.meta.dirname, join(root, 'scripts/i18n'), {
+        recursive: true, filter: path => !path.endsWith('.md') && !path.endsWith('.yaml'),
+      })
+      cpSync(join(import.meta.dirname, '../shared'), join(root, 'scripts/shared'), { recursive: true })
+      symlinkSync(join(process.cwd(), 'node_modules'), join(root, 'node_modules'), 'dir')
+      writeFileSync(join(root, 'package.json'), '{"type":"module"}')
+      writeFileSync(join(root, 'scripts/i18n/translation-pairing.manifest.json'), '{"excluded":[]}')
+      execFileSync('git', ['init', '--quiet', root])
+      for (const path of ['lib', 'python', 'rust', 'docs']) mkdirSync(join(root, path))
+      writeFileSync(join(root, 'lib/README.md'), '# Library\n')
+      writeFileSync(join(root, 'python/guide.md'), '# Outside scope\n')
+      writeFileSync(join(root, 'rust/guide.md'), '# Outside scope\n')
+      const run = (args: string[] = []) => spawnSync(process.execPath, [
+        '--import', import.meta.resolve('tsx/esm'), join(root, 'scripts/i18n/verify-translation-pairing.ts'),
+        ...args,
+      ], { cwd: root, encoding: 'utf8' })
+      const missingPair = run()
+      expect(missingPair.status).toBe(1)
+      expect(missingPair.stderr).toContain('lib/README')
+      expect(missingPair.stderr).not.toContain('python/guide')
+      expect(missingPair.stderr).not.toContain('rust/guide')
+      writeFileSync(join(root, 'lib/README.md'), '# Library\n\nEnglish | [中文](README.zh.md)\n')
+      writeFileSync(join(root, 'lib/README.zh.md'), '# 库\n\n[English](README.md) | 中文\n')
+      writeFileSync(join(root, 'docs/config-catalog.md'), '# Configuration\n')
+      writeFileSync(join(root, 'docs/config-catalog.zh.md'), '# 配置\n\n[English](config-catalog.md) | 中文\n')
+      expect(run(['--write', '--all']).status).toBe(0)
+      expect(run().stderr).toContain('docs/config-catalog.md: missing language switcher')
+      writeFileSync(join(root, 'docs/config-catalog.md'), '# Configuration\n\nEnglish | [中文](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/config-catalog.zh.md)\n')
+      expect(run(['--write', '--all']).status).toBe(0)
+      expect(run().stderr).toContain('docs/config-catalog.md: missing language switcher')
+      writeFileSync(join(root, 'docs/config-catalog.md'), '# Configuration\n\nEnglish | [中文](config-catalog.zh.md)\n')
+      expect(run(['--write', '--all']).status).toBe(0)
+      const valid = run()
+      expect(valid.stderr).toBe('')
+      expect(valid.status).toBe(0)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
   })
 })

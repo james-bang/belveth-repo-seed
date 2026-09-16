@@ -20,7 +20,7 @@ Status: implemented
 
 ## 后果
 
-接入需要审查配置合并并填写模板。共享来源仅作证据，不是宿主活动指令。机械检查不能证明语义忠实或业务正确，Python 样例展示二者区别。[Notes 生命周期](2026-09-15-notes-lifecycle.zh.md)继续独立维护冻结记录规则。
+接入需要审查配置合并并填写模板。来源快照留在 seed 中作证据；采用的方法按[独立方法决定](2026-09-16-independent-adopted-methods.zh.md)保持自足。机械检查不能证明语义忠实或业务正确，Python 样例展示二者区别。[Notes 生命周期](2026-09-15-notes-lifecycle.zh.md)继续独立维护冻结记录规则。
 
 ## 验证
 
