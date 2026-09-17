@@ -25,6 +25,7 @@ const PATTERNS = [
   '.agents/notes/**/*.md',
   'migration/*.md',
   'migration/designs/**/*.md',
+  'migration/records/**/*.md',
   'migration/scripts/**/*.md',
 ]
 

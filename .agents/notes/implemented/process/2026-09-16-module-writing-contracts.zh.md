@@ -24,4 +24,4 @@ Subsystems、Guide、Cookbook 和 Postmortem 各自维护供写作与审查使�
 
 ## 验证
 
-[已验收设计](../../../../migration/designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)定义范围。[蒸馏证据](../../../../migration/schema-distillation.md)区分上游规则、样例归纳和 seed 约定。[演练与验收记录](../../../../migration/schema-acceptance.md)记录各模块独立审查、实际操作及验证限制；仅凭结构检查不能证明语义完整。
+[已验收设计](../../../../migration/designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)定义范围。[蒸馏证据](../../../../migration/records/schema/schema-distillation.md)区分上游规则、样例归纳和 seed 约定。[演练与验收记录](../../../../migration/records/schema/schema-acceptance.md)记录各模块独立审查、实际操作及验证限制；仅凭结构检查不能证明语义完整。

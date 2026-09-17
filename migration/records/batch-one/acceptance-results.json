@@ -4,7 +4,7 @@
   "manifestHash": "e75ee1dcd90238e2c625043df5c7744ac324ac178bb66acb55eab5e4d0d87377",
   "node": "v24.15.0",
   "source": "c291e7961a515f6d7af9304e7fd1d257929aef26",
-  "isolatedRoot": "/tmp/belveth-seed-acceptance-BhJOcr",
+  "isolatedRoot": "/tmp/repo-seed-run-5a7f6cd969",
   "results": [
     {
       "name": "initialize independent Git database",
@@ -67,7 +67,7 @@
       "command": "pnpm run test:tools",
       "expectedExit": 0,
       "actualExit": 0,
-      "output": "\n RUN  v4.1.11 /tmp/belveth-seed-acceptance-BhJOcr\n\n\n Test Files  6 passed (6)\n      Tests  128 passed (128)\n   Start at  14:41:34\n   Duration  284ms (transform 226ms, setup 0ms, import 509ms, tests 179ms, environment 0ms)\n\n$ vitest run\n"
+      "output": "\n RUN  v4.1.11 /tmp/repo-seed-run-5a7f6cd969\n\n\n Test Files  6 passed (6)\n      Tests  128 passed (128)\n   Start at  14:41:34\n   Duration  284ms (transform 226ms, setup 0ms, import 509ms, tests 179ms, environment 0ms)\n\n$ vitest run\n"
     },
     {
       "name": "missing counterpart rejected in a new directory",
@@ -200,7 +200,7 @@
       "command": "pnpm run gen-translation-brief docs/acceptance/workflow.md",
       "expectedExit": 1,
       "actualExit": 1,
-      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/i18n/gen-translation-brief.ts docs/acceptance/workflow.md\n/tmp/belveth-seed-acceptance-BhJOcr/scripts/i18n/gen-translation-brief.ts:69\n    throw new Error(`git ${args.join(' ')} failed: ${result.stderr}`)\n          ^\n\nError: git cat-file -p 1111111111111111111111111111111111111111 failed: fatal: Not a valid object name 1111111111111111111111111111111111111111\n\n    at git (/tmp/belveth-seed-acceptance-BhJOcr/scripts/i18n/gen-translation-brief.ts:69:11)\n    at blobText (/tmp/belveth-seed-acceptance-BhJOcr/scripts/i18n/gen-translation-brief.ts:75:10)\n    at loadPair (/tmp/belveth-seed-acceptance-BhJOcr/scripts/i18n/gen-translation-brief.ts:123:18)\n    at <anonymous> (/tmp/belveth-seed-acceptance-BhJOcr/scripts/i18n/gen-translation-brief.ts:295:16)\n    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)\n    at async node:internal/modules/esm/loader:639:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.15.0\n"
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/i18n/gen-translation-brief.ts docs/acceptance/workflow.md\n/tmp/belveth-seed-acceptance-BhJOcr/scripts/i18n/gen-translation-brief.ts:69\n    throw new Error(`git ${args.join(' ')} failed: ${result.stderr}`)\n          ^\n\nError: git cat-file -p 1111111111111111111111111111111111111111 failed: fatal: Not a valid object name 1111111111111111111111111111111111111111\n\n    at git (/tmp/repo-seed-run-5a7f6cd969/scripts/i18n/gen-translation-brief.ts:69:11)\n    at blobText (/tmp/repo-seed-run-5a7f6cd969/scripts/i18n/gen-translation-brief.ts:75:10)\n    at loadPair (/tmp/repo-seed-run-5a7f6cd969/scripts/i18n/gen-translation-brief.ts:123:18)\n    at <anonymous> (/tmp/repo-seed-run-5a7f6cd969/scripts/i18n/gen-translation-brief.ts:295:16)\n    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)\n    at async node:internal/modules/esm/loader:639:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.15.0\n"
     },
     {
       "name": "confirm shared code example",

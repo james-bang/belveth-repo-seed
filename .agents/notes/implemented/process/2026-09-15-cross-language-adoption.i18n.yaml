@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-09-15-cross-language-adoption.md
-2026-09-15-cross-language-adoption.md: 2338c518af5186b929e1d3aa5281547784c445f2
-2026-09-15-cross-language-adoption.zh.md: 2fdf668cc20578d198d30995b207f0bdb755e399
+2026-09-15-cross-language-adoption.md: b45186280d192e4a7f33803f2e5e4a774d26de6a
+2026-09-15-cross-language-adoption.zh.md: 3860d048e09312a62e980083811d742eed451535

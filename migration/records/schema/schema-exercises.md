@@ -2,11 +2,11 @@
 
 - 日期：2026-09-16。
 - 性质：五类正文的填写与语义审查演练；不是宿主模板内容或 seed 的真实事故。
-- 依据：[已验收设计](designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)、四份活动 SCHEMA、[操作原始记录](schema-exercise-results.json)。
+- 依据：[已验收设计](../../designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)、四份活动 SCHEMA、[操作原始记录](schema-exercise-results.json)。
 
 ## 环境与证据
 
-将已有 [report.py](scripts/fixtures/python-host/report.py) 和 [test_report.py](scripts/fixtures/python-host/test_report.py) 复制到可丢弃临时目录。以下命令均以该目录为工作目录，使用 Python 3 与 Bash，不需要网络、凭据或第三方 Python 包。原始记录保存版本、平台、来源哈希、每个命令参数、stdin、stdout、stderr 和退出码。临时目录执行结束后已删除，仓库原样例未修改。
+将已有 [report.py](../../scripts/fixtures/python-host/report.py) 和 [test_report.py](../../scripts/fixtures/python-host/test_report.py) 复制到可丢弃临时目录。以下命令均以该目录为工作目录，使用 Python 3 与 Bash，不需要网络、凭据或第三方 Python 包。原始记录保存版本、平台、来源哈希、每个命令参数、stdin、stdout、stderr 和退出码。临时目录执行结束后已删除，仓库原样例未修改。
 
 五篇正文按所属 SCHEMA 填写，分别审查期望信息、实际填写及负例缺口。审查者为本次实施 Agent，不是独立第三方；机械检查未承担语义判断。正文中的命令与输出对应 22 次实际操作，归因与覆盖边界由人工语义审查说明。
 

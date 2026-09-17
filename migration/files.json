@@ -283,12 +283,12 @@
     },
     {
       "target": "README.i18n.yaml",
-      "targetHash": "f284e66a6f15704e58c1a77d46f01dedafc54ced29f41f29f8a93a65e7681607",
+      "targetHash": "f10c83bfe9eb0d2622f33d04b72056d5e1776591ac402eb60f7907a632ddd64a",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/README.i18n.yaml.patch",
-      "patchHash": "d2bce149eafa5c640b8b48fc08d63fefb45ae53e1d3a01ef590cba5822367345",
-      "change": "D01",
+      "patchHash": "bbbf0f15f1e23820f05da808f14cacb4f9abd5ad3fa968a197446368fc7568ae",
+      "change": "O01",
       "previousTarget": "README.i18n.yaml",
       "previousChange": "M07",
       "changeHistory": [
@@ -298,17 +298,18 @@
         "N01",
         "R01",
         "F01",
-        "S01"
+        "S01",
+        "D01"
       ]
     },
     {
       "target": "README.md",
-      "targetHash": "eb896e14b48e4a076dbe7e06b14940bfc5f09f8c1c5a7720f187d15b2d224a4f",
+      "targetHash": "f04d445e3060c0a4dc2b4158486a86c242dc9c872a92ec91e35cde1a897d30d0",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/README.md.patch",
-      "patchHash": "6518767ed7f2054cc225c70d6a00471fd82d4c0dc4c23596fa40dd1f914e6a4e",
-      "change": "D01",
+      "patchHash": "fc09c9f15fa8112e830af34b899e6c06df3874cfe312073dd12418b9723d7efd",
+      "change": "O01",
       "previousTarget": "README.md",
       "previousChange": "M06",
       "changeHistory": [
@@ -318,17 +319,18 @@
         "N01",
         "R01",
         "F01",
-        "S01"
+        "S01",
+        "D01"
       ]
     },
     {
       "target": "README.zh.md",
-      "targetHash": "6c3c6540c25362f9dec1f53aeed578659bd4072aa846d9f7e2b5239dcf167830",
+      "targetHash": "6a09c67da669aa26d3341c98656c09feb5aaab8b30a195a25ed6f45e50a65d04",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/README.zh.md.patch",
-      "patchHash": "4a35dc3982a3abff939ad8f435111a8f47be3582bbb2b58afe3f0defa242b8a4",
-      "change": "D01",
+      "patchHash": "7b33e0653145ffe36254746075f811f6828250712f0d767f705dffc252e8da19",
+      "change": "O01",
       "previousTarget": "README.zh.md",
       "previousChange": "M06",
       "changeHistory": [
@@ -338,7 +340,8 @@
         "N01",
         "R01",
         "F01",
-        "S01"
+        "S01",
+        "D01"
       ]
     },
     {
@@ -522,12 +525,12 @@
     },
     {
       "target": "migration/scripts/acceptance.ts",
-      "targetHash": "f7da4dbc6e9c66d06e1e4b71be74ba6c9e23fccbca1c3f6a1034b7c28ecca8e1",
+      "targetHash": "8c48c8804feb7869e5c093123a936cf7ac639eb0a423e020ac234defd2d2dc2a",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/migration/scripts/acceptance.ts.patch",
-      "patchHash": "3293fa90337fb3aaf04c806faf630deee1bce7dfcccfe0185c4857b4a0f119d3",
-      "change": "F01",
+      "patchHash": "068f0708761ba525a8a691450034fbbf38a19192cf3db378b52b5dde90518db8",
+      "change": "O01",
       "previousTarget": "scripts/migration/acceptance.ts",
       "previousChange": "M13",
       "changeHistory": [
@@ -535,7 +538,8 @@
         "M15",
         "M16",
         "N01",
-        "R01"
+        "R01",
+        "F01"
       ]
     },
     {
@@ -740,12 +744,12 @@
     },
     {
       "target": "scripts/markdown/verify-md-links.ts",
-      "targetHash": "b497a993432c77980a0490d860c5b2848faa75430c876122cfc1ad3fe3adc5a2",
+      "targetHash": "0b5d45d93d24a20131c53c321319ea9f572ae00aa46548171be9cd194b4a8f49",
       "original": "migration/upstream/scripts/verify-md-links.ts.txt",
       "originalHash": "b7dfc24b86868b8322fe24a55aecee74988e45e9574191e2ce00aeab02690e18",
       "patch": "migration/patches/scripts/markdown/verify-md-links.ts.patch",
-      "patchHash": "12e46490ca3f543e7613a930b9516e9516830956743faa6fcf021ed01ce41600",
-      "change": "D01",
+      "patchHash": "f52ed94f87ce5aa8129ef5f3abc75ddbe23a2987c08c715ecb8be08893eb52e4",
+      "change": "O01",
       "previousTarget": "scripts/verify-md-links.ts",
       "previousChange": "M10",
       "changeHistory": [
@@ -754,17 +758,18 @@
         "M16",
         "N01",
         "R01",
-        "F01"
+        "F01",
+        "D01"
       ]
     },
     {
       "target": "scripts/markdown/verify-md-wrap.ts",
-      "targetHash": "7faa70f4eb82c89af3b42660144a71125b260f2e4121a260a6d136fa97a20d29",
+      "targetHash": "2a2fc1469d181429687a0eada2356d84c6a161a1293cdd4fe5dec5a82b7b37b6",
       "original": "migration/upstream/scripts/verify-md-wrap.ts.txt",
       "originalHash": "c954d791b20d458cee61dc3b6ca2109ca19e06fe3a283690281fd2047cf4d1af",
       "patch": "migration/patches/scripts/markdown/verify-md-wrap.ts.patch",
-      "patchHash": "7cc38d6c7128e045ad2c1be3d082997cca72dfac2d21aded7483561383ce3ba1",
-      "change": "D01",
+      "patchHash": "c58f1889d406427c0d3fc2d021a9ee3bb9eabfaead4120f735658fc286015dc7",
+      "change": "O01",
       "previousTarget": "scripts/verify-md-wrap.ts",
       "previousChange": "M10",
       "changeHistory": [
@@ -773,7 +778,8 @@
         "M16",
         "N01",
         "R01",
-        "F01"
+        "F01",
+        "D01"
       ]
     },
     {
@@ -929,83 +935,89 @@
     },
     {
       "target": "scripts/markdown/README.i18n.yaml",
-      "targetHash": "0c0d97c6937ed30ebda3970744d8ac8afd63020347f945eee4597cb7d611640e",
+      "targetHash": "7b2b565c472dd7893e615a95507c8e59dddcd324cfda254796baff20338810c8",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/scripts/markdown/README.i18n.yaml.patch",
-      "patchHash": "5c2bc65af50b2c40570c5af43c25aa5492dfaee0bd84dbc9e72a6d0662dce448",
-      "change": "F01",
+      "patchHash": "221c6179462d7ead7dd15cfae31027eb5a82689b6ebd23b3836f81f7e4248c5f",
+      "change": "O01",
       "changeHistory": [
         "M16",
-        "R01"
+        "R01",
+        "F01"
       ]
     },
     {
       "target": "scripts/markdown/README.md",
-      "targetHash": "b7c1eb2c930c2391b7f74362558d36fb2733e8637dd9c462f5b433e1fce2b4db",
+      "targetHash": "dc18db7807ffe9a41ba86c4c35c6d93f0e31f08bcd3560a80f2a319365602087",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/scripts/markdown/README.md.patch",
-      "patchHash": "327b17c45a86dd3b20baad8b1289d6c09097e013ec70f6986646e0fc2f025806",
-      "change": "F01",
+      "patchHash": "a79444d46a5c174fdec40346712338e16c8d6b337d7fc0e50d7a0db8e71cb3a1",
+      "change": "O01",
       "changeHistory": [
         "M16",
-        "R01"
+        "R01",
+        "F01"
       ]
     },
     {
       "target": "scripts/markdown/README.zh.md",
-      "targetHash": "81bbf3b0bd73328d26e5c280bd907df44a7c723950114620299fe8188d53dda4",
+      "targetHash": "0c74bd06102e7b80da0d3271bdcc969b2784ba08b0f49382914c35b5afb80ebd",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/scripts/markdown/README.zh.md.patch",
-      "patchHash": "653b51d1c7093c659289d39641f1987e2c07cc489912b9d802bce0055da8bc35",
-      "change": "F01",
+      "patchHash": "8fe6d9066fb57ca0c1f950c7f51a2e0b7702a6cb4b7ba6632780153013bf2e96",
+      "change": "O01",
       "changeHistory": [
         "M16",
-        "R01"
+        "R01",
+        "F01"
       ]
     },
     {
       "target": "migration/scripts/README.i18n.yaml",
-      "targetHash": "cc3df14c86ec895f015daeb02e952a0b06f63b3fc283a57a6cd804be64b44667",
+      "targetHash": "ace4991125d779303b93c01a5ba1c191c5d1b160f18b69e9e2d497f31bc71608",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/migration/scripts/README.i18n.yaml.patch",
-      "patchHash": "03036cb3bb8be8e0ce76175f173ae6676ba1c7220406da99d909ab5c03db1406",
-      "change": "D01",
+      "patchHash": "dfc2af290975af6ecef0a1348dea44558647cae53e18607c448f9770826cf78b",
+      "change": "O01",
       "previousTarget": "scripts/migration/README.i18n.yaml",
       "changeHistory": [
         "M16",
-        "F01"
+        "F01",
+        "D01"
       ]
     },
     {
       "target": "migration/scripts/README.md",
-      "targetHash": "2f38357da9e1aa38432e7d50921ad945c97efbf202ebc94ee52e7617e6645995",
+      "targetHash": "4332a2d5d98c5cf29f202c3d66f9bedf9c3ef20addf696e3049d5cbb30ea93ed",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/migration/scripts/README.md.patch",
-      "patchHash": "e2cf92d1be01a214a6235cd868f81f38e4656b4b5da736c590cfc4a765a8be0c",
-      "change": "D01",
+      "patchHash": "fc47bd1fd37ee5faa300ecd9b74ef95491cade3b5d2f4771a0e53bd08c6ef515",
+      "change": "O01",
       "previousTarget": "scripts/migration/README.md",
       "changeHistory": [
         "M16",
-        "F01"
+        "F01",
+        "D01"
       ]
     },
     {
       "target": "migration/scripts/README.zh.md",
-      "targetHash": "cb272e880a9f72ed45634a64edf633d2cc4e37afd7eea1e2d4a286a30f71261b",
+      "targetHash": "a84f42d51932661957fe915e377479ed387726a42bec440e3f1f25f2c3b12c04",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/migration/scripts/README.zh.md.patch",
-      "patchHash": "344d4b738689ee9df782878d81dfc0dfcbbe73ec99625fb0bccbd912a7189fb8",
-      "change": "D01",
+      "patchHash": "aba1c9bfae9737ed8161305eda3c5940ced855f6b1bc7612d68a599ae5d55de9",
+      "change": "O01",
       "previousTarget": "scripts/migration/README.zh.md",
       "changeHistory": [
         "M16",
-        "F01"
+        "F01",
+        "D01"
       ]
     },
     {
@@ -1209,30 +1221,39 @@
     },
     {
       "target": "scripts/notes/README.zh.md",
-      "targetHash": "6a56b0918657311997c5fe75dbf7b62ea7c97636bf21e0839ae6cca6371b330d",
+      "targetHash": "81eb7f02be3489ff889c3234f886ca26b599e4b268cbda2a4d5f8b5824feea22",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/scripts/notes/README.zh.md.patch",
-      "patchHash": "3638b1b5a3355c2f1181a65b3857283e26a05baa2904ec942870c774ae6214e6",
-      "change": "N01"
+      "patchHash": "86340c83e5f77c9c4199832200be8e7cafafe4a81cbfbebb08fb6778339d3325",
+      "change": "O01",
+      "changeHistory": [
+        "N01"
+      ]
     },
     {
       "target": "scripts/notes/README.md",
-      "targetHash": "38fb729c9d67762030283355321f31461487f0e46f73aa6da80332818f37be20",
+      "targetHash": "e42782b127c907bb1bdf1c2eeea6aeb6c9440eb9268f812f460ef4b908eb181f",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/scripts/notes/README.md.patch",
-      "patchHash": "d9ee13733eccc8b066783472603fabb5bb504f2e28e56cd442f27cc26dd79d66",
-      "change": "N01"
+      "patchHash": "edf499d039c81dc8a0fb654a0ceaba5095ec1b97222a6e098cf9b4471a08d746",
+      "change": "O01",
+      "changeHistory": [
+        "N01"
+      ]
     },
     {
       "target": "scripts/notes/README.i18n.yaml",
-      "targetHash": "69b68056d6fe8d3fe12b342256a4b090ba9db18f870082a3fc88ff7c6fe03df3",
+      "targetHash": "4b0c596abdee7d3de373e9f5628d4c3292dd4a8fc9925b15c38d9e5c7eef00a0",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/scripts/notes/README.i18n.yaml.patch",
-      "patchHash": "b45ac83549313cc63031b494ba6e3355ce575befe788d888ce2300fa31296397",
-      "change": "N01"
+      "patchHash": "02b894996eff1c0ba2db9553c6ceec371943e3380ae86a0ad7f99f5f8ac142c0",
+      "change": "O01",
+      "changeHistory": [
+        "N01"
+      ]
     },
     {
       "target": "scripts/notes/acceptance.ts",
@@ -1266,56 +1287,60 @@
     },
     {
       "target": "migration/AGENTS.md",
-      "targetHash": "ed5424d9eeb1c299941955a1a64d80ba1751ba357da4369355cb8036c4dbb80f",
+      "targetHash": "a0c348aab79f69e3283d22b7862719b06c6b7d07b3947be4e8eeee516f31768d",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/migration/AGENTS.md.patch",
-      "patchHash": "b169276e145731de4568b8777c861a2974c0bde661c98df5a8abd539b43cb410",
-      "change": "F01",
+      "patchHash": "85d51e3f350603e9c158908ef379d56e06bd336616d92bf703a9ba553110fc95",
+      "change": "O01",
       "changeHistory": [
-        "R01"
+        "R01",
+        "F01"
       ]
     },
     {
       "target": "migration/README.md",
-      "targetHash": "a3ceee6955f5458c9592f7a8e3c427194b301b65bdc1a99a7f23f0be2e1cdf18",
+      "targetHash": "8bb79ebdf014ce2563a9a8de01cfb4ffaf8a3db3f283e3e479863497961bab03",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/migration/README.md.patch",
-      "patchHash": "a9cee5883e9c4094b2768f8ab2320535a2019179b4e266e73eab69d0490d3559",
-      "change": "D01",
+      "patchHash": "dd7ff17b5d270e6b0ea9c707f184a66966d75c2f3924ec985afe3ca585cae541",
+      "change": "O01",
       "changeHistory": [
         "R01",
         "F01",
-        "S01"
+        "S01",
+        "D01"
       ]
     },
     {
       "target": "migration/README.zh.md",
-      "targetHash": "b8e7c645084858b38e2fea65f00c594f26cefd839f44a418fba34cb7c0417638",
+      "targetHash": "d17e0c8303cf13c13ae5e9f8635c3cd7011bd6579863f55385cbc60c233ec57c",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/migration/README.zh.md.patch",
-      "patchHash": "7c439d1a062776f527888e0c4e4ba0d784b91e92dddeea1333b5091094fdac7b",
-      "change": "D01",
+      "patchHash": "de7a34ef0a0b413c0eb81374e6b6fbf1abbb8e8951177d6c9754309ec965d10c",
+      "change": "O01",
       "changeHistory": [
         "R01",
         "F01",
-        "S01"
+        "S01",
+        "D01"
       ]
     },
     {
       "target": "migration/README.i18n.yaml",
-      "targetHash": "0c591f2493c747683d3e6982c92a014746bffd5314a2c8aff6fbca393d9db1f2",
+      "targetHash": "d85f82f072da32c797938e3639c3b7f8ff5202c1a62555c62a6d4b694e40a4eb",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/migration/README.i18n.yaml.patch",
-      "patchHash": "4e32c8a568c14a5a182938557c923f943ecc4f4c234bdc0ef1c5f6d7934c5cf5",
-      "change": "D01",
+      "patchHash": "5944679c4cfcb2b7a7a03bb2caaf35a36414b9726a40831a1b5bd2f9827eef7e",
+      "change": "O01",
       "changeHistory": [
         "R01",
         "F01",
-        "S01"
+        "S01",
+        "D01"
       ]
     },
     {

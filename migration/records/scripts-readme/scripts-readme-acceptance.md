@@ -1,6 +1,6 @@
 # 脚本文档验收
 
-2026-09-15，M16 本地验收通过。调整范围见[差异记录](changes.md#脚本分层说明与检查覆盖m16)，原第一批结果保留在[历史验收报告](acceptance.md)。
+2026-09-15，M16 本地验收通过。调整范围见[差异记录](../../changes.md#脚本分层说明与检查覆盖m16)，原第一批结果保留在[历史验收报告](../batch-one/acceptance.md)。
 
 ## 证据
 
@@ -20,12 +20,12 @@
 
 | 页面 | 英文/中文物理行数 |
 |---|---|
-| [scripts](../scripts/README.md) | 59/59 |
-| [scripts/i18n](../scripts/i18n/README.md) | 57/57 |
-| [scripts/markdown](../scripts/markdown/README.md) | 46/46 |
-| [scripts/migration](scripts/README.md) | 45/45 |
-| [scripts/shared](../scripts/shared/README.md) | 42/42 |
-| [scripts/skills](../scripts/skills/README.md) | 42/42 |
+| [scripts](../../../scripts/README.md) | 59/59 |
+| [scripts/i18n](../../../scripts/i18n/README.md) | 57/57 |
+| [scripts/markdown](../../../scripts/markdown/README.md) | 46/46 |
+| [scripts/migration](../../scripts/README.md) | 45/45 |
+| [scripts/shared](../../../scripts/shared/README.md) | 42/42 |
+| [scripts/skills](../../../scripts/skills/README.md) | 42/42 |
 
 ## 边界
 

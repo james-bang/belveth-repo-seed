@@ -1,6 +1,6 @@
 --- migration/upstream/scripts/verify-md-wrap.ts.txt
 +++ scripts/markdown/verify-md-wrap.ts
-@@ -9,24 +9,23 @@
+@@ -9,24 +9,24 @@
  import { readFileSync } from 'node:fs'
  import { relative, resolve } from 'node:path'
  import type { Nodes } from 'mdast'
@@ -17,21 +17,22 @@
  const PATTERNS = [
    'README.md',
    'README.zh.md',
-+  'AGENTS.md',
-+  'docs/**/*.md',
-+  'scripts/**/*.md',
-+  '.agents/skills/**/*.md',
-   '.agents/notes/**/*.md',
+-  '.agents/notes/**/*.md',
 -  'docs/**/*.md',
 -  'packages/*/*.md',
 -  'packages/*/*/*.md',
 -  'snapshots/**/system-prompt.expected.md',
 -  'packages/**/system-prompt.expected.md',
--  'AGENTS.md',
+   'AGENTS.md',
 -  'packages/AGENTS.md',
 -  'snapshots/AGENTS.md',
++  'docs/**/*.md',
++  'scripts/**/*.md',
++  '.agents/skills/**/*.md',
++  '.agents/notes/**/*.md',
 +  'migration/*.md',
 +  'migration/designs/**/*.md',
++  'migration/records/**/*.md',
 +  'migration/scripts/**/*.md',
  ]
  

@@ -30,7 +30,7 @@
 +pnpm run verify-doc-budgets
 +```
 +
-+Link and paragraph checks scan root READMEs and AGENTS.md, docs/**/*.md, scripts/**/*.md, .agents/skills/**/*.md, active .agents/notes/**/*.md, migration/*.md, migration/designs/**/*.md, and migration/scripts/**/*.md. Link checks require local targets and Markdown anchors to exist; external URLs are not fetched. Paragraph checks reject prose split across physical lines while preserving structural Markdown such as tables and code fences.
++Link and paragraph checks scan root READMEs and AGENTS.md, docs/**/*.md, scripts/**/*.md, .agents/skills/**/*.md, active .agents/notes/**/*.md, migration/*.md, migration/designs/**/*.md, migration/records/**/*.md, and migration/scripts/**/*.md. Link checks require local targets and Markdown anchors to exist; external URLs are not fetched. Paragraph checks reject prose split across physical lines while preserving structural Markdown such as tables and code fences.
 +
 +Budget checks use only [doc-budgets.manifest.json](doc-budgets.manifest.json), not the whole corpus. A missing file, invalid ceiling, or exceeded budget fails the check. All three commands report violations and return a nonzero status on failure. Fix the reported source or its authoritative configuration, then rerun the check.
 +

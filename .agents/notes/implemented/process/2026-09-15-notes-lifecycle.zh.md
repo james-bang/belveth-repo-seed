@@ -26,4 +26,4 @@ Notes 保留原版生命周期、六类主题、双语三件套与非琐碎改�
 
 ## 验证
 
-[Notes 验收流程](../../../../scripts/notes/acceptance.ts)验证独立克隆、状态变化、仅追加封存、非法基线和已提交的正文加清单篡改。[迁移报告](../../../../migration/notes-acceptance.md)记录实际结果与平台边界。[已验收设计](../../../../migration/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md)维护完整迁移范围。
+[Notes 验收流程](../../../../scripts/notes/acceptance.ts)验证独立克隆、状态变化、仅追加封存、非法基线和已提交的正文加清单篡改。[迁移报告](../../../../migration/records/notes/notes-acceptance.md)记录实际结果与平台边界。[已验收设计](../../../../migration/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md)维护完整迁移范围。

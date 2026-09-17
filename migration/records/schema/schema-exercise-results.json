@@ -232,7 +232,7 @@
       "stdin": null,
       "exitCode": 1,
       "stdout": "",
-      "stderr": "test_reject_boolean (test_report.ReportTests.test_reject_boolean) ... FAIL\n\n======================================================================\nFAIL: test_reject_boolean (test_report.ReportTests.test_reject_boolean)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/seed-schema-8aoetrke/test_report.py\", line 13, in test_reject_boolean\n    with self.assertRaisesRegex(ValueError, \"integers\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+      "stderr": "test_reject_boolean (test_report.ReportTests.test_reject_boolean) ... FAIL\n\n======================================================================\nFAIL: test_reject_boolean (test_report.ReportTests.test_reject_boolean)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/repo-seed-run-a11b31b71a/test_report.py\", line 13, in test_reject_boolean\n    with self.assertRaisesRegex(ValueError, \"integers\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
     },
     {
       "label": "postmortem corrected real entry",

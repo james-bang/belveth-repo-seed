@@ -1,40 +1,39 @@
 --- migration/upstream/scripts/verify-md-links.ts.txt
 +++ scripts/markdown/verify-md-links.ts
-@@ -10,22 +10,23 @@
+@@ -10,22 +10,24 @@
  import { existsSync, readFileSync } from 'node:fs'
  import { dirname, relative, resolve } from 'node:path'
  import type { Nodes } from 'mdast'
 -import { markdownHeadingLines, parseMarkdown, visitMarkdown } from './markdown.ts'
 -import { isArchivedAgentNotePath, uniqueRepoFiles } from './repo-files.ts'
--
--const root = resolve(import.meta.dirname, '..')
 +import { markdownHeadingLines, parseMarkdown, visitMarkdown } from '../shared/markdown.ts'
 +import { isArchivedAgentNotePath, uniqueRepoFiles } from '../shared/repo-files.ts'
-+
+
+-const root = resolve(import.meta.dirname, '..')
 +const root = resolve(import.meta.dirname, '../..')
- 
+
  /** Repo-authored Markdown checked for relative links. */
  const PATTERNS = [
    'README.md',
    'README.zh.md',
-+  'AGENTS.md',
-+  'docs/**/*.md',
-+  'scripts/**/*.md',
-+  '.agents/skills/**/*.md',
-   '.agents/notes/**/*.md',
+-  '.agents/notes/**/*.md',
 -  'docs/**/*.md',
 -  'packages/*/*.md',
 -  'packages/*/*/*.md',
--  'AGENTS.md',
+   'AGENTS.md',
 -  'packages/AGENTS.md',
--  '.agents/skills/**/*.md',
++  'docs/**/*.md',
++  'scripts/**/*.md',
+   '.agents/skills/**/*.md',
++  '.agents/notes/**/*.md',
 +  'migration/*.md',
 +  'migration/designs/**/*.md',
++  'migration/records/**/*.md',
 +  'migration/scripts/**/*.md',
  ]
- 
+
  /** A broken relative link: a missing target path or a missing anchor on it. */
-@@ -87,10 +88,8 @@
+@@ -87,10 +89,8 @@
  /**
   * GitHub's heading-slug algorithm (lowercase; drop everything but letters,
   * numbers, underscores, spaces, hyphens; spaces become hyphens). Underscores

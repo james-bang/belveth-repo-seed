@@ -1,0 +1,31 @@
+# Agent Note: 迁移材料归纳整理
+
+Status: implemented
+
+[English](2026-09-17-migration-material-organization.md) | 中文
+
+## 问题
+
+迁移证据在接入入口旁不断累积。仅靠文件名前缀难以跟读同一主题，不加区分地移动历史输出又可能改变其保存的证据。
+
+## 决定
+
+迁移根目录保留公共入口与跨批次总账。专题报告、适配、演练和原始结果相邻存放在 records 中；设计、可执行工具、来源原文与当前逐文件补丁各有独立归属。[迁移规则](../../../../migration/AGENTS.md)定义放置与保真要求，[已验收设计](../../../../migration/designs/2026_09_17-01-迁移材料归纳整理设计.md)定义本次整理范围。
+
+历史原始结果保留原字节，包括执行时有效的路径。非冻结 Markdown 可以修复导航，但不能改变历史结论。新运行留在 .artifacts，只有明确保留时才成为单独标识的正式证据。冻结 Notes 继续遵循独立保护规则。
+
+## 考虑过的替代方案
+
+**拆分 reports、results 和 logs 目录：** 理解同一主题所需的证据会分散到多个位置。
+
+**所有记录继续放在根目录：** 避免路径更新，但入口与持续增加的历史材料仍然混放。主题归集保留现有文件名和稳定的总账入口，无需索引生成器。
+
+## 后果
+
+链接增加一级目录，移动时需要同步导航、双语确认、检查范围与追溯。原始输出中的历史路径有意保持不变，它们描述记录版本，而非当前检出。
+
+[接入决定](2026-09-15-cross-language-adoption.zh.md)、[Notes 生命周期](2026-09-15-notes-lifecycle.zh.md)、[模块写作约定](2026-09-16-module-writing-contracts.zh.md)和[独立方法](2026-09-16-independent-adopted-methods.zh.md)各自保留职责。没有记录被替代；它们的证据链接跟随材料的维护位置。
+
+## 验证
+
+[验收流程](../../../../migration/scripts/acceptance.ts)通过公开文档聚合命令拒绝 records 中的断链与硬换行。[整理报告](../../../../migration/records/material-organization/acceptance.md)维护实际运行结果与保真核查。

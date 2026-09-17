@@ -4,7 +4,7 @@
 
 ## 如何逐项核对
 
-[逐文件清单](files.json)给出目标文件、原文快照、原文与目标 SHA-256、精确补丁和下表的变更编号。补丁包含原行、目标行与上下文；同一编号可以覆盖相同理由的多个位置，但每个文件及其完整差异均独立列出。[接入替换日志](adaptations.json)补充初次适配的原要求、替换正文、理由和来源链接映射；后续修正以逐文件清单对应的最终补丁为准。[验收记录](acceptance.md)说明实际结果与未覆盖范围。
+[逐文件清单](files.json)给出目标文件、原文快照、原文与目标 SHA-256、精确补丁和下表的变更编号。补丁包含原行、目标行与上下文；同一编号可以覆盖相同理由的多个位置，但每个文件及其完整差异均独立列出。[接入替换日志](records/batch-one/adaptations.json)补充初次适配的原要求、替换正文、理由和来源链接映射；后续修正以逐文件清单对应的最终补丁为准。[验收记录](records/batch-one/acceptance.md)说明实际结果与未覆盖范围。
 
 `migration/upstream/` 中的 `.txt` 文件逐字节保留来源。移除末尾 `.txt` 后就是源仓库路径；`seed-before/` 保存目标仓库原有文件。快照中的相对引用仍采用原仓库语义，不能当作 seed 运行入口。原文完整保留是为了核对方法、样例、理由与版权，不代表启用了额外模块。活跃文档引用本地快照，不借用 DSH 工作区。三个额外 skills 的完整目录也以 `.txt` 快照保留，不进入技能发现目录。
 
@@ -35,11 +35,11 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 原来 24 个脚本、配置和测试平铺在 `scripts/`。现按 `markdown/`、`i18n/`、`skills/`、`migration/`、`shared/` 划分，测试与配置随所属功能放置；文件名与公开 pnpm 命令保持原样，不增加兼容转发脚本或第二层 cli/lib 目录。
 
-[移动与修改清单](reorganization.json)列出旧路径、新路径、整理前后哈希和该项调整的理由与验证方式；[本次精确补丁](reorganization.patch)记录相对于整理前 seed 的内容变化。纯移动通过清单记录，即使字节没有变化也不会丢失旧路径。原上游快照不移动、不改写，[逐文件清单](files.json)继续把新的目标路径映射到原始来源；既有适配编号通过 `previousChange` 保留。
+[移动与修改清单](records/batch-one/reorganization.json)列出旧路径、新路径、整理前后哈希和该项调整的理由与验证方式；[本次精确补丁](records/batch-one/reorganization.patch)记录相对于整理前 seed 的内容变化。纯移动通过清单记录，即使字节没有变化也不会丢失旧路径。原上游快照不移动、不改写，[逐文件清单](files.json)继续把新的目标路径映射到原始来源；既有适配编号通过 `previousChange` 保留。
 
 必须随移动联动处理的内容包括：跨领域 imports、入口的仓库根目录定位、领域配置读取、package 命令路径、有效文档链接、验收样例定位及迁移清单发现。根目录仍基于脚本位置计算，不依赖当前工作目录。迁移检查由 `scripts/*.ts` 改为 `scripts/**/*.ts`，并通过在 `scripts/shared/` 新增未登记脚本的负例证明它会拒绝遗漏。TypeScript 与 Vitest 已递归发现文件，无需改动其配置。
 
-本次验证要求是公开聚合检查、工具类型检查、128 个上游测试及隔离外层验收继续通过；同时核对原文快照未变、24 个文件全部归位及双语文档同步。实际结果见[验收记录](acceptance.md)，不能沿用整理前的绿色状态作为本次验证。
+本次验证要求是公开聚合检查、工具类型检查、128 个上游测试及隔离外层验收继续通过；同时核对原文快照未变、24 个文件全部归位及双语文档同步。实际结果见[验收记录](records/batch-one/acceptance.md)，不能沿用整理前的绿色状态作为本次验证。
 
 ## 聚合入口的能力对应
 
@@ -70,11 +70,11 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 | 链接与段落检查新增 scripts/**/*.md | 原检查范围未覆盖脚本文档，新 README 不应成为检查盲区 | 仅扩大文件发现范围，保持原解析与诊断语义；预算仍只覆盖配置文件，配对工具已有递归 README 发现能力 | 聚合检查通过；隔离副本在 scripts/shared/README.md 注入断链和硬换行，两者必须由对应公开检查拒绝 |
 | 隔离验收新增两个脚本 README 负例 | 原外层断链与格式负例只修改 docs 下的样例 | 保留原场景，增加新目录覆盖证明；每次注入后恢复原文 | test:acceptance 完整通过且恢复后的聚合检查通过 |
 
-[逐文件清单](files.json)为本次新增及修改目标登记 M16、最终哈希与原文到当前目标的精确补丁；已有来源快照保持不变，先前适配编号保存在 changeHistory 及 Git 历史中。M15 的整理补丁和验收报告保留为对应版本的历史证据，不冒充本次结果。本次运行证据见[脚本文档验收](scripts-readme-acceptance.md)。
+[逐文件清单](files.json)为本次新增及修改目标登记 M16、最终哈希与原文到当前目标的精确补丁；已有来源快照保持不变，先前适配编号保存在 changeHistory 及 Git 历史中。M15 的整理补丁和验收报告保留为对应版本的历史证据，不冒充本次结果。本次运行证据见[脚本文档验收](records/scripts-readme/scripts-readme-acceptance.md)。
 
 ## Notes 完整生命周期（N01）
 
-第二批依据[已验收设计](../migration/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md)，来源仍为固定提交 c291e7961a515f6d7af9304e7fd1d257929aef26。逐文件目标、原文、精确补丁及哈希见[清单](files.json)中 N01 条目，先前编号保留在 changeHistory 中。以下子项共同解释这些实际差异；实际验收见[Notes 验收报告](notes-acceptance.md)。
+第二批依据[已验收设计](../migration/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md)，来源仍为固定提交 c291e7961a515f6d7af9304e7fd1d257929aef26。逐文件目标、原文、精确补丁及哈希见[清单](files.json)中 N01 条目，先前编号保留在 changeHistory 中。以下子项共同解释这些实际差异；实际验收见[Notes 验收报告](records/notes/notes-acceptance.md)。
 
 | 子项 | 原要求与来源 | 目标调整、理由与能力影响 | 验证方式 |
 |---|---|---|---|
@@ -92,17 +92,17 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 | 调整 | 原要求与原位置 | 目标、理由与能力影响 | 验证方式 |
 |---|---|---|---|
-| 完整迁移设计搬迁 | 三篇 seed 自身迁移设计位于 docs/designs，容易与目标项目采用的材料混淆 | 全文移至 migration/designs，按需修复活动链接，不转换成 Notes，不改写原设计中的历史语境；现行放置规则以 migration/AGENTS.md 为准 | [移动清单](design-routing.json)记录旧新路径及前后哈希；链接、段落检查 |
+| 完整迁移设计搬迁 | 三篇 seed 自身迁移设计位于 docs/designs，容易与目标项目采用的材料混淆 | 全文移至 migration/designs，按需修复活动链接，不转换成 Notes，不改写原设计中的历史语境；现行放置规则以 migration/AGENTS.md 为准 | [移动清单](records/design-routing/design-routing.json)记录旧新路径及前后哈希；链接、段落检查 |
 | 根入口提前分流 | 根规则只要求维护差异清单，没有指定迁移设计位置 | 根 AGENTS 明确迁移任务先读 migration/AGENTS.md，并直接给出 migration/designs；新任务无需先进入迁移目录才能发现规则 | 人工从根入口追踪规则、目标位置和总览，检查链接 |
 | 模块规则与双语导航 | migration 缺少本地规则及总览 | 增加 AGENTS 和双语 README，分别维护归属/命名/状态/追溯规则与阅读路径；scripts 继续维护测试说明，Notes 维护当前决定理由 | 双语配对、行数与导航核对 |
 | 活动引用及配对例外 | 根说明、活动 Note、迁移报告引用旧设计路径，三个中文设计例外指向旧位置 | 更新活动链接与精确例外；Notes 当前实现路径同步更新并确认；原文快照、既有补丁和原始执行 JSON 保留历史身份 | 全量文档检查、迁移清单；原始证据不以新路径改写 |
 | 检查范围 | migration/*.md 仅扫描顶层，无法保护迁入的嵌套设计 | 两个 Markdown 检查器明确新增 migration/designs/**/*.md；不扫描原文和历史补丁 | 隔离验收在迁移设计注入断链及硬换行，公开聚合入口必须拒绝，恢复后通过 |
 
-[逐文件清单](files.json)中 R01 条目保留原始来源和精确补丁；移动的目标保留 previousTarget，既有适配保留 changeHistory。第一、二批设计作为搬迁前 seed 文件另存原样快照；已有总体设计仍关联最初来源。新旧版本的验收结果分开保存，本次运行结果见[路由验收](design-routing-acceptance.md)。
+[逐文件清单](files.json)中 R01 条目保留原始来源和精确补丁；移动的目标保留 previousTarget，既有适配保留 changeHistory。第一、二批设计作为搬迁前 seed 文件另存原样快照；已有总体设计仍关联最初来源。新旧版本的验收结果分开保存，本次运行结果见[路由验收](records/design-routing/design-routing-acceptance.md)。
 
 ## F01 — 最后一批与首版接入
 
-依据[已验收设计](designs/2026_09_15-03-最后一批迁移与首版验收设计.md)，每项以下适配均保留原文及目标精确补丁；[最终验收](final-acceptance.md)与其结果文件记录实际执行，不能将本表的验证要求当作通过证据。
+依据[已验收设计](designs/2026_09_15-03-最后一批迁移与首版验收设计.md)，每项以下适配均保留原文及目标精确补丁；[最终验收](records/first-release/final-acceptance.md)与其结果文件记录实际执行，不能将本表的验证要求当作通过证据。
 
 | 项目 | 原要求与来源 | 目标变化与理由 | 能力影响与验证 |
 |---|---|---|---|
@@ -127,7 +127,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## S01 — 四类文档 SCHEMA 与方法蒸馏
 
-依据[已验收设计](designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)，为四个模块新增双语 SCHEMA、Guide 参考模板，调整公共路由、模块 README 与模板提示。方法条款逐项记录在[蒸馏表](schema-distillation.md)：每项列出上游原要求和出处、通用化结果、调整理由、能力边界及验证。实际运行与语义审查分别见[验收](schema-acceptance.md)，不以“暂不支持”代替本次必需能力。
+依据[已验收设计](designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)，为四个模块新增双语 SCHEMA、Guide 参考模板，调整公共路由、模块 README 与模板提示。方法条款逐项记录在[蒸馏表](records/schema/schema-distillation.md)：每项列出上游原要求和出处、通用化结果、调整理由、能力边界及验证。实际运行与语义审查分别见[验收](records/schema/schema-acceptance.md)，不以“暂不支持”代替本次必需能力。
 
 本次方法来源是 `27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb`，20 份完整原文保存在按该版本命名的独立来源目录。清单 references 记录 sourceCommit、sourcePath 和哈希；顶层 sourceCommit 仍标识前三批原始基线 `c291e7961a515f6d7af9304e7fd1d257929aef26`。既有目标的 original 不换成新版本，原始快照不变；新增通用文件没有一对一上游原件，使用 null 原件和新增文件补丁，并由方法条款建立多来源关系。
 
@@ -140,8 +140,16 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## D01：DSH 业务去耦与独立采用
 
-本项按[已验收设计](designs/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)将活动规则与方法蒸馏为可独立采用的材料，保留全部上游快照、既有 original 身份与历史验收报告。逐项原要求、目标处理、理由、能力变化及验证见[蒸馏记录](decoupling-distillation.md)，本次实际结果见[验收记录](decoupling-acceptance.md)。
+本项按[已验收设计](designs/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)将活动规则与方法蒸馏为可独立采用的材料，保留全部上游快照、既有 original 身份与历史验收报告。逐项原要求、目标处理、理由、能力变化及验证见[蒸馏记录](records/decoupling/decoupling-distillation.md)，本次实际结果见[验收记录](records/decoupling/decoupling-acceptance.md)。
 
 活动材料不再要求阅读上游产品规范；目标项目使用自己的代码、命令、分支、hooks、测试政策和决策归属。相对语言链接取代 DSH 绝对地址特例，生成文件名豁免、产品扫描假设、RFC 禁令和上游日期豁免移除。中性案例保留原判断条件；兼容命名、双语与冻结能力、工具依赖保持。
 
 目标项目不携带 migration/upstream，LICENSE 与自含完整上游许可的 NOTICE 随基础模块保留。已有项目合并通知并保留原许可。接入验收覆盖四组合的新建与已有两条路径，含真实文档修改/恢复、Notes 生命周期与冻结、业务检查及禁用检查器负对照。逐文件精确补丁与目标哈希同步更新，changeHistory 保留前序适配编号。
+
+## 迁移材料按主题归集（O01）
+
+原目录将接入入口、跨批次总账与专题蒸馏、演练和验收材料共同放在 migration 根目录。按[已验收设计](designs/2026_09_17-01-迁移材料归纳整理设计.md)，根目录保留 10 个公共文件，26 份专题材料保留文件名并移入 records 的七个主题目录；[移动清单](records/material-organization/moves.json)保存旧路径、新路径及移动前后哈希。
+
+调整理由是让同一主题的说明与原始证据相邻，并将接入入口和历史材料分开。原始 JSON、日志、历史整理补丁与来源快照不改写；非冻结 Markdown 仅修复必要导航，活动 Notes 保留原决定并同步链接。根目录 files.json 与 modules.json 的工具读取路径不变，公开命令和迁移能力不变。
+
+[目录规则](AGENTS.md)约束新增材料的位置、主题命名及证据保存。链接和段落检查增加 records 范围，[隔离验收](scripts/acceptance.ts)注入该目录中的断链与硬换行，确认公开聚合命令拒绝两者。当前目标的精确补丁与清单同步更新，原来源身份和历史 changeHistory 保留；实际运行结果与未覆盖范围见[本次验收](records/material-organization/acceptance.md)。

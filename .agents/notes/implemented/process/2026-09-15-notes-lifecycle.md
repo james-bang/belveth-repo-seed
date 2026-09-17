@@ -26,4 +26,4 @@ The aggregate checks more files, and meaningful changes require maintained bilin
 
 ## Verification
 
-The [Notes acceptance workflow](../../../../scripts/notes/acceptance.ts) exercises an independent clone, state changes, append-only seals, invalid baselines, and committed content-plus-manifest forgery. The [migration report](../../../../migration/notes-acceptance.md) records actual results and platform limits. The [accepted design](../../../../migration/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md) owns the full migration scope.
+The [Notes acceptance workflow](../../../../scripts/notes/acceptance.ts) exercises an independent clone, state changes, append-only seals, invalid baselines, and committed content-plus-manifest forgery. The [migration report](../../../../migration/records/notes/notes-acceptance.md) records actual results and platform limits. The [accepted design](../../../../migration/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md) owns the full migration scope.

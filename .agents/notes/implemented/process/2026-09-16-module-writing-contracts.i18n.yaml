@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-09-16-module-writing-contracts.md
-2026-09-16-module-writing-contracts.md: e30c7ce234ae97c35d16e8274dbd480a1c1f7f5d
-2026-09-16-module-writing-contracts.zh.md: 98f59041e41fa9ca96790b52d9100eb6d2c87fa5
+2026-09-16-module-writing-contracts.md: 07b3d86d813dc9470184d96edfccc8bb5c9a1f6b
+2026-09-16-module-writing-contracts.zh.md: d8457780491f229d3bdc38f9b8940017e4653b77

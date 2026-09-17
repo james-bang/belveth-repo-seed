@@ -46,7 +46,7 @@ Active links into archives remain checked. Frozen outgoing links, prose formatti
 
 [agent-note-tree.ts](agent-note-tree.ts) owns the closed lifecycle and class sets. The classification and format entry points share it. [archived-agent-notes.ts](archived-agent-notes.ts) owns triplet and manifest validation; [verify-archived-agent-notes.ts](verify-archived-agent-notes.ts) reads files and the Git baseline. Tests reside beside their tools; shared Markdown and bilingual helpers remain in their existing modules.
 
-Run `pnpm run lint` and `pnpm run test:tools` for types and tool tests, then `pnpm run test:acceptance:notes` for [the isolated workflow](acceptance.ts). It initializes its own Git history, checks a fresh clone, exercises lifecycle changes and archive violations, and writes .artifacts/notes-acceptance.json. Success removes the temporary fixture; failure retains it. The [migration evidence](../../migration/notes-acceptance.md) distinguishes semantic review, local verification, and untested remote or platform behavior.
+Run `pnpm run lint` and `pnpm run test:tools` for types and tool tests, then `pnpm run test:acceptance:notes` for [the isolated workflow](acceptance.ts). It initializes its own Git history, checks a fresh clone, exercises lifecycle changes and archive violations, and writes .artifacts/notes-acceptance.json. Success removes the temporary fixture; failure retains it. The [migration evidence](../../migration/records/notes/notes-acceptance.md) distinguishes semantic review, local verification, and untested remote or platform behavior.
 
 ## Dev Note
 

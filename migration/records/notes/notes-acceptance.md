@@ -1,11 +1,11 @@
 # 第二批 Notes 验收
 
-状态：第二批本地实施与验收完成。核对日期为 2026-09-15，实施前 seed HEAD 为 `416aaae`。设计依据见[第二批设计](../migration/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md)，逐项调整见[差异记录 N01](changes.md#notes-完整生命周期n01)。
+状态：第二批本地实施与验收完成。核对日期为 2026-09-15，实施前 seed HEAD 为 `416aaae`。设计依据见[第二批设计](../../designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md)，逐项调整见[差异记录 N01](../../changes.md#notes-完整生命周期n01)。
 
 ## 版本与证据
 
 - 固定 DSH 来源：`c291e7961a515f6d7af9304e7fd1d257929aef26`。
-- 目标清单 SHA-256：`d3c7ec97fbb118cf73b58d801f37bab380d42704664e41921e4b61f1a04767fe`；[迁移清单](files.json)中 38 个新增或更新目标归属 N01。
+- 目标清单 SHA-256：`d3c7ec97fbb118cf73b58d801f37bab380d42704664e41921e4b61f1a04767fe`；[迁移清单](../../files.json)中 38 个新增或更新目标归属 N01。
 - 环境：Linux，Node.js `v24.15.0`；现有 pnpm 11.7.0、TypeScript、tsx、Vitest、依赖范围和锁文件保持不变。
 - Notes 隔离基线：`a97c769c8c52088beb808489e77dc04e8d1494cd`；第一批回归隔离基线：`a01f28f361b1c5f8354fd4cb3bc9d24cdacf83a0`。两者均为临时仓库的实际提交，不是 seed 工作区提交。
 - [完整命令证据](notes-acceptance-results.json)保存两次隔离验收的命令、退出码、输出及目标清单哈希。两个临时现场均在成功后清理。
@@ -43,7 +43,7 @@
 | 生命周期格式 | 保留各状态头部、Problem 开头、真实替代方案、提案和已实现正文差异；原版历史格式例外未被扩大 |
 | 决定替代 | 保留新增记录时检查完全/部分替代、独有理由承接、交叉引用及完整删除条件；不能反写决定或只在 Git 历史保存理由 |
 | 归档资格 | 完整保留 keep/archive/reject/delete 方法、校准样例及不按篇幅/年龄/配额判断的约束；DSH 例子明确为来源校准，不是 seed 历史 |
-| seed 自身记录 | [Notes 生命周期与基线决定](../.agents/notes/implemented/process/2026-09-15-notes-lifecycle.md)记录本次真实取舍，当前没有更早的 seed 活动 Note 与其发生替代；基线责任和空目录理由仍指导维护，因此保留活动状态 |
+| seed 自身记录 | [Notes 生命周期与基线决定](../../../.agents/notes/implemented/process/2026-09-15-notes-lifecycle.md)记录本次真实取舍，当前没有更早的 seed 活动 Note 与其发生替代；基线责任和空目录理由仍指导维护，因此保留活动状态 |
 | 文档归属 | 完整设计保留在 docs/designs；Notes 保存长期理由，工具 README 说明命令与副作用；规则引用迁入的活动所有者，历史理由指向原文快照 |
 | 双语一致性 | 对照中英条款与链接，Notes README 为对应结构且指向同一来源；根入口、i18n 和脚本说明同时更新并重新确认 |
 
@@ -51,7 +51,7 @@
 
 ## CI 与未覆盖边界
 
-[CI 配置](../.github/workflows/docs.yml)使用完整历史，向 test:docs 传入 PR base SHA 或 push-before SHA。固定源 CI 的两种基线接法保留在[PR 原文](upstream/.github/workflows/ci.yml.txt)与[推送原文](upstream/.github/workflows/ci-master.yml.txt)。两个隔离验收均显式使用临时仓库自己的 HEAD，不继承宿主基线。
+[CI 配置](../../../.github/workflows/docs.yml)使用完整历史，向 test:docs 传入 PR base SHA 或 push-before SHA。固定源 CI 的两种基线接法保留在[PR 原文](../../upstream/.github/workflows/ci.yml.txt)与[推送原文](../../upstream/.github/workflows/ci-master.yml.txt)。两个隔离验收均显式使用临时仓库自己的 HEAD，不继承宿主基线。
 
 CI 配置已静态核对，工具对相同基线参数的行为已通过本地真实 Git 提交模拟；尚未运行远端 GitHub Actions，未验证 Windows、macOS 或 Node 22。本次沿用已安装依赖，没有重新执行网络安装。归档规则文件和迁移源快照的存在不意味着其他 DSH 产品能力已启用。
 

@@ -2,7 +2,7 @@
   "complete": true,
   "node": "v24.15.0",
   "manifestHash": "ba4820363f0690db3106394768f887c0d3245810ce0a31610c6157aa98962ee5",
-  "temporary": "/tmp/seed-adoption-xEWQ0Q",
+  "temporary": "/tmp/repo-seed-run-db5b883bda",
   "results": [
     {
       "label": "host baseline business tests",
@@ -12,7 +12,7 @@
         "unittest",
         "-v"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "test_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... ok\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
@@ -26,10 +26,10 @@
         "-b",
         "main"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
-      "output": "Initialized empty Git repository in /tmp/seed-adoption-xEWQ0Q/notes/.git/\n"
+      "output": "Initialized empty Git repository in /tmp/repo-seed-run-db5b883bda/notes/.git/\n"
     },
     {
       "label": "fixture identity",
@@ -39,7 +39,7 @@
         "user.name",
         "Seed acceptance"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": ""
@@ -52,7 +52,7 @@
         "user.email",
         "seed@example.invalid"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": ""
@@ -64,7 +64,7 @@
         "install",
         "--frozen-lockfile"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "✓ Lockfile passes supply-chain policies (verified 1d ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +111\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n\n   ╭─────────────────────────────────────────╮\n   │                                         │\n   │   Update available! 11.7.0 → 12.4.2.    │\n   │   Changelog: https://pnpm.io/v/12.4.2   │\n   │    To update, run: pnpm add -g pnpm     │\n   │                                         │\n   ╰─────────────────────────────────────────╯\n\nProgress: resolved 111, reused 111, downloaded 0, added 111, done\n\ndevDependencies:\n+ @types/js-yaml 4.0.9\n+ @types/mdast 4.0.4\n+ @types/node 22.20.2\n+ js-yaml 4.3.2\n+ mdast-util-from-markdown 2.0.3\n+ mdast-util-gfm 3.1.0\n+ micromark-extension-gfm 3.0.0\n+ tsx 4.23.13\n+ typescript 6.0.3\n+ vitest 4.1.11\n\nDone in 647ms using pnpm v11.7.0\n"
@@ -79,7 +79,7 @@
         "--write",
         "README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -94,7 +94,7 @@
         "--write",
         ".agents/notes/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -109,7 +109,7 @@
         "--write",
         "scripts/skills/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/skills/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -124,7 +124,7 @@
         "--write",
         "scripts/shared/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/shared/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -139,7 +139,7 @@
         "--write",
         "scripts/notes/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/notes/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -154,7 +154,7 @@
         "--write",
         "scripts/markdown/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/markdown/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -169,7 +169,7 @@
         "--write",
         "scripts/i18n/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/i18n/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -184,7 +184,7 @@
         "--write",
         "scripts/i18n/merge-setup.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -199,7 +199,7 @@
         "--write",
         "docs/i18n/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -214,7 +214,7 @@
         "--write",
         "docs/i18n/translation-rules.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -226,7 +226,7 @@
         "add",
         "."
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": ""
@@ -239,7 +239,7 @@
         "-m",
         "adopt selected documentation modules"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "[main (root-commit) 92c1bf1] adopt selected documentation modules\n 287 files changed, 73366 insertions(+)\n create mode 100644 .agents/notes/AGENTS.md\n create mode 100644 .agents/notes/README.i18n.yaml\n create mode 100644 .agents/notes/README.md\n create mode 100644 .agents/notes/README.zh.md\n create mode 100644 .agents/notes/archived/AGENTS.md\n create mode 100644 .agents/notes/archived/manifest.json\n create mode 100644 .agents/notes/implemented/AGENTS.md\n create mode 100644 .agents/skills/dsh-archive-agent-notes/SKILL.md\n create mode 100644 .agents/skills/dsh-doc/SKILL.md\n create mode 100644 .agents/skills/dsh-doc/references/metadata-links-i18n.md\n create mode 100644 .agents/skills/dsh-doc/references/review.md\n create mode 100644 .agents/skills/dsh-doc/references/structure-hierarchy.md\n create mode 100644 .agents/skills/dsh-doc/references/style.md\n create mode 100644 .agents/skills/dsh-doc/references/website-sync.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-bundle.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-group.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-library.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-reference.md\n create mode 100644 .agents/skills/dsh-prose-standard/SKILL.md\n create mode 100644 .agents/skills/dsh-prose-standard/references/examples.md\n create mode 100644 .agents/skills/dsh-translate-docs/SKILL.md\n create mode 100644 .agents/skills/dsh-translate-docs/agents/openai.yaml\n create mode 100644 .agents/skills/dsh-trim-cot-leakage/SKILL.md\n create mode 100644 .agents/skills/dsh-trim-cot-leakage/references/examples.md\n create mode 100644 .agents/skills/dsh-trim-cot-leakage/references/recall-batteries.md\n create mode 100644 .gitignore\n create mode 100644 AGENTS.md\n create mode 100644 README.i18n.yaml\n create mode 100644 README.md\n create mode 100644 README.zh.md\n create mode 100644 docs/AGENTS.md\n create mode 100644 docs/i18n/README.i18n.yaml\n create mode 100644 docs/i18n/README.md\n create mode 100644 docs/i18n/README.zh.md\n create mode 100644 docs/i18n/style-samples.md\n create mode 100644 docs/i18n/terminology.md\n create mode 100644 docs/i18n/translation-prompt.md\n create mode 100644 docs/i18n/translation-rules.i18n.yaml\n create mode 100644 docs/i18n/translation-rules.md\n create mode 100644 docs/i18n/translation-rules.zh.md\n create mode 100644 migration/upstream/.agents/notes/AGENTS.md.txt\n create mode 100644 migration/upstream/.agents/notes/README.md.txt\n create mode 100644 migration/upstream/.agents/notes/README.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/AGENTS.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/architecture/2026-07-25-web-input-machine-and-slash-pipeline.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/process/2026-07-23-translation-prompt-v4-contract.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/process/2026-07-26-briefed-minimal-translation-updates.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/simplification/2026-06-19-drop-mutable-session-summary.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/AGENTS.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/architecture/2026-06-13-capability-seams.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/architecture/2026-08-27-handle-based-session-persistence.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-06-11-quality-gates.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-04-doc-tiers-and-budgets.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-05-uniform-agent-note-format.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-05-uniform-agent-note-format.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-19-remove-generated-agent-note-index.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-19-remove-generated-agent-note-index.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-26-dependencies-over-hand-rolling.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-26-frozen-agent-note-archive.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-26-frozen-agent-note-archive.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-03-package-anchored-subsystem-pages.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-08-automatic-translation-pairing-merges.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-08-automatic-translation-pairing-merges.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-09-committed-artifact-citations.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-09-concrete-prose-names-actors-and-recorded-facts.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/simplification/2026-08-30-jsonl-only-session-persistence.md.txt\n create mode 100644 migration/upstream/.agents/notes/proposed/process/2026-06-11-api-extractor-reports.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-archive-agent-notes/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-ci-test-reliability/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-code-review/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/metadata-links-i18n.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/review.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/structure-hierarchy.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/style.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/website-sync.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-bundle.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-group.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-library.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-reference.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-find-simplifications/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-pre-push-checks/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-prose-standard/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-prose-standard/references/examples.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-translate-docs/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-trim-cot-leakage/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-trim-cot-leakage/references/examples.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-trim-cot-leakage/references/recall-batteries.md.txt\n create mode 100644 migration/upstream/.gitattributes.txt\n create mode 100644 migration/upstream/.github/review-ownership/README.md.txt\n create mode 100644 migration/upstream/.github/workflows/ci-master.yml.txt\n create mode 100644 migration/upstream/.github/workflows/ci.yml.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/notes/implemented/process/2026-08-03-package-anchored-subsystem-pages.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-doc/SKILL.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-doc/references/review.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-doc/references/structure-hierarchy.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-prose-standard/SKILL.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/AGENTS.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/cookbook/adding-a-package.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/cookbook/adding-a-session-format-version.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/cookbook/responding-to-pr-review-on-a-stack.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0001-acp-default-export-drops-inject.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0002-js-expression-disabled-filesystem-tools.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0003-web-agent-gui-feedback-loop.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0004-landlock-partial-notice-misclassified-child-failures.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/README.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/subsystems/storage.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/user/develop/basic/tool.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/user/guide/network-proxy.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/scripts/doc-typecheck.ts.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/scripts/gen-cordis-catalog.ts.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/scripts/verify-type-equiv.ts.txt\n create mode 100644 migration/upstream/AGENTS.md.txt\n create mode 100644 migration/upstream/LICENSE.txt\n create mode 100644 migration/upstream/docs/AGENTS.md.txt\n create mode 100644 migration/upstream/docs/architecture.md.txt\n create mode 100644 migration/upstream/docs/architecture.zh.md.txt\n create mode 100644 migration/upstream/docs/config-catalog.md.txt\n create mode 100644 migration/upstream/docs/cookbook/adding-a-package.md.txt\n create mode 100644 migration/upstream/docs/cookbook/adding-a-package.zh.md.txt\n create mode 100644 migration/upstream/docs/cookbook/maintaining-dsh-code-review.md.txt\n create mode 100644 migration/upstream/docs/cordis-api/context.md.txt\n create mode 100644 migration/upstream/docs/cordis-api/inherited.md.txt\n create mode 100644 migration/upstream/docs/defensive-patterns.md.txt\n create mode 100644 migration/upstream/docs/development.md.txt\n create mode 100644 migration/upstream/docs/development.zh.md.txt\n create mode 100644 migration/upstream/docs/i18n/README.i18n.yaml.txt\n create mode 100644 migration/upstream/docs/i18n/README.md.txt\n create mode 100644 migration/upstream/docs/i18n/README.zh.md.txt\n create mode 100644 migration/upstream/docs/i18n/style-samples.md.txt\n create mode 100644 migration/upstream/docs/i18n/terminology.md.txt\n create mode 100644 migration/upstream/docs/i18n/translation-prompt.md.txt\n create mode 100644 migration/upstream/docs/i18n/translation-rules.i18n.yaml.txt\n create mode 100644 migration/upstream/docs/i18n/translation-rules.md.txt\n create mode 100644 migration/upstream/docs/i18n/translation-rules.zh.md.txt\n create mode 100644 migration/upstream/docs/module-graph.md.txt\n create mode 100644 migration/upstream/docs/persistence-catalog.md.txt\n create mode 100644 migration/upstream/docs/postmortem/README.md.txt\n create mode 100644 migration/upstream/docs/postmortem/README.zh.md.txt\n create mode 100644 migration/upstream/docs/session-format-status.md.txt\n create mode 100644 migration/upstream/docs/subsystems/README.md.txt\n create mode 100644 migration/upstream/docs/subsystems/README.zh.md.txt\n create mode 100644 migration/upstream/docs/subsystems/core.md.txt\n create mode 100644 migration/upstream/docs/subsystems/core.zh.md.txt\n create mode 100644 migration/upstream/docs/testing.md.txt\n create mode 100644 migration/upstream/docs/testing.zh.md.txt\n create mode 100644 migration/upstream/docs/tool-catalog.md.txt\n create mode 100644 migration/upstream/docs/user/guide/index.md.txt\n create mode 100644 migration/upstream/docs/user/guide/index.zh.md.txt\n create mode 100644 migration/upstream/docs/user/index.md.txt\n create mode 100644 migration/upstream/docs/user/index.zh.md.txt\n create mode 100644 migration/upstream/package.json.txt\n create mode 100644 migration/upstream/packages/AGENTS.md.txt\n create mode 100644 migration/upstream/packages/README.md.txt\n create mode 100644 migration/upstream/packages/README.zh.md.txt\n create mode 100644 migration/upstream/packages/session/session-persistence-jsonl/README.md.txt\n create mode 100644 migration/upstream/packages/session/session-persistence-jsonl/README.zh.md.txt\n create mode 100644 migration/upstream/packages/test-support/remote-mock/README.md.txt\n create mode 100644 migration/upstream/pnpm-lock.yaml.txt\n create mode 100644 migration/upstream/pnpm-workspace.yaml.txt\n create mode 100644 migration/upstream/scripts/agent-note-tree.ts.txt\n create mode 100644 migration/upstream/scripts/archived-agent-notes.spec.ts.txt\n create mode 100644 migration/upstream/scripts/archived-agent-notes.ts.txt\n create mode 100644 migration/upstream/scripts/doc-budgets.manifest.json.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/agent-note.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/agent-note.zh.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/product.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/product.zh.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/rules.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/rules.zh.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/response.txt.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/snapshot-note.md.txt\n create mode 100644 migration/upstream/scripts/gen-translation-brief.ts.txt\n create mode 100644 migration/upstream/scripts/install-lefthook.mjs.txt\n create mode 100644 migration/upstream/scripts/markdown.ts.txt\n create mode 100644 migration/upstream/scripts/merge-translation-pairing-driver.sh.txt\n create mode 100644 migration/upstream/scripts/merge-translation-pairing.ts.txt\n create mode 100644 migration/upstream/scripts/project-doc-site.ts.txt\n create mode 100644 migration/upstream/scripts/repo-files.spec.ts.txt\n create mode 100644 migration/upstream/scripts/repo-files.ts.txt\n create mode 100644 migration/upstream/scripts/run-gates.ts.txt\n create mode 100644 migration/upstream/scripts/snapshots/translation-prompt-v4/request-response.expected.json.txt\n create mode 100644 migration/upstream/scripts/test-fixture-cleanup.ts.txt\n create mode 100644 migration/upstream/scripts/translation-brief.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-brief.ts.txt\n create mode 100644 migration/upstream/scripts/translation-links.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-links.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-git.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-merge.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-merge.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-record.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing.manifest.json.txt\n create mode 100644 migration/upstream/scripts/translation-pairing.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing.ts.txt\n create mode 100644 migration/upstream/scripts/translation-prompt.expected.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-prompt.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-prompt.ts.txt\n create mode 100644 migration/upstream/scripts/verify-agent-note-classification.ts.txt\n create mode 100644 migration/upstream/scripts/verify-agent-note-format.ts.txt\n create mode 100644 migration/upstream/scripts/verify-archived-agent-notes.ts.txt\n create mode 100644 migration/upstream/scripts/verify-doc-budgets.ts.txt\n create mode 100644 migration/upstream/scripts/verify-md-links.spec.ts.txt\n create mode 100644 migration/upstream/scripts/verify-md-links.ts.txt\n create mode 100644 migration/upstream/scripts/verify-md-wrap.ts.txt\n create mode 100644 migration/upstream/scripts/verify-skill-invocation-metadata.spec.ts.txt\n create mode 100644 migration/upstream/scripts/verify-skill-invocation-metadata.ts.txt\n create mode 100644 migration/upstream/scripts/verify-subsystem-pages.ts.txt\n create mode 100644 migration/upstream/scripts/verify-translation-pairing.ts.txt\n create mode 100644 migration/upstream/scripts/verify-translation-prompt.ts.txt\n create mode 100644 \"migration/upstream/seed-before-routing/docs/designs/2026_09_15-01-\\347\\254\\254\\344\\270\\200\\346\\211\\271\\350\\277\\201\\347\\247\\273\\345\\206\\205\\345\\256\\271\\344\\270\\216\\351\\252\\214\\346\\224\\266\\350\\256\\276\\350\\256\\241.md.txt\"\n create mode 100644 \"migration/upstream/seed-before-routing/docs/designs/2026_09_15-02-\\347\\254\\254\\344\\272\\214\\346\\211\\271Notes\\350\\277\\201\\347\\247\\273\\345\\206\\205\\345\\256\\271\\344\\270\\216\\351\\252\\214\\346\\224\\266\\350\\256\\276\\350\\256\\241.md.txt\"\n create mode 100644 migration/upstream/seed-before/AGENTS.md.txt\n create mode 100644 migration/upstream/seed-before/LICENSE.txt\n create mode 100644 \"migration/upstream/seed-before/docs/designs/2026_09_11-01-belveth-repo-seed-\\350\\256\\276\\350\\256\\241\\344\\270\\216\\347\\247\\273\\346\\244\\215\\346\\211\\223\\347\\243\\250\\346\\214\\207\\345\\215\\227.md.txt\"\n create mode 100644 migration/upstream/website/.vitepress/config.ts.txt\n create mode 100644 migration/upstream/website/docs.ts.txt\n create mode 100644 package.json\n create mode 100644 pnpm-lock.yaml\n create mode 100644 pnpm-workspace.yaml\n create mode 100644 report.py\n create mode 100644 scripts/i18n/README.i18n.yaml\n create mode 100644 scripts/i18n/README.md\n create mode 100644 scripts/i18n/README.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/agent-note.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/agent-note.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/product.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/product.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/rules.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/rules.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/response.txt\n create mode 100644 scripts/i18n/fixtures/translation-prompt/snapshot-note.md\n create mode 100644 scripts/i18n/gen-translation-brief.ts\n create mode 100644 scripts/i18n/merge-setup.i18n.yaml\n create mode 100644 scripts/i18n/merge-setup.md\n create mode 100644 scripts/i18n/merge-setup.zh.md\n create mode 100755 scripts/i18n/merge-translation-pairing-driver.sh\n create mode 100644 scripts/i18n/merge-translation-pairing.ts\n create mode 100644 scripts/i18n/snapshots/translation-prompt-v4/request-response.expected.json\n create mode 100644 scripts/i18n/translation-brief.spec.ts\n create mode 100644 scripts/i18n/translation-brief.ts\n create mode 100644 scripts/i18n/translation-links.spec.ts\n create mode 100644 scripts/i18n/translation-links.ts\n create mode 100644 scripts/i18n/translation-pairing-git.ts\n create mode 100644 scripts/i18n/translation-pairing-merge.spec.ts\n create mode 100644 scripts/i18n/translation-pairing-merge.ts\n create mode 100644 scripts/i18n/translation-pairing-record.ts\n create mode 100644 scripts/i18n/translation-pairing.manifest.json\n create mode 100644 scripts/i18n/translation-pairing.spec.ts\n create mode 100644 scripts/i18n/translation-pairing.ts\n create mode 100644 scripts/i18n/translation-prompt.expected.spec.ts\n create mode 100644 scripts/i18n/translation-prompt.spec.ts\n create mode 100644 scripts/i18n/translation-prompt.ts\n create mode 100644 scripts/i18n/verify-translation-pairing.ts\n create mode 100644 scripts/i18n/verify-translation-prompt.ts\n create mode 100644 scripts/markdown/README.i18n.yaml\n create mode 100644 scripts/markdown/README.md\n create mode 100644 scripts/markdown/README.zh.md\n create mode 100644 scripts/markdown/doc-budgets.manifest.json\n create mode 100644 scripts/markdown/verify-doc-budgets.ts\n create mode 100644 scripts/markdown/verify-md-links.spec.ts\n create mode 100644 scripts/markdown/verify-md-links.ts\n create mode 100644 scripts/markdown/verify-md-wrap.ts\n create mode 100644 scripts/notes/README.i18n.yaml\n create mode 100644 scripts/notes/README.md\n create mode 100644 scripts/notes/README.zh.md\n create mode 100644 scripts/notes/acceptance.ts\n create mode 100644 scripts/notes/agent-note-tree.ts\n create mode 100644 scripts/notes/archived-agent-notes.spec.ts\n create mode 100644 scripts/notes/archived-agent-notes.ts\n create mode 100644 scripts/notes/verify-agent-note-classification.ts\n create mode 100644 scripts/notes/verify-agent-note-format.ts\n create mode 100644 scripts/notes/verify-archived-agent-notes.ts\n create mode 100644 scripts/shared/README.i18n.yaml\n create mode 100644 scripts/shared/README.md\n create mode 100644 scripts/shared/README.zh.md\n create mode 100644 scripts/shared/markdown.ts\n create mode 100644 scripts/shared/repo-files.spec.ts\n create mode 100644 scripts/shared/repo-files.ts\n create mode 100644 scripts/shared/test-fixture-cleanup.ts\n create mode 100644 scripts/skills/README.i18n.yaml\n create mode 100644 scripts/skills/README.md\n create mode 100644 scripts/skills/README.zh.md\n create mode 100644 scripts/skills/verify-skill-invocation-metadata.spec.ts\n create mode 100644 scripts/skills/verify-skill-invocation-metadata.ts\n create mode 100644 test_report.py\n create mode 100644 tsconfig.json\n create mode 100644 vitest.config.ts\n"
@@ -251,7 +251,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-md-links: 51 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 51 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 10 pair(s) checked across all in-scope documentation, all consistent.\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\nverify-agent-note-classification: 0 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 0 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n"
@@ -263,7 +263,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 1,
       "status": 1,
       "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  docs/AGENTS.md:3  ../migration/upstream/.agents/notes/implemented/process/2026-07-04-doc-tiers-and-budgets.md.txt  (target does not exist)\n"
@@ -274,7 +274,7 @@
         "pnpm",
         "test"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... ok\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
@@ -286,7 +286,7 @@
         "run",
         "lint"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "$ python3 -m py_compile report.py\n"
@@ -298,7 +298,7 @@
         "run",
         "docs:lint"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "$ tsc --noEmit\n"
@@ -310,7 +310,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 1,
       "status": 1,
       "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  docs/negative.md:3  missing-adoption-target.md  (target does not exist)\n"
@@ -322,7 +322,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 52 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  docs/negative.md:3  A paragraph\n"
@@ -334,7 +334,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 52 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 52 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  docs/negative.md: in-scope documentation must merge bilingual (docs/i18n/README.md); add the counterpart and record the pair\n"
@@ -345,7 +345,7 @@
         "python3",
         "report.py"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "{\"count\": 3, \"total\": 4}\n"
@@ -356,7 +356,7 @@
         "python3",
         "report.py"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 2,
       "status": 2,
       "output": "expected a JSON list of integers\n"
@@ -367,7 +367,7 @@
         "python3",
         "report.py"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "{\"count\": 0, \"total\": 0}\n"
@@ -378,10 +378,10 @@
         "pnpm",
         "test"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 1,
       "status": 1,
-      "output": "[ELIFECYCLE] Test failed. See above for more details.\n$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... FAIL\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n======================================================================\nFAIL: test_reject_boolean (test_report.ReportTests.test_reject_boolean)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/seed-adoption-xEWQ0Q/notes/test_report.py\", line 13, in test_reject_boolean\n    with self.assertRaisesRegex(ValueError, \"integers\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nFAILED (failures=1)\n"
+      "output": "[ELIFECYCLE] Test failed. See above for more details.\n$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... FAIL\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n======================================================================\nFAIL: test_reject_boolean (test_report.ReportTests.test_reject_boolean)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/repo-seed-run-db5b883bda/notes/test_report.py\", line 13, in test_reject_boolean\n    with self.assertRaisesRegex(ValueError, \"integers\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nFAILED (failures=1)\n"
     },
     {
       "label": "documentation success does not prove business correctness",
@@ -390,7 +390,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-md-links: 51 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 51 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 10 pair(s) checked across all in-scope documentation, all consistent.\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\nverify-agent-note-classification: 0 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 0 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n"
@@ -401,7 +401,7 @@
         "pnpm",
         "test"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... ok\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
@@ -414,7 +414,7 @@
         "tsx",
         "scripts/markdown/verify-md-links.ts"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 1,
       "status": 0,
       "output": "",
@@ -428,7 +428,7 @@
         "tsx",
         "scripts/i18n/verify-translation-pairing.ts"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 1,
       "status": 0,
       "output": "",
@@ -441,7 +441,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": "verify-md-links: 51 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 51 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 10 pair(s) checked across all in-scope documentation, all consistent.\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\nverify-agent-note-classification: 0 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 0 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n"
@@ -453,7 +453,7 @@
         "diff",
         "--exit-code"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/notes",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/notes",
       "expected": 0,
       "status": 0,
       "output": ""
@@ -466,7 +466,7 @@
         "unittest",
         "-v"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "test_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... ok\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
@@ -480,10 +480,10 @@
         "-b",
         "main"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
-      "output": "Initialized empty Git repository in /tmp/seed-adoption-xEWQ0Q/guide/.git/\n"
+      "output": "Initialized empty Git repository in /tmp/repo-seed-run-db5b883bda/guide/.git/\n"
     },
     {
       "label": "fixture identity",
@@ -493,7 +493,7 @@
         "user.name",
         "Seed acceptance"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": ""
@@ -506,7 +506,7 @@
         "user.email",
         "seed@example.invalid"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": ""
@@ -518,7 +518,7 @@
         "install",
         "--frozen-lockfile"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "✓ Lockfile passes supply-chain policies (verified 1d ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +111\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 111, reused 111, downloaded 0, added 111, done\n\ndevDependencies:\n+ @types/js-yaml 4.0.9\n+ @types/mdast 4.0.4\n+ @types/node 22.20.2\n+ js-yaml 4.3.2\n+ mdast-util-from-markdown 2.0.3\n+ mdast-util-gfm 3.1.0\n+ micromark-extension-gfm 3.0.0\n+ tsx 4.23.13\n+ typescript 6.0.3\n+ vitest 4.1.11\n\nDone in 584ms using pnpm v11.7.0\n"
@@ -533,7 +533,7 @@
         "--write",
         "README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -548,7 +548,7 @@
         "--write",
         "scripts/skills/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/skills/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -563,7 +563,7 @@
         "--write",
         "scripts/shared/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/shared/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -578,7 +578,7 @@
         "--write",
         "scripts/markdown/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/markdown/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -593,7 +593,7 @@
         "--write",
         "scripts/i18n/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/i18n/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -608,7 +608,7 @@
         "--write",
         "scripts/i18n/merge-setup.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -623,7 +623,7 @@
         "--write",
         "docs/i18n/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded docs/i18n/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -638,7 +638,7 @@
         "--write",
         "docs/i18n/translation-rules.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -653,7 +653,7 @@
         "--write",
         "docs/guide/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -668,7 +668,7 @@
         "--write",
         "docs/guide/SCHEMA.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -683,7 +683,7 @@
         "--write",
         "docs/guide/reference-template.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -698,7 +698,7 @@
         "--write",
         "docs/guide/report.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded docs/guide/report.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -713,7 +713,7 @@
         "--write",
         "docs/guide/template.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -725,7 +725,7 @@
         "add",
         "."
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": ""
@@ -738,7 +738,7 @@
         "-m",
         "adopt selected documentation modules"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "[main (root-commit) 80e4c93] adopt selected documentation modules\n 284 files changed, 72552 insertions(+)\n create mode 100644 .agents/skills/dsh-doc/SKILL.md\n create mode 100644 .agents/skills/dsh-doc/references/metadata-links-i18n.md\n create mode 100644 .agents/skills/dsh-doc/references/review.md\n create mode 100644 .agents/skills/dsh-doc/references/structure-hierarchy.md\n create mode 100644 .agents/skills/dsh-doc/references/style.md\n create mode 100644 .agents/skills/dsh-doc/references/website-sync.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-bundle.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-group.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-library.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-reference.md\n create mode 100644 .agents/skills/dsh-prose-standard/SKILL.md\n create mode 100644 .agents/skills/dsh-prose-standard/references/examples.md\n create mode 100644 .agents/skills/dsh-translate-docs/SKILL.md\n create mode 100644 .agents/skills/dsh-translate-docs/agents/openai.yaml\n create mode 100644 .agents/skills/dsh-trim-cot-leakage/SKILL.md\n create mode 100644 .agents/skills/dsh-trim-cot-leakage/references/examples.md\n create mode 100644 .agents/skills/dsh-trim-cot-leakage/references/recall-batteries.md\n create mode 100644 .gitignore\n create mode 100644 AGENTS.md\n create mode 100644 README.i18n.yaml\n create mode 100644 README.md\n create mode 100644 README.zh.md\n create mode 100644 docs/AGENTS.md\n create mode 100644 docs/guide/README.i18n.yaml\n create mode 100644 docs/guide/README.md\n create mode 100644 docs/guide/README.zh.md\n create mode 100644 docs/guide/SCHEMA.i18n.yaml\n create mode 100644 docs/guide/SCHEMA.md\n create mode 100644 docs/guide/SCHEMA.zh.md\n create mode 100644 docs/guide/reference-template.i18n.yaml\n create mode 100644 docs/guide/reference-template.md\n create mode 100644 docs/guide/reference-template.zh.md\n create mode 100644 docs/guide/report.i18n.yaml\n create mode 100644 docs/guide/report.md\n create mode 100644 docs/guide/report.zh.md\n create mode 100644 docs/guide/template.i18n.yaml\n create mode 100644 docs/guide/template.md\n create mode 100644 docs/guide/template.zh.md\n create mode 100644 docs/i18n/README.i18n.yaml\n create mode 100644 docs/i18n/README.md\n create mode 100644 docs/i18n/README.zh.md\n create mode 100644 docs/i18n/style-samples.md\n create mode 100644 docs/i18n/terminology.md\n create mode 100644 docs/i18n/translation-prompt.md\n create mode 100644 docs/i18n/translation-rules.i18n.yaml\n create mode 100644 docs/i18n/translation-rules.md\n create mode 100644 docs/i18n/translation-rules.zh.md\n create mode 100644 migration/upstream/.agents/notes/AGENTS.md.txt\n create mode 100644 migration/upstream/.agents/notes/README.md.txt\n create mode 100644 migration/upstream/.agents/notes/README.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/AGENTS.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/architecture/2026-07-25-web-input-machine-and-slash-pipeline.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/process/2026-07-23-translation-prompt-v4-contract.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/process/2026-07-26-briefed-minimal-translation-updates.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/simplification/2026-06-19-drop-mutable-session-summary.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/AGENTS.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/architecture/2026-06-13-capability-seams.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/architecture/2026-08-27-handle-based-session-persistence.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-06-11-quality-gates.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-04-doc-tiers-and-budgets.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-05-uniform-agent-note-format.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-05-uniform-agent-note-format.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-19-remove-generated-agent-note-index.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-19-remove-generated-agent-note-index.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-26-dependencies-over-hand-rolling.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-26-frozen-agent-note-archive.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-26-frozen-agent-note-archive.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-03-package-anchored-subsystem-pages.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-08-automatic-translation-pairing-merges.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-08-automatic-translation-pairing-merges.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-09-committed-artifact-citations.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-09-concrete-prose-names-actors-and-recorded-facts.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/simplification/2026-08-30-jsonl-only-session-persistence.md.txt\n create mode 100644 migration/upstream/.agents/notes/proposed/process/2026-06-11-api-extractor-reports.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-archive-agent-notes/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-ci-test-reliability/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-code-review/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/metadata-links-i18n.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/review.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/structure-hierarchy.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/style.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/website-sync.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-bundle.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-group.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-library.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-reference.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-find-simplifications/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-pre-push-checks/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-prose-standard/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-prose-standard/references/examples.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-translate-docs/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-trim-cot-leakage/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-trim-cot-leakage/references/examples.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-trim-cot-leakage/references/recall-batteries.md.txt\n create mode 100644 migration/upstream/.gitattributes.txt\n create mode 100644 migration/upstream/.github/review-ownership/README.md.txt\n create mode 100644 migration/upstream/.github/workflows/ci-master.yml.txt\n create mode 100644 migration/upstream/.github/workflows/ci.yml.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/notes/implemented/process/2026-08-03-package-anchored-subsystem-pages.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-doc/SKILL.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-doc/references/review.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-doc/references/structure-hierarchy.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-prose-standard/SKILL.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/AGENTS.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/cookbook/adding-a-package.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/cookbook/adding-a-session-format-version.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/cookbook/responding-to-pr-review-on-a-stack.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0001-acp-default-export-drops-inject.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0002-js-expression-disabled-filesystem-tools.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0003-web-agent-gui-feedback-loop.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0004-landlock-partial-notice-misclassified-child-failures.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/README.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/subsystems/storage.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/user/develop/basic/tool.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/user/guide/network-proxy.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/scripts/doc-typecheck.ts.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/scripts/gen-cordis-catalog.ts.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/scripts/verify-type-equiv.ts.txt\n create mode 100644 migration/upstream/AGENTS.md.txt\n create mode 100644 migration/upstream/LICENSE.txt\n create mode 100644 migration/upstream/docs/AGENTS.md.txt\n create mode 100644 migration/upstream/docs/architecture.md.txt\n create mode 100644 migration/upstream/docs/architecture.zh.md.txt\n create mode 100644 migration/upstream/docs/config-catalog.md.txt\n create mode 100644 migration/upstream/docs/cookbook/adding-a-package.md.txt\n create mode 100644 migration/upstream/docs/cookbook/adding-a-package.zh.md.txt\n create mode 100644 migration/upstream/docs/cookbook/maintaining-dsh-code-review.md.txt\n create mode 100644 migration/upstream/docs/cordis-api/context.md.txt\n create mode 100644 migration/upstream/docs/cordis-api/inherited.md.txt\n create mode 100644 migration/upstream/docs/defensive-patterns.md.txt\n create mode 100644 migration/upstream/docs/development.md.txt\n create mode 100644 migration/upstream/docs/development.zh.md.txt\n create mode 100644 migration/upstream/docs/i18n/README.i18n.yaml.txt\n create mode 100644 migration/upstream/docs/i18n/README.md.txt\n create mode 100644 migration/upstream/docs/i18n/README.zh.md.txt\n create mode 100644 migration/upstream/docs/i18n/style-samples.md.txt\n create mode 100644 migration/upstream/docs/i18n/terminology.md.txt\n create mode 100644 migration/upstream/docs/i18n/translation-prompt.md.txt\n create mode 100644 migration/upstream/docs/i18n/translation-rules.i18n.yaml.txt\n create mode 100644 migration/upstream/docs/i18n/translation-rules.md.txt\n create mode 100644 migration/upstream/docs/i18n/translation-rules.zh.md.txt\n create mode 100644 migration/upstream/docs/module-graph.md.txt\n create mode 100644 migration/upstream/docs/persistence-catalog.md.txt\n create mode 100644 migration/upstream/docs/postmortem/README.md.txt\n create mode 100644 migration/upstream/docs/postmortem/README.zh.md.txt\n create mode 100644 migration/upstream/docs/session-format-status.md.txt\n create mode 100644 migration/upstream/docs/subsystems/README.md.txt\n create mode 100644 migration/upstream/docs/subsystems/README.zh.md.txt\n create mode 100644 migration/upstream/docs/subsystems/core.md.txt\n create mode 100644 migration/upstream/docs/subsystems/core.zh.md.txt\n create mode 100644 migration/upstream/docs/testing.md.txt\n create mode 100644 migration/upstream/docs/testing.zh.md.txt\n create mode 100644 migration/upstream/docs/tool-catalog.md.txt\n create mode 100644 migration/upstream/docs/user/guide/index.md.txt\n create mode 100644 migration/upstream/docs/user/guide/index.zh.md.txt\n create mode 100644 migration/upstream/docs/user/index.md.txt\n create mode 100644 migration/upstream/docs/user/index.zh.md.txt\n create mode 100644 migration/upstream/package.json.txt\n create mode 100644 migration/upstream/packages/AGENTS.md.txt\n create mode 100644 migration/upstream/packages/README.md.txt\n create mode 100644 migration/upstream/packages/README.zh.md.txt\n create mode 100644 migration/upstream/packages/session/session-persistence-jsonl/README.md.txt\n create mode 100644 migration/upstream/packages/session/session-persistence-jsonl/README.zh.md.txt\n create mode 100644 migration/upstream/packages/test-support/remote-mock/README.md.txt\n create mode 100644 migration/upstream/pnpm-lock.yaml.txt\n create mode 100644 migration/upstream/pnpm-workspace.yaml.txt\n create mode 100644 migration/upstream/scripts/agent-note-tree.ts.txt\n create mode 100644 migration/upstream/scripts/archived-agent-notes.spec.ts.txt\n create mode 100644 migration/upstream/scripts/archived-agent-notes.ts.txt\n create mode 100644 migration/upstream/scripts/doc-budgets.manifest.json.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/agent-note.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/agent-note.zh.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/product.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/product.zh.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/rules.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/rules.zh.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/response.txt.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/snapshot-note.md.txt\n create mode 100644 migration/upstream/scripts/gen-translation-brief.ts.txt\n create mode 100644 migration/upstream/scripts/install-lefthook.mjs.txt\n create mode 100644 migration/upstream/scripts/markdown.ts.txt\n create mode 100644 migration/upstream/scripts/merge-translation-pairing-driver.sh.txt\n create mode 100644 migration/upstream/scripts/merge-translation-pairing.ts.txt\n create mode 100644 migration/upstream/scripts/project-doc-site.ts.txt\n create mode 100644 migration/upstream/scripts/repo-files.spec.ts.txt\n create mode 100644 migration/upstream/scripts/repo-files.ts.txt\n create mode 100644 migration/upstream/scripts/run-gates.ts.txt\n create mode 100644 migration/upstream/scripts/snapshots/translation-prompt-v4/request-response.expected.json.txt\n create mode 100644 migration/upstream/scripts/test-fixture-cleanup.ts.txt\n create mode 100644 migration/upstream/scripts/translation-brief.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-brief.ts.txt\n create mode 100644 migration/upstream/scripts/translation-links.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-links.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-git.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-merge.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-merge.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-record.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing.manifest.json.txt\n create mode 100644 migration/upstream/scripts/translation-pairing.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing.ts.txt\n create mode 100644 migration/upstream/scripts/translation-prompt.expected.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-prompt.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-prompt.ts.txt\n create mode 100644 migration/upstream/scripts/verify-agent-note-classification.ts.txt\n create mode 100644 migration/upstream/scripts/verify-agent-note-format.ts.txt\n create mode 100644 migration/upstream/scripts/verify-archived-agent-notes.ts.txt\n create mode 100644 migration/upstream/scripts/verify-doc-budgets.ts.txt\n create mode 100644 migration/upstream/scripts/verify-md-links.spec.ts.txt\n create mode 100644 migration/upstream/scripts/verify-md-links.ts.txt\n create mode 100644 migration/upstream/scripts/verify-md-wrap.ts.txt\n create mode 100644 migration/upstream/scripts/verify-skill-invocation-metadata.spec.ts.txt\n create mode 100644 migration/upstream/scripts/verify-skill-invocation-metadata.ts.txt\n create mode 100644 migration/upstream/scripts/verify-subsystem-pages.ts.txt\n create mode 100644 migration/upstream/scripts/verify-translation-pairing.ts.txt\n create mode 100644 migration/upstream/scripts/verify-translation-prompt.ts.txt\n create mode 100644 \"migration/upstream/seed-before-routing/docs/designs/2026_09_15-01-\\347\\254\\254\\344\\270\\200\\346\\211\\271\\350\\277\\201\\347\\247\\273\\345\\206\\205\\345\\256\\271\\344\\270\\216\\351\\252\\214\\346\\224\\266\\350\\256\\276\\350\\256\\241.md.txt\"\n create mode 100644 \"migration/upstream/seed-before-routing/docs/designs/2026_09_15-02-\\347\\254\\254\\344\\272\\214\\346\\211\\271Notes\\350\\277\\201\\347\\247\\273\\345\\206\\205\\345\\256\\271\\344\\270\\216\\351\\252\\214\\346\\224\\266\\350\\256\\276\\350\\256\\241.md.txt\"\n create mode 100644 migration/upstream/seed-before/AGENTS.md.txt\n create mode 100644 migration/upstream/seed-before/LICENSE.txt\n create mode 100644 \"migration/upstream/seed-before/docs/designs/2026_09_11-01-belveth-repo-seed-\\350\\256\\276\\350\\256\\241\\344\\270\\216\\347\\247\\273\\346\\244\\215\\346\\211\\223\\347\\243\\250\\346\\214\\207\\345\\215\\227.md.txt\"\n create mode 100644 migration/upstream/website/.vitepress/config.ts.txt\n create mode 100644 migration/upstream/website/docs.ts.txt\n create mode 100644 package.json\n create mode 100644 pnpm-lock.yaml\n create mode 100644 pnpm-workspace.yaml\n create mode 100644 report.py\n create mode 100644 scripts/i18n/README.i18n.yaml\n create mode 100644 scripts/i18n/README.md\n create mode 100644 scripts/i18n/README.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/agent-note.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/agent-note.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/product.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/product.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/rules.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/rules.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/response.txt\n create mode 100644 scripts/i18n/fixtures/translation-prompt/snapshot-note.md\n create mode 100644 scripts/i18n/gen-translation-brief.ts\n create mode 100644 scripts/i18n/merge-setup.i18n.yaml\n create mode 100644 scripts/i18n/merge-setup.md\n create mode 100644 scripts/i18n/merge-setup.zh.md\n create mode 100755 scripts/i18n/merge-translation-pairing-driver.sh\n create mode 100644 scripts/i18n/merge-translation-pairing.ts\n create mode 100644 scripts/i18n/snapshots/translation-prompt-v4/request-response.expected.json\n create mode 100644 scripts/i18n/translation-brief.spec.ts\n create mode 100644 scripts/i18n/translation-brief.ts\n create mode 100644 scripts/i18n/translation-links.spec.ts\n create mode 100644 scripts/i18n/translation-links.ts\n create mode 100644 scripts/i18n/translation-pairing-git.ts\n create mode 100644 scripts/i18n/translation-pairing-merge.spec.ts\n create mode 100644 scripts/i18n/translation-pairing-merge.ts\n create mode 100644 scripts/i18n/translation-pairing-record.ts\n create mode 100644 scripts/i18n/translation-pairing.manifest.json\n create mode 100644 scripts/i18n/translation-pairing.spec.ts\n create mode 100644 scripts/i18n/translation-pairing.ts\n create mode 100644 scripts/i18n/translation-prompt.expected.spec.ts\n create mode 100644 scripts/i18n/translation-prompt.spec.ts\n create mode 100644 scripts/i18n/translation-prompt.ts\n create mode 100644 scripts/i18n/verify-translation-pairing.ts\n create mode 100644 scripts/i18n/verify-translation-prompt.ts\n create mode 100644 scripts/markdown/README.i18n.yaml\n create mode 100644 scripts/markdown/README.md\n create mode 100644 scripts/markdown/README.zh.md\n create mode 100644 scripts/markdown/doc-budgets.manifest.json\n create mode 100644 scripts/markdown/verify-doc-budgets.ts\n create mode 100644 scripts/markdown/verify-md-links.spec.ts\n create mode 100644 scripts/markdown/verify-md-links.ts\n create mode 100644 scripts/markdown/verify-md-wrap.ts\n create mode 100644 scripts/shared/README.i18n.yaml\n create mode 100644 scripts/shared/README.md\n create mode 100644 scripts/shared/README.zh.md\n create mode 100644 scripts/shared/markdown.ts\n create mode 100644 scripts/shared/repo-files.spec.ts\n create mode 100644 scripts/shared/repo-files.ts\n create mode 100644 scripts/shared/test-fixture-cleanup.ts\n create mode 100644 scripts/skills/README.i18n.yaml\n create mode 100644 scripts/skills/README.md\n create mode 100644 scripts/skills/README.zh.md\n create mode 100644 scripts/skills/verify-skill-invocation-metadata.spec.ts\n create mode 100644 scripts/skills/verify-skill-invocation-metadata.ts\n create mode 100644 test_report.py\n create mode 100644 tsconfig.json\n create mode 100644 vitest.config.ts\n"
@@ -750,7 +750,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-md-links: 54 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 54 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 13 pair(s) checked across all in-scope documentation, all consistent.\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n"
@@ -762,7 +762,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 1,
       "status": 1,
       "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  docs/AGENTS.md:3  ../migration/upstream/.agents/notes/implemented/process/2026-07-04-doc-tiers-and-budgets.md.txt  (target does not exist)\n"
@@ -773,7 +773,7 @@
         "pnpm",
         "test"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... ok\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
@@ -785,7 +785,7 @@
         "run",
         "lint"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "$ python3 -m py_compile report.py\n"
@@ -797,7 +797,7 @@
         "run",
         "docs:lint"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "$ tsc --noEmit\n"
@@ -809,7 +809,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 1,
       "status": 1,
       "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  docs/negative.md:3  missing-adoption-target.md  (target does not exist)\n"
@@ -821,7 +821,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 55 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  docs/negative.md:3  A paragraph\n"
@@ -833,7 +833,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 55 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 55 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  docs/negative.md: in-scope documentation must merge bilingual (docs/i18n/README.md); add the counterpart and record the pair\n"
@@ -845,7 +845,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 1,
       "status": 1,
       "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  docs/guide/negative.md:3  missing-adoption-target.md  (target does not exist)\n"
@@ -857,7 +857,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 55 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  docs/guide/negative.md:3  A paragraph\n"
@@ -869,7 +869,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 55 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 55 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  docs/guide/negative.md: in-scope documentation must merge bilingual (docs/i18n/README.md); add the counterpart and record the pair\n"
@@ -880,7 +880,7 @@
         "python3",
         "report.py"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "{\"count\": 3, \"total\": 4}\n"
@@ -891,7 +891,7 @@
         "python3",
         "report.py"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 2,
       "status": 2,
       "output": "expected a JSON list of integers\n"
@@ -902,7 +902,7 @@
         "python3",
         "report.py"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "{\"count\": 0, \"total\": 0}\n"
@@ -913,10 +913,10 @@
         "pnpm",
         "test"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 1,
       "status": 1,
-      "output": "[ELIFECYCLE] Test failed. See above for more details.\n$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... FAIL\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n======================================================================\nFAIL: test_reject_boolean (test_report.ReportTests.test_reject_boolean)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/seed-adoption-xEWQ0Q/guide/test_report.py\", line 13, in test_reject_boolean\n    with self.assertRaisesRegex(ValueError, \"integers\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nFAILED (failures=1)\n"
+      "output": "[ELIFECYCLE] Test failed. See above for more details.\n$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... FAIL\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n======================================================================\nFAIL: test_reject_boolean (test_report.ReportTests.test_reject_boolean)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/repo-seed-run-db5b883bda/guide/test_report.py\", line 13, in test_reject_boolean\n    with self.assertRaisesRegex(ValueError, \"integers\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nFAILED (failures=1)\n"
     },
     {
       "label": "documentation success does not prove business correctness",
@@ -925,7 +925,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-md-links: 54 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 54 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 13 pair(s) checked across all in-scope documentation, all consistent.\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n"
@@ -936,7 +936,7 @@
         "pnpm",
         "test"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... ok\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
@@ -949,7 +949,7 @@
         "tsx",
         "scripts/markdown/verify-md-links.ts"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 1,
       "status": 0,
       "output": "",
@@ -963,7 +963,7 @@
         "tsx",
         "scripts/i18n/verify-translation-pairing.ts"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 1,
       "status": 0,
       "output": "",
@@ -976,7 +976,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": "verify-md-links: 54 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 54 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 13 pair(s) checked across all in-scope documentation, all consistent.\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n"
@@ -988,7 +988,7 @@
         "diff",
         "--exit-code"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/guide",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/guide",
       "expected": 0,
       "status": 0,
       "output": ""
@@ -1001,7 +1001,7 @@
         "unittest",
         "-v"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "test_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... ok\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
@@ -1015,10 +1015,10 @@
         "-b",
         "main"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
-      "output": "Initialized empty Git repository in /tmp/seed-adoption-xEWQ0Q/full/.git/\n"
+      "output": "Initialized empty Git repository in /tmp/repo-seed-run-db5b883bda/full/.git/\n"
     },
     {
       "label": "fixture identity",
@@ -1028,7 +1028,7 @@
         "user.name",
         "Seed acceptance"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": ""
@@ -1041,7 +1041,7 @@
         "user.email",
         "seed@example.invalid"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": ""
@@ -1053,7 +1053,7 @@
         "install",
         "--frozen-lockfile"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "✓ Lockfile passes supply-chain policies (verified 1d ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +111\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 111, reused 111, downloaded 0, added 111, done\n\ndevDependencies:\n+ @types/js-yaml 4.0.9\n+ @types/mdast 4.0.4\n+ @types/node 22.20.2\n+ js-yaml 4.3.2\n+ mdast-util-from-markdown 2.0.3\n+ mdast-util-gfm 3.1.0\n+ micromark-extension-gfm 3.0.0\n+ tsx 4.23.13\n+ typescript 6.0.3\n+ vitest 4.1.11\n\nDone in 599ms using pnpm v11.7.0\n"
@@ -1068,7 +1068,7 @@
         "--write",
         "README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1083,7 +1083,7 @@
         "--write",
         ".agents/notes/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1098,7 +1098,7 @@
         "--write",
         "scripts/skills/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/skills/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1113,7 +1113,7 @@
         "--write",
         "scripts/shared/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/shared/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1128,7 +1128,7 @@
         "--write",
         "scripts/notes/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/notes/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1143,7 +1143,7 @@
         "--write",
         "scripts/markdown/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/markdown/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1158,7 +1158,7 @@
         "--write",
         "scripts/i18n/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded scripts/i18n/README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1173,7 +1173,7 @@
         "--write",
         "scripts/i18n/merge-setup.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1188,7 +1188,7 @@
         "--write",
         "docs/architecture.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded docs/architecture.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1203,7 +1203,7 @@
         "--write",
         "docs/development.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded docs/development.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1218,7 +1218,7 @@
         "--write",
         "docs/testing.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded docs/testing.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1233,7 +1233,7 @@
         "--write",
         "docs/subsystems/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1248,7 +1248,7 @@
         "--write",
         "docs/subsystems/SCHEMA.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1263,7 +1263,7 @@
         "--write",
         "docs/subsystems/report.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded docs/subsystems/report.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1278,7 +1278,7 @@
         "--write",
         "docs/subsystems/template.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1293,7 +1293,7 @@
         "--write",
         "docs/postmortem/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1308,7 +1308,7 @@
         "--write",
         "docs/postmortem/SCHEMA.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1323,7 +1323,7 @@
         "--write",
         "docs/postmortem/boolean-exercise.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded docs/postmortem/boolean-exercise.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1338,7 +1338,7 @@
         "--write",
         "docs/postmortem/template.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1353,7 +1353,7 @@
         "--write",
         "docs/i18n/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1368,7 +1368,7 @@
         "--write",
         "docs/i18n/translation-rules.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1383,7 +1383,7 @@
         "--write",
         "docs/guide/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1398,7 +1398,7 @@
         "--write",
         "docs/guide/SCHEMA.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1413,7 +1413,7 @@
         "--write",
         "docs/guide/reference-template.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1428,7 +1428,7 @@
         "--write",
         "docs/guide/report.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded docs/guide/report.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1443,7 +1443,7 @@
         "--write",
         "docs/guide/template.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1458,7 +1458,7 @@
         "--write",
         "docs/cookbook/README.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1473,7 +1473,7 @@
         "--write",
         "docs/cookbook/SCHEMA.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1488,7 +1488,7 @@
         "--write",
         "docs/cookbook/check-input.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: recorded docs/cookbook/check-input.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
@@ -1503,7 +1503,7 @@
         "--write",
         "docs/cookbook/template.md"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
@@ -1515,7 +1515,7 @@
         "add",
         "."
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": ""
@@ -1528,7 +1528,7 @@
         "-m",
         "adopt selected documentation modules"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "[main (root-commit) 75279c6] adopt selected documentation modules\n 350 files changed, 75375 insertions(+)\n create mode 100644 .agents/notes/AGENTS.md\n create mode 100644 .agents/notes/README.i18n.yaml\n create mode 100644 .agents/notes/README.md\n create mode 100644 .agents/notes/README.zh.md\n create mode 100644 .agents/notes/archived/AGENTS.md\n create mode 100644 .agents/notes/archived/manifest.json\n create mode 100644 .agents/notes/implemented/AGENTS.md\n create mode 100644 .agents/skills/dsh-archive-agent-notes/SKILL.md\n create mode 100644 .agents/skills/dsh-code-review/SKILL.md\n create mode 100644 .agents/skills/dsh-doc/SKILL.md\n create mode 100644 .agents/skills/dsh-doc/references/metadata-links-i18n.md\n create mode 100644 .agents/skills/dsh-doc/references/review.md\n create mode 100644 .agents/skills/dsh-doc/references/structure-hierarchy.md\n create mode 100644 .agents/skills/dsh-doc/references/style.md\n create mode 100644 .agents/skills/dsh-doc/references/website-sync.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-bundle.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-group.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-library.md\n create mode 100644 .agents/skills/dsh-doc/templates/package-reference.md\n create mode 100644 .agents/skills/dsh-find-simplifications/SKILL.md\n create mode 100644 .agents/skills/dsh-pre-push-checks/SKILL.md\n create mode 100644 .agents/skills/dsh-prose-standard/SKILL.md\n create mode 100644 .agents/skills/dsh-prose-standard/references/examples.md\n create mode 100644 .agents/skills/dsh-translate-docs/SKILL.md\n create mode 100644 .agents/skills/dsh-translate-docs/agents/openai.yaml\n create mode 100644 .agents/skills/dsh-trim-cot-leakage/SKILL.md\n create mode 100644 .agents/skills/dsh-trim-cot-leakage/references/examples.md\n create mode 100644 .agents/skills/dsh-trim-cot-leakage/references/recall-batteries.md\n create mode 100644 .gitignore\n create mode 100644 AGENTS.md\n create mode 100644 README.i18n.yaml\n create mode 100644 README.md\n create mode 100644 README.zh.md\n create mode 100644 docs/AGENTS.md\n create mode 100644 docs/architecture.i18n.yaml\n create mode 100644 docs/architecture.md\n create mode 100644 docs/architecture.zh.md\n create mode 100644 docs/cookbook/README.i18n.yaml\n create mode 100644 docs/cookbook/README.md\n create mode 100644 docs/cookbook/README.zh.md\n create mode 100644 docs/cookbook/SCHEMA.i18n.yaml\n create mode 100644 docs/cookbook/SCHEMA.md\n create mode 100644 docs/cookbook/SCHEMA.zh.md\n create mode 100644 docs/cookbook/check-input.i18n.yaml\n create mode 100644 docs/cookbook/check-input.md\n create mode 100644 docs/cookbook/check-input.zh.md\n create mode 100644 docs/cookbook/template.i18n.yaml\n create mode 100644 docs/cookbook/template.md\n create mode 100644 docs/cookbook/template.zh.md\n create mode 100644 docs/development.i18n.yaml\n create mode 100644 docs/development.md\n create mode 100644 docs/development.zh.md\n create mode 100644 docs/guide/README.i18n.yaml\n create mode 100644 docs/guide/README.md\n create mode 100644 docs/guide/README.zh.md\n create mode 100644 docs/guide/SCHEMA.i18n.yaml\n create mode 100644 docs/guide/SCHEMA.md\n create mode 100644 docs/guide/SCHEMA.zh.md\n create mode 100644 docs/guide/reference-template.i18n.yaml\n create mode 100644 docs/guide/reference-template.md\n create mode 100644 docs/guide/reference-template.zh.md\n create mode 100644 docs/guide/report.i18n.yaml\n create mode 100644 docs/guide/report.md\n create mode 100644 docs/guide/report.zh.md\n create mode 100644 docs/guide/template.i18n.yaml\n create mode 100644 docs/guide/template.md\n create mode 100644 docs/guide/template.zh.md\n create mode 100644 docs/i18n/README.i18n.yaml\n create mode 100644 docs/i18n/README.md\n create mode 100644 docs/i18n/README.zh.md\n create mode 100644 docs/i18n/style-samples.md\n create mode 100644 docs/i18n/terminology.md\n create mode 100644 docs/i18n/translation-prompt.md\n create mode 100644 docs/i18n/translation-rules.i18n.yaml\n create mode 100644 docs/i18n/translation-rules.md\n create mode 100644 docs/i18n/translation-rules.zh.md\n create mode 100644 docs/postmortem/README.i18n.yaml\n create mode 100644 docs/postmortem/README.md\n create mode 100644 docs/postmortem/README.zh.md\n create mode 100644 docs/postmortem/SCHEMA.i18n.yaml\n create mode 100644 docs/postmortem/SCHEMA.md\n create mode 100644 docs/postmortem/SCHEMA.zh.md\n create mode 100644 docs/postmortem/boolean-exercise.i18n.yaml\n create mode 100644 docs/postmortem/boolean-exercise.md\n create mode 100644 docs/postmortem/boolean-exercise.zh.md\n create mode 100644 docs/postmortem/template.i18n.yaml\n create mode 100644 docs/postmortem/template.md\n create mode 100644 docs/postmortem/template.zh.md\n create mode 100644 docs/subsystems/README.i18n.yaml\n create mode 100644 docs/subsystems/README.md\n create mode 100644 docs/subsystems/README.zh.md\n create mode 100644 docs/subsystems/SCHEMA.i18n.yaml\n create mode 100644 docs/subsystems/SCHEMA.md\n create mode 100644 docs/subsystems/SCHEMA.zh.md\n create mode 100644 docs/subsystems/report.i18n.yaml\n create mode 100644 docs/subsystems/report.md\n create mode 100644 docs/subsystems/report.zh.md\n create mode 100644 docs/subsystems/template.i18n.yaml\n create mode 100644 docs/subsystems/template.md\n create mode 100644 docs/subsystems/template.zh.md\n create mode 100644 docs/testing.i18n.yaml\n create mode 100644 docs/testing.md\n create mode 100644 docs/testing.zh.md\n create mode 100644 migration/upstream/.agents/notes/AGENTS.md.txt\n create mode 100644 migration/upstream/.agents/notes/README.md.txt\n create mode 100644 migration/upstream/.agents/notes/README.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/AGENTS.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/architecture/2026-07-25-web-input-machine-and-slash-pipeline.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/process/2026-07-23-translation-prompt-v4-contract.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/process/2026-07-26-briefed-minimal-translation-updates.md.txt\n create mode 100644 migration/upstream/.agents/notes/archived/simplification/2026-06-19-drop-mutable-session-summary.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/AGENTS.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/architecture/2026-06-13-capability-seams.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/architecture/2026-08-27-handle-based-session-persistence.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-06-11-quality-gates.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-04-doc-tiers-and-budgets.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-05-uniform-agent-note-format.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-05-uniform-agent-note-format.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-19-remove-generated-agent-note-index.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-19-remove-generated-agent-note-index.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-26-dependencies-over-hand-rolling.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-26-frozen-agent-note-archive.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-07-26-frozen-agent-note-archive.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-03-package-anchored-subsystem-pages.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-08-automatic-translation-pairing-merges.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-08-automatic-translation-pairing-merges.zh.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-09-committed-artifact-citations.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/process/2026-08-09-concrete-prose-names-actors-and-recorded-facts.md.txt\n create mode 100644 migration/upstream/.agents/notes/implemented/simplification/2026-08-30-jsonl-only-session-persistence.md.txt\n create mode 100644 migration/upstream/.agents/notes/proposed/process/2026-06-11-api-extractor-reports.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-archive-agent-notes/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-ci-test-reliability/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-code-review/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/metadata-links-i18n.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/review.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/structure-hierarchy.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/style.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/references/website-sync.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-bundle.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-group.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-library.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-doc/templates/package-reference.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-find-simplifications/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-pre-push-checks/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-prose-standard/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-prose-standard/references/examples.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-translate-docs/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-trim-cot-leakage/SKILL.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-trim-cot-leakage/references/examples.md.txt\n create mode 100644 migration/upstream/.agents/skills/dsh-trim-cot-leakage/references/recall-batteries.md.txt\n create mode 100644 migration/upstream/.gitattributes.txt\n create mode 100644 migration/upstream/.github/review-ownership/README.md.txt\n create mode 100644 migration/upstream/.github/workflows/ci-master.yml.txt\n create mode 100644 migration/upstream/.github/workflows/ci.yml.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/notes/implemented/process/2026-08-03-package-anchored-subsystem-pages.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-doc/SKILL.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-doc/references/review.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-doc/references/structure-hierarchy.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/.agents/skills/dsh-prose-standard/SKILL.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/AGENTS.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/cookbook/adding-a-package.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/cookbook/adding-a-session-format-version.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/cookbook/responding-to-pr-review-on-a-stack.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0001-acp-default-export-drops-inject.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0002-js-expression-disabled-filesystem-tools.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0003-web-agent-gui-feedback-loop.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/0004-landlock-partial-notice-misclassified-child-failures.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/postmortem/README.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/subsystems/storage.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/user/develop/basic/tool.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/docs/user/guide/network-proxy.md.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/scripts/doc-typecheck.ts.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/scripts/gen-cordis-catalog.ts.txt\n create mode 100644 migration/upstream/27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb/scripts/verify-type-equiv.ts.txt\n create mode 100644 migration/upstream/AGENTS.md.txt\n create mode 100644 migration/upstream/LICENSE.txt\n create mode 100644 migration/upstream/docs/AGENTS.md.txt\n create mode 100644 migration/upstream/docs/architecture.md.txt\n create mode 100644 migration/upstream/docs/architecture.zh.md.txt\n create mode 100644 migration/upstream/docs/config-catalog.md.txt\n create mode 100644 migration/upstream/docs/cookbook/adding-a-package.md.txt\n create mode 100644 migration/upstream/docs/cookbook/adding-a-package.zh.md.txt\n create mode 100644 migration/upstream/docs/cookbook/maintaining-dsh-code-review.md.txt\n create mode 100644 migration/upstream/docs/cordis-api/context.md.txt\n create mode 100644 migration/upstream/docs/cordis-api/inherited.md.txt\n create mode 100644 migration/upstream/docs/defensive-patterns.md.txt\n create mode 100644 migration/upstream/docs/development.md.txt\n create mode 100644 migration/upstream/docs/development.zh.md.txt\n create mode 100644 migration/upstream/docs/i18n/README.i18n.yaml.txt\n create mode 100644 migration/upstream/docs/i18n/README.md.txt\n create mode 100644 migration/upstream/docs/i18n/README.zh.md.txt\n create mode 100644 migration/upstream/docs/i18n/style-samples.md.txt\n create mode 100644 migration/upstream/docs/i18n/terminology.md.txt\n create mode 100644 migration/upstream/docs/i18n/translation-prompt.md.txt\n create mode 100644 migration/upstream/docs/i18n/translation-rules.i18n.yaml.txt\n create mode 100644 migration/upstream/docs/i18n/translation-rules.md.txt\n create mode 100644 migration/upstream/docs/i18n/translation-rules.zh.md.txt\n create mode 100644 migration/upstream/docs/module-graph.md.txt\n create mode 100644 migration/upstream/docs/persistence-catalog.md.txt\n create mode 100644 migration/upstream/docs/postmortem/README.md.txt\n create mode 100644 migration/upstream/docs/postmortem/README.zh.md.txt\n create mode 100644 migration/upstream/docs/session-format-status.md.txt\n create mode 100644 migration/upstream/docs/subsystems/README.md.txt\n create mode 100644 migration/upstream/docs/subsystems/README.zh.md.txt\n create mode 100644 migration/upstream/docs/subsystems/core.md.txt\n create mode 100644 migration/upstream/docs/subsystems/core.zh.md.txt\n create mode 100644 migration/upstream/docs/testing.md.txt\n create mode 100644 migration/upstream/docs/testing.zh.md.txt\n create mode 100644 migration/upstream/docs/tool-catalog.md.txt\n create mode 100644 migration/upstream/docs/user/guide/index.md.txt\n create mode 100644 migration/upstream/docs/user/guide/index.zh.md.txt\n create mode 100644 migration/upstream/docs/user/index.md.txt\n create mode 100644 migration/upstream/docs/user/index.zh.md.txt\n create mode 100644 migration/upstream/package.json.txt\n create mode 100644 migration/upstream/packages/AGENTS.md.txt\n create mode 100644 migration/upstream/packages/README.md.txt\n create mode 100644 migration/upstream/packages/README.zh.md.txt\n create mode 100644 migration/upstream/packages/session/session-persistence-jsonl/README.md.txt\n create mode 100644 migration/upstream/packages/session/session-persistence-jsonl/README.zh.md.txt\n create mode 100644 migration/upstream/packages/test-support/remote-mock/README.md.txt\n create mode 100644 migration/upstream/pnpm-lock.yaml.txt\n create mode 100644 migration/upstream/pnpm-workspace.yaml.txt\n create mode 100644 migration/upstream/scripts/agent-note-tree.ts.txt\n create mode 100644 migration/upstream/scripts/archived-agent-notes.spec.ts.txt\n create mode 100644 migration/upstream/scripts/archived-agent-notes.ts.txt\n create mode 100644 migration/upstream/scripts/doc-budgets.manifest.json.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/agent-note.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/agent-note.zh.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/product.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/product.zh.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/rules.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/examples/rules.zh.md.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/response.txt.txt\n create mode 100644 migration/upstream/scripts/fixtures/translation-prompt/snapshot-note.md.txt\n create mode 100644 migration/upstream/scripts/gen-translation-brief.ts.txt\n create mode 100644 migration/upstream/scripts/install-lefthook.mjs.txt\n create mode 100644 migration/upstream/scripts/markdown.ts.txt\n create mode 100644 migration/upstream/scripts/merge-translation-pairing-driver.sh.txt\n create mode 100644 migration/upstream/scripts/merge-translation-pairing.ts.txt\n create mode 100644 migration/upstream/scripts/project-doc-site.ts.txt\n create mode 100644 migration/upstream/scripts/repo-files.spec.ts.txt\n create mode 100644 migration/upstream/scripts/repo-files.ts.txt\n create mode 100644 migration/upstream/scripts/run-gates.ts.txt\n create mode 100644 migration/upstream/scripts/snapshots/translation-prompt-v4/request-response.expected.json.txt\n create mode 100644 migration/upstream/scripts/test-fixture-cleanup.ts.txt\n create mode 100644 migration/upstream/scripts/translation-brief.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-brief.ts.txt\n create mode 100644 migration/upstream/scripts/translation-links.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-links.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-git.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-merge.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-merge.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing-record.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing.manifest.json.txt\n create mode 100644 migration/upstream/scripts/translation-pairing.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-pairing.ts.txt\n create mode 100644 migration/upstream/scripts/translation-prompt.expected.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-prompt.spec.ts.txt\n create mode 100644 migration/upstream/scripts/translation-prompt.ts.txt\n create mode 100644 migration/upstream/scripts/verify-agent-note-classification.ts.txt\n create mode 100644 migration/upstream/scripts/verify-agent-note-format.ts.txt\n create mode 100644 migration/upstream/scripts/verify-archived-agent-notes.ts.txt\n create mode 100644 migration/upstream/scripts/verify-doc-budgets.ts.txt\n create mode 100644 migration/upstream/scripts/verify-md-links.spec.ts.txt\n create mode 100644 migration/upstream/scripts/verify-md-links.ts.txt\n create mode 100644 migration/upstream/scripts/verify-md-wrap.ts.txt\n create mode 100644 migration/upstream/scripts/verify-skill-invocation-metadata.spec.ts.txt\n create mode 100644 migration/upstream/scripts/verify-skill-invocation-metadata.ts.txt\n create mode 100644 migration/upstream/scripts/verify-subsystem-pages.ts.txt\n create mode 100644 migration/upstream/scripts/verify-translation-pairing.ts.txt\n create mode 100644 migration/upstream/scripts/verify-translation-prompt.ts.txt\n create mode 100644 \"migration/upstream/seed-before-routing/docs/designs/2026_09_15-01-\\347\\254\\254\\344\\270\\200\\346\\211\\271\\350\\277\\201\\347\\247\\273\\345\\206\\205\\345\\256\\271\\344\\270\\216\\351\\252\\214\\346\\224\\266\\350\\256\\276\\350\\256\\241.md.txt\"\n create mode 100644 \"migration/upstream/seed-before-routing/docs/designs/2026_09_15-02-\\347\\254\\254\\344\\272\\214\\346\\211\\271Notes\\350\\277\\201\\347\\247\\273\\345\\206\\205\\345\\256\\271\\344\\270\\216\\351\\252\\214\\346\\224\\266\\350\\256\\276\\350\\256\\241.md.txt\"\n create mode 100644 migration/upstream/seed-before/AGENTS.md.txt\n create mode 100644 migration/upstream/seed-before/LICENSE.txt\n create mode 100644 \"migration/upstream/seed-before/docs/designs/2026_09_11-01-belveth-repo-seed-\\350\\256\\276\\350\\256\\241\\344\\270\\216\\347\\247\\273\\346\\244\\215\\346\\211\\223\\347\\243\\250\\346\\214\\207\\345\\215\\227.md.txt\"\n create mode 100644 migration/upstream/website/.vitepress/config.ts.txt\n create mode 100644 migration/upstream/website/docs.ts.txt\n create mode 100644 package.json\n create mode 100644 pnpm-lock.yaml\n create mode 100644 pnpm-workspace.yaml\n create mode 100644 report.py\n create mode 100644 scripts/i18n/README.i18n.yaml\n create mode 100644 scripts/i18n/README.md\n create mode 100644 scripts/i18n/README.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/agent-note.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/agent-note.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/product.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/product.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/rules.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/examples/rules.zh.md\n create mode 100644 scripts/i18n/fixtures/translation-prompt/response.txt\n create mode 100644 scripts/i18n/fixtures/translation-prompt/snapshot-note.md\n create mode 100644 scripts/i18n/gen-translation-brief.ts\n create mode 100644 scripts/i18n/merge-setup.i18n.yaml\n create mode 100644 scripts/i18n/merge-setup.md\n create mode 100644 scripts/i18n/merge-setup.zh.md\n create mode 100755 scripts/i18n/merge-translation-pairing-driver.sh\n create mode 100644 scripts/i18n/merge-translation-pairing.ts\n create mode 100644 scripts/i18n/snapshots/translation-prompt-v4/request-response.expected.json\n create mode 100644 scripts/i18n/translation-brief.spec.ts\n create mode 100644 scripts/i18n/translation-brief.ts\n create mode 100644 scripts/i18n/translation-links.spec.ts\n create mode 100644 scripts/i18n/translation-links.ts\n create mode 100644 scripts/i18n/translation-pairing-git.ts\n create mode 100644 scripts/i18n/translation-pairing-merge.spec.ts\n create mode 100644 scripts/i18n/translation-pairing-merge.ts\n create mode 100644 scripts/i18n/translation-pairing-record.ts\n create mode 100644 scripts/i18n/translation-pairing.manifest.json\n create mode 100644 scripts/i18n/translation-pairing.spec.ts\n create mode 100644 scripts/i18n/translation-pairing.ts\n create mode 100644 scripts/i18n/translation-prompt.expected.spec.ts\n create mode 100644 scripts/i18n/translation-prompt.spec.ts\n create mode 100644 scripts/i18n/translation-prompt.ts\n create mode 100644 scripts/i18n/verify-translation-pairing.ts\n create mode 100644 scripts/i18n/verify-translation-prompt.ts\n create mode 100644 scripts/markdown/README.i18n.yaml\n create mode 100644 scripts/markdown/README.md\n create mode 100644 scripts/markdown/README.zh.md\n create mode 100644 scripts/markdown/doc-budgets.manifest.json\n create mode 100644 scripts/markdown/verify-doc-budgets.ts\n create mode 100644 scripts/markdown/verify-md-links.spec.ts\n create mode 100644 scripts/markdown/verify-md-links.ts\n create mode 100644 scripts/markdown/verify-md-wrap.ts\n create mode 100644 scripts/notes/README.i18n.yaml\n create mode 100644 scripts/notes/README.md\n create mode 100644 scripts/notes/README.zh.md\n create mode 100644 scripts/notes/acceptance.ts\n create mode 100644 scripts/notes/agent-note-tree.ts\n create mode 100644 scripts/notes/archived-agent-notes.spec.ts\n create mode 100644 scripts/notes/archived-agent-notes.ts\n create mode 100644 scripts/notes/verify-agent-note-classification.ts\n create mode 100644 scripts/notes/verify-agent-note-format.ts\n create mode 100644 scripts/notes/verify-archived-agent-notes.ts\n create mode 100644 scripts/shared/README.i18n.yaml\n create mode 100644 scripts/shared/README.md\n create mode 100644 scripts/shared/README.zh.md\n create mode 100644 scripts/shared/markdown.ts\n create mode 100644 scripts/shared/repo-files.spec.ts\n create mode 100644 scripts/shared/repo-files.ts\n create mode 100644 scripts/shared/test-fixture-cleanup.ts\n create mode 100644 scripts/skills/README.i18n.yaml\n create mode 100644 scripts/skills/README.md\n create mode 100644 scripts/skills/README.zh.md\n create mode 100644 scripts/skills/verify-skill-invocation-metadata.spec.ts\n create mode 100644 scripts/skills/verify-skill-invocation-metadata.ts\n create mode 100644 test_report.py\n create mode 100644 tsconfig.json\n create mode 100644 vitest.config.ts\n"
@@ -1540,7 +1540,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-md-links: 94 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 94 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 30 pair(s) checked across all in-scope documentation, all consistent.\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\nverify-agent-note-classification: 0 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 0 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n"
@@ -1552,7 +1552,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  docs/AGENTS.md:3  ../migration/upstream/.agents/notes/implemented/process/2026-07-04-doc-tiers-and-budgets.md.txt  (target does not exist)\n"
@@ -1563,7 +1563,7 @@
         "pnpm",
         "test"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... ok\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
@@ -1575,7 +1575,7 @@
         "run",
         "lint"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "$ python3 -m py_compile report.py\n"
@@ -1587,7 +1587,7 @@
         "run",
         "docs:lint"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "$ tsc --noEmit\n"
@@ -1599,7 +1599,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  docs/negative.md:3  missing-adoption-target.md  (target does not exist)\n"
@@ -1611,7 +1611,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 95 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  docs/negative.md:3  A paragraph\n"
@@ -1623,7 +1623,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 95 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 95 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  docs/negative.md: in-scope documentation must merge bilingual (docs/i18n/README.md); add the counterpart and record the pair\n"
@@ -1635,7 +1635,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  docs/subsystems/negative.md:3  missing-adoption-target.md  (target does not exist)\n"
@@ -1647,7 +1647,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 95 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  docs/subsystems/negative.md:3  A paragraph\n"
@@ -1659,7 +1659,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 95 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 95 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  docs/subsystems/negative.md: in-scope documentation must merge bilingual (docs/i18n/README.md); add the counterpart and record the pair\n"
@@ -1671,7 +1671,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  docs/guide/negative.md:3  missing-adoption-target.md  (target does not exist)\n"
@@ -1683,7 +1683,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 95 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  docs/guide/negative.md:3  A paragraph\n"
@@ -1695,7 +1695,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 95 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 95 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  docs/guide/negative.md: in-scope documentation must merge bilingual (docs/i18n/README.md); add the counterpart and record the pair\n"
@@ -1707,7 +1707,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  docs/cookbook/negative.md:3  missing-adoption-target.md  (target does not exist)\n"
@@ -1719,7 +1719,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 95 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  docs/cookbook/negative.md:3  A paragraph\n"
@@ -1731,7 +1731,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 95 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 95 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  docs/cookbook/negative.md: in-scope documentation must merge bilingual (docs/i18n/README.md); add the counterpart and record the pair\n"
@@ -1743,7 +1743,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  docs/postmortem/negative.md:3  missing-adoption-target.md  (target does not exist)\n"
@@ -1755,7 +1755,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 95 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  docs/postmortem/negative.md:3  A paragraph\n"
@@ -1767,7 +1767,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
       "output": "verify-md-links: 95 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 95 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  docs/postmortem/negative.md: in-scope documentation must merge bilingual (docs/i18n/README.md); add the counterpart and record the pair\n"
@@ -1778,7 +1778,7 @@
         "python3",
         "report.py"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "{\"count\": 3, \"total\": 4}\n"
@@ -1789,7 +1789,7 @@
         "python3",
         "report.py"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 2,
       "status": 2,
       "output": "expected a JSON list of integers\n"
@@ -1800,7 +1800,7 @@
         "python3",
         "report.py"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "{\"count\": 0, \"total\": 0}\n"
@@ -1811,10 +1811,10 @@
         "pnpm",
         "test"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 1,
-      "output": "[ELIFECYCLE] Test failed. See above for more details.\n$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... FAIL\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n======================================================================\nFAIL: test_reject_boolean (test_report.ReportTests.test_reject_boolean)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/seed-adoption-xEWQ0Q/full/test_report.py\", line 13, in test_reject_boolean\n    with self.assertRaisesRegex(ValueError, \"integers\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nFAILED (failures=1)\n"
+      "output": "[ELIFECYCLE] Test failed. See above for more details.\n$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... FAIL\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n======================================================================\nFAIL: test_reject_boolean (test_report.ReportTests.test_reject_boolean)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/repo-seed-run-db5b883bda/full/test_report.py\", line 13, in test_reject_boolean\n    with self.assertRaisesRegex(ValueError, \"integers\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nFAILED (failures=1)\n"
     },
     {
       "label": "documentation success does not prove business correctness",
@@ -1823,7 +1823,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-md-links: 94 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 94 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 30 pair(s) checked across all in-scope documentation, all consistent.\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\nverify-agent-note-classification: 0 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 0 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n"
@@ -1834,7 +1834,7 @@
         "pnpm",
         "test"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "$ python3 -m unittest -v\ntest_empty (test_report.ReportTests.test_empty) ... ok\ntest_reject_boolean (test_report.ReportTests.test_reject_boolean) ... ok\ntest_reject_non_list (test_report.ReportTests.test_reject_non_list) ... ok\ntest_result (test_report.ReportTests.test_result) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
@@ -1847,7 +1847,7 @@
         "tsx",
         "scripts/markdown/verify-md-links.ts"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 0,
       "output": "",
@@ -1861,7 +1861,7 @@
         "tsx",
         "scripts/i18n/verify-translation-pairing.ts"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 1,
       "status": 0,
       "output": "",
@@ -1874,7 +1874,7 @@
         "run",
         "test:docs"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": "verify-md-links: 94 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 94 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 30 pair(s) checked across all in-scope documentation, all consistent.\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\nverify-agent-note-classification: 0 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 0 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-translation-prompt && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n"
@@ -1886,7 +1886,7 @@
         "diff",
         "--exit-code"
       ],
-      "cwd": "/tmp/seed-adoption-xEWQ0Q/full",
+      "cwd": "/tmp/repo-seed-run-db5b883bda/full",
       "expected": 0,
       "status": 0,
       "output": ""
