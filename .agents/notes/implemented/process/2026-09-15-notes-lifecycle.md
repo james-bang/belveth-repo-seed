@@ -10,7 +10,7 @@ The seed needs durable decision rationale and a way to retire records without si
 
 ## Decision
 
-Notes keep the original lifecycle, six classes, bilingual triplets, and non-trivial-change policy. Their dedicated checks run in test:docs. Local archive checks compare with HEAD; CI supplies the pull request base or push-before commit through DSH_ARCHIVE_BASE_REF. Missing or unreadable event baselines fail rather than falling back to the checked commit.
+Notes keep the original lifecycle, six classes and bilingual triplets. The [project entry](../../../../AGENTS.md) enables the requirement to record non-trivial changes and names the owner for new decisions; [Notes rules](../../README.md#when-to-write-one) define stopping new records while retaining existing maintenance and archive protection. Their dedicated checks run in test:docs. Local archive checks compare with HEAD; CI supplies the pull request base or push-before commit through DSH_ARCHIVE_BASE_REF. Missing or unreadable event baselines fail rather than falling back to the checked commit.
 
 Empty archive classes may be absent because Git does not store empty directories. Present files still undergo full class, triplet, metadata, and seal validation. Source history remains in migration snapshots; active records describe this seed. Complete migration designs remain in migration/designs and link to durable decisions when useful.
 
@@ -22,7 +22,7 @@ Empty archive classes may be absent because Git does not store empty directories
 
 ## Consequences
 
-The aggregate checks more files, and meaningful changes require maintained bilingual rationale. Archive protection depends on the trusted pre-change baseline; local HEAD alone cannot detect a forgery already committed into HEAD. Frozen outgoing links are historical evidence and remain excluded from ordinary maintenance.
+The aggregate checks more files. While Notes creation is enabled, meaningful changes require maintained bilingual rationale; stopping creation transfers new decisions to the host owner and leaves existing triplet obligations in force. Archive protection depends on the trusted pre-change baseline; local HEAD alone cannot detect a forgery already committed into HEAD. Frozen outgoing links are historical evidence and remain excluded from ordinary maintenance.
 
 ## Verification
 

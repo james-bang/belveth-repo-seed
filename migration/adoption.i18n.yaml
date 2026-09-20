@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   node --import tsx scripts/i18n/verify-translation-pairing.ts --write migration/adoption.md
-adoption.md: 124a0c94435c32ae3d574fcaf4bdb721e56cd9b9
-adoption.zh.md: 0ca04e38faaeaccb5fe9a11d3d06621e203678e7
+adoption.md: 3863d96e325c12632054011ef2e9f8230035a872
+adoption.zh.md: bc06422096a6f199df72c75cad389a9a70d2c1fd

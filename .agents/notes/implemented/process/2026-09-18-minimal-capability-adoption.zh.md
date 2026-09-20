@@ -26,7 +26,7 @@ Markdown 链接与段落检查共用一份宿主清单。所有 i18n 消费者�
 
 ## Consequences
 
-[首批设计](../../../../migration/designs/2026_09_18-01-最小能力组合接入与验收设计.md)覆盖新建和已有宿主中的公共文档独立、单语 Guide、Guide 与 i18n。[总体提案](../../proposed/process/2026-09-17-pluggable-capabilities.zh.md)仍仅部分实施：本批不能证明其他能力的边界、替换和退出。[能力推广决定](2026-09-18-capability-rollout.zh.md)将原样交付扩展至其余模块；替换和退出仍有独立验收责任。
+[首批设计](../../../../migration/designs/2026_09_18-01-最小能力组合接入与验收设计.md)覆盖新建和已有宿主中的公共文档独立、单语 Guide、Guide 与 i18n。[总体能力决定](2026-09-17-pluggable-capabilities.zh.md)拥有已实现架构及生命周期；本批证据不证明其他能力边界、替换或退出。[能力推广决定](2026-09-18-capability-rollout.zh.md)将原样交付扩展至其余模块；退出、替换及持续保护结果由[生命周期记录](../../../../migration/records/capability-lifecycle/acceptance.md)单独维护。
 
 [接入决定](2026-09-15-cross-language-adoption.zh.md)仅在强制双语组合方面被部分替代。其宿主验证与归属声明约束、[独立方法决定](2026-09-16-independent-adopted-methods.zh.md)、写作约定及冻结历史决定继续有效。没有旧记录被完整替代或归档。
 

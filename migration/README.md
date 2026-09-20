@@ -34,7 +34,7 @@ The [module SCHEMA design](designs/2026_09_16-01-四类文档SCHEMA与方法蒸�
 
 The [decoupling design](designs/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md), [clause-level adaptations](records/decoupling/decoupling-distillation.md) and [acceptance](records/decoupling/decoupling-acceptance.md) cover independent methods and source-free project adoption.
 
-[Minimal-capability design](designs/2026_09_18-01-最小能力组合接入与验收设计.md) and [implementation acceptance](records/minimal-capabilities/acceptance.md) cover unchanged public documentation, single-language Guide and Guide with i18n in independent hosts. The [second-batch plan](designs/2026_09_18-03-第二批能力推广实施计划.md) extends adoption to the remaining modules; its [requirement review](records/capability-rollout/semantic-review.md) separates semantic judgments from executable checks. Replacement and exit remain under the [overall design](designs/2026_09_17-02-能力可插拔架构与依赖治理设计.md).
+[Minimal-capability design](designs/2026_09_18-01-最小能力组合接入与验收设计.md) and [implementation acceptance](records/minimal-capabilities/acceptance.md) cover unchanged public documentation, single-language Guide and Guide with i18n in independent hosts. The [second-batch plan](designs/2026_09_18-03-第二批能力推广实施计划.md) extends adoption to the remaining modules; its [requirement review](records/capability-rollout/semantic-review.md) separates semantic judgments from executable checks. The [third-batch design](designs/2026_09_20-01-第三批能力退出替换与整体验收设计.md), [lifecycle acceptance](records/capability-lifecycle/acceptance.md) and [semantic review](records/capability-lifecycle/semantic-review.md) cover exit preflight, retained obligations, concrete replacement and the remaining architecture checks.
 
 <a id="layout"></a>
 

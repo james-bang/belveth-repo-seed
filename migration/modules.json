@@ -1,5 +1,28 @@
 {
   "version": 1,
+  "managed": {
+    "include": [
+      "docs/**/*",
+      "scripts/**/*",
+      ".agents/skills/**/*",
+      ".agents/notes/*",
+      ".agents/notes/*/AGENTS.md"
+    ],
+    "exceptions": [
+      {
+        "path": "scripts/README.md",
+        "reason": "Seed-maintenance command overview; hosts bind their own aggregate commands."
+      },
+      {
+        "path": "scripts/README.zh.md",
+        "reason": "Chinese counterpart of the seed-maintenance command overview."
+      },
+      {
+        "path": "scripts/README.i18n.yaml",
+        "reason": "Pairing state of the seed-maintenance command overview."
+      }
+    ]
+  },
   "foundation": {
     "files": [
       "LICENSE",

@@ -34,7 +34,7 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 [去耦设计](designs/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)、[逐项蒸馏](records/decoupling/decoupling-distillation.md)及[验收](records/decoupling/decoupling-acceptance.md)维护独立方法与不携带来源快照的项目接入。
 
-[最小能力设计](designs/2026_09_18-01-最小能力组合接入与验收设计.md)及[实施验收](records/minimal-capabilities/acceptance.md)覆盖独立宿主中无需改写正文的公共文档、单语 Guide 与 Guide 加 i18n。[第二批计划](designs/2026_09_18-03-第二批能力推广实施计划.md)扩展其余模块的接入；[要求审查](records/capability-rollout/semantic-review.md)区分语义判断与可执行检查。替换和退出继续按[总体设计](designs/2026_09_17-02-能力可插拔架构与依赖治理设计.md)推进。
+[最小能力设计](designs/2026_09_18-01-最小能力组合接入与验收设计.md)及[实施验收](records/minimal-capabilities/acceptance.md)覆盖独立宿主中无需改写正文的公共文档、单语 Guide 与 Guide 加 i18n。[第二批计划](designs/2026_09_18-03-第二批能力推广实施计划.md)扩展其余模块的接入；[要求审查](records/capability-rollout/semantic-review.md)区分语义判断与可执行检查。[第三批设计](designs/2026_09_20-01-第三批能力退出替换与整体验收设计.md)、[生命周期验收](records/capability-lifecycle/acceptance.md)及[语义审查](records/capability-lifecycle/semantic-review.md)维护退出预检、保留义务、具体替换与剩余架构检查。
 
 <a id="layout"></a>
 

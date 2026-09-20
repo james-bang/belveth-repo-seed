@@ -28,7 +28,7 @@ Notes 历史及归档清单属于宿主。新项目从空状态开始，已有�
 
 [第二批计划](../../../../migration/designs/2026_09_18-03-第二批能力推广实施计划.md)扩展[最小组合决定](2026-09-18-minimal-capability-adoption.zh.md)，不替代其稳定材料或范围理由。[接入决定](2026-09-15-cross-language-adoption.zh.md)仅在强制组合方面被部分替代，来源独立、宿主命令保留及归属声明继续有效。写作契约和 Notes 生命周期各自保留义务。既有 seed 记录不会仅因组合扩展就满足删除或归档条件。
 
-[总体提案](../../proposed/process/2026-09-17-pluggable-capabilities.zh.md)保持 proposed：替换、退出和移除后保护保留需要第三批验收。完整参考语言材料及工具依赖继续交付，没有安装器、插件运行时或配置继承。
+[总体能力决定](2026-09-17-pluggable-capabilities.zh.md)拥有已实现架构及替换、退出规则。本批接入结果不证明移除后保护保留；[生命周期记录](../../../../migration/records/capability-lifecycle/acceptance.md)拥有这项独立证据及剩余缺口。完整参考语言材料及工具依赖继续交付，没有安装器、插件运行时或配置继承。
 
 ## Verification
 

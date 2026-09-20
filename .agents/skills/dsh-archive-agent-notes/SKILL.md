@@ -17,6 +17,8 @@ Read [the Agent Note rules](../../notes/README.md), [the archive instructions](.
 
 Every new Agent Note triggers a scoped audit of active notes covering the same decision, mechanism, or rejected alternative. Classify each full or partial supersession while writing the new note: archive qualifying implemented triplets in the same PR, retain and cross-link partial supersessions or independently useful rationale, reject obsolete proposals, and delete rejected notes that no longer prevent a plausible mistake. Apply the Agent Note consolidation rule when the new owner absorbs every unique proposition; do not defer a known match to a later corpus audit.
 
+When the project entry [stops new-note creation](../../notes/README.md#stop-creating-notes), apply the same semantic audit to an external decision that replaces an active Note. Record and cross-link the new decision without rewriting the old Note into its opposite. An external owner does not qualify for the Notes consolidation-and-deletion rule: retain existing triplets with their factual, lifecycle and bilingual duties, and archive only those meeting the ordinary future-value criterion. Stopping creation alone never justifies archival; a conclusion-only replacement cannot erase unique compatibility guarantees or named verification gaps.
+
 ## Classify by future value
 
 Apply these lifecycle-specific outcomes:
@@ -28,6 +30,8 @@ Apply these lifecycle-specific outcomes:
 - **Rejected — delete:** delete the whole triplet when the rejected idea is obsolete, superseded, no longer plausible, or unlikely to prevent re-litigation. Repair or delete inbound links.
 
 Do not archive toward a quota. Inspect every note in scope, classify analogous groups under one principle, use best judgment for close cases, and record genuinely borderline decisions for the handoff.
+
+If only frozen history remains, keep the full Notes and i18n materials, inbound-link checks and actual archive verification against a trusted pre-change baseline. Do not narrow active-record discovery, remove required checks or clear archive history to make an exit pass. An empty manifest or reference instructions alone create no permanent retention duty; use the [Notes exit conditions](../../notes/README.md#stop-creating-notes) for the actual record state.
 
 ## Calibrated examples
 

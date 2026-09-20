@@ -8,5 +8,5 @@
 -README.md: 2ff8fc62f21d58a4d31b8aadd80c7a0c14556e6d
 -README.zh.md: 2e0c183f6f9374c08d698fbd7109eb4e59f87c10
 +#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/i18n/README.md
-+README.md: 817fe4982ed2845485e835afdaf1a5abff870420
-+README.zh.md: 84a2a918e6b106c0cc7250ee005b27a69effe385
++README.md: 3718b7b8b2ef86a5933fd691406c6eaf76bf3612
++README.zh.md: 8840509015b1fcb54543fcbb7eef929866872fc6

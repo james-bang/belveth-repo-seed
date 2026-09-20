@@ -13,7 +13,7 @@
  
  ## The pairing contract
  
-@@ -15,47 +19,53 @@
+@@ -15,47 +19,69 @@
    foo.zh.md: 89e6c98d92887913cadf06b2adb97f26cde4849b
    ```
  
@@ -72,6 +72,22 @@
  
 -**Universal requirement**: every current or future document in scope must merge as a complete bilingual pair. [scripts/translation-pairing.manifest.json](../../scripts/translation-pairing.manifest.json) contains only explicit exclusions; there is no per-file rollout list, date cutoff, or README-specific policy class.
 +**Universal requirement**: every current or future document in scope must merge as a complete bilingual pair. Configure scope before authoring and review changes to it as policy changes. An out-of-scope file has no translation obligation; adding an existing tree to scope requires completing every discovered pair.
++
++<a id="leave-and-rejoin"></a>
++
++## Leave and rejoin bilingual maintenance
++
++The host owns scope changes and names a maintainer and authoritative reading target for content leaving bilingual maintenance. Use `include` or `ignore` to narrow the active scope; retain ordinary documents, translations and sidecars. `excluded` forbids those retained companions and cannot express this exit. An inactive sidecar records only the last confirmation, not consistency after later edits. Active Notes retain their complete bilingual scope and existing historical protections even when the host stops creating new Notes.
++
++Review links from pairs that remain active into documents leaving scope. Only active targets are interpreted as bilingual pairs: links to `reference.md#overview` and `reference.zh.md#overview` cease to be equivalent after that target leaves scope. Bind both source languages to the same host-owned authoritative target, or list both as explicit independent language resources on both sides. Preserve valid query strings and fragments; sibling files alone do not establish pairing. Keep retained ordinary content in the applicable public-document checks.
++
++Match Git attributes to the new scope through [pairing merge setup](../../scripts/i18n/merge-setup.md#section-5). An out-of-scope sidecar must follow the host's selected merge policy rather than an unconditional pairing-driver rule that rejects it. Exercise real merges inside and outside the retained scope, along with pairing checks and a translation brief for an edited active pair.
++
++Before full exit, resolve all retained consumers' bilingual obligations. Notes with active records or frozen history keeps Notes and i18n materials and protections. Otherwise, restore only this adoption's Git driver configuration and attributes, then remove the host route, dedicated checks and unused delivered material. Preserve host content, unrelated configuration, Git history and snapshot refs. Follow [merge recovery and removal](../../scripts/i18n/merge-setup.md#section-6) for configuration scopes, original values and interrupted work.
++
++To rejoin, restore unchanged delivered materials, declare the intended active scope and inspect existing content against its recorded baselines. Run the normal pairing check before confirmation so a one-sided edit is observed. Recover the last-confirmed text, review differences and meaning, synchronize the counterpart, then confirm only the reviewed pairs. Bulk hash updates do not replace this review. Re-register merges explicitly only if the host selects them, and run the active aggregate and actual maintenance tasks.
++
++Keep Git history and `refs/dsh/translation-pairing/snapshots/` as recovery data. A fresh clone obtains recoverable baselines from committed, reachable content; ordinary clone does not transfer local snapshot refs or local driver configuration. Prove recovery from a fresh clone after committing the reviewed result, and restore missing historical objects from a repository that owns them rather than substituting current text.
  
  ## Division of labor
  

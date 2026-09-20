@@ -1,14 +1,14 @@
 --- migration/upstream/.agents/notes/README.md.txt
 +++ .agents/notes/README.md
-@@ -4,6 +4,8 @@
+@@ -3,6 +3,8 @@
+ English | [中文](README.zh.md)
  
  One kind of design doc lives here. An **Agent Note** records a decision or proposal that affects this codebase — the *why* and *what we gave up*, the parts code and docs can't carry. This file defines where Agent Notes live, when to write one, and [the in-file format](#the-file-format).
- 
-+Adopting Notes requires i18n for every active English/Chinese/sidecar triplet. The [project entry](../../AGENTS.md) binds actual checks and documentation scope. Preserve existing host records and archive-manifest bytes during adoption; only a new host without a manifest starts empty. Keep archive paths in historical ignore with inbound-link and seal checks, never in a no-pair exception.
 +
++Adopting Notes requires i18n for every active English/Chinese/sidecar triplet. The [project entry](../../AGENTS.md) binds actual checks and documentation scope. Preserve existing host records and archive-manifest bytes during adoption; only a new host without a manifest starts empty. Keep archive paths in historical ignore with inbound-link and seal checks, never in a no-pair exception.
+ 
  ## Layout and naming
  
- Every Agent Note has two axes, both encoded in its **path** — `{lifecycle}/{class}/yyyy-mm-dd-topic-title.md`:
 @@ -16,11 +18,13 @@
  
  The date in the filename is when the topic was **first proposed** (per git history). Cross-references between Agent Notes use relative markdown links (`[topic](../../implemented/architecture/2026-…-….md)`) — never bare prose or numbers — so they are mechanically checkable and survive moves between folders.
@@ -25,7 +25,7 @@
  
  | Class | What it covers |
  |---|---|
-@@ -39,7 +43,9 @@
+@@ -39,21 +43,37 @@
  
  The archive is path-encoded as `archived/{class}/yyyy-mm-dd-topic-title.md`; `implemented` is deliberately absent because only implemented notes can enter it. An archival change moves the complete English/Chinese/sidecar triplet, retains `Status: implemented`, inserts the same `Archived: YYYY-MM-DD` line immediately below that status in both language files, re-records the sidecar, and repairs or deletes inbound links. These are the only permitted content changes during archival.
  
@@ -36,10 +36,29 @@
  
  ## When to write one
  
-@@ -51,9 +57,11 @@
+-Every non-trivial change MUST add or update at least one Agent Note in the same PR. A change is non-trivial when it alters behavior, architecture, a contract shared across files or packages, process or tooling, testing strategy, an on-disk, wire, or configuration format, or another decision a maintainer may reasonably revisit. A proposal for substantial future work starts in `proposed/`; a decision already made starts in `implemented/`. Pick the class folder that matches the decision (see [Classification](#classification)).
++When the project entry enables Notes for new decisions, every non-trivial change MUST add or update at least one Agent Note in the same PR. A change is non-trivial when it alters behavior, architecture, a contract shared across files or packages, process or tooling, testing strategy, an on-disk, wire, or configuration format, or another decision a maintainer may reasonably revisit. A proposal for substantial future work starts in `proposed/`; a decision already made starts in `implemented/`. Pick the class folder that matches the decision (see [Classification](#classification)).
+ 
+-Updating the Agent Note that already owns the decision satisfies the rule; do not create a duplicate. Only a purely mechanical or local edit with no change to behavior, contracts, structure, process, or rationale is exempt. An Agent Note is never edited into a *different decision*: supersede it with a new one, and keep both notes cross-linked unless the old note is later fully consolidated under the rule below. Editing an `implemented/` Agent Note to track where its existing decision lives is required, not forbidden; see [implemented/AGENTS.md](implemented/AGENTS.md).
++Updating the Agent Note that already owns the decision satisfies the rule; do not create a duplicate. Only a purely mechanical or local edit with no change to behavior, contracts, structure, process, or rationale is exempt. An Agent Note is never edited into a *different decision*: record the new decision in the owner selected by the project entry, and cross-link it with the old note. While new Notes are enabled, that owner is a new Agent Note; consolidation follows the rule below. Editing an `implemented/` Agent Note to track where its existing decision lives remains required after new-note creation stops; see [implemented/AGENTS.md](implemented/AGENTS.md).
+ 
+-An implemented Agent Note that is fully superseded may be consolidated into the current owning note and deleted. Before deletion, the owner must preserve every unique rationale, alternative, consequence, required verification, and named coverage gap; repair every inbound link; and delete the Chinese counterpart and consistency record in the same change. Partial supersession does not qualify: keep both notes cross-linked and update every fact that remains current. Consolidation must not rewrite the old file into its opposite or rely on git history as the only copy of rationale.
++An implemented Agent Note that is fully superseded may be consolidated into the current owning Agent Note and deleted. Before deletion, the owner must preserve every unique rationale, alternative, consequence, required verification, and named coverage gap; repair every inbound link; and delete the Chinese counterpart and consistency record in the same change. Partial supersession does not qualify: keep both notes cross-linked and update every fact that remains current. Consolidation must not rewrite the old file into its opposite or rely on git history as the only copy of rationale. A different record format outside Notes does not qualify as a consolidation owner under this rule.
  
  A feature-addition note may be consolidated into the later removal note only when the feature is absent from production code, configuration, schemas, durable or wire formats, migration, and compatibility behavior; no current documentation presents it as available; and no test exercises it as supported behavior. Removal rationale and tests that verify absence may remain. The removal owner preserves the original motivation, why it no longer justified the feature, alternatives to full removal, the capability given up, conditions for reintroduction, and verification of complete absence. Obsolete implementation inventories and tests that only verified the deleted behavior are not current verification evidence. Removing one transport, default, implementation, or presentation is partial supersession, as is any surviving durable data or compatibility handling.
  
++<a id="stop-creating-notes"></a>
++
++## Stop creating Notes
++
++The project entry may explicitly stop new-note creation and name another owner for new decisions. Keep existing active Notes current: maintain implemented facts, follow the proposed/rejected lifecycle, preserve decision rationale, and update each affected English/Chinese/sidecar triplet. New decisions that reverse or replace an old Note belong in the selected host record with valid references in both directions. Do not rewrite the old decision into its opposite or delete its triplet because an external owner exists; even a new record carrying the conclusion does not discharge unique compatibility guarantees or verification gaps in the old Note.
++
++Stopping creation is not an archival criterion. Keep partially superseded records and independently useful rationale active; archive only qualifying implemented triplets through the existing workflow. Proposed Notes cannot be archived, and rejected records retain their ordinary keep-or-delete criteria. A host with only frozen history must reach that state through these lifecycle rules, not by moving every record into the archive.
++
++While any active record or frozen history remains, retain the complete Notes and i18n materials and their public-document foundation. Include every active record in bilingual scanning regardless of where new decisions go. Frozen triplets keep their bytes, paths, manifest seals and trusted pre-change baseline; skip their active prose, translation and outbound-link scans, but retain valid inbound-link checks and actually run archive verification. Narrowing a manifest or removing a required aggregate check does not discharge these obligations.
++
++Full Notes exit requires no active records, no current archived artifacts, no current or trusted-baseline seals, and no other retained consumer requiring Notes. A reference README or empty archive manifest alone does not prevent exit. Retain host content, decision ownership and notices; assess i18n separately against its remaining consumers. Exit itself does not authorize deleting records, clearing the manifest or discarding frozen history.
++
 +<a id="the-file-format"></a>
 +
  ## The file format
@@ -49,7 +68,7 @@
  
  ### The header block
  
-@@ -110,11 +118,7 @@
+@@ -110,11 +130,7 @@
  
  Every Agent Note carries an `## Alternatives considered` section: each genuine alternative and why it lost, one bold-led paragraph per alternative or a `### Why not <X>?` subsection per contested one. A decision recorded without what it beat invites re-litigation — the failure Agent Notes exist to prevent.
  

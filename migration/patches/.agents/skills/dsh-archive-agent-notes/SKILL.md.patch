@@ -1,6 +1,6 @@
 --- migration/upstream/.agents/skills/dsh-archive-agent-notes/SKILL.md.txt
 +++ .agents/skills/dsh-archive-agent-notes/SKILL.md
-@@ -1,12 +1,14 @@
+@@ -1,11 +1,13 @@
  ---
  name: dsh-archive-agent-notes
 -description: Use when adding, auditing, pruning, archiving, restoring, or reviewing Agent Notes in deepseek-harness; checks every new note for superseded active records, classifies implemented notes by future decision value, deletes rejected notes that no longer prevent a tempting fallacy, and applies the frozen archived/{kind} triplet and manifest rules.
@@ -11,14 +11,26 @@
 +# Archive Agent Notes
  
  Reduce the active decision corpus without erasing history that can still guide work. Judge every note semantically; word count and age are discovery aids, never archive criteria.
- 
-+Apply this workflow when the project adopts Notes. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
 +
++Apply this workflow when the project adopts Notes. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
+ 
  ## Read the contracts
  
- Read [the Agent Note rules](../../notes/README.md), [the archive instructions](../../notes/archived/AGENTS.md), and the applicable active lifecycle instructions before classifying. Use current code, configuration, package docs, generated catalogs, newer Agent Notes, and inbound links to establish whether a rationale still owns or constrains anything.
-@@ -29,27 +31,27 @@
+@@ -14,6 +16,8 @@
+ ## Check supersession when adding a note
  
+ Every new Agent Note triggers a scoped audit of active notes covering the same decision, mechanism, or rejected alternative. Classify each full or partial supersession while writing the new note: archive qualifying implemented triplets in the same PR, retain and cross-link partial supersessions or independently useful rationale, reject obsolete proposals, and delete rejected notes that no longer prevent a plausible mistake. Apply the Agent Note consolidation rule when the new owner absorbs every unique proposition; do not defer a known match to a later corpus audit.
++
++When the project entry [stops new-note creation](../../notes/README.md#stop-creating-notes), apply the same semantic audit to an external decision that replaces an active Note. Record and cross-link the new decision without rewriting the old Note into its opposite. An external owner does not qualify for the Notes consolidation-and-deletion rule: retain existing triplets with their factual, lifecycle and bilingual duties, and archive only those meeting the ordinary future-value criterion. Stopping creation alone never justifies archival; a conclusion-only replacement cannot erase unique compatibility guarantees or named verification gaps.
+ 
+ ## Classify by future value
+ 
+@@ -27,29 +31,31 @@
+ 
+ Do not archive toward a quota. Inspect every note in scope, classify analogous groups under one principle, use best judgment for close cases, and record genuinely borderline decisions for the handoff.
+ 
++If only frozen history remains, keep the full Notes and i18n materials, inbound-link checks and actual archive verification against a trusted pre-change baseline. Do not narrow active-record discovery, remove required checks or clear archive history to make an exit pass. An empty manifest or reference instructions alone create no permanent retention duty; use the [Notes exit conditions](../../notes/README.md#stop-creating-notes) for the actual record state.
++
  ## Calibrated examples
  
 -These examples set the bar; the word counts demonstrate that size is not the test.
@@ -57,7 +69,7 @@
  
  ## Archive one implemented triplet
  
-@@ -63,6 +65,6 @@
+@@ -63,6 +69,6 @@
  
  ## Validate and report
  

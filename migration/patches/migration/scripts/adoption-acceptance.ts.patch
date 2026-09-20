@@ -1,6 +1,6 @@
 --- /dev/null
 +++ migration/scripts/adoption-acceptance.ts
-@@ -0,0 +1,581 @@
+@@ -0,0 +1,603 @@
 +/** Validate the published manual adoption recipe on independent Python hosts; this is not an installer. */
 +import assert from 'node:assert/strict'
 +import { spawnSync } from 'node:child_process'
@@ -10,6 +10,10 @@
 +import { dirname, join, resolve } from 'node:path'
 +
 +import { capabilitySamples } from './fixtures/capability-samples.ts'
++import { replacementReviews, verifyContentLifecycle } from './content-lifecycle.ts'
++import { verifyI18nLifecycle } from './i18n-lifecycle.ts'
++import { lifecycleResults, type LifecycleHost } from './lifecycle-host.ts'
++import { verifyEmptyNotesExit, verifyNotesLifecycle } from './notes-lifecycle.ts'
 +
 +const seed = resolve(import.meta.dirname, '../..')
 +const temporary = mkdtempSync(join(tmpdir(), 'seed-adoption-'))
@@ -23,6 +27,8 @@
 +const seedPackage = JSON.parse(readFileSync(join(seed, 'package.json'), 'utf8'))
 +const env = { ...process.env, DSH_ARCHIVE_BASE_REF: 'HEAD', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' }
 +let complete = false
++const requestedCases = process.env.SEED_ADOPTION_CASES?.split(',')
++const exercisedCases: string[] = []
 +function run(root: string, label: string, command: string[], expected = 0, diagnostic?: string, input?: string) {
 +  const result = spawnSync(command[0], command.slice(1), { cwd: root, env, encoding: 'utf8', input, maxBuffer: 8 * 1024 * 1024 })
 +  if (result.error) throw result.error
@@ -58,8 +64,11 @@
 +    ['methods', ['development-methods']], ['methods-i18n', ['development-methods', 'i18n']],
 +    ['methods-notes', ['development-methods', 'notes']], ['notes', ['notes']],
 +    ['full', Object.keys(plan.modules)],
++    ['notes-empty', ['notes']],
 +  ] as const) {
 +    for (const adoptionPath of ['new', 'existing']) {
++      if (requestedCases && !requestedCases.includes(`${adoptionPath}-${name}`)) continue
++      exercisedCases.push(`${adoptionPath}-${name}`)
 +      const root = join(temporary, `${adoptionPath}-${name}`)
 +      mkdirSync(root)
 +      console.log(`Stable adoption: ${adoptionPath}-${name}`)
@@ -88,7 +97,7 @@
 +      run(root, 'fixture identity', ['git', 'config', 'user.name', 'Seed acceptance'])
 +      run(root, 'fixture email', ['git', 'config', 'user.email', 'seed@example.invalid'])
 +      if (adoptionPath === 'existing') {
-+        if (selected.has('notes')) {
++        if (selected.has('notes') && name !== 'notes-empty') {
 +          const stem = '.agents/notes/archived/process/2026-09-01-host-history'
 +          pair(root, stem + '.md', '# Agent Note: Host history\n\nStatus: implemented\nArchived: 2026-09-01\n\n## Decision\n\nCompleted fixture setup; no remaining unique decision constraint.\n', '# Agent Note: 宿主历史\n\nStatus: implemented\nArchived: 2026-09-01\n\n## 决定\n\n样例初始化已完成，没有剩余独立决定约束。\n')
 +          for (const suffix of ['.md', '.zh.md']) write(root, stem + suffix, readFileSync(join(root, stem + suffix), 'utf8').replace(/([^\n]+\n\n)(Status: implemented\nArchived: 2026-09-01\n\n)/, '$2$1'))
@@ -192,6 +201,14 @@
 +      run(root, 'preserved host lint command', ['pnpm', 'run', 'lint'])
 +      run(root, 'host tool type check', ['pnpm', 'run', 'docs:lint'])
 +      if (adoptionPath === 'new') run(root, 'adopted tool development tests', ['pnpm', 'run', 'docs:test:tools'])
++
++      const lifecycleHost: LifecycleHost = { seed, root, name: `${adoptionPath}-${name}`, selected: [...selected], stableFiles, run, write, check, markNegativeControl: () => { results.at(-1)!.negativeControlCaught = true }, lastResult: () => results.at(-1)! }
++      if (name === 'notes-empty') {
++        for (const [path, bytes] of stableFiles) assert.ok(readFileSync(join(root, path)).equals(bytes))
++        stableDeliveries.push({ host: `${adoptionPath}-${name}`, files: stableFiles.size, projectConfiguration: [...projectConfiguration], identities: Object.fromEntries([...stableFiles].map(([path, content]) => [path, createHash('sha256').update(content).digest('hex')])) })
++        verifyEmptyNotesExit(lifecycleHost)
++        continue
++      }
 +
 +      const guide = 'docs/guide/report.md'
 +      const guideZh = 'docs/guide/report.zh.md'
@@ -572,13 +589,18 @@
 +      }
 +      run(root, 'clean stable host after exercises', ['git', 'diff', '--exit-code'])
 +      assert.equal(run(root, 'no untracked or staged host residue', ['git', 'status', '--porcelain']), '')
++      if (name === 'public' || name === 'full') verifyContentLifecycle(lifecycleHost)
++      if (name === 'guide-i18n') verifyI18nLifecycle(lifecycleHost)
++      if (name === 'notes') verifyNotesLifecycle(lifecycleHost)
 +    }
 +  }
 +
++  assert.ok(exercisedCases.length, 'no adoption cases selected')
++  if (requestedCases) assert.deepEqual([...new Set(requestedCases)].sort(), exercisedCases.sort(), 'unknown adoption case')
 +  complete = true
 +} finally {
 +  mkdirSync(join(seed, '.artifacts'), { recursive: true })
-+  writeFileSync(join(seed, '.artifacts/adoption-acceptance.json'), JSON.stringify({ complete, node: process.version, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'migration/files.json'))).digest('hex'), temporary, stableDeliveries, generatedDocuments, results }, null, 2) + '\n')
++  writeFileSync(join(seed, '.artifacts/adoption-acceptance.json'), JSON.stringify({ complete, node: process.version, requestedCases: requestedCases ?? null, exercisedCases, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'migration/files.json'))).digest('hex'), temporary, stableDeliveries, generatedDocuments, lifecycleResults, replacementReviews, results }, null, 2) + '\n')
 +  if (complete) rmSync(temporary, { recursive: true, force: true })
 +  else console.error(`Adoption fixture retained: ${temporary}`)
 +}
