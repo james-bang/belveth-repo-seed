@@ -13,9 +13,9 @@
 -Use this skill to run relevant local evidence once before a `deepseek-harness` push. The sole ordering exception is `gh stack sync`, which may publish a cascading rebase before the rewritten layers can be validated; validate them immediately afterward and do not merge until the evidence passes. Git hooks are intentionally narrow: pre-commit fixes staged lint, checks staged whitespace, and guards vendored-source metadata; pre-push runs only the incremental repository typecheck. CI owns exhaustive coverage and the platform matrix.
 +## Project context
 +
-+Read the current project's `AGENTS.md`, [development](../../../docs/development.md), [testing](../../../docs/testing.md), and affected source or configuration. Resolve actual commands, default branch, installed hooks, coverage thresholds, and architecture from those owners. An unfilled template is missing evidence; report the gap instead of inventing a project fact.
++Read the [project entry](../../../AGENTS.md), affected-directory instructions, and affected source or configuration. Follow the entry’s links to actual architecture, contributor setup, test commands and decision owners; no fixed fact-template paths are required. Resolve actual commands, default branch, installed hooks, coverage thresholds, and architecture from those owners. An unfilled template is missing evidence; report the gap instead of inventing a project fact.
 +
-+When the project adopts Notes, read its existing `.agents/notes/README.md` and lifecycle entry before creating or changing records. Otherwise use the project's existing decision owner and its format; do not create Notes, read an absent Notes entry, or invoke Notes checks implicitly. If no decision owner exists, report that missing ownership with the proposal. Documentation checks and business checks provide separate evidence.
++Resolve applicable documentation maintenance, language scope, decision format and lifecycle from the project entry. Read and execute only the rules and checks selected there. Do not create a new decision system or require an unselected capability. Report missing architecture facts, check commands or decision ownership explicitly before relying on them. Preserve rationale, alternatives, compatibility obligations and verification gaps in the existing decision owner. Documentation checks and business checks provide separate evidence.
 +
 +Run relevant local evidence before an authorized push. If the project's adopted stack tool combines rewrite and publication so validation cannot occur between them, use the post-sync exception below and block merging until checks pass. Inspect installed hooks and CI before assigning them any coverage; CI owns only the matrix its actual workflows execute.
  
@@ -38,17 +38,9 @@
  ## Select relevant evidence
  
 -There is no universal local baseline beyond the hooks. Every behavior change needs the narrowest available test or purpose-built check that would fail for its regression; add broader checks only for surfaces the diff actually reaches.
-+Use project rules for the required baseline. Every behavior change needs the narrowest available test or purpose-built check that would fail for its regression; broaden checks only for affected shared surfaces. [Code review](../dsh-code-review/SKILL.md#manual-checks) owns the lifecycle and reliability checks for resource-owning, asynchronous, platform-sensitive, or flaky tests. Select restoration, negative-control, concurrent-process, and quiescent-teardown evidence when those risks apply.
- 
+-
 -When the outgoing change adds or changes a resource-owning or asynchronous test, fixture, helper, or CI execution path, use [dsh-ci-test-reliability](../dsh-ci-test-reliability/SKILL.md) first to decide whether restoration, negative-control, quiescent-teardown, or concurrent-process evidence applies. This skill still selects the commands and avoids repeating evidence that already passed.
-+- **Component or script behavior:** run the owning tests; add consumers' tests when a shared contract changes.
-+- **Types, mocks, or generated declarations:** when the project uses static types, run its configured type checks. An unbuilt or permissive mock fallback is not strict evidence. Refresh missing or stale generated declarations before diagnosing remaining errors; keep test-only accommodations out of production types and global settings.
-+- **Documentation, decision records, catalogs, or doc-linked comments:** run the installed documentation checks and any required lint. Validate Notes only when adopted.
-+- **User-, model-, editor-, CLI-, or terminal-visible output:** run the owning snapshot or real runnable example. Review expected-output changes as behavior changes.
-+- **Persisted-data replay:** distinguish replay input and expected durable output from ordinary UI or unit expectations; use the project's respective harness and format/version selection rules. Do not relabel a unit snapshot as a persistence round trip.
-+- **Configuration and runtime composition:** test a shipped configuration through its real entry. Component fixtures do not establish that a complete application composition loads; examples must match their documented user task.
-+- **Manifests, exports, build configuration, worker/bin entries, or built runtime paths:** run the project's build, relevant hygiene checks, and the owning built-artifact smoke.
-+- **External services or real agent behavior:** run the owning integration target when credentials and environment are available; never print secrets. Missing access remains an explicit verification gap.
++Use project rules for the required baseline. Every behavior change needs the narrowest available test or purpose-built check that would fail for its regression; broaden checks only for affected shared surfaces. [Code review](../dsh-code-review/SKILL.md#manual-checks) owns the lifecycle and reliability checks for resource-owning, asynchronous, platform-sensitive, or flaky tests. Select restoration, negative-control, concurrent-process, and quiescent-teardown evidence when those risks apply.
  
 -- **Package or script behavior:** run the owning Vitest file or focused test name. Add adjacent package tests when a shared contract changes; leave repository-wide coverage to CI unless the change is genuinely cross-cutting or the user requests it.
 -- **Remote mock typing:** unbuilt `any` is an explicit local fallback, not strict evidence. Run `pnpm run typecheck` before handing off Remote/mock changes; rebuild missing, stale, or partial generated declarations before diagnosing remaining errors. Keep the exception in the [test proxy](../../../packages/test-support/remote-mock/README.md#remote-proxy), never in production Remote types, ambient flags, or copied signatures.
@@ -58,15 +50,22 @@
 -- **Profile and configuration placement:** cross-package behavior of a shipped `dsh` profile belongs under `apps/cli/tests/profiles/`; a package-specific Loader composition belongs under that package's `tests/fixtures/`. User-facing optional overlays live under `apps/cli/config/examples/` and pair with a guide under `docs/user/`.
 -- **Package manifests, public exports, build configuration, worker/bin entries, or built runtime paths:** run `pnpm run build`, the relevant hygiene checks, and the owning built-artifact smoke.
 -- **Real provider or agent behavior:** run the relevant `pnpm run test:e2e` target when credentials are available; never print secrets.
--
++- **Component or script behavior:** run the owning tests; add consumers' tests when a shared contract changes.
++- **Types, mocks, or generated declarations:** when the project uses static types, run its configured type checks. An unbuilt or permissive mock fallback is not strict evidence. Refresh missing or stale generated declarations before diagnosing remaining errors; keep test-only accommodations out of production types and global settings.
++- **Documentation, decision records, catalogs, or doc-linked comments:** run the installed documentation checks and any required lint. Validate decision records through the project-selected lifecycle checks.
++- **User-, model-, editor-, CLI-, or terminal-visible output:** run the owning snapshot or real runnable example. Review expected-output changes as behavior changes.
++- **Persisted-data replay:** distinguish replay input and expected durable output from ordinary UI or unit expectations; use the project's respective harness and format/version selection rules. Do not relabel a unit snapshot as a persistence round trip.
++- **Configuration and runtime composition:** test a shipped configuration through its real entry. Component fixtures do not establish that a complete application composition loads; examples must match their documented user task.
++- **Manifests, exports, build configuration, worker/bin entries, or built runtime paths:** run the project's build, relevant hygiene checks, and the owning built-artifact smoke.
++- **External services or real agent behavior:** run the owning integration target when credentials and environment are available; never print secrets. Missing access remains an explicit verification gap.
+ 
 -Do not manually repeat a passing check merely because commit or push follows. In particular, do not run typecheck immediately before pushing solely to duplicate the pre-push hook.
 +Do not repeat a passing check merely because commit or push follows. Credit a hook only after confirming it is installed, executes the required check, and covers the current revision. A declared but unexecuted hook is not a passing result.
  
  ### Focus unit coverage on the affected source
  
 -Test selection and coverage selection are separate. A Vitest file filter chooses which tests run, while the repository configuration otherwise measures every `packages/*/*/src/**/*.ts` file. When unit coverage is relevant, name both the owning tests and the source files or package whose coverage those tests must prove:
-+Test selection and coverage selection are separate: a focused test filter may still measure a broad source tree. When coverage is required, name both the owning tests and the affected source files, and retain the project's configured thresholds. Use the installed runner's documented options, not commands inferred from another project.
- 
+-
 -```sh
 -pnpm exec vitest run packages/<group>/<package>/tests/<behavior>.spec.ts \
 -  --coverage \
@@ -76,7 +75,8 @@
 -Use an exact source file when the behavior is truly confined to one module. Repeat `--coverage.include` for multiple affected files or packages, and pass every owning test file needed to exercise that scope. The configured per-file 100% thresholds still apply inside the selected source scope.
 -
 -When the owning tests are unclear, use Vitest's dependency graph to discover a candidate set, then inspect the selected tests before treating the run as evidence:
--
++Test selection and coverage selection are separate: a focused test filter may still measure a broad source tree. When coverage is required, name both the owning tests and the affected source files, and retain the project's configured thresholds. Use the installed runner's documented options, not commands inferred from another project.
+ 
 -```sh
 -pnpm exec vitest related packages/<group>/<package>/src/<changed>.ts \
 -  --run \

@@ -1,39 +1,33 @@
 --- migration/upstream/scripts/verify-md-links.ts.txt
 +++ scripts/markdown/verify-md-links.ts
-@@ -10,22 +10,24 @@
+@@ -10,23 +10,10 @@
  import { existsSync, readFileSync } from 'node:fs'
  import { dirname, relative, resolve } from 'node:path'
  import type { Nodes } from 'mdast'
 -import { markdownHeadingLines, parseMarkdown, visitMarkdown } from './markdown.ts'
 -import { isArchivedAgentNotePath, uniqueRepoFiles } from './repo-files.ts'
 +import { markdownHeadingLines, parseMarkdown, visitMarkdown } from '../shared/markdown.ts'
-+import { isArchivedAgentNotePath, uniqueRepoFiles } from '../shared/repo-files.ts'
-
++import { markdownFiles } from './markdown-scope.ts'
+ 
 -const root = resolve(import.meta.dirname, '..')
-+const root = resolve(import.meta.dirname, '../..')
-
- /** Repo-authored Markdown checked for relative links. */
- const PATTERNS = [
-   'README.md',
-   'README.zh.md',
+-
+-/** Repo-authored Markdown checked for relative links. */
+-const PATTERNS = [
+-  'README.md',
+-  'README.zh.md',
 -  '.agents/notes/**/*.md',
 -  'docs/**/*.md',
 -  'packages/*/*.md',
 -  'packages/*/*/*.md',
-   'AGENTS.md',
+-  'AGENTS.md',
 -  'packages/AGENTS.md',
-+  'docs/**/*.md',
-+  'scripts/**/*.md',
-   '.agents/skills/**/*.md',
-+  '.agents/notes/**/*.md',
-+  'migration/*.md',
-+  'migration/designs/**/*.md',
-+  'migration/records/**/*.md',
-+  'migration/scripts/**/*.md',
- ]
-
+-  '.agents/skills/**/*.md',
+-]
++const root = resolve(import.meta.dirname, '../..')
+ 
  /** A broken relative link: a missing target path or a missing anchor on it. */
-@@ -87,10 +89,8 @@
+ interface Violation {
+@@ -87,10 +74,8 @@
  /**
   * GitHub's heading-slug algorithm (lowercase; drop everything but letters,
   * numbers, underscores, spaces, hyphens; spaces become hyphens). Underscores
@@ -46,3 +40,14 @@
   * @param heading - the RENDERED heading text (Markdown syntax already gone).
   * @returns the anchor GitHub assigns the first occurrence of the heading.
   */
+@@ -195,8 +180,8 @@
+ }
+ 
+ if (process.argv[1] && import.meta.filename === resolve(process.argv[1])) {
+-  // Archived notes remain valid link targets, but their historical outbound links are frozen.
+-  const files = uniqueRepoFiles(root, PATTERNS, isArchivedAgentNotePath)
++  // Scan exclusions do not disable validation of inbound link targets.
++  const files = markdownFiles(root)
+   const anchorsOf = anchorCache()
+   const all = files.flatMap(file => findViolations(file.abs, anchorsOf))
+   const checked = files.length

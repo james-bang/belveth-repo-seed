@@ -13,7 +13,6 @@ import {
   storeGitBlob,
 } from './translation-pairing-git.ts'
 import {
-  isTranslationScopeFile,
   languageSwitcherTargets,
   parseTranslationMarkdown,
   parseTranslationPairingManifest,
@@ -261,9 +260,6 @@ export function mergeTranslationPairingRecords(
   isTranslationPairSource: (sourcePath: string) => boolean,
 ): TranslationPairingMergeResult {
   const normalizedMeta = normalizeMetaPath(root, metaPath)
-  if (!isTranslationScopeFile(normalizedMeta)) {
-    throw new Error(`${normalizedMeta} is outside the active bilingual documentation corpus`)
-  }
   const paths = translationPairPathsFromMeta(normalizedMeta)
   if (!isTranslationPairSource(paths.source)) {
     throw new Error(`${normalizedMeta} is excluded from the active bilingual documentation corpus`)

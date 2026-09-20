@@ -217,7 +217,7 @@ describe('brief rendering', () => {
     expect(brief).toContain('首次出现 annotations attach to the document-wide first occurrence only')
     expect(brief).toContain('targets in the active bilingual corpus use `.zh.md` for Chinese')
     expect(brief).toContain('a missing in-scope counterpart is an error')
-    expect(brief).toContain('verify-translation-pairing --write docs/foo.md')
+    expect(brief).toContain('node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/foo.md')
   })
 
   it('marks first-occurrence bundles and omits their unchanged confirmed text', () => {
@@ -236,7 +236,7 @@ describe('brief rendering', () => {
   it('renders the mechanical scope with the --apply command', () => {
     const brief = renderTranslationBrief({ ...base, scope: { kind: 'mechanical' } })
     expect(brief).toContain('## Mechanical update — no translation judgment involved')
-    expect(brief).toContain('gen-translation-brief --apply docs/foo.md')
+    expect(brief).toContain('node --import tsx scripts/i18n/gen-translation-brief.ts --apply docs/foo.md')
     expect(brief).not.toContain('## Changed units')
   })
 
@@ -270,7 +270,7 @@ describe('brief rendering', () => {
     expect(brief).toContain('exactly what the new Chinese states')
     expect(brief).toContain('targets in the active bilingual corpus use `.md` for English')
     expect(brief).toContain('targets outside the corpus keep the authored path')
-    expect(brief).toContain('verify-translation-pairing --write docs/foo.md')
+    expect(brief).toContain('node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/foo.md')
   })
 
   it('grows bundle fences past tilde runs in the text', () => {

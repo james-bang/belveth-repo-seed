@@ -1,0 +1,35 @@
+# Agent Note: 稳定的最小能力组合接入
+
+Status: implemented
+
+[English](2026-09-18-minimal-capability-adoption.md) | 中文
+
+## Problem
+
+接入样例若为每个宿主删除缺失模块的义务或改写稳定指令，就不能证明能力可复用。公共文档强制双语方法，也会阻止单语项目仅选择 Guide。
+
+## Decision
+
+公共基础拥有通用文档方法和 Markdown 检查。Guide 增加内容约定；i18n 增加翻译、确认、恢复和配对合并。宿主入口声明已采用能力、真实事实、命令及受保护材料。[模块清单](../../../../migration/modules.json)在同一位置维护交付归属与必需依赖。
+
+稳定规则、skills、工具及配套说明原样复制。宿主修改自己的入口与显式范围配置，并从模板编写新文档。Guide README 说明模块材料；宿主 README 拥有项目指南目录。保留随附的双语参考文件，不因此给单语宿主增加翻译义务。
+
+Markdown 链接与段落检查共用一份宿主清单。所有 i18n 消费者使用既有配对清单的显式 include 与 ignore 范围。排除活动扫描的历史可以保留三件套及独立保护；不配对例外仍禁止译文与 sidecar。通用文件发现不拥有 Notes 归档政策，seed 配置与 Notes 生命周期验证继续保留该保护。
+
+## Alternatives considered
+
+**接入时改写缺失链接与指令：**会隐藏缺失能力，并让不同宿主的升级材料分化。稳定材料的逐字节比较可以发现这些改写。
+
+**接入时裁剪参考材料语言：**需要增加与编写单语项目内容无关的链接改写和打包规则。保留成对参考材料使本批范围保持克制。
+
+**所有检查器共用一个范围：**会迫使全部接受链接检查的文档翻译，或让单语文档失去检查。Markdown 范围与双语范围承担不同义务。
+
+## Consequences
+
+[首批设计](../../../../migration/designs/2026_09_18-01-最小能力组合接入与验收设计.md)覆盖新建和已有宿主中的公共文档独立、单语 Guide、Guide 与 i18n。[总体提案](../../proposed/process/2026-09-17-pluggable-capabilities.zh.md)仍仅部分实施：本批不能证明其他能力的边界、替换和退出。[能力推广决定](2026-09-18-capability-rollout.zh.md)将原样交付扩展至其余模块；替换和退出仍有独立验收责任。
+
+[接入决定](2026-09-15-cross-language-adoption.zh.md)仅在强制双语组合方面被部分替代。其宿主验证与归属声明约束、[独立方法决定](2026-09-16-independent-adopted-methods.zh.md)、写作约定及冻结历史决定继续有效。没有旧记录被完整替代或归档。
+
+## Verification
+
+[接入流程](../../../../migration/scripts/adoption-acceptance.ts)包含首批六个隔离宿主的稳定文件比较、执行文档中的业务任务、保留已有命令与历史，并核对负例的预期诊断。范围测试覆盖所有仍存在的配对文件及各消费者；Notes 生命周期测试提供归档保护证据。机械检查不能证明文字忠实或前提完整；[实施记录](../../../../migration/records/minimal-capabilities/acceptance.md)单独记录语义审查、实际命令与剩余边界。

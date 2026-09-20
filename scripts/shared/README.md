@@ -31,7 +31,7 @@ These are internal TypeScript modules with no standalone command. Callers supply
 
 ## Validation and changes
 
-[repo-files.spec.ts](repo-files.spec.ts) exercises discovery and fixture cleanup. Markdown and i18n tests exercise the parser through their consumers. Run `pnpm run lint` and `pnpm run test:tools` after changing shared behavior, then `pnpm run test:docs` to check current repository documents and provenance.
+[repo-files.spec.ts](repo-files.spec.ts) exercises discovery and fixture cleanup. Markdown and i18n tests exercise the parser through their consumers. After changing shared behavior, run the host-defined type check, affected consumer tests, and documentation aggregate from the project entry. Callers own scan scope and exclusions; this module does not prescribe a content capability or historical-retention policy.
 
 Inspect callers before changing shared behavior: parser changes can affect both link checks and bilingual structural comparisons. Source contracts and tests own API details; this page provides the module map rather than a second API catalog.
 

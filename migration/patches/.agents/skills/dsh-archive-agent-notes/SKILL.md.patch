@@ -1,6 +1,6 @@
 --- migration/upstream/.agents/skills/dsh-archive-agent-notes/SKILL.md.txt
 +++ .agents/skills/dsh-archive-agent-notes/SKILL.md
-@@ -1,11 +1,13 @@
+@@ -1,12 +1,14 @@
  ---
  name: dsh-archive-agent-notes
 -description: Use when adding, auditing, pruning, archiving, restoring, or reviewing Agent Notes in deepseek-harness; checks every new note for superseded active records, classifies implemented notes by future decision value, deletes rejected notes that no longer prevent a tempting fallacy, and applies the frozen archived/{kind} triplet and manifest rules.
@@ -11,11 +11,12 @@
 +# Archive Agent Notes
  
  Reduce the active decision corpus without erasing history that can still guide work. Judge every note semantically; word count and age are discovery aids, never archive criteria.
-+
-+Apply this workflow when the project adopts Notes. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
  
++Apply this workflow when the project adopts Notes. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
++
  ## Read the contracts
  
+ Read [the Agent Note rules](../../notes/README.md), [the archive instructions](../../notes/archived/AGENTS.md), and the applicable active lifecycle instructions before classifying. Use current code, configuration, package docs, generated catalogs, newer Agent Notes, and inbound links to establish whether a rationale still owns or constrains anything.
 @@ -29,27 +31,27 @@
  
  ## Calibrated examples
@@ -61,6 +62,6 @@
  ## Validate and report
  
 -Run the archive verifier's focused test, `pnpm run verify-archived-agent-notes`, `pnpm run doc-sync`, `pnpm run lint`, and `git diff --check`; select any additional evidence through [dsh-pre-push-checks](../dsh-pre-push-checks/SKILL.md).
-+Run the archive verifier's focused test, `pnpm run verify-archived-agent-notes`, `pnpm run test:docs`, `pnpm run lint`, and `git diff --check`; use `pnpm run test:tools` for tool evidence. In seed, `pnpm run test:acceptance:notes` supplies lifecycle evidence; adopting hosts use their documented lifecycle validation instead; use [dsh-pre-push-checks](../dsh-pre-push-checks/SKILL.md) to select host checks.
++Run the archive verifier’s focused tests and `pnpm run verify-archived-agent-notes`, plus the documentation aggregate, type checks and tool tests bound by the [project entry](../../../AGENTS.md). Check `git diff --check` and run the [Notes lifecycle workflow](../../../scripts/notes/README.md#validation) when lifecycle or archive behavior changes. Confirm the selected commands cover the actual diff; a missing command or unrun check is a verification gap. No separate development-method skill is required.
  
  Report active implemented notes kept, implemented notes archived, rejected notes kept/deleted, proposed notes rejected if any, and every genuinely borderline case with its word count and chosen outcome. Do not claim archived outbound links are valid: the archive verifier intentionally never checks them.

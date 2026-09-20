@@ -1,5 +1,5 @@
 ---
-description: "Complete a user or extension task, or look up configuration and behavior."
+description: "Write and review task tutorials and behavior references with verified prerequisites, operations and results."
 ---
 
 # Guides
@@ -8,19 +8,21 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Complete a user or extension task, or look up configuration and behavior.
+Write and review task tutorials and behavior references with verified prerequisites, operations and results.
 
 ## Table of Contents
 
-- [Contents](#section-1)
+- [Module materials](#section-1)
 - [For authors](#section-2)
 - [Shared dependencies](#section-3)
 
 <a id="section-1"></a>
 
-## Contents
+## Module materials
 
-Choose the [tutorial template](template.md) for a task or the [reference template](reference-template.md) for a lookup. Add published guides to this navigation by reader purpose.
+The [SCHEMA](SCHEMA.md) defines this module’s writing and review requirements. Choose the [tutorial template](template.md) for a task or the [reference template](reference-template.md) for a lookup.
+
+The host’s root README owns navigation to its published guides. The host’s rule entry identifies the source, operations, tests and documentation checks that guide authors use.
 
 
 <a id="section-2"></a>
@@ -34,7 +36,9 @@ Before creating, updating or reviewing a page, read the module [SCHEMA](SCHEMA.m
 
 ## Shared dependencies
 
-Adopt shared documentation and i18n together. Follow the [document standard](../AGENTS.md) and [pairing rules](../i18n/README.md); Notes applies only when selected. These materials require host facts, not imported product history.
+Follow the [document standard](../AGENTS.md), [documentation method](../../.agents/skills/dsh-doc/SKILL.md), [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md), and [prose cleanup method](../../.agents/skills/dsh-trim-cot-leakage/SKILL.md). These shared methods support placement, evidence review, expression and cleanup. Use verified host facts; do not import another product’s history.
+
+These module materials are maintained as English/Chinese pairs. The host declares the language scope of its own guides.
 
 ## Dev Note
 

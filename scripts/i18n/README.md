@@ -20,19 +20,19 @@ Check paired documents, confirm reviewed content, and inspect changes against th
 
 ## Maintenance flow
 
-Follow the [pairing rules](../../docs/i18n/README.md) for scope, translation review, and durable Git recovery. From the repository root, check this module page with:
+Follow the [pairing rules](../../docs/i18n/README.md) for scope, translation review, and durable Git recovery. From the repository root, replace `<pair>` with an in-scope document path and run the stable tool entry point (or its host-defined alias):
 
 ```sh
-pnpm run verify-translation-pairing scripts/i18n/README.md
+node --import tsx scripts/i18n/verify-translation-pairing.ts <pair>
 ```
 
-Either language may lead an edit. Inspect the changed pair against its last confirmation using `pnpm run gen-translation-brief scripts/i18n/README.md`; this explicit request fails if the pair is already synchronized, incomplete, or outside scope. Review and update the counterpart before confirming:
+Either language may lead an edit. Routine agent work compares the changed text directly with the confirmed baseline. When a user requests a brief or invokes the extended workflow, inspect that context using `node --import tsx scripts/i18n/gen-translation-brief.ts <pair>`; this explicit request fails if the pair is already synchronized, incomplete, or outside scope. Review and update the counterpart before confirming:
 
 ```sh
-pnpm run verify-translation-pairing --write scripts/i18n/README.md
+node --import tsx scripts/i18n/verify-translation-pairing.ts --write <pair>
 ```
 
-Checking does not change the pair. Confirmation writes README.i18n.yaml and stores exact content in the local Git object database with snapshot references. Submit both documents and their record together. A missing historical object is an error; recover it from a repository that owns it. Structural and hash checks do not establish semantic fidelity.
+Checking does not change the pair. Confirmation writes the pair’s sidecar and stores exact content in the local Git object database with snapshot references. Submit both documents and their record together. A missing historical object is an error; recover it from a repository that owns it. Structural and hash checks do not establish semantic fidelity.
 
 The brief command prints change context rather than translating prose. Its optional --apply flag writes the counterpart only for eligible code-fence-only changes; review and confirmation remain separate steps.
 
@@ -42,21 +42,21 @@ The brief command prints change context rather than translating prose. Its optio
 
 [verify-translation-pairing.ts](verify-translation-pairing.ts) coordinates checking and confirmation. [translation-pairing.ts](translation-pairing.ts) owns scope and structural comparison, [translation-pairing-record.ts](translation-pairing-record.ts) owns record paths and parsing, and [translation-pairing-git.ts](translation-pairing-git.ts) owns Git content access and snapshots.
 
-[gen-translation-brief.ts](gen-translation-brief.ts) loads confirmed text and renders a brief through [translation-brief.ts](translation-brief.ts). [translation-links.ts](translation-links.ts) supplies link comparison and rewriting. [translation-pairing.manifest.json](translation-pairing.manifest.json) lists exact-path exclusions; use the owning rules before changing scope.
+[gen-translation-brief.ts](gen-translation-brief.ts) loads confirmed text and renders a brief through [translation-brief.ts](translation-brief.ts). [translation-links.ts](translation-links.ts) supplies link comparison and rewriting. [translation-pairing.manifest.json](translation-pairing.manifest.json) defines `include` and `ignore` globs plus explicit `excluded` exceptions. Includes match English anchor paths; all three artifacts share that scope. `ignore` skips active maintenance while allowing existing triplets; `excluded` forbids a translation and sidecar. Review scope changes under the pairing contract.
 
 <a id="validation"></a>
 
 ## Validation
 
-The colocated [pairing](translation-pairing.spec.ts), [brief](translation-brief.spec.ts), and [link](translation-links.spec.ts) tests run through `pnpm run test:tools`. The [isolated acceptance workflow](../../migration/scripts/README.md) verifies committed and uncommitted recovery, one-sided drift, missing objects, and mechanical updates.
+The colocated [pairing](translation-pairing.spec.ts), [brief](translation-brief.spec.ts), and [link](translation-links.spec.ts) tests run through the host’s tool test command. They cover pairing and scope, committed and uncommitted recovery, one-sided drift, missing objects, and mechanical updates. Run the host documentation aggregate as well; its configured corpus must include every document that the host promises to maintain bilingually.
 
 <a id="dev-note"></a>
 
 ## Pairing merges and prompt tools
 
-Follow [merge setup](merge-setup.md) for explicit Git registration, recovery and undo. [Merge composition](translation-pairing-merge.ts) and its Git tests preserve owner conflicts and reject unverifiable records. Run `pnpm run resolve-translation-pairing-conflicts` for a stopped merge; review and confirmation remain required.
+Follow [merge setup](merge-setup.md) for explicit Git registration, recovery and undo. [Merge composition](translation-pairing-merge.ts) and its Git tests preserve owner conflicts and reject unverifiable records. Run `node --import tsx scripts/i18n/merge-translation-pairing.ts --resolve` for a stopped merge; review and confirmation remain required.
 
-[Prompt rendering](translation-prompt.ts) assembles either direction and parses the three response sections; `pnpm run verify-translation-prompt` checks the contract and recorded examples. It does not call a model. The preserved tests include a runnable request/response snapshot adapted only to the seed terminology.
+[Prompt rendering](translation-prompt.ts) assembles either direction and parses the three response sections; `node --import tsx scripts/i18n/verify-translation-prompt.ts` checks the contract and recorded examples. It does not call a model. The preserved tests include a runnable request/response snapshot using the supplied terminology.
 
 ## Dev Note
 

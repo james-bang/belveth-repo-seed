@@ -1,6 +1,6 @@
 --- migration/upstream/docs/subsystems/README.zh.md.txt
 +++ docs/subsystems/README.zh.md
-@@ -1,63 +1,41 @@
+@@ -1,63 +1,43 @@
 -# 子系统
 +---
 +description: "查阅子系统职责、接口和限制。"
@@ -12,6 +12,36 @@
  
 -每个子系统一页，覆盖 DeepSeek Harness 的全部子系统：它是什么、它操作哪些数据结构，以及——当它由某个 `ctx` 服务或事件作用域支撑时——一段生成的 **Cordis API** 小节，承载其服务与事件参考。本目录与 [architecture.md](../architecture.zh.md) 互补：后者描述跨子系统的*行为*（服务映射、会话/轮次/步骤生命周期、事件分类体系）；这里的每一页是单个子系统词汇与接线的参考。
 +## 摘要
++
++查阅子系统职责、接口和限制。
++
++## 目录
++
++- [内容导航](#section-1)
++- [作者入口](#section-2)
++- [公共依赖](#section-3)
++
++<a id="section-1"></a>
++
++## 内容导航
++
++以[模板](template.zh.md)开始正文，用已核实的宿主事实替换提示。宿主根 README 维护已发布页面导航；添加项目内容时保持模块材料不变。
++
++
++<a id="section-2"></a>
++
++## 作者入口
++
++创建、更新或审查页面前阅读本模块 [SCHEMA](SCHEMA.zh.md)。归属、必需信息、条件性要求、维护与完成标准由其统一维护；模板提供正文起点。
++
++
++<a id="section-3"></a>
++
++## 公共依赖
++
++遵循[文档规则](../AGENTS.md)、[文档方法](../../.agents/skills/dsh-doc/SKILL.md)和[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)。[项目入口](../../AGENTS.md)绑定实际源码、测试、决定归属和检查。这些材料需要核实宿主事实，不导入其他产品历史。
++
++交付的参考材料保留英文、中文配对。宿主声明项目内容的语言范围；单语内容无需译文或配对记录，仅在项目选定范围内执行双语维护。
  
 -| 页面 | 负责内容 |
 -|---|---|
@@ -68,35 +98,7 @@
 -| [conversation.md](conversation.zh.md) | 目标无关的会话事件组装：上下文标识、位置数据、回放路径、视图构建器与目标自有的渲染节点 |
 -| [session-projection.md](session-projection.zh.md) | 投影 seam：`SessionProjectionMap`、纯函数 `ProjectionDefinition` 单元、`ProjectionSnapshot` 的一致切面、变更馈送 |
 -| [session-telemetry.md](session-telemetry.zh.md) | 对外会话上报能力 seam：`SessionTelemetryRecord`/`SessionTelemetrySeverity`、`SessionTelemetrySink` 约定和 `session-telemetry/record` 脱敏 waterfall（瀑布式事件） |
-+查阅子系统职责、接口和限制。
++## 开发备注
  
 -> 这些页面上的类型声明及其 JSDoc 与源码等价，并由 `pnpm run verify-type-equiv` 检查漂移（见 [development.md](../development.zh.md#documenting-types-verbatim-ts-type-equiv)）。普通块保留完整声明；`public-api` 块保留去除实现体的公开 class 声明。Cordis 服务与事件使用每页生成的 **Cordis API** 小节。
-+## 目录
-+
-+- [内容导航](#section-1)
-+- [作者入口](#section-2)
-+- [公共依赖](#section-3)
-+
-+<a id="section-1"></a>
-+
-+## 内容导航
-+
-+以[模板](template.zh.md)开始正文，用已核实的宿主事实替换提示。将发布页面加入本模块导航，简述用途。
-+
-+
-+<a id="section-2"></a>
-+
-+## 作者入口
-+
-+创建、更新或审查页面前阅读本模块 [SCHEMA](SCHEMA.zh.md)。归属、必需信息、条件性要求、维护与完成标准由其统一维护；模板提供正文起点。
-+
-+
-+<a id="section-3"></a>
-+
-+## 公共依赖
-+
-+共同接入公共文档基础与 i18n，遵循[文档规则](../AGENTS.md)和[配对规则](../i18n/README.zh.md)；仅在选择 Notes 时执行其要求。这些材料需要填写宿主事实，不导入其他产品历史。
-+
-+## 开发备注
-+
 +无。

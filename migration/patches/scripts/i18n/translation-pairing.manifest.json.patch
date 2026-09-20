@@ -1,7 +1,29 @@
---- source/scripts/translation-pairing.manifest.json
-+++ seed/scripts/i18n/translation-pairing.manifest.json
-@@ -1,13 +1,13 @@
+--- migration/upstream/scripts/translation-pairing.manifest.json.txt
++++ scripts/i18n/translation-pairing.manifest.json
+@@ -1,13 +1,35 @@
  {
++  "include": [
++    "**/[Rr][Ee][Aa][Dd][Mm][Ee].md",
++    "[Bb][Rr][Aa][Nn][Dd]_[Gg][Uu][Ii][Dd][Ee][Ll][Ii][Nn][Ee][Ss].md",
++    "[Cc][Oo][Nn][Tt][Rr][Ii][Bb][Uu][Tt][Ii][Nn][Gg].md",
++    "[Ss][Aa][Ff][Ee][Tt][Yy].md",
++    ".agents/notes/**/*.md",
++    "migration/adoption.md",
++    "scripts/i18n/merge-setup.md",
++    "docs/**/*.md"
++  ],
++  "ignore": [
++    ".agents/notes/archived/**",
++    "**/node_modules/**",
++    "**/.pnpm-store/**",
++    "**/.cache/**",
++    "**/coverage/**",
++    "**/tmp/**",
++    "**/__pycache__/**",
++    "**/.pytest_cache/**",
++    "**/.artifacts/**",
++    "**/vendor/**"
++  ],
    "excluded": [
 -    ".agents/notes/AGENTS.md",
 -    ".agents/notes/implemented/AGENTS.md",

@@ -19,10 +19,10 @@
 -kind: "package-library"
 ----
 -```
-+### Title and language links
++### Title
  
 -## Skeleton
-+Name the actual subject. A bilingual README uses `English | [中文](README.zh.md)` and `[English](README.md) | 中文` in its counterpart immediately below H1.
++Name the actual subject. Follow the project-selected format for any additional title metadata or navigation.
  
 -```markdown
 -# @deepseek-ai/dsh-<name>
@@ -114,4 +114,4 @@
 -- **Classify by the entry, not the folder.** Read `src/index.ts` before choosing this template: `export default` a service class or an `apply` export makes the package a `package-reference`, and `dsh.bundle.patch` in `package.json` makes it a `package-bundle`. A plain module API without those is a library.
 -- **Never write profile-install guidance.** `dsh plugin --profile <name> add <package>` installs any npm dependency but activates a profile layer only for `dsh.bundle`-declaring packages; for a library it is at best a no-op dependency and must not appear as an install path.
 -- Re-run `pnpm run verify-translation-pairing --write packages/<group>/<pkg>/README.md` after editing the pair.
-+Execute each claimed operation against the current checkout; record unavailable prerequisites and the verification owner rather than assert an unobserved outcome. Run applicable behavior and documentation checks. Update both languages and re-record with `pnpm run verify-translation-pairing --write <pair>` only after semantic review. Templates do not prove the target project’s behavior.
++Execute each claimed operation against the current checkout; record unavailable prerequisites and the verification owner rather than assert an unobserved outcome. Resolve applicable behavior and documentation checks from the project entry, run them, and review the complete text against its factual owners. Templates do not prove the target project’s behavior.

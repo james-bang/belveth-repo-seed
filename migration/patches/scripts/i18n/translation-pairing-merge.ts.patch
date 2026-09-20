@@ -1,6 +1,10 @@
 --- migration/upstream/scripts/translation-pairing-merge.ts.txt
 +++ scripts/i18n/translation-pairing-merge.ts
-@@ -17,7 +17,6 @@
+@@ -13,11 +13,9 @@
+   storeGitBlob,
+ } from './translation-pairing-git.ts'
+ import {
+-  isTranslationScopeFile,
    languageSwitcherTargets,
    parseTranslationMarkdown,
    parseTranslationPairingManifest,
@@ -8,7 +12,7 @@
    translationPairSourcePredicate,
    translationStructureDiff,
    translationStructureSignature,
-@@ -183,8 +182,7 @@
+@@ -183,8 +181,7 @@
    const repositoryFileExists = (path: string): boolean => indexFiles.has(path)
    const sourceSwitcherTargets = languageSwitcherTargets(paths.source)
    const zhSwitcherTargets = languageSwitcherTargets(paths.zh)
@@ -18,7 +22,17 @@
      throw new Error(`${paths.source} clean merge lost its language-switcher link to ${basename(paths.zh)}`)
    }
    if (!hasLanguageSwitcher(zhTree, zhText, sourceSwitcherTargets)) {
-@@ -290,7 +288,7 @@
+@@ -263,9 +260,6 @@
+   isTranslationPairSource: (sourcePath: string) => boolean,
+ ): TranslationPairingMergeResult {
+   const normalizedMeta = normalizeMetaPath(root, metaPath)
+-  if (!isTranslationScopeFile(normalizedMeta)) {
+-    throw new Error(`${normalizedMeta} is outside the active bilingual documentation corpus`)
+-  }
+   const paths = translationPairPathsFromMeta(normalizedMeta)
+   if (!isTranslationPairSource(paths.source)) {
+     throw new Error(`${normalizedMeta} is excluded from the active bilingual documentation corpus`)
+@@ -290,7 +284,7 @@
  
  /** Read the repository manifest and return its active bilingual-source predicate. */
  export function repositoryTranslationPairSource(root: string): (sourcePath: string) => boolean {

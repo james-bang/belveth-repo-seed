@@ -22,7 +22,7 @@ Explain a failure from evidence, identify why defenses missed it and verify guar
 
 ## Trigger and placement
 
-Follow the [document standard](../AGENTS.md), [evidence review](../../.agents/skills/dsh-doc/references/review.md), [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md), and [bilingual rules](../i18n/README.md). This SCHEMA is a writing and review contract for people and LLMs, not a machine-parsed format. The host supplies source, operations, tests and decision records.
+Follow the [document standard](../AGENTS.md), [evidence review](../../.agents/skills/dsh-doc/references/review.md), and [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md). This SCHEMA is a writing and review contract for people and LLMs, not a machine-parsed format. The [project entry](../../AGENTS.md) identifies actual source, operations, tests, decision ownership, language scope and checks. Use source and tests for behavior; report missing rationale instead of inventing a record. Apply translation and pairing only within the declared bilingual scope.
 
 Write a postmortem when a failure crosses a defense that should have caught it and is subtle, exposes a systemic gap, and is costly to rediscover. A user-visible failure or a defect reaching merged code or a release can qualify. An ordinary fix belongs in its change record; a deliberate design trade-off belongs in a decision record.
 
@@ -62,7 +62,7 @@ For a safely reproducible defect, show failure before the fix and success after 
 
 Preserve incident-era facts when implementation changes. Distinguish historical behavior, current guardrails and pending improvements. Revise causal attribution when new evidence warrants it without rewriting history to match the current implementation. Postmortems do not inherit the frozen archive rules of Agent Notes.
 
-A document is complete when causal claims have evidence, impact and limitations are clear, completed guardrails have a real location and verification, pending work is honestly marked, and semantic review plus shared bilingual and link checks are complete. Document completion and completion of all improvements are separate states; neither a full template nor a green format check means risk is eliminated.
+A document is complete when causal claims have evidence, impact and limitations are clear, completed guardrails have a real location and verification, pending work is honestly marked, and semantic review plus link checks and in-scope bilingual checks are complete. Document completion and completion of all improvements are separate states; neither a full template nor a green format check means risk is eliminated.
 
 Clearly label an exercise and keep it separate from actual incident history. Do not claim hypothetical impact, an unexecuted regression test or a proposed rule as an observed event or existing guardrail.
 

@@ -1,6 +1,6 @@
 --- migration/upstream/docs/cookbook/adding-a-package.md.txt
 +++ docs/cookbook/README.md
-@@ -1,117 +1,41 @@
+@@ -1,117 +1,43 @@
 -# Cookbook: adding a workspace package
 +---
 +description: "Carry out repeatable repository development and maintenance practices."
@@ -48,7 +48,7 @@
 -|---|---|
 -| `tsconfig.base.json` | no edit for an existing group; for a new group, add a `./packages/<group>/*/src` candidate to the `@deepseek-ai/dsh-*` wildcard |
 -| `tsconfig.host.json` (Host package) or `tsconfig.client.json` (Client package) | add `{ "path": "./packages/<group>/<pkg>" }` to `references` — an ordinary package belongs to exactly one aggregate, never both. `api/remotes` uses a repository-specific split because the Host generates a contract that the Client consumes in a later phase; new packages must not copy it ([layout](../development.md#typescript-project-layout)) |
-+Use the [template](template.md) to start a page; replace prompts with verified host facts. Add published pages to this module’s navigation with a short description of their purpose.
++Use the [template](template.md) to start a page; replace prompts with verified host facts. The host’s root README owns navigation to published pages; keep these module materials unchanged when adding project content.
  
 -A `packages/client/*` package additionally extends `tsconfig.base.client.json` instead of `tsconfig.base.json`, and a client plugin package declares `dsh.client` in package.json, exports `./client`, and calls the shared tsdown preset (`packages/client/tsdown.client.ts`) — see [packages/client/AGENTS.md](../../packages/client/AGENTS.md) for the client-side contract.
  
@@ -88,13 +88,14 @@
 -| `Handle` | It refers to one live resource and controls or observes that resource. | It creates and manages the complete resource pool. |
 -| `Config` | It owns one resolved configuration value or one tightly bounded record and its update contract. | It stores a general collection, executes work, or exposes unrelated settings. |
 -| `Service` | It owns a cohesive domain service that no sharper role above states honestly. | The name exists only because the class extends Cordis `Service`. |
-+Adopt shared documentation and i18n together. Follow the [document standard](../AGENTS.md) and [pairing rules](../i18n/README.md); Notes applies only when selected. These materials require host facts, not imported product history.
++Follow the [document standard](../AGENTS.md), [documentation method](../../.agents/skills/dsh-doc/SKILL.md), and [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md). The [project entry](../../AGENTS.md) binds actual source, tests, decision owners and checks. These materials require verified host facts, not imported product history.
  
 -Use `SDK` only for the JSON-RPC client/server protocol used by the supported Python and TypeScript SDKs. DeepSeek Harness itself is an agent harness, not an SDK project. Use the canonical product spelling `Typert`, never `TypeRT` or `typeRT`.
-+## Dev Note
++The supplied reference materials retain their English/Chinese pairs. The host declares the language scope of project content; single-language content requires neither translations nor pairing records. Apply bilingual maintenance only where the project selects it.
  
 -## 4. Write the package README
--
++## Dev Note
+ 
 -Keep package-specific service API, config, events, extension points, and design notes first. Choose the frontmatter `kind` from the four kind labels in the [dsh-doc metadata reference](../../.agents/skills/dsh-doc/references/metadata-links-i18n.md#the-kind-system) — group, reference, library, or bundle — matching the package's repository position and entry shape; each kind selects one README template. The limitations section records durable consumer gaps and non-obvious maintainer constraints owned by this package; ordinary cleanup stays in its source TODO or Agent Note. An indirect Model Experience sentence may name the consumer that surfaces this package's contribution, but it does not restate that consumer's implementation. End a package README with this canonical sequence:
 -
 -````markdown

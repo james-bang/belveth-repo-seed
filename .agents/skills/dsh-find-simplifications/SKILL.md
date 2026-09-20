@@ -7,9 +7,9 @@ description: 'Use when working in a repository adopting this seed to find non-ob
 
 ## Project context
 
-Read root and affected-directory `AGENTS.md`, [development](../../../docs/development.md), [testing](../../../docs/testing.md), and [architecture](../../../docs/architecture.md). Verify current consumers, supported platforms, compatibility promises, release status, and the project's recorded rationale before proposing removal. An unfilled template is missing evidence, not permission to assume a pre-release policy or discard compatibility.
+Read root and affected-directory `AGENTS.md`. Follow the [project entry](../../../AGENTS.md) to its actual architecture, contributor setup, test commands and decision owners; these may be existing project files at any location. Verify current consumers, supported platforms, compatibility promises, release status, and the project's recorded rationale before proposing removal. An unfilled template is missing evidence, not permission to assume a pre-release policy or discard compatibility.
 
-Use the project's existing decision owner. When Notes is adopted, read its existing `.agents/notes/README.md` and lifecycle entry; the Notes-specific sections below apply only then. Otherwise record proposals in the project's established format, without creating Notes or executing its checks. Report missing decision ownership explicitly.
+Resolve applicable documentation maintenance, language scope, decision format and lifecycle from the project entry. Read and execute only the rules and checks selected there. Do not create a new decision system or require an unselected capability. Report missing architecture facts, check commands or decision ownership explicitly before relying on them. Preserve rationale, alternatives, compatibility obligations and verification gaps in the existing decision owner. Documentation checks and business checks provide separate evidence.
 
 This skill turns a broad simplification request into evidence-backed proposals that remove or collapse maintained surface area. It is guidance, not a checklist: prefer a few proven candidates over many guesses. Tests and decision records explain behavior and rationale; neither makes an obsolete requirement immune to evidence-based reconsideration.
 
@@ -88,45 +88,23 @@ Reject or downgrade a candidate when:
 - A production caller exists and the simplification would be a feature decision rather than a cleanup.
 - The API is explicitly justified by a current decision record or a demonstrated failure-prevention pattern, and the new evidence does not beat that reason.
 - The removal would force unrelated churn without actually reducing the public API or required behavior.
-- The idea is correct but tiny. Add a targeted TODO/FIXME/XXX instead, using the urgency semantics in [docs/development.md](../../../docs/development.md).
+- The idea is correct but tiny. Add a targeted TODO/FIXME/XXX instead, using the urgency semantics declared by the project’s contributor instructions.
 
-## Coalesce Superseded Agent Notes
+## Consolidate decision records
 
-This section applies only when Notes is adopted. For another decision system, preserve the same evidence and surviving obligations using its own lifecycle and retention policy.
+Apply this section when the user requests consolidation or a simplification makes an owning record obsolete. Do not expand every code survey into a repository-wide record audit. Locate the current owner from shipped code, configuration, interfaces, tests, newer decisions and inbound links; dates and titles are discovery aids, not proof.
 
-Audit the Agent Note tree when the user asks to reduce or coalesce it, or when the simplification being implemented makes an owning note obsolete. Do not expand every code-simplification survey into a repository-wide note audit.
+Classify full and partial supersession. Any surviving behavior, durable or wire format, compatibility promise, ownership boundary or independently useful rejected alternative must remain maintained. For full supersession, transfer every unique rationale, alternative, consequence, verification result and named coverage gap to the current owner before applying the project’s retention policy. Repair inbound links and search exact filenames, symbols and wire values; keep partial supersessions cross-linked.
 
-Use [`dsh-archive-agent-notes`](../dsh-archive-agent-notes/SKILL.md) for retention judgment and archive mechanics. Low-future-value implemented notes move as frozen triplets to `archived/{kind}`; proposed notes are never archived; rejected notes that no longer prevent a tempting mistake are deleted. Do not edit an archived note while simplifying current prose or code.
+For an added-then-removed feature, prove absence across production code, configuration, schemas, durable formats, migration and supported tests. Preserve the original motivation, why it no longer justifies the feature, alternatives to removal, capability given up and conditions for reintroduction. Removing one transport, default or implementation is partial supersession when compatibility handling survives. Never treat an implementation inventory as surviving rationale or erase an independently useful negative decision.
 
-Follow the deletion rule in the [Agent Note rules](../../notes/README.md#when-to-write-one); do not duplicate or weaken it here. For each candidate chain:
+The project’s decision owner supplies classification, required format, state transitions, retention and protected-history rules. Follow those rules before moving or deleting records; this skill grants no authority to rewrite protected history.
 
-1. Identify the current owner from shipped code, configuration, generated catalogs, package docs, newer Agent Notes, and inbound links; dates and titles are discovery hints, not proof.
-2. Classify the old note as fully or partially superseded. Any surviving behavior, current contract, durable format, compatibility obligation, or independently current rejected alternative makes it partial. Rationale that can be transferred to the current owner does not by itself make supersession partial.
-3. For full supersession, move every unique rationale, alternative, consequence, shipped verification evidence, and named coverage gap into the current owner. An inventory that only describes deleted implementation mechanics is not one of those decision facts.
-4. Repair every inbound link, then delete the English note, Chinese counterpart, and consistency record together.
-5. Search exact filenames, symbols, config keys, event names, and wire strings after the edit. Keep partial supersessions cross-linked and current.
+## Record the proposal
 
-An added-then-removed feature is a common full-supersession case. Let the removal note own the history only when the feature is absent from production code, configuration, schemas, durable or wire formats, migration, and compatibility behavior; no current documentation presents it as available; and no test exercises it as supported behavior. Removal rationale and tests that enforce absence may remain. Preserve why the feature originally existed, why that motivation no longer justified it, alternatives to full removal, the capability given up, conditions for reintroduction, and evidence that removal is complete. Old tests and implementation mechanics that verified only the deleted behavior are not current verification evidence.
+Use the project’s existing decision format and location. Include the problem and concrete consumer evidence; the exact removal or relocation across code, tests, docs and generated output; alternatives and the strongest argument for keeping the behavior; observable acceptance criteria; compatibility costs, risks and verification gaps. Distinguish implemented facts from proposed behavior.
 
-Reject consolidation when the removal is only one transport, default, implementation, or presentation of a feature; when persisted data or compatibility handling survives; or when the removal note does not yet carry enough rationale to prevent accidental reintroduction. A current negative design decision may legitimately need its own note even though the removed implementation is gone.
-
-## Write The Agent Note
-
-When Notes is adopted, use its current template as the required format; the prompts below supplement it and do not replace required lifecycle or alternatives sections. Otherwise use the existing project decision format.
-
-Create one file per durable proposal under `.agents/notes/<lifecycle>/<class>/yyyy-mm-dd-topic.md`, following the lifecycle and classification rules in `.agents/notes/README.md`. Keep prose paragraphs on one physical line and use relative Markdown links.
-
-Prefer this structure, adjusting when the idea needs it:
-
-- `# Agent Note: <action-oriented title>`
-- `Status: proposed`
-- `## Problem`: name the current API, cite the relevant files, and state the consumer evidence. Separate production callers from tests/docs.
-- `## Proposal`: say exactly what to remove, fold, demote, or rehome. Include tests, docs, READMEs, JSDoc, event-taxonomy, snapshot, and generated-file cleanup when relevant.
-- `## Why not keep it?` or `## What we give up`: make the strongest counterargument legible.
-- `## Acceptance criteria`: observable end state and gates.
-- `## Risks`: public API changes, behavior changes, future product wants, and why the tradeoff is still reasonable.
-
-Be concrete enough that an implementing PR can follow the trail. Avoid vague "simplify this package" Agent Notes. When a proposal overlaps an existing Agent Note, consolidate the useful details into the existing one rather than creating a duplicate.
+When the same decision already has an owner, update or cross-link it according to its lifecycle instead of creating a duplicate. Preserve one physical line per prose paragraph and use relative Markdown links. Small local cleanups can use an inline note when the host permits it; do not invent a decision-system directory or template.
 
 ## Inline TODO Notes
 

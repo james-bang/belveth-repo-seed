@@ -22,7 +22,7 @@ Remove decoration and repetition, not propositions. Actor, per-session scope, di
 
 Keep the explicit limitation because it changes how an agent applies the workflow. Trim repeated persuasion, not the guardrail.
 
-## A cookbook keeps action and verification
+## A procedure keeps action and verification
 
 **Over-trimmed:** “Add tests for the tool.”
 
@@ -84,17 +84,17 @@ Keep mapping details that explain where an adapter drops or changes information.
 
 ## Link rationale while keeping the local contract
 
-**Over-trimmed:** “Disposal is documented in the lifecycle Agent Note.”
+**Over-trimmed:** “Disposal is documented in the lifecycle decision record.”
 
 **Balanced:** “Disposal aborts the run and waits for provider quiescence. Link the owning lifecycle decision for ownership and race handling.”
 
-**Over-detailed:** Repeating the Agent Note's promise choreography and rejected ownership models beside every disposer.
+**Over-detailed:** Repeating the decision record's promise choreography and rejected ownership models beside every disposer.
 
 Keep the behavior and completion guarantee where callers need them. Link aggressively for the algorithm and rationale; a link cannot replace the local contract.
 
-## Implemented Agent Notes retain verification contracts
+## Implemented decisions retain verification contracts
 
-**Over-trimmed:** Deleting the entire Testing section because the Agent Note has already shipped.
+**Over-trimmed:** Deleting the entire Testing section because the decision has already been implemented.
 
 **Balanced:** “Unit tests cover cancellation before and after publication, disposal quiescence, and provider reload. A built-entry smoke covers the real loader path; snapshot coverage is deferred because the transport is process-specific.”
 
@@ -164,6 +164,6 @@ Know what the generator extracts. That fragment must preserve the contract neede
 
 **Over-detailed:** Listing private helper cleanup and unused test-only accessors with no caller or maintainer consequence.
 
-**Balanced:** “Provider selection is cached for the plugin lifetime; installing or repairing a provider requires reload.” Keep ordinary cleanup in its TODO or Agent Note.
+**Balanced:** “Provider selection is cached for the plugin lifetime; installing or repairing a provider requires reload.” Keep ordinary cleanup in its TODO or project decision record.
 
 Retain gaps and non-obvious constraints that affect use or safe maintenance. A package README is not a backlog dump.

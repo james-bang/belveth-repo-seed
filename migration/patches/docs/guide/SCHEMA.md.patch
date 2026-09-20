@@ -25,9 +25,9 @@
 +
 +## Audience and placement
 +
-+Follow the [document standard](../AGENTS.md), [evidence review](../../.agents/skills/dsh-doc/references/review.md), [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md), and [bilingual rules](../i18n/README.md). This SCHEMA is a writing and review contract for people and LLMs, not a machine-parsed format. The host supplies source, operations, tests and decision records.
++Use the [shared methods](README.md#section-3) for document organization, evidence review and prose. This SCHEMA is a writing and review contract for people and LLMs, not a machine-parsed format. The host’s rule entry identifies source, operations, tests and decision records.
 +
-+Name the primary reader, their problem and the outcome or lookup they need. Product use and extension belong here; repository contribution, engineering maintenance and collaboration procedures belong in Cookbook. Link detailed subsystem contracts to their owner rather than embedding them in a user task.
++Name the primary reader, their problem and the outcome or lookup they need. Product use and extension belong here; the host routes repository contribution, engineering maintenance and collaboration procedures to their own documentation. Link detailed interface contracts to their actual source or reference owner rather than embedding them in a user task.
 +
 +
 +<a id="section-2"></a>
@@ -45,7 +45,7 @@
 +
 +## Read and establish the start
 +
-+Read the actual entry point, relevant implementation and tests, existing guides and navigation. Confirm available functionality rather than copying a neighboring guide. State starting knowledge, environment, working directory, required inputs and any relevant permissions or credentials. Distinguish extension authors from contributors when their starting states differ.
++Read the actual entry point, relevant implementation and tests, existing guides and navigation identified by the host’s rule entry. Confirm available functionality rather than copying a neighboring guide. State starting knowledge, environment, working directory, required inputs and any relevant permissions or credentials. Distinguish extension authors from contributors when their starting states differ.
 +
 +
 +<a id="section-4"></a>
@@ -65,9 +65,9 @@
 +
 +If credentials, a network or an environment are unavailable, identify the unverified part, required conditions and verification owner. Do not label the whole page fully verified. Fix unsupported claims instead of changing tests to agree with them.
 +
-+When a feature, entry point or configuration changes, recheck affected guides and examples. Update both languages, navigation and inbound links. If the host publishes a documentation website, update its mapping and verify page links; without a website there is no publishing step.
++When a feature, entry point or configuration changes, recheck affected guides and examples. Update the affected content, host navigation and inbound links. If the host publishes a documentation website, update its mapping and verify page links; without a website there is no publishing step.
 +
-+Completion requires the intended reader to complete the task or resolve the lookup without missing critical prerequisites. Review semantic coverage alongside shared document and pairing checks; report partial verification rather than equating a green format check with successful use.
++Completion requires the intended reader to complete the task or resolve the lookup without missing critical prerequisites. Review semantic coverage and run the documentation checks selected by the host’s rule entry; report partial verification rather than equating a green format check with successful use.
 +
 +## Dev Note
 +

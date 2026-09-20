@@ -21,7 +21,7 @@ Explain how business behavior is verified and where each test and diagnostic bel
 
 ## Template status
 
-Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
+Template — create a host-owned fact page from these prompts and bind its actual location in the [project entry](../AGENTS.md). Preserve this template separately from the filled result and never overwrite an existing fact owner. The host declares whether the result is single-language or within its bilingual scope. Replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
 
 <a id="section-2"></a>
 

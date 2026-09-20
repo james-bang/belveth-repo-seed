@@ -7,9 +7,9 @@ description: Use when reviewing a pull request in a repository adopting this see
 
 ## Project context
 
-Read the current project's `AGENTS.md`, [development](../../../docs/development.md), [testing](../../../docs/testing.md), and affected source or configuration. Resolve actual commands, default branch, installed hooks, coverage thresholds, and architecture from those owners. An unfilled template is missing evidence; report the gap instead of inventing a project fact.
+Read the [project entry](../../../AGENTS.md), affected-directory instructions, and affected source or configuration. Follow the entry’s links to actual architecture, contributor setup, test commands and decision owners; no fixed fact-template paths are required. Resolve actual commands, default branch, installed hooks, coverage thresholds, and architecture from those owners. An unfilled template is missing evidence; report the gap instead of inventing a project fact.
 
-When the project adopts Notes, read its existing `.agents/notes/README.md` and lifecycle entry before creating or changing records. Otherwise use the project's existing decision owner and its format; do not create Notes, read an absent Notes entry, or invoke Notes checks implicitly. If no decision owner exists, report that missing ownership with the proposal. Documentation checks and business checks provide separate evidence.
+Resolve applicable documentation maintenance, language scope, decision format and lifecycle from the project entry. Read and execute only the rules and checks selected there. Do not create a new decision system or require an unselected capability. Report missing architecture facts, check commands or decision ownership explicitly before relying on them. Preserve rationale, alternatives, compatibility obligations and verification gaps in the existing decision owner. Documentation checks and business checks provide separate evidence.
 
 **This skill is guidance, not a complete checklist.** Verify and fetch the PR's live base and exact head, then inspect `git diff --name-status <verified-base-ref>...<verified-head-ref>`, staged and unstaged diffs, and untracked files before reading the diff and enough surrounding code to understand the design. This inventory identifies paths and dirty layers but does not replace semantic review. Re-establish the base and refresh the inventory after a retarget or merge. Prioritize correctness, lifecycle, security, and broken required behavior over style; a short review with one substantiated blocker is better than a list of nits.
 
@@ -18,8 +18,8 @@ When the project adopts Notes, read its existing `.agents/notes/README.md` and l
 - Root and affected-directory `AGENTS.md` files own repository and component conventions.
 - Current source, interfaces, configuration, and tests establish implemented behavior. Read the project's architecture and decision records for rationale; disagreement with a record calls for a design discussion, not an automatic veto.
 - [Documentation rules](../../../docs/AGENTS.md) and [dsh-prose-standard](../dsh-prose-standard/SKILL.md) own placement, required coverage, and editorial judgment.
-- [Testing](../../../docs/testing.md), actual CI workflows, and installed hooks establish required checks. Confirm what each executes and for which revision; do not assume a hook or CI covers a missing local check.
-- For bilingual changes, use the active [translation rules](../../../docs/i18n/translation-rules.md) and [terminology](../../../docs/i18n/terminology.md). The extended translation skill runs only on explicit user invocation.
+- The project-bound testing instructions, actual CI workflows, and installed hooks establish required checks. Confirm what each executes and for which revision; do not assume a hook or CI covers a missing local check.
+- For content within the project’s declared bilingual scope, use its bound translation and terminology rules. Compare meaning and structure; recorded hashes do not establish semantic fidelity. An optional extended translation skill requires explicit user invocation.
 
 ## Blocking requirements
 
@@ -46,7 +46,7 @@ When the project adopts Notes, read its existing `.agents/notes/README.md` and l
 - **Test strength:** assertions fail on the intended regression and verify external state, logs, events, or disposal rather than restating the implementation or trusting an agent's report. Coverage is necessary but not evidence that the scenario is correct.
 - **Test reliability:** for a resource-owning, asynchronous, platform-sensitive, or flaky test, inspect the real worker/job topology. Allocate isolated files, ports, and process resources; restore shared state on failure as well as success; synchronize on observable readiness instead of arbitrary sleeps; justify timeouts against the real work; and await teardown until owned work stops. Run concurrent-process or platform evidence when those are the failure surfaces. A retry or skip does not establish that the regression is fixed.
 - **Invariant lifecycle and negative controls:** verify candidate observations are rejected before publication where possible, checks over persisted state reconstruct history after late attachment or supported reload, and a deliberately invalid case fails through the real runner for the intended rule.
-- **Decision records match shipped reality:** when a proposal is implemented, update the existing record according to the project's lifecycle and verify paths, names, and mechanisms against the implementation. For adopted Notes, move the proposed record and rewrite it as present-tense implemented state in the same diff.
+- **Decision records match shipped reality:** when a proposal is implemented, update the existing record according to the project's lifecycle and verify paths, names, and mechanisms against the implementation. Update status, location and present-tense realization in the same diff when the selected lifecycle requires them; preserve the decision rationale and remaining obligations.
 - **Transcript changes:** editor-visible or model-visible changes update snapshots or explain why no snapshot applies. Review expected-output diffs as behavior changes, not formatting noise.
 - **Bilingual changes:** compare meaning and terminology on both sides; a green pairing hash does not prove translation quality.
 

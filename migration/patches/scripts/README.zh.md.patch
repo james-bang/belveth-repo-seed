@@ -28,7 +28,7 @@
 +| [Markdown](markdown/README.zh.md) | 检查链接、段落格式和配置的文档预算 |
 +| [i18n](i18n/README.zh.md) | 检查双语配对、记录已审查正文和恢复确认基线 |
 +| [Skills](skills/README.zh.md) | 检查跨产品 skill 调用策略 |
-+| [Migration](../migration/scripts/README.zh.md) | 校验来源追溯并执行隔离验收流程 |
++| [Migration](../migration/scripts/README.zh.md) | 校验来源追溯与能力声明，并执行隔离验收流程 |
 +| [Notes](notes/README.zh.md) | 检查记录生命周期、结构和冻结归档 |
 +| [Shared](shared/README.zh.md) | 维护内部解析、文件发现和测试样例清理能力 |
 +
@@ -52,7 +52,7 @@
 +pnpm run test:tools
 +```
 +
-+第一个命令检查文档与来源追溯，第二个检查 TypeScript 类型，第三个运行工具测试。模块页面介绍针对性的检查。[迁移模块](../migration/scripts/README.zh.md)维护独立的隔离验收流程。
++第一个命令检查文档、来源追溯与能力声明，第二个检查 TypeScript 类型，第三个运行工具测试。模块页面介绍针对性的检查。[迁移模块](../migration/scripts/README.zh.md)维护独立的隔离验收流程。
 +
 +测试与配置放在所属工具旁边，可复用的内部辅助能力放在 shared；shared 没有公开 CLI。修改 README 时同步两种语言及确认记录。[迁移清单](../migration/files.json)追踪的文件发生变化时，还需审查并更新哈希与补丁；[适配记录](../migration/changes.md)说明原要求、理由和验证方式。
 +

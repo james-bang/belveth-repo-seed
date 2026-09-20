@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { repoPathMatches } from '../shared/repo-files.ts'
 import {
   extendArchiveManifest,
   gitBlobHash,
@@ -8,7 +9,6 @@ import {
   validateArchiveManifestExtension,
   type ArchiveManifest,
 } from './archived-agent-notes.ts'
-import { isArchivedAgentNotePath } from '../shared/repo-files.ts'
 
 function fixture(): Map<string, Buffer> {
   const base = '2026-07-26-example'
@@ -23,10 +23,11 @@ function fixture(): Map<string, Buffer> {
 }
 
 describe('archived Agent Notes', () => {
-  it('recognizes archived paths with POSIX and Windows separators', () => {
-    expect(isArchivedAgentNotePath('.agents/notes/archived/process/example.md')).toBe(true)
-    expect(isArchivedAgentNotePath('.agents\\notes\\archived\\process\\example.md')).toBe(true)
-    expect(isArchivedAgentNotePath('.agents/notes/implemented/process/example.md')).toBe(false)
+  it('expresses archive exclusions without treating active records as frozen', () => {
+    const archived = '.agents/notes/archived/**'
+    expect(repoPathMatches('.agents/notes/archived/process/example.md', archived)).toBe(true)
+    expect(repoPathMatches('.agents\\notes\\archived\\process\\example.md', archived)).toBe(true)
+    expect(repoPathMatches('.agents/notes/implemented/process/example.md', archived)).toBe(false)
   })
 
   it('accepts one complete implemented triplet with matching archive metadata', () => {

@@ -1,9 +1,9 @@
 --- migration/upstream/docs/user/guide/index.zh.md.txt
 +++ docs/guide/README.zh.md
-@@ -1,30 +1,41 @@
+@@ -1,30 +1,45 @@
 -# 使用 Web UI
 +---
-+description: "完成使用或扩展任务，或查阅配置与行为。"
++description: "编写和审查任务教程与行为参考，核实前提、操作及结果。"
 +---
  
 -[English](index.md) | 中文
@@ -16,13 +16,13 @@
 +## 摘要
  
 -打开**设置 → 模型**，输入 [DeepSeek API 密钥](https://platform.deepseek.com/)并保存。模型路由会立即可用，不需要重启服务器。
-+完成使用或扩展任务，或查阅配置与行为。
++编写和审查任务教程与行为参考，核实前提、操作及结果。
  
 -[模型配置指南](./providers.zh.md)介绍其他提供方和自定义 OpenAI 兼容端点。
 +## 目录
  
 -## 选择工作区
-+- [内容导航](#section-1)
++- [模块材料](#section-1)
 +- [作者入口](#section-2)
 +- [公共依赖](#section-3)
  
@@ -30,23 +30,25 @@
 +<a id="section-1"></a>
  
 -## 运行任务
-+## 内容导航
++## 模块材料
  
 -启动一个会话并发送：
-+任务使用[教程模板](template.zh.md)，查阅使用[参考模板](reference-template.zh.md)。按读者用途将发布指南加入此处导航。
++[SCHEMA](SCHEMA.zh.md) 定义本模块的写作与审查要求。任务使用[教程模板](template.zh.md)，查阅使用[参考模板](reference-template.zh.md)。
  
 -> Summarize this repository and identify its main packages.
++宿主根 README 维护其已发布指南的导航。宿主规则入口注明指南作者使用的源码、操作、测试与文档检查归属。
  
 -Agent（智能体）可以读取和编辑工作区文件、运行命令、委派工作并维护计划。如果根据当前权限策略，某项操作需要审批，Web UI 会先询问你。
-+<a id="section-2"></a>
  
 -## 继续使用
-+## 作者入口
++<a id="section-2"></a>
  
 -- [配置模型](./providers.zh.md)
 -- [使用 Python SDK](./python-sdk.zh.md)
 -- [使用其他 CLI 模式](../../../apps/cli/README.zh.md)
 -- [开发插件](../develop/basic/index.zh.md)
++## 作者入口
++
 +创建、更新或审查页面前阅读本模块 [SCHEMA](SCHEMA.zh.md)。归属、必需信息、条件性要求、维护与完成标准由其统一维护；模板提供正文起点。
 +
 +
@@ -54,7 +56,9 @@
 +
 +## 公共依赖
 +
-+共同接入公共文档基础与 i18n，遵循[文档规则](../AGENTS.md)和[配对规则](../i18n/README.zh.md)；仅在选择 Notes 时执行其要求。这些材料需要填写宿主事实，不导入其他产品历史。
++遵循[文档规则](../AGENTS.md)、[文档方法](../../.agents/skills/dsh-doc/SKILL.md)、[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)和[文字清理方法](../../.agents/skills/dsh-trim-cot-leakage/SKILL.md)。这些公共方法负责归属、证据审查、表达与清理。使用已核实的宿主事实，不导入其他产品历史。
++
++这些模块材料按英中配对维护。宿主声明自身指南的语言范围。
 +
 +## 开发备注
 +

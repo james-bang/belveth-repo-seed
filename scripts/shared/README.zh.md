@@ -31,7 +31,7 @@ description: "维护脚本时复用 Markdown 解析、仓库文件发现和安�
 
 ## 验证与改动
 
-[repo-files.spec.ts](repo-files.spec.ts)验证文件发现和样例清理。Markdown 与 i18n 测试通过调用方验证解析能力。修改公共行为后运行 `pnpm run lint` 和 `pnpm run test:tools`，再运行 `pnpm run test:docs` 检查当前仓库文档与来源追溯。
+[repo-files.spec.ts](repo-files.spec.ts)验证文件发现和样例清理。Markdown 与 i18n 测试通过调用方验证解析能力。修改公共行为后，按项目入口运行宿主定义的类型检查、受影响调用方测试及文档聚合检查。扫描范围与排除规则由调用方拥有；本模块不规定内容能力或历史保留政策。
 
 修改公共行为前核对调用方：解析器变化可能同时影响链接检查和双语结构比较。API 细节由源码契约与测试维护；本页提供模块关系，不重复建立 API 清单。
 

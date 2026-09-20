@@ -1,0 +1,35 @@
+# Agent Note: Stable minimal capability adoption
+
+Status: implemented
+
+English | [中文](2026-09-18-minimal-capability-adoption.zh.md)
+
+## Problem
+
+Adoption cannot establish a reusable capability when a fixture deletes missing-module obligations or rewrites stable instructions for each host. Mandatory bilingual methods in shared documentation also prevent a single-language project from selecting Guide alone.
+
+## Decision
+
+The public foundation owns general documentation methods and Markdown checks. Guide adds its content contract; i18n adds translation, confirmation, recovery and pairing merges. The host entry declares selected capabilities, actual facts, commands and protected material. The [module inventory](../../../../migration/modules.json) keeps delivery ownership and required dependencies in one place.
+
+Stable rules, skills, tools and their companion documents are copied unchanged. The host edits its entry points and explicit scope configuration, and writes new documents from templates. The Guide README describes its materials; the host README owns the project guide catalog. Supplied bilingual reference files are retained, without imposing translation obligations on a single-language host.
+
+Markdown link and paragraph checks share one host manifest. Every i18n consumer uses the existing pairing manifest's explicit include and ignore scope. Ignored history may retain triplets and separate protections; never-paired exceptions still forbid a counterpart and sidecar. Generic file discovery does not own the Notes archive policy, while seed configuration and Notes lifecycle validation retain that protection.
+
+## Alternatives considered
+
+**Rewrite missing links and instructions during adoption:** can hide missing capabilities and makes upgrades diverge per host. Byte comparisons of stable material expose such edits.
+
+**Prune reference languages during adoption:** requires link rewriting and packaging rules unrelated to writing single-language project content. Retaining paired reference material keeps this batch small.
+
+**One scope for every checker:** would force translation on every document checked for links, or leave single-language documents unchecked. Markdown and bilingual scope have different obligations.
+
+## Consequences
+
+The [first-batch design](../../../../migration/designs/2026_09_18-01-最小能力组合接入与验收设计.md) covers public documentation alone, Guide alone and Guide with i18n in new and existing hosts. The [overall proposal](../../proposed/process/2026-09-17-pluggable-capabilities.md) remains partly implemented: other capability boundaries, replacement and exit are not established by this batch. The [capability-rollout decision](2026-09-18-capability-rollout.md) extends unchanged delivery to the remaining modules; replacement and exit retain separate acceptance responsibilities.
+
+The [adoption decision](2026-09-15-cross-language-adoption.md) is partially superseded only in mandatory bilingual composition. Its host verification and attribution constraints, the [independent-methods decision](2026-09-16-independent-adopted-methods.md), writing contracts and frozen-history decisions remain active. No older record is fully superseded or archived.
+
+## Verification
+
+The [adoption workflow](../../../../migration/scripts/adoption-acceptance.ts) includes the first-batch stable comparisons in six isolated hosts, runs the documented business task, preserves existing commands and history, and checks expected diagnostics for negative cases. Scope tests exercise all surviving pair artifacts and every consumer; the Notes lifecycle test supplies archive protection evidence. Mechanical checks cannot establish prose fidelity or prerequisite completeness; the [implementation record](../../../../migration/records/minimal-capabilities/acceptance.md) separately records semantic review, actual commands and remaining limits.

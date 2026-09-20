@@ -4,6 +4,6 @@
 +# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
-+#   pnpm run verify-translation-pairing --write docs/cookbook/SCHEMA.md
-+SCHEMA.md: e974d279e6207a1bc801cad8e78e695577fff757
-+SCHEMA.zh.md: dd2452c0010245f89dbfbf6f916f770095985c7b
++#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/cookbook/SCHEMA.md
++SCHEMA.md: c36aa0611e5470e0fb0097f35ec81d7ecc3f744c
++SCHEMA.zh.md: 685cef18f0ff331d324c734937e162bbf6cf1228

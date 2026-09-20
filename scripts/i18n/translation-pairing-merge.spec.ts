@@ -3,6 +3,7 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
   chmodSync,
+  cpSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
@@ -17,6 +18,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { gitBlobHash, storeGitBlob } from './translation-pairing-git.ts'
 import {
   mergeTranslationPairingRecords as mergeTranslationPairingRecordsWithScope,
+  repositoryTranslationPairSource,
   resolveTranslationPairingConflicts as resolveTranslationPairingConflictsWithScope,
 } from './translation-pairing-merge.ts'
 import {
@@ -85,7 +87,12 @@ function installFixtureRuntime(root: string): void {
     join(root, 'node_modules'),
     linkType,
   )
-  symlinkSync(join(workspaceRoot, 'scripts'), join(root, 'scripts'), linkType)
+  cpSync(join(workspaceRoot, 'scripts/i18n'), join(root, 'scripts/i18n'), { recursive: true })
+  cpSync(join(workspaceRoot, 'scripts/shared'), join(root, 'scripts/shared'), { recursive: true })
+  write(root, 'package.json', '{"type":"module"}\n')
+  write(root, 'scripts/i18n/translation-pairing.manifest.json', JSON.stringify({
+    include: ['docs/**/*.md'], ignore: [], excluded: [],
+  }))
 }
 
 function startMergeWithFakeNode(
@@ -264,6 +271,25 @@ function expectMergedPair(fixture: Fixture): void {
 // Every case in this suite drives real `git` invocations against a scratch
 // repository, so it is bound by process creation rather than by its assertions.
 describe('translation pairing merge composition', { timeout: 90_000 }, () => {
+  it('merges custom project paths using the same manifest and preserves ignored history', () => {
+    const fixture = createFixture(false)
+    const manifest = { include: ['handbook/**'], ignore: ['handbook/frozen/**'], excluded: [] }
+    write(fixture.root, 'scripts/i18n/translation-pairing.manifest.json', JSON.stringify(manifest))
+    const ancestor = record(fixture.root, 'handbook/guide.md', baseSource, baseZh)
+    const current = record(fixture.root, 'handbook/guide.md', currentSource, currentZh)
+    const other = record(fixture.root, 'handbook/guide.md', otherSource, otherZh)
+    const scope = repositoryTranslationPairSource(fixture.root)
+    const result = mergeTranslationPairingRecordsWithScope(
+      fixture.root, 'handbook/guide.i18n.yaml', ancestor, current, other, scope,
+    )
+    expect(result.sourceContent.toString('utf8')).toBe(mergedSource)
+    expect(result.zhContent.toString('utf8')).toBe(mergedZh)
+    for (const path of ['docs/guide.i18n.yaml', 'handbook/frozen/history.i18n.yaml']) {
+      expect(() => mergeTranslationPairingRecordsWithScope(fixture.root, path, '', '', '', scope))
+        .toThrow('is excluded from the active bilingual documentation corpus')
+    }
+  })
+
   it('rejects a pairing-record path outside the repository', () => {
     const fixture = createFixture(false)
 
@@ -655,8 +681,8 @@ describe('translation pairing merge composition', { timeout: 90_000 }, () => {
     })
 
     expect(result.status).toBe(1)
-    expect(result.stderr).toContain('pnpm run verify-translation-pairing --write <pair>')
-    expect(result.stderr).toContain('pnpm run resolve-translation-pairing-conflicts')
+    expect(result.stderr).toContain('node --import tsx scripts/i18n/verify-translation-pairing.ts --write <pair>')
+    expect(result.stderr).toContain('node --import tsx scripts/i18n/merge-translation-pairing.ts --resolve')
   })
 
   it('resolves an already-stopped generated-only conflict from index stages', () => {

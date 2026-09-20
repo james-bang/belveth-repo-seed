@@ -10,24 +10,9 @@ import { readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import type { Nodes } from 'mdast'
 import { parseMarkdown, visitMarkdown } from '../shared/markdown.ts'
-import { isArchivedAgentNotePath, uniqueRepoFiles } from '../shared/repo-files.ts'
+import { markdownFiles } from './markdown-scope.ts'
 
 const root = resolve(import.meta.dirname, '../..')
-
-/** Repo-authored Markdown checked for paragraph layout. */
-const PATTERNS = [
-  'README.md',
-  'README.zh.md',
-  'AGENTS.md',
-  'docs/**/*.md',
-  'scripts/**/*.md',
-  '.agents/skills/**/*.md',
-  '.agents/notes/**/*.md',
-  'migration/*.md',
-  'migration/designs/**/*.md',
-  'migration/records/**/*.md',
-  'migration/scripts/**/*.md',
-]
 
 /** A located hard-wrap: a prose paragraph spanning more than one source line. */
 interface Violation {
@@ -70,7 +55,7 @@ function findViolations(absPath: string): Violation[] {
   return out
 }
 
-const files = uniqueRepoFiles(root, PATTERNS, isArchivedAgentNotePath)
+const files = markdownFiles(root)
 const all = files.flatMap(file => findViolations(file.abs))
 const checked = files.length
 

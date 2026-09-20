@@ -28,7 +28,7 @@
 +| [Markdown](markdown/README.md) | Check links, paragraph layout, and configured document budgets |
 +| [i18n](i18n/README.md) | Check bilingual pairs, record reviewed text, and recover confirmation baselines |
 +| [Skills](skills/README.md) | Check cross-product skill invocation policies |
-+| [Migration](../migration/scripts/README.md) | Verify provenance and run an isolated acceptance workflow |
++| [Migration](../migration/scripts/README.md) | Verify provenance and capability declarations, and run isolated acceptance workflows |
 +| [Notes](notes/README.md) | Check record lifecycles, structure, and frozen archives |
 +| [Shared](shared/README.md) | Maintain internal parsing, file discovery, and fixture cleanup |
 +
@@ -52,7 +52,7 @@
 +pnpm run test:tools
 +```
 +
-+The first command checks documentation and provenance, the second checks TypeScript types, and the third runs tool tests. Module pages describe focused checks. The [migration module](../migration/scripts/README.md) owns the separate isolated acceptance workflow.
++The first command checks documentation, provenance and capability declarations, the second checks TypeScript types, and the third runs tool tests. Module pages describe focused checks. The [migration module](../migration/scripts/README.md) owns the separate isolated acceptance workflow.
 +
 +Keep tests and configuration beside their owning tool. Put reusable internal helpers in shared; it has no public CLI. Update both languages and their confirmation record when editing a README. Changes to files tracked by the [migration ledger](../migration/files.json) also require reviewed hashes and patches; [adaptation records](../migration/changes.md) explain the requirement, reason, and verification.
 +

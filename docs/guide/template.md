@@ -21,7 +21,7 @@ Help a user complete a task from stated prerequisites to an observable result.
 
 ## Template status
 
-Read the [SCHEMA](SCHEMA.md) for filling and review decisions. Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
+Read the [SCHEMA](SCHEMA.md) for filling and review decisions. Template — replace the instructions with verified project facts before publishing. A green format check does not establish that this document is complete.
 
 <a id="section-2"></a>
 
@@ -33,7 +33,7 @@ Name the reader, task, starting knowledge, environment and required inputs. Esta
 
 ## Steps and result
 
-Fill in numbered commands with their working directories, inputs and expected outputs. Run them from the stated initial environment. Introduce advanced concepts only when the task needs them; link substantial reference details.
+Fill in numbered commands or interaction steps through the host’s actual entry, with working directories, inputs and expected outputs. Run them from the stated initial environment. Introduce advanced concepts only when the task needs them; link substantial reference details.
 
 <a id="section-4"></a>
 

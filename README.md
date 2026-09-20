@@ -56,12 +56,12 @@ Each command has a distinct responsibility. A local file or a green check does n
 
 | Command | Scope |
 |---|---|
-| `pnpm run test:docs` | Links, paragraph formatting, configured budgets, applicable skill invocation metadata, bilingual pairing, migration provenance, and Notes classification, format, and archives |
+| `pnpm run test:docs` | Links, paragraph formatting, configured budgets, applicable skill invocation metadata, bilingual pairing, migration provenance, capability declarations, and Notes classification, format, and archives |
 | `pnpm run lint` | Type-check all migrated and added TypeScript tools without a DSH product build |
 | `pnpm run test:tools` | Preserved upstream parser, discovery, link, metadata, and pairing tests |
 | `pnpm run test:acceptance` | Isolated Git-repository workflow and negative cases; results under `.artifacts/acceptance.json` |
 
-Markdown link and paragraph checks cover root entries, `docs/**/*.md`, `scripts/**/*.md`, `.agents/skills/**/*.md`, active `.agents/notes/**/*.md`, and `migration/*.md`, `migration/designs/**/*.md`, `migration/records/**/*.md`, and `migration/scripts/**/*.md`. Pairing covers ordinary documentation and READMEs; [the manifest](scripts/i18n/translation-pairing.manifest.json) names exact exceptions, including the accepted Chinese design records. Budgets cover only configured files. Invocation metadata checks only skills with `agents/openai.yaml`; they do not validate every skill's semantics.
+[Markdown scope](scripts/markdown/markdown-scope.manifest.json) covers root entries, adopted materials, active Notes, and seed migration designs and records. [Bilingual scope](scripts/i18n/translation-pairing.manifest.json) explicitly selects ordinary documentation and READMEs, skips frozen history, and records never-paired exceptions. Both configurations belong to the host; the same tool source supports a single-language project or a selected bilingual subtree. Budgets cover only configured files. Invocation metadata checks only skills with `agents/openai.yaml`; they do not validate every skill's semantics.
 
 Read the [Agent Note rules](.agents/notes/README.md) before changing non-trivial behavior or decisions. `pnpm run test:acceptance:notes` verifies Notes lifecycle and frozen archives in an independent Git repository.
 
@@ -80,6 +80,8 @@ The first three migration batches use DSH commit `c291e7961a515f6d7af9304e7fd1d2
 ## Adopt modules
 
 Follow the [adoption checklist](migration/adoption.md) and [module file inventory](migration/modules.json). The [architecture](docs/architecture.md), [development](docs/development.md), [testing](docs/testing.md), [subsystems](docs/subsystems/README.md), [guides](docs/guide/README.md), [cookbooks](docs/cookbook/README.md) and [postmortems](docs/postmortem/README.md) contain host-facing templates and rules, not seed business facts. Python 3 is required only for seed adoption acceptance. Run `pnpm run test:all` for seed self-validation; see [scripts](scripts/README.md) for its responsibilities.
+
+Ordinary content modules, base-docs and development methods can use unchanged stable materials without i18n; Notes retains its bilingual dependency and archive contract. The host owns capability routing, actual facts and scan configuration. The [adoption checklist](migration/adoption.md) defines the combinations and preservation rules; [first-batch evidence](migration/records/minimal-capabilities/acceptance.md) remains specific to its recorded version.
 
 Websites, TypeScript business-document checkers, DSH product generators and module installers are outside this release. The [final design](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md) and [final acceptance](migration/records/first-release/final-acceptance.md) distinguish requirements from executed evidence.
 

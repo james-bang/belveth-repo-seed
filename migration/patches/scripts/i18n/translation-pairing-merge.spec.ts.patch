@@ -1,6 +1,21 @@
 --- migration/upstream/scripts/translation-pairing-merge.spec.ts.txt
 +++ scripts/i18n/translation-pairing-merge.spec.ts
-@@ -23,11 +23,11 @@
+@@ -3,6 +3,7 @@
+ import { execFileSync, spawnSync } from 'node:child_process'
+ import {
+   chmodSync,
++  cpSync,
+   mkdtempSync,
+   mkdirSync,
+   readFileSync,
+@@ -17,17 +18,18 @@
+ import { gitBlobHash, storeGitBlob } from './translation-pairing-git.ts'
+ import {
+   mergeTranslationPairingRecords as mergeTranslationPairingRecordsWithScope,
++  repositoryTranslationPairSource,
+   resolveTranslationPairingConflicts as resolveTranslationPairingConflictsWithScope,
+ } from './translation-pairing-merge.ts'
+ import {
    renderTranslationPairingRecord,
    translationPairPaths,
  } from './translation-pairing-record.ts'
@@ -14,7 +29,21 @@
  const tsxLoader = import.meta.resolve('tsx/esm')
  const fixtures: string[] = []
  
-@@ -149,7 +149,7 @@
+@@ -85,7 +87,12 @@
+     join(root, 'node_modules'),
+     linkType,
+   )
+-  symlinkSync(join(workspaceRoot, 'scripts'), join(root, 'scripts'), linkType)
++  cpSync(join(workspaceRoot, 'scripts/i18n'), join(root, 'scripts/i18n'), { recursive: true })
++  cpSync(join(workspaceRoot, 'scripts/shared'), join(root, 'scripts/shared'), { recursive: true })
++  write(root, 'package.json', '{"type":"module"}\n')
++  write(root, 'scripts/i18n/translation-pairing.manifest.json', JSON.stringify({
++    include: ['docs/**/*.md'], ignore: [], excluded: [],
++  }))
+ }
+ 
+ function startMergeWithFakeNode(
+@@ -149,7 +156,7 @@
  const otherZh = baseZh.replace('乙基础。', '乙对侧。')
  const mergedSource = currentSource.replace('Beta base.', 'Beta other.')
  const mergedZh = currentZh.replace('乙基础。', '乙对侧。')
@@ -23,7 +52,7 @@
  const generatedBaseZh = '# 模块图\n\n[English](module-graph.md) | 中文\n\n甲基础。\n\n乙基础。\n'
  const generatedCurrentSource = generatedBaseSource.replace('Alpha base.', 'Alpha current.')
  const generatedCurrentZh = generatedBaseZh.replace('甲基础。', '甲当前。')
-@@ -263,12 +263,6 @@
+@@ -263,13 +270,26 @@
  
  // Every case in this suite drives real `git` invocations against a scratch
  // repository, so it is bound by process creation rather than by its assertions.
@@ -34,9 +63,29 @@
 -// the rejected alternatives are in
 -// .agents/notes/archived/testing/2026-08-27-translation-pairing-merge-budget.md.
  describe('translation pairing merge composition', { timeout: 90_000 }, () => {
++  it('merges custom project paths using the same manifest and preserves ignored history', () => {
++    const fixture = createFixture(false)
++    const manifest = { include: ['handbook/**'], ignore: ['handbook/frozen/**'], excluded: [] }
++    write(fixture.root, 'scripts/i18n/translation-pairing.manifest.json', JSON.stringify(manifest))
++    const ancestor = record(fixture.root, 'handbook/guide.md', baseSource, baseZh)
++    const current = record(fixture.root, 'handbook/guide.md', currentSource, currentZh)
++    const other = record(fixture.root, 'handbook/guide.md', otherSource, otherZh)
++    const scope = repositoryTranslationPairSource(fixture.root)
++    const result = mergeTranslationPairingRecordsWithScope(
++      fixture.root, 'handbook/guide.i18n.yaml', ancestor, current, other, scope,
++    )
++    expect(result.sourceContent.toString('utf8')).toBe(mergedSource)
++    expect(result.zhContent.toString('utf8')).toBe(mergedZh)
++    for (const path of ['docs/guide.i18n.yaml', 'handbook/frozen/history.i18n.yaml']) {
++      expect(() => mergeTranslationPairingRecordsWithScope(fixture.root, path, '', '', '', scope))
++        .toThrow('is excluded from the active bilingual documentation corpus')
++    }
++  })
++
    it('rejects a pairing-record path outside the repository', () => {
      const fixture = createFixture(false)
-@@ -356,7 +350,7 @@
+ 
+@@ -356,7 +376,7 @@
      )).toThrow('docs/guide.zh.md:5 clean merge uses "reference.md"; expected "reference.zh.md"')
    })
  
@@ -45,7 +94,7 @@
      const fixture = createFixture(false)
      const ancestor = record(fixture.root, 'docs/module-graph.md', generatedBaseSource, generatedBaseZh)
      const current = record(fixture.root, 'docs/module-graph.md', generatedCurrentSource, generatedCurrentZh)
-@@ -375,6 +369,18 @@
+@@ -375,6 +395,18 @@
      )
      expect(result.zhContent.toString('utf8')).toBe(generatedCurrentZh.replace('乙基础。', '乙对侧。'))
    })
@@ -64,7 +113,7 @@
  
    it('rejects an authored source without an English language switcher', () => {
      const fixture = createFixture(false)
-@@ -490,7 +496,7 @@
+@@ -490,7 +522,7 @@
      git(fixture, [
        'config',
        'merge.dsh-translation-pairing.driver',
@@ -73,7 +122,7 @@
      ])
  
      git(fixture, ['merge', '--no-edit', 'master'])
-@@ -524,7 +530,7 @@
+@@ -524,7 +556,7 @@
      git(fixture, [
        'config',
        'merge.dsh-translation-pairing.driver',
@@ -82,7 +131,7 @@
      ])
  
      const merge = spawnSync('git', ['-C', fixture.root, 'merge', '--no-edit', 'master'], {
-@@ -612,7 +618,7 @@
+@@ -612,7 +644,7 @@
      git(fixture, [
        'config',
        'merge.dsh-translation-pairing.driver',
@@ -91,3 +140,14 @@
      ])
      const hooks = join(fixture.root, 'hooks')
      write(
+@@ -649,8 +681,8 @@
+     })
+ 
+     expect(result.status).toBe(1)
+-    expect(result.stderr).toContain('pnpm run verify-translation-pairing --write <pair>')
+-    expect(result.stderr).toContain('pnpm run resolve-translation-pairing-conflicts')
++    expect(result.stderr).toContain('node --import tsx scripts/i18n/verify-translation-pairing.ts --write <pair>')
++    expect(result.stderr).toContain('node --import tsx scripts/i18n/merge-translation-pairing.ts --resolve')
+   })
+ 
+   it('resolves an already-stopped generated-only conflict from index stages', () => {

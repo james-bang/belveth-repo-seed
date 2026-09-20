@@ -17,7 +17,7 @@
 -- [Preview and validate](#preview-and-validate)
 -- [Keep deployment separate](#keep-deployment-separate)
 -- [Dev Note](#dev-note)
-+Locate the project’s canonical documents, published-page selection, route and navigation definitions, generated outputs, and build configuration. Do not infer them from conventional filenames. Keep generated files disposable; edit their source or generator. Maintain bilingual sibling files according to the [pairing contract](../../../../docs/i18n/README.md), even if published locales use different route trees.
++Locate the project’s canonical documents, published-page selection, route and navigation definitions, generated outputs, and build configuration. Do not infer them from conventional filenames. Keep generated files disposable; edit their source or generator. Apply the project’s selected source-maintenance rules before validating their website projection.
  
 -## Manifest ownership
 +- Editing a published page changes its canonical source; change mapping only when route or navigation changes.
@@ -53,7 +53,7 @@
 -- `sourceAliases`: optional additional repository paths that should resolve to this page when links are projected. It does not create another public route.
 -
 -Use `mirroredPages()` only for a source that intentionally falls back to the same available language in both route trees. Convert that entry to `pairedPages()` when its counterpart is added. The site route trees are independent of the source layout: `foo.zh.md` projects to the root route and `foo.md` projects to the matching `/en/` route.
-+Read current mapping types before filling source, route, label, locale, section, ordering, or alias fields; these are concepts to check, not a required schema. Distinguish source aliases from public redirects and intentional language fallback from a complete bilingual pair.
++Read current mapping types before filling source, route, label, locale, section, ordering, or alias fields; these are concepts to check, not a required schema. Distinguish source aliases from public redirects. Verify intentional locale fallback against the project’s actual publication policy.
  
  ## Preserve link behavior
  
@@ -66,13 +66,13 @@
 -- External URLs, site-absolute URLs, email links, and fragment-only links remain unchanged.
 -- A missing repository-relative target fails projection instead of silently producing a broken link.
 -- Cross-page fragments use the English GitHub heading id as their canonical id. If an authored heading emits a different VitePress id, place an explicit `<a id="..."></a>` immediately before it; add generated aliases in the owning generator.
-+Check anchors in both renderers and both languages. Where a renderer changes a canonical heading id, use the project’s supported explicit anchor or generator alias. Do not rewrite repository sources to site routes merely to satisfy a build.
++Check anchors in the repository and site renderers for every published locale. Where a renderer changes a canonical heading id, use the project’s supported explicit anchor or generator alias. Do not rewrite repository sources to site routes merely to satisfy a build.
  
 -Do not write website-specific routes into canonical Markdown just to satisfy VitePress. Use `sourceAliases` for directory-style repository links that should resolve to a mapped index page.
 +## Preview and validation
  
 -## Preview and validate
-+Run the target project’s registered preview and build checks. Verify navigation, selected public pages, counterpart routes, images, and cross-page fragments in the rendered output. If source changes are watched but mapping changes are not, restart the preview before judging the result. Run documentation checks as well: a source-link pass does not prove projected links work, and a successful build does not prove publication.
++Run the target project’s registered preview and build checks. Verify navigation, selected public pages, configured locale routes, images, and cross-page fragments in the rendered output. If source changes are watched but mapping changes are not, restart the preview before judging the result. Run documentation checks as well: a source-link pass does not prove projected links work, and a successful build does not prove publication.
  
 -Run local preview while editing:
 +Report the canonical files, mapping entries, public routes, actual commands, results, and any missing environment or access. Use the project’s required review and pre-push checks.

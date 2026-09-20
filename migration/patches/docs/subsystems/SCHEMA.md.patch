@@ -25,7 +25,7 @@
 +
 +## Scope and ownership
 +
-+Follow the [document standard](../AGENTS.md), [evidence review](../../.agents/skills/dsh-doc/references/review.md), [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md), and [bilingual rules](../i18n/README.md). This SCHEMA is a writing and review contract for people and LLMs, not a machine-parsed format. The host supplies source, operations, tests and decision records.
++Follow the [document standard](../AGENTS.md), [evidence review](../../.agents/skills/dsh-doc/references/review.md), and [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md). This SCHEMA is a writing and review contract for people and LLMs, not a machine-parsed format. The [project entry](../../AGENTS.md) identifies actual source, operations, tests, decision ownership, language scope and checks. Use source and tests for behavior; report missing rationale instead of inventing a record. Apply translation and pairing only within the declared bilingual scope.
 +
 +Write a reference when callers need to look up a subsystem’s responsibilities, interfaces or constraints. Assign the page to the component that declares the contract, not every component that uses it. Callers link to that owner; keep cross-system composition in architecture and design trade-offs with the host’s decision records.
 +
@@ -65,9 +65,9 @@
 +
 +## Maintenance and completion
 +
-+Update the owning page in the same change as its contract. Assess new interfaces as well as changed ones. Moving or splitting a page also updates navigation, inbound links and both languages. Checking old excerpts against source cannot detect an interface never documented.
++Update the owning page in the same change as its contract. Assess new interfaces as well as changed ones. Moving or splitting a page also updates navigation, inbound links and applicable language versions. Checking old excerpts against source cannot detect an interface never documented.
 +
-+Review whether readers can identify the correct owner and use the interface without guessing guarantees. Verify claims, examples, failure behavior and limits using the host’s applicable checks. Follow the shared pairing and document checks, and record any remaining verification gaps. Passing those checks proves neither completeness nor semantic accuracy.
++Review whether readers can identify the correct owner and use the interface without guessing guarantees. Verify claims, examples, failure behavior and limits using the host’s applicable checks. Follow the project-selected document checks and in-scope pairing checks, and record any remaining verification gaps. Passing those checks proves neither completeness nor semantic accuracy.
 +
 +## Dev Note
 +

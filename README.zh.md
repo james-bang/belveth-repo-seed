@@ -56,12 +56,12 @@ pnpm run test:docs
 
 | 命令 | 范围 |
 |---|---|
-| `pnpm run test:docs` | 链接、段落格式、配置的预算、适用的 skill 调用元数据、双语配对、迁移来源追溯及 Notes 分类、格式和归档 |
+| `pnpm run test:docs` | 链接、段落格式、配置的预算、适用的 skill 调用元数据、双语配对、迁移来源追溯、能力声明及 Notes 分类、格式和归档 |
 | `pnpm run lint` | 对所有迁入及新增 TypeScript 工具进行类型检查，无需 DSH 产品构建 |
 | `pnpm run test:tools` | 保留的上游解析、文件发现、链接、元数据与配对测试 |
 | `pnpm run test:acceptance` | 隔离 Git 仓库中的完整流程与负例；结果写入 `.artifacts/acceptance.json` |
 
-Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`scripts/**/*.md`、`.agents/skills/**/*.md`、活动的 `.agents/notes/**/*.md` 和 `migration/*.md`、`migration/designs/**/*.md`、`migration/records/**/*.md` 和 `migration/scripts/**/*.md`。配对检查覆盖普通文档和 README；[清单](scripts/i18n/translation-pairing.manifest.json)按精确路径列出例外，包括已验收的中文设计记录。预算只检查配置中的文件。调用元数据检查只覆盖具有 `agents/openai.yaml` 的 skills，不能验证所有 skill 的语义。
+[Markdown 范围](scripts/markdown/markdown-scope.manifest.json)覆盖根入口、采用材料、活动 Notes 以及 seed 迁移设计与记录。[双语范围](scripts/i18n/translation-pairing.manifest.json)显式纳入普通文档与 README，跳过冻结历史并登记不配对例外。两份配置均归宿主所有；同一工具源码支持单语项目或仅选定子树双语。预算只覆盖配置的文件。调用元数据检查仅覆盖带 `agents/openai.yaml` 的 skills，不验证全部 skill 的语义。
 
 修改非琐碎行为或决定前阅读 [Agent Note 规则](.agents/notes/README.zh.md)。`pnpm run test:acceptance:notes` 在独立 Git 仓库中验证 Notes 生命周期与冻结归档。
 
@@ -81,7 +81,9 @@ Markdown 链接和段落检查覆盖根入口、`docs/**/*.md`、`scripts/**/*.m
 
 遵循[接入清单](migration/adoption.zh.md)和[模块文件清单](migration/modules.json)。[架构](docs/architecture.zh.md)、[开发](docs/development.zh.md)、[测试](docs/testing.zh.md)、[子系统](docs/subsystems/README.zh.md)、[指南](docs/guide/README.zh.md)、[实践](docs/cookbook/README.zh.md)和[复盘](docs/postmortem/README.zh.md)提供面向宿主的模板与规则，不是 seed 业务事实。Python 3 仅用于 seed 接入验收。运行 `pnpm run test:all` 完成 seed 自检，职责见 [scripts](scripts/README.zh.md)。
 
-首版不包含网站、TypeScript 业务文档检查器、DSH 产品生成器和模块安装器。[最终设计](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md)与[最终验收](migration/records/first-release/final-acceptance.md)分别记录要求和实际证据。
+普通内容模块、base-docs 和开发方法无需 i18n 即可使用原样稳定材料；Notes 保留双语依赖与归档契约。宿主负责能力路由、实际事实及扫描配置。[接入清单](migration/adoption.zh.md)定义组合与保留规则；[首批证据](migration/records/minimal-capabilities/acceptance.md)继续只对应其记录版本。
+
+网站、TypeScript 业务文档检查器、DSH 产品生成器和模块安装器。[最终设计](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md)与[最终验收](migration/records/first-release/final-acceptance.md)分别记录要求和实际证据。
 
 采用的规则与方法可独立理解，目标项目不需要携带上游快照。语言切换使用相对链接。[去耦记录](migration/records/decoupling/decoupling-distillation.md)说明产品特例移除、保留方法及能力变化；[本次验收](migration/records/decoupling/decoupling-acceptance.md)记录实际验证的新建与已有项目接入路径。
 

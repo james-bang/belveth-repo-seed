@@ -1,0 +1,585 @@
+{
+  "complete": true,
+  "baselineRevision": "584248661060a13f5173c8bbf485e3d9634bf3eb",
+  "manifestHash": "992d456b96bb79c9c06181d7a5050af1cfaddc0879b7048bf842c309f584a117",
+  "node": "v24.15.0",
+  "workspace": "/tmp/repo-seed-run-d70786ec48",
+  "results": [
+    {
+      "name": "initialize own Git database",
+      "command": "git init --quiet --initial-branch=main",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "set author",
+      "command": "git config user.name Notes acceptance",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "set email",
+      "command": "git config user.email notes@example.invalid",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "stage seed snapshot",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit seed snapshot",
+      "command": "git commit --quiet -m seed snapshot",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify seed snapshot",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "584248661060a13f5173c8bbf485e3d9634bf3eb\n"
+    },
+    {
+      "name": "clone committed seed without empty directories",
+      "command": "git clone --quiet --no-local /tmp/repo-seed-run-d70786ec48/origin /tmp/repo-seed-run-d70786ec48/clone",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "set clone author",
+      "command": "git config user.name Notes acceptance",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "set clone email",
+      "command": "git config user.email notes@example.invalid",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "fresh clone aggregate",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 131 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 131 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 37 pair(s) checked across all in-scope documentation, all consistent.\nverify-migration: recorded targets, originals, and patches match the migration ledger.\nverify-agent-note-classification: 7 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 7 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx migration/scripts/verify-migration.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n"
+    },
+    {
+      "name": "empty archive append is valid",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-archived-agent-notes: sealed 0 new artifact(s); existing seals unchanged.\n$ tsx scripts/notes/verify-archived-agent-notes.ts --write\n"
+    },
+    {
+      "name": "stage before archive adoption",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit before archive adoption",
+      "command": "git commit --quiet -m before archive adoption",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify before archive adoption",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "a6235cb79c92b2997ad651ee6e67e0be0a34fddd\n"
+    },
+    {
+      "name": "valid baseline without manifest",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n"
+    },
+    {
+      "name": "stage adopt empty archive",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit adopt empty archive",
+      "command": "git commit --quiet -m adopt empty archive",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify adopt empty archive",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "326c89f5fda05883b373fe4fd3bbf962709943c6\n"
+    },
+    {
+      "name": "invalid baseline rejected \"\"",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts\nverify-archived-agent-notes: archive rules violated:\n  archived/manifest.json: cannot read baseline \"\": fatal: Not a valid object name ^{commit}\n"
+    },
+    {
+      "name": "invalid baseline rejected \"0000000000000000000000000000000000000000\"",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts\nverify-archived-agent-notes: archive rules violated:\n  archived/manifest.json: cannot read baseline \"0000000000000000000000000000000000000000\": fatal: Not a valid object name 0000000000000000000000000000000000000000^{commit}\n"
+    },
+    {
+      "name": "invalid baseline rejected \"missing-baseline\"",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts\nverify-archived-agent-notes: archive rules violated:\n  archived/manifest.json: cannot read baseline \"missing-baseline\": fatal: Not a valid object name missing-baseline^{commit}\n"
+    },
+    {
+      "name": "new proposal missing record rejected",
+      "command": "pnpm run verify-translation-pairing .agents/notes/proposed/process/2026-09-15-fixture.md",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/i18n/verify-translation-pairing.ts .agents/notes/proposed/process/2026-09-15-fixture.md\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  .agents/notes/proposed/process/2026-09-15-fixture.md: incomplete pair — missing .agents/notes/proposed/process/2026-09-15-fixture.i18n.yaml (pairs merge whole: both languages plus the .i18n.yaml record)\n"
+    },
+    {
+      "name": "confirm proposal",
+      "command": "pnpm run verify-translation-pairing --write .agents/notes/proposed/process/2026-09-15-fixture.md",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-translation-pairing: recorded .agents/notes/proposed/process/2026-09-15-fixture.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n$ tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/proposed/process/2026-09-15-fixture.md\n"
+    },
+    {
+      "name": "proposal aggregate",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 133 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 133 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 38 pair(s) checked across all in-scope documentation, all consistent.\nverify-migration: recorded targets, originals, and patches match the migration ledger.\nverify-agent-note-classification: 8 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 8 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx migration/scripts/verify-migration.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n"
+    },
+    {
+      "name": "one-sided note drift rejected",
+      "command": "pnpm run verify-translation-pairing .agents/notes/proposed/process/2026-09-15-fixture.md",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/i18n/verify-translation-pairing.ts .agents/notes/proposed/process/2026-09-15-fixture.md\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  .agents/notes/proposed/process/2026-09-15-fixture.md: out of sync — content no longer matches the pair's last confirmed-consistent state in .agents/notes/proposed/process/2026-09-15-fixture.i18n.yaml (bring the other side along, then re-record with --write)\n"
+    },
+    {
+      "name": "recover confirmed note",
+      "command": "pnpm run gen-translation-brief .agents/notes/proposed/process/2026-09-15-fixture.md",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "# Translation update briefing: .agents/notes/proposed/process/2026-09-15-fixture.md\n\nThe English side changed; bring `.agents/notes/proposed/process/2026-09-15-fixture.zh.md` along with the smallest edit that covers the change.\n\n## English diff (last-confirmed → current)\n\n```diff\n@@ -7,5 +7,5 @@ English | [中文](2026-09-15-fixture.zh.md)\n ## Problem\n \n-The isolated fixture needs a repeatable choice.\n+The isolated fixture needs a repeatable choice with review.\n \n ## Proposal\n```\n\n## Changed units (last-confirmed English → current English, with the current Chinese)\n\n### #4 paragraph — counterpart at .agents/notes/proposed/process/2026-09-15-fixture.zh.md:9\n\nLast-confirmed English:\n\n~~~markdown\nThe isolated fixture needs a repeatable choice.\n~~~\n\nCurrent English:\n\n~~~markdown\nThe isolated fixture needs a repeatable choice with review.\n~~~\n\nCurrent Chinese (bring this along):\n\n~~~markdown\n隔离样例需要可重复的选择。\n~~~\n\n## Binding terminology rows matching this change (docs/i18n/terminology.md)\n\n| English | 中文 | 首次出现 | 不要译作 | 备注 |\n|---|---|---|---|---|\n| fixture | fixture | fixture（测试前置数据） | | |\n\nFor any term you introduce that is not listed above, consult the full table before inventing a rendering.\n\n## Rules digest (full rules: docs/i18n/translation-rules.md)\n\n- Edit ONLY what the change requires; preserve the reviewed phrasing of everything unchanged.\n- Nothing added, nothing dropped: the Chinese must state exactly what the new English states.\n- Write natural institutional technical Chinese, not word-by-word gloss; terse stays terse.\n- Code fences byte-identical to the English side, comments included; inline code spans verbatim.\n- Repository-relative document links keep the same semantic target and exact query/fragment; targets in the active bilingual corpus use `.zh.md` for Chinese, a missing in-scope counterpart is an error, and targets outside the corpus keep the authored path. The switcher remains the cross-locale exception.\n- Structure mirrors the counterpart: heading depths and order, list kinds and item counts, table rows and columns.\n- 首次出现 annotations attach to the document-wide first occurrence only; later occurrences use the bare form, and an empty 首次出现 cell means never gloss.\n- Typography: one half-width space between Chinese and Latin or digits; full-width punctuation in Chinese prose; 顿号 for enumerations; second person is 你.\n- One physical line per paragraph; exactly one trailing newline.\n\n## Finish\n\n1. Apply the smallest counterpart edit that covers the change, then verify the changed spans clause by clause against the source.\n2. `node --import tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/proposed/process/2026-09-15-fixture.md`\n3. `node --import tsx scripts/i18n/verify-translation-pairing.ts .agents/notes/proposed/process/2026-09-15-fixture.md`\n\n$ tsx scripts/i18n/gen-translation-brief.ts .agents/notes/proposed/process/2026-09-15-fixture.md\n"
+    },
+    {
+      "name": "status folder mismatch rejected",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-agent-note-format.ts\nverify-agent-note-format: violations found:\n  format: proposed/process/2026-09-15-fixture.md — line 3 must match the proposed status grammar (/^Status: proposed$/)\n"
+    },
+    {
+      "name": "missing alternatives rejected",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-agent-note-format.ts\nverify-agent-note-format: violations found:\n  format: proposed/process/2026-09-15-fixture.md — missing `## Alternatives considered` — see .agents/notes/README.md § The file format\n"
+    },
+    {
+      "name": "old date with complete format accepted",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-agent-note-format: 8 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\n$ tsx scripts/notes/verify-agent-note-format.ts\n"
+    },
+    {
+      "name": "old date does not waive alternatives",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-agent-note-format.ts\nverify-agent-note-format: violations found:\n  format: proposed/process/2020-01-01-fixture.md — missing `## Alternatives considered` — see .agents/notes/README.md § The file format\n"
+    },
+    {
+      "name": "historical marker text does not change valid format",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-agent-note-format: 8 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\n$ tsx scripts/notes/verify-agent-note-format.ts\n"
+    },
+    {
+      "name": "project RFC directories coexist with Notes",
+      "command": "pnpm run verify-agent-note-classification",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-agent-note-classification: 8 Agent Note(s) checked, structure consistent.\n$ tsx scripts/notes/verify-agent-note-classification.ts\n"
+    },
+    {
+      "name": "unknown active class rejected",
+      "command": "pnpm run verify-agent-note-classification",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-agent-note-classification.ts\nverify-agent-note-classification: violations found:\n  structure: proposed/unknown/2026-09-15-bad.md — unknown class folder \"unknown\" (allowed: feature, bug-fix, simplification, architecture, process, testing)\n"
+    },
+    {
+      "name": "active note links scanned",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  .agents/notes/proposed/process/2026-09-15-fixture.md:27  missing.md  (target does not exist)\n"
+    },
+    {
+      "name": "active note paragraphs scanned",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 133 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  .agents/notes/proposed/process/2026-09-15-fixture.md:27  Hard wrapped\n"
+    },
+    {
+      "name": "proposal cannot be archived",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts --write\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.md: line 3 must be `Status: implemented`\n  process/2026-09-15-fixture.md: line 4 must be `Archived: YYYY-MM-DD` with a valid date\n  process/2026-09-15-fixture.md: line 5 must be blank\n  process/2026-09-15-fixture.md: line 6 must be \"English | [中文](2026-09-15-fixture.zh.md)\"\n  process/2026-09-15-fixture.zh.md: line 3 must be `Status: implemented`\n  process/2026-09-15-fixture.zh.md: line 4 must be `Archived: YYYY-MM-DD` with a valid date\n  process/2026-09-15-fixture.zh.md: line 5 must be blank\n  process/2026-09-15-fixture.zh.md: line 6 must be \"[English](2026-09-15-fixture.md) | 中文\"\n"
+    },
+    {
+      "name": "confirm second proposal",
+      "command": "pnpm run verify-translation-pairing --write .agents/notes/proposed/process/2026-09-15-rejected.md",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-translation-pairing: recorded .agents/notes/proposed/process/2026-09-15-rejected.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n$ tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/proposed/process/2026-09-15-rejected.md\n"
+    },
+    {
+      "name": "confirm rejected proposal",
+      "command": "pnpm run verify-translation-pairing --write .agents/notes/rejected/process/2026-09-15-rejected.md",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-translation-pairing: recorded .agents/notes/rejected/process/2026-09-15-rejected.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n$ tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/rejected/process/2026-09-15-rejected.md\n"
+    },
+    {
+      "name": "rejected proposal valid",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-agent-note-format: 9 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\n$ tsx scripts/notes/verify-agent-note-format.ts\n"
+    },
+    {
+      "name": "obsolete rejected triplet removed",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 133 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 133 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 38 pair(s) checked across all in-scope documentation, all consistent.\nverify-migration: recorded targets, originals, and patches match the migration ledger.\nverify-agent-note-classification: 8 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 8 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 1 kind(s).\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx migration/scripts/verify-migration.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n"
+    },
+    {
+      "name": "confirm implemented decision",
+      "command": "pnpm run verify-translation-pairing --write .agents/notes/implemented/process/2026-09-15-fixture.md",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-translation-pairing: recorded .agents/notes/implemented/process/2026-09-15-fixture.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n$ tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/implemented/process/2026-09-15-fixture.md\n"
+    },
+    {
+      "name": "implemented aggregate",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 133 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 133 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 38 pair(s) checked across all in-scope documentation, all consistent.\nverify-migration: recorded targets, originals, and patches match the migration ledger.\nverify-agent-note-classification: 8 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 8 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 1 kind(s).\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx migration/scripts/verify-migration.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n"
+    },
+    {
+      "name": "stage implemented fixture",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit implemented fixture",
+      "command": "git commit --quiet -m implemented fixture",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify implemented fixture",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "deb14bd5c0a86b0f20f46101ddc731cb454e824a\n"
+    },
+    {
+      "name": "unsealed archive rejected",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.i18n.yaml: archived artifact is not sealed in manifest.json\n  process/2026-09-15-fixture.md: archived artifact is not sealed in manifest.json\n  process/2026-09-15-fixture.zh.md: archived artifact is not sealed in manifest.json\n"
+    },
+    {
+      "name": "seal complete triplet",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-archived-agent-notes: sealed 3 new artifact(s); existing seals unchanged.\n$ tsx scripts/notes/verify-archived-agent-notes.ts --write\n"
+    },
+    {
+      "name": "frozen outgoing links and wrap skipped",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 131 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 131 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 37 pair(s) checked across all in-scope documentation, all consistent.\nverify-migration: recorded targets, originals, and patches match the migration ledger.\nverify-agent-note-classification: 7 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 7 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 3 frozen artifact(s) checked across 1 kind(s).\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx migration/scripts/verify-migration.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n"
+    },
+    {
+      "name": "stage sealed fixture",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit sealed fixture",
+      "command": "git commit --quiet -m sealed fixture",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify sealed fixture",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "d623f0beb8dc34e3baa3fbf2ac2ba625e9cb2174\n"
+    },
+    {
+      "name": "active link into archive resolves",
+      "command": "pnpm run verify-md-links",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 131 file(s) checked, all relative cross-links and fragments resolve.\n$ tsx scripts/markdown/verify-md-links.ts\n"
+    },
+    {
+      "name": "invalid inbound archive anchor rejected",
+      "command": "pnpm run verify-md-links",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/markdown/verify-md-links.ts\nverify-md-links: broken relative cross-links found:\n  scripts/notes/README.md:55  ../../.agents/notes/archived/process/2026-09-15-fixture.md#missing-anchor  (no such anchor in target)\n"
+    },
+    {
+      "name": "frozen body edit rejected",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.i18n.yaml: consistency record must contain the current Git blob hashes of both archived sides\n  process/2026-09-15-fixture.md: sealed content hash changed\n"
+    },
+    {
+      "name": "write cannot repair changed seal",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts --write\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.i18n.yaml: consistency record must contain the current Git blob hashes of both archived sides\n  process/2026-09-15-fixture.md: sealed content hash changed\n"
+    },
+    {
+      "name": "frozen deletion rejected",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture: incomplete archived triplet; missing process/2026-09-15-fixture.zh.md\n  process/2026-09-15-fixture.zh.md: sealed artifact is missing\n"
+    },
+    {
+      "name": "frozen move rejected",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.i18n.yaml: sealed artifact is missing\n  process/2026-09-15-fixture.md: sealed artifact is missing\n  process/2026-09-15-fixture.zh.md: sealed artifact is missing\n  testing/2026-09-15-fixture.i18n.yaml: archived artifact is not sealed in manifest.json\n  testing/2026-09-15-fixture.md: archived artifact is not sealed in manifest.json\n  testing/2026-09-15-fixture.zh.md: archived artifact is not sealed in manifest.json\n"
+    },
+    {
+      "name": "nonempty unknown archive class rejected",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts\nverify-archived-agent-notes: archive rules violated:\n  archived/unknown/: unknown Agent Note kind\n"
+    },
+    {
+      "name": "append another archive",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-archived-agent-notes: sealed 3 new artifact(s); existing seals unchanged.\n$ tsx scripts/notes/verify-archived-agent-notes.ts --write\n"
+    },
+    {
+      "name": "read sealed manifest",
+      "command": "git show d623f0beb8dc34e3baa3fbf2ac2ba625e9cb2174:.agents/notes/archived/manifest.json",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "{\n  \"version\": 1,\n  \"files\": {\n    \"process/2026-09-15-fixture.i18n.yaml\": \"sha256:fad35766f4d4928857090f236ec35fa8296ed3e686ad6e5e5bdb2a6e81fedb67\",\n    \"process/2026-09-15-fixture.md\": \"sha256:6e8309b014be4d32eacb5f013166601d5305f0bded44616e633e968cb66c0cad\",\n    \"process/2026-09-15-fixture.zh.md\": \"sha256:f60526abc6a8b97cf061bf65e0737b33dd27a26baced21a4f043a8d5c4756967\"\n  }\n}\n"
+    },
+    {
+      "name": "valid second seal",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-archived-agent-notes: 6 frozen artifact(s) checked across 2 kind(s).\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n"
+    },
+    {
+      "name": "body plus manifest forgery rejected locally",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.i18n.yaml: sealed manifest hash changed\n  process/2026-09-15-fixture.md: sealed manifest hash changed\n"
+    },
+    {
+      "name": "write rejects forged manifest",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts --write\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.i18n.yaml: sealed manifest hash changed\n  process/2026-09-15-fixture.md: sealed manifest hash changed\n"
+    },
+    {
+      "name": "stage forged fixture for CI simulation",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit forged fixture for CI simulation",
+      "command": "git commit --quiet -m forged fixture for CI simulation",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify forged fixture for CI simulation",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "f11119f65c87c5fa1fc71677f94b9235b4ad7742\n"
+    },
+    {
+      "name": "PR base catches committed forgery",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.i18n.yaml: sealed manifest hash changed\n  process/2026-09-15-fixture.md: sealed manifest hash changed\n"
+    },
+    {
+      "name": "stage second push commit",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit second push commit",
+      "command": "git commit --quiet -m second push commit",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify second push commit",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "c72f1ec7fc020c35c3d4a5685c983e4dc1a3720e\n"
+    },
+    {
+      "name": "push-before catches multi-commit forgery",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ tsx scripts/notes/verify-archived-agent-notes.ts\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.i18n.yaml: sealed manifest hash changed\n  process/2026-09-15-fixture.md: sealed manifest hash changed\n"
+    },
+    {
+      "name": "restored aggregate against trusted baseline",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-d70786ec48/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 131 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 131 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 37 pair(s) checked across all in-scope documentation, all consistent.\nverify-migration: recorded targets, originals, and patches match the migration ledger.\nverify-agent-note-classification: 7 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 7 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 6 frozen artifact(s) checked across 2 kind(s).\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ tsx scripts/markdown/verify-md-links.ts\n$ tsx scripts/markdown/verify-md-wrap.ts\n$ tsx scripts/markdown/verify-doc-budgets.ts\n$ tsx scripts/skills/verify-skill-invocation-metadata.ts\n$ tsx scripts/i18n/verify-translation-pairing.ts\n$ tsx migration/scripts/verify-migration.ts\n$ tsx scripts/notes/verify-agent-note-classification.ts\n$ tsx scripts/notes/verify-agent-note-format.ts\n$ tsx scripts/notes/verify-archived-agent-notes.ts\n$ tsx scripts/i18n/verify-translation-prompt.ts\n"
+    }
+  ]
+}

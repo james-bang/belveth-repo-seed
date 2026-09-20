@@ -1,9 +1,9 @@
 --- migration/upstream/docs/user/guide/index.md.txt
 +++ docs/guide/README.md
-@@ -1,30 +1,41 @@
+@@ -1,30 +1,45 @@
 -# Use the Web UI
 +---
-+description: "Complete a user or extension task, or look up configuration and behavior."
++description: "Write and review task tutorials and behavior references with verified prerequisites, operations and results."
 +---
  
 -English | [中文](index.zh.md)
@@ -16,13 +16,13 @@
 +## Summary
  
 -Open **Settings → Models**, enter a [DeepSeek API key](https://platform.deepseek.com/), and save it. The model route becomes usable immediately without restarting the server.
-+Complete a user or extension task, or look up configuration and behavior.
++Write and review task tutorials and behavior references with verified prerequisites, operations and results.
  
 -The [model configuration guide](./providers.md) covers other providers and custom OpenAI-compatible endpoints.
 +## Table of Contents
  
 -## Choose a workspace
-+- [Contents](#section-1)
++- [Module materials](#section-1)
 +- [For authors](#section-2)
 +- [Shared dependencies](#section-3)
  
@@ -30,23 +30,25 @@
 +<a id="section-1"></a>
  
 -## Run a task
-+## Contents
++## Module materials
  
 -Start a session and send:
-+Choose the [tutorial template](template.md) for a task or the [reference template](reference-template.md) for a lookup. Add published guides to this navigation by reader purpose.
++The [SCHEMA](SCHEMA.md) defines this module’s writing and review requirements. Choose the [tutorial template](template.md) for a task or the [reference template](reference-template.md) for a lookup.
  
 -> Summarize this repository and identify its main packages.
++The host’s root README owns navigation to its published guides. The host’s rule entry identifies the source, operations, tests and documentation checks that guide authors use.
  
 -The agent can read and edit workspace files, run commands, delegate work, and maintain a plan. The Web UI asks before operations that require approval under the active permission policy.
-+<a id="section-2"></a>
  
 -## Continue
-+## For authors
++<a id="section-2"></a>
  
 -- [Configure models](./providers.md)
 -- [Use the Python SDK](./python-sdk.md)
 -- [Use other CLI modes](../../../apps/cli/README.md)
 -- [Develop a plugin](../develop/basic/index.md)
++## For authors
++
 +Before creating, updating or reviewing a page, read the module [SCHEMA](SCHEMA.md). It owns placement, required information, conditional requirements, maintenance and completion criteria. Templates provide starting structure.
 +
 +
@@ -54,7 +56,9 @@
 +
 +## Shared dependencies
 +
-+Adopt shared documentation and i18n together. Follow the [document standard](../AGENTS.md) and [pairing rules](../i18n/README.md); Notes applies only when selected. These materials require host facts, not imported product history.
++Follow the [document standard](../AGENTS.md), [documentation method](../../.agents/skills/dsh-doc/SKILL.md), [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md), and [prose cleanup method](../../.agents/skills/dsh-trim-cot-leakage/SKILL.md). These shared methods support placement, evidence review, expression and cleanup. Use verified host facts; do not import another product’s history.
++
++These module materials are maintained as English/Chinese pairs. The host declares the language scope of its own guides.
 +
 +## Dev Note
 +

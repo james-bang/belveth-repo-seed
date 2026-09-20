@@ -7,9 +7,9 @@ description: Use before pushing, force-pushing, marking ready for review, or cla
 
 ## Project context
 
-Read the current project's `AGENTS.md`, [development](../../../docs/development.md), [testing](../../../docs/testing.md), and affected source or configuration. Resolve actual commands, default branch, installed hooks, coverage thresholds, and architecture from those owners. An unfilled template is missing evidence; report the gap instead of inventing a project fact.
+Read the [project entry](../../../AGENTS.md), affected-directory instructions, and affected source or configuration. Follow the entry’s links to actual architecture, contributor setup, test commands and decision owners; no fixed fact-template paths are required. Resolve actual commands, default branch, installed hooks, coverage thresholds, and architecture from those owners. An unfilled template is missing evidence; report the gap instead of inventing a project fact.
 
-When the project adopts Notes, read its existing `.agents/notes/README.md` and lifecycle entry before creating or changing records. Otherwise use the project's existing decision owner and its format; do not create Notes, read an absent Notes entry, or invoke Notes checks implicitly. If no decision owner exists, report that missing ownership with the proposal. Documentation checks and business checks provide separate evidence.
+Resolve applicable documentation maintenance, language scope, decision format and lifecycle from the project entry. Read and execute only the rules and checks selected there. Do not create a new decision system or require an unselected capability. Report missing architecture facts, check commands or decision ownership explicitly before relying on them. Preserve rationale, alternatives, compatibility obligations and verification gaps in the existing decision owner. Documentation checks and business checks provide separate evidence.
 
 Run relevant local evidence before an authorized push. If the project's adopted stack tool combines rewrite and publication so validation cannot occur between them, use the post-sync exception below and block merging until checks pass. Inspect installed hooks and CI before assigning them any coverage; CI owns only the matrix its actual workflows execute.
 
@@ -39,7 +39,7 @@ Use project rules for the required baseline. Every behavior change needs the nar
 
 - **Component or script behavior:** run the owning tests; add consumers' tests when a shared contract changes.
 - **Types, mocks, or generated declarations:** when the project uses static types, run its configured type checks. An unbuilt or permissive mock fallback is not strict evidence. Refresh missing or stale generated declarations before diagnosing remaining errors; keep test-only accommodations out of production types and global settings.
-- **Documentation, decision records, catalogs, or doc-linked comments:** run the installed documentation checks and any required lint. Validate Notes only when adopted.
+- **Documentation, decision records, catalogs, or doc-linked comments:** run the installed documentation checks and any required lint. Validate decision records through the project-selected lifecycle checks.
 - **User-, model-, editor-, CLI-, or terminal-visible output:** run the owning snapshot or real runnable example. Review expected-output changes as behavior changes.
 - **Persisted-data replay:** distinguish replay input and expected durable output from ordinary UI or unit expectations; use the project's respective harness and format/version selection rules. Do not relabel a unit snapshot as a persistence round trip.
 - **Configuration and runtime composition:** test a shipped configuration through its real entry. Component fixtures do not establish that a complete application composition loads; examples must match their documented user task.

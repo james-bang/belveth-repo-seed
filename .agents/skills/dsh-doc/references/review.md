@@ -46,21 +46,11 @@ Do not restate JSDoc or generated catalogs. Link the owner and explain only the 
 
 ## Reference example
 
-Consider a hypothetical audit-log library; this example is a writing model, not a shipped capability. Its Summary says readers can append and inspect audit records and names its persistence boundary. The use section explains when to choose it, the smallest verified caller example, storage location, flush behavior, and recovery from a write failure. A separate developer fold explains buffer ownership and lifecycle, linking implementation for exact detail instead of copying every function. Limitations stay visible to callers; adjacent references and a non-authoritative Dev Note follow the owning format. A bilingual version preserves the same conditions and code. Before using any of those claims for a real library, execute its real entry and failure paths.
+Consider a hypothetical audit-log library; this example is a writing model, not a shipped capability. Its Summary says readers can append and inspect audit records and names its persistence boundary. The use section explains when to choose it, the smallest verified caller example, storage location, flush behavior, and recovery from a write failure. A separate developer fold explains buffer ownership and lifecycle, linking implementation for exact detail instead of copying every function. Limitations stay visible to callers; adjacent references and a non-authoritative Dev Note follow the owning format. Before using any of those claims for a real library, execute its real entry and failure paths.
 
 ## Verification
 
-Run the smallest focused checks while iterating, then the standing documentation checks:
-
-```sh
-pnpm run verify-md-links
-pnpm run verify-translation-pairing --write <pair>
-pnpm run test:docs
-pnpm run lint
-git diff --check
-```
-
-Also run the repository's skill-invocation metadata check for skill changes and compare English/Chinese physical line counts for a line-aligned pair. Re-read the final diff once for factual completeness and once for brevity, navigation, and ownership.
+Read the project entry for the actual commands and required check owners. Run the smallest focused checks while iterating, then the configured documentation aggregate and `git diff --check`. Tool changes also run the project’s required type/lint and tool tests; skill changes run its applicable invocation-metadata check. Report unavailable required commands or environments as verification gaps. Re-read the final diff once for factual completeness and once for brevity, navigation, and ownership.
 
 ## Dev Note
 

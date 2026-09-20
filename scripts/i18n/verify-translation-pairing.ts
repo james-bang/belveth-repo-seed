@@ -1,7 +1,7 @@
 /**
  * Enforce complete English/Chinese pairs, matching structure, and recorded git
- * blob hashes for every in-scope document. The manifest contains only explicit
- * exclusions, which may have neither a counterpart nor a sidecar.
+ * blob hashes for every document in the configured project scope. Ignored paths
+ * may retain pair artifacts; pairing-format exemptions may have neither a counterpart nor a sidecar.
  * `--list` reports state; `--write <pairs...>` records the named confirmed
  * pairs (`--write --all` records every complete pair); `--cached <pairs...>`
  * checks exact index bytes for hooks. A check or write named with pair paths
@@ -10,8 +10,8 @@
  * See `docs/i18n/README.md` for the owning contract.
  */
 
-import { existsSync, globSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import { basename, join, resolve, sep } from 'node:path'
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { basename, join, resolve } from 'node:path'
 import {
   gitBlobHash,
   gitIndexPaths,
@@ -31,7 +31,7 @@ import {
   partitionGeneratedRegions,
   isTranslationPairingManifestExcluded,
   isTranslationScopeFile,
-  TRANSLATION_SCOPE_GLOB_EXCLUDES,
+  translationScopeFiles,
   translationPairSourcePredicate,
   translationStructureDiff,
   translationStructureSignature,
@@ -74,14 +74,6 @@ function repositoryFileExists(file: string): boolean {
   return indexMode ? indexFiles?.has(file) === true : readRepositoryFile(file) !== undefined
 }
 
-/** Discover source Markdown and pairing sidecars before applying the corpus predicate. */
-const SCOPE_PATTERNS = [
-  '**/*.md',
-  '**/*.i18n.yaml',
-  '.agents/notes/**/*.md',
-  '.agents/notes/**/*.i18n.yaml',
-]
-
 const manifestContent = readRepositoryFile('scripts/i18n/translation-pairing.manifest.json')
 if (manifestContent === undefined) {
   throw new Error('scripts/i18n/translation-pairing.manifest.json is missing from the selected content plane')
@@ -115,19 +107,14 @@ if (request.scope === 'pairs') {
     if (!indexMode && !repositoryFileExists(anchor)) files.add(anchor)
   }
 } else {
-  for (const pattern of SCOPE_PATTERNS) {
-    for (const match of globSync(pattern, { cwd: root, exclude: TRANSLATION_SCOPE_GLOB_EXCLUDES })) {
-      const normalized = match.split(sep).join('/')
-      if (isTranslationScopeFile(normalized)) files.add(normalized)
-    }
-  }
+  for (const file of translationScopeFiles(root, manifest)) files.add(file)
 }
 const translations = [...files].filter(f => f.endsWith('.zh.md')).sort()
 const metas = [...files].filter(f => f.endsWith('.i18n.yaml')).sort()
 const sources = [...files].filter(f => f.endsWith('.md') && !f.endsWith('.zh.md')).sort()
 
 if (request.scope === 'pairs') {
-  const rejected = request.anchors.filter(anchor => !isTranslationScopeFile(anchor) || isExcluded(anchor))
+  const rejected = request.anchors.filter(anchor => !isTranslationScopeFile(anchor, manifest) || isExcluded(anchor))
   const absent = request.anchors.filter((anchor) => {
     const { source, zh, meta } = translationPairPaths(anchor)
     return ![source, zh, meta].some(repositoryFileExists)

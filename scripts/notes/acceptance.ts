@@ -54,8 +54,25 @@ let complete = false
 let baselineRevision = ''
 try {
   mkdirSync(root)
-  for (const name of ['scripts', 'docs', '.agents', '.github', 'migration', 'node_modules']) cpSync(join(seed, name), join(root, name), { recursive: true })
-  for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vitest.config.ts', '.gitignore']) cpSync(join(seed, name), join(root, name))
+  for (const name of ['scripts/markdown', 'scripts/shared', 'scripts/i18n', 'scripts/skills', 'scripts/notes', 'docs/i18n', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-translate-docs', '.agents/skills/dsh-archive-agent-notes', 'node_modules']) {
+    mkdirSync(dirname(join(root, name)), { recursive: true })
+    cpSync(join(seed, name), join(root, name), { recursive: true })
+  }
+  for (const name of ['docs/AGENTS.md', '.agents/notes/AGENTS.md', '.agents/notes/README.md', '.agents/notes/README.zh.md', '.agents/notes/README.i18n.yaml', '.agents/notes/implemented/AGENTS.md', '.agents/notes/archived/AGENTS.md', 'LICENSE', 'NOTICE', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vitest.config.ts']) {
+    mkdirSync(dirname(join(root, name)), { recursive: true })
+    cpSync(join(seed, name), join(root, name))
+  }
+  write('AGENTS.md', '# Notes fixture rules\n\nUse [documentation rules](docs/AGENTS.md), [Notes](.agents/notes/README.md) and [i18n](docs/i18n/README.md). Run the documentation aggregate and tool checks from [package.json](package.json).\n')
+  write('README.md', '# Notes fixture\n\nUse [project rules](AGENTS.md). This is isolated lifecycle evidence.\n')
+  write('.gitignore', 'node_modules/\n.artifacts/\n')
+  write(archiveManifest, '{"version":1,"files":{}}\n')
+  write('scripts/markdown/markdown-scope.manifest.json', JSON.stringify({ include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'] }) + '\n')
+  write('scripts/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'], excluded: ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] }) + '\n')
+  const toolPackage = JSON.parse(readFileSync(join(seed, 'package.json'), 'utf8'))
+  const checks = ['verify-md-links', 'verify-md-wrap', 'verify-doc-budgets', 'verify-skill-invocation-metadata', 'verify-translation-pairing', 'verify-translation-prompt', 'verify-agent-note-classification', 'verify-agent-note-format', 'verify-archived-agent-notes']
+  toolPackage.scripts = Object.fromEntries([...checks, 'gen-translation-brief'].map(name => [name, toolPackage.scripts[name]]))
+  toolPackage.scripts['test:docs'] = checks.map(name => `pnpm run ${name}`).join(' && ')
+  write('package.json', JSON.stringify(toolPackage, null, 2) + '\n')
   run('initialize own Git database', 'git', ['init', '--quiet', '--initial-branch=main'])
   run('set author', 'git', ['config', 'user.name', 'Notes acceptance'])
   run('set email', 'git', ['config', 'user.email', 'notes@example.invalid'])
@@ -217,7 +234,7 @@ try {
   complete = true
 } finally {
   mkdirSync(join(seed, '.artifacts'), { recursive: true })
-  writeFileSync(join(seed, '.artifacts/notes-acceptance.json'), JSON.stringify({ complete, baselineRevision, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'migration/files.json'))).digest('hex'), node: process.version, workspace, results }, null, 2) + '\n')
+  writeFileSync(join(seed, '.artifacts/notes-acceptance.json'), JSON.stringify({ complete, baselineRevision, toolHash: createHash('sha256').update(readFileSync(import.meta.filename)).digest('hex'), node: process.version, workspace, results }, null, 2) + '\n')
   if (complete) rmSync(workspace, { recursive: true })
   else console.error(`Failed Notes fixture retained: ${workspace}`)
 }

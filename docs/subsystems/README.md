@@ -20,7 +20,7 @@ Look up subsystem responsibilities, interfaces and limits.
 
 ## Contents
 
-Use the [template](template.md) to start a page; replace prompts with verified host facts. Add published pages to this module’s navigation with a short description of their purpose.
+Use the [template](template.md) to start a page; replace prompts with verified host facts. The host’s root README owns navigation to published pages; keep these module materials unchanged when adding project content.
 
 
 <a id="section-2"></a>
@@ -34,7 +34,9 @@ Before creating, updating or reviewing a page, read the module [SCHEMA](SCHEMA.m
 
 ## Shared dependencies
 
-Adopt shared documentation and i18n together. Follow the [document standard](../AGENTS.md) and [pairing rules](../i18n/README.md); Notes applies only when selected. These materials require host facts, not imported product history.
+Follow the [document standard](../AGENTS.md), [documentation method](../../.agents/skills/dsh-doc/SKILL.md), and [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md). The [project entry](../../AGENTS.md) binds actual source, tests, decision owners and checks. These materials require verified host facts, not imported product history.
+
+The supplied reference materials retain their English/Chinese pairs. The host declares the language scope of project content; single-language content requires neither translations nor pairing records. Apply bilingual maintenance only where the project selects it.
 
 ## Dev Note
 

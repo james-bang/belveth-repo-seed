@@ -6,9 +6,9 @@ This is an optional writing skeleton, not a machine-checked package kind. Use th
 
 ## Suggested page
 
-### Title and language links
+### Title
 
-Name the actual subject. A bilingual README uses `English | [中文](README.zh.md)` and `[English](README.md) | 中文` in its counterpart immediately below H1.
+Name the actual subject. Follow the project-selected format for any additional title metadata or navigation.
 
 ### Summary and contents
 
@@ -28,4 +28,4 @@ Keep active hypotheses or rough alternatives explicitly non-authoritative. Promo
 
 ## Verification
 
-Execute each claimed operation against the current checkout; record unavailable prerequisites and the verification owner rather than assert an unobserved outcome. Run applicable behavior and documentation checks. Update both languages and re-record with `pnpm run verify-translation-pairing --write <pair>` only after semantic review. Templates do not prove the target project’s behavior.
+Execute each claimed operation against the current checkout; record unavailable prerequisites and the verification owner rather than assert an unobserved outcome. Resolve applicable behavior and documentation checks from the project entry, run them, and review the complete text against its factual owners. Templates do not prove the target project’s behavior.

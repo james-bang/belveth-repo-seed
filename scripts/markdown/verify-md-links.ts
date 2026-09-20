@@ -11,24 +11,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import type { Nodes } from 'mdast'
 import { markdownHeadingLines, parseMarkdown, visitMarkdown } from '../shared/markdown.ts'
-import { isArchivedAgentNotePath, uniqueRepoFiles } from '../shared/repo-files.ts'
+import { markdownFiles } from './markdown-scope.ts'
 
 const root = resolve(import.meta.dirname, '../..')
-
-/** Repo-authored Markdown checked for relative links. */
-const PATTERNS = [
-  'README.md',
-  'README.zh.md',
-  'AGENTS.md',
-  'docs/**/*.md',
-  'scripts/**/*.md',
-  '.agents/skills/**/*.md',
-  '.agents/notes/**/*.md',
-  'migration/*.md',
-  'migration/designs/**/*.md',
-  'migration/records/**/*.md',
-  'migration/scripts/**/*.md',
-]
 
 /** A broken relative link: a missing target path or a missing anchor on it. */
 interface Violation {
@@ -195,8 +180,8 @@ export function findViolations(
 }
 
 if (process.argv[1] && import.meta.filename === resolve(process.argv[1])) {
-  // Archived notes remain valid link targets, but their historical outbound links are frozen.
-  const files = uniqueRepoFiles(root, PATTERNS, isArchivedAgentNotePath)
+  // Scan exclusions do not disable validation of inbound link targets.
+  const files = markdownFiles(root)
   const anchorsOf = anchorCache()
   const all = files.flatMap(file => findViolations(file.abs, anchorsOf))
   const checked = files.length

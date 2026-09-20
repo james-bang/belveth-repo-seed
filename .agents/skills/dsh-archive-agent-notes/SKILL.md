@@ -65,6 +65,6 @@ After the triplet is sealed, never edit, move, translate, reformat, or delete it
 
 ## Validate and report
 
-Run the archive verifier's focused test, `pnpm run verify-archived-agent-notes`, `pnpm run test:docs`, `pnpm run lint`, and `git diff --check`; use `pnpm run test:tools` for tool evidence. In seed, `pnpm run test:acceptance:notes` supplies lifecycle evidence; adopting hosts use their documented lifecycle validation instead; use [dsh-pre-push-checks](../dsh-pre-push-checks/SKILL.md) to select host checks.
+Run the archive verifier’s focused tests and `pnpm run verify-archived-agent-notes`, plus the documentation aggregate, type checks and tool tests bound by the [project entry](../../../AGENTS.md). Check `git diff --check` and run the [Notes lifecycle workflow](../../../scripts/notes/README.md#validation) when lifecycle or archive behavior changes. Confirm the selected commands cover the actual diff; a missing command or unrun check is a verification gap. No separate development-method skill is required.
 
 Report active implemented notes kept, implemented notes archived, rejected notes kept/deleted, proposed notes rejected if any, and every genuinely borderline case with its word count and chosen outcome. Do not claim archived outbound links are valid: the archive verifier intentionally never checks them.

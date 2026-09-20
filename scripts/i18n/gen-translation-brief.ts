@@ -1,6 +1,6 @@
 /**
  * Print the minimal-update briefing for out-of-sync translation pairs:
- * `pnpm run gen-translation-brief [--apply] [pair paths...]`. With no
+ * `node --import tsx scripts/i18n/gen-translation-brief.ts [--apply] [pair paths...]`. With no
  * arguments it discovers every out-of-sync pair; with arguments (any file
  * of a pair) it briefs exactly those pairs and fails loud on in-sync,
  * incomplete, or out-of-scope requests. Each briefing maps the change at
@@ -12,16 +12,16 @@
  */
 
 import { spawnSync } from 'node:child_process'
-import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { basename, join, resolve, sep } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import {
   isTranslationPairingManifestExcluded,
   isTranslationScopeFile,
   pairAnchorOfArgument,
   parseTranslationMarkdown,
   parseTranslationPairingManifest,
-  TRANSLATION_SCOPE_GLOB_EXCLUDES,
+  translationScopeFiles,
   translationPairSourcePredicate,
   translationStructureDiff,
   translationStructureSignature,
@@ -105,7 +105,7 @@ interface PairState {
 function loadPair(anchor: string): PairState | string {
   const zh = anchor.replace(/\.md$/, '.zh.md')
   const meta = anchor.replace(/\.md$/, '.i18n.yaml')
-  if (!isTranslationScopeFile(anchor) || isExcluded(anchor)) {
+  if (!isTranslationScopeFile(anchor, manifest) || isExcluded(anchor)) {
     return `${anchor}: not an in-scope documentation pair (docs/i18n/README.md)`
   }
   const missing = [anchor, zh, meta].filter(file => !existsSync(join(root, file)))
@@ -281,9 +281,8 @@ if (requested.length > 0) {
   anchors = [...new Set(requested)].sort()
 } else {
   const discovered = new Set<string>()
-  for (const match of globSync('**/*.i18n.yaml', { cwd: root, exclude: TRANSLATION_SCOPE_GLOB_EXCLUDES })) {
-    const normalized = match.split(sep).join('/')
-    if (isTranslationScopeFile(normalized)) discovered.add(normalized.replace(/\.i18n\.yaml$/, '.md'))
+  for (const file of translationScopeFiles(root, manifest)) {
+    if (file.endsWith('.i18n.yaml')) discovered.add(pairAnchorOfArgument(file))
   }
   anchors = [...discovered].sort()
 }

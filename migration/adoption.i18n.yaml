@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   pnpm run verify-translation-pairing --write migration/adoption.md
-adoption.md: 029b42bd77ab7548d3daf9f647db68d84bbca7bd
-adoption.zh.md: 43134a29723aba739558532b559929043345baaa
+#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write migration/adoption.md
+adoption.md: 124a0c94435c32ae3d574fcaf4bdb721e56cd9b9
+adoption.zh.md: 0ca04e38faaeaccb5fe9a11d3d06621e203678e7

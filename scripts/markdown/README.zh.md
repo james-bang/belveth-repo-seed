@@ -22,12 +22,12 @@ description: "检查相对链接、段落格式和文档预算，不改写源文
 从仓库根目录运行：
 
 ```sh
-pnpm run verify-md-links
-pnpm run verify-md-wrap
-pnpm run verify-doc-budgets
+node --import tsx scripts/markdown/verify-md-links.ts
+node --import tsx scripts/markdown/verify-md-wrap.ts
+node --import tsx scripts/markdown/verify-doc-budgets.ts
 ```
 
-链接和段落检查扫描根 README 与 AGENTS.md、docs/**/*.md、scripts/**/*.md、.agents/skills/**/*.md 、活动 .agents/notes/**/*.md、migration/*.md、migration/designs/**/*.md、migration/records/**/*.md 和 migration/scripts/**/*.md。链接检查要求本地目标和 Markdown 锚点存在，不请求外部网址。段落检查拒绝跨物理行的正文段落，保留表格、代码围栏等 Markdown 结构。
+链接和段落检查共用 [markdown-scope.manifest.json](markdown-scope.manifest.json)。宿主在 `include` 中声明仓库相对 glob，在 `ignore` 中声明扫描排除；两个数组均必填，`include` 必须非空。被排除的文档仍是有效的入站链接目标，锚点也继续检查。配置应覆盖全部采用材料和宿主正文；历史保护由所属能力负责。宿主在项目入口登记命令别名和聚合检查。链接检查要求本地目标和 Markdown 锚点存在，不请求外部网址。段落检查拒绝跨物理行的正文段落，保留表格、代码围栏等 Markdown 结构。
 
 预算检查只读取 [doc-budgets.manifest.json](doc-budgets.manifest.json)，不覆盖全部文档。文件缺失、预算值无效或超出预算都会失败。三个命令均报告违规，失败时返回非零状态。修正报告指出的源文件或权威配置后，重新检查。
 
@@ -37,7 +37,7 @@ pnpm run verify-doc-budgets
 
 [verify-md-links.ts](verify-md-links.ts)解析链接目标与锚点；[verify-md-wrap.ts](verify-md-wrap.ts)定位多行正文段落；[verify-doc-budgets.ts](verify-doc-budgets.ts)按空白分隔统计词数。链接和段落检查使用[公共辅助能力](../shared/README.zh.md)解析文档和发现文件。
 
-[链接测试](verify-md-links.spec.ts)通过工具测试套件验证目标与锚点语义。[验收流程](../../migration/scripts/README.zh.md)验证公开聚合命令会拒绝断链、硬换行和预算超限。修改格式规则或预算时遵循[文档规范](../../docs/AGENTS.md)。
+[链接测试](verify-md-links.spec.ts)验证目标与锚点语义；[范围测试](markdown-scope.spec.ts)覆盖宿主路径、无效配置和指向排除历史的入站链接。修改这些工具后，运行宿主定义的工具测试和文档聚合检查。修改格式规则或预算时遵循[文档规范](../../docs/AGENTS.md)。
 
 <a id="dev-note"></a>
 

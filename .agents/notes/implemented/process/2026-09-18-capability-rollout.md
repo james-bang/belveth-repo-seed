@@ -1,0 +1,35 @@
+# Agent Note: Stable capability rollout and host-owned facts
+
+Status: implemented
+
+English | [中文](2026-09-18-capability-rollout.zh.md)
+
+## Problem
+
+Optional content and development methods cannot be independently adopted while their rules require bilingual tools or fixed fact-template paths. Rewriting module prose during adoption hides those dependencies, and copying a seed archive manifest can replace host-owned historical seals.
+
+## Decision
+
+Ordinary content modules, base-docs and development methods depend only on the public foundation. Notes retains its required i18n dependency and frozen bilingual triplet contract. The [module inventory](../../../../migration/modules.json) declares ownership and required dependencies; [capability verification](../../../../migration/scripts/verify-capabilities.ts) checks its mechanical relations separately from source provenance and semantic review.
+
+Stable module rules, skills, templates, tools and companion materials are copied unchanged. Host AGENTS binds actual architecture, contributor instructions, checks, decision ownership and selected maintenance rules. Root navigation and the two scope manifests belong to the host. Fact templates remain distinct from individually identified generated pages; existing facts and history are not overwritten.
+
+Notes history and its archive manifest belong to the host. New projects start empty; existing projects retain their bytes and seals. Only the archive workflow appends seals. The Notes-owned isolated workflow uses its own required toolchain, so it runs after adoption without migration material or development methods. Historical ignore keeps inbound links and frozen verification; it does not create a monolingual Notes mode.
+
+## Alternatives considered
+
+**Keep per-host prose adapters:** obscures missing obligations and creates divergent upgrade material. Byte comparisons instead require defects to be fixed at their module owner.
+
+**Require base-docs for development methods:** confuses templates with evidence and imposes locations on existing projects. Explicit links to real host facts provide the needed evidence without the template package.
+
+**Copy or regenerate the archive manifest during adoption:** can erase historical identity. Preserve existing seals and use a trusted pre-change Git baseline to detect simultaneous record-and-manifest changes.
+
+## Consequences
+
+The [second-batch plan](../../../../migration/designs/2026_09_18-03-第二批能力推广实施计划.md) extends the [minimal-combination decision](2026-09-18-minimal-capability-adoption.md) without replacing its stable-material or scope rationale. The [adoption decision](2026-09-15-cross-language-adoption.md) is partially superseded in mandatory composition only; source independence, host command preservation and attribution remain active. Writing contracts and Notes lifecycle retain their own obligations. No existing seed record qualifies for deletion or archival merely because combinations expand.
+
+The [overall proposal](../../proposed/process/2026-09-17-pluggable-capabilities.md) remains proposed: replacement, exit and protection retained after removal require third-batch acceptance. Full reference-language material and tool dependencies remain supplied; there is no installer, plugin runtime or configuration inheritance.
+
+## Verification
+
+The [adoption workflow](../../../../migration/scripts/adoption-acceptance.ts) compares stable files across minimal and full combinations in new and existing Python hosts. It records real operations, generated-page origins, expected failures and checker bypass controls. The [semantic review](../../../../migration/records/capability-rollout/semantic-review.md) covers preserved requirements, methods, counterexamples and retention judgments. Mechanical checks establish neither semantic completeness nor arbitrary host compatibility; executed results and limitations belong to the dated capability-rollout report.

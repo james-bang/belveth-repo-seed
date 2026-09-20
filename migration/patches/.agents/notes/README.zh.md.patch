@@ -1,6 +1,15 @@
 --- migration/upstream/.agents/notes/README.zh.md.txt
 +++ .agents/notes/README.zh.md
-@@ -16,13 +16,13 @@
+@@ -4,6 +4,8 @@
+ 
+ 这里存放一类设计文档。**Agent Note** 记录影响本代码库的决策或提案：代码和文档无法承载的*为什么*以及*放弃了什么*。本文件规定 Agent Note 存放在哪里、何时需要写一份，以及[文件内格式](#the-file-format)。
+ 
++采用 Notes 必须携带 i18n，全部活动记录保留英文、中文及 sidecar 三件套。[项目入口](../../AGENTS.md)绑定实际检查及文档范围。接入时保留宿主既有记录和归档清单字节；只有尚无清单的新宿主从空状态开始。归档路径使用历史 ignore，保留入站链接及封存检查，不能放入禁止配对的例外。
++
+ ## 布局与命名
+ 
+ 每份 Agent Note 有两个维度，都编码在其**路径**中：`{lifecycle}/{class}/yyyy-mm-dd-topic-title.md`。
+@@ -16,13 +18,13 @@
  
  文件名中的日期是该主题**首次提出**的时间（以 git 历史为准）。Agent Note 之间的交叉引用使用相对 Markdown 链接（`[topic](../../implemented/architecture/2026-…-….md)`），从不使用纯文字或编号，这样既可机械检查，也能在文件夹间移动时保持有效。
  
@@ -16,7 +25,7 @@
  
  | 类别 | 覆盖范围 |
  |---|---|
-@@ -41,7 +41,7 @@
+@@ -41,7 +43,7 @@
  
  归档路径编码为 `archived/{class}/yyyy-mm-dd-topic-title.md`；其中有意省略 `implemented`，因为只有 implemented Agent Note 可以进入归档。归档变更会移动完整的英文、中文和伴随记录三个文件，保留 `Status: implemented`，在两种语言的文件中紧接该状态行插入相同的 `Archived: YYYY-MM-DD` 行，重新记录伴随记录，并修复或删除入站链接。归档时只允许对内容做这些更改。
  
@@ -25,7 +34,7 @@
  
  <a id="when-to-write-one"></a>
  
-@@ -59,7 +59,7 @@
+@@ -59,7 +61,7 @@
  
  ## 文件格式
  
@@ -34,7 +43,7 @@
  
  ### 头部块
  
-@@ -116,11 +116,7 @@
+@@ -116,11 +118,7 @@
  
  每份 Agent Note 都必须包含 `## Alternatives considered` 章节：每个真实的替代方案及其落选原因，每个替代方案用一个加粗引导的段落，或对争议较大的替代方案用 `### Why not <X>?` 子节。记录决策时不记录它击败了什么，就是在邀请反复争论——这正是 Agent Note 旨在防止的问题。
  

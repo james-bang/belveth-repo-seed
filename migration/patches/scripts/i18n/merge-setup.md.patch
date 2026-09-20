@@ -24,7 +24,7 @@
 +
 +## Inspect configuration
 +
-+Run from the repository root after installing the documented Node dependencies. Inspect git config --show-origin --get-regexp "^merge\.dsh-translation-pairing\." and git check-attr merge -- docs/guide/template.i18n.yaml docs/guide/template.md docs/guide/template.zh.md. A missing Git config key exits 1; inspect other errors. Preserve existing configuration and attributes before editing. For worktrees inspect --show-scope and agree on configuration ownership; do not override another strategy.
++Run from the repository root after installing the documented Node dependencies. Replace `<pair>` with an anchor stem in the configured bilingual scope. Inspect git config --show-origin --get-regexp "^merge\.dsh-translation-pairing\." and `git check-attr merge -- <pair>.i18n.yaml <pair>.md <pair>.zh.md`. A missing Git config key exits 1; inspect other errors. Preserve existing configuration and attributes before editing. For worktrees inspect --show-scope and agree on configuration ownership; do not override another strategy.
 +
 +<a id="section-2"></a>
 +
@@ -50,7 +50,7 @@
 +
 +## Resolve and undo
 +
-+Use pnpm run resolve-translation-pairing-conflicts after restoring dependencies or resolving owner conflicts; it stages safe records and returns failure if other pairing conflicts remain. If a pair requires manual review, resolve both texts, then confirm that pair with verify-translation-pairing --write. Run test:docs and inspect the staged diff. Git merge --abort cancels an in-progress merge. To disable, restore the saved attributes and prior values; if these two keys were absent, remove only them with git config --local --unset. Never remove unrelated attributes or configuration.
++Use node --import tsx scripts/i18n/merge-translation-pairing.ts --resolve after restoring dependencies or resolving owner conflicts; it stages safe records and returns failure if other pairing conflicts remain. If a pair requires manual review, resolve both texts, then confirm that pair with `node --import tsx scripts/i18n/verify-translation-pairing.ts --write <pair>`. Run the host documentation aggregate and inspect the staged diff. Records outside the active scope remain unresolved by the pairing driver. Git merge --abort cancels an in-progress merge. To disable, restore the saved attributes and prior values; if these two keys were absent, remove only them with git config --local --unset. Never remove unrelated attributes or configuration.
 +
 +## Dev Note
 +

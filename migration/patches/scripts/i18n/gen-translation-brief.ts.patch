@@ -1,6 +1,13 @@
---- source/scripts/gen-translation-brief.ts
-+++ seed/scripts/i18n/gen-translation-brief.ts
-@@ -7,7 +7,7 @@
+--- migration/upstream/scripts/gen-translation-brief.ts.txt
++++ scripts/i18n/gen-translation-brief.ts
+@@ -1,27 +1,27 @@
+ /**
+  * Print the minimal-update briefing for out-of-sync translation pairs:
+- * `pnpm run gen-translation-brief [--apply] [pair paths...]`. With no
++ * `node --import tsx scripts/i18n/gen-translation-brief.ts [--apply] [pair paths...]`. With no
+  * arguments it discovers every out-of-sync pair; with arguments (any file
+  * of a pair) it briefs exactly those pairs and fails loud on in-sync,
+  * incomplete, or out-of-scope requests. Each briefing maps the change at
   * the narrowest safe granularity — code-fence-only splice, changed
   * Markdown units, heading sections, whole document — and `--apply` writes
   * the computed counterpart for pairs whose change is code-fence-only.
@@ -9,6 +16,23 @@
   * consuming workflow is `.agents/skills/dsh-translate-docs/SKILL.md`.
   */
  
+ import { spawnSync } from 'node:child_process'
+-import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
++import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+ import { tmpdir } from 'node:os'
+-import { basename, join, resolve, sep } from 'node:path'
++import { basename, join, resolve } from 'node:path'
+ import {
+   isTranslationPairingManifestExcluded,
+   isTranslationScopeFile,
+   pairAnchorOfArgument,
+   parseTranslationMarkdown,
+   parseTranslationPairingManifest,
+-  TRANSLATION_SCOPE_GLOB_EXCLUDES,
++  translationScopeFiles,
+   translationPairSourcePredicate,
+   translationStructureDiff,
+   translationStructureSignature,
 @@ -41,8 +41,8 @@
    type MarkdownSpan,
  } from './translation-brief.ts'
@@ -20,3 +44,24 @@
  const isTranslationPairSource = translationPairSourcePredicate(manifest)
  const terminology = readFileSync(join(root, 'docs/i18n/terminology.md'), 'utf8')
  
+@@ -105,7 +105,7 @@
+ function loadPair(anchor: string): PairState | string {
+   const zh = anchor.replace(/\.md$/, '.zh.md')
+   const meta = anchor.replace(/\.md$/, '.i18n.yaml')
+-  if (!isTranslationScopeFile(anchor) || isExcluded(anchor)) {
++  if (!isTranslationScopeFile(anchor, manifest) || isExcluded(anchor)) {
+     return `${anchor}: not an in-scope documentation pair (docs/i18n/README.md)`
+   }
+   const missing = [anchor, zh, meta].filter(file => !existsSync(join(root, file)))
+@@ -281,9 +281,8 @@
+   anchors = [...new Set(requested)].sort()
+ } else {
+   const discovered = new Set<string>()
+-  for (const match of globSync('**/*.i18n.yaml', { cwd: root, exclude: TRANSLATION_SCOPE_GLOB_EXCLUDES })) {
+-    const normalized = match.split(sep).join('/')
+-    if (isTranslationScopeFile(normalized)) discovered.add(normalized.replace(/\.i18n\.yaml$/, '.md'))
++  for (const file of translationScopeFiles(root, manifest)) {
++    if (file.endsWith('.i18n.yaml')) discovered.add(pairAnchorOfArgument(file))
+   }
+   anchors = [...discovered].sort()
+ }

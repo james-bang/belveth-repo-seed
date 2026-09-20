@@ -21,7 +21,7 @@ Record the verified contributor setup, business commands and CI responsibilities
 
 ## Template status
 
-Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
+Template — create a host-owned fact page from these prompts and bind its actual location in the [project entry](../AGENTS.md). Preserve this template separately from the filled result and never overwrite an existing fact owner. The host declares whether the result is single-language or within its bilingual scope. Replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
 
 <a id="section-2"></a>
 
@@ -33,7 +33,7 @@ Fill in supported platforms, runtime versions, install command, working director
 
 ## Change workflow
 
-Describe how a contributor selects relevant tests and updates owning documentation. Link [testing](testing.md). If Notes is adopted, follow its lifecycle; otherwise name the host decision owner. Verify the current branch/base before comparing changes.
+Describe how a contributor selects relevant tests and updates owning documentation. Link the host’s actual testing instructions and decision owner from its project entry, and follow that owner’s format and lifecycle. Verify the current branch/base before comparing changes.
 
 <a id="section-4"></a>
 

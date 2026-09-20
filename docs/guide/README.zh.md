@@ -1,5 +1,5 @@
 ---
-description: "完成使用或扩展任务，或查阅配置与行为。"
+description: "编写和审查任务教程与行为参考，核实前提、操作及结果。"
 ---
 
 # 指南
@@ -8,19 +8,21 @@ description: "完成使用或扩展任务，或查阅配置与行为。"
 
 ## 摘要
 
-完成使用或扩展任务，或查阅配置与行为。
+编写和审查任务教程与行为参考，核实前提、操作及结果。
 
 ## 目录
 
-- [内容导航](#section-1)
+- [模块材料](#section-1)
 - [作者入口](#section-2)
 - [公共依赖](#section-3)
 
 <a id="section-1"></a>
 
-## 内容导航
+## 模块材料
 
-任务使用[教程模板](template.zh.md)，查阅使用[参考模板](reference-template.zh.md)。按读者用途将发布指南加入此处导航。
+[SCHEMA](SCHEMA.zh.md) 定义本模块的写作与审查要求。任务使用[教程模板](template.zh.md)，查阅使用[参考模板](reference-template.zh.md)。
+
+宿主根 README 维护其已发布指南的导航。宿主规则入口注明指南作者使用的源码、操作、测试与文档检查归属。
 
 
 <a id="section-2"></a>
@@ -34,7 +36,9 @@ description: "完成使用或扩展任务，或查阅配置与行为。"
 
 ## 公共依赖
 
-共同接入公共文档基础与 i18n，遵循[文档规则](../AGENTS.md)和[配对规则](../i18n/README.zh.md)；仅在选择 Notes 时执行其要求。这些材料需要填写宿主事实，不导入其他产品历史。
+遵循[文档规则](../AGENTS.md)、[文档方法](../../.agents/skills/dsh-doc/SKILL.md)、[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)和[文字清理方法](../../.agents/skills/dsh-trim-cot-leakage/SKILL.md)。这些公共方法负责归属、证据审查、表达与清理。使用已核实的宿主事实，不导入其他产品历史。
+
+这些模块材料按英中配对维护。宿主声明自身指南的语言范围。
 
 ## 开发备注
 

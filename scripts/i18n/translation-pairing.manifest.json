@@ -1,4 +1,26 @@
 {
+  "include": [
+    "**/[Rr][Ee][Aa][Dd][Mm][Ee].md",
+    "[Bb][Rr][Aa][Nn][Dd]_[Gg][Uu][Ii][Dd][Ee][Ll][Ii][Nn][Ee][Ss].md",
+    "[Cc][Oo][Nn][Tt][Rr][Ii][Bb][Uu][Tt][Ii][Nn][Gg].md",
+    "[Ss][Aa][Ff][Ee][Tt][Yy].md",
+    ".agents/notes/**/*.md",
+    "migration/adoption.md",
+    "scripts/i18n/merge-setup.md",
+    "docs/**/*.md"
+  ],
+  "ignore": [
+    ".agents/notes/archived/**",
+    "**/node_modules/**",
+    "**/.pnpm-store/**",
+    "**/.cache/**",
+    "**/coverage/**",
+    "**/tmp/**",
+    "**/__pycache__/**",
+    "**/.pytest_cache/**",
+    "**/.artifacts/**",
+    "**/vendor/**"
+  ],
   "excluded": [
     "docs/AGENTS.md",
     "docs/i18n/style-samples.md",

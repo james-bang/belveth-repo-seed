@@ -1,0 +1,88 @@
+{
+  "baseline": "6e4f57db3b4329d46314be91d529c4ba54cc60fb",
+  "manifestHash": "992d456b96bb79c9c06181d7a5050af1cfaddc0879b7048bf842c309f584a117",
+  "environment": {
+    "node": "v24.15.0",
+    "pnpm": "11.7.0",
+    "git": "2.50.1",
+    "python": "3.12.7",
+    "vitest": "4.1.11"
+  },
+  "command": "pnpm run test:all",
+  "exitCode": 0,
+  "toolTests": {
+    "files": 11,
+    "tests": 209
+  },
+  "independentWorkflows": {
+    "acceptance": {
+      "commands": 38,
+      "expectedNonzero": 17,
+      "caughtDisabledCheckers": 0
+    },
+    "notes-acceptance": {
+      "commands": 72,
+      "expectedNonzero": 23,
+      "caughtDisabledCheckers": 0
+    },
+    "adoption-acceptance": {
+      "commands": 578,
+      "expectedNonzero": 126,
+      "caughtDisabledCheckers": 18,
+      "stableDeliveries": [
+        {
+          "host": "new-public",
+          "files": 33,
+          "projectConfiguration": [
+            "scripts/markdown/markdown-scope.manifest.json"
+          ]
+        },
+        {
+          "host": "existing-public",
+          "files": 33,
+          "projectConfiguration": [
+            "scripts/markdown/markdown-scope.manifest.json"
+          ]
+        },
+        {
+          "host": "new-guide-mono",
+          "files": 45,
+          "projectConfiguration": [
+            "scripts/markdown/markdown-scope.manifest.json"
+          ]
+        },
+        {
+          "host": "existing-guide-mono",
+          "files": 45,
+          "projectConfiguration": [
+            "scripts/markdown/markdown-scope.manifest.json"
+          ]
+        },
+        {
+          "host": "new-guide-i18n",
+          "files": 94,
+          "projectConfiguration": [
+            "scripts/markdown/markdown-scope.manifest.json",
+            "scripts/i18n/translation-pairing.manifest.json"
+          ]
+        },
+        {
+          "host": "existing-guide-i18n",
+          "files": 94,
+          "projectConfiguration": [
+            "scripts/markdown/markdown-scope.manifest.json",
+            "scripts/i18n/translation-pairing.manifest.json"
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "targets": 187,
+    "replayedPatches": 181,
+    "fuzz": 0,
+    "originalIdentitiesUnchanged": true,
+    "referenceIdentitiesUnchanged": true,
+    "historicalEvidenceUnchanged": true
+  }
+}

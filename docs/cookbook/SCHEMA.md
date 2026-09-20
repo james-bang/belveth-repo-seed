@@ -22,7 +22,7 @@ Write a repeatable repository practice with a known start, real operations and o
 
 ## Applicability and ownership
 
-Follow the [document standard](../AGENTS.md), [evidence review](../../.agents/skills/dsh-doc/references/review.md), [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md), and [bilingual rules](../i18n/README.md). This SCHEMA is a writing and review contract for people and LLMs, not a machine-parsed format. The host supplies source, operations, tests and decision records.
+Follow the [document standard](../AGENTS.md), [evidence review](../../.agents/skills/dsh-doc/references/review.md), and [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md). This SCHEMA is a writing and review contract for people and LLMs, not a machine-parsed format. The [project entry](../../AGENTS.md) identifies actual source, operations, tests, decision ownership, language scope and checks. Use source and tests for behavior; report missing rationale instead of inventing a record. Apply translation and pairing only within the declared bilingual scope.
 
 Use a recipe for repository contribution, engineering maintenance or collaboration. Product use and extension belong in Guide even when both have numbered steps. State the problem, when to run the practice and when not to. Update an existing recipe for the same task; link the host decision record for rationale.
 
@@ -62,7 +62,7 @@ Match recovery to effects: a read-only check needs no invented rollback; a file-
 
 Execute the recipe from its declared start and retain command, environment, observation and result evidence. Distinguish not executed, blocked, partially verified and verified complete. A blocked step records the missing condition; later steps cannot be claimed complete merely because they look plausible.
 
-When entry points or prerequisites change, rerun affected steps and update prose, both languages and navigation. Review that the final goal, key intermediate results and applicable recovery or repeat behavior are supported by evidence. Shared document checks establish formatting and pairing, not that the maintenance operation succeeded.
+When entry points or prerequisites change, rerun affected steps and update prose, applicable language versions and navigation. Review that the final goal, key intermediate results and applicable recovery or repeat behavior are supported by evidence. Shared document checks establish formatting and pairing, not that the maintenance operation succeeded.
 
 ## Dev Note
 

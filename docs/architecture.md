@@ -21,7 +21,7 @@ Describe the project composition and cross-component behavior; link detailed con
 
 ## Template status
 
-Template — replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
+Template — create a host-owned fact page from these prompts and bind its actual location in the [project entry](../AGENTS.md). Preserve this template separately from the filled result and never overwrite an existing fact owner. The host declares whether the result is single-language or within its bilingual scope. Replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
 
 <a id="section-2"></a>
 
@@ -39,7 +39,7 @@ Trace one real input from entry to result across components, including failures 
 
 ## Contracts and maintenance
 
-Link adopted [subsystem references](subsystems/README.md) for interfaces, data and limits. Record extension points and constraints. Keep decision rationale with the project decision owner, not duplicated here. Update this overview when composition changes.
+Link the project’s actual source, interface references or tests for interfaces, data and limits; no optional documentation module is required. Record extension points and constraints. Keep decision rationale with the project decision owner, not duplicated here. Update this overview when composition changes.
 
 ## Dev Note
 

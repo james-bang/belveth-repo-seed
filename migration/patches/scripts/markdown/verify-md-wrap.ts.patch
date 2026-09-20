@@ -1,39 +1,40 @@
 --- migration/upstream/scripts/verify-md-wrap.ts.txt
 +++ scripts/markdown/verify-md-wrap.ts
-@@ -9,24 +9,24 @@
+@@ -9,25 +9,10 @@
  import { readFileSync } from 'node:fs'
  import { relative, resolve } from 'node:path'
  import type { Nodes } from 'mdast'
 -import { parseMarkdown, visitMarkdown } from './markdown.ts'
 -import { isArchivedAgentNotePath, uniqueRepoFiles } from './repo-files.ts'
 +import { parseMarkdown, visitMarkdown } from '../shared/markdown.ts'
-+import { isArchivedAgentNotePath, uniqueRepoFiles } from '../shared/repo-files.ts'
++import { markdownFiles } from './markdown-scope.ts'
  
 -const root = resolve(import.meta.dirname, '..')
-+const root = resolve(import.meta.dirname, '../..')
- 
+-
 -/** Files to check: doc-typecheck's scope, system-prompt expected outputs, and the AGENTS.md pair. */
-+/** Repo-authored Markdown checked for paragraph layout. */
- const PATTERNS = [
-   'README.md',
-   'README.zh.md',
+-const PATTERNS = [
+-  'README.md',
+-  'README.zh.md',
 -  '.agents/notes/**/*.md',
 -  'docs/**/*.md',
 -  'packages/*/*.md',
 -  'packages/*/*/*.md',
 -  'snapshots/**/system-prompt.expected.md',
 -  'packages/**/system-prompt.expected.md',
-   'AGENTS.md',
+-  'AGENTS.md',
 -  'packages/AGENTS.md',
 -  'snapshots/AGENTS.md',
-+  'docs/**/*.md',
-+  'scripts/**/*.md',
-+  '.agents/skills/**/*.md',
-+  '.agents/notes/**/*.md',
-+  'migration/*.md',
-+  'migration/designs/**/*.md',
-+  'migration/records/**/*.md',
-+  'migration/scripts/**/*.md',
- ]
+-]
++const root = resolve(import.meta.dirname, '../..')
  
  /** A located hard-wrap: a prose paragraph spanning more than one source line. */
+ interface Violation {
+@@ -70,7 +55,7 @@
+   return out
+ }
+ 
+-const files = uniqueRepoFiles(root, PATTERNS, isArchivedAgentNotePath)
++const files = markdownFiles(root)
+ const all = files.flatMap(file => findViolations(file.abs))
+ const checked = files.length
+ 

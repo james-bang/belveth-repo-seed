@@ -10,9 +10,15 @@ Status: proposed
 
 ## Proposal
 
-按[能力架构设计](../../../../migration/designs/2026_09_17-02-能力可插拔架构与依赖治理设计.md)定义模块归属、显式必需依赖、引用规则、项目组合和隔离验收。保留领域目录，仅在归属需要时移动文件。这是一项提案，当前工具与规则尚未实现该架构。
+按[能力架构设计](../../../../migration/designs/2026_09_17-02-能力可插拔架构与依赖治理设计.md)定义模块归属、显式必需依赖、引用规则、项目组合和隔离验收。保留领域目录，仅在归属需要时移动文件。总体提案仅部分实施，替换、退出及保护保留验收仍待完成。
 
 将普通文档能力与可选 i18n 分开。Notes 的归档契约封存双语三件套，因此保留其对 i18n 的依赖。开发方法绑定项目真实事实和命令，不要求采用 seed 模板路径。调整接入或退出能力时，保留来源追溯和冻结历史。
+
+已验收的[首批设计](../../../../migration/designs/2026_09_18-01-最小能力组合接入与验收设计.md)覆盖公共文档独立、单语 Guide、Guide 与 i18n 三种组合。它区分稳定模块规则与宿主内容及配置，要求隔离接入不改写模块指令。[最小组合决定](../../implemented/process/2026-09-18-minimal-capability-adoption.zh.md)记录其实现。总体架构与剩余验收尚未完成，因此本记录保留 proposed 状态。
+
+[能力推广方法草案](../../../../migration/designs/2026_09_18-02-能力推广实施方法与验收设计.md)从最小组合归纳可重复的实施与验收流程，覆盖其余内容模块、开发方法和 Notes，并明确并行工作边界与共享改动的集成归属。方法保留 Notes 对 i18n 的必需依赖；[推广决定](../../implemented/process/2026-09-18-capability-rollout.zh.md)记录其形成的模块边界。
+
+[第二批实施计划](../../../../migration/designs/2026_09_18-03-第二批能力推广实施计划.md)明确文件归属、模块任务、宿主样例、能力检查与证据交付，要求验证新建及已有项目接入，包括保留已有归档封存哈希。实施由推广决定记录；实际检查与剩余边界归能力推广证据。能力退出及退出后的保护仍归第三批。
 
 ## Alternatives considered
 
@@ -22,7 +28,7 @@ Status: proposed
 
 ## Related decisions
 
-在本提案实施前，[接入决定](../../implemented/process/2026-09-15-cross-language-adoption.zh.md)和[独立方法](../../implemented/process/2026-09-16-independent-adopted-methods.zh.md)仍然拥有已实现行为。它们关于来源独立、项目验证和归属声明的约束仍然有效。本提案调整能力组合，不追认现有验收已经证明新架构成立。
+[接入决定](../../implemented/process/2026-09-15-cross-language-adoption.zh.md)和[独立方法](../../implemented/process/2026-09-16-independent-adopted-methods.zh.md)除最小组合决定明确替代的双语组合约束外，继续拥有各自的活动职责。它们关于来源独立、项目验证和归属声明的约束仍然有效。本提案调整能力组合，不追认现有验收已经证明新架构成立。
 
 [模块写作契约](../../implemented/process/2026-09-16-module-writing-contracts.zh.md)、[Notes 生命周期](../../implemented/process/2026-09-15-notes-lifecycle.zh.md)和[迁移材料归属](../../implemented/process/2026-09-17-migration-material-organization.zh.md)仍有独立义务。没有已实现记录仅因本提案存在就被完全替代或适合归档。
 

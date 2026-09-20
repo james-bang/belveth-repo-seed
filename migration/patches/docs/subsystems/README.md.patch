@@ -1,6 +1,6 @@
 --- migration/upstream/docs/subsystems/README.md.txt
 +++ docs/subsystems/README.md
-@@ -1,63 +1,41 @@
+@@ -1,63 +1,43 @@
 -# Subsystems
 +---
 +description: "Look up subsystem responsibilities, interfaces and limits."
@@ -12,6 +12,36 @@
  
 -One page per subsystem of the DeepSeek Harness: what it is, the data structures it moves, and — where a `ctx` service or event scope backs it — a generated **Cordis API** section carrying its service and event reference. The folder complements [architecture.md](../architecture.md), which describes *behavior* across subsystems (the service map, the session/turn/step lifecycle, the event taxonomy); each page here is the reference for one subsystem's vocabulary and wiring.
 +## Summary
++
++Look up subsystem responsibilities, interfaces and limits.
++
++## Table of Contents
++
++- [Contents](#section-1)
++- [For authors](#section-2)
++- [Shared dependencies](#section-3)
++
++<a id="section-1"></a>
++
++## Contents
++
++Use the [template](template.md) to start a page; replace prompts with verified host facts. The host’s root README owns navigation to published pages; keep these module materials unchanged when adding project content.
++
++
++<a id="section-2"></a>
++
++## For authors
++
++Before creating, updating or reviewing a page, read the module [SCHEMA](SCHEMA.md). It owns placement, required information, conditional requirements, maintenance and completion criteria. Templates provide starting structure.
++
++
++<a id="section-3"></a>
++
++## Shared dependencies
++
++Follow the [document standard](../AGENTS.md), [documentation method](../../.agents/skills/dsh-doc/SKILL.md), and [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md). The [project entry](../../AGENTS.md) binds actual source, tests, decision owners and checks. These materials require verified host facts, not imported product history.
++
++The supplied reference materials retain their English/Chinese pairs. The host declares the language scope of project content; single-language content requires neither translations nor pairing records. Apply bilingual maintenance only where the project selects it.
  
 -| Page | Owns |
 -|---|---|
@@ -68,35 +98,7 @@
 -| [conversation.md](conversation.md) | target-neutral Session-event assembly: Context identity, Location data, replay paths, view builders, and target-owned render nodes |
 -| [session-projection.md](session-projection.md) | the projection seam: `SessionProjectionMap`, the pure `ProjectionDefinition` unit, `ProjectionSnapshot`'s consistent cut, the change feed |
 -| [session-telemetry.md](session-telemetry.md) | the outbound session-reporting capability seam: `SessionTelemetryRecord`/`SessionTelemetrySeverity`, the `SessionTelemetrySink` contract, and the `session-telemetry/record` redact waterfall |
-+Look up subsystem responsibilities, interfaces and limits.
++## Dev Note
  
 -> Type declarations and their JSDoc on these pages are source-equivalent and drift-checked by `pnpm run verify-type-equiv` (see [development.md](../development.md#documenting-types-verbatim-ts-type-equiv)). Ordinary blocks preserve complete declarations; `public-api` blocks preserve body-stripped public class declarations. Cordis services and events use each page's generated **Cordis API** section.
-+## Table of Contents
-+
-+- [Contents](#section-1)
-+- [For authors](#section-2)
-+- [Shared dependencies](#section-3)
-+
-+<a id="section-1"></a>
-+
-+## Contents
-+
-+Use the [template](template.md) to start a page; replace prompts with verified host facts. Add published pages to this module’s navigation with a short description of their purpose.
-+
-+
-+<a id="section-2"></a>
-+
-+## For authors
-+
-+Before creating, updating or reviewing a page, read the module [SCHEMA](SCHEMA.md). It owns placement, required information, conditional requirements, maintenance and completion criteria. Templates provide starting structure.
-+
-+
-+<a id="section-3"></a>
-+
-+## Shared dependencies
-+
-+Adopt shared documentation and i18n together. Follow the [document standard](../AGENTS.md) and [pairing rules](../i18n/README.md); Notes applies only when selected. These materials require host facts, not imported product history.
-+
-+## Dev Note
-+
 +None.

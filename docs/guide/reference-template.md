@@ -43,7 +43,7 @@ Define semantics, inputs, outputs and selection conditions. For configuration, e
 
 ## Examples and limits
 
-Give examples that resolve likely ambiguities. State unsupported cases and failure recognition or diagnosis. Keep exhaustive subsystem contracts at their owner.
+Give examples that resolve likely ambiguities. State unsupported cases and failure recognition or diagnosis. Link detailed interface contracts to their actual source or reference owner.
 
 
 <a id="section-5"></a>
