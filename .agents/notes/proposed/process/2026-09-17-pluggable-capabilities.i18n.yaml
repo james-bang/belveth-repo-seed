@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   node --import tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/proposed/process/2026-09-17-pluggable-capabilities.md
-2026-09-17-pluggable-capabilities.md: c4fafaf213b8c264bfe745839f5c21d0cbe1245c
-2026-09-17-pluggable-capabilities.zh.md: 459a64da9c78271f81b4cf7af56af6ff53c3e19e
+2026-09-17-pluggable-capabilities.md: ef7278c817b24634c010bc18ab6c1780b92726c1
+2026-09-17-pluggable-capabilities.zh.md: 7e9809a98e6a9b9101ad5f0af79f5e9d5f619af5

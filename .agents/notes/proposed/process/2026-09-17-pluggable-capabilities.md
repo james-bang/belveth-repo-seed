@@ -20,6 +20,8 @@ The [capability rollout draft](../../../../migration/designs/2026_09_18-02-能�
 
 The [second-batch implementation plan](../../../../migration/designs/2026_09_18-03-第二批能力推广实施计划.md) assigns file ownership, module tasks, host fixtures, capability checks and evidence delivery. It requires adoption in new and existing projects, including preservation of existing archive seals. Its implementation is recorded by the rollout decision; actual checks and remaining limits belong to the capability-rollout evidence. Capability exit and retained protection remain third-batch work.
 
+The [third-batch design](../../../../migration/designs/2026_09_20-01-第三批能力退出替换与整体验收设计.md) specifies read-only exit preflight, retained content and Notes obligations, scoped i18n withdrawal, concrete replacement evidence and the remaining architecture checks. Stopping new Notes retains existing records and protection; an external decision owner does not automatically justify deleting an old triplet. The design awaits acceptance and implementation, with lifecycle results to be recorded separately.
+
 ## Alternatives considered
 
 **Consolidate each module into one directory:** makes physical ownership visible but requires wider moves and adoption mapping; it does not by itself remove semantic dependencies. Explicit ownership and dependency contracts address the actual coupling while retaining useful domain directories.
