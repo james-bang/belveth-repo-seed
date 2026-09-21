@@ -1,0 +1,49 @@
+$ vitest run
+
+ RUN  v4.1.11 /workspace/repo
+
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+
+ Test Files  13 passed (13)
+      Tests  269 passed (269)
+   Start at  15:28:32
+   Duration  26.21s (transform 1.22s, setup 0ms, import 2.40s, tests 55.36s, environment 1ms)
+

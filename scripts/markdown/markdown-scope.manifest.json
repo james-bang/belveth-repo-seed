@@ -3,6 +3,8 @@
     "README.md",
     "README.zh.md",
     "AGENTS.md",
+    "adoption.md",
+    "adoption.zh.md",
     "docs/**/*.md",
     "scripts/**/*.md",
     ".agents/skills/**/*.md",
@@ -12,5 +14,7 @@
     "migration/records/**/*.md",
     "migration/scripts/**/*.md"
   ],
-  "ignore": [".agents/notes/archived/**"]
+  "ignore": [
+    ".agents/notes/archived/**"
+  ]
 }

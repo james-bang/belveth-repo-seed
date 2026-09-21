@@ -10,7 +10,7 @@ Status: implemented
 
 ## Decision
 
-公共基础拥有通用文档方法和 Markdown 检查。Guide 增加内容约定；i18n 增加翻译、确认、恢复和配对合并。宿主入口声明已采用能力、真实事实、命令及受保护材料。[模块清单](../../../../migration/modules.json)在同一位置维护交付归属与必需依赖。
+公共基础拥有通用文档方法和 Markdown 检查。Guide 增加内容约定；i18n 增加翻译、确认、恢复和配对合并。宿主入口声明已采用能力、真实事实、命令及受保护材料。[模块清单](../../../../modules.json)在同一位置维护交付归属与必需依赖。
 
 稳定规则、skills、工具及配套说明原样复制。宿主修改自己的入口与显式范围配置，并从模板编写新文档。Guide README 说明模块材料；宿主 README 拥有项目指南目录。保留随附的双语参考文件，不因此给单语宿主增加翻译义务。
 
@@ -32,4 +32,4 @@ Markdown 链接与段落检查共用一份宿主清单。所有 i18n 消费者�
 
 ## Verification
 
-[接入流程](../../../../migration/scripts/adoption-acceptance.ts)包含首批六个隔离宿主的稳定文件比较、执行文档中的业务任务、保留已有命令与历史，并核对负例的预期诊断。范围测试覆盖所有仍存在的配对文件及各消费者；Notes 生命周期测试提供归档保护证据。机械检查不能证明文字忠实或前提完整；[实施记录](../../../../migration/records/minimal-capabilities/acceptance.md)单独记录语义审查、实际命令与剩余边界。
+[接入流程](../../../../scripts/capabilities/adoption-acceptance.ts)包含首批六个隔离宿主的稳定文件比较、执行文档中的业务任务、保留已有命令与历史，并核对负例的预期诊断。范围测试覆盖所有仍存在的配对文件及各消费者；Notes 生命周期测试提供归档保护证据。机械检查不能证明文字忠实或前提完整；[实施记录](../../../../migration/records/minimal-capabilities/acceptance.md)单独记录语义审查、实际命令与剩余边界。

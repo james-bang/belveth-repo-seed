@@ -10,21 +10,21 @@ Status: implemented
 
 ## Decision
 
-[能力架构](../../../../migration/designs/2026_09_17-02-能力可插拔架构与依赖治理设计.md)使用显式模块归属、必需依赖、引用规则和宿主组合。[模块清单](../../../../migration/modules.json)拥有这些声明及独立的受管理材料范围。除归属要求移动外，领域目录保持原位。稳定规则、工具和模板原样交付；宿主拥有任务路由、事实、生成内容、配置及历史。
+[能力架构](../../../../migration/designs/2026_09_17-02-能力可插拔架构与依赖治理设计.md)使用显式模块归属、必需依赖、引用规则和宿主组合。[模块清单](../../../../modules.json)拥有这些声明及独立的受管理材料范围。除归属要求移动外，领域目录保持原位。稳定规则、工具和模板原样交付；宿主拥有任务路由、事实、生成内容、配置及历史。
 
-每个可选模块都依赖公共基础。普通内容模块、base-docs 和开发方法没有其他必需能力；Notes 依赖 i18n，并保留双语三件套约定。开发方法绑定真实项目事实及命令，不要求 seed 模板位置。[能力检查](../../../../migration/scripts/verify-capabilities.ts)检查唯一归属、已声明依赖闭包、可识别的 TypeScript 与 Markdown 引用及检查交付。foundation 不能依赖上层模块，采用的稳定材料不能依赖迁移记录或未声明的 seed 维护材料。
+每个可选模块都依赖公共基础。普通内容模块、base-docs 和开发方法没有其他必需能力；Notes 依赖 i18n，并保留双语三件套约定。开发方法绑定真实项目事实及命令，不要求 seed 模板位置。[能力检查](../../../../scripts/capabilities/verify-capabilities.ts)检查唯一归属、已声明依赖闭包、可识别的 TypeScript 与 Markdown 引用及检查交付。foundation 不能依赖上层模块，采用的稳定材料不能依赖迁移记录或未声明的 seed 维护材料。
 
 [首批设计](../../../../migration/designs/2026_09_18-01-最小能力组合接入与验收设计.md)和[最小组合决定](2026-09-18-minimal-capability-adoption.zh.md)定义公共文档独立、单语 Guide、Guide 与 i18n。[推广方法](../../../../migration/designs/2026_09_18-02-能力推广实施方法与验收设计.md)、[第二批计划](../../../../migration/designs/2026_09_18-03-第二批能力推广实施计划.md)及[推广决定](2026-09-18-capability-rollout.zh.md)将原样交付扩展至其余模块，保留新建及已有宿主的事实、命令、记录和归档封存。各批证据保留原有覆盖边界。
 
-[第三批设计](../../../../migration/designs/2026_09_20-01-第三批能力退出替换与整体验收设计.md)定义退出与替换。seed 的[只读退出预检](../../../../migration/scripts/capability-exit.ts)接收显式宿主 Git 根、保留集合及完整可信变更前提交 SHA。它拒绝缺失依赖而不自动补齐，独立于宿主扫描过滤器发现实际活动 Notes，并对照基线封存验证当前归档。活动残片，或当前、基线任一侧的冻结历史，均要求保留 Notes、i18n 和 foundation。参考指令及空清单本身不产生永久保留义务。
+[第三批设计](../../../../migration/designs/2026_09_20-01-第三批能力退出替换与整体验收设计.md)定义退出与替换。seed 的[只读退出预检](../../../../scripts/capabilities/capability-exit.ts)接收显式宿主 Git 根、保留集合及完整可信变更前提交 SHA。它拒绝缺失依赖而不自动补齐，独立于宿主扫描过滤器发现实际活动 Notes，并对照基线封存验证当前归档。活动残片，或当前、基线任一侧的冻结历史，均要求保留 Notes、i18n 和 foundation。参考指令及空清单本身不产生永久保留义务。
 
-[退出流程](../../../../migration/adoption.zh.md#exit)分别盘点交付文件与宿主产物、指定持续维护归属、检查前提、更新宿主路由及引用、恢复所属注册，并仅删除明确审查过的无用材料。普通内容、真实工程事实、业务行为、历史和归属声明在退出后保留。调整失败时只恢复本次文件及配置，再验证原组合。保留集合描述必需材料和保护，不代表全部保留工作流都继续新增内容。
+[退出流程](../../../../adoption.zh.md#exit)分别盘点交付文件与宿主产物、指定持续维护归属、检查前提、更新宿主路由及引用、恢复所属注册，并仅删除明确审查过的无用材料。普通内容、真实工程事实、业务行为、历史和归属声明在退出后保留。调整失败时只恢复本次文件及配置，再验证原组合。保留集合描述必需材料和保护，不代表全部保留工作流都继续新增内容。
 
 [停止新增 Notes](../../README.zh.md#stop-creating-notes)将新决定转交指定宿主归属，既有事实、生命周期和双语义务继续成立。外部决定不授权删除旧三件套，也不允许把旧决定改写成相反决定。原未来价值与替代规则继续适用；冻结历史保留字节、路径、三件套、仅追加封存、可信基线、入站链接及实际执行的验证。
 
 [i18n 退出](../../../../docs/i18n/README.zh.md#leave-and-rejoin)分别处理活动范围、入站语言目标及 Git 合并属性，保留普通文档、译文、最后确认的 sidecar、历史及恢复 refs。重新采用先发现相对已记录基线的变化，再审查、同步并确认选定配对。不能假设普通 clone 会传递本地 snapshot refs 或 Git 注册。
 
-[替换](../../../../migration/adoption.zh.md#replace)先验证消费方的任务、输入、输出、失败行为、维护及历史保证，再撤销旧路由。宿主事实或命令绑定可以改变而不改稳定正文。宿主自有 Guide 方法只有在保留指南满足受众、前提、操作、结果、恢复及维护规则，并且真实任务可用时，才构成具体内容替换。包装、同名或成功的空检查器不能证明兼容。
+[替换](../../../../adoption.zh.md#replace)先验证消费方的任务、输入、输出、失败行为、维护及历史保证，再撤销旧路由。宿主事实或命令绑定可以改变而不改稳定正文。宿主自有 Guide 方法只有在保留指南满足受众、前提、操作、结果、恢复及维护规则，并且真实任务可用时，才构成具体内容替换。包装、同名或成功的空检查器不能证明兼容。
 
 ## Alternatives considered
 
@@ -37,6 +37,8 @@ Status: implemented
 **通过名称或命令成功认证替换：**遗漏失败、维护和历史保证。消费方的具体任务与语义审查共同证明具体替换，不认证任意第三方实现。
 
 ## Related decisions
+
+[能力维护材料归属](2026-09-21-capability-maintenance-ownership.zh.md)维护根目录清单、接入入口与能力工具目录的归属。它保留本记录的能力约束，将长期维护与迁移证据分开。
 
 [接入决定](2026-09-15-cross-language-adoption.zh.md)和[独立方法](2026-09-16-independent-adopted-methods.zh.md)除最小组合决定替代的强制双语组合约束外，继续拥有各自的活动职责。来源独立、项目验证和归属声明约束仍然有效。[最小组合决定](2026-09-18-minimal-capability-adoption.zh.md)和[推广决定](2026-09-18-capability-rollout.zh.md)保留稳定材料、范围及事实归属理由；其历史验收不证明退出行为。
 
@@ -52,6 +54,6 @@ Status: implemented
 
 ## Verification
 
-[架构测试](../../../../migration/scripts/verify-capabilities.spec.ts)和[退出测试](../../../../migration/scripts/capability-exit.spec.ts)演练真实 CLI（命令行界面）诊断、非法依赖与归属、历史保留及宿主无写入。[接入流程](../../../../migration/scripts/adoption-acceptance.ts)包含内容替换、i18n 退出／重新采用及 Notes 持续保护分支，覆盖实际任务、负对照、恢复和干净 clone 检查。
+[架构测试](../../../../scripts/capabilities/verify-capabilities.spec.ts)和[退出测试](../../../../scripts/capabilities/capability-exit.spec.ts)演练真实 CLI（命令行界面）诊断、非法依赖与归属、历史保留及宿主无写入。[接入流程](../../../../scripts/capabilities/adoption-acceptance.ts)包含内容替换、i18n 退出／重新采用及 Notes 持续保护分支，覆盖实际任务、负对照、恢复和干净 clone 检查。
 
 [生命周期验收记录](../../../../migration/records/capability-lifecycle/acceptance.md)拥有已执行命令、最终快照身份、专项与聚合结果、来源重放及剩余验证缺口。[语义审查](../../../../migration/records/capability-lifecycle/semantic-review.md)记录内容及替换判断和七份决定的保留理由。implemented 状态记录已交付源码和规则，不将设计验收、测试源码或旧批结果视为最终聚合、远端 CI、提交或推送已完成的证据。

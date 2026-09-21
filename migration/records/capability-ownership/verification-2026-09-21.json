@@ -1,0 +1,92 @@
+{
+  "date": "2026-09-21",
+  "baseline": "ec54a73caa9d680221026b0e3364bff5f53e48fa",
+  "state": "Baseline plus uncommitted relocation; no push or remote CI.",
+  "manifestSha256": "ddd3b341521cb644154246b01d19618ccee442b8163e966a4d8af2295f977c46",
+  "modulesSha256": "734817ee8ec7ad4c564c2e2e3b6dcd0d1d3bf2dbbbb88883b0688c311a7fbce9",
+  "environment": {
+    "node": "v24.15.0",
+    "python": "Python 3.12.7",
+    "git": "git version 2.50.1",
+    "platform": "Linux x86_64"
+  },
+  "commands": [
+    {
+      "command": "pnpm run test:docs",
+      "exit": 0,
+      "markdownFiles": 145,
+      "bilingualPairs": 40,
+      "activeNotes": 9
+    },
+    {
+      "command": "pnpm run lint",
+      "exit": 0
+    },
+    {
+      "command": "pnpm run test:tools",
+      "exit": 0,
+      "files": 13,
+      "tests": 269
+    },
+    {
+      "command": "pnpm run test:acceptance",
+      "exit": 0,
+      "commands": 38,
+      "expectedNonzero": 17
+    },
+    {
+      "command": "SEED_ADOPTION_CASES=new-public,existing-public,new-full,existing-full,new-guide-i18n,existing-guide-i18n,new-notes,existing-notes,new-notes-empty,existing-notes-empty pnpm run test:acceptance:adoption",
+      "exit": 0,
+      "cases": [
+        "existing-full",
+        "existing-guide-i18n",
+        "existing-notes",
+        "existing-notes-empty",
+        "existing-public",
+        "new-full",
+        "new-guide-i18n",
+        "new-notes",
+        "new-notes-empty",
+        "new-public"
+      ],
+      "lifecycleStates": 62,
+      "commands": 4038,
+      "expectedNonzero": 308,
+      "negativeControls": 66
+    },
+    {
+      "command": "python3 migration/records/capability-lifecycle/replay.py --output .artifacts/capability-ownership/provenance.json",
+      "exit": 0,
+      "summary": {
+        "targets": 199,
+        "patchCommands": 193,
+        "byteMatches": 199,
+        "identityChecks": 678,
+        "errors": 0,
+        "passed": true
+      }
+    }
+  ],
+  "preservation": {
+    "protectedFiles": 221,
+    "allMatch": true,
+    "historicalMarkdownOnlyLinkRepairs": 11,
+    "declaredModuleGraphAndDeliveryUnchanged": true
+  },
+  "logs": {
+    "tools-2026-09-21.log": "51b8dd532da9ab814894ec133cfa51ace99277777b99414b67dbdf3fcb5016d5",
+    "acceptance-2026-09-21.log": "fb2a3e828331197d5c6255d3e023c198449eb002af8ae9a394adf871e9e4efbb",
+    "adoption-2026-09-21.log": "ad32b94b33a8928e7690c6c0c85b80eb3c62e41f626ad2235d9fc1f478219804",
+    "final-docs-2026-09-21.log": "746f6842c957d3c82696b5753979e5ceda3c28f85a58920abf0cdd8eb18d5ec8"
+  },
+  "localRawResultHashes": {
+    ".artifacts/adoption-acceptance.json": "914035358f6d83f2c36a0367d85af31acf984a06b8f9b2ec255d9d6e68ceac24",
+    ".artifacts/acceptance.json": "c912a33cb9e300b4acd5fbe514af5a4da1f422edb250c4c09c2316791d43a008",
+    ".artifacts/capability-ownership/provenance.json": "5888c40c0cfe0510f5233baf29781d845ae8791182ebc3809c9c1489447f6db8"
+  },
+  "limits": [
+    "Filtered adoption matrix: 10 of 34 hosts; all lifecycle scenario families selected.",
+    "Original detailed rerun JSON stays in ignored .artifacts; retained logs and this summary do not replace full per-command outputs.",
+    "No remote CI, other-platform or arbitrary host dependency-conflict validation."
+  ]
+}

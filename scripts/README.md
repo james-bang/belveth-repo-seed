@@ -25,7 +25,8 @@ Find documentation checks, bilingual maintenance commands, and the tools used to
 | [Markdown](markdown/README.md) | Check links, paragraph layout, and configured document budgets |
 | [i18n](i18n/README.md) | Check bilingual pairs, record reviewed text, and recover confirmation baselines |
 | [Skills](skills/README.md) | Check cross-product skill invocation policies |
-| [Migration](../migration/scripts/README.md) | Verify provenance and capability declarations, and run isolated acceptance workflows |
+| [Capabilities](capabilities/README.md) | Verify capability boundaries and exercise adoption, replacement and exit |
+| [Migration](../migration/scripts/README.md) | Verify provenance and run migration maintenance acceptance |
 | [Notes](notes/README.md) | Check record lifecycles, structure, and frozen archives |
 | [Shared](shared/README.md) | Maintain internal parsing, file discovery, and fixture cleanup |
 
@@ -57,7 +58,7 @@ Keep tests and configuration beside their owning tool. Put reusable internal hel
 
 ## Continuous protection
 
-`pnpm run test:all` is the seed CI entry: documentation checks, tool types and tests, first-batch acceptance, Notes lifecycle acceptance, and independent module adoption. The [migration tools](../migration/scripts/README.md) own clean-install Python-host combinations and negative controls. Domain tests stay beside their tools.
+`pnpm run test:all` is the seed CI entry: documentation checks, tool types and tests, first-batch acceptance, Notes lifecycle acceptance, and independent module adoption. The [capability tools](capabilities/README.md) own clean-install Python-host combinations and negative controls. Domain tests stay beside their tools.
 
 Checks protect discovered links, structure, confirmation hashes and archive seals; semantic review owns meaning and business tests own host behavior. A passing count is not coverage. Remote CI execution, branch protection and untested platforms must be reported separately.
 

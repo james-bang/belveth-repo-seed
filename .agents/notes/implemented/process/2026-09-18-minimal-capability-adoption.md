@@ -10,7 +10,7 @@ Adoption cannot establish a reusable capability when a fixture deletes missing-m
 
 ## Decision
 
-The public foundation owns general documentation methods and Markdown checks. Guide adds its content contract; i18n adds translation, confirmation, recovery and pairing merges. The host entry declares selected capabilities, actual facts, commands and protected material. The [module inventory](../../../../migration/modules.json) keeps delivery ownership and required dependencies in one place.
+The public foundation owns general documentation methods and Markdown checks. Guide adds its content contract; i18n adds translation, confirmation, recovery and pairing merges. The host entry declares selected capabilities, actual facts, commands and protected material. The [module inventory](../../../../modules.json) keeps delivery ownership and required dependencies in one place.
 
 Stable rules, skills, tools and their companion documents are copied unchanged. The host edits its entry points and explicit scope configuration, and writes new documents from templates. The Guide README describes its materials; the host README owns the project guide catalog. Supplied bilingual reference files are retained, without imposing translation obligations on a single-language host.
 
@@ -32,4 +32,4 @@ The [adoption decision](2026-09-15-cross-language-adoption.md) is partially supe
 
 ## Verification
 
-The [adoption workflow](../../../../migration/scripts/adoption-acceptance.ts) includes the first-batch stable comparisons in six isolated hosts, runs the documented business task, preserves existing commands and history, and checks expected diagnostics for negative cases. Scope tests exercise all surviving pair artifacts and every consumer; the Notes lifecycle test supplies archive protection evidence. Mechanical checks cannot establish prose fidelity or prerequisite completeness; the [implementation record](../../../../migration/records/minimal-capabilities/acceptance.md) separately records semantic review, actual commands and remaining limits.
+The [adoption workflow](../../../../scripts/capabilities/adoption-acceptance.ts) includes the first-batch stable comparisons in six isolated hosts, runs the documented business task, preserves existing commands and history, and checks expected diagnostics for negative cases. Scope tests exercise all surviving pair artifacts and every consumer; the Notes lifecycle test supplies archive protection evidence. Mechanical checks cannot establish prose fidelity or prerequisite completeness; the [implementation record](../../../../migration/records/minimal-capabilities/acceptance.md) separately records semantic review, actual commands and remaining limits.

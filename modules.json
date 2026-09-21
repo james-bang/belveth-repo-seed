@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "managed": {
+    "include": [
+      "docs/**/*",
+      "scripts/**/*",
+      ".agents/skills/**/*",
+      ".agents/notes/*",
+      ".agents/notes/*/AGENTS.md"
+    ],
+    "exceptions": [
+      {
+        "path": "scripts/README.md",
+        "reason": "Seed-maintenance command overview; hosts bind their own aggregate commands."
+      },
+      {
+        "path": "scripts/README.zh.md",
+        "reason": "Chinese counterpart of the seed-maintenance command overview."
+      },
+      {
+        "path": "scripts/README.i18n.yaml",
+        "reason": "Pairing state of the seed-maintenance command overview."
+      },
+      {
+        "path": "scripts/capabilities/README.i18n.yaml",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/README.md",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/README.zh.md",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/adoption-acceptance.ts",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/capability-exit.spec.ts",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/capability-exit.ts",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/content-lifecycle.ts",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/fixtures/capability-samples.ts",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/fixtures/python-host/report.py",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/fixtures/python-host/test_report.py",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/i18n-lifecycle.ts",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/lifecycle-host.ts",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/notes-lifecycle.ts",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/verify-capabilities.spec.ts",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      },
+      {
+        "path": "scripts/capabilities/verify-capabilities.ts",
+        "reason": "Seed capability maintenance and acceptance material; not delivered to hosts."
+      }
+    ]
+  },
+  "foundation": {
+    "files": [
+      "LICENSE",
+      "NOTICE",
+      "docs/AGENTS.md",
+      "scripts/markdown",
+      "scripts/shared",
+      ".agents/skills/dsh-doc",
+      ".agents/skills/dsh-prose-standard",
+      ".agents/skills/dsh-trim-cot-leakage"
+    ],
+    "checks": [
+      "verify-md-links",
+      "verify-md-wrap",
+      "verify-doc-budgets"
+    ]
+  },
+  "modules": {
+    "i18n": {
+      "requires": [],
+      "files": [
+        "docs/i18n",
+        "scripts/i18n",
+        "scripts/skills",
+        ".agents/skills/dsh-translate-docs"
+      ],
+      "checks": [
+        "verify-skill-invocation-metadata",
+        "verify-translation-pairing",
+        "verify-translation-prompt"
+      ]
+    },
+    "base-docs": {
+      "requires": [],
+      "files": [
+        "docs/architecture.md",
+        "docs/architecture.zh.md",
+        "docs/architecture.i18n.yaml",
+        "docs/development.md",
+        "docs/development.zh.md",
+        "docs/development.i18n.yaml",
+        "docs/testing.md",
+        "docs/testing.zh.md",
+        "docs/testing.i18n.yaml"
+      ]
+    },
+    "subsystems": {
+      "requires": [],
+      "files": [
+        "docs/subsystems"
+      ]
+    },
+    "guide": {
+      "requires": [],
+      "files": [
+        "docs/guide"
+      ]
+    },
+    "cookbook": {
+      "requires": [],
+      "files": [
+        "docs/cookbook"
+      ]
+    },
+    "postmortem": {
+      "requires": [],
+      "files": [
+        "docs/postmortem"
+      ]
+    },
+    "notes": {
+      "requires": [
+        "i18n"
+      ],
+      "files": [
+        ".agents/notes/AGENTS.md",
+        ".agents/notes/README.md",
+        ".agents/notes/README.zh.md",
+        ".agents/notes/README.i18n.yaml",
+        ".agents/notes/implemented/AGENTS.md",
+        ".agents/notes/archived/AGENTS.md",
+        ".agents/notes/archived/manifest.json",
+        ".agents/skills/dsh-archive-agent-notes",
+        "scripts/notes"
+      ],
+      "checks": [
+        "verify-agent-note-classification",
+        "verify-agent-note-format",
+        "verify-archived-agent-notes"
+      ]
+    },
+    "development-methods": {
+      "requires": [],
+      "files": [
+        ".agents/skills/dsh-find-simplifications",
+        ".agents/skills/dsh-pre-push-checks",
+        ".agents/skills/dsh-code-review"
+      ]
+    }
+  }
+}

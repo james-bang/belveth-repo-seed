@@ -10,7 +10,7 @@ Optional content and development methods cannot be independently adopted while t
 
 ## Decision
 
-Ordinary content modules, base-docs and development methods depend only on the public foundation. Notes retains its required i18n dependency and frozen bilingual triplet contract. The [module inventory](../../../../migration/modules.json) declares ownership and required dependencies; [capability verification](../../../../migration/scripts/verify-capabilities.ts) checks its mechanical relations separately from source provenance and semantic review.
+Ordinary content modules, base-docs and development methods depend only on the public foundation. Notes retains its required i18n dependency and frozen bilingual triplet contract. The [module inventory](../../../../modules.json) declares ownership and required dependencies; [capability verification](../../../../scripts/capabilities/verify-capabilities.ts) checks its mechanical relations separately from source provenance and semantic review.
 
 Stable module rules, skills, templates, tools and companion materials are copied unchanged. Host AGENTS binds actual architecture, contributor instructions, checks, decision ownership and selected maintenance rules. Root navigation and the two scope manifests belong to the host. Fact templates remain distinct from individually identified generated pages; existing facts and history are not overwritten.
 
@@ -32,4 +32,4 @@ The [overall capability decision](2026-09-17-pluggable-capabilities.md) owns the
 
 ## Verification
 
-The [adoption workflow](../../../../migration/scripts/adoption-acceptance.ts) compares stable files across minimal and full combinations in new and existing Python hosts. It records real operations, generated-page origins, expected failures and checker bypass controls. The [semantic review](../../../../migration/records/capability-rollout/semantic-review.md) covers preserved requirements, methods, counterexamples and retention judgments. Mechanical checks establish neither semantic completeness nor arbitrary host compatibility; executed results and limitations belong to the dated capability-rollout report.
+The [adoption workflow](../../../../scripts/capabilities/adoption-acceptance.ts) compares stable files across minimal and full combinations in new and existing Python hosts. It records real operations, generated-page origins, expected failures and checker bypass controls. The [semantic review](../../../../migration/records/capability-rollout/semantic-review.md) covers preserved requirements, methods, counterexamples and retention judgments. Mechanical checks establish neither semantic completeness nor arbitrary host compatibility; executed results and limitations belong to the dated capability-rollout report.

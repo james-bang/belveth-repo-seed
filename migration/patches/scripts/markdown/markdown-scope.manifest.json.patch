@@ -1,11 +1,13 @@
 --- /dev/null
 +++ scripts/markdown/markdown-scope.manifest.json
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,20 @@
 +{
 +  "include": [
 +    "README.md",
 +    "README.zh.md",
 +    "AGENTS.md",
++    "adoption.md",
++    "adoption.zh.md",
 +    "docs/**/*.md",
 +    "scripts/**/*.md",
 +    ".agents/skills/**/*.md",
@@ -15,5 +17,7 @@
 +    "migration/records/**/*.md",
 +    "migration/scripts/**/*.md"
 +  ],
-+  "ignore": [".agents/notes/archived/**"]
++  "ignore": [
++    ".agents/notes/archived/**"
++  ]
 +}

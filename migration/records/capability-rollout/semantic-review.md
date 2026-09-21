@@ -2,7 +2,7 @@
 
 - 日期：2026-09-18。
 - 范围：[实施计划](../../designs/2026_09_18-03-第二批能力推广实施计划.md)中的三个内容模块、基础事实模板、开发方法与 Notes，以及原样接入约定。
-- 方法：逐段阅读模块 README、SCHEMA、模板、三个开发 skills、Notes 生命周期与归档规则，并对照[宿主源码](../../scripts/fixtures/python-host/report.py)、[业务测试](../../scripts/fixtures/python-host/test_report.py)、[内容样例](../../scripts/fixtures/capability-samples.ts)和[接入演练](../../scripts/adoption-acceptance.ts)。本记录是语义判断；[实施验收](acceptance.md)记录实际运行结果，不把条款对照写成工具结果。
+- 方法：逐段阅读模块 README、SCHEMA、模板、三个开发 skills、Notes 生命周期与归档规则，并对照[宿主源码](../../../scripts/capabilities/fixtures/python-host/report.py)、[业务测试](../../../scripts/capabilities/fixtures/python-host/test_report.py)、[内容样例](../../../scripts/capabilities/fixtures/capability-samples.ts)和[接入演练](../../../scripts/capabilities/adoption-acceptance.ts)。本记录是语义判断；[实施验收](acceptance.md)记录实际运行结果，不把条款对照写成工具结果。
 
 ## 要求保留与归属
 

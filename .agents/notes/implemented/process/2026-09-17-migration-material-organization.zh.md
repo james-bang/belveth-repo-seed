@@ -22,6 +22,8 @@ Status: implemented
 
 ## 后果
 
+[能力维护材料归属](2026-09-21-capability-maintenance-ownership.zh.md)部分替代长期能力材料的放置安排：其清单与接入流程位于仓库根目录，能力工具与样例位于 scripts/capabilities。本记录继续维护 migration 内的主题归集与历史保真约束。
+
 链接增加一级目录，移动时需要同步导航、双语确认、检查范围与追溯。原始输出中的历史路径有意保持不变，它们描述记录版本，而非当前检出。
 
 [接入决定](2026-09-15-cross-language-adoption.zh.md)、[Notes 生命周期](2026-09-15-notes-lifecycle.zh.md)、[模块写作约定](2026-09-16-module-writing-contracts.zh.md)和[独立方法](2026-09-16-independent-adopted-methods.zh.md)各自保留职责。没有记录被替代；它们的证据链接跟随材料的维护位置。

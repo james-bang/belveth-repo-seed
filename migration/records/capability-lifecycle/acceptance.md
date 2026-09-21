@@ -7,11 +7,11 @@
 
 ## 实施结果
 
-[能力检查](../../scripts/verify-capabilities.ts)从独立 managed 范围发现材料，检查唯一归属、必需依赖、foundation 上层依赖、可识别 TypeScript 导入与 Markdown 引用以及检查入口交付。脚本总览三件套是明确例外；宿主 AGENTS 是有限绑定入口。新增正反例调用真实 CLI，核对路径、owner、依赖链和原因，同时避免把测试字符串当执行中的 import。
+[能力检查](../../../scripts/capabilities/verify-capabilities.ts)从独立 managed 范围发现材料，检查唯一归属、必需依赖、foundation 上层依赖、可识别 TypeScript 导入与 Markdown 引用以及检查入口交付。脚本总览三件套是明确例外；宿主 AGENTS 是有限绑定入口。新增正反例调用真实 CLI，核对路径、owner、依赖链和原因，同时避免把测试字符串当执行中的 import。
 
-[退出预检](../../scripts/capability-exit.ts)显式接收 Git 根、目标保留集合与完整可信 SHA，不自动补齐依赖。它不信任宿主 include/ignore，直接发现活动 Notes 的任一残片，复用 Notes 纯函数验证当前与基线封存。未采用 Notes 或仅有空 manifest 可以完全退出；活动记录、冻结历史、删除归档及清单、已提交的正文和清单联合伪造均有对应拒绝。21 项 CLI 测试比较整个临时宿主及其 `.git` 的文件字节，证明只读预检没有写入。
+[退出预检](../../../scripts/capabilities/capability-exit.ts)显式接收 Git 根、目标保留集合与完整可信 SHA，不自动补齐依赖。它不信任宿主 include/ignore，直接发现活动 Notes 的任一残片，复用 Notes 纯函数验证当前与基线封存。未采用 Notes 或仅有空 manifest 可以完全退出；活动记录、冻结历史、删除归档及清单、已提交的正文和清单联合伪造均有对应拒绝。21 项 CLI 测试比较整个临时宿主及其 `.git` 的文件字节，证明只读预检没有写入。
 
-[接入规则](../../adoption.zh.md#exit)、Notes 规则和 i18n 合并规则在各自归属一次性补齐退出语义。普通内容保留宿主产物与维护 owner；停止新增 Notes 将新决定交给宿主，但保留旧事实、三件套、部分替代、防误与冻结责任。外部记录不能仅凭一段新结论删除仍有独有保证的旧 Note。Git 注册只恢复本次拥有的键和属性，历史与 snapshot refs 保留；重新采用先发现单侧漂移，再审查、同步和确认。
+[接入规则](../../../adoption.zh.md#exit)、Notes 规则和 i18n 合并规则在各自归属一次性补齐退出语义。普通内容保留宿主产物与维护 owner；停止新增 Notes 将新决定交给宿主，但保留旧事实、三件套、部分替代、防误与冻结责任。外部记录不能仅凭一段新结论删除仍有独有保证的旧 Note。Git 注册只恢复本次拥有的键和属性，历史与 snapshot refs 保留；重新采用先发现单侧漂移，再审查、同步和确认。
 
 [总体决定](../../../.agents/notes/implemented/process/2026-09-17-pluggable-capabilities.zh.md)已迁入 implemented，原日期保持。七项既有决定继续活动，分别保留独立方法、事实归属、写作要求、可信基线与材料归属理由；没有批量归档或删除。旧设计保留原要求和核查基线，入口链接本专题。逐项原要求、目标调整、理由和能力影响由[差异总账](../../changes.md#p03--能力退出具体替换与持续保护)维护。
 

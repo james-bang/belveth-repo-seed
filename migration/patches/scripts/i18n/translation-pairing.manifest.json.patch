@@ -8,7 +8,7 @@
 +    "[Cc][Oo][Nn][Tt][Rr][Ii][Bb][Uu][Tt][Ii][Nn][Gg].md",
 +    "[Ss][Aa][Ff][Ee][Tt][Yy].md",
 +    ".agents/notes/**/*.md",
-+    "migration/adoption.md",
++    "adoption.md",
 +    "scripts/i18n/merge-setup.md",
 +    "docs/**/*.md"
 +  ],

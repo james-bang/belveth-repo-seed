@@ -22,6 +22,8 @@ Raw historical results retain their bytes, including paths valid at execution ti
 
 ## Consequences
 
+[Capability maintenance ownership](2026-09-21-capability-maintenance-ownership.md) partially supersedes the placement of long-lived capability materials: their inventory and adoption procedure live at the repository root, and capability tools and fixtures live under scripts/capabilities. This record continues to own topic grouping and historical preservation within migration.
+
 Links gain a directory level, and moves require coordinated navigation, bilingual confirmation, check coverage and provenance updates. Historical paths inside raw outputs remain intentionally unchanged; they describe their recorded revision rather than the current checkout.
 
 The [adoption decision](2026-09-15-cross-language-adoption.md), [Notes lifecycle](2026-09-15-notes-lifecycle.md), [module writing contracts](2026-09-16-module-writing-contracts.md) and [independent methods](2026-09-16-independent-adopted-methods.md) retain their separate responsibilities. None is superseded; their evidence links follow its maintained location.

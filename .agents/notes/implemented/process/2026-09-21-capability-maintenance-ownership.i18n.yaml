@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/implemented/process/2026-09-21-capability-maintenance-ownership.md
+2026-09-21-capability-maintenance-ownership.md: 3fecbe55f9a2f8e825991657f69f482758706131
+2026-09-21-capability-maintenance-ownership.zh.md: 0e5813665bc10bd788c26a231e842bbad42091f2

@@ -1,0 +1,11 @@
+$ tsx scripts/capabilities/adoption-acceptance.ts
+Stable adoption: new-public
+Stable adoption: existing-public
+Stable adoption: new-guide-i18n
+Stable adoption: existing-guide-i18n
+Stable adoption: new-notes
+Stable adoption: existing-notes
+Stable adoption: new-full
+Stable adoption: existing-full
+Stable adoption: new-notes-empty
+Stable adoption: existing-notes-empty
