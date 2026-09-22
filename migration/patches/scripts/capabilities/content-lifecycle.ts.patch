@@ -1,14 +1,11 @@
 --- /dev/null
-+++ scripts/capabilities/content-lifecycle.ts
-@@ -0,0 +1,97 @@
++++ b/scripts/capabilities/content-lifecycle.ts
+@@ -0,0 +1,88 @@
 +/** Exercise manual content retirement and concrete host ownership replacement after adoption. */
 +import assert from 'node:assert/strict'
 +import { existsSync, readFileSync, rmSync } from 'node:fs'
 +import { join } from 'node:path'
 +import { businessTask, checkpoint, forkHost, hostState, preflight, recordLifecycle, type LifecycleHost } from './lifecycle-host.ts'
-+
-+// These fixture-specific judgments were independently reviewed in the lifecycle semantic report.
-+export const replacementReviews: { host: string; candidate: string; method: string; document: string; verdict: 'accept' | 'reject'; reason: string }[] = []
 +
 +export function verifyContentLifecycle(source: LifecycleHost): void {
 +  const plan = JSON.parse(readFileSync(join(source.seed, 'modules.json'), 'utf8'))
@@ -58,12 +55,6 @@
 +      const guide = readFileSync(join(root, 'docs/guide/report.md'), 'utf8')
 +      const command = /```sh\n([\s\S]*?)\n```/.exec(guide)![1]
 +      run(root, 'replacement Guide executes its retained command', ['sh', '-c', command], 0, '"total": 4')
-+      const invalid = guide.replace('It exits 2 with the integer-list diagnostic and no JSON result.', '')
-+      replacementReviews.push(
-+        { host: host.name, candidate: 'complete host Guide method', method: policy, document: guide, verdict: 'accept', reason: 'The maintainer, Python prerequisites, real command, outputs, exit-2 rejection, retry and maintenance trigger are preserved; this fixture executes the task.' },
-+        { host: host.name, candidate: 'omitted failure guarantee', method: policy, document: invalid, verdict: 'reject', reason: 'The reader loses the failure exit status and no-result guarantee. A working successful command does not establish the missing contract.' },
-+        { host: host.name, candidate: 'missing content owner and maintenance method', method: '# Content\n\nKeep documents.\n', document: guide, verdict: 'reject', reason: 'This method names no maintainer, prerequisites, failure recovery or maintenance trigger. Existing prose cannot establish continuing ownership.' },
-+      )
 +    }
 +    checkpoint(host, `retire ${module} and retain host content`)
 +    recordLifecycle(host, `exit-${module}`, retain, baseline)

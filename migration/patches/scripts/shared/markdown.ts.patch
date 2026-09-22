@@ -1,0 +1,144 @@
+--- a/scripts/shared/markdown.ts
++++ b/scripts/shared/markdown.ts
+@@ -8,12 +8,2 @@
+-/** One authored Markdown line outside fenced code and rendered-away HTML comments. */
+-export interface MarkdownProseLine {
+-  /** 1-based source line number. */
+-  index: number
+-  /** Source text without normalization. */
+-  raw: string
+-}
+-
+-/** One parsed Markdown heading, retaining its authored first line and rendered text. */
+-export interface MarkdownHeadingLine extends MarkdownProseLine {
+-  /** Parsed ATX or Setext heading depth. */
+-  depth: 1 | 2 | 3 | 4 | 5 | 6
++/** Rendered text of one parsed Markdown heading. */
++export interface MarkdownHeadingLine {
+@@ -22,18 +11,0 @@
+-}
+-
+-/** One code block from a parsed Markdown source. */
+-export interface MarkdownFence {
+-  /** 1-based source line of the opening fence. */
+-  line: number
+-  /** Info-string language (its first word), null on a bare or indented block. */
+-  lang: string | null
+-  /** Full info string (e.g. `ts ignore-check`), '' on a bare or indented block. */
+-  info: string
+-  /** Block body without the fence delimiters. */
+-  code: string
+-  /**
+-   * Whether a closing fence delimiter terminates the block — mdast silently
+-   * closes an unterminated fence at end of file. False on indented
+-   * (non-fenced) blocks, whose end line is code.
+-   */
+-  closed: boolean
+@@ -154,20 +125,0 @@
+-/**
+- * Extract every parsed code block with its info string, in document order.
+- * @param source - Markdown source to scan.
+- * @returns each block's opening line, language, info string, and body.
+- */
+-export function markdownFences(source: string): MarkdownFence[] {
+-  const lines = source.split('\n')
+-  const fences: MarkdownFence[] = []
+-  visitMarkdown(parseMarkdown(source), (node) => {
+-    if (node.type !== 'code' || node.position === undefined) return
+-    const lang = node.lang ?? null
+-    const meta = node.meta ?? ''
+-    const info = lang === null ? '' : meta === '' ? lang : `${lang} ${meta}`
+-    const endLine = lines[node.position.end.line - 1] ?? ''
+-    const closed = /^ {0,3}(`{3,}|~{3,})\s*$/.test(endLine)
+-    fences.push({ line: node.position.start.line, lang, info, code: node.value, closed })
+-  })
+-  return fences
+-}
+-
+@@ -183 +135 @@
+-/** Return every parsed Markdown heading with its rendered text and source line. */
++/** Return every parsed Markdown heading's rendered text. */
+@@ -185 +136,0 @@
+-  const rawLines = source.split('\n')
+@@ -188 +139 @@
+-    if (node.type !== 'heading' || node.position === undefined) return
++    if (node.type !== 'heading') return
+@@ -190,3 +140,0 @@
+-      depth: node.depth,
+-      index: node.position.start.line,
+-      raw: rawLines[node.position.start.line - 1] ?? '',
+@@ -198,74 +145,0 @@
+-
+-type ColumnRange = readonly [start: number, end: number]
+-type OffsetRange = readonly [start: number, end: number]
+-
+-/** Source-column ranges occupied by parsed HTML comments, keyed by source line. */
+-function htmlCommentRanges(source: string, rawLines: readonly string[]): Map<number, ColumnRange[]> {
+-  const comments: OffsetRange[] = []
+-  visitMarkdown(parseMarkdown(source), (node) => {
+-    if (node.type !== 'html' || node.position?.start.offset === undefined) return
+-    let cursor = 0
+-    while (true) {
+-      const start = node.value.indexOf('<!--', cursor)
+-      if (start < 0) break
+-      const close = node.value.indexOf('-->', start + '<!--'.length)
+-      const end = close < 0 ? node.value.length : close + '-->'.length
+-      comments.push([node.position.start.offset + start, node.position.start.offset + end])
+-      cursor = end
+-    }
+-  })
+-
+-  const ranges = new Map<number, ColumnRange[]>()
+-  let lineOffset = 0
+-  rawLines.forEach((raw, index) => {
+-    const lineEnd = lineOffset + raw.length
+-    for (const [start, end] of comments) {
+-      const from = Math.max(start, lineOffset)
+-      const to = Math.min(end, lineEnd)
+-      const coversEmptyLine = raw.length === 0 && start <= lineOffset && end > lineOffset
+-      if (from < to || coversEmptyLine) {
+-        const lineRanges = ranges.get(index + 1) ?? []
+-        lineRanges.push([from - lineOffset, to - lineOffset])
+-        ranges.set(index + 1, lineRanges)
+-      }
+-    }
+-    lineOffset = lineEnd + 1
+-  })
+-  return ranges
+-}
+-
+-/** Whether a source line retains non-whitespace text after HTML comments disappear. */
+-function hasRenderedTextOutsideComments(raw: string, ranges: readonly ColumnRange[] | undefined): boolean {
+-  if (ranges === undefined) return true
+-  let cursor = 0
+-  let visible = ''
+-  for (const [start, end] of [...ranges].sort((left, right) => left[0] - right[0])) {
+-    visible += raw.slice(cursor, start)
+-    cursor = Math.max(cursor, end)
+-  }
+-  visible += raw.slice(cursor)
+-  return visible.trim().length > 0
+-}
+-
+-/**
+- * Return source lines outside code blocks and HTML comments.
+- * @param source - Markdown source whose prose should be retained verbatim.
+- * @returns unfenced lines with their original 1-based locations.
+- */
+-export function markdownProseLines(source: string): MarkdownProseLine[] {
+-  const rawLines = source.split('\n')
+-  const comments = htmlCommentRanges(source, rawLines)
+-  const fenced = new Set<number>()
+-  visitMarkdown(parseMarkdown(source), (node) => {
+-    if (node.type !== 'code' || node.position === undefined) return
+-    for (let line = node.position.start.line; line <= node.position.end.line; line += 1) fenced.add(line)
+-  })
+-  const kept: MarkdownProseLine[] = []
+-  rawLines.forEach((raw, i) => {
+-    if (fenced.has(i + 1)) return
+-    if (hasRenderedTextOutsideComments(raw, comments.get(i + 1))) {
+-      kept.push({ index: i + 1, raw })
+-    }
+-  })
+-  return kept
+-}

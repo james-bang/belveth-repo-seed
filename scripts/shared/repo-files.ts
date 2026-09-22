@@ -1,7 +1,7 @@
-/** Shared repository file discovery and line-oriented reference scanning. */
+/** Shared repository file discovery. */
 
-import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
-import { join, matchesGlob, relative, resolve, sep } from 'node:path'
+import { readdirSync, realpathSync, statSync } from 'node:fs'
+import { join, matchesGlob, resolve } from 'node:path'
 
 /** One authored path plus its canonical target for symlink deduplication. */
 export interface RepoFile {
@@ -9,16 +9,6 @@ export interface RepoFile {
   abs: string
   /** Absolute canonical path used only for deduplication. */
   real: string
-}
-
-/** A rejected line-oriented repository reference. */
-export interface ReferenceViolation {
-  /** Repo-relative file containing the reference. */
-  file: string
-  /** 1-based line containing the reference. */
-  line: number
-  /** Normalized reference text. */
-  ref: string
 }
 
 /**
@@ -214,35 +204,4 @@ export function uniqueRepoFiles(
     }
   }
   return files
-}
-
-/**
- * Scan regex matches line by line and return the normalized matches rejected by
- * a caller predicate.
- * @param root - absolute repository root used for violation paths.
- * @param absPath - absolute text-file path to scan.
- * @param pattern - global regex matched independently against each line.
- * @param normalize - maps raw regex text to the reference the gate evaluates.
- * @param isViolation - returns true when the normalized reference is invalid.
- * @returns every rejected reference in source order.
- */
-export function findReferenceViolations(
-  root: string,
-  absPath: string,
-  pattern: RegExp,
-  normalize: (raw: string) => string,
-  isViolation: (ref: string) => boolean,
-): ReferenceViolation[] {
-  const file = relative(root, absPath).split(sep).join('/')
-  const out: ReferenceViolation[] = []
-  const lines = readFileSync(absPath, 'utf8').split('\n')
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i]
-    if (line === undefined) continue
-    for (const match of line.matchAll(pattern)) {
-      const ref = normalize(match[0])
-      if (isViolation(ref)) out.push({ file, line: i + 1, ref })
-    }
-  }
-  return out
 }

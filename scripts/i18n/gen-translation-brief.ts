@@ -15,11 +15,12 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
+import { parseMarkdown } from '../shared/markdown.ts'
+import { parseTranslationPairingRecord, translationPairPaths } from './translation-pairing-record.ts'
 import {
   isTranslationPairingManifestExcluded,
   isTranslationScopeFile,
   pairAnchorOfArgument,
-  parseTranslationMarkdown,
   parseTranslationPairingManifest,
   translationScopeFiles,
   translationPairSourcePredicate,
@@ -48,18 +49,6 @@ const terminology = readFileSync(join(root, 'docs/i18n/terminology.md'), 'utf8')
 
 function isExcluded(file: string): boolean {
   return isTranslationPairingManifestExcluded(file, manifest)
-}
-
-/** Recorded hashes of one consistency record: basename → blob hash. */
-function parseMeta(content: string): Map<string, string> | undefined {
-  const out = new Map<string, string>()
-  for (const line of content.split('\n')) {
-    if (line === '' || line.startsWith('#')) continue
-    const match = /^([^:#]+\.md): ([0-9a-f]{40})$/.exec(line)
-    if (!match?.[1] || !match[2]) return undefined
-    out.set(match[1], match[2])
-  }
-  return out
 }
 
 function git(args: string[], allowedExitCodes: number[] = [0]): string {
@@ -103,8 +92,8 @@ interface PairState {
 
 /** Load one pair's recorded and current state, or explain why it cannot be briefed. */
 function loadPair(anchor: string): PairState | string {
-  const zh = anchor.replace(/\.md$/, '.zh.md')
-  const meta = anchor.replace(/\.md$/, '.i18n.yaml')
+  const paths = translationPairPaths(anchor)
+  const { zh, meta } = paths
   if (!isTranslationScopeFile(anchor, manifest) || isExcluded(anchor)) {
     return `${anchor}: not an in-scope documentation pair (docs/i18n/README.md)`
   }
@@ -112,16 +101,14 @@ function loadPair(anchor: string): PairState | string {
   if (missing.length > 0) {
     return `${anchor}: incomplete pair (missing ${missing.join(', ')}) — a new counterpart is whole-document translation work, not a minimal update`
   }
-  const record = parseMeta(readFileSync(join(root, meta), 'utf8'))
-  const enRecorded = record?.get(basename(anchor))
-  const zhRecorded = record?.get(basename(zh))
-  if (record === undefined || enRecorded === undefined || zhRecorded === undefined) {
+  const record = parseTranslationPairingRecord(readFileSync(join(root, meta), 'utf8'), paths)
+  if (record === undefined) {
     return `${meta}: malformed consistency record`
   }
   const enCurrent = readFileSync(join(root, anchor), 'utf8')
   const zhCurrent = readFileSync(join(root, zh), 'utf8')
-  const enLast = blobText(enRecorded)
-  const zhLast = blobText(zhRecorded)
+  const enLast = blobText(record.sourceHash)
+  const zhLast = blobText(record.zhHash)
   return {
     anchor,
     zh,
@@ -226,12 +213,12 @@ function applyMechanical(counterpartPath: string, sourceCurrent: string, result:
     : counterpartBase.replace(/\.md$/, '.zh.md')
   const errors = translationStructureDiff(
     translationStructureSignature(
-      parseTranslationMarkdown(sourceCurrent),
+      parseMarkdown(sourceCurrent),
       counterpartBase,
       { repoRoot: root, sourcePath, isTranslationPairSource, markdown: sourceCurrent },
     ),
     translationStructureSignature(
-      parseTranslationMarkdown(result),
+      parseMarkdown(result),
       sourceBase,
       { repoRoot: root, sourcePath: counterpartPath, isTranslationPairSource, markdown: result },
     ),
@@ -293,7 +280,7 @@ const skipped: string[] = []
 for (const anchor of anchors) {
   const pair = loadPair(anchor)
   if (typeof pair === 'string') {
-    if (requested.length > 0) problems.push(pair)
+    problems.push(pair)
     continue
   }
   if (!pair.enDrifted && !pair.zhDrifted) {

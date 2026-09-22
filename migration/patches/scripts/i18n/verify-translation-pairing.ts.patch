@@ -1,51 +1,27 @@
---- migration/upstream/scripts/verify-translation-pairing.ts.txt
-+++ scripts/i18n/verify-translation-pairing.ts
-@@ -1,7 +1,7 @@
- /**
-  * Enforce complete English/Chinese pairs, matching structure, and recorded git
+--- a/scripts/i18n/verify-translation-pairing.ts
++++ b/scripts/i18n/verify-translation-pairing.ts
+@@ -3,2 +3,2 @@
 - * blob hashes for every in-scope document. The manifest contains only explicit
 - * exclusions, which may have neither a counterpart nor a sidecar.
 + * blob hashes for every document in the configured project scope. Ignored paths
 + * may retain pair artifacts; pairing-format exemptions may have neither a counterpart nor a sidecar.
-  * `--list` reports state; `--write <pairs...>` records the named confirmed
-  * pairs (`--write --all` records every complete pair); `--cached <pairs...>`
-  * checks exact index bytes for hooks. A check or write named with pair paths
-@@ -10,8 +10,8 @@
-  * See `docs/i18n/README.md` for the owning contract.
-  */
- 
+@@ -13,2 +13,3 @@
 -import { existsSync, globSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 -import { basename, join, resolve, sep } from 'node:path'
 +import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 +import { basename, join, resolve } from 'node:path'
- import {
-   gitBlobHash,
-   gitIndexPaths,
-@@ -29,10 +29,9 @@
-   parseTranslationPairingCliArgs,
-   parseTranslationPairingManifest,
-   partitionGeneratedRegions,
++import { parseMarkdown } from '../shared/markdown.ts'
+@@ -28 +28,0 @@
+-  parseTranslationMarkdown,
+@@ -32 +31,0 @@
 -  requiresSourceLanguageSwitcher,
-   isTranslationPairingManifestExcluded,
-   isTranslationScopeFile,
+@@ -35 +34 @@
 -  TRANSLATION_SCOPE_GLOB_EXCLUDES,
 +  translationScopeFiles,
-   translationPairSourcePredicate,
-   translationStructureDiff,
-   translationStructureSignature,
-@@ -43,7 +42,7 @@
-   translationLinkLocaleViolations,
- } from './translation-links.ts'
- 
+@@ -46 +45 @@
 -const root = resolve(import.meta.dirname, '..')
 +const root = resolve(import.meta.dirname, '../..')
- let request: ReturnType<typeof parseTranslationPairingCliArgs>
- try {
-   request = parseTranslationPairingCliArgs(process.argv.slice(2))
-@@ -75,17 +74,9 @@
-   return indexMode ? indexFiles?.has(file) === true : readRepositoryFile(file) !== undefined
- }
- 
+@@ -78,9 +77 @@
 -/** Discover source Markdown and pairing sidecars before applying the corpus predicate. */
 -const SCOPE_PATTERNS = [
 -  '**/*.md',
@@ -56,16 +32,10 @@
 -
 -const manifestContent = readRepositoryFile('scripts/translation-pairing.manifest.json')
 +const manifestContent = readRepositoryFile('scripts/i18n/translation-pairing.manifest.json')
- if (manifestContent === undefined) {
+@@ -88 +79 @@
 -  throw new Error('scripts/translation-pairing.manifest.json is missing from the selected content plane')
 +  throw new Error('scripts/i18n/translation-pairing.manifest.json is missing from the selected content plane')
- }
- const manifest = parseTranslationPairingManifest(manifestContent.toString('utf8'))
- const isTranslationPairSource = translationPairSourcePredicate(manifest)
-@@ -116,19 +107,14 @@
-     if (!indexMode && !repositoryFileExists(anchor)) files.add(anchor)
-   }
- } else {
+@@ -119,6 +110 @@
 -  for (const pattern of SCOPE_PATTERNS) {
 -    for (const match of globSync(pattern, { cwd: root, exclude: TRANSLATION_SCOPE_GLOB_EXCLUDES })) {
 -      const normalized = match.split(sep).join('/')
@@ -73,32 +43,17 @@
 -    }
 -  }
 +  for (const file of translationScopeFiles(root, manifest)) files.add(file)
- }
- const translations = [...files].filter(f => f.endsWith('.zh.md')).sort()
- const metas = [...files].filter(f => f.endsWith('.i18n.yaml')).sort()
- const sources = [...files].filter(f => f.endsWith('.md') && !f.endsWith('.zh.md')).sort()
- 
- if (request.scope === 'pairs') {
+@@ -131 +117 @@
 -  const rejected = request.anchors.filter(anchor => !isTranslationScopeFile(anchor) || isExcluded(anchor))
 +  const rejected = request.anchors.filter(anchor => !isTranslationScopeFile(anchor, manifest) || isExcluded(anchor))
-   const absent = request.anchors.filter((anchor) => {
-     const { source, zh, meta } = translationPairPaths(anchor)
-     return ![source, zh, meta].some(repositoryFileExists)
-@@ -304,7 +290,7 @@
-   if (!hasLanguageSwitcher(zhTree, zhText, sourceSwitcherTargets)) {
-     errors.push(`${zh}: missing language switcher — no link to ${basename(source)}`)
-   }
+@@ -302,2 +288,2 @@
+-  const sourceTree = parseTranslationMarkdown(sourceText)
+-  const zhTree = parseTranslationMarkdown(zhText)
++  const sourceTree = parseMarkdown(sourceText)
++  const zhTree = parseMarkdown(zhText)
+@@ -307 +293 @@
 -  if (requiresSourceLanguageSwitcher(source) && !hasLanguageSwitcher(sourceTree, sourceText, zhSwitcherTargets)) {
 +  if (!hasLanguageSwitcher(sourceTree, sourceText, zhSwitcherTargets)) {
-     errors.push(`${source}: missing language switcher — no link back to ${basename(zh)}`)
-   }
-   for (const divergence of translationStructureDiff(
-@@ -347,7 +333,7 @@
- 
- if (errors.length === 0) {
-   console.log(request.scope === 'pairs'
+@@ -350 +336 @@
 -    ? `verify-translation-pairing: ${pairAnchors.size} named ${indexMode ? 'staged ' : ''}pair(s) consistent; the corpus-wide check still runs in doc-sync.`
 +    ? `verify-translation-pairing: ${pairAnchors.size} named ${indexMode ? 'staged ' : ''}pair(s) consistent; run verify-translation-pairing without paths for the corpus-wide check.`
-     : `verify-translation-pairing: ${pairAnchors.size} pair(s) checked across all in-scope documentation, all consistent.`)
-   process.exit(0)
- }

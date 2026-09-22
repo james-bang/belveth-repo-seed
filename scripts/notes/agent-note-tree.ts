@@ -25,12 +25,10 @@ const AGENT_NOTE_ARCHIVE = 'archived'
 const ROOT_ALLOWLIST = new Set(['AGENTS.md', 'CLAUDE.md'])
 
 /** One Agent Note file, as discovered by the walker. */
-export interface AgentNote {
+interface AgentNote {
   lifecycle: string
   /** Path relative to .agents/notes. */
   rel: string
-  /** `yyyy-mm-dd` from the filename. */
-  date: string
 }
 
 /**
@@ -81,7 +79,7 @@ export function walkAgentNoteTree(root = agentNoteRoot): { notes: AgentNote[]; e
         const missing = [match, ...companions].filter(path => !artifacts.has(path))
         if (missing.length > 0) errors.push(`structure: ${match} — incomplete Agent Note triplet; missing ${missing.join(', ')}`)
       }
-      if (artifacts.has(match)) notes.push({ lifecycle, rel: match, date: base.slice(0, 10) })
+      if (artifacts.has(match)) notes.push({ lifecycle, rel: match })
     }
   }
   return { notes, errors }

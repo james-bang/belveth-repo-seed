@@ -1,18 +1,25 @@
---- migration/upstream/scripts/repo-files.ts.txt
-+++ scripts/shared/repo-files.ts
-@@ -1,7 +1,7 @@
- /** Shared repository file discovery and line-oriented reference scanning. */
- 
- import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
+--- a/scripts/shared/repo-files.ts
++++ b/scripts/shared/repo-files.ts
+@@ -1,4 +1,4 @@
+-/** Shared repository file discovery and line-oriented reference scanning. */
+-
+-import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 -import { join, relative, resolve, sep } from 'node:path'
-+import { join, matchesGlob, relative, resolve, sep } from 'node:path'
- 
- /** One authored path plus its canonical target for symlink deduplication. */
- export interface RepoFile {
-@@ -21,42 +21,61 @@
-   ref: string
- }
- 
++/** Shared repository file discovery. */
++
++import { readdirSync, realpathSync, statSync } from 'node:fs'
++import { join, matchesGlob, resolve } from 'node:path'
+@@ -14,18 +14,3 @@
+-/** A rejected line-oriented repository reference. */
+-export interface ReferenceViolation {
+-  /** Repo-relative file containing the reference. */
+-  file: string
+-  /** 1-based line containing the reference. */
+-  line: number
+-  /** Normalized reference text. */
+-  ref: string
+-}
+-
 -/** Whether a repository path is frozen Agent Note history, not evolving source prose. */
 -export function isArchivedAgentNotePath(path: string): boolean {
 -  return path.replaceAll('\\', '/').startsWith('.agents/notes/archived/')
@@ -24,10 +31,7 @@
 +/**
 + * Whether a pattern segment matches a directory or file name. Supports `*`,
 + * `?`, and positive character classes, with node's glob `dot: false`: a segment whose
-  * first character is a wildcard does not match dot names. `**` is handled as a
-  * whole segment by the walker, never here.
-  */
- function segmentMatches(pattern: string, name: string): boolean {
+@@ -36,8 +21 @@
 -  if (name.startsWith('.') && (pattern.startsWith('*') || pattern.startsWith('?'))) return false
 -  let expression = ''
 -  for (const character of pattern) {
@@ -37,26 +41,17 @@
 -  }
 -  return new RegExp(`^${expression}$`).test(name)
 +  return matchesGlob(name, pattern)
- }
- 
- /**
-  * Reject glob syntax the walker does not model. Node's `fs.glob` understands
+@@ -48 +26 @@
 - * character classes, brace alternation, and extglobs; expanding those
 + * brace alternation and extglobs; expanding those
-  * silently as literals would match nothing and quietly shrink a gate's
-  * corpus, so a pattern segment using them fails loudly instead. Pure literal
-  * segments must therefore contain none of the rejected metacharacters
-  * either, even where node glob would read them literally.
-  */
+@@ -54 +32 @@
 -const UNSUPPORTED_GLOB = /[[\]{}()!+@\\]/
 +const UNSUPPORTED_GLOB = /[{}()!+@\\]/
- 
- function assertSupportedSegment(segment: string): void {
+@@ -57 +35,2 @@
 -  if (UNSUPPORTED_GLOB.test(segment)) {
 +  const withoutClasses = segment.replace(/\[[^\[\]!?^]+\]/g, '')
 +  if (UNSUPPORTED_GLOB.test(segment) || /[\[\]]/.test(withoutClasses)) {
-     throw new TypeError(`repo-files walker does not model glob syntax in segment: ${segment}`)
-   }
+@@ -59,0 +39,30 @@
 +}
 +
 +/** Match one repository-relative path with the discovery walker's glob syntax. */
@@ -87,21 +82,12 @@
 +  }
 +  if (segments.length === 0) throw new TypeError(`repo-files walker does not model a pattern with no segments: ${pattern}`)
 +  return segments
- }
- 
- /**
-@@ -86,41 +105,14 @@
-  * terminates without a visited set: each literal segment consumes one pattern
-  * segment per recursion, and `**` recurses only into real directories, which
-  * form a finite tree because symlinked directories are never expanded by it.
+@@ -89,2 +98,2 @@
 - * Pattern segments support `*`, `?`, and literals that contain none of
 - * `[]{}()!+@\`; other node-glob syntax, including a trailing `**`, `..`, and
 + * Pattern segments support `*`, `?`, positive character classes, and literals that contain none of
 + * `{}()!+@\`; other node-glob syntax, including a trailing `**`, `..`, and
-  * empty segments, is rejected loudly up front, while a `.` segment is folded
-  * away exactly as node glob normalizes it. Returns repository-relative slash
-  * paths, sorted.
-  */
+@@ -95,29 +104,2 @@
 -function expandGlob(root: string, pattern: string): string[] {
 -  const segments: string[] = []
 -  for (const segment of pattern.split('/')) {
@@ -133,55 +119,52 @@
 -  }
 +function expandGlob(root: string, pattern: string, isDirectoryExcluded: (relativePath: string) => boolean): string[] {
 +  const segments = patternSegments(pattern)
-   // A trailing `**` would match files, directories, and symlinks below the
-   // prefix; the walker models `**` only as a directory-spanning segment, so
-   // it must reject the form loudly instead of silently returning nothing.
-@@ -130,6 +122,7 @@
-   const out: string[] = []
- 
-   const visit = (dirAbs: string, dirRel: string, index: number): void => {
+@@ -132,0 +115 @@
 +    if (dirRel !== '.' && isDirectoryExcluded(dirRel)) return
-     if (index >= segments.length) return
-     if (segments[index] !== '**') {
-       visitSegment(dirAbs, dirRel, index)
-@@ -144,6 +137,7 @@
-   }
- 
-   const visitSegment = (dirAbs: string, dirRel: string, index: number): void => {
+@@ -146,0 +130 @@
 +    if (dirRel !== '.' && isDirectoryExcluded(dirRel)) return
-     if (index >= segments.length) return
-     const segment = segments[index]
-     if (segment === undefined) return
-@@ -188,9 +182,9 @@
-   return out.sort()
- }
- 
+@@ -191 +175 @@
 -/** Whether a pattern segment contains `*` or `?` and is therefore wildcard. */
 +/** Whether a pattern segment contains a wildcard or character class. */
- function hasWildcard(segment: string): boolean {
+@@ -193 +177 @@
 -  return segment.includes('*') || segment.includes('?')
 +  return /[*?\[]/.test(segment)
- }
- 
- /**
-@@ -198,17 +192,19 @@
-  * @param root - absolute repository root.
-  * @param patterns - repository-relative glob patterns, processed in order.
-  * @param isExcluded - optional predicate over each matched relative path.
+@@ -200,0 +185 @@
 + * @param isDirectoryExcluded - optional predicate to prune discovery before entering a directory.
-  * @returns matched files in stable first-seen order.
-  */
- export function uniqueRepoFiles(
-   root: string,
-   patterns: readonly string[],
-   isExcluded: (relativePath: string) => boolean = () => false,
+@@ -206,0 +192 @@
 +  isDirectoryExcluded: (relativePath: string) => boolean = () => false,
- ): RepoFile[] {
-   const seen = new Set<string>()
-   const files: RepoFile[] = []
-   for (const pattern of patterns) {
+@@ -211 +197 @@
 -    for (const repoPath of expandGlob(root, pattern)) {
 +    for (const repoPath of expandGlob(root, pattern, isDirectoryExcluded)) {
-       if (isExcluded(repoPath)) continue
-       const abs = resolve(root, repoPath)
-       const real = realpathSync(abs)
+@@ -222,31 +207,0 @@
+-
+-/**
+- * Scan regex matches line by line and return the normalized matches rejected by
+- * a caller predicate.
+- * @param root - absolute repository root used for violation paths.
+- * @param absPath - absolute text-file path to scan.
+- * @param pattern - global regex matched independently against each line.
+- * @param normalize - maps raw regex text to the reference the gate evaluates.
+- * @param isViolation - returns true when the normalized reference is invalid.
+- * @returns every rejected reference in source order.
+- */
+-export function findReferenceViolations(
+-  root: string,
+-  absPath: string,
+-  pattern: RegExp,
+-  normalize: (raw: string) => string,
+-  isViolation: (ref: string) => boolean,
+-): ReferenceViolation[] {
+-  const file = relative(root, absPath).split(sep).join('/')
+-  const out: ReferenceViolation[] = []
+-  const lines = readFileSync(absPath, 'utf8').split('\n')
+-  for (let i = 0; i < lines.length; i++) {
+-    const line = lines[i]
+-    if (line === undefined) continue
+-    for (const match of line.matchAll(pattern)) {
+-      const ref = normalize(match[0])
+-      if (isViolation(ref)) out.push({ file, line: i + 1, ref })
+-    }
+-  }
+-  return out
+-}

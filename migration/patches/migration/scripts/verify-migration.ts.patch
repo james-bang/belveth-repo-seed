@@ -1,6 +1,6 @@
 --- /dev/null
-+++ migration/scripts/verify-migration.ts
-@@ -0,0 +1,54 @@
++++ b/migration/scripts/verify-migration.ts
+@@ -0,0 +1,53 @@
 +/** Check the recorded migration baseline; new adaptations require an explicit ledger update. */
 +import { createHash } from 'node:crypto'
 +import { existsSync, readFileSync } from 'node:fs'
@@ -17,13 +17,12 @@
 +  change: string
 +}
 +interface MigrationManifest {
-+  sourceCommit: string
 +  files: MigrationFile[]
 +  references: { path: string; hash: string }[]
 +}
 +const sha256 = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex')
 +
-+export function verifyMigration(root: string): string[] {
++function verifyMigration(root: string): string[] {
 +  const manifest: MigrationManifest = JSON.parse(readFileSync(resolve(root, 'migration/files.json'), 'utf8'))
 +  const violations: string[] = []
 +  const check = (path: string, expected: string): void => {

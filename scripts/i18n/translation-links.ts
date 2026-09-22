@@ -1,4 +1,4 @@
-/** Locale-aware resolution and byte-preserving rewrites for bilingual Markdown links. */
+/** Locale validation and comparison normalization for bilingual Markdown links. */
 
 import { existsSync, statSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
@@ -32,12 +32,6 @@ export interface TranslationLinkLocaleViolation {
   expectedUrl: string
 }
 
-/** Result of rewriting wrong-locale relative document links. */
-export interface TranslationLinkRewriteResult {
-  content: string
-  rewritten: number
-}
-
 interface TranslationPairTarget {
   source: string
   zh: string
@@ -49,7 +43,6 @@ interface ResolvedTranslationLink {
   suffix: string
   expectedPath: string
   expectedUrl: string
-  locale: 'en' | 'zh'
 }
 
 interface Replacement {
@@ -193,7 +186,6 @@ function resolveTranslationLink(
     suffix: authored.suffix,
     expectedPath,
     expectedUrl: `${expectedLocalePath(authored.path, locale, context, expectedPath)}${authored.suffix}`,
-    locale,
   }
 }
 
@@ -281,20 +273,6 @@ export function translationLinkLocaleViolations(
     })
   })
   return violations
-}
-
-/** Rewrite wrong-locale document links without reserializing surrounding Markdown. */
-export function rewriteTranslationLinkLocales(
-  markdown: string,
-  context: TranslationLinkContext,
-  skipTargets: readonly string[] = [],
-): TranslationLinkRewriteResult {
-  const replacements: Replacement[] = []
-  visitResolvedDocumentLinks(markdown, context, skipTargets, (_node, destination, resolved) => {
-    if (hasExpectedLocale(resolved)) return
-    replacements.push(replacementFor(destination, resolved.expectedUrl))
-  })
-  return { content: applyReplacements(markdown, replacements), rewritten: replacements.length }
 }
 
 /** Normalize only paired-document locale paths while retaining every other byte and URL suffix. */

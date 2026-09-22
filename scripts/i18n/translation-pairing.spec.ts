@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symli
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { parseMarkdown } from '../shared/markdown.ts'
 import {
   gitBlobHash,
   gitIndexPaths,
@@ -17,12 +18,10 @@ import {
   translationPairPaths,
 } from './translation-pairing-record.ts'
 import {
-  blobHash,
   isTranslationPairingManifestExcluded,
   isTranslationScopeFile,
   languageSwitcherTargets,
   pairAnchorOfArgument,
-  parseTranslationMarkdown,
   parseTranslationPairingCliArgs,
   parseTranslationPairingManifest,
   partitionGeneratedRegions,
@@ -60,7 +59,7 @@ const scopeFixture = parseTranslationPairingManifest(JSON.stringify({
 
 function signature(markdown: string) {
   return translationStructureSignature(
-    parseTranslationMarkdown(markdown),
+    parseMarkdown(markdown),
     'counterpart.zh.md',
     {
       repoRoot: process.cwd(), sourcePath: 'counterpart.md',
@@ -76,7 +75,7 @@ function fixtureSignature(
   switcherTarget: string,
 ) {
   return translationStructureSignature(
-    parseTranslationMarkdown(markdown),
+    parseMarkdown(markdown),
     switcherTarget,
     { repoRoot: root, sourcePath, isTranslationPairSource: fixturePairSource, markdown },
   )
@@ -96,6 +95,12 @@ function gitSupportsObjectFormat(format: 'sha256'): boolean {
 const supportsSha256ObjectFormat = gitSupportsObjectFormat('sha256')
 
 describe('translation pairing snapshots', () => {
+  it('computes the exact git blob hash', () => {
+    // `git hash-object` of the empty file and of "x\n" — pinned upstream values.
+    expect(gitBlobHash(Buffer.from(''))).toBe('e69de29bb2d1d6434b8b29ae775ad8c2e48c5391')
+    expect(gitBlobHash(Buffer.from('x\n'))).toBe('587be6b4c3f93f93c489c0111bba5596147a26cb')
+  })
+
   it('stores exact uncommitted bytes for later recovery by object ID', () => {
     const root = mkdtempSync(join(tmpdir(), 'dsh-translation-pairing-'))
     try {
@@ -252,7 +257,7 @@ describe('translation pairing switchers', () => {
     const markdown = `# README\n\nEnglish | [中文](${url})\n`
     const targets = languageSwitcherTargets('python/sdk/README.zh.md')
     expect(targets).toEqual(['README.zh.md'])
-    expect(translationStructureSignature(parseTranslationMarkdown(markdown), targets, {
+    expect(translationStructureSignature(parseMarkdown(markdown), targets, {
       repoRoot: process.cwd(), sourcePath: 'python/sdk/README.md',
       isTranslationPairSource: fixturePairSource, markdown,
     }).links).toEqual([url])
@@ -265,7 +270,7 @@ describe('translation pairing switchers', () => {
       writeFileSync(join(root, 'guide.zh.md'), '# 指南\n')
       const markdown = '# 指南\n\n[English](guide.md) | 中文\n\n[正文](guide.md)\n'
       expect(translationStructureSignature(
-        parseTranslationMarkdown(markdown),
+        parseMarkdown(markdown),
         languageSwitcherTargets('guide.md'),
         {
           repoRoot: root, sourcePath: 'guide.zh.md',
@@ -444,7 +449,7 @@ describe('translation structural signature', () => {
         '',
       ].join('\n')
       expect(translationStructureSignature(
-        parseTranslationMarkdown(markdown),
+        parseMarkdown(markdown),
         'guide.zh.md',
         {
           repoRoot: root, sourcePath: 'guide.md',
@@ -602,12 +607,6 @@ describe('generated regions', () => {
     expect(() => partitionGeneratedRegions('x\n<!-- END GENERATED a --> tail\n'))
       .toThrow('malformed generated region marker line')
   })
-
-  it('computes the exact git blob hash', () => {
-    // `git hash-object` of the empty file and of "x\n" — pinned upstream values.
-    expect(blobHash(Buffer.from(''))).toBe('e69de29bb2d1d6434b8b29ae775ad8c2e48c5391')
-    expect(blobHash(Buffer.from('x\n'))).toBe('587be6b4c3f93f93c489c0111bba5596147a26cb')
-  })
 })
 
 
@@ -674,6 +673,17 @@ describe('translation scope CLI', () => {
       const drift = verify()
       expect(drift.status).toBe(1)
       expect(drift.stderr).toContain('out of sync')
+      const recordPath = join(root, 'handbook/guide.i18n.yaml')
+      const confirmedRecord = readFileSync(recordPath, 'utf8')
+      for (const extraKey of ['guide.md', 'unexpected.md']) {
+        writeFileSync(recordPath, `${confirmedRecord}${extraKey}: ${gitBlobHash(Buffer.from(english))}\n`)
+        for (const args of [['handbook/guide.md'], []]) {
+          const malformedBrief = run('gen-translation-brief', args)
+          expect(malformedBrief.status).toBe(2)
+          expect(malformedBrief.stderr).toContain('malformed consistency record')
+        }
+      }
+      writeFileSync(recordPath, confirmedRecord)
       const brief = run('gen-translation-brief', ['handbook/guide.md'])
       expect(brief.status).toBe(0)
       expect(brief.stdout).toContain('Original instructions.')
@@ -693,6 +703,9 @@ describe('translation scope CLI', () => {
       const incomplete = verify()
       expect(incomplete.status).toBe(1)
       expect(incomplete.stderr).toContain('handbook/peer.md: incomplete pair')
+      const incompleteBrief = run('gen-translation-brief')
+      expect(incompleteBrief.status).toBe(2)
+      expect(incompleteBrief.stderr).toContain('handbook/peer.md: incomplete pair')
     } finally {
       rmSync(root, { recursive: true, force: true })
     }

@@ -12,6 +12,7 @@
 
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
+import { parseMarkdown } from '../shared/markdown.ts'
 import {
   gitBlobHash,
   gitIndexPaths,
@@ -25,7 +26,6 @@ import {
 } from './translation-pairing-record.ts'
 import {
   languageSwitcherTargets,
-  parseTranslationMarkdown,
   parseTranslationPairingCliArgs,
   parseTranslationPairingManifest,
   partitionGeneratedRegions,
@@ -285,8 +285,8 @@ for (const source of [...pairAnchors].sort()) {
     state.set(source, 'out-of-sync')
   }
 
-  const sourceTree = parseTranslationMarkdown(sourceText)
-  const zhTree = parseTranslationMarkdown(zhText)
+  const sourceTree = parseMarkdown(sourceText)
+  const zhTree = parseMarkdown(zhText)
   if (!hasLanguageSwitcher(zhTree, zhText, sourceSwitcherTargets)) {
     errors.push(`${zh}: missing language switcher — no link to ${basename(source)}`)
   }

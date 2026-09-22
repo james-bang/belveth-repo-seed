@@ -11,7 +11,7 @@
  */
 
 import type { Nodes } from 'mdast'
-import { parseTranslationMarkdown } from './translation-pairing.ts'
+import { parseMarkdown } from '../shared/markdown.ts'
 
 /** One block-level span of a Markdown document, in document order. */
 export interface MarkdownSpan {
@@ -79,7 +79,7 @@ export function markdownUnits(markdown: string): MarkdownSpan[] {
     }
     if ('children' in node) for (const [index, child] of node.children.entries()) visit(child, `${path}.${index}`)
   }
-  visit(parseTranslationMarkdown(markdown), 'root')
+  visit(parseMarkdown(markdown), 'root')
   positions.sort((left, right) => left.startLine - right.startLine)
   const lines = linesOf(markdown)
   return positions.map((position, index) => ({
@@ -110,7 +110,7 @@ export function sectionSpans(markdown: string): MarkdownSpan[] {
     }
     if ('children' in node) for (const child of node.children) visit(child)
   }
-  visit(parseTranslationMarkdown(markdown))
+  visit(parseMarkdown(markdown))
   headings.sort((left, right) => left.line - right.line)
   const lines = linesOf(markdown)
   const spans: MarkdownSpan[] = []

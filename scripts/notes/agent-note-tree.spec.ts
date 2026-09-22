@@ -24,7 +24,7 @@ describe('Agent Note tree', () => {
   it.each(['proposed', 'implemented', 'rejected'])('accepts a standalone English %s Note without i18n files', lifecycle => {
     const rel = `${lifecycle}/process/2026-09-22-english.md`
     expect(walkAgentNoteTree(fixture([rel]))).toEqual({
-      notes: [{ lifecycle, rel, date: '2026-09-22' }],
+      notes: [{ lifecycle, rel }],
       errors: [],
     })
   })
@@ -45,8 +45,8 @@ describe('Agent Note tree', () => {
     expect(result.errors).toEqual([])
     expect(result.notes).toHaveLength(2)
     expect(result.notes).toEqual(expect.arrayContaining([
-      { lifecycle: 'implemented', rel: source, date: '2026-09-22' },
-      { lifecycle: 'implemented', rel: single, date: '2026-09-22' },
+      { lifecycle: 'implemented', rel: source },
+      { lifecycle: 'implemented', rel: single },
     ]))
   })
 

@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 
 import { capabilitySamples } from './fixtures/capability-samples.ts'
-import { replacementReviews, verifyContentLifecycle } from './content-lifecycle.ts'
+import { verifyContentLifecycle } from './content-lifecycle.ts'
 import { verifyI18nLifecycle } from './i18n-lifecycle.ts'
 import { lifecycleResults, type LifecycleHost } from './lifecycle-host.ts'
 import { verifyEmptyNotesExit, verifyMonolingualNotes, verifyNotesLifecycle } from './notes-lifecycle.ts'
@@ -608,7 +608,7 @@ try {
   complete = true
 } finally {
   mkdirSync(join(seed, '.artifacts'), { recursive: true })
-  writeFileSync(join(seed, '.artifacts/adoption-acceptance.json'), JSON.stringify({ complete, node: process.version, requestedCases: requestedCases ?? null, exercisedCases, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'migration/files.json'))).digest('hex'), temporary, stableDeliveries, generatedDocuments, lifecycleResults, replacementReviews, results }, null, 2) + '\n')
+  writeFileSync(join(seed, '.artifacts/adoption-acceptance.json'), JSON.stringify({ complete, node: process.version, requestedCases: requestedCases ?? null, exercisedCases, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'migration/files.json'))).digest('hex'), temporary, stableDeliveries, generatedDocuments, lifecycleResults, results }, null, 2) + '\n')
   if (complete) rmSync(temporary, { recursive: true, force: true })
   else console.error(`Adoption fixture retained: ${temporary}`)
 }

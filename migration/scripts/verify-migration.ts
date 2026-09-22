@@ -14,13 +14,12 @@ interface MigrationFile {
   change: string
 }
 interface MigrationManifest {
-  sourceCommit: string
   files: MigrationFile[]
   references: { path: string; hash: string }[]
 }
 const sha256 = (file: string): string => createHash('sha256').update(readFileSync(file)).digest('hex')
 
-export function verifyMigration(root: string): string[] {
+function verifyMigration(root: string): string[] {
   const manifest: MigrationManifest = JSON.parse(readFileSync(resolve(root, 'migration/files.json'), 'utf8'))
   const violations: string[] = []
   const check = (path: string, expected: string): void => {

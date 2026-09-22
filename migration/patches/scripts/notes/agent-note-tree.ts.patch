@@ -1,63 +1,42 @@
---- migration/upstream/scripts/agent-note-tree.ts.txt
-+++ scripts/notes/agent-note-tree.ts
-@@ -6,7 +6,7 @@
- import { globSync, readdirSync } from 'node:fs'
- import { resolve, sep } from 'node:path'
-
+--- a/scripts/notes/agent-note-tree.ts
++++ b/scripts/notes/agent-note-tree.ts
+@@ -9 +9 @@
 -export const agentNoteRoot = resolve(import.meta.dirname, '../.agents/notes')
 +export const agentNoteRoot = resolve(import.meta.dirname, '../../.agents/notes')
-
- /** The closed set of active Agent Note lifecycles (top-level folders under .agents/notes/). */
- const AGENT_NOTE_LIFECYCLES = ['proposed', 'implemented', 'rejected'] as const
-@@ -36,14 +36,15 @@
- /**
-  * Walk the Agent Note tree, enforcing the structure rules. Returns every valid Agent Note
-  * plus one error string per violation (unknown lifecycle or class folder, bad
+@@ -28 +28 @@
+-export interface AgentNote {
++interface AgentNote {
+@@ -32,2 +31,0 @@
+-  /** `yyyy-mm-dd` from the filename. */
+-  date: string
+@@ -39 +37,2 @@
 - * depth, or bad filename). Callers treat a non-empty error list as fatal.
 + * depth, bad filename, or incomplete companions). Callers treat a non-empty
 + * error list as fatal. Bilingual scope and content consistency belong to i18n.
-  */
+@@ -41 +40 @@
 -export function walkAgentNoteTree(): { notes: AgentNote[]; errors: string[] } {
 +export function walkAgentNoteTree(root = agentNoteRoot): { notes: AgentNote[]; errors: string[] } {
-   const notes: AgentNote[] = []
-   const errors: string[] = []
-   // The lifecycle set is closed too: any directory under .agents/notes/ that is not
-   // a known lifecycle would otherwise hold Agent Notes invisible to the walk below.
+@@ -46 +45 @@
 -  for (const entry of readdirSync(agentNoteRoot, { withFileTypes: true })) {
 +  for (const entry of readdirSync(root, { withFileTypes: true })) {
-     if (entry.name === 'INDEX.md') {
-       errors.push('structure: INDEX.md — centralized Agent Note indexes are forbidden; browse the lifecycle/class tree or search the repository')
-       continue
-@@ -55,13 +56,12 @@
-     }
-   }
-   for (const lifecycle of AGENT_NOTE_LIFECYCLES) {
+@@ -58 +57,5 @@
 -    for (const match of globSync(`${lifecycle}/**/*.md`, { cwd: agentNoteRoot }).map(path => path.split(sep).join('/')).sort()) {
 +    const artifacts = new Set(globSync(`${lifecycle}/**/*.{md,i18n.yaml}`, { cwd: root }).map(path => path.split(sep).join('/')))
 +    const anchors = new Set([...artifacts]
 +      .filter(path => !(path.split('/').length === 2 && ROOT_ALLOWLIST.has(path.split('/')[1] ?? '')))
 +      .map(path => path.replace(/\.(?:zh\.md|i18n\.yaml)$/, '.md')))
 +    for (const match of [...anchors].sort()) {
-       const segs = match.split('/')
+@@ -60,5 +62,0 @@
 -      // Allowlisted file directly at the lifecycle root (e.g. implemented/AGENTS.md).
 -      if (segs.length === 2 && ROOT_ALLOWLIST.has(segs[1] ?? '')) continue
 -      // A Chinese counterpart (foo.zh.md, docs/i18n/README.md) is the SAME Agent Note,
 -      // indexed via its English filename; the pairing gate owns its consistency.
 -      if (match.endsWith('.zh.md')) continue
-       const cls = segs[1]
-       const base = segs[2]
-       if (segs.length !== 3 || cls === undefined || base === undefined) {
-@@ -76,7 +76,12 @@
-         errors.push(`structure: ${match} — filename must be yyyy-mm-dd-topic.md`)
-         continue
-       }
+@@ -79 +77,6 @@
 -      notes.push({ lifecycle, rel: match, date: base.slice(0, 10) })
 +      const companions = [match.replace(/\.md$/, '.zh.md'), match.replace(/\.md$/, '.i18n.yaml')]
 +      if (companions.some(path => artifacts.has(path))) {
 +        const missing = [match, ...companions].filter(path => !artifacts.has(path))
 +        if (missing.length > 0) errors.push(`structure: ${match} — incomplete Agent Note triplet; missing ${missing.join(', ')}`)
 +      }
-+      if (artifacts.has(match)) notes.push({ lifecycle, rel: match, date: base.slice(0, 10) })
-     }
-   }
-   return { notes, errors }
++      if (artifacts.has(match)) notes.push({ lifecycle, rel: match })

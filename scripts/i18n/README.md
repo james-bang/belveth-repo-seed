@@ -34,7 +34,7 @@ node --import tsx scripts/i18n/verify-translation-pairing.ts --write <pair>
 
 Checking does not change the pair. Confirmation writes the pair’s sidecar and stores exact content in the local Git object database with snapshot references. Submit both documents and their record together. A missing historical object is an error; recover it from a repository that owns it. Structural and hash checks do not establish semantic fidelity.
 
-The brief command prints change context rather than translating prose. Its optional --apply flag writes the counterpart only for eligible code-fence-only changes; review and confirmation remain separate steps.
+The brief command prints change context rather than translating prose. Explicit requests and discovery report malformed or incomplete recorded pairs as errors. Its optional --apply flag writes the counterpart only for eligible code-fence-only changes; review and confirmation remain separate steps.
 
 <a id="internals"></a>
 
@@ -42,7 +42,7 @@ The brief command prints change context rather than translating prose. Its optio
 
 [verify-translation-pairing.ts](verify-translation-pairing.ts) coordinates checking and confirmation. [translation-pairing.ts](translation-pairing.ts) owns scope and structural comparison, [translation-pairing-record.ts](translation-pairing-record.ts) owns record paths and parsing, and [translation-pairing-git.ts](translation-pairing-git.ts) owns Git content access and snapshots.
 
-[gen-translation-brief.ts](gen-translation-brief.ts) loads confirmed text and renders a brief through [translation-brief.ts](translation-brief.ts). [translation-links.ts](translation-links.ts) supplies link comparison and rewriting. [translation-pairing.manifest.json](translation-pairing.manifest.json) defines `include` and `ignore` globs plus explicit `excluded` exceptions. Includes match English anchor paths; all three artifacts share that scope. `ignore` skips active maintenance while allowing existing triplets; `excluded` forbids a translation and sidecar. Review scope changes under the pairing contract.
+[gen-translation-brief.ts](gen-translation-brief.ts) loads confirmed text and renders a brief through [translation-brief.ts](translation-brief.ts). [translation-links.ts](translation-links.ts) checks link locales and normalizes targets for comparison. [translation-pairing.manifest.json](translation-pairing.manifest.json) defines `include` and `ignore` globs plus explicit `excluded` exceptions. Includes match English anchor paths; all three artifacts share that scope. `ignore` skips active maintenance while allowing existing triplets; `excluded` forbids a translation and sidecar. Review scope changes under the pairing contract.
 
 <a id="validation"></a>
 

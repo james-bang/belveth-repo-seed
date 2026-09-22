@@ -6,7 +6,6 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   normalizeTranslationMarkdownLinks,
-  rewriteTranslationLinkLocales,
   translationLinkLocaleViolations,
   type TranslationLinkContext,
 } from './translation-links.ts'
@@ -51,7 +50,6 @@ function linkContext(
 function expectUnchangedLinkInput(root: string, input: string): void {
   const context = linkContext(root, 'docs/guide.md')
   expect(translationLinkLocaleViolations(input, context)).toEqual([])
-  expect(rewriteTranslationLinkLocales(input, context)).toEqual({ content: input, rewritten: 0 })
   expect(normalizeTranslationMarkdownLinks(input, context)).toBe(input)
 }
 
@@ -69,7 +67,7 @@ describe('translation link locale validation', () => {
     }])
   })
 
-  it('rewrites an encoded exact filename without changing its query or fragment suffix', () => {
+  it('reports the expected locale for an encoded filename while preserving the URL suffix', () => {
     const root = fixture()
     const input = '[概览](reference%2Emd?view=full&amp;mode=all#overview)\n'
     expect(translationLinkLocaleViolations(
@@ -79,22 +77,17 @@ describe('translation link locale validation', () => {
       url: 'reference%2Emd?view=full&amp;mode=all#overview',
       expectedUrl: 'reference.zh.md?view=full&amp;mode=all#overview',
     })
-    expect(rewriteTranslationLinkLocales(input, linkContext(root, 'docs/guide.zh.md'))).toEqual({
-      content: '[概览](reference.zh.md?view=full&amp;mode=all#overview)\n',
-      rewritten: 1,
-    })
   })
 
   it('encodes each exact path segment with only RFC 3986 unreserved characters', () => {
     const root = fixture()
     const input = '[保留](a%29%23%3Fb%2Emd?view=full#section)\n'
     const repositoryFiles = new Set(['docs/a)#?b.md', 'docs/a)#?b.zh.md'])
-    expect(rewriteTranslationLinkLocales(
+    expect(translationLinkLocaleViolations(
       input,
       linkContext(root, 'docs/guide.zh.md', path => repositoryFiles.has(path)),
-    )).toEqual({
-      content: '[保留](a%29%23%3Fb.zh.md?view=full#section)\n',
-      rewritten: 1,
+    )[0]).toMatchObject({
+      expectedUrl: 'a%29%23%3Fb.zh.md?view=full#section',
     })
   })
 
@@ -129,8 +122,6 @@ describe('translation link locale validation', () => {
     const root = fixture()
     const input = '[Section](section/)\n'
     expect(translationLinkLocaleViolations(input, linkContext(root, 'docs/guide.zh.md'))).toEqual([])
-    expect(rewriteTranslationLinkLocales(input, linkContext(root, 'docs/guide.zh.md')))
-      .toEqual({ content: input, rewritten: 0 })
   })
 
   it('exempts the language switcher target explicitly', () => {
@@ -155,11 +146,6 @@ describe('translation link locale validation', () => {
       url: 'guide.md',
       expectedUrl: 'guide.zh.md',
     }])
-    expect(rewriteTranslationLinkLocales(
-      markdown,
-      linkContext(root, 'docs/guide.zh.md'),
-      ['guide.md'],
-    ).content).toBe('# 指南\n\n[English](guide.md) | 中文\n\n[正文](guide.zh.md)\n')
   })
 
   it('uses the selected content plane for target existence without deriving scope from siblings', () => {
@@ -182,25 +168,22 @@ describe('translation link locale validation', () => {
   })
 })
 
-describe('translation link rewriting and normalization', () => {
-  it('rewrites only the destination while preserving the suffix and title', () => {
+describe('translation link normalization', () => {
+  it('normalizes only the destination while preserving the suffix and title', () => {
     const root = fixture()
     const input = '[概览](reference.md?view=full&amp;mode=all#overview "reference.md title")\n'
-    expect(rewriteTranslationLinkLocales(
+    expect(normalizeTranslationMarkdownLinks(
       input,
       linkContext(root, 'docs/guide.zh.md'),
-    )).toEqual({
-      content: '[概览](reference.zh.md?view=full&amp;mode=all#overview "reference.md title")\n',
-      rewritten: 1,
-    })
+    )).toBe('[概览](dsh-translation-target:docs/reference.md?view=full&amp;mode=all#overview "reference.md title")\n')
   })
 
-  it('rewrites link definitions without changing their labels', () => {
+  it('normalizes link definitions without changing their labels', () => {
     const root = fixture()
-    expect(rewriteTranslationLinkLocales(
+    expect(normalizeTranslationMarkdownLinks(
       '[概览][ref]\n\n[ref]: <reference.md#overview> "title"\n',
       linkContext(root, 'docs/guide.zh.md'),
-    ).content).toBe('[概览][ref]\n\n[ref]: <reference.zh.md#overview> "title"\n')
+    )).toBe('[概览][ref]\n\n[ref]: <dsh-translation-target:docs/reference.md#overview> "title"\n')
   })
 
   it('uses only the first duplicate reference definition', () => {

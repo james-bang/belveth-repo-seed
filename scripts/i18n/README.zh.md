@@ -34,7 +34,7 @@ node --import tsx scripts/i18n/verify-translation-pairing.ts --write <pair>
 
 检查不修改配对。确认会写入 该配对的 sidecar，并将精确内容保存到本地 Git 对象数据库及快照引用。两篇文档与记录应一起提交。历史对象缺失时会报错，需从持有它的仓库恢复。结构和哈希检查不能证明语义忠实。
 
-简报命令输出变化上下文，不翻译正文。可选的 --apply 参数仅对符合条件的纯代码围栏变更写入另一侧；审查与确认仍需单独完成。
+简报命令输出变化上下文，不翻译正文。显式请求与自动发现都会报告已记录配对的格式错误或文件缺失。可选的 --apply 参数仅对符合条件的纯代码围栏变更写入另一侧；审查与确认仍需单独完成。
 
 <a id="internals"></a>
 
@@ -42,7 +42,7 @@ node --import tsx scripts/i18n/verify-translation-pairing.ts --write <pair>
 
 [verify-translation-pairing.ts](verify-translation-pairing.ts)编排检查与确认。[translation-pairing.ts](translation-pairing.ts)负责范围和结构比较，[translation-pairing-record.ts](translation-pairing-record.ts)负责记录路径与解析，[translation-pairing-git.ts](translation-pairing-git.ts)负责 Git 内容读取与快照。
 
-[gen-translation-brief.ts](gen-translation-brief.ts)加载确认正文，通过 [translation-brief.ts](translation-brief.ts)生成简报。[translation-links.ts](translation-links.ts)提供链接比较与改写。[translation-pairing.manifest.json](translation-pairing.manifest.json)定义 `include`、`ignore` glob 及显式 `excluded` 例外。纳入规则匹配英文基准路径，三个文件共用该范围。`ignore` 跳过活动维护但允许已有三件套；`excluded` 禁止译文与 sidecar。范围变更须按配对约定审查。
+[gen-translation-brief.ts](gen-translation-brief.ts)加载确认正文，通过 [translation-brief.ts](translation-brief.ts)生成简报。[translation-links.ts](translation-links.ts)检查链接目标语言，并为比较规范化目标。[translation-pairing.manifest.json](translation-pairing.manifest.json)定义 `include`、`ignore` glob 及显式 `excluded` 例外。纳入规则匹配英文基准路径，三个文件共用该范围。`ignore` 跳过活动维护但允许已有三件套；`excluded` 禁止译文与 sidecar。范围变更须按配对约定审查。
 
 <a id="validation"></a>
 

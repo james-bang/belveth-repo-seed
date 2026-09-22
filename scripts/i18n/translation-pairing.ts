@@ -1,17 +1,10 @@
 /**
- * Pure parsing and structural helpers for the bilingual-document pairing
- * gate. Kept separate from the CLI so corpus discovery and signature behavior
- * can be regression-tested without reading or mutating the repository tree.
- * Also the one home of the generated-region grammar and the pair-record
- * primitives, shared by the pairing gate and the region-injecting generators.
+ * Scope, generated-region grammar, and structural helpers for the
+ * bilingual-document pairing gate.
  */
 
-import { createHash } from 'node:crypto'
 import { basename, relative, sep } from 'node:path'
 import { repoPathMatches, uniqueRepoFiles } from '../shared/repo-files.ts'
-import { fromMarkdown } from 'mdast-util-from-markdown'
-import { gfmFromMarkdown } from 'mdast-util-gfm'
-import { gfm } from 'micromark-extension-gfm'
 import type { Nodes } from 'mdast'
 import {
   languageSwitcherLinkOffset,
@@ -67,61 +60,6 @@ export function partitionGeneratedRegions(content: string): { regions: string[];
   }
   if (open) throw new Error('generated region BEGIN marker without an END')
   return { regions, stripped: kept.join('\n') }
-}
-
-/**
- * Full git blob hash of file content (what `git hash-object` prints).
- * @param content - Exact file bytes.
- * @returns The 40-hex-digit SHA-1 blob hash.
- */
-export function blobHash(content: Buffer): string {
-  const hash = createHash('sha1')
-  hash.update(`blob ${content.byteLength}\0`)
-  hash.update(content)
-  return hash.digest('hex')
-}
-
-const PAIR_META_LINE = /^([^:#]+\.md): ([0-9a-f]{40})$/
-
-/**
- * Parse a `foo.i18n.yaml` consistency record into basename → recorded blob
- * hash, or undefined when any non-comment line deviates from the exact
- * `<basename>.md: <40-hex>` format or repeats a key. Consumers must
- * additionally require exactly the two expected basenames — a renamed key is
- * a malformed record, never a silently-missing entry.
- * @param content - Sidecar file text.
- * @returns The recorded map, or undefined for a malformed record.
- */
-export function parsePairMeta(content: string): Map<string, string> | undefined {
-  const out = new Map<string, string>()
-  for (const line of content.split('\n')) {
-    if (line === '' || line.startsWith('#')) continue
-    const match = PAIR_META_LINE.exec(line)
-    if (!match?.[1] || !match[2]) return undefined
-    if (out.has(match[1])) return undefined
-    out.set(match[1], match[2])
-  }
-  return out
-}
-
-/**
- * Render a `foo.i18n.yaml` consistency record.
- * @param source - Repo-relative English path.
- * @param sourceHash - Blob hash of the English side.
- * @param zh - Repo-relative Chinese path.
- * @param zhHash - Blob hash of the Chinese side.
- * @returns The exact sidecar file content.
- */
-export function renderPairMeta(source: string, sourceHash: string, zh: string, zhHash: string): string {
-  return [
-    '# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each',
-    '# side as of the last confirmed-consistent state. Both languages carry equal authority;',
-    '# after editing either side, bring the other along and re-record with:',
-    `#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write ${source}`,
-    `${basename(source)}: ${sourceHash}`,
-    `${basename(zh)}: ${zhHash}`,
-    '',
-  ].join('\n')
 }
 
 /** Project-owned bilingual scope and pairing-format exemptions. */
@@ -282,11 +220,6 @@ export interface TranslationStructureSignature {
   lists: string[]
   /** Every link target in order; the language switcher is excluded. */
   links: string[]
-}
-
-/** Parse Markdown with the same GFM extensions used by the pairing gate. */
-export function parseTranslationMarkdown(content: string): Nodes {
-  return fromMarkdown(content, { extensions: [gfm()], mdastExtensions: [gfmFromMarkdown()] })
 }
 
 /** Return the relative link to the same-directory counterpart. */

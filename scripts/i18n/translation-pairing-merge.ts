@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { parseMarkdown } from '../shared/markdown.ts'
 import {
   GIT_COMMAND_MAX_BUFFER,
   gitBlobHash,
@@ -14,7 +15,6 @@ import {
 } from './translation-pairing-git.ts'
 import {
   languageSwitcherTargets,
-  parseTranslationMarkdown,
   parseTranslationPairingManifest,
   translationPairSourcePredicate,
   translationStructureDiff,
@@ -175,8 +175,8 @@ function assertMergedPairStructure(
 ): void {
   const sourceText = source.toString('utf8')
   const zhText = zh.toString('utf8')
-  const sourceTree = parseTranslationMarkdown(sourceText)
-  const zhTree = parseTranslationMarkdown(zhText)
+  const sourceTree = parseMarkdown(sourceText)
+  const zhTree = parseMarkdown(zhText)
   const indexFiles = gitMergeInputPaths(root)
   const repositoryFileExists = (path: string): boolean => indexFiles.has(path)
   const sourceSwitcherTargets = languageSwitcherTargets(paths.source)

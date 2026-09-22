@@ -1,5 +1,5 @@
 --- /dev/null
-+++ scripts/capabilities/adoption-acceptance.ts
++++ b/scripts/capabilities/adoption-acceptance.ts
 @@ -0,0 +1,614 @@
 +/** Validate the published manual adoption recipe on independent Python hosts; this is not an installer. */
 +import assert from 'node:assert/strict'
@@ -10,7 +10,7 @@
 +import { dirname, join, resolve } from 'node:path'
 +
 +import { capabilitySamples } from './fixtures/capability-samples.ts'
-+import { replacementReviews, verifyContentLifecycle } from './content-lifecycle.ts'
++import { verifyContentLifecycle } from './content-lifecycle.ts'
 +import { verifyI18nLifecycle } from './i18n-lifecycle.ts'
 +import { lifecycleResults, type LifecycleHost } from './lifecycle-host.ts'
 +import { verifyEmptyNotesExit, verifyMonolingualNotes, verifyNotesLifecycle } from './notes-lifecycle.ts'
@@ -611,7 +611,7 @@
 +  complete = true
 +} finally {
 +  mkdirSync(join(seed, '.artifacts'), { recursive: true })
-+  writeFileSync(join(seed, '.artifacts/adoption-acceptance.json'), JSON.stringify({ complete, node: process.version, requestedCases: requestedCases ?? null, exercisedCases, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'migration/files.json'))).digest('hex'), temporary, stableDeliveries, generatedDocuments, lifecycleResults, replacementReviews, results }, null, 2) + '\n')
++  writeFileSync(join(seed, '.artifacts/adoption-acceptance.json'), JSON.stringify({ complete, node: process.version, requestedCases: requestedCases ?? null, exercisedCases, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'migration/files.json'))).digest('hex'), temporary, stableDeliveries, generatedDocuments, lifecycleResults, results }, null, 2) + '\n')
 +  if (complete) rmSync(temporary, { recursive: true, force: true })
 +  else console.error(`Adoption fixture retained: ${temporary}`)
 +}
