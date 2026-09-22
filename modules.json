@@ -90,14 +90,14 @@
       "docs/AGENTS.md",
       "scripts/markdown",
       "scripts/shared",
-      ".agents/skills/dsh-doc",
-      ".agents/skills/dsh-prose-standard",
-      ".agents/skills/dsh-trim-cot-leakage"
+      "scripts/skills",
+      ".agents/skills"
     ],
     "checks": [
       "verify-md-links",
       "verify-md-wrap",
-      "verify-doc-budgets"
+      "verify-doc-budgets",
+      "verify-skill-invocation-metadata"
     ]
   },
   "modules": {
@@ -105,46 +105,17 @@
       "requires": [],
       "files": [
         "docs/i18n",
-        "scripts/i18n",
-        "scripts/skills",
-        ".agents/skills/dsh-translate-docs"
+        "scripts/i18n"
       ],
       "checks": [
-        "verify-skill-invocation-metadata",
         "verify-translation-pairing",
         "verify-translation-prompt"
-      ]
-    },
-    "base-docs": {
-      "requires": [],
-      "files": [
-        "docs/architecture.md",
-        "docs/architecture.zh.md",
-        "docs/architecture.i18n.yaml",
-        "docs/development.md",
-        "docs/development.zh.md",
-        "docs/development.i18n.yaml",
-        "docs/testing.md",
-        "docs/testing.zh.md",
-        "docs/testing.i18n.yaml"
-      ]
-    },
-    "subsystems": {
-      "requires": [],
-      "files": [
-        "docs/subsystems"
       ]
     },
     "guide": {
       "requires": [],
       "files": [
         "docs/guide"
-      ]
-    },
-    "cookbook": {
-      "requires": [],
-      "files": [
-        "docs/cookbook"
       ]
     },
     "postmortem": {
@@ -165,7 +136,6 @@
         ".agents/notes/implemented/AGENTS.md",
         ".agents/notes/archived/AGENTS.md",
         ".agents/notes/archived/manifest.json",
-        ".agents/skills/dsh-archive-agent-notes",
         "scripts/notes"
       ],
       "checks": [
@@ -174,12 +144,16 @@
         "verify-archived-agent-notes"
       ]
     },
-    "development-methods": {
+    "reference": {
       "requires": [],
       "files": [
-        ".agents/skills/dsh-find-simplifications",
-        ".agents/skills/dsh-pre-push-checks",
-        ".agents/skills/dsh-code-review"
+        "docs/reference"
+      ]
+    },
+    "testing": {
+      "requires": [],
+      "files": [
+        "docs/testing"
       ]
     }
   }

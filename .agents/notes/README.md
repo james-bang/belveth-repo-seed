@@ -4,7 +4,7 @@ English | [中文](README.zh.md)
 
 One kind of design doc lives here. An **Agent Note** records a decision or proposal that affects this codebase — the *why* and *what we gave up*, the parts code and docs can't carry. This file defines where Agent Notes live, when to write one, and [the in-file format](#the-file-format).
 
-Adopting Notes requires i18n for every active English/Chinese/sidecar triplet. The [project entry](../../AGENTS.md) binds actual checks and documentation scope. Preserve existing host records and archive-manifest bytes during adoption; only a new host without a manifest starts empty. Keep archive paths in historical ignore with inbound-link and seal checks, never in a no-pair exception.
+Adopting Notes requires the project entry to explicitly require [i18n](../../docs/i18n/README.md) for every active English/Chinese/sidecar triplet. Report missing adoption or uncovered active records instead of silently enabling i18n or widening unrelated scope. The [project entry](../../AGENTS.md) binds actual checks and documentation scope. Preserve existing host records and archive-manifest bytes during adoption; only a new host without a manifest starts empty. Keep archive paths in historical ignore with inbound-link and seal checks, never in a no-pair exception.
 
 ## Layout and naming
 

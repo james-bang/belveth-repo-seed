@@ -1,6 +1,6 @@
 --- /dev/null
 +++ scripts/markdown/README.zh.md
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,48 @@
 +---
 +description: "检查相对链接、段落格式和文档预算，不改写源文件。"
 +---
@@ -35,6 +35,8 @@
 +预算检查只读取 [doc-budgets.manifest.json](doc-budgets.manifest.json)，不覆盖全部文档。文件缺失、预算值无效或超出预算都会失败。三个命令均报告违规，失败时返回非零状态。修正报告指出的源文件或权威配置后，重新检查。
 +
 +<a id="internals"></a>
++
++只有[条件引用](../shared/conditional-links.ts)列出的专用 skill 精确链接，才可在对应可选模块入口不存在时缺少目标。入口或目标存在后照常检查目标和锚点。这用于独立交付的可选材料，不解析 Markdown 采用声明，也不豁免普通 skill 链接。
 +
 +## 实现与验证
 +

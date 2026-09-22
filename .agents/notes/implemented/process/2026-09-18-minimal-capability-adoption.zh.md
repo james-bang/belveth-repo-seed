@@ -6,6 +6,8 @@ Status: implemented
 
 ## Problem
 
+[Markdown 组合决定](2026-09-22-markdown-module-composition.zh.md)部分替代本记录的模块分类、skills 归属与接入入口。独立要求与历史证据仍在其记录范围内有效。
+
 接入样例若为每个宿主删除缺失模块的义务或改写稳定指令，就不能证明能力可复用。公共文档强制双语方法，也会阻止单语项目仅选择 Guide。
 
 ## Decision

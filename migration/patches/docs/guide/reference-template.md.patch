@@ -1,5 +1,5 @@
 --- /dev/null
-+++ docs/guide/reference-template.md
++++ docs/reference/reference-template.md
 @@ -0,0 +1,57 @@
 +---
 +description: "Explain a bounded behavior or configuration choice for lookup."

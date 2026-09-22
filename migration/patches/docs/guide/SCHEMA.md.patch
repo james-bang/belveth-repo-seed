@@ -2,7 +2,7 @@
 +++ docs/guide/SCHEMA.md
 @@ -0,0 +1,71 @@
 +---
-+description: "Help users and extension authors complete a task or look up behavior. Select a tutorial or reference before filling the page."
++description: "Help users, extension authors and contributors complete and verify a task. Choose a tutorial or recipe for the reader’s starting state."
 +---
 +
 +# Guide SCHEMA
@@ -11,7 +11,7 @@
 +
 +## Summary
 +
-+Help users and extension authors complete a task or look up behavior. Select a tutorial or reference before filling the page.
++Help users, extension authors and contributors complete and verify a task. Choose a tutorial or recipe for the reader’s starting state.
 +
 +## Table of Contents
 +
@@ -27,7 +27,7 @@
 +
 +Use the [shared methods](README.md#section-3) for document organization, evidence review and prose. This SCHEMA is a writing and review contract for people and LLMs, not a machine-parsed format. The host’s rule entry identifies source, operations, tests and decision records.
 +
-+Name the primary reader, their problem and the outcome or lookup they need. Product use and extension belong here; the host routes repository contribution, engineering maintenance and collaboration procedures to their own documentation. Link detailed interface contracts to their actual source or reference owner rather than embedding them in a user task.
++Name the primary reader, their problem and the outcome they need. Product use, extension, repository contribution, engineering maintenance and collaboration belong here when the primary purpose is completing a task. Link detailed interface contracts to their actual source or reference owner rather than embedding them in a user task.
 +
 +
 +<a id="section-2"></a>
@@ -36,7 +36,7 @@
 +
 +Use a [tutorial](template.md) for an ordered path from a known starting state to an observable result. First run of a task is a tutorial. Establish prerequisites before dependent concepts, introduce advanced details only when needed and link deeper references.
 +
-+Use a [reference](reference-template.md) for lookup: configuration, behavior, choice conditions and limits. Configuration precedence is a reference topic; it needs selection semantics and examples, not invented numbered steps. Keep a tutorial’s common path clear of a full parameter catalog.
++For repeatable operations, use the [recipe requirements](recipe-rules.md) and [recipe template](recipe-template.md). For contributor setup, start with the [development template](development.md). Keep a tutorial’s common path clear of full parameter catalogs; pure lookup material belongs with the host’s authoritative references, without requiring another module.
 +
 +Split substantial mixed tutorial and reference content and link both ways where useful. Label a short supplemental section when splitting would add little value. Classify by reader intent, not the existence of commands or a filename.
 +
@@ -54,7 +54,7 @@
 +
 +A tutorial gives dependency-ordered actions, exact commands or interaction steps, expected observations, the final success signal, and likely failure recognition and recovery. Explain inputs and placeholders before use. A reader must be able to start from the stated environment without guessing omitted setup.
 +
-+A reference states scope, behavior and selection semantics, supported and unsupported cases, limits and examples that resolve likely ambiguity. For configuration precedence, explain which source wins, when each condition matches, how invalid input fails and how to diagnose it. Link the tutorial for first-time setup; do not imply an example exhausts the supported behavior.
++For operations with retry, cleanup, persistent data or recovery requirements, also apply the recipe requirements. Preserve necessary task context and cite the host’s existing facts; report missing prerequisites instead of inventing them.
 +
 +
 +<a id="section-5"></a>
@@ -67,7 +67,7 @@
 +
 +When a feature, entry point or configuration changes, recheck affected guides and examples. Update the affected content, host navigation and inbound links. If the host publishes a documentation website, update its mapping and verify page links; without a website there is no publishing step.
 +
-+Completion requires the intended reader to complete the task or resolve the lookup without missing critical prerequisites. Review semantic coverage and run the documentation checks selected by the host’s rule entry; report partial verification rather than equating a green format check with successful use.
++Completion requires the intended reader to complete the task without missing critical prerequisites. Review semantic coverage and run the documentation checks selected by the host’s rule entry; report partial verification rather than equating a green format check with successful use.
 +
 +## Dev Note
 +

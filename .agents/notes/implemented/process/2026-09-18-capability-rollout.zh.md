@@ -6,6 +6,8 @@ Status: implemented
 
 ## Problem
 
+[Markdown 组合决定](2026-09-22-markdown-module-composition.zh.md)部分替代本记录的模块分类、skills 归属与接入入口。独立要求与历史证据仍在其记录范围内有效。
+
 可选内容与开发方法的规则若要求双语工具或固定事实模板路径，就无法独立采用。接入时改写模块正文会隐藏这些依赖，复制 seed 归档清单还可能覆盖宿主历史封存。
 
 ## Decision

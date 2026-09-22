@@ -12,7 +12,7 @@ Select modules for a new or existing target project, preserve its own facts and 
 
 ## Table of Contents
 
-- [Select files](#section-1)
+- [Choose capabilities in project Markdown](#section-1)
 - [Merge host configuration](#section-2)
 - [Bind facts and route tasks](#section-3)
 - [Configure scopes and checks](#section-4)
@@ -23,13 +23,25 @@ Select modules for a new or existing target project, preserve its own facts and 
 
 <a id="section-1"></a>
 
-## Select files
+## Choose capabilities in project Markdown
 
-Use [modules.json](modules.json) for files, dependencies and checks. The shared foundation supplies public documentation rules, three writing skills, Markdown tools and shared technical support. Guide, Subsystems, Cookbook, Postmortem, base-docs and development-methods can each be selected independently on that foundation. Notes requires i18n; no other module requires an optional capability. i18n supplies bilingual rules, the translation skill and tools, including the invocation-metadata check used by that skill. Copy each selected directory and shared file once.
+Add only the module entries the project needs to its root AGENTS. For example:
 
-For public documentation alone, select the foundation; for monolingual guides, add Guide; for bilingual guides, add Guide and i18n. Keep delivered rules, skills, module README/SCHEMA, templates, tools and their reference documentation unchanged. Copy a selected template to a new project document and fill it with verified facts. Supplied reference materials retain both language versions and their sidecars; those files do not impose translation duties on a monolingual host. Root entries, project documents and tool configuration belong to the host. Do not remove requirements or flatten missing links to make a combination pass.
+```markdown
+## 文档能力
 
-Retain LICENSE and NOTICE: copy both for a new project; keep an existing project's license and merge seed's full LICENSE and NOTICE, including attribution and upstream license text, into its notices. Notes adoption copies rules and tools, not seed’s active records or frozen history. Initialize an empty archive manifest only when the host has none; preserve existing records and seals byte for byte. The archive manifest is host history, not replaceable module material.
+- 编写使用指南，遵循 [Guide](docs/guide/README.md)。
+- 本项目指南维护中英文，遵循 [i18n](docs/i18n/README.md)。
+- 项目决定记录遵循 [Notes](.agents/notes/README.md)，并按上述 i18n 规则维护。
+```
+
+A monolingual Guide needs only the first requirement. Add Reference for current system facts, Testing for test policy, or Postmortem for incident evidence when needed. Notes requires explicit i18n adoption covering active records; report missing adoption or scope instead of enabling it automatically. A background link is not an adoption requirement.
+
+Each entry routes the agent to rules and templates for the task. The public foundation supplies all existing skills; availability does not execute every method or create optional-module obligations. Extended translation remains explicit-invocation only. Unused module material can stay on disk. Markdown does not run programs or edit configuration: the agent performs necessary setup using the module instructions below.
+
+The [module inventory](modules.json) serves seed maintainers for file ownership, dependencies and delivery checks; users do not edit it to activate capabilities. On first transfer, the agent copies the foundation and required module material once, preserving supplied contracts, both languages and sidecars. These reference translations impose no bilingual requirement on monolingual project content. Keep host facts separate from unfilled templates; never overwrite an existing owner.
+
+Preserve LICENSE and NOTICE: copy both for a new project; in an existing project, keep its license and incorporate the complete seed LICENSE and NOTICE, including attribution and upstream license text. Copy Notes rules and tools, not seed records or frozen history. Initialize an empty archive manifest only when none exists; preserve all existing records and seals byte for byte.
 
 <a id="section-2"></a>
 
@@ -41,7 +53,7 @@ For a new repository, establish its README, AGENTS, package identity, business c
 
 ## Bind facts and route tasks
 
-The root AGENTS names adopted capabilities and routes tasks to their rules. Bind behavior to actual source and interfaces, operations to host commands and tests, and decisions to the existing owner. For each content module, link its SCHEMA; keep project content navigation in the host README. For development methods, bind actual architecture, contributor instructions, applicable checks and decision ownership through explicit AGENTS links. Existing locations are valid; the base-docs templates are optional. Keep templates separate from generated fact pages, record their source and fact evidence, and never replace an existing owner with an unfilled template. With i18n, link its maintenance contract and the configured bilingual scope. Resolve missing facts explicitly: an unfilled template is not a fact binding. Preserve existing ADR/RFC records without inventing old alternatives or converting their history. Ordinary content and development methods do not introduce Notes or i18n obligations. The host entry binds those rules only when selected.
+The root AGENTS names adopted capabilities and routes tasks to their rules. Bind behavior to actual source and interfaces, operations to host commands and tests, and decisions to the existing owner. For each content module, link its entry, which routes tasks to the SCHEMA; keep project content navigation in the host README. For development methods, bind actual architecture, contributor instructions, applicable checks and decision ownership through explicit AGENTS links. Existing locations are valid; the module templates are optional. Keep templates separate from generated fact pages, record their source and fact evidence, and never replace an existing owner with an unfilled template. With i18n, link its maintenance contract and the configured bilingual scope. Resolve missing facts explicitly: an unfilled template is not a fact binding. Preserve existing ADR/RFC records without inventing old alternatives or converting their history. Ordinary content and development methods do not introduce Notes or i18n obligations. The host entry binds those rules only when selected.
 
 <a id="section-4"></a>
 
@@ -51,7 +63,7 @@ Configure include and ignore in scripts/markdown/markdown-scope.manifest.json to
 
 When i18n is selected, configure include, ignore and excluded in scripts/i18n/translation-pairing.manifest.json. Include selects English source paths and their translated/sidecar companions; ignore removes material from active scanning without forbidding retained pairs; excluded retains its stricter prohibition on translations and sidecars. For example, include ["docs/guide/**/*.md"], ignore [] and excluded [] requires bilingual guides while the root README can remain monolingual. Pair checks, confirmation, briefs, merges and link-locale checks use that same scope. Include all active Notes in bilingual scope. Use historical ignore for frozen Notes while retaining inbound-link checks and archive verification; excluded cannot replace ignore because it forbids retained triplets.
 
-Compose test:docs from the selected checks in the module manifest. Public documentation requires link, paragraph and budget checks; i18n adds pairing, prompt and translation-skill metadata checks. Notes adds its own three checks. Preserve host business commands and declare documentation aliases in the host package; module prose is not rewritten to rename commands. Do not add verify-migration, verify-capabilities or migration acceptance commands to the host. The Notes-owned lifecycle workflow can run in its adopted toolchain. Selected rules must be complete without migration/upstream or other migration material; provenance, designs, reports, patches, ledger and acceptance fixtures stay in seed. Removing a required source link is not a repair. Keep source tests and their fixtures together when adopting tool development.
+Compose test:docs from the selected checks in the module manifest. Public documentation requires link, paragraph and budget checks; skill invocation metadata is checked by the foundation; i18n adds pairing and prompt checks. Notes adds its own three checks. Preserve host business commands and declare documentation aliases in the host package; module prose is not rewritten to rename commands. Do not add verify-migration, verify-capabilities or migration acceptance commands to the host. The Notes-owned lifecycle workflow can run in its adopted toolchain. Selected rules must be complete without migration/upstream or other migration material; provenance, designs, reports, patches, ledger and acceptance fixtures stay in seed. Removing a required source link is not a repair. Keep source tests and their fixtures together when adopting tool development.
 
 <a id="section-5"></a>
 
@@ -85,7 +97,7 @@ Preflight success establishes mechanically checkable dependency and Notes-histor
 
 For ordinary content modules, retain generated documents and name their maintenance location, fact sources and applicable checks in the host entry. Retain a SCHEMA or template while it still explains those documents, or adopt a real replacement convention and repair valid inbound links in editable host content. Do not flatten links to text, delete content or rewrite another retained module's stable rules. Guide exit does not also exit i18n.
 
-Treat base-docs templates separately from completed architecture, development and testing fact pages. Exit development-methods as its existing three-skill group; preserve source, tests, engineering facts and ADR/RFC history. When only foundation remains and no Notes protection obligation survives, the host can take over ordinary-document maintenance and fully exit seed. Retain content, business behavior, history, LICENSE and NOTICE; package pruning is not an exit requirement.
+Keep templates separate from filled project facts. Shared skills belong to foundation and are not a separate exit unit. When only foundation remains and no Notes protection obligation survives, the host may take over ordinary document maintenance and leave seed. Preserve content, business behavior, history, LICENSE and NOTICE; exit does not require pruning dependency packages.
 
 <a id="replace"></a>
 
@@ -101,9 +113,9 @@ Notes and i18n substitutes must preserve their complete consumer obligations, da
 
 ## Acceptance coverage
 
-[Acceptance implementation](scripts/capabilities/adoption-acceptance.ts) uses unchanged stable materials for every tested combination in new and existing Python CLI hosts: public documentation, each ordinary content module with and without i18n, base-docs with and without i18n, development methods alone and with i18n or Notes, Notes with its required i18n, and all modules. Each host compares every stable file, rejects unselected material/checks, and preserves existing entries, business commands, fact owners, RFC history, license and attribution.
+The [acceptance implementation](scripts/capabilities/adoption-acceptance.ts) exercises independent new and existing Python hosts: foundation, each content module with and without i18n, Notes with explicit i18n, and all modules. It compares stable delivered bytes and preserves host facts, business commands and history. These are scripted tool and content exercises, not evidence of an agent reading the entries.
 
-Content exercises cover new public behavior, executed input-rejection recipes, and an explicitly labeled boolean-defect postmortem. Base templates remain unchanged while generated pages have individual source and fact records. Development-method exercises use engineering facts outside the base-docs paths. Notes-only hosts run the Notes-owned lifecycle and frozen-protection workflow; existing-host samples retain sealed history.
+Content exercises cover new public behavior, executed input-rejection recipes, and an explicitly labeled boolean-defect postmortem. Base templates remain unchanged while generated pages have individual source and fact records. Development-method exercises use engineering facts outside the fixed template paths. Notes-only hosts run the Notes-owned lifecycle and frozen-protection workflow; existing-host samples retain sealed history.
 
 The fixtures cover a dependency-free Python project with a tools-only Node package; they do not establish arbitrary package/configuration merges, remote CI, publication platforms or translation quality. Capability exit and retained protection after removal require separate lifecycle acceptance. Mechanical results and semantic review provide separate evidence; dated reports belong under the [migration records](migration/records/).
 

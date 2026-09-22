@@ -1,6 +1,6 @@
 /** Host-authored examples: stable module materials are copied separately and compared byte for byte. */
 export const capabilitySamples = {
-  subsystems: {
+  reference: {
     name: 'report',
     en: `# Report subsystem
 
@@ -61,7 +61,7 @@ CLI 从 stdin 读取一个 JSON 值。有效输入输出 JSON 结果并以零退
 无。
 `,
   },
-  cookbook: {
+  guide: {
     name: 'check-input',
     en: `# Check input rejection
 

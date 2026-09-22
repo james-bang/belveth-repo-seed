@@ -36,6 +36,8 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 [最小能力设计](designs/2026_09_18-01-最小能力组合接入与验收设计.md)及[实施验收](records/minimal-capabilities/acceptance.md)覆盖独立宿主中无需改写正文的公共文档、单语 Guide 与 Guide 加 i18n。[第二批计划](designs/2026_09_18-03-第二批能力推广实施计划.md)扩展其余模块的接入；[要求审查](records/capability-rollout/semantic-review.md)区分语义判断与可执行检查。[第三批设计](designs/2026_09_20-01-第三批能力退出替换与整体验收设计.md)、[生命周期验收](records/capability-lifecycle/acceptance.md)及[语义审查](records/capability-lifecycle/semantic-review.md)维护退出预检、保留义务、具体替换与剩余架构检查。
 
+[Markdown 组合设计](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md)定义公共基础与六个可选模块，其[实施记录](records/markdown-modules/acceptance.md)维护内容归属、当前验证与尚未验证的 Agent 行为边界。
+
 <a id="layout"></a>
 
 ## 目录导航

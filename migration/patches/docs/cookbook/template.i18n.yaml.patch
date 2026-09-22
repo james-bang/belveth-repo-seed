@@ -1,9 +1,9 @@
 --- /dev/null
-+++ docs/cookbook/template.i18n.yaml
++++ docs/guide/recipe-template.i18n.yaml
 @@ -0,0 +1,6 @@
 +# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
-+#   pnpm run verify-translation-pairing --write docs/cookbook/template.md
-+template.md: 7f57c72f8663c417413e79a63b87e6bf2d8a7bde
-+template.zh.md: 6f955b7af7e777fa89c3650d64220f25c7ce7ee5
++#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/guide/recipe-template.md
++recipe-template.md: 27a3a89bf7fe644fed09be2a39089b17746312f1
++recipe-template.zh.md: 2aa027ffb5c2ec485a1d171001d1c0912ffa162b

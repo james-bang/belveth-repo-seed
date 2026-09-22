@@ -6,6 +6,8 @@ English | [中文](2026-09-18-minimal-capability-adoption.zh.md)
 
 ## Problem
 
+The [Markdown composition decision](2026-09-22-markdown-module-composition.md) partially supersedes this record’s module taxonomy, skill ownership and adoption entry. Its independent requirements and historical evidence remain valid within their recorded scope.
+
 Adoption cannot establish a reusable capability when a fixture deletes missing-module obligations or rewrites stable instructions for each host. Mandatory bilingual methods in shared documentation also prevent a single-language project from selecting Guide alone.
 
 ## Decision

@@ -1,45 +1,29 @@
----
-description: "编写和审查任务教程与行为参考，核实前提、操作及结果。"
----
-
-# 指南
+# Guide 任务指南
 
 [English](README.md) | 中文
 
-## 摘要
-
-编写和审查任务教程与行为参考，核实前提、操作及结果。
-
-## 目录
-
-- [模块材料](#section-1)
-- [作者入口](#section-2)
-- [公共依赖](#section-3)
+帮助使用者、扩展作者与贡献者完成任务并验证结果。在项目 AGENTS 中要求遵循本入口即可引入。项目绑定真实事实、命令、导航与语言范围；Guide 不依赖其他可选模块。
 
 <a id="section-1"></a>
 
-## 模块材料
+## 选择任务
 
-[SCHEMA](SCHEMA.zh.md) 定义本模块的写作与审查要求。任务使用[教程模板](template.zh.md)，查阅使用[参考模板](reference-template.zh.md)。
+写作或审查前阅读 [SCHEMA](SCHEMA.zh.md)。仅使用任务需要的材料：
 
-宿主根 README 维护其已发布指南的导航。宿主规则入口注明指南作者使用的源码、操作、测试与文档检查归属。
+- 首次使用或学习流程：[教程模板](template.zh.md)。
+- 可重复操作、维护或恢复：[配方要求](recipe-rules.zh.md)与[配方模板](recipe-template.zh.md)。
+- 贡献者环境与日常流程：[开发模板](development.zh.md)。
 
+任务保留必要上下文，纯查阅内容归项目权威参考。保留既有项目文档，用核实事实填写新模板；模板不是已完成指南。
 
 <a id="section-2"></a>
 
-## 作者入口
+## 维护
 
-创建、更新或审查页面前阅读本模块 [SCHEMA](SCHEMA.zh.md)。归属、必需信息、条件性要求、维护与完成标准由其统一维护；模板提供正文起点。
-
+执行记载的操作，验证结果、失败与恢复。行为变化时更新受影响说明和入站导航。项目根 README 维护已发布指南的导航。报告不可用前提及未运行检查。
 
 <a id="section-3"></a>
 
-## 公共依赖
+## 公共方法
 
-遵循[文档规则](../AGENTS.md)、[文档方法](../../.agents/skills/dsh-doc/SKILL.md)、[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)和[文字清理方法](../../.agents/skills/dsh-trim-cot-leakage/SKILL.md)。这些公共方法负责归属、证据审查、表达与清理。使用已核实的宿主事实，不导入其他产品历史。
-
-这些模块材料按英中配对维护。宿主声明自身指南的语言范围。
-
-## 开发备注
-
-无。
+按适用条件遵循[文档规则](../AGENTS.md)、[文档方法](../../.agents/skills/dsh-doc/SKILL.md)、[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)与[文字清理方法](../../.agents/skills/dsh-trim-cot-leakage/SKILL.md)。交付材料保留两种语言；项目指南可以保持单语。

@@ -1,6 +1,6 @@
 --- /dev/null
 +++ scripts/markdown/README.md
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,48 @@
 +---
 +description: "Check relative links, paragraph layout, and document budgets without rewriting source files."
 +---
@@ -35,6 +35,8 @@
 +Budget checks use only [doc-budgets.manifest.json](doc-budgets.manifest.json), not the whole corpus. A missing file, invalid ceiling, or exceeded budget fails the check. All three commands report violations and return a nonzero status on failure. Fix the reported source or its authoritative configuration, then rerun the check.
 +
 +<a id="internals"></a>
++
++Only the exact specialist links listed in [conditional references](../shared/conditional-links.ts) may have absent targets when their corresponding optional module entry is absent. Once that entry or target exists, normal target and anchor checks apply. This handles separately delivered optional materials; it does not parse adoption from Markdown or exempt ordinary skill links.
 +
 +## Implementation and validation
 +

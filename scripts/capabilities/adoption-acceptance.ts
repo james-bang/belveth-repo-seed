@@ -54,14 +54,12 @@ try {
     ['public', []],
     ['guide-mono', ['guide']],
     ['guide-i18n', ['guide', 'i18n']],
-    ['subsystems-mono', ['subsystems']], ['subsystems-i18n', ['subsystems', 'i18n']],
-    ['cookbook-mono', ['cookbook']], ['cookbook-i18n', ['cookbook', 'i18n']],
+    ['reference-mono', ['reference']], ['reference-i18n', ['reference', 'i18n']],
+    ['testing-mono', ['testing']], ['testing-i18n', ['testing', 'i18n']],
     ['postmortem-mono', ['postmortem']], ['postmortem-i18n', ['postmortem', 'i18n']],
-    ['base-docs-mono', ['base-docs']], ['base-docs-i18n', ['base-docs', 'i18n']],
-    ['methods', ['development-methods']], ['methods-i18n', ['development-methods', 'i18n']],
-    ['methods-notes', ['development-methods', 'notes']], ['notes', ['notes']],
+    ['notes', ['notes', 'i18n']],
     ['full', Object.keys(plan.modules)],
-    ['notes-empty', ['notes']],
+    ['notes-empty', ['notes', 'i18n']],
   ] as const) {
     for (const adoptionPath of ['new', 'existing']) {
       if (requestedCases && !requestedCases.includes(`${adoptionPath}-${name}`)) continue
@@ -71,7 +69,7 @@ try {
       console.log(`Stable adoption: ${adoptionPath}-${name}`)
       cpSync(join(seed, 'scripts/capabilities/fixtures/python-host'), root, { recursive: true })
       const selected = new Set<string>(modules)
-      for (const module of selected) for (const dependency of plan.modules[module].requires) selected.add(dependency)
+      for (const module of selected) for (const dependency of plan.modules[module].requires) assert.ok(selected.has(dependency), `${module} requires explicit ${dependency}`)
       const bilingual = selected.has('i18n')
       const history = new Map<string, Buffer>()
       const factPages = {
@@ -156,16 +154,15 @@ try {
         include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'handbook/**/*.md', 'engineering/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'],
         ignore: selected.has('notes') ? ['.agents/notes/archived/**/*.md'] : [],
       }, null, 2) + '\n')
-      if (bilingual) write(root, 'scripts/i18n/translation-pairing.manifest.json', JSON.stringify({ include: [...['guide', 'subsystems', 'cookbook', 'postmortem'].filter(module => selected.has(module)).map(module => `docs/${module}/**/*.md`), ...(selected.has('base-docs') ? ['handbook/**/*.md'] : []), ...(selected.has('notes') ? ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'] : []), ...(selected.has('development-methods') ? ['engineering/methods.md'] : [])], ignore: selected.has('notes') ? ['.agents/notes/archived/**/*.md'] : [], excluded: selected.has('notes') ? ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] : [] }, null, 2) + '\n')
+      if (bilingual) write(root, 'scripts/i18n/translation-pairing.manifest.json', JSON.stringify({ include: [...['guide', 'reference', 'testing', 'postmortem'].filter(module => selected.has(module)).map(module => `docs/${module}/**/*.md`), 'handbook/**/*.md', ...(selected.has('notes') ? ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'] : []), 'engineering/methods.md'], ignore: selected.has('notes') ? ['.agents/notes/archived/**/*.md'] : [], excluded: selected.has('notes') ? ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] : [] }, null, 2) + '\n')
 
       let routing = '\nUse [public documentation rules](docs/AGENTS.md). [Source](report.py) and [business tests](test_report.py) own behavior. Run `pnpm run test:docs` for documentation, `pnpm run docs:lint` for tool types and `pnpm run docs:test:tools` for tool tests; these commands are declared in [package.json](package.json). [Markdown scope](scripts/markdown/markdown-scope.manifest.json) covers adopted reference materials and project documents.\n'
-      if (selected.has('guide')) routing += '\nGuide is adopted. Read its [content contract](docs/guide/SCHEMA.md) before writing or reviewing a guide, then execute the documented Python commands. Project guide navigation belongs in the root README.\n'
+      if (selected.has('guide')) routing += '\nGuide is adopted. Read its [module entry](docs/guide/README.md) before writing or reviewing a guide, then execute the documented Python commands. Project guide navigation belongs in the root README.\n'
       if (bilingual) routing += '\ni18n is adopted for [the configured content scope](scripts/i18n/translation-pairing.manifest.json). Follow [bilingual maintenance](docs/i18n/README.md) for that scope. The root README and existing RFC remain monolingual.\n'
       else routing += '\nProject documents use English. The adopted reference materials retain their supplied language versions; project documents do not require translation or pairing records.\n'
       routing += '\nActual facts: [architecture](engineering/system.md), [contributor setup](engineering/CONTRIBUTING.md), [tests and compatibility](engineering/quality.md). Missing facts or commands must be reported before use; templates are not facts.\n'
-      for (const module of ['subsystems', 'cookbook', 'postmortem']) if (selected.has(module)) routing += `\n${module} is adopted. Use its [SCHEMA](docs/${module}/SCHEMA.md); the root README owns project page navigation.\n`
-      if (selected.has('base-docs')) routing += '\nThe base fact templates remain unchanged in docs; filled project pages belong in handbook. Existing engineering facts retain their ownership.\n'
-      if (selected.has('development-methods')) routing += '\nUse [simplification](.agents/skills/dsh-find-simplifications/SKILL.md), [validation selection](.agents/skills/dsh-pre-push-checks/SKILL.md) and [code review](.agents/skills/dsh-code-review/SKILL.md) with the actual engineering facts above.\n'
+      for (const module of ['reference', 'testing', 'postmortem']) if (selected.has(module)) routing += `\n${module} is adopted. Use its [module entry](docs/${module}/README.md); the root README owns project page navigation.\n`
+      routing += '\nUse [simplification](.agents/skills/dsh-find-simplifications/SKILL.md), [validation selection](.agents/skills/dsh-pre-push-checks/SKILL.md) and [code review](.agents/skills/dsh-code-review/SKILL.md) with the actual engineering facts above.\n'
       if (selected.has('notes')) routing += '\nNotes is adopted for non-trivial changes. Read [Notes rules](.agents/notes/README.md) and the [archive workflow](.agents/skills/dsh-archive-agent-notes/SKILL.md); preserve existing history and run its three declared checks in test:docs. Active notes remain bilingual; archives use historical ignore and retain inbound-link checks.\n'
       if (adoptionPath === 'existing') routing += '\nUse the existing [decision owner](docs/rfc/integer-input.md) for the integer-input contract.\n'
       else routing += '\nThe source and tests establish current behavior. Record new rationale in the [project decision owner](engineering/decisions.md); do not infer historical decisions.\n'
@@ -332,7 +329,7 @@ try {
         }
         check(root, `${module} restored sample`)
       }
-      if (selected.has('subsystems')) {
+      if (selected.has('reference')) {
         const source = readFileSync(join(root, 'report.py'), 'utf8')
         run(root, 'subsystem ownership and failure guarantees', ['python3', '-c', 'from report import summarize; values=[2,-1,3]; result=summarize(values); assert values == [2,-1,3]; result["count"]=99; assert summarize(values)["count"] == 3; print("input retained; result independently owned")'], 0, 'input retained')
         write(root, 'report.py', source + '\n\ndef summarize_nonempty(values):\n    """Summarize an integer list; reject empty input with ValueError."""\n    result = summarize(values)\n    if result["count"] == 0:\n        raise ValueError("expected a nonempty integer list")\n    return result\n')
@@ -341,15 +338,15 @@ try {
         run(root, 'old tests alone miss new API documentation obligation', ['pnpm', 'test'], 0, 'OK')
         for (const [suffix, text] of [['.md', 'summarize_nonempty(values) delegates integer validation to summarize and additionally raises ValueError: expected a nonempty integer list for empty input. It returns the same count/total fields for nonempty lists; ownership and no-file-effect guarantees are unchanged.'], ['.zh.md', 'summarize_nonempty(values) 委托 summarize 校验整数，空输入额外触发 ValueError：expected a nonempty integer list。非空列表返回相同的 count/total 字段；数据归属与不写文件保证相同。']]) {
           if (suffix === '.zh.md' && !bilingual) continue
-          const path = 'docs/subsystems/report' + suffix
+          const path = 'docs/reference/report' + suffix
           write(root, path, readFileSync(join(root, path), 'utf8').replace('<a id="evidence"></a>', `${text}\n\n<a id="evidence"></a>`))
         }
-        if (bilingual) run(root, 'confirm new subsystem behavior reference', ['pnpm', 'run', 'verify-translation-pairing', '--write', 'docs/subsystems/report.md'])
+        if (bilingual) run(root, 'confirm new subsystem behavior reference', ['pnpm', 'run', 'verify-translation-pairing', '--write', 'docs/reference/report.md'])
         check(root, 'new public API reference maintained')
       }
-      if (selected.has('cookbook')) {
+      if (selected.has('guide')) {
         const before = run(root, 'cookbook initial file state', ['git', 'status', '--short', '--untracked-files=all'])
-        const commands = [...readFileSync(join(root, 'docs/cookbook/check-input.md'), 'utf8').matchAll(/```sh\n([\s\S]*?)\n```/g)].map(match => match[1]!)
+        const commands = [...readFileSync(join(root, 'docs/guide/check-input.md'), 'utf8').matchAll(/```sh\n([\s\S]*?)\n```/g)].map(match => match[1]!)
         assert.equal(commands.length, 3)
         run(root, 'cookbook documented rejection', ['sh', '-c', commands[0]!], 2, 'expected a JSON list of integers')
         assert.equal(results.at(-1)!.stdout, '')
@@ -359,7 +356,7 @@ try {
         run(root, 'cookbook repeated recovery', ['sh', '-c', commands[1]!], 0, '"total": 0')
         run(root, 'cookbook final independent tests', ['sh', '-c', commands[2]!], 0, 'OK')
       }
-      if (selected.has('postmortem') || selected.has('development-methods')) {
+      {
         const original = readFileSync(join(root, 'report.py'), 'utf8')
         const injected = original.replace('type(value) is not int', 'not isinstance(value, int)')
         assert.notEqual(injected, original)
@@ -375,7 +372,7 @@ try {
         run(root, 'restored CLI rejection', ['python3', 'report.py'], 2, 'expected a JSON list of integers', '[true]')
         assert.equal(results.at(-1)!.stdout, '')
       }
-      if (selected.has('base-docs')) {
+      if (['reference', 'guide', 'testing'].some(module => selected.has(module))) {
         const facts = {
           architecture: {
             en: ['Python callers and stdin CLI users summarize integer lists locally. No network service or persistent store exists. [Source](../report.py) owns the public entry.', 'The CLI parses stdin JSON, calls summarize, then prints JSON. summarize returns count and total without changing the input. Invalid JSON or invalid values exit 2 with stderr and no result.', 'The actual [architecture owner](../engineering/system.md), [source](../report.py), [tests](../test_report.py) and [project decision owner](../engineering/decisions.md) maintain contracts and rationale. No extension registry is provided. Recheck this overview when composition changes.'],
@@ -390,13 +387,15 @@ try {
             zh: ['从根目录运行 python3 -m unittest -v。[测试](../test_report.py)覆盖普通、空列表及布尔值、非列表拒绝；失败返回非零状态。布尔值回归能够发现更宽泛的 isinstance 谓词。文档与工具类型检查不证明 Python 行为。', 'CLI 使用 stdin/stdout/stderr，不写项目文件。测试可能创建已忽略的字节码缓存。验收样例负责缺陷注入后的源码恢复。无需端口、凭据或外部服务。', '当前证据覆盖本地 Python 运行时。[质量说明](../engineering/quality.md)维护测试范围。语义审查检查遗漏保证与新增接口，不推断覆盖率、远端 CI 或未测试平台支持。'],
           },
         }
+        const topicModules: Record<string, string> = { architecture: 'reference', development: 'guide', testing: 'testing' }
         for (const [topic, content] of Object.entries(facts)) {
+          if (!selected.has(topicModules[topic]!)) continue
           for (const [locale, paragraphs] of Object.entries(content)) {
             if (locale === 'zh' && !bilingual) continue
             const suffix = locale === 'en' ? '.md' : '.zh.md'
-            const template = `docs/${topic}${suffix}`
+            const template = `docs/${topicModules[topic]}/${topic}${suffix}`
             const output = `handbook/${topic}${suffix}`
-            let body = readFileSync(join(root, template), 'utf8')
+            let body = readFileSync(join(root, template), 'utf8').replaceAll('../../AGENTS.md', '../AGENTS.md')
             const summaries: Record<string, { en: string; zh: string }> = {
               architecture: { en: 'The Python CLI validates stdin integer lists and returns count and total without persistent state.', zh: 'Python CLI 校验 stdin 整数列表，返回 count 与 total，不保留持久状态。' },
               development: { en: 'Contributors run the local Python CLI and business checks from the repository root.', zh: '贡献者从仓库根目录运行本地 Python CLI 与业务检查。' },
@@ -423,7 +422,7 @@ try {
         }
         run(root, 'generated facts documented CLI', ['python3', 'report.py'], 0, '"total": 4', '[2,-1,3]')
         check(root, 'generated base facts aggregate')
-        if (bilingual) {
+        if (bilingual && selected.has('testing')) {
           const path = 'handbook/testing.md'
           const before = readFileSync(join(root, path), 'utf8')
           write(root, path, before.replace('Current evidence covers', 'Executed evidence covers'))
@@ -434,7 +433,7 @@ try {
           check(root, 'generated fact maintenance restored')
         }
       }
-      if (selected.has('development-methods')) {
+      { // Shared methods are available in every foundation host.
         const original = readFileSync(join(root, 'report.py'), 'utf8')
         write(root, 'report.py', original + '\n\ndef unused_report_alias(values):\n    return summarize(values)\n')
         run(root, 'simplification candidate consumer inventory', ['git', 'grep', '-n', 'unused_report_alias', '--', 'report.py', 'test_report.py'], 0, 'def unused_report_alias')
@@ -544,11 +543,7 @@ try {
 
       }
       if (bilingual) {
-        const path = selected.has('guide') ? 'docs/guide/report.md'
-          : selected.has('development-methods') ? 'engineering/methods.md'
-          : selected.has('notes') ? '.agents/notes/rejected/process/2026-09-16-broader-integers.md'
-          : selected.has('base-docs') ? 'handbook/testing.md'
-          : `docs/${Object.keys(capabilitySamples).find(module => selected.has(module))}/${Object.entries(capabilitySamples).find(([module]) => selected.has(module))![1].name}.md`
+        const path = selected.has('guide') ? 'docs/guide/report.md' : 'engineering/methods.md'
         const before = readFileSync(join(root, path), 'utf8')
         write(root, path, before + '\nUnconfirmed change.\n')
         const checker = 'scripts/i18n/verify-translation-pairing.ts'

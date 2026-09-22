@@ -1,52 +1,31 @@
 --- migration/upstream/.agents/skills/dsh-archive-agent-notes/SKILL.md.txt
 +++ .agents/skills/dsh-archive-agent-notes/SKILL.md
-@@ -1,11 +1,13 @@
- ---
- name: dsh-archive-agent-notes
+@@ -3 +3 @@
 -description: Use when adding, auditing, pruning, archiving, restoring, or reviewing Agent Notes in deepseek-harness; checks every new note for superseded active records, classifies implemented notes by future decision value, deletes rejected notes that no longer prevent a tempting fallacy, and applies the frozen archived/{kind} triplet and manifest rules.
 +description: Use when adding, auditing, pruning, archiving, restoring, or reviewing Agent Notes in a repository adopting this method; checks every new note for superseded active records, classifies implemented notes by future decision value, deletes rejected notes that no longer prevent a tempting fallacy, and applies the frozen archived/{kind} triplet and manifest rules.
- ---
- 
+@@ -6 +6 @@
 -# Archive DeepSeek Harness Agent Notes
 +# Archive Agent Notes
- 
- Reduce the active decision corpus without erasing history that can still guide work. Judge every note semantically; word count and age are discovery aids, never archive criteria.
+@@ -8,0 +9,2 @@
 +
-+Apply this workflow when the project adopts Notes. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
- 
- ## Read the contracts
- 
-@@ -14,6 +16,8 @@
- ## Check supersession when adding a note
- 
- Every new Agent Note triggers a scoped audit of active notes covering the same decision, mechanism, or rejected alternative. Classify each full or partial supersession while writing the new note: archive qualifying implemented triplets in the same PR, retain and cross-link partial supersessions or independently useful rationale, reject obsolete proposals, and delete rejected notes that no longer prevent a plausible mistake. Apply the Agent Note consolidation rule when the new owner absorbs every unique proposition; do not defer a known match to a later corpus audit.
++Apply this workflow only when the project adopts Notes or retains Notes history. Availability of this skill does not adopt Notes or require a new record. If Notes is not adopted and no history remains, stop this workflow and use the project's existing decision owner. The module links below are conditional on that applicability; a required but missing Notes entry is a configuration gap. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
+@@ -16,0 +19,2 @@
 +
 +When the project entry [stops new-note creation](../../notes/README.md#stop-creating-notes), apply the same semantic audit to an external decision that replaces an active Note. Record and cross-link the new decision without rewriting the old Note into its opposite. An external owner does not qualify for the Notes consolidation-and-deletion rule: retain existing triplets with their factual, lifecycle and bilingual duties, and archive only those meeting the ordinary future-value criterion. Stopping creation alone never justifies archival; a conclusion-only replacement cannot erase unique compatibility guarantees or named verification gaps.
- 
- ## Classify by future value
- 
-@@ -27,29 +31,31 @@
- 
- Do not archive toward a quota. Inspect every note in scope, classify analogous groups under one principle, use best judgment for close cases, and record genuinely borderline decisions for the handoff.
- 
+@@ -29,0 +34,2 @@
 +If only frozen history remains, keep the full Notes and i18n materials, inbound-link checks and actual archive verification against a trusted pre-change baseline. Do not narrow active-record discovery, remove required checks or clear archive history to make an exit pass. An empty manifest or reference instructions alone create no permanent retention duty; use the [Notes exit conditions](../../notes/README.md#stop-creating-notes) for the actual record state.
 +
- ## Calibrated examples
- 
+@@ -32 +38 @@
 -These examples set the bar; the word counts demonstrate that size is not the test.
 +These hypothetical examples calibrate future decision value; neither length nor age decides the result.
- 
- Archive implemented notes such as:
- 
+@@ -36,3 +42,3 @@
 -- collapsed sidebar control rail — 533 words: closed, minor UI behavior;
 -- Commander argument adapter — 1,498 words: substantial implementation detail with little future design leverage;
 -- documentation graph atlas — 920 words: completed documentation machinery whose current generators are authoritative.
 +- a finished sidebar layout adjustment: its current UI fully describes the behavior, with no remaining accessibility, ownership, or other decision constraint;
 +- an argument adapter whose callers and interfaces now document all required behavior: implementation detail alone adds no future decision value;
 +- a completed documentation navigation generator: current tooling owns its behavior, and the note retains no unique design trade-off.
- 
- Keep implemented notes such as:
- 
+@@ -42,5 +48,5 @@
 -- event-sourced sessions — 248 words: foundational authority and durability boundary;
 -- single Harness-home resolver — 596 words: cross-product ownership rule;
 -- project session directories — 628 words: durable storage and identity policy;
@@ -57,23 +36,13 @@
 +- workspace data-directory identity rules: changing paths can affect durable data and ownership;
 +- parallel validation scheduling: borderline if it merely describes commands, but keep it while resource limits and ordering rationale still guide tuning;
 +- removal of unsupported media input: keep the coordinated conditions for reintroducing that input until those conditions have been fulfilled or superseded.
- 
- For rejected notes:
- 
+@@ -50,3 +56,3 @@
 -- keep folding the compaction package split — 426 words: the temptation to merge the packages remains meaningful;
 -- delete streaming workflow progress through tool calls — 972 words: its ACP/UI premise is obsolete;
 -- delete dropping ACP terminal metadata — 362 words: the later automation-only ACP decision resolved the question.
 +- keep a rejected package merge while the shared-looking code still tempts maintainers to collapse a necessary ownership boundary;
 +- delete a rejected streaming-display proposal when the display architecture on which it depended no longer exists and the rationale protects no surviving contract;
 +- delete a rejected terminal-metadata removal when a later decision has fully absorbed every useful rationale and resolved the question; apply consolidation and inbound-link rules before deletion.
- 
- ## Archive one implemented triplet
- 
-@@ -63,6 +69,6 @@
- 
- ## Validate and report
- 
+@@ -66 +72 @@
 -Run the archive verifier's focused test, `pnpm run verify-archived-agent-notes`, `pnpm run doc-sync`, `pnpm run lint`, and `git diff --check`; select any additional evidence through [dsh-pre-push-checks](../dsh-pre-push-checks/SKILL.md).
 +Run the archive verifier’s focused tests and `pnpm run verify-archived-agent-notes`, plus the documentation aggregate, type checks and tool tests bound by the [project entry](../../../AGENTS.md). Check `git diff --check` and run the [Notes lifecycle workflow](../../../scripts/notes/README.md#validation) when lifecycle or archive behavior changes. Confirm the selected commands cover the actual diff; a missing command or unrun check is a verification gap. No separate development-method skill is required.
- 
- Report active implemented notes kept, implemented notes archived, rejected notes kept/deleted, proposed notes rejected if any, and every genuinely borderline case with its word count and chosen outcome. Do not claim archived outbound links are valid: the archive verifier intentionally never checks them.

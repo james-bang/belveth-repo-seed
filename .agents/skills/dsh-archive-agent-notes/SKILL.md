@@ -7,7 +7,7 @@ description: Use when adding, auditing, pruning, archiving, restoring, or review
 
 Reduce the active decision corpus without erasing history that can still guide work. Judge every note semantically; word count and age are discovery aids, never archive criteria.
 
-Apply this workflow when the project adopts Notes. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
+Apply this workflow only when the project adopts Notes or retains Notes history. Availability of this skill does not adopt Notes or require a new record. If Notes is not adopted and no history remains, stop this workflow and use the project's existing decision owner. The module links below are conditional on that applicability; a required but missing Notes entry is a configuration gap. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
 
 ## Read the contracts
 

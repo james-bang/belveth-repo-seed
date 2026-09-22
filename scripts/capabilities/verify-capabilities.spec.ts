@@ -14,7 +14,7 @@ function fixture() {
   mkdirSync(join(root, 'scripts/capabilities'), { recursive: true })
   mkdirSync(join(root, 'scripts/shared'), { recursive: true })
   cpSync(resolve(import.meta.dirname, 'verify-capabilities.ts'), join(root, 'scripts/capabilities/verify-capabilities.ts'))
-  for (const file of ['repo-files.ts', 'markdown.ts']) cpSync(resolve(import.meta.dirname, '../shared', file), join(root, 'scripts/shared', file))
+  for (const file of ['repo-files.ts', 'markdown.ts', 'conditional-links.ts']) cpSync(resolve(import.meta.dirname, '../shared', file), join(root, 'scripts/shared', file))
   symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(root, 'node_modules'), 'dir')
   mkdirSync(join(root, 'tools'))
   writeFileSync(join(root, 'tools/check.ts'), 'export {}\n')
@@ -40,6 +40,27 @@ function fixture() {
 
 test('current seed declaration is valid', () => expect(verifyCapabilities(resolve(import.meta.dirname, '../..'))).toEqual([]))
 test('minimal valid declaration', () => expect(fixture().verify()).toEqual([]))
+test('specialist links allow only their exact optional owner, never other foundation links or imports', () => {
+  const f = fixture()
+  const skill = '.agents/skills/dsh-archive-agent-notes/SKILL.md'
+  mkdirSync(join(f.root, '.agents/skills/dsh-archive-agent-notes'), { recursive: true })
+  mkdirSync(join(f.root, '.agents/notes'), { recursive: true })
+  writeFileSync(join(f.root, '.agents/notes/README.md'), '# Notes\n')
+  writeFileSync(join(f.root, skill), '[Conditional Notes](../../notes/README.md)\n')
+  f.manifest.foundation.files.push(skill)
+  f.manifest.modules.notes = { requires: [], files: ['.agents/notes/README.md'], checks: [] }
+  expect(f.verify()).toEqual([])
+  writeFileSync(join(f.root, 'tools/ordinary.md'), '[Notes](../.agents/notes/README.md)\n')
+  expect(f.verify().join('\n')).toContain('foundation -> notes')
+  rmSync(join(f.root, 'tools/ordinary.md'))
+  f.manifest.modules.notes.files = []
+  f.manifest.modules.content.files.push('.agents/notes/README.md')
+  expect(f.verify().join('\n')).toContain('foundation -> content')
+  f.manifest.modules.content.files.pop()
+  f.manifest.modules.notes.files = ['.agents/notes/README.md']
+  writeFileSync(join(f.root, 'tools/check.ts'), "import '../.agents/notes/README.md'\n")
+  expect(f.verify().join('\n')).toContain('foundation -> notes')
+})
 test('unknown required module identifies owner and missing dependency', () => {
   const f = fixture(); f.manifest.modules.content.requires = ['missing']
   expect(f.verify()).toContain('content: unknown dependency missing')

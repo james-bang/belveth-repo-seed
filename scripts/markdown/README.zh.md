@@ -33,6 +33,8 @@ node --import tsx scripts/markdown/verify-doc-budgets.ts
 
 <a id="internals"></a>
 
+只有[条件引用](../shared/conditional-links.ts)列出的专用 skill 精确链接，才可在对应可选模块入口不存在时缺少目标。入口或目标存在后照常检查目标和锚点。这用于独立交付的可选材料，不解析 Markdown 采用声明，也不豁免普通 skill 链接。
+
 ## 实现与验证
 
 [verify-md-links.ts](verify-md-links.ts)解析链接目标与锚点；[verify-md-wrap.ts](verify-md-wrap.ts)定位多行正文段落；[verify-doc-budgets.ts](verify-doc-budgets.ts)按空白分隔统计词数。链接和段落检查使用[公共辅助能力](../shared/README.zh.md)解析文档和发现文件。

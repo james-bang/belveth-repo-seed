@@ -1,50 +1,69 @@
 --- migration/upstream/docs/architecture.md.txt
-+++ docs/architecture.md
-@@ -1,160 +1,46 @@
++++ docs/reference/architecture.md
+@@ -1 +1,5 @@
 -# DeepSeek Harness Architecture
 +---
 +description: "Describe the project composition and cross-component behavior; link detailed contracts to their owners."
 +---
- 
--English | [中文](architecture.zh.md)
--
++
++# Project architecture template
+@@ -5 +9 @@
 -Read this before changing anything under `packages/`. It assumes you know Cordis; if you do not, start with the [primer](cordis-primer.md) or the [tutorial](cordis-tutorial/index.md).
--
++## Summary
+@@ -7 +11 @@
 -We recommend using an agent to explore the codebase and understand its architecture.
--
++Describe the project composition and cross-component behavior; link detailed contracts to their owners.
+@@ -9 +13 @@
 -## Cordis
--
++## Table of Contents
+@@ -11 +15,4 @@
 -[Cordis](cordis-primer.md) is the framework under dsh: plugins contribute services, typed events, and reversible effects to a shared context. Every part of the product is a plugin, including the model adapter, the tool registry, the session log, and the agent loop itself, so each is replaceable from configuration.
--
++- [Template status](#section-1)
++- [Project boundary](#section-2)
++- [Composition and flow](#section-3)
++- [Contracts and maintenance](#section-4)
+@@ -13 +20 @@
 -There is no privileged core to patch: you extend dsh by mounting a plugin beside the others, and registrations are effects that unwind when their plugin unloads.
--
++<a id="section-1"></a>
+@@ -15 +22 @@
 -## Profiles and bundles
--
++## Template status
+@@ -17 +24 @@
 -A running `dsh` is a plugin tree composed at boot from ordered layers.
--
++Template — create a host-owned fact page from these prompts and bind its actual location in the [project entry](../../AGENTS.md). Preserve this template separately from the filled result and never overwrite an existing fact owner. The host declares whether the result is single-language or within its bilingual scope. Replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
+@@ -19 +26 @@
 -A **profile** is a named composition stored in the Harness home. It lists the bundles it stacks, holds any out-of-tree plugins it installs, and keeps the user's own `cordis.patch.yml`. `web`, `headless`, `sdk`, `sdk-minimal`, and `acp` ship as templates.
--
++<a id="section-2"></a>
+@@ -21 +28 @@
 -A **bundle** is a distribution format for Cordis config rows and the code they mount, so whatever it inserts stays patchable by the layers above it.
--
++## Project boundary
+@@ -23 +30 @@
 -Each declares itself in its own `package.json` under a `dsh` field: `dsh.profile` lists a profile's bundles, and `dsh.bundle` points at a bundle's patch file.
--
++Fill in the purpose, users, external systems and what this project does not own. Identify the source entry and deployment boundary.
+@@ -25 +32 @@
 -[`dsh-base`](../packages/bundle/base/README.md) is the shared first layer of the `web`, `headless`, `sdk`, and `acp` profiles: model adapters, tools, persistence, sandbox and approval policy, settings, credentials, telemetry. [`dsh-web-app`](../packages/bundle/web-app/README.md) adds the browser application, [`dsh-headless`](../packages/bundle/headless/README.md) adds a one-shot runner with no server, [`dsh-sdk-app`](../packages/bundle/sdk-app/README.md) adds the SDK JSON-RPC server, and [`dsh-acp-app`](../packages/bundle/acp-app/README.md) adds the automation-only ACP server. [`dsh-sdk-minimal`](../packages/bundle/sdk-minimal/README.md) is the deliberate exception: one bundle owns its complete explicit SDK tree and does not apply `dsh-base`.
--
++<a id="section-3"></a>
+@@ -27 +34 @@
 -Layers apply to an empty entry list in this order: each bundle in the profile's listed order, then the profile's `cordis.patch.yml`, then the home-level one, then any `--patch` overlay. A patch targets a row by id and replaces its whole config, or inserts new rows.
--
++## Composition and flow
+@@ -29 +36 @@
 -Custom profiles default to live patch reload. The shipped `web` profile is live; `headless`, `sdk`, `sdk-minimal`, and `acp` apply all layers once at startup because replacing a one-shot or stdio application's dependencies after it owns work would invalidate that lifecycle.
--
++Trace one real input from entry to result across components, including failures and ownership transfers. Link source and tests. Do not invent a service or event architecture.
+@@ -31 +38 @@
 -To see the tree your machine boots:
--
++<a id="section-4"></a>
+@@ -33,3 +40 @@
 -```sh
 -dsh --profile web --dump-config
 -```
--
++## Contracts and maintenance
+@@ -37 +42 @@
 -Any row it prints can be replaced by a patch of your own.
--
++Link the project’s actual source, interface references or tests for interfaces, data and limits; no optional documentation module is required. Record extension points and constraints. Keep decision rationale with the project decision owner, not duplicated here. Update this overview when composition changes.
+@@ -39 +44 @@
 -Composition mechanics are in [app-boot](../packages/boot/app-boot/README.md#profiles); config fields are in the generated [config catalog](config-catalog.md).
-+# Project architecture template
- 
++## Dev Note
+@@ -41,120 +46 @@
 -## Application launch
 -
 -Every supported Node application starts at the `dsh` CLI with a named profile. The shipped applications are `dsh web` (the deliberate alias for `--profile web`), `dsh --profile headless`, `dsh --profile sdk`, `dsh --profile sdk-minimal`, and `dsh --profile acp`. The TypeScript SDK resolves its same-version `dsh` dependency and selects `sdk`; custom plugin composition remains a profile plus ordered patch files, not another executable or inline application tree. `sdk-minimal` is a repository-owned standalone bundle behind the same launcher, not a caller-supplied Cordis tree.
@@ -108,59 +127,39 @@
 -  -> agent/turn-stopping
 -turn/end
 -```
-+English | [中文](architecture.zh.md)
- 
+-
 -`turn/*`, `step/*`, `system/message`, `user/message`, `assistant/message`, `assistant/attempt`, and `tool/*` are durable session events; the rest are live extension points across three domains. `agent/assistant-stream` publishes process-local start, transient chunk, and end frames. The loop commits the complete compact stream as one message or log-only attempt before a committed end frame, and the Web Session-follow adapter is the live event's only remote consumer. `agent/pre-step`, `agent/request`, `llm/stream`, and the three `tools/*` events are waterfalls, whose listeners must call `next()` to delegate; `agent/turn-stopping` is serial and has no `next()`.
-+## Summary
- 
+-
 -Input reaches the driver through one inbox. Some messages wake it immediately; injected context waits in the inbox until another message does.
-+Describe the project composition and cross-component behavior; link detailed contracts to their owners.
- 
+-
 -`agent/pre-step` decides the accepted input. Listeners may rewrite or reject claimed messages; a rejected or empty first claim closes a durable turn without a step. An enter decision may set `startsRequestSeries`: the loop logs a fresh `request/header` (reason `series`, or `change` with `startsSeries: true` when the envelope also changed). Wrapping listeners preserve that declaration with `{ ...decision, messages }`. After assembly and `step/start`, `agent/request` and `prepareCall()` resolve the actual route before the system prompt and accepted users are committed; cancellation during either async phase commits neither. The prepared call capability governs prompt admission, not the preceding `request/context`. Every attempt synchronously reconciles the same rendered assembly, appends users only on the first attempt, logs header/context as needed, and derives and freezes the request before streaming the bound call. Retries do not repeat assembly or `agent/pre-step`. Surface replacements after attachment start a new request series, including during the first resumed pre-step; unchanged resume continues the series. The first admitted step reserves the system head before user messages even for an empty prompt (no wire message). The prompt travels only as `system/message` history: an empty rendering clears all active system nodes, leaving no old prompt model-visible; capable routes can append non-empty updates after the cached prefix; incapable routes and new request series consolidate non-empty prompt text at the first system node, with logged empty replacements for non-empty later system nodes ([decision](../.agents/notes/implemented/architecture/2026-09-02-system-prompt-as-surface-node.md); [decision rule](../packages/core/agent-loop/README.md#understand-the-implementation)).
-+## Table of Contents
- 
+-
 -The loop sends immutable requests while keeping cancellation live. It reuses message-freeze provenance only for identities it has fully frozen; [agent-loop](../packages/core/agent-loop/README.md) owns the request construction rules.
-+- [Template status](#section-1)
-+- [Project boundary](#section-2)
-+- [Composition and flow](#section-3)
-+- [Contracts and maintenance](#section-4)
- 
+-
 -Details: the [sequence diagram](agent-lifecycle.md), the [tool pipeline](tool-execution-pipeline.md), and [cancellation and error recovery](subsystems/core.md#the-agent-handle).
-+<a id="section-1"></a>
- 
+-
 -## Session log
-+## Template status
- 
+-
 -The session log is the source of the context the model sees. `deriveMessages()` projects model history from it. Each `assistant/message` embeds the exact compact timed stream that produced its assembled content; `assistant/attempt` retains settled failed, retried, cancelled, and stream-error attempts without adding model history. Fork, resume, transcripts, telemetry, and persistence all derive from these durable settlements, while live UI incrementality comes from `agent/assistant-stream`; a hard process loss before settlement leaves no durable attempt stream ([decision](../.agents/notes/implemented/architecture/2026-09-01-v2-embedded-assistant-streams.md)).
-+Template — create a host-owned fact page from these prompts and bind its actual location in the [project entry](../AGENTS.md). Preserve this template separately from the filled result and never overwrite an existing fact owner. The host declares whether the result is single-language or within its bilingual scope. Replace the instructions with verified project facts before publishing. A green format or pairing check does not establish that this document is complete.
- 
+-
 -Session consumers know only the current logical format. Header-only `stat` and `list` rescan each Session directory, select its numerically highest canonical generation, and translate a supported historical header without loading events or publishing a successor. A stored-session `open` selects that same generation, refuses a future version, or decodes and composes the static adjacent migration chain once before returning validated current logical events. A read open uses that in-memory result without publishing a successor; a write open first encodes, verifies, and exclusively publishes the final version-named successor beside the unchanged source. Ordinary repair of an unsealed interrupted tail remains a handle consumer responsibility; migration inserts a missing interrupted `turn/end` only for the bounded released restart already sealed by a later `turn/start`. JSONL v0 uses `session.jsonl[.zstd]`, v1 and later use lowercase `session.vN.jsonl[.zstd]`, and committed generation paths are never renamed, replaced, or deleted. The JSONL provider owns physical framing, compression, generation selection, and exclusive publication, while each adjacent migration package owns exactly one `vN -> vN+1` step ([decision](../.agents/notes/implemented/architecture/2026-08-31-released-session-format-migrations.md)).
-+<a id="section-2"></a>
- 
+-
 -**Model-visible means logged.** Anything that reaches a model request must be reconstructable from the log, and a runtime invariant asserts it. This is why a new model-visible input requires a new session event: extend `SessionEventMap` and render from the log.
-+## Project boundary
- 
+-
 -**Projection seam.** `dsh-session-projection` owns `ctx.sessionProjections`: registered units fold committed events incrementally, host consumers read one typed state with `stateOf()`, and carriers batch cropped client views with `snapshot()`. A host reader either requires this service during activation or fails explicitly when the registry or required key is absent. Contributors may retain `ctx.inject(['sessionProjections'], ...)` registration without silently defaulting a missing host value. The agent loop registers shared `turnBoundary` state for its readers ([decision](../.agents/notes/implemented/architecture/2026-08-19-session-projection-mandatory-seam.md)).
-+Fill in the purpose, users, external systems and what this project does not own. Identify the source entry and deployment boundary.
- 
+-
 -## Capability seams
-+<a id="section-3"></a>
- 
+-
 -A **seam** is a swappable capability with three roles: a **Service Definition** declaring the interface, a **Service Provider** implementing it, and a **Consumer** using it, commonly a model-facing tool. A package may combine roles, but one role alone is not a seam; adding a capability means designing all three ([capability graph](capability-seams.md)).
-+## Composition and flow
- 
+-
 -Seams are why one provider swap changes the whole product. Filesystem and subprocess providers share one execution world, so pointing them at a remote sandbox moves Bash, PTY, and LSP with them, with no provider forks. [Subagent providers](subsystems/subagent.md) vary just as widely behind one interface, from a fresh child agent to a delegated turn in another product.
-+Trace one real input from entry to result across components, including failures and ownership transfers. Link source and tests. Do not invent a service or event architecture.
- 
+-
 -[Experimental Agent Teams](subsystems/agent-team.md) is a published opt-in coordination seam on `ctx.agentTeams`, with a durable roster, task board, and mailbox layered over continuable subagents.
-+<a id="section-4"></a>
- 
+-
 -## Where new behavior goes
-+## Contracts and maintenance
- 
+-
 -New behavior attaches to a documented extension point. Changing the loop itself updates this map.
-+Link the project’s actual source, interface references or tests for interfaces, data and limits; no optional documentation module is required. Record extension points and constraints. Keep decision rationale with the project decision owner, not duplicated here. Update this overview when composition changes.
- 
+-
 -| Goal | Mechanism |
 -|---|---|
 -| Add a model provider | register its adapter on `ctx.llm` |
@@ -183,7 +182,6 @@
 -| Fork a session at a turn boundary | `ctx.agents.create({ sessionId, seed, meta: { parentSession, seedLength } })` — only agent-loop-published sessions persist |
 -| Store sessions in a new backend | implement `SessionPersistence` (`create`/`open`/`stat`/`list`/`export`) over the shared handle scaffolding |
 -| Scope a registration to one agent | use that agent's `agent.ctx` |
-+## Dev Note
- 
+-
 -The [extension cookbook](cookbook/extension-cookbook.md) maps features to capabilities and indexes the step-by-step guides for [packages](cookbook/adding-a-package.md), [tools](cookbook/adding-a-tool.md), [LLM adapters](cookbook/adding-an-llm-adapter.md), and [settings cards](cookbook/adding-a-settings-card.md). The [Conversation subsystem](subsystems/conversation.md) owns Chat-node assembly.
 +None.

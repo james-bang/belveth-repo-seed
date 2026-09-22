@@ -1,9 +1,9 @@
 --- /dev/null
-+++ docs/cookbook/SCHEMA.i18n.yaml
++++ docs/guide/recipe-rules.i18n.yaml
 @@ -0,0 +1,6 @@
 +# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
-+#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/cookbook/SCHEMA.md
-+SCHEMA.md: c36aa0611e5470e0fb0097f35ec81d7ecc3f744c
-+SCHEMA.zh.md: 685cef18f0ff331d324c734937e162bbf6cf1228
++#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/guide/recipe-rules.md
++recipe-rules.md: b5e2a8d0026ea7de622cd58cc61a335438e76203
++recipe-rules.zh.md: d4c774370bdde83ad10a67098b97ecddfda8f72c

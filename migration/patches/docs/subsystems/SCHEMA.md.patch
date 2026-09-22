@@ -1,17 +1,17 @@
 --- /dev/null
-+++ docs/subsystems/SCHEMA.md
-@@ -0,0 +1,71 @@
++++ docs/reference/SCHEMA.md
+@@ -0,0 +1,77 @@
 +---
-+description: "Describe what a subsystem provides and what callers must respect. Use this contract to create, update and review its reference page."
++description: "Describe current system composition, local contracts and behavior. Use this contract to create, update and review the reference types the project needs."
 +---
 +
-+# Subsystem reference SCHEMA
++# Reference SCHEMA
 +
 +English | [中文](SCHEMA.zh.md)
 +
 +## Summary
 +
-+Describe what a subsystem provides and what callers must respect. Use this contract to create, update and review its reference page.
++Describe current system composition, local contracts and behavior. Use this contract to create, update and review the reference types the project needs.
 +
 +## Table of Contents
 +
@@ -31,6 +31,12 @@
 +
 +Before adding a page, check the existing reference and module navigation. Update the existing owner if it still fits. A new public interface requires an explicit documentation decision even if no existing excerpt changed; internal implementation details do not need an exhaustive catalog.
 +
++
++Use this module for an overall architecture, local subsystem contracts or behavior lookup; create only the document types the project needs. For an overview, use the [architecture template](architecture.md): define purpose, users, external boundaries, components, one real cross-component flow including failure and ownership transfer, extension points and constraints. Keep detailed interfaces with their local owner and rationale with the project decision owner. Update the overview when composition changes.
++
++For lookup, the [reference template](reference-template.md) captures configuration, behavior, choice conditions and limits. Configuration precedence needs selection semantics and examples, not invented steps. State supported and unsupported cases, which source wins, when conditions match, invalid-input failure and diagnosis; examples do not exhaust supported behavior. Link existing task instructions for initial setup when useful, without requiring Guide adoption.
++
++Apply the local-interface requirements below when documenting local contracts. An overview does not require an API catalog or a separate subsystem page; use the selected document type’s requirements above and verify its relevant behavior.
 +
 +<a id="section-2"></a>
 +

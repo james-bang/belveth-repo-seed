@@ -1,5 +1,5 @@
 --- /dev/null
-+++ docs/guide/reference-template.zh.md
++++ docs/reference/reference-template.zh.md
 @@ -0,0 +1,57 @@
 +---
 +description: "供读者查阅有明确范围的行为或配置选择。"

@@ -153,7 +153,7 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   const retained = new Map(retainedPaths.map(path => [path, read(host, path)]))
   const packageBefore = read(host, 'package.json')
   const routingBefore = read(host, 'AGENTS.md')
-  const roots = ['docs/i18n/', 'scripts/i18n/', 'scripts/skills/', '.agents/skills/dsh-translate-docs/']
+  const roots = ['docs/i18n/', 'scripts/i18n/']
   const removed = [...host.stableFiles.keys()].filter(path => roots.some(root => path.startsWith(root)))
   removed.push(scope)
   for (const path of removed) {
@@ -173,7 +173,7 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   assert.equal(read(host, '.gitattributes'), attributes)
   host.run(host.root, 'withdrawn Guide sidecars have no pairing merge attribute', ['git', 'check-attr', 'merge', '--', guideMeta], 0, 'merge: unspecified')
   const pkg = JSON.parse(packageBefore)
-  const commands = ['verify-skill-invocation-metadata', 'verify-translation-pairing', 'verify-translation-prompt', 'gen-translation-brief', 'resolve-translation-pairing-conflicts']
+  const commands = ['verify-translation-pairing', 'verify-translation-prompt', 'gen-translation-brief', 'resolve-translation-pairing-conflicts']
   for (const command of commands) delete pkg.scripts[command]
   pkg.scripts['test:docs'] = pkg.scripts['test:docs'].split(' && ').filter((command: string) => !commands.some(name => command === `pnpm run ${name}`)).join(' && ')
   host.write(host.root, 'package.json', JSON.stringify(pkg, null, 2) + '\n')

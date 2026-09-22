@@ -79,9 +79,9 @@ pnpm run test:docs
 
 ## 接入模块
 
-遵循[接入清单](adoption.zh.md)和[模块文件清单](modules.json)。[架构](docs/architecture.zh.md)、[开发](docs/development.zh.md)、[测试](docs/testing.zh.md)、[子系统](docs/subsystems/README.zh.md)、[指南](docs/guide/README.zh.md)、[实践](docs/cookbook/README.zh.md)和[复盘](docs/postmortem/README.zh.md)提供面向宿主的模板与规则，不是 seed 业务事实。Python 3 仅用于 seed 接入验收。运行 `pnpm run test:all` 完成 seed 自检，职责见 [scripts](scripts/README.zh.md)。
+在项目 AGENTS 中要求遵循所需模块入口 Markdown 即可选择能力，见[接入说明](adoption.zh.md)。可选模块为 [Reference](docs/reference/README.zh.md)、[Guide](docs/guide/README.zh.md)、[Testing](docs/testing/README.zh.md)、[Notes](.agents/notes/README.zh.md)、[Postmortem](docs/postmortem/README.zh.md) 与 [i18n](docs/i18n/README.zh.md)。公共基础包含全部交付 skills。这些材料是规则与模板，不是 seed 业务事实。Python 3 仅用于 seed 接入验收。运行 `pnpm run test:all` 完成 seed 自检，见 [scripts](scripts/README.zh.md)。
 
-普通内容模块、base-docs 和开发方法无需 i18n 即可使用原样稳定材料；Notes 保留双语依赖与归档契约。宿主负责能力路由、实际事实及扫描配置。撤销已采用能力前，按[退出与替换流程](adoption.zh.md#exit)预检依赖及历史义务。[接入清单](adoption.zh.md)定义组合与保留规则；[首批证据](migration/records/minimal-capabilities/acceptance.md)继续只对应其记录版本。
+Reference、Guide、Testing、Postmortem 与公共 skills无需 i18n 即可使用原样稳定材料；Notes 保留双语依赖与归档契约。宿主负责能力路由、实际事实及扫描配置。撤销已采用能力前，按[退出与替换流程](adoption.zh.md#exit)预检依赖及历史义务。[接入说明](adoption.zh.md)定义组合与保留规则；[首批证据](migration/records/minimal-capabilities/acceptance.md)继续只对应其记录版本。
 
 网站、TypeScript 业务文档检查器、DSH 产品生成器和模块安装器。[最终设计](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md)与[最终验收](migration/records/first-release/final-acceptance.md)分别记录要求和实际证据。
 

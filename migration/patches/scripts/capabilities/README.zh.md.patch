@@ -24,7 +24,7 @@
 +
 +从仓库根目录运行 `pnpm run verify-capabilities`。
 +
-+[verify-capabilities.ts](verify-capabilities.ts)读取 [modules.json](../../modules.json) 和 [package.json](../../package.json)，从独立于交付清单的受管理范围发现材料，拒绝缺少或重复归属、未知或循环依赖、foundation 依赖可选模块及无法交付的检查入口。TypeScript AST 导入和 Markdown 链接必须位于必需能力链内；稳定规则不能依赖 migration 或其他未交付材料。仅明确的宿主绑定入口例外。动态路径、shell 行为和自然语言义务仍需语义审查与宿主执行。
++[verify-capabilities.ts](verify-capabilities.ts)读取 [modules.json](../../modules.json) 和 [package.json](../../package.json)，从独立于交付清单的受管理范围发现材料，拒绝缺少或重复归属、未知或循环依赖、foundation 依赖可选模块及无法交付的检查入口。TypeScript AST 导入和 Markdown 链接必须位于必需能力链内；稳定规则不能依赖 migration 或其他未交付材料。明确的宿主绑定入口与[条件引用](../shared/conditional-links.ts)中的专用 skill 精确链接分别处理。条件 skill 链接仍要求目标存在且属于声明的可选模块，不会启用模块。其他 Markdown 与代码依赖仍受检查。动态路径、shell 行为和自然语言义务仍需语义审查与宿主执行。
 +
 +只读退出预检从 seed 执行 `pnpm run verify-capabilities --host /absolute/host/root --retain foundation,guide --base <trusted-full-commit-sha>`；空目标使用 `--retain ''`。宿主必须是 Git 根，显式可信基线必须可读取。[退出预检](capability-exit.ts)验证目标依赖，不信任宿主扫描过滤，直接发现活动 Notes 残片及当前或基线归档义务。它不删除文件、不修改配置，也不认证替代方法。预检成功后按[退出流程](../../adoption.zh.md#exit)操作。
 +

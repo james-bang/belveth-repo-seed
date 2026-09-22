@@ -3,7 +3,7 @@
 @@ -0,0 +1,254 @@
 +/** Host-authored examples: stable module materials are copied separately and compared byte for byte. */
 +export const capabilitySamples = {
-+  subsystems: {
++  reference: {
 +    name: 'report',
 +    en: `# Report subsystem
 +
@@ -64,7 +64,7 @@
 +无。
 +`,
 +  },
-+  cookbook: {
++  guide: {
 +    name: 'check-input',
 +    en: `# Check input rejection
 +

@@ -11,6 +11,24 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { anchorCache, documentAnchors, findViolations, githubSlug } from './verify-md-links.ts'
 
+it('limits absent optional links to exact specialist references and checks adopted targets', () => {
+  const root = mkdtempSync(join(tmpdir(), 'conditional-links-'))
+  roots.push(root)
+  const source = join(root, '.agents/skills/dsh-archive-agent-notes/SKILL.md')
+  mkdirSync(join(root, '.agents/skills/dsh-archive-agent-notes'), { recursive: true })
+  writeFileSync(source, '[Notes](../../notes/README.md#missing)\n\n[Archive](../../notes/archived/AGENTS.md)\n')
+  expect(findViolations(source, anchorCache(), root)).toEqual([])
+  writeFileSync(source, '[Unknown](../../notes/unknown.md)\n')
+  expect(findViolations(source, anchorCache(), root)).toHaveLength(1)
+  writeFileSync(source, '[Notes](../../notes/README.md#missing)\n\n[Archive](../../notes/archived/AGENTS.md)\n')
+  mkdirSync(join(root, '.agents/notes'), { recursive: true })
+  writeFileSync(join(root, '.agents/notes/README.md'), '# Notes\n')
+  expect(findViolations(source, anchorCache(), root).map(item => item.reason)).toEqual(['anchor', 'target'])
+  const ordinary = join(root, '.agents/skills/dsh-archive-agent-notes/other.md')
+  writeFileSync(ordinary, '[Missing](../../notes/archived/AGENTS.md)\n')
+  expect(findViolations(ordinary, anchorCache(), root)).toHaveLength(1)
+})
+
 const roots: string[] = []
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true })

@@ -1,45 +1,29 @@
----
-description: "Write and review task tutorials and behavior references with verified prerequisites, operations and results."
----
-
-# Guides
+# Guide
 
 English | [中文](README.zh.md)
 
-## Summary
-
-Write and review task tutorials and behavior references with verified prerequisites, operations and results.
-
-## Table of Contents
-
-- [Module materials](#section-1)
-- [For authors](#section-2)
-- [Shared dependencies](#section-3)
+Help users, extension authors and contributors complete a task and verify its result. Adopt this module by requiring this entry in the project AGENTS. The project binds real facts, commands, navigation and language scope; Guide does not require another optional module.
 
 <a id="section-1"></a>
 
-## Module materials
+## Choose the task
 
-The [SCHEMA](SCHEMA.md) defines this module’s writing and review requirements. Choose the [tutorial template](template.md) for a task or the [reference template](reference-template.md) for a lookup.
+Read the [SCHEMA](SCHEMA.md) before writing or reviewing. Use only the material needed for the task:
 
-The host’s root README owns navigation to its published guides. The host’s rule entry identifies the source, operations, tests and documentation checks that guide authors use.
+- First use or learning sequence: [tutorial template](template.md).
+- Repeatable operation, maintenance or recovery: [recipe requirements](recipe-rules.md) and [recipe template](recipe-template.md).
+- Contributor environment and daily workflow: [development template](development.md).
 
+Keep necessary context with the task. Pure lookup belongs with the project’s authoritative references. Preserve existing project documents and use verified facts to fill new templates; a template is not a completed guide.
 
 <a id="section-2"></a>
 
-## For authors
+## Maintenance
 
-Before creating, updating or reviewing a page, read the module [SCHEMA](SCHEMA.md). It owns placement, required information, conditional requirements, maintenance and completion criteria. Templates provide starting structure.
-
+Run documented operations and verify outcomes, failures and recovery. Update affected instructions and inbound navigation when behavior changes. The project root README owns navigation to published guides. Report unavailable prerequisites and checks that were not run.
 
 <a id="section-3"></a>
 
-## Shared dependencies
+## Shared methods
 
-Follow the [document standard](../AGENTS.md), [documentation method](../../.agents/skills/dsh-doc/SKILL.md), [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md), and [prose cleanup method](../../.agents/skills/dsh-trim-cot-leakage/SKILL.md). These shared methods support placement, evidence review, expression and cleanup. Use verified host facts; do not import another product’s history.
-
-These module materials are maintained as English/Chinese pairs. The host declares the language scope of its own guides.
-
-## Dev Note
-
-None.
+Follow the [document standard](../AGENTS.md), [documentation method](../../.agents/skills/dsh-doc/SKILL.md), [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md), and [prose cleanup method](../../.agents/skills/dsh-trim-cot-leakage/SKILL.md) as applicable. The supplied materials retain both languages; project guides can remain monolingual.

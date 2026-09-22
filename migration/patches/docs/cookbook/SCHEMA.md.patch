@@ -1,5 +1,5 @@
 --- /dev/null
-+++ docs/cookbook/SCHEMA.md
++++ docs/guide/recipe-rules.md
 @@ -0,0 +1,69 @@
 +---
 +description: "Write a repeatable repository practice with a known start, real operations and observable results. Explain how to recover when its steps fail."
@@ -7,7 +7,7 @@
 +
 +# Cookbook SCHEMA
 +
-+English | [中文](SCHEMA.zh.md)
++English | [中文](recipe-rules.zh.md)
 +
 +## Summary
 +
@@ -27,7 +27,7 @@
 +
 +Follow the [document standard](../AGENTS.md), [evidence review](../../.agents/skills/dsh-doc/references/review.md), and [prose standard](../../.agents/skills/dsh-prose-standard/SKILL.md). This SCHEMA is a writing and review contract for people and LLMs, not a machine-parsed format. The [project entry](../../AGENTS.md) identifies actual source, operations, tests, decision ownership, language scope and checks. Use source and tests for behavior; report missing rationale instead of inventing a record. Apply translation and pairing only within the declared bilingual scope.
 +
-+Use a recipe for repository contribution, engineering maintenance or collaboration. Product use and extension belong in Guide even when both have numbered steps. State the problem, when to run the practice and when not to. Update an existing recipe for the same task; link the host decision record for rationale.
++Use these additional requirements for repeatable operations within Guide, including product use, extension, repository contribution, engineering maintenance and collaboration. The [Guide SCHEMA](SCHEMA.md) owns common task-writing requirements. State the problem, when to run the practice and when not to. Update an existing recipe for the same task; link the host decision record for rationale.
 +
 +
 +<a id="section-2"></a>
@@ -43,7 +43,7 @@
 +
 +## Actions and observations
 +
-+Start with the [template](template.md). Number actions in dependency order through actual host entry points. Distinguish required actions, conditional branches and work the tool already performs automatically. Give exact inputs and commands or interactions; explain a branch’s condition before asking the reader to choose it.
++Start with the [template](recipe-template.md). Number actions in dependency order through actual host entry points. Distinguish required actions, conditional branches and work the tool already performs automatically. Give exact inputs and commands or interactions; explain a branch’s condition before asking the reader to choose it.
 +
 +For each significant action, state the expected state and how to observe it. Separately verify the final goal. Name what a check proves and what it leaves uncovered; add negative, compatibility or failure-path checks when the practice’s promise requires them.
 +

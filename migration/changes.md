@@ -223,3 +223,9 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 | migration/scripts 中能力检查、退出预检、采用与生命周期验收及样例 | scripts/capabilities 集中维护；来源验证与迁移维护验收留在原目录 | 命令名不变；更新测试夹具、源码调用和隔离复制清单，运行工具及外层验收 |
 | scripts 受管理范围内材料必须有归属，交付模块不能依赖 seed 维护材料 | 新工具目录逐文件声明维护例外，拒绝直接和符号链接引用该目录 | 不增加通配豁免或宿主能力；回归反向引用拒绝，并断言宿主不携带能力工具和模块清单 |
 | 历史设计、报告、原始结果与来源身份需保留 | 历史 Markdown 仅修复导航；原始 JSON、日志、来源和冻结材料原样保留；当前清单和补丁追踪新目标 | 逐文件哈希及零模糊补丁重放；新旧决定交叉引用，保留部分替代记录 |
+
+## U01 — Markdown 模块组合与内容归属
+
+依据[已验收设计](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md)，公共基础纳入全部既有 skills；可选模块归并为 Reference、Guide、Testing、Notes、Postmortem、i18n。项目通过 AGENTS 引用入口，内部 modules.json 继续维护归属与交付。Architecture、Subsystems 和纯查阅材料归 Reference；Cookbook、教程与开发操作归 Guide；测试政策归 Testing。所有独有条件、实例、恢复与历史要求保留，逐项落点见[实施记录](records/markdown-modules/acceptance.md)。
+
+工具仅对两个专用 skill 的精确目标设置有前提的引用规则，保留其他链接、归属、代码依赖和循环检查；调用元数据检查归公共基础。接入与退出样例按六模块调整，Notes 依赖显式声明，不自动启用。双语、当前来源补丁与逐文件总账同步；历史原始证据与冻结内容不改写。静态通过与真实 Agent 行为分别报告。

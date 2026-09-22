@@ -9,6 +9,8 @@ user-invocable: true
 
 ## Invocation boundary
 
+This skill is available in the public foundation, but its module links and tools apply only after the project explicitly adopts i18n for the target documents. Report missing adoption, scope or tools; do not silently enable i18n.
+
 Run this extended workflow only when the user explicitly invokes `dsh-translate-docs` by name. Never select or load it for ordinary documentation work, from another skill, or from an inferred translation need; routine translation follows the one-shot, one-pass rule in [docs/i18n/README.md](../../../docs/i18n/README.md).
 
 ## What this skill is

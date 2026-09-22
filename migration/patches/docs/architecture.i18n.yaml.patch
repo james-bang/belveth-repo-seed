@@ -1,9 +1,9 @@
 --- /dev/null
-+++ docs/architecture.i18n.yaml
++++ docs/reference/architecture.i18n.yaml
 @@ -0,0 +1,6 @@
 +# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
-+#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/architecture.md
-+architecture.md: a2131e5038932fdc976f48fe709451f2b5f4514a
-+architecture.zh.md: 5a45d799284c8ece25b5b4f7894e7912804a9f76
++#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/reference/architecture.md
++architecture.md: d21bbd688da3816af153786374989c7f089ef173
++architecture.zh.md: cab2073697769a7fc77e3776da2caa9520f56b91

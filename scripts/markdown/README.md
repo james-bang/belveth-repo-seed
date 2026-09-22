@@ -33,6 +33,8 @@ Budget checks use only [doc-budgets.manifest.json](doc-budgets.manifest.json), n
 
 <a id="internals"></a>
 
+Only the exact specialist links listed in [conditional references](../shared/conditional-links.ts) may have absent targets when their corresponding optional module entry is absent. Once that entry or target exists, normal target and anchor checks apply. This handles separately delivered optional materials; it does not parse adoption from Markdown or exempt ordinary skill links.
+
 ## Implementation and validation
 
 [verify-md-links.ts](verify-md-links.ts) resolves parsed destinations and anchors; [verify-md-wrap.ts](verify-md-wrap.ts) locates multiline prose; [verify-doc-budgets.ts](verify-doc-budgets.ts) counts whitespace-delimited words. Link and paragraph checks use [shared helpers](../shared/README.md) for parsing and file discovery.

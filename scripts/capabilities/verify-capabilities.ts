@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util'
 import ts from 'typescript'
 import { parseMarkdown, splitMarkdownUrlTarget, visitMarkdown } from '../shared/markdown.ts'
 import { uniqueRepoFiles } from '../shared/repo-files.ts'
+import { conditionalSkillLinks } from '../shared/conditional-links.ts'
 
 interface Module { requires?: string[]; files: string[]; checks?: string[] }
 interface Manifest {
@@ -137,6 +138,8 @@ export function verifyCapabilities(root: string): string[] {
           else targetOwners.add(owner)
         }
         for (const owner of targetOwners) {
+          const conditional = conditionalSkillLinks[file]
+          if (kind === 'link' && name === 'foundation' && conditional?.module === owner && conditional.targets.includes(targetPath) && canonicalPath === targetPath) continue
           if (!closure.has(owner)) violations.push(`${prefix} targets ${targetPath} owned by ${owner}; outside required closure [${[...closure].join(', ')}] (${name} -> ${owner})`)
         }
       }

@@ -1,20 +1,20 @@
 --- migration/upstream/docs/cookbook/adding-a-package.zh.md.txt
-+++ docs/cookbook/template.zh.md
-@@ -1,119 +1,53 @@
++++ docs/guide/recipe-template.zh.md
+@@ -1 +1,3 @@
 -# 实操手册：添加 workspace 包
 +---
 +description: "记录有明确范围的维护实践，包含前提、操作和可观察的验证。"
 +---
- 
+@@ -3 +5 @@
 -[English](adding-a-package.md) | 中文
 +# 可重复实践模板
- 
+@@ -5 +7 @@
 -为新建 `@deepseek-ai/dsh-<name>` 包提供的逐文件清单。本清单以 bash 和适配器这两个包为模板进行验证；如果清单与模板有出入，请在此修正。
-+[English](template.md) | 中文
- 
++[English](recipe-template.md) | 中文
+@@ -7 +9 @@
 -## 1. 创建包
 +## 摘要
- 
+@@ -9,13 +11 @@
 -```
 -packages/<group>/<pkg>/
 -  package.json     # copy from packages/core/tools, adjust name/description/deps
@@ -29,50 +29,50 @@
 -                   # (or a whitelist entry in scripts/verify-package-readme-limitations.ts)
 -```
 +记录有明确范围的维护实践，包含前提、操作和可观察的验证。
- 
+@@ -23 +13 @@
 -当已有分组与包的角色匹配时，选择该分组（`core`、`llm`、`shell`、`compaction`、`subagent`、`todo`、`session`、`client`/`host`、`util` 或 `test-support`）。允许新建分组，但分组只是纯容器：没有 `package.json`，没有源文件，包仍然恰好位于其下一层。
 +## 目录
- 
+@@ -25 +15,5 @@
 -package.json 不变式（由 `pnpm run constraints` / `scripts/check-workspace-constraints.ts` 强制执行）：`private: true`，`version` 与根 `package.json` 一致，`type: module`，`main: "lib/index.js"`，`types: "lib/types/index.d.ts"`，`exports["."].types: "./lib/types/index.d.ts"`，`exports["."].default: "./lib/index.js"`，`@deepseek-ai/cordis` 同时出现在 peerDependencies 和 devDependencies 中（相同范围）。每个 dsh 对等依赖（peer dependency）都要在 devDependencies 中镜像。`@deepseek-ai/schemastery` 放在 `dependencies` 中（它是运行时校验器），与 agent-loop 保持一致。`files` 列表精确包含 `lib/index.js`、`lib/types/**/*.d.ts` 以及门禁认可的包专用运行时产物；发布 `./invariant` 的包还要包含 `lib/invariant.js`。如果包的运行时 export 指向输出树，还要包含 `lib/types/**/*.js`。不要发布 `src`、声明映射、JS map 或陈旧的根声明文件。带有 `bin` 的 CLI 应用包在 `files` 中将 `lib/bin.js` 紧跟在 `lib/index.js` 之后。
 +- [模板状态](#section-1)
 +- [适用情境](#section-2)
 +- [前提](#prerequisites)
 +- [操作与验证](#section-3)
 +- [恢复与维护](#section-4)
- 
+@@ -27 +21 @@
 -包内的相对导入在源码中使用显式 `.ts` 后缀（例如 `export * from './types.ts'`）。编译器在输出的 JS 中将其重写为 `.js`，在声明文件中保留显式 `.ts` 后缀；标准的 NodeNext/Node16 TypeScript 消费方会将其解析到同目录的 `.d.ts` 文件。
 +<a id="section-1"></a>
- 
+@@ -29 +23 @@
 -## 2. 在根配置中注册
 +## 模板状态
- 
+@@ -31,4 +25 @@
 -| 文件 | 变更 |
 -|---|---|
 -| `tsconfig.base.json` | 已有分组无需编辑；新分组需为 `@deepseek-ai/dsh-*` 通配符添加 `./packages/<group>/*/src` 候选路径 |
 -| `tsconfig.host.json`（Host 包）或 `tsconfig.client.json`（Client 包） | 在 `references` 中添加 `{ "path": "./packages/<group>/<pkg>" }`——普通包恰好属于一个 aggregate，绝不两个都加。`api/remotes` 因 Host 生成约定与 Client 消费约定之间存在顺序依赖而使用仓库专属拆分，新增包不得仿照（[布局](../development.zh.md#typescript-project-layout)） |
-+填写与审查判断见 [SCHEMA](SCHEMA.zh.md)。模板——发布前以已核实的项目事实替换填写说明。格式或配对检查通过不代表本文已经填写完成。
- 
++填写与审查判断见 [SCHEMA](recipe-rules.zh.md)。模板——发布前以已核实的项目事实替换填写说明。格式或配对检查通过不代表本文已经填写完成。
+@@ -36 +27 @@
 -`packages/client/*` 包改为 extends `tsconfig.base.client.json`（而非 `tsconfig.base.json`）；client 插件包还需在 package.json 声明 `dsh.client`、导出 `./client`、调用共享 tsdown preset（`packages/client/tsdown.client.ts`）——client 侧见 [packages/client/AGENTS.md](../../packages/client/AGENTS.md)。
 +<a id="section-2"></a>
- 
+@@ -38 +29 @@
 -以下内容由 glob 或包 manifest（元数据清单）发现机制自动覆盖，无需手动编辑：根 `package.json` workspaces、`scripts/publint-all.ts`、`tsdown.config.ts`、`.oxlintrc.json`、`scripts/check-workspace-constraints.ts`。
 +## 适用情境
- 
+@@ -40 +31 @@
 -## 3. 确定包拓扑
 +说明解决的问题、前提、权限及不适用情境，理由链接项目决定记录，不重复维护。
- 
+@@ -42 +33 @@
 -对于可替换的能力，当 Service Definition／Service Provider／Consumer 角色需要独立演进时，将它们拆分到不同包中（见 docs/architecture.md § "Capability seams"——shell 三组件是模板）。单一用途的插件保持为一个包。
 +<a id="prerequisites"></a>
- 
+@@ -44 +35 @@
 -### 使用符合实际的角色名称
 +## 前提
- 
+@@ -46 +37 @@
 -名称必须描述当前稳定职责。不要用首个实现、可能的未来扩展或 Cordis 基类命名。接口包使用能力名称。实现包加上能够区分实现的机制、协议、环境或厂商限定词。只有同主机执行属于约定时，才使用 `local`。
 +交代初始代码或数据、环境、工作目录、输入及占位符含义。适用时包括权限、凭据和备份条件。
- 
+@@ -48 +39 @@
 -一个 engine、runtime、policy、controller、resolver、store 或当前配置使用单数 `ctx` key。registry 或拥有多个具名成员的服务使用复数 key。类的角色与 key 的单复数必须一致。不得让不兼容的 host 与 client 声明复用同一个 Cordis `Context` key。即使二者使用独立的运行时 context，TypeScript 声明合并仍会同时看到两种类型。如果自然复数已经属于另一个端面，就增加职责后缀。
 +<a id="section-3"></a>
- 
+@@ -50,19 +41 @@
 -| 词 | 适用条件 | 不适用条件 |
 -|---|---|---|
 -| `Controller` | 接受命令或用户意图，并改变一项既有领域状态或展示状态。 | 执行任意工作、拥有一组 provider，或只把值转换为展示形式。 |
@@ -93,23 +93,23 @@
 -| `Config` | 拥有一个已解析配置值，或一项边界严格的配置记录及其更新约定。 | 存储通用集合、执行工作或暴露无关设置。 |
 -| `Service` | 拥有一项无法用以上更精确角色诚实描述的内聚领域服务。 | 只因为类继承 Cordis `Service` 而使用该名称。 |
 +## 操作与验证
- 
+@@ -70 +43 @@
 -只对受支持的 Python 与 TypeScript SDK 所使用的 JSON-RPC 客户端／服务器协议使用 `SDK`。DeepSeek Harness 本身是 agent harness，不是 SDK 项目。产品拼写统一使用 `Typert`，不得使用 `TypeRT` 或 `typeRT`。
 +以编号步骤经过真实入口。对实质性修改记录预期状态及验证方式，区分必做、条件性和自动完成的动作。单独验证最终目标，保留执行证据及状态：未执行、执行受阻、部分验证或验证完成。
- 
+@@ -72 +45 @@
 -<a id="4-write-the-package-readme"></a>
 +<a id="section-4"></a>
- 
+@@ -74 +47 @@
 -## 4. 编写包 README
 +## 恢复与维护
- 
+@@ -76 +49 @@
 -将包特有的服务 API、配置、事件、扩展点和设计说明放在前面。根据 [dsh-doc 元数据参考](../../.agents/skills/dsh-doc/references/metadata-links-i18n.md#the-kind-system)中的四种 kind 标签——组、参考、库或 bundle——选择 frontmatter 的 `kind`，使其匹配包在仓库中的位置与入口形态；每个 kind 恰好对应一个 README 模板。limitations 部分记录持久的消费方缺口和本包拥有的非显而易见的维护者约束；日常清理事项留在源码 TODO 或 Agent Note 中。间接的 Model Experience 语句可以点名暴露本包贡献的消费方，但不重述该消费方的实现。包 README 以如下规范序列结尾：
 +按需说明回退与清理，在操作前交代不可逆影响，并说明命令变化时如何维护实践。说明重复操作是继续、覆盖、重复创建还是被拒绝。只读检查无需回滚。
- 
+@@ -78,2 +51 @@
 -````markdown
 -## Model Experience
 +## 开发备注
- 
+@@ -81,39 +53 @@
 -### Request context and condition
 -
 -#### What the model sees
