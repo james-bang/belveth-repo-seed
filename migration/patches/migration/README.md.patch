@@ -1,6 +1,6 @@
 --- /dev/null
 +++ migration/README.md
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,68 @@
 +---
 +description: "Find the seed migration designs, adaptations, original sources, and versioned acceptance evidence."
 +---
@@ -40,6 +40,8 @@
 +[Minimal-capability design](designs/2026_09_18-01-最小能力组合接入与验收设计.md) and [implementation acceptance](records/minimal-capabilities/acceptance.md) cover unchanged public documentation, single-language Guide and Guide with i18n in independent hosts. The [second-batch plan](designs/2026_09_18-03-第二批能力推广实施计划.md) extends adoption to the remaining modules; its [requirement review](records/capability-rollout/semantic-review.md) separates semantic judgments from executable checks. The [third-batch design](designs/2026_09_20-01-第三批能力退出替换与整体验收设计.md), [lifecycle acceptance](records/capability-lifecycle/acceptance.md) and [semantic review](records/capability-lifecycle/semantic-review.md) cover exit preflight, retained obligations, concrete replacement and the remaining architecture checks.
 +
 +The [Markdown composition design](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md) defines foundation and six optional modules. Its [implementation record](records/markdown-modules/acceptance.md) tracks content ownership, current validation and the unverified agent-behavior boundary.
++
++The [Notes and i18n decoupling design](designs/2026_09_22-02-Notes与i18n解耦设计.md) defines independent English Notes, bilingual exit and readoption, continued frozen-history protection and acceptance requirements.
 +
 +<a id="layout"></a>
 +

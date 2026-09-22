@@ -38,6 +38,8 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 [Markdown 组合设计](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md)定义公共基础与六个可选模块，其[实施记录](records/markdown-modules/acceptance.md)维护内容归属、当前验证与尚未验证的 Agent 行为边界。
 
+[Notes 与 i18n 解耦设计](designs/2026_09_22-02-Notes与i18n解耦设计.md)定义英文 Notes 独立采用、双语退出与重新采用、冻结历史的持续保护及验收要求。
+
 <a id="layout"></a>
 
 ## 目录导航

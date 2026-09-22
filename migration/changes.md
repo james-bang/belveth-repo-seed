@@ -229,3 +229,9 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 依据[已验收设计](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md)，公共基础纳入全部既有 skills；可选模块归并为 Reference、Guide、Testing、Notes、Postmortem、i18n。项目通过 AGENTS 引用入口，内部 modules.json 继续维护归属与交付。Architecture、Subsystems 和纯查阅材料归 Reference；Cookbook、教程与开发操作归 Guide；测试政策归 Testing。所有独有条件、实例、恢复与历史要求保留，逐项落点见[实施记录](records/markdown-modules/acceptance.md)。
 
 工具仅对两个专用 skill 的精确目标设置有前提的引用规则，保留其他链接、归属、代码依赖和循环检查；调用元数据检查归公共基础。接入与退出样例按六模块调整，Notes 依赖显式声明，不自动启用。双语、当前来源补丁与逐文件总账同步；历史原始证据与冻结内容不改写。静态通过与真实 Agent 行为分别报告。
+
+## N02 — Notes 与 i18n 解耦设计记录
+
+现有 Notes 要求 i18n、活动双语三件套及双语归档。[解耦设计](designs/2026_09_22-02-Notes与i18n解耦设计.md)提出 Notes 独立采用，双语时同权、退出后只维护英文，旧译文保存在 Git 历史，冻结归档继续原样保护。新增[提案记录](../.agents/notes/proposed/process/2026-09-22-notes-i18n-decoupling.zh.md)并在迁移入口提供导航；旧 implemented 决定仍描述当前实现，保留活动状态。
+
+本项只登记设计、提案及导航材料，未修改模块依赖、工具或活动维护规则。对应入口和提案的精确补丁、哈希由[逐文件清单](files.json)维护。文档与配对检查用于核对这些材料；解耦功能、退出操作及冻结保护的行为验收仍是后续实施要求。
