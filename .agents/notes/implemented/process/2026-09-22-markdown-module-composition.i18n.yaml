@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   node --import tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/implemented/process/2026-09-22-markdown-module-composition.md
-2026-09-22-markdown-module-composition.md: 2bd6924f19f7b0b174dace0646c1426c42287645
-2026-09-22-markdown-module-composition.zh.md: 989348a1ec2b703d30aa303d028791200ff9764b
+2026-09-22-markdown-module-composition.md: 299af5136da3d3f20ebed5848a46945d7a9b8b2e
+2026-09-22-markdown-module-composition.zh.md: 2866f1d1018b8bb5f2f3774ec2ac2006955b6898

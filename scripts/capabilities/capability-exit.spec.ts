@@ -12,7 +12,7 @@ const cli = resolve(import.meta.dirname, 'verify-capabilities.ts')
 const roots: string[] = []
 const archive = '.agents/notes/archived'
 const noteBase = '2026-09-20-history'
-const protectedSet = ['foundation', 'notes', 'i18n']
+const protectedSet = ['foundation', 'notes']
 
 afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true }) })
 
@@ -91,7 +91,7 @@ test('reference rules and an empty current and baseline manifest create no perma
   expect(f.verify([], base)).toEqual([])
 })
 
-test('fully retained Notes and a valid frozen triplet pass before and after a trusted checkpoint', () => {
+test('Notes protects a valid frozen triplet without i18n before and after a trusted checkpoint', () => {
   const f = fixture(); f.seal()
   expect(f.verify(protectedSet)).toEqual([])
   expect(f.verify(protectedSet, f.commit())).toEqual([])
@@ -99,7 +99,7 @@ test('fully retained Notes and a valid frozen triplet pass before and after a tr
 
 test('retained dependencies are rejected with a chain instead of being added automatically', () => {
   const f = fixture()
-  expect(f.verify(['foundation', 'notes'])).toContain('retained capability notes: missing required dependency notes -> i18n')
+  expect(f.verify(['foundation', 'notes'])).toEqual([])
   expect(f.verify(['notes', 'i18n'])).toContain('retained capability notes: missing required dependency notes -> foundation')
   expect(f.verify(['foundation', 'missing'])).toContain('retained capability missing: unknown capability in missing')
 })
@@ -110,10 +110,28 @@ test.each(['proposed', 'implemented', 'rejected'])('actual %s fragments cannot b
   for (const suffix of ['md', 'zh.md', 'i18n.yaml']) {
     const path = `.agents/notes/${lifecycle}/process/2026-09-20-fragment.${suffix}`
     f.write(path, 'Remaining record fragment.\n')
-    expect(f.verify().join('\n')).toContain(`${path}: active Agent Note artifact requires retained notes -> i18n and foundation`)
+    expect(f.verify().join('\n')).toContain(`${path}: active Agent Note artifact requires retained notes and foundation`)
     rmSync(join(f.root, path))
   }
   expect(f.verify()).toEqual([])
+})
+
+test('active English Notes can retain Notes without i18n', () => {
+  const f = fixture()
+  f.write('.agents/notes/implemented/process/2026-09-20-active.md', '# Agent Note: Active\n\nStatus: implemented\n')
+  expect(f.verify(protectedSet)).toEqual([])
+})
+
+test.each(['zh.md', 'i18n.yaml'])('active %s residue prevents i18n exit regardless of host filters', suffix => {
+  const f = fixture()
+  const stem = '.agents/notes/implemented/process/2026-09-20-active'
+  f.write(stem + '.md', '# Agent Note: Active\n\nStatus: implemented\n')
+  f.write(stem + '.' + suffix, 'Retained bilingual material.\n')
+  f.write('scripts/i18n/translation-pairing.manifest.json', JSON.stringify({ include: [], ignore: ['.agents/notes/**'] }))
+  expect(f.verify(protectedSet).join('\n')).toContain(`${stem}.${suffix}: active bilingual Agent Note artifact requires retained i18n`)
+  expect(f.verify([...protectedSet, 'i18n'])).toEqual([])
+  rmSync(join(f.root, stem + '.' + suffix))
+  expect(f.verify(protectedSet)).toEqual([])
 })
 
 test('past active records do not alone create a frozen-history obligation after their lifecycle is resolved', () => {
@@ -125,9 +143,9 @@ test('past active records do not alone create a frozen-history obligation after 
   expect(f.verify([], base)).toEqual([])
 })
 
-test('frozen history requires Notes, i18n and foundation regardless of the declared retained set', () => {
+test('frozen history requires Notes and foundation regardless of the declared retained set', () => {
   const f = fixture(); f.seal()
-  expect(f.verify().join('\n')).toContain('frozen history requires retained notes -> i18n and foundation; missing notes, i18n, foundation')
+  expect(f.verify().join('\n')).toContain('frozen history requires retained notes and foundation; missing notes, foundation')
 })
 
 test('removing both archive and manifest, even in a new commit, cannot erase trusted history', () => {
@@ -138,7 +156,7 @@ test('removing both archive and manifest, even in a new commit, cannot erase tru
   const errors = f.verify([], base).join('\n')
   expect(errors).toContain(`${archive}/manifest.json: required for current or baseline ${base} frozen history`)
   expect(errors).toContain(`${archive}/process/${noteBase}.md: sealed manifest entry is missing (baseline ${base})`)
-  expect(errors).toContain('frozen history requires retained notes -> i18n and foundation')
+  expect(errors).toContain('frozen history requires retained notes and foundation')
 })
 
 test('committing replacement body, pairing hashes and manifest still fails against the explicit old baseline', () => {

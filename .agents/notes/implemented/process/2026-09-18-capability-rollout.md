@@ -6,6 +6,8 @@ English | [中文](2026-09-18-capability-rollout.zh.md)
 
 ## Problem
 
+The [Notes/i18n decoupling decision](2026-09-22-notes-i18n-decoupling.md) partially supersedes this record’s mandatory bilingual Notes and i18n-retention requirements. Those clauses describe the original composition; current language forms and exit rules belong to that decision. The independent lifecycle, history, ownership and adoption rationale below remains active.
+
 The [Markdown composition decision](2026-09-22-markdown-module-composition.md) partially supersedes this record’s module taxonomy, skill ownership and adoption entry. Its independent requirements and historical evidence remain valid within their recorded scope.
 
 Optional content and development methods cannot be independently adopted while their rules require bilingual tools or fixed fact-template paths. Rewriting module prose during adoption hides those dependencies, and copying a seed archive manifest can replace host-owned historical seals.

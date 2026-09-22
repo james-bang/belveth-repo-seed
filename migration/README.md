@@ -38,7 +38,7 @@ The [decoupling design](designs/2026_09_16-02-DSH业务去耦与通用方法打�
 
 The [Markdown composition design](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md) defines foundation and six optional modules. Its [implementation record](records/markdown-modules/acceptance.md) tracks content ownership, current validation and the unverified agent-behavior boundary.
 
-The [Notes and i18n decoupling design](designs/2026_09_22-02-Notes与i18n解耦设计.md) defines independent English Notes, bilingual exit and readoption, continued frozen-history protection and acceptance requirements.
+The [Notes and i18n decoupling design](designs/2026_09_22-02-Notes与i18n解耦设计.md) defines independent English Notes, bilingual exit and readoption, continued frozen-history protection and acceptance requirements. Its [implementation record](records/notes-i18n-decoupling/acceptance.md) owns actual results and coverage limits.
 
 <a id="layout"></a>
 

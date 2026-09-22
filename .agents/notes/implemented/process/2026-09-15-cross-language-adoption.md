@@ -6,6 +6,8 @@ English | [中文](2026-09-15-cross-language-adoption.zh.md)
 
 ## Problem
 
+The [Notes/i18n decoupling decision](2026-09-22-notes-i18n-decoupling.md) partially supersedes this record’s mandatory bilingual Notes and i18n-retention requirements. Those clauses describe the original composition; current language forms and exit rules belong to that decision. The independent lifecycle, history, ownership and adoption rationale below remains active.
+
 A reusable seed must distinguish host facts from templates and its own migration machinery. Copying the whole seed into a host can impose absent-module rules or replace business commands with documentation checks.
 
 ## Decision

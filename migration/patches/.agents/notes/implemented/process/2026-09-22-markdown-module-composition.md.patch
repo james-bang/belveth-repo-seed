@@ -1,6 +1,6 @@
 --- /dev/null
 +++ .agents/notes/implemented/process/2026-09-22-markdown-module-composition.md
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,41 @@
 +# Agent Note: Markdown module composition
 +
 +Status: implemented
@@ -8,6 +8,8 @@
 +English | [中文](2026-09-22-markdown-module-composition.zh.md)
 +
 +## Problem
++
++The [Notes/i18n decoupling decision](2026-09-22-notes-i18n-decoupling.md) partially supersedes this record’s mandatory bilingual Notes and i18n-retention requirements. Those clauses describe the original composition; current language forms and exit rules belong to that decision. The independent lifecycle, history, ownership and adoption rationale below remains active.
 +
 +File inventories and parallel document categories made capability selection harder than the writing task. Architecture and subsystem references shared one purpose, while tutorials, recipes and contributor setup all taught tasks. Skill discovery also cannot be controlled by a Markdown capability switch.
 +

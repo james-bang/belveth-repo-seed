@@ -1,9 +1,0 @@
---- /dev/null
-+++ .agents/notes/proposed/process/2026-09-22-notes-i18n-decoupling.i18n.yaml
-@@ -0,0 +1,6 @@
-+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
-+# side as of the last confirmed-consistent state. Both languages carry equal authority;
-+# after editing either side, bring the other along and re-record with:
-+#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/proposed/process/2026-09-22-notes-i18n-decoupling.md
-+2026-09-22-notes-i18n-decoupling.md: 192caa53d88d914ce140b0c0aa6ce2b1e735f09a
-+2026-09-22-notes-i18n-decoupling.zh.md: dfe5ebd8b402f6be443ca40465987ad6c5245e40

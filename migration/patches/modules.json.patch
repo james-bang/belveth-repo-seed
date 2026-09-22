@@ -1,6 +1,6 @@
 --- /dev/null
 +++ modules.json
-@@ -0,0 +1,160 @@
+@@ -0,0 +1,158 @@
 +{
 +  "version": 1,
 +  "managed": {
@@ -128,9 +128,7 @@
 +      ]
 +    },
 +    "notes": {
-+      "requires": [
-+        "i18n"
-+      ],
++      "requires": [],
 +      "files": [
 +        ".agents/notes/AGENTS.md",
 +        ".agents/notes/README.md",

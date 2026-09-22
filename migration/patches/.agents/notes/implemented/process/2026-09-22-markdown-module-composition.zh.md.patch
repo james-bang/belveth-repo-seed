@@ -1,6 +1,6 @@
 --- /dev/null
 +++ .agents/notes/implemented/process/2026-09-22-markdown-module-composition.zh.md
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,41 @@
 +# Agent Note: Markdown 模块组合
 +
 +Status: implemented
@@ -8,6 +8,8 @@
 +[English](2026-09-22-markdown-module-composition.md) | 中文
 +
 +## 问题
++
++[Notes/i18n 解耦决定](2026-09-22-notes-i18n-decoupling.zh.md)局部替代本记录中强制双语 Notes 与保留 i18n 的要求。这些条款描述原组合；当前语言形式和退出规则由该决定维护。下文独立的生命周期、历史、归属及采用理由继续有效。
 +
 +文件清单与平行文档分类让能力选择比写作任务本身更复杂。架构与子系统参考具有同一目的，教程、配方与贡献者准备都指导任务。Markdown 能力开关也无法控制 skill 发现。
 +

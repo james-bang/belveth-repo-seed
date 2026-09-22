@@ -6,6 +6,8 @@ English | [中文](2026-09-15-notes-lifecycle.zh.md)
 
 ## Problem
 
+The [Notes/i18n decoupling decision](2026-09-22-notes-i18n-decoupling.md) partially supersedes this record’s mandatory bilingual Notes and i18n-retention requirements. Those clauses describe the original composition; current language forms and exit rules belong to that decision. The independent lifecycle, history, ownership and adoption rationale below remains active.
+
 The seed needs durable decision rationale and a way to retire records without silently rewriting history. An archive hash file alone cannot detect edits to both the archived text and that hash file.
 
 ## Decision

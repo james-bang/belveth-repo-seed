@@ -1,14 +1,14 @@
 # Agent Note: Notes 与 i18n 解耦
 
-Status: proposed
+Status: implemented
 
 [English](2026-09-22-notes-i18n-decoupling.md) | 中文
 
 ## 问题
 
-即使宿主只需要英文决定记录，或只保留冻结历史，Notes 也要求 i18n。三件套要求把决定维护与持续翻译义务绑定在一起。
+把每份 Note 与持续翻译绑定，会阻止宿主独立维护英文决定记录，即使只剩冻结历史也一样。决定维护和翻译具有不同的持续义务。
 
-## 提案
+## 决定
 
 [设计](../../../../migration/designs/2026_09_22-02-Notes与i18n解耦设计.md)允许 Notes 只组合公共基础。单语 Notes 以英文为准，双语 Notes 保持两语同权。项目明确选择双语范围，缺文件不能触发语言模式切换。
 
@@ -24,14 +24,14 @@ Status: proposed
 
 **只删除声明的依赖：**三件套格式、退出限制和验收假设仍然存在，不能证明独立采用。
 
-## 验收标准
+## 验证
 
-独立宿主必须演练没有 i18n 材料的纯英文 Notes、双语更新及失败、退出与重新采用，以及单文件和三件套归档共存。冻结文件删除及正文加清单伪造必须在可信变更前基线下失败，包括干净 clone 后的检查。设计维护完整验收要求；本文不宣称已有实施证据。
+[核心测试](../../../../scripts/notes/archived-agent-notes.spec.ts)、[退出测试](../../../../scripts/capabilities/capability-exit.spec.ts)及[独立宿主流程](../../../../scripts/capabilities/adoption-acceptance.ts)覆盖纯英文 Notes、双语完整性、退出与重新采用、混合归档及可信基线保护。[实施记录](../../../../migration/records/notes-i18n-decoupling/acceptance.md)维护实际结果和覆盖边界；测试源码本身不能证明运行通过。
 
-## 风险
+## 影响
 
 退出后，旧活动译文通过 Git 历史查看，不再留在 worktree。删除前必须处理未同步的修改，并修复活动链接。对被伪造的当前 HEAD 进行检查不能替代可信变更前基线。翻译质量仍需审查。
 
 ## 关联
 
-[Notes 生命周期决定](../../implemented/process/2026-09-15-notes-lifecycle.zh.md)、[能力决定](../../implemented/process/2026-09-17-pluggable-capabilities.zh.md)、[推广决定](../../implemented/process/2026-09-18-capability-rollout.zh.md)、[Markdown 组合决定](../../implemented/process/2026-09-22-markdown-module-composition.zh.md)及[跨语言采用决定](../../implemented/process/2026-09-15-cross-language-adoption.zh.md)继续拥有当前已实施行为的权威。本提案只拟替代其中强制 Notes/i18n 组合及仅允许三件套的义务。它们独立的生命周期、历史、归属和采用理由仍然有效；没有记录仅因提出本设计就符合归档或合并条件。
+[Notes 生命周期决定](../../implemented/process/2026-09-15-notes-lifecycle.zh.md)、[能力决定](../../implemented/process/2026-09-17-pluggable-capabilities.zh.md)、[推广决定](../../implemented/process/2026-09-18-capability-rollout.zh.md)、[Markdown 组合决定](../../implemented/process/2026-09-22-markdown-module-composition.zh.md)及[跨语言采用决定](../../implemented/process/2026-09-15-cross-language-adoption.zh.md)继续拥有各自独立已实施职责的权威。本决定局部替代其中强制 Notes/i18n 组合及仅允许三件套的义务。它们独立的生命周期、历史、归属和采用理由仍然有效，因此全部保留活动状态，没有记录符合归档或合并条件。

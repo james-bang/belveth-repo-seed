@@ -38,7 +38,7 @@
 +- 项目决定记录遵循 [Notes](.agents/notes/README.md)，并按上述 i18n 规则维护。
 +```
 +
-+单语 Guide 只需第一条要求。需要系统现状时加入 Reference，需要测试政策时加入 Testing，需要事件证据时加入 Postmortem。Notes 必须显式同时引入 i18n，且覆盖活动记录；缺少引入或范围时报告缺口，不自动启用。背景资料链接不构成采用要求。
++单语 Guide 只需第一条要求。需要系统现状时加入 Reference，需要测试政策时加入 Testing，需要事件证据时加入 Postmortem。Notes 可以只使用英文。需要双语 Notes 时，显式引入 i18n 并声明选定的活动范围，不自动启用。背景资料链接不构成采用要求。
 +
 +每个入口按任务引导 Agent 读取规则与模板。公共基础提供全部现有 skills；可用不等于执行所有方法，也不产生可选模块义务。扩展翻译仍仅允许显式调用。未使用的模块材料可以留在磁盘。Markdown 不会执行程序或修改配置：Agent 按下述模块说明完成必要准备。
 +
@@ -64,7 +64,7 @@
 +
 +配置 scripts/markdown/markdown-scope.manifest.json 的 include 与 ignore，覆盖采用的参考材料和实际宿主文档。链接与段落检查共用该范围；scripts/markdown/doc-budgets.manifest.json 单独维护常驻文档预算。不得缩小范围来掩盖交付材料中的错误。在每个新增文档目录用故意制造的断链验证。
 +
-+采用 i18n 时，配置 scripts/i18n/translation-pairing.manifest.json 的 include、ignore 与 excluded。include 选择英文源路径及对应译文、sidecar；ignore 退出活动扫描，但不禁止保留配对文件；excluded 继续严格禁止译文和 sidecar。例如 include ["docs/guide/**/*.md"]、ignore []、excluded [] 要求指南保持双语，根 README 仍可保持单语。配对检查、确认、简报、合并和链接语言检查使用同一范围。全部活动 Notes 纳入双语范围。冻结 Notes 使用历史 ignore，同时保留入站链接与归档验证；excluded 禁止保留三件套，不能替代 ignore。
++采用 i18n 时，配置 scripts/i18n/translation-pairing.manifest.json 的 include、ignore 与 excluded。include 选择英文源路径及对应译文、sidecar；ignore 退出活动扫描，但不禁止保留配对文件；excluded 继续严格禁止译文和 sidecar。例如 include ["docs/guide/**/*.md"]、ignore []、excluded [] 要求指南保持双语，根 README 仍可保持单语。配对检查、确认、简报、合并和链接语言检查使用同一范围。将选定维护双语的活动 Notes 纳入范围；纯英文 Notes 不要求配对。已有双语 Notes 按 [Notes 语言流程](.agents/notes/README.zh.md#language-maintenance)退出该范围。冻结 Notes 使用历史 ignore，同时保留入站链接与归档验证；excluded 禁止保留三件套，不能替代 ignore。
 +
 +按模块清单中所选检查编排 test:docs。公共文档需要链接、段落、预算与 skill 调用元数据检查；i18n 增加配对和提示词检查；Notes 增加自己的三项检查。保留宿主业务命令，在宿主包中声明文档别名，不为重命名命令改写模块正文。宿主不加入 verify-migration、verify-capabilities 或迁移验收命令。Notes 所属生命周期流程可以在已采用工具链中运行。所选规则必须脱离 migration/upstream 及其他迁移材料保持完整；来源证据、设计、报告、补丁、账本和验收样例留在 seed。删除必需来源链接不构成修复。采用工具开发时，源码测试与其样例一起保留。
 +
@@ -82,10 +82,10 @@
 +
 +## 退出能力
 +
-+维护者显式执行退出；seed 预检只读取宿主。目标保留集合声明变更后必须保留的能力及保护材料，不要求所有保留工作流继续新增内容。全部非 foundation 能力都依赖 `foundation`；`notes` 还依赖 `i18n`。空保留集合表示完全退出 seed，不是删除宿主内容、历史或归属声明的授权。
++维护者显式执行退出；seed 预检只读取宿主。目标保留集合声明变更后必须保留的能力及保护材料，不要求所有保留工作流继续新增内容。全部非 foundation 能力都依赖 `foundation`。Notes 不要求 i18n，活动双语 Notes 才要求。空保留集合表示完全退出 seed，不是删除宿主内容、历史或归属声明的授权。
 +
 +1. 记录宿主 Git 根、可信变更前提交、已采用文件及身份、项目绑定、生成内容、活动与归档 Notes，以及 Git 配置原值和作用域。交付材料与宿主产物分开盘点；逐项审查宿主修改过的文件。修改前先解决未完成合并及配置归属问题。
-+2. 明确保留集合，为每份保留产物指定维护归属。新决定转交其他位置时遵循 [Notes 停止新增规则](.agents/notes/README.zh.md#stop-creating-notes)。存在活动记录残片，或当前、基线任一侧存在归档封存时，必须保留 `foundation,notes,i18n`，仅剩冻结历史也一样。参考规则或空清单本身不产生永久 Notes 义务。不得删除记录或清空历史来制造空状态。
++2. 明确保留集合，为每份保留产物指定维护归属。新决定转交其他位置时遵循 [Notes 停止新增规则](.agents/notes/README.zh.md#stop-creating-notes)。存在活动记录残片，或当前、基线任一侧存在归档封存时，必须保留 `foundation,notes`。移除 i18n 前，先完成活动双语 Notes 的[纯英文转换](.agents/notes/README.zh.md#language-maintenance)。仅有双语冻结历史不要求 i18n。参考规则或空清单本身不产生永久 Notes 义务。不得删除记录或清空历史来制造空状态。
 +3. 从 seed 工作区运行下列预检，填写实际宿主根路径和可信提交。示例保留公共文档与 Guide；完全退出使用 `--retain ''`。预检拒绝未知能力或缺失依赖，不自动补齐；独立于宿主扫描过滤器检查实际 Notes，并对照可信基线验证当前归档。它不写入宿主文件或 Git 配置；失败时指明需要处理的依赖、路径或基线。
 +
 +   ```sh
@@ -110,13 +110,13 @@
 +
 +用宿主自有内容方法替换 Guide 时，建立真实约定，覆盖受众、前提、操作、预期结果、失败恢复和维护。按该约定调整保留的宿主指南、修复引用，并执行其任务及拒绝／恢复路径。然后撤下 Guide 路由及其无消费者的交付材料。同名文件、成功的空检查器或无人维护的文档都不能证明替换成立。
 +
-+Notes 与 i18n 的替代实现必须保留完整的消费方义务、数据及历史保护。缺少证据时保留原能力。本流程不认证任意第三方实现，也不提供安装器、卸载器、单语 Notes 模式或自动语言／依赖包裁剪。
++Notes 与 i18n 的替代实现必须保留完整的消费方义务、数据及历史保护。缺少证据时保留原能力。本流程不认证任意第三方实现，也不提供安装器、卸载器或自动语言／依赖包裁剪。
 +
 +<a id="section-6"></a>
 +
 +## 验收覆盖范围
 +
-+[验收实现](scripts/capabilities/adoption-acceptance.ts)演练独立新建与已有 Python 宿主：公共基础、各内容模块的单语与 i18n 组合、显式组合 Notes 与 i18n，以及全模块。它比较稳定交付字节并保留宿主事实、业务命令与历史。这些是脚本化工具与内容演练，不是 Agent 读取入口的行为证据。
++[验收实现](scripts/capabilities/adoption-acceptance.ts)演练独立新建与已有 Python 宿主：公共基础、各内容模块及 Notes 的单语与 i18n 组合，以及全模块。它比较稳定交付字节并保留宿主事实、业务命令与历史。这些是脚本化工具与内容演练，不是 Agent 读取入口的行为证据。
 +
 +内容演练覆盖新增公开行为、实际执行的输入拒绝配方，以及明确标注为演练的布尔值缺陷复盘。基础模板保持原样，生成事实页逐项记录来源和事实依据。开发方法使用 固定模板路径之外的工程事实。Notes 最小宿主运行 Notes 所属生命周期及冻结保护流程；已有宿主样例保留封存历史。
 +

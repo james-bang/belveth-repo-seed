@@ -29,7 +29,7 @@ description: "检查能力边界，并在独立宿主中演练接入、替换与
 
 ## 独立接入
 
-运行 `pnpm run test:acceptance:adoption` 验证[接入清单](../../adoption.zh.md)。[adoption-acceptance.ts](adoption-acceptance.ts)对流程内声明的组合使用统一稳定复制路径，覆盖新建和已有宿主。每个宿主按锁文件安装，不复制 node_modules 或迁移材料，比较稳定文件，保留业务命令，并拒绝未采用模块。普通内容支持单语及选定双语范围；开发方法使用宿主自有事实；Notes 保留双语三件套和既有封存。违规文档、禁用检查器和注入业务缺陷提供负对照。结果覆盖 .artifacts/adoption-acceptance.json，失败保留临时宿主。需要 Python 3、Git、Node 和 pnpm；安装需要配置的 registry 或 pnpm store 中可用的包。
+运行 `pnpm run test:acceptance:adoption` 验证[接入清单](../../adoption.zh.md)。[adoption-acceptance.ts](adoption-acceptance.ts)对流程内声明的组合使用统一稳定复制路径，覆盖新建和已有宿主。每个宿主按锁文件安装，不复制 node_modules 或迁移材料，比较稳定文件，保留业务命令，并拒绝未采用模块。普通内容支持单语及选定双语范围；开发方法使用宿主自有事实；Notes 支持英文记录或选定双语三件套，并保留既有封存。违规文档、禁用检查器和注入业务缺陷提供负对照。结果覆盖 .artifacts/adoption-acceptance.json，失败保留临时宿主。需要 Python 3、Git、Node 和 pnpm；安装需要配置的 registry 或 pnpm store 中可用的包。
 
 生命周期分支复用已采用的 Git 检查点，记录保留能力、文件身份、命令绑定、可信基线及本地 Git 配置。[内容演练](content-lifecycle.ts)、[i18n 演练](i18n-lifecycle.ts)和 [Notes 演练](notes-lifecycle.ts)在新旧宿主验证退出、替换、拒绝、保护与恢复。普通分支共享已安装依赖；代表性最终状态使用 `git clone --no-local` 和重新按锁文件安装。完全退出的 Python 宿主运行自有业务检查，不虚构 Node 安装步骤。
 

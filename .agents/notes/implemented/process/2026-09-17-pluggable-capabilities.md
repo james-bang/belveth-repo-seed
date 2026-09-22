@@ -6,6 +6,8 @@ English | [中文](2026-09-17-pluggable-capabilities.zh.md)
 
 ## Problem
 
+The [Notes/i18n decoupling decision](2026-09-22-notes-i18n-decoupling.md) partially supersedes this record’s mandatory bilingual Notes and i18n-retention requirements. Those clauses describe the original composition; current language forms and exit rules belong to that decision. The independent lifecycle, history, ownership and adoption rationale below remains active.
+
 The [Markdown composition decision](2026-09-22-markdown-module-composition.md) partially supersedes this record’s module taxonomy, skill ownership and adoption entry. Its independent requirements and historical evidence remain valid within their recorded scope.
 
 A module cannot be adopted independently when shared rules require optional capabilities or adoption fixtures rewrite its instructions to hide missing dependencies. File selection alone does not establish a complete, maintainable capability boundary. Exiting a module also leaves host content and historical obligations that file removal alone cannot resolve.

@@ -36,14 +36,15 @@ export interface AgentNote {
 /**
  * Walk the Agent Note tree, enforcing the structure rules. Returns every valid Agent Note
  * plus one error string per violation (unknown lifecycle or class folder, bad
- * depth, or bad filename). Callers treat a non-empty error list as fatal.
+ * depth, bad filename, or incomplete companions). Callers treat a non-empty
+ * error list as fatal. Bilingual scope and content consistency belong to i18n.
  */
-export function walkAgentNoteTree(): { notes: AgentNote[]; errors: string[] } {
+export function walkAgentNoteTree(root = agentNoteRoot): { notes: AgentNote[]; errors: string[] } {
   const notes: AgentNote[] = []
   const errors: string[] = []
   // The lifecycle set is closed too: any directory under .agents/notes/ that is not
   // a known lifecycle would otherwise hold Agent Notes invisible to the walk below.
-  for (const entry of readdirSync(agentNoteRoot, { withFileTypes: true })) {
+  for (const entry of readdirSync(root, { withFileTypes: true })) {
     if (entry.name === 'INDEX.md') {
       errors.push('structure: INDEX.md — centralized Agent Note indexes are forbidden; browse the lifecycle/class tree or search the repository')
       continue
@@ -55,13 +56,12 @@ export function walkAgentNoteTree(): { notes: AgentNote[]; errors: string[] } {
     }
   }
   for (const lifecycle of AGENT_NOTE_LIFECYCLES) {
-    for (const match of globSync(`${lifecycle}/**/*.md`, { cwd: agentNoteRoot }).map(path => path.split(sep).join('/')).sort()) {
+    const artifacts = new Set(globSync(`${lifecycle}/**/*.{md,i18n.yaml}`, { cwd: root }).map(path => path.split(sep).join('/')))
+    const anchors = new Set([...artifacts]
+      .filter(path => !(path.split('/').length === 2 && ROOT_ALLOWLIST.has(path.split('/')[1] ?? '')))
+      .map(path => path.replace(/\.(?:zh\.md|i18n\.yaml)$/, '.md')))
+    for (const match of [...anchors].sort()) {
       const segs = match.split('/')
-      // Allowlisted file directly at the lifecycle root (e.g. implemented/AGENTS.md).
-      if (segs.length === 2 && ROOT_ALLOWLIST.has(segs[1] ?? '')) continue
-      // A Chinese counterpart (foo.zh.md, docs/i18n/README.md) is the SAME Agent Note,
-      // indexed via its English filename; the pairing gate owns its consistency.
-      if (match.endsWith('.zh.md')) continue
       const cls = segs[1]
       const base = segs[2]
       if (segs.length !== 3 || cls === undefined || base === undefined) {
@@ -76,7 +76,12 @@ export function walkAgentNoteTree(): { notes: AgentNote[]; errors: string[] } {
         errors.push(`structure: ${match} — filename must be yyyy-mm-dd-topic.md`)
         continue
       }
-      notes.push({ lifecycle, rel: match, date: base.slice(0, 10) })
+      const companions = [match.replace(/\.md$/, '.zh.md'), match.replace(/\.md$/, '.i18n.yaml')]
+      if (companions.some(path => artifacts.has(path))) {
+        const missing = [match, ...companions].filter(path => !artifacts.has(path))
+        if (missing.length > 0) errors.push(`structure: ${match} — incomplete Agent Note triplet; missing ${missing.join(', ')}`)
+      }
+      if (artifacts.has(match)) notes.push({ lifecycle, rel: match, date: base.slice(0, 10) })
     }
   }
   return { notes, errors }

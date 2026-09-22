@@ -1,4 +1,4 @@
-/** Exercise Notes obligations after stopping new records and after an eligible empty exit. */
+/** Exercise independent Notes, bilingual withdrawal, retained obligations and eligible empty exit. */
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, globSync, mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs'
@@ -82,12 +82,157 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string): v
   }
 }
 
+/** Exercise the English-only maintenance contract without any installed i18n tools. */
+export function verifyMonolingualNotes(host: LifecycleHost): void {
+  assert.ok(!existsSync(join(host.root, 'docs/i18n')))
+  assert.ok(!existsSync(join(host.root, 'scripts/i18n')))
+  const body = read(host, partial + '.md')
+  host.write(host.root, partial + '.md', body + '\n## Maintenance evidence\n\nThe local Python suite still verifies the retained input contract.\n')
+  host.check(host.root, 'English-only active decision maintenance')
+  const maintained = read(host, partial + '.md')
+  host.write(host.root, partial + '.md', maintained.replace('## Alternatives considered', '## Other choices'))
+  protection(host, 'verify-agent-note-format', 'missing `## Alternatives considered`')
+  host.write(host.root, partial + '.md', maintained.replace('Status: implemented', 'Status: proposed'))
+  rejectWithoutWrites(host, 'English-only status mismatch rejected', ['pnpm', 'run', 'verify-agent-note-format'], 'status grammar')
+  host.write(host.root, partial + '.md', maintained + '\n[Missing evidence](missing.md)\n')
+  rejectWithoutWrites(host, 'English-only active links still checked', ['pnpm', 'run', 'test:docs'], 'missing.md')
+  host.write(host.root, partial + '.md', maintained)
+  host.check(host.root, 'English-only Notes protections restored')
+  const baseline = checkpoint(host, 'English-only maintenance with independent Notes tools')
+  preflight(host, ['foundation', 'notes'], baseline)
+  const clean = forkHost(host, 'clean-mono', true)
+  assert.ok(!existsSync(join(clean.root, 'scripts/i18n')))
+  clean.run(clean.root, 'clean single-language tool types', ['pnpm', 'run', 'docs:lint'])
+  clean.check(clean.root, 'clean single-language Notes and preserved archives')
+  businessTask(clean, 'clean single-language Notes host')
+  preflight(clean, ['foundation', 'notes'], baseline)
+  recordLifecycle(clean, 'independent single-language Notes maintenance', ['foundation', 'notes'], baseline)
+}
+
+/** The reviewed conversion removes only active Note translations; ordinary documents keep their exit contract. */
+function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
+  const host = forkHost(adopted, active ? 'notes-i18n-exit' : 'history-i18n-exit')
+  const scope = 'scripts/i18n/translation-pairing.manifest.json'
+  const stems = ['proposed', 'implemented', 'rejected'].flatMap(lifecycle => globSync(`.agents/notes/${lifecycle}/**/*.md`, { cwd: host.root }))
+    .filter(path => !path.endsWith('.zh.md') && !path.endsWith('/AGENTS.md')).map(path => path.slice(0, -3))
+  assert.equal(stems.length > 0, active)
+  const frozen = new Map(globSync('.agents/notes/archived/**/*', { cwd: host.root }).filter(path => /\.(?:md|yaml|json)$/.test(path)).map(path => [path, read(host, path)]))
+  const ordinary = new Map(['engineering/methods.zh.md', 'engineering/methods.i18n.yaml'].filter(path => existsSync(join(host.root, path))).map(path => [path, read(host, path)]))
+  if (active) {
+    host.write(host.root, 'README.md', read(host, 'README.md') + `\n[Input decision](${partial}.zh.md#当前契约)\n`)
+    host.write(host.root, partial + '.md', read(host, partial + '.md') + '\n<a id="current-contract"></a>\n\n## Current contract\n\nReject booleans and preserve count/total output.\n')
+    host.write(host.root, partial + '.zh.md', read(host, partial + '.zh.md') + '\n<a id="current-contract"></a>\n\n## 当前契约\n\n拒绝布尔值并保留 count/total 输出。\n')
+    for (const stem of stems) confirm(host, stem)
+    coverage(host)
+    const original = new Map(suffixes.map(suffix => [suffix, read(host, partial + suffix)]))
+    for (const absent of [['.zh.md'], ['.i18n.yaml'], ['.zh.md', '.i18n.yaml']]) {
+      for (const suffix of absent) rmSync(join(host.root, partial + suffix))
+      rejectWithoutWrites(host, 'selected bilingual Notes cannot downgrade by deleting artifacts', ['pnpm', 'run', 'verify-translation-pairing', partial + '.md'], absent.length === 2 ? 'in-scope documentation must merge bilingual' : 'incomplete pair — missing')
+      for (const suffix of absent) host.write(host.root, partial + suffix, original.get(suffix)!)
+    }
+  }
+  host.check(host.root, 'reviewed complete Notes before i18n withdrawal')
+  const attributes = '*.py text eol=lf\n'
+  host.write(host.root, '.gitattributes', attributes + '.agents/notes/**/*.i18n.yaml merge=dsh-translation-pairing\n')
+  const driverKey = 'merge.dsh-translation-pairing.driver'
+  host.run(host.root, 'register owned Notes pairing driver', ['git', 'config', '--local', driverKey, 'scripts/i18n/merge-translation-pairing-driver.sh %O %A %B %P'])
+  const baseline = checkpoint(host, 'reviewed confirmed Notes committed before i18n exit')
+  const packageBefore = read(host, 'package.json')
+  const routingBefore = read(host, 'AGENTS.md')
+  const originalNotes = new Map(stems.flatMap(stem => suffixes.map(suffix => [stem + suffix, read(host, stem + suffix)] as const)))
+  if (active) {
+    preflight(host, ['foundation', 'notes'], baseline, 1, 'active bilingual Agent Note artifact requires retained i18n')
+    const originalScope = read(host, scope)
+    const smaller = JSON.parse(originalScope)
+    smaller.include = smaller.include.filter((pattern: string) => !pattern.includes('.agents/notes/'))
+    host.write(host.root, scope, JSON.stringify(smaller, null, 2) + '\n')
+    coverage(host, 1, 'active Notes coverage:')
+    preflight(host, ['foundation', 'notes'], baseline, 1, 'active bilingual Agent Note artifact requires retained i18n')
+    host.write(host.root, scope, originalScope)
+    for (const stem of stems) {
+      for (const suffix of ['.zh.md', '.i18n.yaml']) rmSync(join(host.root, stem + suffix))
+      host.write(host.root, stem + '.md', read(host, stem + '.md').replace(/^English \|.*\n\n/m, ''))
+    }
+    host.write(host.root, 'README.md', read(host, 'README.md').replace(`${partial}.zh.md#当前契约`, `${partial}.md#current-contract`))
+    host.write(host.root, scope, JSON.stringify(smaller, null, 2) + '\n')
+    host.check(host.root, 'English Notes coexist with remaining bilingual document consumers')
+    const methods = read(host, 'engineering/methods.md')
+    host.write(host.root, 'engineering/methods.md', methods + '\nUnconfirmed change outside Notes.\n')
+    rejectWithoutWrites(host, 'Notes-only scope exit retains other pairing checks', ['pnpm', 'run', 'test:docs'], 'out of sync')
+    host.write(host.root, 'engineering/methods.md', methods)
+    checkpoint(host, 'Notes-only bilingual scope exit with other consumers retained')
+    recordLifecycle(host, 'Notes-only scope exit retains other bilingual consumers', ['foundation', 'notes', 'i18n'], baseline)
+  }
+  const removed = [...host.stableFiles.keys(), scope].filter(path => path.startsWith('docs/i18n/') || path.startsWith('scripts/i18n/'))
+  const commands = ['verify-translation-pairing', 'verify-translation-prompt', 'gen-translation-brief', 'resolve-translation-pairing-conflicts']
+  const pkg = JSON.parse(packageBefore)
+  for (const command of commands) delete pkg.scripts[command]
+  pkg.scripts['test:docs'] = pkg.scripts['test:docs'].split(' && ').filter((command: string) => !commands.some(name => command === `pnpm run ${name}`)).join(' && ')
+  host.write(host.root, 'package.json', JSON.stringify(pkg, null, 2) + '\n')
+  host.write(host.root, 'AGENTS.md', routingBefore.replace(/^i18n is adopted.*\n/m, '') + '\nMaintain active Notes in English only. Their removed translations remain in committed history. Frozen Notes remain unchanged under their seal checks. Other retained Chinese documents remain reading resources with their last confirmation; their English versions own subsequent maintenance.\n')
+  host.run(host.root, 'restore Notes adoption Git driver configuration', ['git', 'config', '--local', '--unset', driverKey])
+  host.write(host.root, '.gitattributes', attributes)
+  host.run(host.root, 'remove unconsumed i18n tools and material', ['git', 'rm', '--', ...removed])
+  assert.ok(!existsSync(join(host.root, 'scripts/i18n')))
+  assert.ok(!existsSync(join(host.root, 'docs/i18n')))
+  host.run(host.root, 'withdrawn Notes pairing driver is absent', ['git', 'check-attr', 'merge', '--', partial + '.i18n.yaml'], 0, 'merge: unspecified')
+  for (const [path, content] of ordinary) assert.equal(read(host, path), content)
+  for (const [path, content] of frozen) assert.equal(read(host, path), content)
+  for (const [path, bytes] of host.stableFiles) if (!removed.includes(path)) assert.ok(readFileSync(join(host.root, path)).equals(bytes), `Notes i18n exit rewrote retained stable material ${path}`)
+  host.check(host.root, 'Notes aggregate after complete i18n withdrawal')
+  host.run(host.root, 'Notes tool types after complete i18n withdrawal', ['pnpm', 'run', 'docs:lint'])
+  preflight(host, ['foundation', 'notes'], baseline)
+  if (active) {
+    host.write(host.root, partial + '.md', read(host, partial + '.md').replace('Reject booleans and preserve count/total output.', 'Reject booleans, preserve count/total output and verify empty input.'))
+    host.check(host.root, 'maintain current English Notes after i18n withdrawal')
+  }
+  const frozenPath = [...frozen.keys()].find(path => path.endsWith('.md') && !path.endsWith('/AGENTS.md'))!
+  host.write(host.root, frozenPath, read(host, frozenPath) + '\nUnauthorized history edit.\n')
+  protection(host, 'verify-archived-agent-notes', 'sealed content hash changed')
+  host.write(host.root, frozenPath, frozen.get(frozenPath)!)
+  checkpoint(host, 'complete Notes i18n withdrawal')
+  host.selected = ['notes']
+  recordLifecycle(host, active ? 'active Notes exit i18n with committed translation history' : 'only frozen Notes exit i18n', ['foundation', 'notes'], baseline)
+  const clean = forkHost(host, 'clean-exit', true)
+  assert.equal(clean.run(clean.root, 'ordinary clone has no local snapshot refs', ['git', 'for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots/']), '')
+  for (const [path, text] of originalNotes) assert.equal(clean.run(clean.root, 'ordinary clone recovers committed pre-exit Notes', ['git', 'show', `${baseline}:${path}`]), text)
+  for (const [path, content] of frozen) assert.equal(read(clean, path), content)
+  clean.run(clean.root, 'clean exit checks frozen history against trusted baseline', ['env', `DSH_ARCHIVE_BASE_REF=${baseline}`, 'pnpm', 'run', 'test:docs'])
+  preflight(clean, ['foundation', 'notes'], baseline)
+  businessTask(clean, 'Notes clean clone after i18n exit')
+  recordLifecycle(clean, 'Notes i18n exit clean clone', ['foundation', 'notes'], baseline)
+  if (!active) return
+  host.run(host.root, 'restore adopted i18n files for explicit readoption', ['git', 'restore', '--source', baseline, '--staged', '--worktree', '--', ...removed])
+  host.write(host.root, 'package.json', packageBefore)
+  host.write(host.root, 'AGENTS.md', routingBefore)
+  rejectWithoutWrites(host, 'readoption requires missing Notes translations', ['pnpm', 'run', 'verify-translation-pairing', partial + '.md'], 'in-scope documentation must merge bilingual')
+  for (const stem of stems) {
+    host.write(host.root, stem + '.md', read(host, stem + '.md').replace(/Status: [^\n]+\n/, `$&\nEnglish | [中文](${basename(stem)}.zh.md)\n`))
+    for (const suffix of ['.zh.md', '.i18n.yaml']) host.write(host.root, stem + suffix, originalNotes.get(stem + suffix)!)
+  }
+  rejectWithoutWrites(host, 'old confirmation cannot certify English maintenance', ['pnpm', 'run', 'verify-translation-pairing', partial + '.md'], 'out of sync')
+  host.run(host.root, 'readoption recovers confirmed English for comparison', ['pnpm', 'run', 'gen-translation-brief', partial + '.md'], 0, 'Reject booleans and preserve count/total output.')
+  host.write(host.root, partial + '.zh.md', read(host, partial + '.zh.md').replace('拒绝布尔值并保留 count/total 输出。', '拒绝布尔值、保留 count/total 输出并验证空输入。'))
+  for (const stem of stems) confirm(host, stem)
+  coverage(host)
+  host.check(host.root, 'reviewed current Notes restored to bilingual equality')
+  for (const [path, content] of frozen) assert.equal(read(host, path), content)
+  checkpoint(host, 'reviewed current Notes i18n readoption')
+  recordLifecycle(host, 'Notes i18n readoption after English maintenance', ['foundation', 'notes', 'i18n'], baseline)
+  host.selected = ['notes', 'i18n']
+  const readopted = forkHost(host, 'clean-readoption', true)
+  readopted.check(readopted.root, 'clean clone validates newly confirmed Notes pairs')
+  preflight(readopted, ['foundation', 'notes', 'i18n'], baseline)
+  businessTask(readopted, 'clean clone after Notes i18n readoption')
+  recordLifecycle(readopted, 'Notes i18n readoption clean clone', ['foundation', 'notes', 'i18n'], baseline)
+}
+
 /** Stop creating Notes while retaining the real maintained records and all frozen obligations. */
 export function verifyNotesLifecycle(adopted: LifecycleHost): void {
   const host = forkHost(adopted, 'notes-maintained')
   const retain = ['foundation', ...host.selected]
   const baseline = checkpoint(host, 'Notes maintained lifecycle starting point')
-  preflight(host, ['foundation', 'notes'], baseline, 1, 'notes -> i18n')
+  preflight(host, ['foundation', 'notes'], baseline, 1, 'active bilingual Agent Note artifact requires retained i18n')
   preflight(host, ['notes', 'i18n'], baseline, 1, 'notes -> foundation')
   preflight(host, ['foundation', 'i18n'], baseline, 1, partial + '.md')
   preflight(host, retain, baseline)
@@ -179,6 +324,7 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
   businessTask(clean, 'clean installed Notes maintenance')
   recordLifecycle(clean, 'clean installed Notes retained maintenance', retain, maintained)
 
+  verifyNotesI18nExit(adopted, true)
   verifyHistoryOnly(adopted)
 }
 
@@ -207,7 +353,7 @@ function verifyHistoryOnly(adopted: LifecycleHost): void {
   recordPair(host, frozen)
   host.run(host.root, 'seal eligible completed exercise', ['pnpm', 'run', 'verify-archived-agent-notes', '--write'])
   host.write(host.root, 'AGENTS.md', read(host, 'AGENTS.md').replace(/^Notes is adopted.*$/m,
-    'New Notes are disabled. [Engineering decisions](engineering/decisions.md) own new decisions. Only frozen Notes history remains; preserve all Notes and i18n materials, historical ignores, inbound links, seals and the trusted pre-change baseline. Run every declared documentation check.'))
+    'New Notes are disabled. [Engineering decisions](engineering/decisions.md) own new decisions. Only frozen Notes history remains; preserve all Notes materials, historical ignores, inbound links, seals and the trusted pre-change baseline. Run every declared documentation check.'))
   renameSync(join(host.root, 'engineering/historical-target.md'), join(host.root, 'engineering/completed-setup.md'))
   host.write(host.root, 'README.md', read(host, 'README.md') + `\nThe [completed exercise](${frozen}.md#decision) is historical evidence. The [setup result](engineering/completed-setup.md) now owns the retained material.\n`)
   host.check(host.root, 'history-only aggregate skips historical outbound link while checking inbound anchor')
@@ -263,6 +409,7 @@ function verifyHistoryOnly(adopted: LifecycleHost): void {
   host.check(host.root, 'history-only protections restored')
   businessTask(host, 'history-only retained host')
   recordLifecycle(host, 'Notes history only after eligible completed lifecycle', retain, baseline)
+  verifyNotesI18nExit(host, false)
 }
 
 /** The caller supplies an actual first-adoption checkpoint with no current or prior Notes records. */

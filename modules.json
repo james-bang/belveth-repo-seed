@@ -125,9 +125,7 @@
       ]
     },
     "notes": {
-      "requires": [
-        "i18n"
-      ],
+      "requires": [],
       "files": [
         ".agents/notes/AGENTS.md",
         ".agents/notes/README.md",

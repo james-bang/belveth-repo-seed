@@ -126,12 +126,17 @@ export function verifyCapabilityExit(seedRoot: string, hostRoot: string, retain:
   errors.push(...sealed.errors.map(error => `${archivePath}/${error}`))
   errors.push(...sealed.added.map(path => `${archivePath}/${path}: archived artifact is not sealed in manifest.json`))
 
-  const missingProtection = ['notes', 'i18n', 'foundation'].filter(name => !selected.has(name))
+  const missingProtection = ['notes', 'foundation'].filter(name => !selected.has(name))
   if (missingProtection.length) {
     for (const path of active.sort()) {
-      errors.push(`${path}: active Agent Note artifact requires retained notes -> i18n and foundation; missing ${missingProtection.join(', ')}`)
+      errors.push(`${path}: active Agent Note artifact requires retained notes and foundation; missing ${missingProtection.join(', ')}`)
     }
-    if (frozen) errors.push(`${archivePath}: current or baseline ${base} frozen history requires retained notes -> i18n and foundation; missing ${missingProtection.join(', ')}`)
+    if (frozen) errors.push(`${archivePath}: current or baseline ${base} frozen history requires retained notes and foundation; missing ${missingProtection.join(', ')}`)
+  }
+  if (!selected.has('i18n')) {
+    for (const path of active.filter(path => /\.(?:zh\.md|i18n\.yaml)$/.test(path)).sort()) {
+      errors.push(`${path}: active bilingual Agent Note artifact requires retained i18n; commit the confirmed pair and complete its English-only conversion before exit`)
+    }
   }
   return [...new Set(errors)]
 }
