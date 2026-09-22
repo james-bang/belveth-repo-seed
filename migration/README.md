@@ -28,7 +28,7 @@ Start with the overall scope, read the batch design, then compare adaptations wi
 
 [Adaptation records](changes.md) explain changes; the [file ledger](files.json) links targets to originals and patches. Results belong to their recorded versions: [batch one](records/batch-one/acceptance.md), [script documentation](records/scripts-readme/scripts-readme-acceptance.md), and [Notes](records/notes/notes-acceptance.md).
 
-[Final-batch design](designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md), [adoption](../adoption.md), [migration tools](scripts/README.md), and [release acceptance](records/first-release/final-acceptance.md) cover templates, methods and combinations.
+[Final-batch design](designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md), [adoption](../README.md#adopt-modules), [migration tools](scripts/README.md), and [release acceptance](records/first-release/final-acceptance.md) cover templates, methods and combinations.
 
 The [module SCHEMA design](designs/completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md), [distillation record](records/schema/schema-distillation.md) and [acceptance](records/schema/schema-acceptance.md) cover module writing contracts and their evidence.
 
@@ -46,7 +46,7 @@ The [OpenKnowledge reuse design](designs/2026_09_22-03-OpenKnowledge无服务知
 
 ## Directory map
 
-Use the [adoption checklist](../adoption.md) and [module inventory](../modules.json) to adopt the seed. To maintain migration evidence, follow the directory ownership below and the [placement rules](AGENTS.md).
+Use the [adoption checklist](../README.md#adopt-modules) and [module inventory](../modules.json) to adopt the seed. To maintain migration evidence, follow the directory ownership below and the [placement rules](AGENTS.md).
 
 | Location | Contents |
 |---|---|

@@ -1,9 +1,0 @@
---- /dev/null
-+++ adoption.i18n.yaml
-@@ -0,0 +1,6 @@
-+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
-+# side as of the last confirmed-consistent state. Both languages carry equal authority;
-+# after editing either side, bring the other along and re-record with:
-+#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write adoption.md
-+adoption.md: e6d702792cd8a925071c574828955b6a88ba9eee
-+adoption.zh.md: ba259747abf04b4f6a31af6952d068e85978f607

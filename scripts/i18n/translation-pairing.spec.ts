@@ -40,7 +40,6 @@ const scopeFixture = parseTranslationPairingManifest(JSON.stringify({
     '[Cc][Oo][Nn][Tt][Rr][Ii][Bb][Uu][Tt][Ii][Nn][Gg].md',
     '[Ss][Aa][Ff][Ee][Tt][Yy].md',
     '.agents/notes/**/*.md',
-    'adoption.md',
     'scripts/i18n/merge-setup.md',
     'docs/**/*.md',
   ],
@@ -369,9 +368,6 @@ describe('translation scope discovery', () => {
     'docs/guide.md',
     'packages/example/lib/README.md',
     'apps/web/dist/README.md',
-    'adoption.md',
-    'adoption.zh.md',
-    'adoption.i18n.yaml',
     'scripts/i18n/merge-setup.md',
     'scripts/i18n/merge-setup.zh.md',
     'scripts/i18n/merge-setup.i18n.yaml',
@@ -395,6 +391,9 @@ describe('translation scope discovery', () => {
     'vendor/example/README.md',
     'packages/example/node_modules/dependency/README.md',
     'coverage/report/README.md',
+    'adoption.md',
+    'adoption.zh.md',
+    'adoption.i18n.yaml',
   ])('excludes non-source or non-README path %s', (file) => {
     expect(isTranslationScopeFile(file, scopeFixture)).toBe(false)
   })

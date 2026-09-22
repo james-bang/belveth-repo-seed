@@ -3,8 +3,6 @@
     "README.md",
     "README.zh.md",
     "AGENTS.md",
-    "adoption.md",
-    "adoption.zh.md",
     "docs/**/*.md",
     "scripts/**/*.md",
     ".agents/skills/**/*.md",

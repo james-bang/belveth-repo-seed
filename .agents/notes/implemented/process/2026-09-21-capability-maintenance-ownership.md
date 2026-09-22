@@ -10,7 +10,7 @@ Capability declarations, adoption instructions and lifecycle validation remain n
 
 ## Decision
 
-The root [module inventory](../../../../modules.json) owns capability delivery, dependencies and check declarations. The root [adoption procedure](../../../../adoption.md) owns host setup, replacement and exit. [Capability tools](../../../../scripts/capabilities/README.md) own architecture checks, read-only exit preflight, adoption and lifecycle acceptance, their tests and fixtures. Public command names and the declared capability dependency graph remain unchanged.
+The root [module inventory](../../../../modules.json) owns capability delivery, dependencies and check declarations. The root [README](../../../../README.md#adopt-modules) owns module selection and host setup. [Capability tools](../../../../scripts/capabilities/README.md) own exit and replacement procedures, architecture checks, read-only exit preflight, adoption and lifecycle acceptance, their tests and fixtures. Each procedure lives beside its user entry; Notes and i18n retain their own maintenance and historical-protection rules. Public command names and the declared capability dependency graph remain unchanged.
 
 These are seed maintenance materials, not another adoptable module or a host registry. Every capability-tool file within the managed scope has an explicit non-delivery exception. The architecture checker rejects references from delivered materials into this directory, including canonical symlink targets. Hosts continue to declare their choices, facts and checks through their own entry points and configuration.
 

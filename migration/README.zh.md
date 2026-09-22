@@ -28,7 +28,7 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 [适配记录](changes.md)解释变化，[逐文件清单](files.json)关联目标、原文与补丁。结果属于其记录版本：[第一批](records/batch-one/acceptance.md)、[脚本文档](records/scripts-readme/scripts-readme-acceptance.md)和 [Notes](records/notes/notes-acceptance.md)。
 
-[最后一批设计](designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md)、[接入清单](../adoption.zh.md)、[迁移工具](scripts/README.zh.md)和[首版验收](records/first-release/final-acceptance.md)承接模板、方法与组合验证。
+[最后一批设计](designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md)、[接入清单](../README.zh.md#adopt-modules)、[迁移工具](scripts/README.zh.md)和[首版验收](records/first-release/final-acceptance.md)承接模板、方法与组合验证。
 
 [模块 SCHEMA 设计](designs/completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)、[蒸馏记录](records/schema/schema-distillation.md)及[验收](records/schema/schema-acceptance.md)维护模块写作约定及其证据。
 
@@ -46,7 +46,7 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 ## 目录导航
 
-接入 seed 时使用[接入清单](../adoption.zh.md)和[模块清单](../modules.json)。维护迁移证据时按下表确定归属，并遵循[放置规则](AGENTS.md)。
+接入 seed 时使用[接入清单](../README.zh.md#adopt-modules)和[模块清单](../modules.json)。维护迁移证据时按下表确定归属，并遵循[放置规则](AGENTS.md)。
 
 | 位置 | 内容 |
 |---|---|

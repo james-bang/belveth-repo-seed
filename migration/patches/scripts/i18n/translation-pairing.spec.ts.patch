@@ -1,26 +1,13 @@
 --- migration/upstream/scripts/translation-pairing.spec.ts.txt
 +++ scripts/i18n/translation-pairing.spec.ts
-@@ -1,7 +1,7 @@
- /** Regression tests for bilingual snapshots, corpus scope, and structure. */
- 
- import { execFileSync, spawnSync } from 'node:child_process'
+@@ -4 +4 @@
 -import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 +import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
- import { tmpdir } from 'node:os'
- import { join } from 'node:path'
- import { describe, expect, it } from 'vitest'
-@@ -26,13 +26,38 @@
-   parseTranslationPairingCliArgs,
-   parseTranslationPairingManifest,
-   partitionGeneratedRegions,
+@@ -29 +28,0 @@
 -  requiresSourceLanguageSwitcher,
-   translationPairSourcePredicate,
+@@ -30,0 +30 @@
 +  translationScopeFiles,
-   translationStructureDiff,
-   translationStructureSignature,
- } from './translation-pairing.ts'
- 
- const fixturePairSource = (): boolean => true
+@@ -35,0 +36,24 @@
 +const scopeFixture = parseTranslationPairingManifest(JSON.stringify({
 +  include: [
 +    '**/[Rr][Ee][Aa][Dd][Mm][Ee].md',
@@ -28,7 +15,6 @@
 +    '[Cc][Oo][Nn][Tt][Rr][Ii][Bb][Uu][Tt][Ii][Nn][Gg].md',
 +    '[Ss][Aa][Ff][Ee][Tt][Yy].md',
 +    '.agents/notes/**/*.md',
-+    'adoption.md',
 +    'scripts/i18n/merge-setup.md',
 +    'docs/**/*.md',
 +  ],
@@ -46,16 +32,10 @@
 +  ],
 +  excluded: [],
 +}))
- 
- function signature(markdown: string) {
-   return translationStructureSignature(
-@@ -166,12 +191,34 @@
- })
- 
- describe('translation pairing manifest', () => {
+@@ -169 +193 @@
 -  it('accepts an exclusions-only manifest', () => {
 +  it('distinguishes ignored history from sources forbidden to carry pair artifacts', () => {
-     const manifest = parseTranslationPairingManifest(JSON.stringify({
+@@ -171 +195,23 @@
 -      excluded: ['docs/generated/'],
 +      include: ['handbook/**'], ignore: ['handbook/frozen/**'], excluded: ['handbook/reference.md'],
 +    }))
@@ -80,34 +60,19 @@
 +  it('uses the explicit project scope and pairing-format exemptions', () => {
 +    const manifest = parseTranslationPairingManifest(JSON.stringify({
 +      include: ['docs/**/*.md'], ignore: [], excluded: ['docs/generated/'],
-     }))
-     expect(manifest).toEqual({
+@@ -174 +220 @@
 -      excluded: ['docs/generated/'],
 +      include: ['docs/**/*.md'], ignore: [], excluded: ['docs/generated/'],
-     })
-     expect(isTranslationPairingManifestExcluded('docs/generated/page.md', manifest)).toBe(true)
-     expect(translationPairSourcePredicate(manifest)('docs/generated/page.md')).toBe(false)
-@@ -185,49 +232,31 @@
-     ['requiredSince', '2026-07-14'],
-   ] as const)('rejects obsolete policy field %s instead of accepting an inert requirement', (field, value) => {
-     expect(() => parseTranslationPairingManifest(JSON.stringify({
+@@ -188 +234 @@
 -      excluded: [],
 +      include: ['docs/**/*.md'], ignore: [], excluded: [],
-       [field]: value,
-     }))).toThrow(`unsupported field(s): ${field}; every in-scope document is required`)
-   })
- 
-   it('rejects a missing or non-string exclusion list', () => {
+@@ -194 +240 @@
 -    expect(() => parseTranslationPairingManifest('{}')).toThrow('excluded must be an array of strings')
 +    expect(() => parseTranslationPairingManifest('{}')).toThrow('include must be an array of strings')
-     expect(() => parseTranslationPairingManifest(JSON.stringify({
+@@ -196 +242 @@
 -      excluded: [42],
 +      include: ['docs/**/*.md'], ignore: [], excluded: [42],
-     }))).toThrow('excluded must be an array of strings')
-   })
- })
- 
- describe('translation pairing switchers', () => {
+@@ -202,9 +248,5 @@
 -  it('exempts only paired generated English sources from reciprocal switchers', () => {
 -    expect(requiresSourceLanguageSwitcher('docs/config-catalog.md')).toBe(false)
 -    expect(requiresSourceLanguageSwitcher('docs/cordis-api/context.md')).toBe(false)
@@ -122,7 +87,7 @@
 +    'https://github.com/example/project/blob/main/python/sdk/README.zh.md',
 +  ])('does not treat absolute URL %s as a language switcher', (url) => {
 +    const markdown = `# README\n\nEnglish | [中文](${url})\n`
-     const targets = languageSwitcherTargets('python/sdk/README.zh.md')
+@@ -212,19 +254,5 @@
 -    const canonicalMarkdown = '# README\n\nEnglish | [中文](https://github.com/deepseek-ai/deepseek-harness/blob/master/python/sdk/README.zh.md)\n'
 -    const canonical = parseTranslationMarkdown(canonicalMarkdown)
 -    const wrongMarkdown = '# README\n\nEnglish | [中文](https://github.com/deepseek-ai/deepseek-harness/blob/master/other/README.zh.md)\n'
@@ -147,13 +112,7 @@
 +      repoRoot: process.cwd(), sourcePath: 'python/sdk/README.md',
 +      isTranslationPairSource: fixturePairSource, markdown,
 +    }).links).toEqual([url])
-   })
- 
-   it('excludes only the header switcher from the structural links', () => {
-@@ -301,6 +330,21 @@
- })
- 
- describe('translation scope discovery', () => {
+@@ -303,0 +332,15 @@
 +  it('discovers surviving siblings of explicitly selected sources, including dot files', () => {
 +    const root = mkdtempSync(join(tmpdir(), 'seed-pairing-remnants-'))
 +    try {
@@ -169,74 +128,46 @@
 +    }
 +  })
 +
-   it.each([
-     'README.md',
-     'CONTRIBUTING.md',
-@@ -316,11 +360,23 @@
-     'future/subtree/readme.md',
-     'packages/example/README.zh.md',
-     'native/example/README.i18n.yaml',
+@@ -318,0 +362,5 @@
 +    'python/README.md',
 +    'rust/README.md',
 +    'typescript/README.md',
 +    'python/sdk-runtime/src/deepseek_harness_runtime/runtime/deepseek-harness-sdk-runtime-macos-arm64/README.md',
 +    'python/sdk-runtime/src/deepseek_harness_runtime/runtime/node/README.md',
-     '.agents/notes/proposed/feature.md',
-     'docs/guide.md',
+@@ -321 +369,5 @@
 -    'python/guide.md',
 +    'packages/example/lib/README.md',
 +    'apps/web/dist/README.md',
-+    'adoption.md',
-+    'adoption.zh.md',
-+    'adoption.i18n.yaml',
 +    'scripts/i18n/merge-setup.md',
 +    'scripts/i18n/merge-setup.zh.md',
 +    'scripts/i18n/merge-setup.i18n.yaml',
-   ])('includes %s', (file) => {
+@@ -323 +375 @@
 -    expect(isTranslationScopeFile(file)).toBe(true)
 +    expect(isTranslationScopeFile(file, scopeFixture)).toBe(true)
-   })
- 
-   it.each([
-@@ -328,16 +384,19 @@
-     'packages/example/CONTRIBUTING.md',
-     'packages/example/BRAND_GUIDELINES.md',
-     'other/tutorial.md',
+@@ -330,0 +383,6 @@
 +    'python/guide.md',
 +    'rust/guide.md',
 +    'typescript/guide.md',
 +    'migration/designs/accepted.md',
 +    'migration/adoption-extra.md',
 +    'migration/upstream/docs/README.md.txt',
-     'website/reference.md',
-     'packages/example/README.txt',
-     'vendor/example/README.md',
-     'packages/example/node_modules/dependency/README.md',
+@@ -335 +392,0 @@
 -    'packages/example/lib/README.md',
-     'coverage/report/README.md',
+@@ -337,2 +394,3 @@
 -    'python/sdk-runtime/src/deepseek_harness_runtime/runtime/deepseek-harness-sdk-runtime-macos-arm64/README.md',
 -    'python/sdk-runtime/src/deepseek_harness_runtime/runtime/node/README.md',
-   ])('excludes non-source or non-README path %s', (file) => {
++    'adoption.md',
++    'adoption.zh.md',
++    'adoption.i18n.yaml',
+@@ -340 +398 @@
 -    expect(isTranslationScopeFile(file)).toBe(false)
 +    expect(isTranslationScopeFile(file, scopeFixture)).toBe(false)
-   })
- })
- 
-@@ -514,8 +573,8 @@
- })
- 
- describe('generated regions', () => {
+@@ -517,2 +575,2 @@
 -  const BEGIN = '<!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->'
 -  const END = '<!-- END GENERATED cordis-surface -->'
 +  const BEGIN = '<!-- BEGIN GENERATED api-surface (generate-api.ts) — do not edit between markers -->'
 +  const END = '<!-- END GENERATED api-surface -->'
- 
-   it('partitions marker-delimited regions from the hand-owned remainder', () => {
-     const doc = `# T\n\nprose\n\n${BEGIN}\ninjected\n${END}\ntail\n`
-@@ -551,3 +610,136 @@
-     expect(blobHash(Buffer.from('x\n'))).toBe('587be6b4c3f93f93c489c0111bba5596147a26cb')
-   })
- })
+@@ -553,0 +612,133 @@
 +
 +
 +describe('translation scope CLI', () => {

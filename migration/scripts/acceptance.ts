@@ -34,7 +34,7 @@ let complete = false
 let baselineRevision = ''
 try {
   for (const name of ['scripts', 'docs', '.agents', '.github', 'migration', 'node_modules']) cpSync(join(seed, name), join(root, name), { recursive: true })
-  for (const name of ['modules.json', 'adoption.md', 'adoption.zh.md', 'adoption.i18n.yaml', 'AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vitest.config.ts', '.gitignore']) cpSync(join(seed, name), join(root, name))
+  for (const name of ['modules.json', 'AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vitest.config.ts', '.gitignore']) cpSync(join(seed, name), join(root, name))
   run('initialize independent Git database', 'git', ['init', '--quiet', '--initial-branch=main'])
   run('set fixture author', 'git', ['config', 'user.name', 'Seed acceptance'])
   run('set fixture email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
