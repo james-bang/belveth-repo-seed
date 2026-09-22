@@ -40,6 +40,8 @@ The [Markdown composition design](designs/2026_09_22-01-Markdown模块引入与�
 
 The [Notes and i18n decoupling design](designs/completed/2026_09_22-02-Notes与i18n解耦设计.md) defines independent English Notes, bilingual exit and readoption, continued frozen-history protection and acceptance requirements. Its [implementation record](records/notes-i18n-decoupling/acceptance.md) owns actual results and coverage limits.
 
+The [OpenKnowledge reuse design](designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md) defines a workflow using files, Git, seed and lint without a project service, with OKF conventions and optional domain schemas. Its [source review](records/open-knowledge/source-review.md) preserves upstream CLI observations and separates them from target implementation acceptance.
+
 <a id="layout"></a>
 
 ## Directory map

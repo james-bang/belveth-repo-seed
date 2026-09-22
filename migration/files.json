@@ -1518,12 +1518,12 @@
     },
     {
       "target": "migration/README.md",
-      "targetHash": "bdf382608615cde74ea89c634c4ef00e3ee4ffe1f19d854b5c9aeecb7a63c1c2",
+      "targetHash": "835312cf0d7d77bca3cb2d3783837df22d3698d1d8c155ce92a35590d856df61",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/migration/README.md.patch",
-      "patchHash": "e105836658b30ec9217a7dcee58602439aa9efcf071adc6aff31cb531fac1040",
-      "change": "O02",
+      "patchHash": "fe7dc419a3e1a7e4daff187e5ee9f62790f4a09dfb12b126e859a4c9c25f5e32",
+      "change": "K01",
       "changeHistory": [
         "R01",
         "F01",
@@ -1536,18 +1536,19 @@
         "P04",
         "U01",
         "N02",
-        "N03"
+        "N03",
+        "O02"
       ],
-      "previousChange": "N03"
+      "previousChange": "O02"
     },
     {
       "target": "migration/README.zh.md",
-      "targetHash": "fdc210100fe134aafe562b24021a284aa051ef84c9d74e35ebd341ba8848a7a3",
+      "targetHash": "8b073ca56c12beb94712ef744e978e87445e4f20d1b088596d000b911e93383a",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/migration/README.zh.md.patch",
-      "patchHash": "976f744d0d5d962cf80248270a915f3a68876d1ba8a1a43a560cc02d2ede76c8",
-      "change": "O02",
+      "patchHash": "fffdfa7b3b9edcca6eb387ce695d2226290a544e397c41a585fd0e1dc0d08c08",
+      "change": "K01",
       "changeHistory": [
         "R01",
         "F01",
@@ -1560,18 +1561,19 @@
         "P04",
         "U01",
         "N02",
-        "N03"
+        "N03",
+        "O02"
       ],
-      "previousChange": "N03"
+      "previousChange": "O02"
     },
     {
       "target": "migration/README.i18n.yaml",
-      "targetHash": "1a08b7d426c8c4ba602a1b73f7a390a7df7815c141f004e2b95dc3578d1203f8",
+      "targetHash": "8d8e9f5850b0fc42a8b3496b673e0c6f8cc84d34a22df1f907f382034df175c6",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/migration/README.i18n.yaml.patch",
-      "patchHash": "840bb55496e82812810875027a395a0d1440583ec95008ae95347389324f1f59",
-      "change": "O02",
+      "patchHash": "8a677950972d86d49a60ab964749e8d76d56629ab459082cad5b5ca358e64788",
+      "change": "K01",
       "changeHistory": [
         "R01",
         "F01",
@@ -1584,9 +1586,10 @@
         "P04",
         "U01",
         "N02",
-        "N03"
+        "N03",
+        "O02"
       ],
-      "previousChange": "N03"
+      "previousChange": "O02"
     },
     {
       "target": ".agents/skills/dsh-code-review/SKILL.md",
@@ -3029,6 +3032,33 @@
       "patch": "migration/patches/scripts/notes/agent-note-tree.spec.ts.patch",
       "patchHash": "4ffb05f96f67b9c284e93342b15b6244c28bcd6d55c8db1ab8c978140545c2f0",
       "change": "N03"
+    },
+    {
+      "target": ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md",
+      "targetHash": "f1c78f76c09dc8539e5147f5b3170c4daa5141dfa5f01e95ac09185ef0ef19a4",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md.patch",
+      "patchHash": "43a59cabfb6d8a7530ee09dc937e9e34c13e20616684768cd9983e9a0bd0da39",
+      "change": "K01"
+    },
+    {
+      "target": ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md",
+      "targetHash": "70340b4da878c584fbce0be0a9712b80a065d01cba761c19958f2903b3ea3fd2",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md.patch",
+      "patchHash": "a47c586ca8d8ea20875f332dcc77743c0df54eeea86058922fb6d8abaf05efde",
+      "change": "K01"
+    },
+    {
+      "target": ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.i18n.yaml",
+      "targetHash": "b777b8b14cefbf7d4f869ec5ac5177ea060c6169b68bb27373ba6dd7b48fc061",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.i18n.yaml.patch",
+      "patchHash": "3fc4f40848721824ca1f9baa21726216e35d7390d76804f1c02be2f2e4362772",
+      "change": "K01"
     }
   ],
   "references": [

@@ -40,6 +40,8 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 [Notes 与 i18n 解耦设计](designs/completed/2026_09_22-02-Notes与i18n解耦设计.md)定义英文 Notes 独立采用、双语退出与重新采用、冻结历史的持续保护及验收要求，其[实施记录](records/notes-i18n-decoupling/acceptance.md)维护实际结果和覆盖边界。
 
+[OpenKnowledge 借鉴设计](designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md)定义使用文件、Git、seed 和 lint 的无项目服务工作流，采用 OKF 约定并按需增加领域 Schema。其[来源调研](records/open-knowledge/source-review.md)保留上游 CLI 观察，并将其与目标实施验收分开。
+
 <a id="layout"></a>
 
 ## 目录导航

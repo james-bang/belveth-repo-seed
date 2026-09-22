@@ -256,3 +256,9 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 13 份已有实施与必需验收证据的设计移入 [completed](designs/completed/)，未完成设计留在 designs 根目录；[Markdown 模块设计](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md)仍缺少其要求的真实 Agent 行为验收。归类依据现有实施记录，不把设计确认等同于实施完成。文件名和正文结论保留，仅修复移动所需的相对链接及入站引用；[迁移规则](AGENTS.md)与[材料归属决定](../.agents/notes/implemented/process/2026-09-17-migration-material-organization.zh.md)维护放置约定。
 
 双语排除项、外层验收选页和已登记目标的当前哈希与精确补丁跟随新路径；Markdown 递归检查范围继续覆盖 completed。来源原件、原始结果、日志、历史补丁和冻结材料保持字节不变；活动文档、双语确认、来源检查及迁移设计的断链和硬换行负例验证此次整理。
+
+## K01 — OpenKnowledge 无服务借鉴设计
+
+[设计](designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md)将借鉴范围限定为 OKF、按需扩展的 JSON Schema、静态骨架、动态方法及 seed/lint 职责。上游方法依赖项目服务，不能原样用于原生文件工作流；设计要求保留调查与刷新方法，并适配工具调用和间接服务前提。现有模块写作契约、Notes 生命周期、双语和冻结历史保护继续由其原归属维护。
+
+本项新增[提案](../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)、设计入口和[来源调研](records/open-knowledge/source-review.md)，只记录设计及上游实验，没有交付目标工具或适配后的 Skill。已有模块组合与写作契约决定继续有效，没有决定被替代或归档。入口与提案由逐文件清单及精确补丁追踪，既有变更历史保留；调研 JSON 保持原始字节。文档检查只验证此次材料，真实宿主初始化、生成与刷新仍按设计另行验收。
