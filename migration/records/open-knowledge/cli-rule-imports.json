@@ -1,0 +1,97 @@
+{
+  "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+  "analysis": "Static runtime ImportDeclaration traversal from the rule registry; follows relative imports, excludes type-only imports, and does not traverse export declarations or third-party package internals. Not a build or runtime verification.",
+  "entry": "packages/core/src/markdown/lint/plugins.ts",
+  "files": [
+    "packages/core/src/constants/doc-extensions.ts",
+    "packages/core/src/constants/reserved-docs.ts",
+    "packages/core/src/extensions/frontmatter.ts",
+    "packages/core/src/markdown/lint/applies-to.ts",
+    "packages/core/src/markdown/lint/default-config.ts",
+    "packages/core/src/markdown/lint/frontmatter-validate.ts",
+    "packages/core/src/markdown/lint/markdownlint-runner.ts",
+    "packages/core/src/markdown/lint/okf-frontmatter/paths.ts",
+    "packages/core/src/markdown/lint/okf-frontmatter/registry.ts",
+    "packages/core/src/markdown/lint/okf-frontmatter/schemas.ts",
+    "packages/core/src/markdown/lint/okf-rule-meta.ts",
+    "packages/core/src/markdown/lint/okf-rules.ts",
+    "packages/core/src/markdown/lint/okf-runner.ts",
+    "packages/core/src/markdown/lint/plugins.ts",
+    "packages/core/src/markdown/lint/rules/index-shape.ts",
+    "packages/core/src/markdown/lint/rules/log-shape.ts",
+    "packages/core/src/markdown/lint/rules/no-wiki-links.ts",
+    "packages/core/src/markdown/lint/rules/reserved-casing.ts",
+    "packages/core/src/markdown/lint/types.ts"
+  ],
+  "imports": {
+    "ajv": [
+      "packages/core/src/markdown/lint/frontmatter-validate.ts"
+    ],
+    "ajv-formats": [
+      "packages/core/src/markdown/lint/frontmatter-validate.ts"
+    ],
+    "ajv/dist/2019.js": [
+      "packages/core/src/markdown/lint/frontmatter-validate.ts"
+    ],
+    "ajv/dist/2020.js": [
+      "packages/core/src/markdown/lint/frontmatter-validate.ts"
+    ],
+    "markdownlint": [
+      "packages/core/src/markdown/lint/markdownlint-runner.ts"
+    ],
+    "markdownlint/sync": [
+      "packages/core/src/markdown/lint/markdownlint-runner.ts"
+    ],
+    "mdast-util-to-string": [
+      "packages/core/src/markdown/lint/rules/log-shape.ts"
+    ],
+    "picomatch": [
+      "packages/core/src/markdown/lint/applies-to.ts"
+    ],
+    "remark-frontmatter": [
+      "packages/core/src/markdown/lint/okf-runner.ts"
+    ],
+    "remark-gfm": [
+      "packages/core/src/markdown/lint/okf-runner.ts"
+    ],
+    "remark-parse": [
+      "packages/core/src/markdown/lint/okf-runner.ts"
+    ],
+    "unified": [
+      "packages/core/src/markdown/lint/okf-runner.ts"
+    ],
+    "unified-lint-rule": [
+      "packages/core/src/markdown/lint/okf-runner.ts"
+    ],
+    "unist-util-visit": [
+      "packages/core/src/markdown/lint/rules/index-shape.ts",
+      "packages/core/src/markdown/lint/rules/log-shape.ts",
+      "packages/core/src/markdown/lint/rules/no-wiki-links.ts"
+    ],
+    "vfile": [
+      "packages/core/src/markdown/lint/okf-runner.ts"
+    ],
+    "yaml": [
+      "packages/core/src/markdown/lint/frontmatter-validate.ts"
+    ],
+    "zod": [
+      "packages/core/src/markdown/lint/plugins.ts"
+    ]
+  },
+  "packageRanges": {
+    "ajv": "^8.18.0",
+    "ajv-formats": "^3.0.1",
+    "markdownlint": "^0.41.0",
+    "mdast-util-to-string": "^4.0.0",
+    "picomatch": "^4.0.5",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5",
+    "unified-lint-rule": "^3.0.0",
+    "unist-util-visit": "^5.1.0",
+    "vfile": "^6.0.0",
+    "yaml": "^2.7.1",
+    "zod": "^4.3.6"
+  }
+}
