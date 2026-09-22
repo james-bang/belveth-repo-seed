@@ -1,7 +1,7 @@
 # Notes 与 i18n 解耦实施记录
 
 - 日期：2026-09-22。
-- 依据：[已验收设计](../../designs/2026_09_22-02-Notes与i18n解耦设计.md)、[实施决定](../../../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)。
+- 依据：[已验收设计](../../designs/completed/2026_09_22-02-Notes与i18n解耦设计.md)、[实施决定](../../../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)。
 - 基线：`cd005ac433f8f248e3063c3dab6bdabb9e6cbd6f` 加本次工作区变更。
 - 环境：Linux，Node.js `v24.15.0`，Git `2.50.1`。
 - 状态：本轮本地验证全部通过；远端 CI 未验证。

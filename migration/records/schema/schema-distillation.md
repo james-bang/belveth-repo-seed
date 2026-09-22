@@ -2,7 +2,7 @@
 
 - 日期：2026-09-16
 - 调研来源：`27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb`。前三批来源 `c291e7961a515f6d7af9304e7fd1d257929aef26` 保持原身份。
-- 变更编号：S01；[已验收设计](../../designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)、[逐文件清单](../../files.json)、[实际验收](schema-acceptance.md)。
+- 变更编号：S01；[已验收设计](../../designs/completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)、[逐文件清单](../../files.json)、[实际验收](schema-acceptance.md)。
 
 ## 来源保存
 

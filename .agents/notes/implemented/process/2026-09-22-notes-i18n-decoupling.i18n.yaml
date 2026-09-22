@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   node --import tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.md
-2026-09-22-notes-i18n-decoupling.md: c5ebb031a58af474c4ea54fde43b64f7573c28a9
-2026-09-22-notes-i18n-decoupling.zh.md: 3d76aad6f7c6f462d5793cab2da51a0804c94b62
+2026-09-22-notes-i18n-decoupling.md: c42282f7d19d77fae98e8fb5e399dc82c2249bf0
+2026-09-22-notes-i18n-decoupling.zh.md: 86c4447565865d996266bb0ddd007568bbd490ec

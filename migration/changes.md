@@ -2,7 +2,7 @@
 
 当前能力材料归属调整见 [P04](#p04--能力维护材料归属)。
 
-来源固定为 DSH 提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。本批交付仓库静态骨架、公共文档基础和 i18n，采用完整保留材料、最小适配生效入口的方式。范围及完成条件由[已验收设计](../migration/designs/2026_09_15-01-第一批迁移内容与验收设计.md)定义。
+来源固定为 DSH 提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。本批交付仓库静态骨架、公共文档基础和 i18n，采用完整保留材料、最小适配生效入口的方式。范围及完成条件由[已验收设计](designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md)定义。
 
 ## 如何逐项核对
 
@@ -76,7 +76,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## Notes 完整生命周期（N01）
 
-第二批依据[已验收设计](../migration/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md)，来源仍为固定提交 c291e7961a515f6d7af9304e7fd1d257929aef26。逐文件目标、原文、精确补丁及哈希见[清单](files.json)中 N01 条目，先前编号保留在 changeHistory 中。以下子项共同解释这些实际差异；实际验收见[Notes 验收报告](records/notes/notes-acceptance.md)。
+第二批依据[已验收设计](designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md)，来源仍为固定提交 c291e7961a515f6d7af9304e7fd1d257929aef26。逐文件目标、原文、精确补丁及哈希见[清单](files.json)中 N01 条目，先前编号保留在 changeHistory 中。以下子项共同解释这些实际差异；实际验收见[Notes 验收报告](records/notes/notes-acceptance.md)。
 
 | 子项 | 原要求与来源 | 目标调整、理由与能力影响 | 验证方式 |
 |---|---|---|---|
@@ -104,7 +104,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## F01 — 最后一批与首版接入
 
-依据[已验收设计](designs/2026_09_15-03-最后一批迁移与首版验收设计.md)，每项以下适配均保留原文及目标精确补丁；[最终验收](records/first-release/final-acceptance.md)与其结果文件记录实际执行，不能将本表的验证要求当作通过证据。
+依据[已验收设计](designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md)，每项以下适配均保留原文及目标精确补丁；[最终验收](records/first-release/final-acceptance.md)与其结果文件记录实际执行，不能将本表的验证要求当作通过证据。
 
 | 项目 | 原要求与来源 | 目标变化与理由 | 能力影响与验证 |
 |---|---|---|---|
@@ -129,7 +129,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## S01 — 四类文档 SCHEMA 与方法蒸馏
 
-依据[已验收设计](designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)，为四个模块新增双语 SCHEMA、Guide 参考模板，调整公共路由、模块 README 与模板提示。方法条款逐项记录在[蒸馏表](records/schema/schema-distillation.md)：每项列出上游原要求和出处、通用化结果、调整理由、能力边界及验证。实际运行与语义审查分别见[验收](records/schema/schema-acceptance.md)，不以“暂不支持”代替本次必需能力。
+依据[已验收设计](designs/completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)，为四个模块新增双语 SCHEMA、Guide 参考模板，调整公共路由、模块 README 与模板提示。方法条款逐项记录在[蒸馏表](records/schema/schema-distillation.md)：每项列出上游原要求和出处、通用化结果、调整理由、能力边界及验证。实际运行与语义审查分别见[验收](records/schema/schema-acceptance.md)，不以“暂不支持”代替本次必需能力。
 
 本次方法来源是 `27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb`，20 份完整原文保存在按该版本命名的独立来源目录。清单 references 记录 sourceCommit、sourcePath 和哈希；顶层 sourceCommit 仍标识前三批原始基线 `c291e7961a515f6d7af9304e7fd1d257929aef26`。既有目标的 original 不换成新版本，原始快照不变；新增通用文件没有一对一上游原件，使用 null 原件和新增文件补丁，并由方法条款建立多来源关系。
 
@@ -142,7 +142,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## D01：DSH 业务去耦与独立采用
 
-本项按[已验收设计](designs/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)将活动规则与方法蒸馏为可独立采用的材料，保留全部上游快照、既有 original 身份与历史验收报告。逐项原要求、目标处理、理由、能力变化及验证见[蒸馏记录](records/decoupling/decoupling-distillation.md)，本次实际结果见[验收记录](records/decoupling/decoupling-acceptance.md)。
+本项按[已验收设计](designs/completed/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)将活动规则与方法蒸馏为可独立采用的材料，保留全部上游快照、既有 original 身份与历史验收报告。逐项原要求、目标处理、理由、能力变化及验证见[蒸馏记录](records/decoupling/decoupling-distillation.md)，本次实际结果见[验收记录](records/decoupling/decoupling-acceptance.md)。
 
 活动材料不再要求阅读上游产品规范；目标项目使用自己的代码、命令、分支、hooks、测试政策和决策归属。相对语言链接取代 DSH 绝对地址特例，生成文件名豁免、产品扫描假设、RFC 禁令和上游日期豁免移除。中性案例保留原判断条件；兼容命名、双语与冻结能力、工具依赖保持。
 
@@ -150,7 +150,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## 迁移材料按主题归集（O01）
 
-原目录将接入入口、跨批次总账与专题蒸馏、演练和验收材料共同放在 migration 根目录。按[已验收设计](designs/2026_09_17-01-迁移材料归纳整理设计.md)，根目录保留 10 个公共文件，26 份专题材料保留文件名并移入 records 的七个主题目录；[移动清单](records/material-organization/moves.json)保存旧路径、新路径及移动前后哈希。
+原目录将接入入口、跨批次总账与专题蒸馏、演练和验收材料共同放在 migration 根目录。按[已验收设计](designs/completed/2026_09_17-01-迁移材料归纳整理设计.md)，根目录保留 10 个公共文件，26 份专题材料保留文件名并移入 records 的七个主题目录；[移动清单](records/material-organization/moves.json)保存旧路径、新路径及移动前后哈希。
 
 调整理由是让同一主题的说明与原始证据相邻，并将接入入口和历史材料分开。原始 JSON、日志、历史整理补丁与来源快照不改写；非冻结 Markdown 仅修复必要导航，活动 Notes 保留原决定并同步链接。根目录 files.json 与 modules.json 的工具读取路径不变，公开命令和迁移能力不变。
 
@@ -158,7 +158,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## P01 — 最小能力组合
 
-依据[已验收设计](designs/2026_09_18-01-最小能力组合接入与验收设计.md)，本批实现公共文档独立、单语 Guide、Guide 与 i18n。逐文件原要求由保留的 original 与精确补丁关联，changeHistory 保留前序适配；新增文件以无原件补丁登记。实际结果与边界见[验收记录](records/minimal-capabilities/acceptance.md)。
+依据[已验收设计](designs/completed/2026_09_18-01-最小能力组合接入与验收设计.md)，本批实现公共文档独立、单语 Guide、Guide 与 i18n。逐文件原要求由保留的 original 与精确补丁关联，changeHistory 保留前序适配；新增文件以无原件补丁登记。实际结果与边界见[验收记录](records/minimal-capabilities/acceptance.md)。
 
 | 原要求与位置 | 新归属与调整 | 理由、能力影响与验证 |
 |---|---|---|
@@ -177,7 +177,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## P02 — 其余能力原样推广
 
-依据[第二批实施计划](designs/2026_09_18-03-第二批能力推广实施计划.md)，扩展原样材料接入，保留首批未提交成果、原文身份和历史证据。逐段职责对照、方法演练及反例判断见[语义审查](records/capability-rollout/semantic-review.md)；当前运行结果见[实施验收](records/capability-rollout/acceptance.md)，不覆盖既有报告。
+依据[第二批实施计划](designs/completed/2026_09_18-03-第二批能力推广实施计划.md)，扩展原样材料接入，保留首批未提交成果、原文身份和历史证据。逐段职责对照、方法演练及反例判断见[语义审查](records/capability-rollout/semantic-review.md)；当前运行结果见[实施验收](records/capability-rollout/acceptance.md)，不覆盖既有报告。
 
 | 原要求与位置 | 新归属与调整 | 理由、能力影响与验证方式 |
 |---|---|---|
@@ -197,7 +197,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## P03 — 能力退出、具体替换与持续保护
 
-依据[第三批设计](designs/2026_09_20-01-第三批能力退出替换与整体验收设计.md)，补齐退出前提、保留内容与历史责任、具体替换以及总体架构的可识别关系检查。逐项语义判断见[审查记录](records/capability-lifecycle/semantic-review.md)，当前执行及版本边界见[实施验收](records/capability-lifecycle/acceptance.md)。前两批原始结果继续对应原版本，来源快照与冻结材料保持不变。
+依据[第三批设计](designs/completed/2026_09_20-01-第三批能力退出替换与整体验收设计.md)，补齐退出前提、保留内容与历史责任、具体替换以及总体架构的可识别关系检查。逐项语义判断见[审查记录](records/capability-lifecycle/semantic-review.md)，当前执行及版本边界见[实施验收](records/capability-lifecycle/acceptance.md)。前两批原始结果继续对应原版本，来源快照与冻结材料保持不变。
 
 | 原要求与位置 | 新归属与调整 | 理由、能力影响与验证方式 |
 |---|---|---|
@@ -232,13 +232,13 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## N02 — Notes 与 i18n 解耦设计记录
 
-现有 Notes 要求 i18n、活动双语三件套及双语归档。[解耦设计](designs/2026_09_22-02-Notes与i18n解耦设计.md)提出 Notes 独立采用，双语时同权、退出后只维护英文，旧译文保存在 Git 历史，冻结归档继续原样保护。新增[提案记录](../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)并在迁移入口提供导航；旧 implemented 决定仍描述当前实现，保留活动状态。
+现有 Notes 要求 i18n、活动双语三件套及双语归档。[解耦设计](designs/completed/2026_09_22-02-Notes与i18n解耦设计.md)提出 Notes 独立采用，双语时同权、退出后只维护英文，旧译文保存在 Git 历史，冻结归档继续原样保护。新增[提案记录](../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)并在迁移入口提供导航；旧 implemented 决定仍描述当前实现，保留活动状态。
 
 本项只登记设计、提案及导航材料，未修改模块依赖、工具或活动维护规则。对应入口和提案的精确补丁、哈希由[逐文件清单](files.json)维护。文档与配对检查用于核对这些材料；解耦功能、退出操作及冻结保护的行为验收仍是后续实施要求。
 
 ## N03 — Notes 独立采用与双语退出
 
-依据[已验收设计](designs/2026_09_22-02-Notes与i18n解耦设计.md)及[实施决定](../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)，Notes 只依赖公共基础；双语时两语同权，单语时英文为真源。具体命令、验收结果和覆盖缺口见[实施记录](records/notes-i18n-decoupling/acceptance.md)。
+依据[已验收设计](designs/completed/2026_09_22-02-Notes与i18n解耦设计.md)及[实施决定](../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)，Notes 只依赖公共基础；双语时两语同权，单语时英文为真源。具体命令、验收结果和覆盖缺口见[实施记录](records/notes-i18n-decoupling/acceptance.md)。
 
 | 原要求 | 调整与理由 | 能力影响与验证 |
 |---|---|---|
@@ -250,3 +250,9 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 | 验收只覆盖 Notes 加 i18n 的宿主 | 增加单语新建与已有宿主、完整退出、部分退出、重新采用及干净 clone | 实际移除 i18n 工具并运行剩余检查；负对照验证检查没有被空命令或范围修改绕过 |
 
 原 proposed 记录移入 implemented，保留最初日期与决定理由；五份被局部替代的旧记录增加当前决定引用并继续活动。旧冻结正文、源快照和历史原始证据保持不变，归档入口规则随受支持格式更新。当前目标、原文与精确补丁由逐文件清单维护，不用旧验收证明本轮行为。
+
+## O02 — 已完成设计归集
+
+13 份已有实施与必需验收证据的设计移入 [completed](designs/completed/)，未完成设计留在 designs 根目录；[Markdown 模块设计](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md)仍缺少其要求的真实 Agent 行为验收。归类依据现有实施记录，不把设计确认等同于实施完成。文件名和正文结论保留，仅修复移动所需的相对链接及入站引用；[迁移规则](AGENTS.md)与[材料归属决定](../.agents/notes/implemented/process/2026-09-17-migration-material-organization.zh.md)维护放置约定。
+
+双语排除项、外层验收选页和已登记目标的当前哈希与精确补丁跟随新路径；Markdown 递归检查范围继续覆盖 completed。来源原件、原始结果、日志、历史补丁和冻结材料保持字节不变；活动文档、双语确认、来源检查及迁移设计的断链和硬换行负例验证此次整理。

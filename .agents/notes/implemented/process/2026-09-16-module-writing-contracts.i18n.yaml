@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   node --import tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/implemented/process/2026-09-16-module-writing-contracts.md
-2026-09-16-module-writing-contracts.md: 4fea7c4ff6ac27c1ef04111a89774a8a0d5362c6
-2026-09-16-module-writing-contracts.zh.md: 30a368ef95673f79c55a099053483e3fcd0c25da
+2026-09-16-module-writing-contracts.md: 12af017be155b44b1b94f7decb4aa05a14be1737
+2026-09-16-module-writing-contracts.zh.md: 75a807cc3a6876a8265848109b29dff96d67e54b

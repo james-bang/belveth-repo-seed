@@ -71,7 +71,7 @@ pnpm run test:docs
 
 ## 来源与限制
 
-前三批迁移采用 DSH 提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。模块 SCHEMA 另从 `27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb` 蒸馏方法，单独保留[来源证据](migration/records/schema/schema-distillation.md)。[迁移差异](migration/changes.md)记录原要求、适配、理由、能力影响和证据。逐字节保留的 `.txt` 原文和精确补丁用于追溯，不是 seed 的活动指令或项目历史。交付边界见[首版设计](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md)，实际验证与未覆盖分支见[验收记录](migration/records/first-release/final-acceptance.md)。
+前三批迁移采用 DSH 提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。模块 SCHEMA 另从 `27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb` 蒸馏方法，单独保留[来源证据](migration/records/schema/schema-distillation.md)。[迁移差异](migration/changes.md)记录原要求、适配、理由、能力影响和证据。逐字节保留的 `.txt` 原文和精确补丁用于追溯，不是 seed 的活动指令或项目历史。交付边界见[首版设计](migration/designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md)，实际验证与未覆盖分支见[验收记录](migration/records/first-release/final-acceptance.md)。
 
 <a id="dev-note"></a>
 
@@ -83,7 +83,7 @@ pnpm run test:docs
 
 Reference、Guide、Testing、Postmortem、Notes 与公共 skills 无需 i18n 即可使用原样稳定材料。Notes 支持英文记录或选定的双语三件套，两者均保留生命周期与归档保护。宿主负责能力路由、实际事实及扫描配置。撤销已采用能力前，按[退出与替换流程](adoption.zh.md#exit)预检依赖及历史义务。[接入说明](adoption.zh.md)定义组合与保留规则；[首批证据](migration/records/minimal-capabilities/acceptance.md)继续只对应其记录版本。
 
-网站、TypeScript 业务文档检查器、DSH 产品生成器和模块安装器。[最终设计](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md)与[最终验收](migration/records/first-release/final-acceptance.md)分别记录要求和实际证据。
+网站、TypeScript 业务文档检查器、DSH 产品生成器和模块安装器。[最终设计](migration/designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md)与[最终验收](migration/records/first-release/final-acceptance.md)分别记录要求和实际证据。
 
 采用的规则与方法可独立理解，目标项目不需要携带上游快照。语言切换使用相对链接。[去耦记录](migration/records/decoupling/decoupling-distillation.md)说明产品特例移除、保留方法及能力变化；[本次验收](migration/records/decoupling/decoupling-acceptance.md)记录实际验证的新建与已有项目接入路径。
 

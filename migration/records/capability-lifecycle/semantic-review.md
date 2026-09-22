@@ -1,7 +1,7 @@
 # 第三批能力生命周期语义审查
 
 - 日期：2026-09-20。
-- 范围：[第三批设计](../../designs/2026_09_20-01-第三批能力退出替换与整体验收设计.md)中的内容退出、具体 Guide 替换、i18n 退出与重新采用、Notes 停止新增及旧记录保留，以及相关活动决定的替代关系。
+- 范围：[第三批设计](../../designs/completed/2026_09_20-01-第三批能力退出替换与整体验收设计.md)中的内容退出、具体 Guide 替换、i18n 退出与重新采用、Notes 停止新增及旧记录保留，以及相关活动决定的替代关系。
 - 方法：对照原要求阅读当前稳定规则、[内容退出样例](../../../scripts/capabilities/content-lifecycle.ts)、[i18n 生命周期样例](../../../scripts/capabilities/i18n-lifecycle.ts)、[Notes 生命周期样例](../../../scripts/capabilities/notes-lifecycle.ts)、[真实 Python 源码](../../../scripts/capabilities/fixtures/python-host/report.py)和[业务测试](../../../scripts/capabilities/fixtures/python-host/test_report.py)。本记录给出语义判断；源码中存在断言不等于命令已执行，正式运行结果与受检身份由本专题验收记录维护。
 
 ## 原要求、当前实现与语义判断

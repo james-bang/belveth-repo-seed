@@ -2,7 +2,7 @@
 
 - 日期：2026-09-16。
 - 性质：五类正文的填写与语义审查演练；不是宿主模板内容或 seed 的真实事故。
-- 依据：[已验收设计](../../designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)、四份活动 SCHEMA、[操作原始记录](schema-exercise-results.json)。
+- 依据：[已验收设计](../../designs/completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)、四份活动 SCHEMA、[操作原始记录](schema-exercise-results.json)。
 
 ## 环境与证据
 

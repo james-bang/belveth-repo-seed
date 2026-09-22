@@ -10,7 +10,9 @@ Migration evidence accumulates beside adoption entry points. Filename prefixes a
 
 ## Decision
 
-The migration root keeps shared entry points and cross-batch ledgers. Topic-specific reports, adaptations, exercises and raw results live together under records; designs, executable tools, source originals and current per-file patches retain separate owners. [Migration rules](../../../../migration/AGENTS.md) define placement and preservation; the [accepted design](../../../../migration/designs/2026_09_17-01-迁移材料归纳整理设计.md) defines this reorganization's scope.
+The migration root keeps shared entry points and cross-batch ledgers. Topic-specific reports, adaptations, exercises and raw results live together under records; designs, executable tools, source originals and current per-file patches retain separate owners. [Migration rules](../../../../migration/AGENTS.md) define placement and preservation; the [accepted design](../../../../migration/designs/completed/2026_09_17-01-迁移材料归纳整理设计.md) defines this reorganization's scope.
+
+Designs with completed implementation and required acceptance live in migration/designs/completed; unfinished designs remain in migration/designs. Completion follows the implementation evidence, while each design retains its historical wording and coverage limits.
 
 Raw historical results retain their bytes, including paths valid at execution time. Non-frozen Markdown may repair navigation without changing historical findings. New runs stay in .artifacts unless deliberately retained as separately identified evidence. Frozen Notes retain their independent protection.
 

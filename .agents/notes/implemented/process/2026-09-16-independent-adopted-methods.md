@@ -30,4 +30,4 @@ The [adoption decision](2026-09-15-cross-language-adoption.md), [Notes lifecycle
 
 ## Verification
 
-The [accepted design](../../../../migration/designs/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md) owns scope. [Clause-level distillation](../../../../migration/records/decoupling/decoupling-distillation.md) records original requirements, retained methods and capability changes. The [acceptance record](../../../../migration/records/decoupling/decoupling-acceptance.md) distinguishes actual checks, new/existing-project exercises, semantic review and uncovered environments.
+The [accepted design](../../../../migration/designs/completed/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md) owns scope. [Clause-level distillation](../../../../migration/records/decoupling/decoupling-distillation.md) records original requirements, retained methods and capability changes. The [acceptance record](../../../../migration/records/decoupling/decoupling-acceptance.md) distinguishes actual checks, new/existing-project exercises, semantic review and uncovered environments.

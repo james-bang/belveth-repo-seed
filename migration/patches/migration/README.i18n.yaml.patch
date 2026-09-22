@@ -5,5 +5,5 @@
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
 +#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write migration/README.md
-+README.md: dde1146562ca43727bba82c3e4f2cd875fc2e9b5
-+README.zh.md: 5b8ed8be99bc3e42d334964a6240a455b99a30f2
++README.md: 871c9cad543772a1074e4ac6f344d786fe4b8f31
++README.zh.md: ed2d8c2793be3642597ad7fff9eccb2629e380cb

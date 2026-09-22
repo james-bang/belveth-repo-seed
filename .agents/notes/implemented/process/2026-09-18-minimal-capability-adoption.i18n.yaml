@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   node --import tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/implemented/process/2026-09-18-minimal-capability-adoption.md
-2026-09-18-minimal-capability-adoption.md: 57210619105c6d48b7e398f43d3fc6e5409bdd97
-2026-09-18-minimal-capability-adoption.zh.md: 58f6bf9485fb15dd06393249d48bd65176914f56
+2026-09-18-minimal-capability-adoption.md: 9a870ae690246e9ed6c31b709c9332c549025b71
+2026-09-18-minimal-capability-adoption.zh.md: e19ae528bfe450513866212ee9ab1960528ad4d9

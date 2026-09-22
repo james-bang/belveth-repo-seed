@@ -71,7 +71,7 @@ See the [script overview](scripts/README.md) for command entry points, domain re
 
 ## Source and limits
 
-The first three migration batches use DSH commit `c291e7961a515f6d7af9304e7fd1d257929aef26`. The module SCHEMAs additionally distill methods from `27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb`, with separate [source evidence](migration/records/schema/schema-distillation.md). [Migration changes](migration/changes.md) records original requirements, adaptations, reasons, capability effects, and evidence. Byte-preserved `.txt` originals and exact patches are provenance, not active seed instructions or project history. Follow [the release design](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md) for delivery boundaries and [the acceptance record](migration/records/first-release/final-acceptance.md) for actual verification and uncovered branches.
+The first three migration batches use DSH commit `c291e7961a515f6d7af9304e7fd1d257929aef26`. The module SCHEMAs additionally distill methods from `27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb`, with separate [source evidence](migration/records/schema/schema-distillation.md). [Migration changes](migration/changes.md) records original requirements, adaptations, reasons, capability effects, and evidence. Byte-preserved `.txt` originals and exact patches are provenance, not active seed instructions or project history. Follow [the release design](migration/designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md) for delivery boundaries and [the acceptance record](migration/records/first-release/final-acceptance.md) for actual verification and uncovered branches.
 
 <a id="dev-note"></a>
 
@@ -83,7 +83,7 @@ Select capabilities by requiring their entry Markdown in the project AGENTS; see
 
 Reference, Guide, Testing, Postmortem, Notes and shared skills can use unchanged stable materials without i18n. Notes supports English records or selected bilingual triplets; both retain lifecycle and archive protection. The host owns capability routing, actual facts and scan configuration. Follow the [exit and replacement procedure](adoption.md#exit) to preflight dependencies and historical obligations before retiring adopted capabilities. The [adoption instructions](adoption.md) defines the combinations and preservation rules; [first-batch evidence](migration/records/minimal-capabilities/acceptance.md) remains specific to its recorded version.
 
-Websites, TypeScript business-document checkers, DSH product generators and module installers are outside this release. The [final design](migration/designs/2026_09_15-03-最后一批迁移与首版验收设计.md) and [final acceptance](migration/records/first-release/final-acceptance.md) distinguish requirements from executed evidence.
+Websites, TypeScript business-document checkers, DSH product generators and module installers are outside this release. The [final design](migration/designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md) and [final acceptance](migration/records/first-release/final-acceptance.md) distinguish requirements from executed evidence.
 
 Adopted rules and methods are self-contained; projects do not need the upstream snapshot corpus. Use relative links for language switching. The [decoupling record](migration/records/decoupling/decoupling-distillation.md) explains product-specific removals, preserved methods and capability changes; [current acceptance](migration/records/decoupling/decoupling-acceptance.md) reports the exercised new-project and existing-project paths.
 

@@ -90,7 +90,7 @@ try {
     write('scripts/shared/README.md', original('scripts/shared/README.md') + '\nA script paragraph split\nacross physical lines.\n')
     pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
-  const migrationDesign = 'migration/designs/2026_09_15-01-第一批迁移内容与验收设计.md'
+  const migrationDesign = 'migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md'
   mutate(migrationDesign, () => {
     write(migrationDesign, original(migrationDesign) + '\n[Broken](missing-migration-design.md)\n')
     pnpm('migration design links scanned', 'test:docs', [], 1, 'missing-migration-design.md')

@@ -26,4 +26,4 @@ Authors maintain method contracts alongside templates. No semantic checker or au
 
 ## Verification
 
-The [accepted design](../../../../migration/designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md) defines scope. [Distillation evidence](../../../../migration/records/schema/schema-distillation.md) distinguishes upstream rules, example-derived judgments and seed conventions. The [exercise and acceptance record](../../../../migration/records/schema/schema-acceptance.md) records independent module reviews, actual operations and verification limits; structural checks alone do not establish semantic completeness.
+The [accepted design](../../../../migration/designs/completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md) defines scope. [Distillation evidence](../../../../migration/records/schema/schema-distillation.md) distinguishes upstream rules, example-derived judgments and seed conventions. The [exercise and acceptance record](../../../../migration/records/schema/schema-acceptance.md) records independent module reviews, actual operations and verification limits; structural checks alone do not establish semantic completeness.

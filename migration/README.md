@@ -22,23 +22,23 @@ Find the seed migration designs, adaptations, original sources, and versioned ac
 
 Start with the overall scope, read the batch design, then compare adaptations with actual acceptance results.
 
-- [Overall design](designs/2026_09_11-01-belveth-repo-seed-设计与移植打磨指南.md)
-- [Batch one: documentation foundation and i18n](designs/2026_09_15-01-第一批迁移内容与验收设计.md)
-- [Batch two: Notes lifecycle](designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md)
+- [Overall design](designs/completed/2026_09_11-01-belveth-repo-seed-设计与移植打磨指南.md)
+- [Batch one: documentation foundation and i18n](designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md)
+- [Batch two: Notes lifecycle](designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md)
 
 [Adaptation records](changes.md) explain changes; the [file ledger](files.json) links targets to originals and patches. Results belong to their recorded versions: [batch one](records/batch-one/acceptance.md), [script documentation](records/scripts-readme/scripts-readme-acceptance.md), and [Notes](records/notes/notes-acceptance.md).
 
-[Final-batch design](designs/2026_09_15-03-最后一批迁移与首版验收设计.md), [adoption](../adoption.md), [migration tools](scripts/README.md), and [release acceptance](records/first-release/final-acceptance.md) cover templates, methods and combinations.
+[Final-batch design](designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md), [adoption](../adoption.md), [migration tools](scripts/README.md), and [release acceptance](records/first-release/final-acceptance.md) cover templates, methods and combinations.
 
-The [module SCHEMA design](designs/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md), [distillation record](records/schema/schema-distillation.md) and [acceptance](records/schema/schema-acceptance.md) cover module writing contracts and their evidence.
+The [module SCHEMA design](designs/completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md), [distillation record](records/schema/schema-distillation.md) and [acceptance](records/schema/schema-acceptance.md) cover module writing contracts and their evidence.
 
-The [decoupling design](designs/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md), [clause-level adaptations](records/decoupling/decoupling-distillation.md) and [acceptance](records/decoupling/decoupling-acceptance.md) cover independent methods and source-free project adoption.
+The [decoupling design](designs/completed/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md), [clause-level adaptations](records/decoupling/decoupling-distillation.md) and [acceptance](records/decoupling/decoupling-acceptance.md) cover independent methods and source-free project adoption.
 
-[Minimal-capability design](designs/2026_09_18-01-最小能力组合接入与验收设计.md) and [implementation acceptance](records/minimal-capabilities/acceptance.md) cover unchanged public documentation, single-language Guide and Guide with i18n in independent hosts. The [second-batch plan](designs/2026_09_18-03-第二批能力推广实施计划.md) extends adoption to the remaining modules; its [requirement review](records/capability-rollout/semantic-review.md) separates semantic judgments from executable checks. The [third-batch design](designs/2026_09_20-01-第三批能力退出替换与整体验收设计.md), [lifecycle acceptance](records/capability-lifecycle/acceptance.md) and [semantic review](records/capability-lifecycle/semantic-review.md) cover exit preflight, retained obligations, concrete replacement and the remaining architecture checks.
+[Minimal-capability design](designs/completed/2026_09_18-01-最小能力组合接入与验收设计.md) and [implementation acceptance](records/minimal-capabilities/acceptance.md) cover unchanged public documentation, single-language Guide and Guide with i18n in independent hosts. The [second-batch plan](designs/completed/2026_09_18-03-第二批能力推广实施计划.md) extends adoption to the remaining modules; its [requirement review](records/capability-rollout/semantic-review.md) separates semantic judgments from executable checks. The [third-batch design](designs/completed/2026_09_20-01-第三批能力退出替换与整体验收设计.md), [lifecycle acceptance](records/capability-lifecycle/acceptance.md) and [semantic review](records/capability-lifecycle/semantic-review.md) cover exit preflight, retained obligations, concrete replacement and the remaining architecture checks.
 
 The [Markdown composition design](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md) defines foundation and six optional modules. Its [implementation record](records/markdown-modules/acceptance.md) tracks content ownership, current validation and the unverified agent-behavior boundary.
 
-The [Notes and i18n decoupling design](designs/2026_09_22-02-Notes与i18n解耦设计.md) defines independent English Notes, bilingual exit and readoption, continued frozen-history protection and acceptance requirements. Its [implementation record](records/notes-i18n-decoupling/acceptance.md) owns actual results and coverage limits.
+The [Notes and i18n decoupling design](designs/completed/2026_09_22-02-Notes与i18n解耦设计.md) defines independent English Notes, bilingual exit and readoption, continued frozen-history protection and acceptance requirements. Its [implementation record](records/notes-i18n-decoupling/acceptance.md) owns actual results and coverage limits.
 
 <a id="layout"></a>
 
@@ -49,7 +49,8 @@ Use the [adoption checklist](../adoption.md) and [module inventory](../modules.j
 | Location | Contents |
 |---|---|
 | Root | Migration rules, navigation, [file ledger](files.json) and [adaptation records](changes.md) |
-| [designs/](designs/) | Full migration designs and acceptance requirements |
+| [designs/](designs/) | Designs with implementation or required acceptance still pending |
+| [designs/completed/](designs/completed/) | Completed designs, with historical wording and coverage limits preserved |
 | [records/](records/) | Topic-specific adaptations, exercises, reports and raw evidence kept together |
 | [scripts/](scripts/README.md) | Provenance verification and migration maintenance acceptance |
 | [upstream/](upstream/) | Fixed-version source originals |

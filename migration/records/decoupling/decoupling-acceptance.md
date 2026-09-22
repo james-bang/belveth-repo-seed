@@ -1,7 +1,7 @@
 # DSH 去耦实施验收
 
 - 日期：2026-09-16。
-- 范围：[已验收设计](../../designs/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)与[逐项蒸馏](decoupling-distillation.md)，变更 D01。
+- 范围：[已验收设计](../../designs/completed/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)与[逐项蒸馏](decoupling-distillation.md)，变更 D01。
 - 基线：设计提交 `3f0b351` 之后的本次工作树；本报告不代表已提交或推送。
 - 清单 SHA-256：`ce27a8c9b6fbfd3bf6efa9da2df8e66ed8cc286cef79616f23e0476efa15be5f`。
 - 环境：Linux，Node `v24.15.0`，Python 3.12.7，git version 2.50.1；工具依赖使用仓库锁文件。

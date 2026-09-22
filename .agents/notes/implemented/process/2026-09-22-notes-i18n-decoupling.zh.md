@@ -10,7 +10,7 @@ Status: implemented
 
 ## 决定
 
-[设计](../../../../migration/designs/2026_09_22-02-Notes与i18n解耦设计.md)允许 Notes 只组合公共基础。单语 Notes 以英文为准，双语 Notes 保持两语同权。项目明确选择双语范围，缺文件不能触发语言模式切换。
+[设计](../../../../migration/designs/completed/2026_09_22-02-Notes与i18n解耦设计.md)允许 Notes 只组合公共基础。单语 Notes 以英文为准，双语 Notes 保持两语同权。项目明确选择双语范围，缺文件不能触发语言模式切换。
 
 退出双语维护前，同步并提交活动三件套。从 worktree 删除其中文及 sidecar，修复链接，再维护英文 Notes。已确认译文保存在可达的 Git 历史中。重新采用时从当前英文创建经审查的配对，再恢复两语同权。
 
