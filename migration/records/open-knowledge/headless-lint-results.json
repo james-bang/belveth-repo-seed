@@ -1,0 +1,22 @@
+{
+  "project": "/tmp/repo-seed-run-d2dc735779",
+  "runs": [
+    {
+      "command": "ok lint wiki --json",
+      "exitCode": 1,
+      "stdout": "{\n  \"contentDir\": \"/tmp/repo-seed-run-d2dc735779\",\n  \"files\": [\n    {\n      \"file\": \"wiki/example.mdx\",\n      \"diagnostics\": [],\n      \"fixed\": false\n    },\n    {\n      \"file\": \"wiki/missing-type.md\",\n      \"diagnostics\": [\n        {\n          \"range\": {\n            \"start\": {\n              \"line\": 0,\n              \"character\": 0\n            },\n            \"end\": {\n              \"line\": 0,\n              \"character\": 22\n            }\n          },\n          \"severity\": \"warning\",\n          \"source\": \"okf\",\n          \"code\": \"frontmatter-required\",\n          \"message\": \"Frontmatter property \\\"type\\\" is required\",\n          \"frontmatterScope\": \"missing\",\n          \"frontmatterProperty\": \"type\"\n        }\n      ],\n      \"fixed\": false\n    }\n  ],\n  \"warnings\": [],\n  \"fileCount\": 2,\n  \"errorCount\": 0,\n  \"warningCount\": 1,\n  \"fixedCount\": 0,\n  \"ran\": [\n    \"okf\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "ok audit wiki --json",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "OpenKnowledge server is not running — the links validator needs the live backlink index. Start it with `ok start` (or open OK Desktop) and re-run. For headless lint-only checks, use `ok lint`.\n"
+    }
+  ],
+  "state": {
+    "server_lock_present": false,
+    "generated_schemas_present": false,
+    "generated_indexes": []
+  }
+}
