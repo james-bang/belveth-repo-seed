@@ -46,11 +46,15 @@ The [script responsibility design](designs/completed/2026_09_22-04-脚本职责�
 
 Its [implementation acceptance](records/script-layout/acceptance.md) records the executed checks and concurrent-work boundaries.
 
+The [legacy package design](designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md) proposes an independently installable tool package with manual adoption of selected materials. It defines package and repository ownership, host paths and required acceptance; implementation is pending.
+
+The [final legacy integration record](records/legacy-package/20260923-final-acceptance.md) records package validation, source-owned bilingual history and recovery in a real clone.
+
 <a id="layout"></a>
 
 ## Directory map
 
-Use the [adoption checklist](../README.md#adopt-modules) and [module inventory](../modules.json) to adopt the seed. To maintain migration evidence, follow the directory ownership below and the [placement rules](AGENTS.md).
+Use the [adoption checklist](../README.md#adopt-modules) and [module inventory](../packages/legacy/modules.json) to adopt the seed. To maintain migration evidence, follow the directory ownership below and the [placement rules](AGENTS.md).
 
 | Location | Contents |
 |---|---|
@@ -68,7 +72,7 @@ Records are grouped under batch-one, scripts-readme, design-routing, notes, firs
 
 ## Ownership
 
-Read [migration rules](AGENTS.md) before creating or moving migration material. Full migration designs live in migration/designs; adopted project documentation follows the docs rules. [Scripts](../scripts/README.md) own tool usage and tests; [Agent Notes](../.agents/notes/README.md) own maintained decision rationale. Source snapshots provide evidence, not active instructions.
+Read [migration rules](AGENTS.md) before creating or moving migration material. Full migration designs live in migration/designs; adopted project documentation follows the docs rules. [Scripts](../packages/legacy/scripts/README.md) own tool usage and tests; [Agent Notes](../packages/legacy/.agents/notes/README.md) own maintained decision rationale. Source snapshots provide evidence, not active instructions.
 
 ## Dev Note
 

@@ -1,0 +1,41 @@
+--- migration/upstream/.agents/skills/dsh-prose-standard/references/examples.md.txt
++++ b/packages/legacy/.agents/skills/dsh-prose-standard/references/examples.md
+@@ -25 +25 @@
+-## A cookbook keeps action and verification
++## A procedure keeps action and verification
+@@ -47 +47 @@
+-**Over-trimmed:** “Composes and caches the session prefix.”
++**Over-trimmed:** “Builds and caches the request context.”
+@@ -49 +49 @@
+-**Balanced:** “Composes the session prefix once before the first pre-step and model request. Listener appends join the current request, and pre-step pressure accounting receives the composed prefix.”
++**Balanced:** “Builds the request context once before validation and dispatch. Listener additions reach the current request, and validation sees the completed context.”
+@@ -59 +59 @@
+-**Balanced:** “Owns the worker realm and its host bridge. Realm initialization is single-shot; disposal terminates the worker and rejects later calls. See the worker-isolation Agent Note for the protocol rationale.”
++**Balanced:** “Owns the worker realm and its host bridge. Realm initialization is single-shot; disposal terminates the worker and rejects later calls. Link the owning protocol decision for its rationale.”
+@@ -87 +87 @@
+-**Over-trimmed:** “Disposal is documented in the lifecycle Agent Note.”
++**Over-trimmed:** “Disposal is documented in the lifecycle decision record.”
+@@ -89 +89 @@
+-**Balanced:** “Disposal aborts the run and waits for provider quiescence. See the lifecycle Agent Note for ownership and race handling.”
++**Balanced:** “Disposal aborts the run and waits for provider quiescence. Link the owning lifecycle decision for ownership and race handling.”
+@@ -91 +91 @@
+-**Over-detailed:** Repeating the Agent Note's promise choreography and rejected ownership models beside every disposer.
++**Over-detailed:** Repeating the decision record's promise choreography and rejected ownership models beside every disposer.
+@@ -95 +95 @@
+-## Implemented Agent Notes retain verification contracts
++## Implemented decisions retain verification contracts
+@@ -97 +97 @@
+-**Over-trimmed:** Deleting the entire Testing section because the Agent Note has already shipped.
++**Over-trimmed:** Deleting the entire Testing section because the decision has already been implemented.
+@@ -109 +109 @@
+-**Balanced:** “Mounted plugins share the host's authority; for example, access to `ctx.shell` permits commands with the host executor's privileges.”
++**Balanced:** “Mounted plugins share the host's authority; for example, access to an unrestricted command executor permits commands with the application process’s privileges.”
+@@ -127 +127 @@
+-**Balanced:** “Load policy before the model-facing tools so their write and edit calls pass through the read-before-mutation gate.”
++**Balanced:** “Load the authorization policy before write handlers so mutations pass through access checks.”
+@@ -157 +157 @@
+-**Balanced:** “Approval service that applies session policy before answerers and logs every ask/outcome pair to the requesting session.” Keep non-catalog detail in later sentences.
++**Balanced:** “Approval service that applies request policy before consulting approvers and records each request and outcome in the audit log.” Keep non-catalog detail in later sentences.
+@@ -167 +167 @@
+-**Balanced:** “Provider selection is cached for the plugin lifetime; installing or repairing a provider requires reload.” Keep ordinary cleanup in its TODO or Agent Note.
++**Balanced:** “Provider selection is cached for the plugin lifetime; installing or repairing a provider requires reload.” Keep ordinary cleanup in its TODO or project decision record.

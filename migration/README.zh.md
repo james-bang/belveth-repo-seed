@@ -46,11 +46,15 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 其[实施验收](records/script-layout/acceptance.md)记录实际检查及并行工作的验证边界。
 
+[Legacy 独立包设计](designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md)提出可独立安装的工具包，由接入者手动采用选定材料。设计定义包与仓库归属、宿主路径及必需验收；尚未实施。
+
+[Legacy 最终整合记录](records/legacy-package/20260923-final-acceptance.md)记录包验证、源文件双语历史及真实 clone 恢复。
+
 <a id="layout"></a>
 
 ## 目录导航
 
-接入 seed 时使用[接入清单](../README.zh.md#adopt-modules)和[模块清单](../modules.json)。维护迁移证据时按下表确定归属，并遵循[放置规则](AGENTS.md)。
+接入 seed 时使用[接入清单](../README.zh.md#adopt-modules)和[模块清单](../packages/legacy/modules.json)。维护迁移证据时按下表确定归属，并遵循[放置规则](AGENTS.md)。
 
 | 位置 | 内容 |
 |---|---|
@@ -68,7 +72,7 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 ## 材料归属
 
-创建或移动迁移材料前阅读[迁移规则](AGENTS.md)。完整迁移设计位于 migration/designs；目标项目采用的文档遵循 docs 规则。[Scripts](../scripts/README.zh.md)维护工具使用与测试说明，[Agent Notes](../.agents/notes/README.zh.md)维护当前决定理由。来源快照提供证据，不是活动指令。
+创建或移动迁移材料前阅读[迁移规则](AGENTS.md)。完整迁移设计位于 migration/designs；目标项目采用的文档遵循 docs 规则。[Scripts](../packages/legacy/scripts/README.zh.md)维护工具使用与测试说明，[Agent Notes](../packages/legacy/.agents/notes/README.zh.md)维护当前决定理由。来源快照提供证据，不是活动指令。
 
 ## 开发备注
 

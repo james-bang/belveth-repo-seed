@@ -1,0 +1,39 @@
+--- migration/upstream/scripts/translation-pairing.manifest.json.txt
++++ b/packages/legacy/scripts/i18n/translation-pairing.manifest.json
+@@ -1,0 +2,21 @@
++  "include": [
++    "**/[Rr][Ee][Aa][Dd][Mm][Ee].md",
++    "[Bb][Rr][Aa][Nn][Dd]_[Gg][Uu][Ii][Dd][Ee][Ll][Ii][Nn][Ee][Ss].md",
++    "[Cc][Oo][Nn][Tt][Rr][Ii][Bb][Uu][Tt][Ii][Nn][Gg].md",
++    "[Ss][Aa][Ff][Ee][Tt][Yy].md",
++    ".agents/notes/**/*.md",
++    "scripts/i18n/merge-setup.md",
++    "docs/**/*.md"
++  ],
++  "ignore": [
++    ".agents/notes/archived/**",
++    "**/node_modules/**",
++    "**/.pnpm-store/**",
++    "**/.cache/**",
++    "**/coverage/**",
++    "**/tmp/**",
++    "**/__pycache__/**",
++    "**/.pytest_cache/**",
++    "**/.artifacts/**",
++    "**/vendor/**"
++  ],
+@@ -3,4 +23,0 @@
+-    ".agents/notes/AGENTS.md",
+-    ".agents/notes/implemented/AGENTS.md",
+-    ".agents/notes/implemented/CLAUDE.md",
+-    ".github/review-ownership/README.md",
+@@ -8 +24,0 @@
+-    "docs/cordis-api/inherited.md",
+@@ -11 +27,6 @@
+-    "docs/i18n/translation-prompt.md"
++    "docs/i18n/translation-prompt.md",
++    "migration/designs/completed/2026_09_11-01-belveth-repo-seed-设计与移植打磨指南.md",
++    "migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md",
++    "migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md",
++    ".agents/notes/AGENTS.md",
++    ".agents/notes/implemented/AGENTS.md"

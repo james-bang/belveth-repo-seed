@@ -1,0 +1,13 @@
+--- migration/upstream/scripts/verify-agent-note-classification.ts.txt
++++ b/packages/legacy/scripts/notes/verify-agent-note-classification.ts
+@@ -7,2 +6,0 @@
+-import { existsSync } from 'node:fs'
+-import { resolve } from 'node:path'
+@@ -12,7 +9,0 @@
+-
+-// Keep the former homes unavailable so new notes cannot silently escape this tree.
+-for (const legacyRoot of ['docs/rfc', 'docs/rfcs']) {
+-  if (existsSync(resolve(import.meta.dirname, '..', legacyRoot))) {
+-    errors.push(`legacy-path: ${legacyRoot}/ is forbidden — put Agent Notes under .agents/notes/`)
+-  }
+-}

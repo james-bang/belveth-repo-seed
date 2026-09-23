@@ -4,13 +4,15 @@ Status: implemented
 
 [English](2026-09-21-capability-maintenance-ownership.md) | 中文
 
+[Legacy 包决定](../architecture/2026-09-23-legacy-package.zh.md)部分替代本记录的源码位置与交付形式条款。这些条款描述源码复制式接入，包交付遵循新归属；独立的职责、追溯与生命周期理由继续有效。
+
 ## 问题
 
 能力声明、接入说明与生命周期验证在原始迁移完成后仍需持续维护。将这些入口与迁移工具混放，会模糊长期产品边界，容易让当前架构被当成历史迁移材料。
 
 ## 决定
 
-根目录[模块清单](../../../../modules.json)维护能力交付、依赖与检查声明，根目录 [README](../../../../README.zh.md#adopt-modules)维护模块选择与宿主接入。[模块检查](../../../../scripts/module-checks/README.zh.md)维护退出与替换流程、架构检查、只读退出预检及其单元测试；[接入验收](../../../../tests/adoption/README.zh.md)维护独立宿主的接入与生命周期验收及样例。流程放在使用入口旁，Notes 与 i18n 继续维护各自的日常操作及历史保护规则。公开命令名与已声明的能力依赖图保持不变。
+根目录[模块清单](../../../../packages/legacy/modules.json)维护能力交付、依赖与检查声明，根目录 [README](../../../../README.zh.md#adopt-modules)维护模块选择与宿主接入。[模块检查](../../../../packages/legacy/scripts/module-checks/README.zh.md)维护退出与替换流程、架构检查、只读退出预检及其单元测试；[接入验收](../../../../packages/legacy/tests/adoption/README.zh.md)维护独立宿主的接入与生命周期验收及样例。流程放在使用入口旁，Notes 与 i18n 继续维护各自的日常操作及历史保护规则。公开命令名与已声明的能力依赖图保持不变。
 
 这些属于 seed 维护材料，不是新的可选模块或宿主注册表。受管理范围内的每份能力工具文件都有明确的不交付例外。架构检查拒绝交付材料引用这两个目录，也检查符号链接解析后的真实目标。宿主继续通过自身入口与配置声明能力选择、事实及检查。
 

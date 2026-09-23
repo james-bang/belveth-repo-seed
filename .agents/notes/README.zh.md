@@ -31,7 +31,7 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
   - **`rejected/`**：提案经过讨论后被否决。仅当其决策依据仍能避免一种诱人且影响重大的错误时保留；否则删除该 Note 及其全部文件。
 - **类别**（嵌套文件夹）是决策的*种类*——见下方[分类](#classification)。
 
-文件名中的日期是该主题**首次提出**的时间（以 git 历史为准）。Agent Note 之间的交叉引用使用相对 Markdown 链接（`[topic](../../implemented/architecture/2026-…-….md)`），从不使用纯文字或编号，这样既可机械检查，也能在文件夹间移动时保持有效。
+文件名中的日期是该主题**首次提出**的时间（以 git 历史为准）。Agent Note 之间的交叉引用使用相对 Markdown 链接（`[topic](../../../../implemented/architecture/2026-…-….md)`），从不使用纯文字或编号，这样既可机械检查，也能在文件夹间移动时保持有效。
 
 活跃生命周期目录树就是工作清单：浏览其生命周期/类别文件夹，或搜索仓库即可。请勿添加集中式 `INDEX.md`：它重复路径、日期和标题事实，让无关的新增和移动争用同一文件。重新生成索引不能消除争用；按需渲染器增加命令，却没有超越目录浏览的收益；手写索引还会遗漏或排序错误。读者使用目录树或搜索，而非单一时间顺序页面。未来指导价值较低的已实施记录会移至下文所述、单独冻结的 [`archived/`](archived/AGENTS.md) 目录树。
 
@@ -58,7 +58,7 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
 
 归档路径编码为 `archived/{class}/yyyy-mm-dd-topic-title.md`；其中有意省略 `implemented`，因为只有 implemented Note 可以进入归档。移动英文文件或完整双语三件套，保留 `Status: implemented`，并在该状态行下插入 `Archived: YYYY-MM-DD`。双语 Notes 的两份正文使用相同日期，再机械重记 sidecar。修复或删除活动入站链接。归档时只允许这些内容变更；需要显式切换语言时，先在活动状态完成。
 
-封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../scripts/notes/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、英文单文件或完整三件套、归档元数据、适用的伴随记录 hash，以及仅追加的冻结内容 manifest（元数据清单）。冻结历史保留证据，同时避免活跃规则的事实、翻译和链接维护成本。继续执行普通检查或允许事实刷新会重建这种负担，并模糊历史真实性；删除所有已完成记录则会抹掉有用证据。调查历史时显式搜索归档，不将其当作活跃决策清单。
+封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../node_modules/@belveth/legacy/scripts/notes/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、英文单文件或完整三件套、归档元数据、适用的伴随记录 hash，以及仅追加的冻结内容 manifest（元数据清单）。冻结历史保留证据，同时避免活跃规则的事实、翻译和链接维护成本。继续执行普通检查或允许事实刷新会重建这种负担，并模糊历史真实性；删除所有已完成记录则会抹掉有用证据。调查历史时显式搜索归档，不将其当作活跃决策清单。
 
 <a id="when-to-write-one"></a>
 
@@ -88,7 +88,7 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
 
 ## 文件格式
 
-每份活跃 Agent Note 遵循统一的文件内格式，由 `pnpm run verify-agent-note-format`（[scripts/notes/verify-agent-note-format.ts](../../scripts/notes/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
+每份活跃 Agent Note 遵循统一的文件内格式，由 `pnpm run verify-agent-note-format`（[scripts/notes/verify-agent-note-format.ts](../../node_modules/@belveth/legacy/scripts/notes/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
 
 ### 头部块
 

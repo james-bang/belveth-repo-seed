@@ -1,0 +1,10 @@
+--- migration/upstream/scripts/merge-translation-pairing-driver.sh.txt
++++ b/packages/legacy/scripts/i18n/merge-translation-pairing-driver.sh
+@@ -13 +13 @@
+-driver_path=$driver_directory/merge-translation-pairing.ts
++driver_path=$driver_directory/../../dist/cli.js
+@@ -16,2 +16,2 @@
+-  && node --import tsx/esm "$driver_path" --probe >/dev/null 2>&1; then
+-  exec node --import tsx/esm "$driver_path" \
++  && node "$driver_path" merge-translation-pairing --probe >/dev/null 2>&1; then
++  exec node "$driver_path" merge-translation-pairing \

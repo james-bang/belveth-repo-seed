@@ -1,0 +1,360 @@
+{
+  "complete": true,
+  "baselineRevision": "7a48bec14f956f92d068fa61e5d2235a3bb97cd9",
+  "manifestHash": "9d5003a06652fc8a8a3c523309720253f60b0250f55581856511519226e6f8d3",
+  "node": "v24.15.0",
+  "source": "c291e7961a515f6d7af9304e7fd1d257929aef26",
+  "isolatedRoot": "/tmp/repo-seed-run-94e0371a4b/clone",
+  "results": [
+    {
+      "name": "install independent workspace",
+      "command": "pnpm install --frozen-lockfile",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "Scope: all 3 workspace projects\n✓ Lockfile passes supply-chain policies (verified 58m ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +168\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 168, reused 165, downloaded 0, added 168, done\n[WARN] Failed to create bin at /tmp/repo-seed-run-94e0371a4b/origin/node_modules/.bin/bv-legacy. ENOENT: no such file or directory, open '/tmp/repo-seed-run-94e0371a4b/origin/packages/legacy/dist/cli.js'\n\ndevDependencies:\n+ @belveth/legacy 0.1.0 <- packages/legacy\n+ @types/js-yaml 4.0.9\n+ @types/mdast 4.0.4\n+ @types/node 22.20.2\n+ js-yaml 4.3.2\n+ mdast-util-from-markdown 2.0.3\n+ mdast-util-gfm 3.1.0\n+ micromark-extension-gfm 3.0.0\n+ tsx 4.23.13\n+ typescript 6.0.3\n+ vitest 4.1.11\n\n[WARN] Failed to create bin at /tmp/repo-seed-run-94e0371a4b/origin/node_modules/.bin/bv-legacy. ENOENT: no such file or directory, open '/tmp/repo-seed-run-94e0371a4b/origin/node_modules/@belveth/legacy/dist/cli.js'\nDone in 925ms using pnpm v11.7.0\n"
+    },
+    {
+      "name": "build independent legacy",
+      "command": "pnpm run build:legacy",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "$ pnpm --filter @belveth/legacy build\n$ node build.mjs\n"
+    },
+    {
+      "name": "initialize independent Git database",
+      "command": "git init --quiet --initial-branch=main",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "set fixture author",
+      "command": "git config user.name Seed acceptance",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "set fixture email",
+      "command": "git config user.email seed-acceptance@example.invalid",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "stage independent seed",
+      "command": "git add .",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit recovery baseline",
+      "command": "git commit --quiet -m Independent seed baseline",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify independent baseline",
+      "command": "git rev-parse HEAD",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "7a48bec14f956f92d068fa61e5d2235a3bb97cd9\n"
+    },
+    {
+      "name": "baseline public aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 265 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 265 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 49 pair(s) checked across all in-scope documentation, all consistent.\nverify-migration: recorded targets, originals, and patches match the migration ledger.\nverify-capabilities: managed ownership, static dependencies and local check delivery are valid.\nverify-agent-note-classification: 15 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 15 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-translation-pairing\n$ tsx migration/scripts/verify-migration.ts\n$ tsx packages/legacy/scripts/module-checks/verify-capabilities.ts\n$ bv-legacy verify-agent-note-classification\n$ bv-legacy verify-agent-note-format\n$ bv-legacy verify-archived-agent-notes\n$ bv-legacy verify-translation-prompt\n"
+    },
+    {
+      "name": "independent tool typecheck",
+      "command": "pnpm run lint",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "$ tsc --noEmit && pnpm --filter @belveth/legacy lint && pnpm --filter @belveth/cli lint\n$ tsc --noEmit\n$ tsc --noEmit\n"
+    },
+    {
+      "name": "independent upstream tests",
+      "command": "pnpm run test:tools",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "\n RUN  v4.1.11 /tmp/repo-seed-run-94e0371a4b/origin/packages/legacy\n\n\n Test Files  14 passed (14)\n      Tests  313 passed (313)\n   Start at  12:15:54\n   Duration  28.05s (transform 757ms, setup 0ms, import 1.71s, tests 57.92s, environment 1ms)\n\n✔ dry-run checks resources without creating paths; seed preserves edited files and complete Skills (705.925844ms)\n✔ configuration selection, invalid data and unsupported arguments fail with one JSON result (830.448881ms)\n✔ seed validates all target conflicts before writing (167.499767ms)\n✔ project escape and dangling symlinks are rejected without outside writes (494.669875ms)\n✔ OKF metadata, reserved files and real locations; lint is read-only (588.105796ms)\n✔ malformed, duplicate, non-map and unclosed YAML yield document findings (694.245405ms)\n✔ project Schema matches extensionless paths, combines constraints and fails for missing or invalid resources (953.813567ms)\n✔ invalid globs and zero-match mappings are execution failures (345.975127ms)\n✔ ignore rules apply equally to explicit targets, resources are excluded, MDX is reported (918.176898ms)\n✔ nearest native config and local extends work; executable configs are never executed (755.772754ms)\n✔ rule exceptions propagate rather than disappearing as a clean result (6.222445ms)\n✔ body rules retain Wiki-link, log order, index shape and casing findings (201.9006ms)\n✔ nested ignores can reinclude files; custom Skill resources are not knowledge pages (393.041559ms)\n✔ two matching schemas both constrain a document (200.202491ms)\n✔ seed reports partial writes and a retry completes without replacing prior content (335.840378ms)\n✔ Pack reader preserves hidden paths and exact bytes and rejects missing, unreadable or symlinked resources (4.582772ms)\n✔ editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective (338.093298ms)\nℹ tests 17\nℹ suites 0\nℹ pass 17\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 8170.007736\n$ pnpm --filter @belveth/legacy test && pnpm --filter @belveth/cli build && pnpm --filter @belveth/cli test\n$ node build.mjs && vitest run\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\nSwitched to a new branch 'current'\nSwitched to branch 'master'\nSwitched to branch 'current'\n$ node build.mjs\n$ node --import tsx --test test/*.test.ts\n"
+    },
+    {
+      "name": "missing counterpart rejected in a new directory",
+      "command": "pnpm run verify-translation-pairing packages/legacy/docs/guide/acceptance/workflow.md",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-translation-pairing packages/legacy/docs/guide/acceptance/workflow.md\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  packages/legacy/docs/guide/acceptance/workflow.md: in-scope documentation must merge bilingual (docs/i18n/README.md); add the counterpart and record the pair\n"
+    },
+    {
+      "name": "confirm reviewed bilingual pair",
+      "command": "pnpm run verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.md",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-translation-pairing: recorded packages/legacy/docs/guide/acceptance/workflow.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n$ bv-legacy verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.md\n"
+    },
+    {
+      "name": "stage reviewed pair",
+      "command": "git add packages/legacy/docs/guide/acceptance",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit reviewed pair",
+      "command": "git commit --quiet -m Confirm bilingual example",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "clone committed source without local snapshot refs",
+      "command": "git clone --no-local /tmp/repo-seed-run-94e0371a4b/origin /tmp/repo-seed-run-94e0371a4b/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "Cloning into '/tmp/repo-seed-run-94e0371a4b/clone'...\n"
+    },
+    {
+      "name": "clone does not inherit private snapshot refs",
+      "command": "git for-each-ref --format=%(refname) refs/dsh/translation-pairing/snapshots",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "install cloned workspace",
+      "command": "pnpm install --frozen-lockfile",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "Scope: all 3 workspace projects\n✓ Lockfile passes supply-chain policies (verified 59m ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +168\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 168, reused 165, downloaded 0, added 168, done\n[WARN] Failed to create bin at /tmp/repo-seed-run-94e0371a4b/clone/node_modules/.bin/bv-legacy. ENOENT: no such file or directory, open '/tmp/repo-seed-run-94e0371a4b/clone/packages/legacy/dist/cli.js'\n\ndevDependencies:\n+ @belveth/legacy 0.1.0 <- packages/legacy\n+ @types/js-yaml 4.0.9\n+ @types/mdast 4.0.4\n+ @types/node 22.20.2\n+ js-yaml 4.3.2\n+ mdast-util-from-markdown 2.0.3\n+ mdast-util-gfm 3.1.0\n+ micromark-extension-gfm 3.0.0\n+ tsx 4.23.13\n+ typescript 6.0.3\n+ vitest 4.1.11\n\n[WARN] Failed to create bin at /tmp/repo-seed-run-94e0371a4b/clone/node_modules/.bin/bv-legacy. ENOENT: no such file or directory, open '/tmp/repo-seed-run-94e0371a4b/clone/node_modules/@belveth/legacy/dist/cli.js'\nDone in 1.3s using pnpm v11.7.0\n"
+    },
+    {
+      "name": "rebuild generated aliases in fresh clone",
+      "command": "pnpm run build:legacy",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "$ pnpm --filter @belveth/legacy build\n$ node build.mjs\n"
+    },
+    {
+      "name": "set clone author",
+      "command": "git config user.name Seed acceptance",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "set clone email",
+      "command": "git config user.email seed-acceptance@example.invalid",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "fresh clone source pair is recoverable",
+      "command": "pnpm run verify-translation-pairing --cached packages/legacy/docs/guide/acceptance/workflow.md",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-translation-pairing: 1 named staged pair(s) consistent; run verify-translation-pairing without paths for the corpus-wide check.\n$ bv-legacy verify-translation-pairing --cached packages/legacy/docs/guide/acceptance/workflow.md\n"
+    },
+    {
+      "name": "generated alias cannot be confirmed as authored content",
+      "command": "pnpm run verify-translation-pairing --write docs/guide/acceptance/workflow.md",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "output": "[ELIFECYCLE] Command failed with exit code 2.\n$ bv-legacy verify-translation-pairing --write docs/guide/acceptance/workflow.md\nverify-translation-pairing: docs/guide/acceptance/workflow.md is not an in-scope pair (excluded or outside the documentation corpus; see docs/i18n/README.md)\n"
+    },
+    {
+      "name": "English-only drift rejected by aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 269 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-translation-pairing\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  packages/legacy/docs/guide/acceptance/workflow.md: out of sync — content no longer matches the pair's last confirmed-consistent state in packages/legacy/docs/guide/acceptance/workflow.i18n.yaml (bring the other side along, then re-record with --write)\n"
+    },
+    {
+      "name": "recover committed English baseline",
+      "command": "pnpm run gen-translation-brief packages/legacy/docs/guide/acceptance/workflow.md",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "# Translation update briefing: packages/legacy/docs/guide/acceptance/workflow.md\n\nThe English side changed; bring `packages/legacy/docs/guide/acceptance/workflow.zh.md` along with the smallest edit that covers the change.\n\n## English diff (last-confirmed → current)\n\n```diff\n@@ -5,3 +5,3 @@ English | [中文](workflow.zh.md)\n ## Behavior\n \n-Either language can lead an update.\n+Either language can lead an update; review the counterpart before confirmation.\n```\n\n## Changed units (last-confirmed English → current English, with the current Chinese)\n\n### #3 paragraph — counterpart at packages/legacy/docs/guide/acceptance/workflow.zh.md:7\n\nLast-confirmed English:\n\n~~~markdown\nEither language can lead an update.\n~~~\n\nCurrent English:\n\n~~~markdown\nEither language can lead an update; review the counterpart before confirmation.\n~~~\n\nCurrent Chinese (bring this along):\n\n~~~markdown\n任一语言都可以先修改。\n~~~\n\n## Binding terminology rows matching this change (docs/i18n/terminology.md)\n\n| English | 中文 | 首次出现 | 不要译作 | 备注 |\n|---|---|---|---|---|\n| counterpart | 对侧文件 | | 对应物、配对物 | 双语配对语境；泛指\"另一侧\"时可写「另一侧」 |\n\nFor any term you introduce that is not listed above, consult the full table before inventing a rendering.\n\n## Rules digest (full rules: docs/i18n/translation-rules.md)\n\n- Edit ONLY what the change requires; preserve the reviewed phrasing of everything unchanged.\n- Nothing added, nothing dropped: the Chinese must state exactly what the new English states.\n- Write natural institutional technical Chinese, not word-by-word gloss; terse stays terse.\n- Code fences byte-identical to the English side, comments included; inline code spans verbatim.\n- Repository-relative document links keep the same semantic target and exact query/fragment; targets in the active bilingual corpus use `.zh.md` for Chinese, a missing in-scope counterpart is an error, and targets outside the corpus keep the authored path. The switcher remains the cross-locale exception.\n- Structure mirrors the counterpart: heading depths and order, list kinds and item counts, table rows and columns.\n- 首次出现 annotations attach to the document-wide first occurrence only; later occurrences use the bare form, and an empty 首次出现 cell means never gloss.\n- Typography: one half-width space between Chinese and Latin or digits; full-width punctuation in Chinese prose; 顿号 for enumerations; second person is 你.\n- One physical line per paragraph; exactly one trailing newline.\n\n## Finish\n\n1. Apply the smallest counterpart edit that covers the change, then verify the changed spans clause by clause against the source.\n2. `bv-legacy verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.md`\n3. `bv-legacy verify-translation-pairing packages/legacy/docs/guide/acceptance/workflow.md`\n\n$ bv-legacy gen-translation-brief packages/legacy/docs/guide/acceptance/workflow.md\n"
+    },
+    {
+      "name": "confirm English-led update",
+      "command": "pnpm run verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.md",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-translation-pairing: recorded packages/legacy/docs/guide/acceptance/workflow.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n$ bv-legacy verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.md\n"
+    },
+    {
+      "name": "English-led pair accepted",
+      "command": "pnpm run verify-translation-pairing packages/legacy/docs/guide/acceptance/workflow.md",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-translation-pairing: 1 named pair(s) consistent; run verify-translation-pairing without paths for the corpus-wide check.\n$ bv-legacy verify-translation-pairing packages/legacy/docs/guide/acceptance/workflow.md\n"
+    },
+    {
+      "name": "Chinese-only drift rejected",
+      "command": "pnpm run verify-translation-pairing packages/legacy/docs/guide/acceptance/workflow.zh.md",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-translation-pairing packages/legacy/docs/guide/acceptance/workflow.zh.md\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  packages/legacy/docs/guide/acceptance/workflow.zh.md: out of sync — content no longer matches the pair's last confirmed-consistent state in packages/legacy/docs/guide/acceptance/workflow.i18n.yaml (bring the other side along, then re-record with --write)\n"
+    },
+    {
+      "name": "recover uncommitted Chinese confirmation",
+      "command": "pnpm run gen-translation-brief packages/legacy/docs/guide/acceptance/workflow.zh.md",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "# Translation update briefing: packages/legacy/docs/guide/acceptance/workflow.zh.md\n\nThe Chinese side changed; bring `packages/legacy/docs/guide/acceptance/workflow.md` along with the smallest edit that covers the change.\n\n## Chinese diff (last-confirmed → current)\n\n```diff\n@@ -5,3 +5,3 @@\n ## 行为\n \n-任一语言都可以先修改；确认前需要审查另一侧。\n+任一语言都可以先修改；确认前需要审查另一侧，并保留未修改的正文。\n```\n\n## Changed units (last-confirmed Chinese → current Chinese, with the current English)\n\n### #3 paragraph — counterpart at packages/legacy/docs/guide/acceptance/workflow.md:7\n\nLast-confirmed Chinese:\n\n~~~markdown\n任一语言都可以先修改；确认前需要审查另一侧。\n~~~\n\nCurrent Chinese:\n\n~~~markdown\n任一语言都可以先修改；确认前需要审查另一侧，并保留未修改的正文。\n~~~\n\nCurrent English (bring this along):\n\n~~~markdown\nEither language can lead an update; review the counterpart before confirmation.\n~~~\n\n## Rules digest (full rules: docs/i18n/translation-rules.md)\n\n- Edit ONLY what the change requires; preserve the reviewed phrasing of everything unchanged.\n- Nothing added, nothing dropped: the English must state exactly what the new Chinese states.\n- Write concise professional developer prose, not word-by-word gloss; terse stays terse.\n- Code fences byte-identical to the Chinese side, comments included; inline code spans verbatim.\n- Repository-relative document links keep the same semantic target and exact query/fragment; targets in the active bilingual corpus use `.md` for English, a missing in-scope counterpart is an error, and targets outside the corpus keep the authored path. The switcher remains the cross-locale exception.\n- Structure mirrors the counterpart: heading depths and order, list kinds and item counts, table rows and columns.\n- One physical line per paragraph; exactly one trailing newline.\n\n## Finish\n\n1. Apply the smallest counterpart edit that covers the change, then verify the changed spans clause by clause against the source.\n2. `bv-legacy verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.md`\n3. `bv-legacy verify-translation-pairing packages/legacy/docs/guide/acceptance/workflow.md`\n\n$ bv-legacy gen-translation-brief packages/legacy/docs/guide/acceptance/workflow.zh.md\n"
+    },
+    {
+      "name": "confirm Chinese-led update",
+      "command": "pnpm run verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.zh.md",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-translation-pairing: recorded packages/legacy/docs/guide/acceptance/workflow.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n$ bv-legacy verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.zh.md\n"
+    },
+    {
+      "name": "broken link rejected by aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\nverify-md-links: broken relative cross-links found:\n  packages/legacy/docs/guide/acceptance/workflow.md:9  missing.md  (target does not exist)\n"
+    },
+    {
+      "name": "hard wrap rejected by aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  packages/legacy/docs/guide/acceptance/workflow.md:9  A paragraph split\n"
+    },
+    {
+      "name": "nested script README broken link rejected by aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\nverify-md-links: broken relative cross-links found:\n  scripts/markdown/README.md:50  missing-script-doc.md  (target does not exist)\n"
+    },
+    {
+      "name": "nested script README hard wrap rejected by aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  scripts/markdown/README.md:50  A script paragraph split\n"
+    },
+    {
+      "name": "migration design links scanned",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\nverify-md-links: broken relative cross-links found:\n  migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md:174  missing-migration-design.md  (target does not exist)\n"
+    },
+    {
+      "name": "migration design paragraphs scanned",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md:174  A design paragraph\n"
+    },
+    {
+      "name": "migration record links scanned",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\nverify-md-links: broken relative cross-links found:\n  migration/records/batch-one/acceptance.md:67  missing-migration-record.md  (target does not exist)\n"
+    },
+    {
+      "name": "migration record paragraphs scanned",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  migration/records/batch-one/acceptance.md:67  A record paragraph\n"
+    },
+    {
+      "name": "structural mismatch rejected",
+      "command": "pnpm run verify-translation-pairing packages/legacy/docs/guide/acceptance/workflow.md",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-translation-pairing packages/legacy/docs/guide/acceptance/workflow.md\nverify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):\n  packages/legacy/docs/guide/acceptance/workflow.zh.md: out of sync — content no longer matches the pair's last confirmed-consistent state in packages/legacy/docs/guide/acceptance/workflow.i18n.yaml (bring the other side along, then re-record with --write)\n"
+    },
+    {
+      "name": "budget overflow rejected by aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 269 file(s) checked, no hard-wrapped prose paragraphs.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\nverify-doc-budgets failed:\n\n  AGENTS.md: 99 words exceeds the 1-word ceiling — relocate or condense per docs/AGENTS.md (raising the ceiling requires justification in the PR)\n\nSee docs/AGENTS.md for the documentation standard and the relocation-first rule.\n"
+    },
+    {
+      "name": "manual-only mismatch rejected by aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 269 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\nverify-skill-invocation-metadata: violations found:\n  .agents/skills/dsh-translate-docs: Claude Code manual-only=true but Codex manual-only=false\n"
+    },
+    {
+      "name": "unrecorded implementation change rejected by aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 269 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 50 pair(s) checked across all in-scope documentation, all consistent.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-translation-pairing\n$ tsx migration/scripts/verify-migration.ts\nverify-migration: packages/legacy/scripts/markdown/markdown.ts: unrecorded change; review and update the migration ledger\n"
+    },
+    {
+      "name": "unrecorded packages/legacy/scripts/markdown/unrecorded.ts rejected by aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 269 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 50 pair(s) checked across all in-scope documentation, all consistent.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-translation-pairing\n$ tsx migration/scripts/verify-migration.ts\nverify-migration: packages/legacy/scripts/markdown/unrecorded.ts: migration-owned file is absent from the ledger\n"
+    },
+    {
+      "name": "unrecorded packages/legacy/tests/adoption/unrecorded.ts rejected by aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 269 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 50 pair(s) checked across all in-scope documentation, all consistent.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-translation-pairing\n$ tsx migration/scripts/verify-migration.ts\nverify-migration: packages/legacy/tests/adoption/unrecorded.ts: migration-owned file is absent from the ledger\n"
+    },
+    {
+      "name": "unrecorded packages/legacy/tests/adoption/fixtures/unrecorded.py rejected by aggregate",
+      "command": "pnpm run test:docs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 269 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 50 pair(s) checked across all in-scope documentation, all consistent.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-translation-pairing\n$ tsx migration/scripts/verify-migration.ts\nverify-migration: packages/legacy/tests/adoption/fixtures/unrecorded.py: migration-owned file is absent from the ledger\n"
+    },
+    {
+      "name": "missing recovery object fails loudly",
+      "command": "pnpm run gen-translation-brief packages/legacy/docs/guide/acceptance/workflow.md",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy gen-translation-brief packages/legacy/docs/guide/acceptance/workflow.md\nfile:///workspace/repo/packages/legacy/dist/commands/gen-translation-brief.js:779\n    throw new Error(`git ${args.join(\" \")} failed: ${result.stderr}`);\n          ^\n\nError: git cat-file -p 1111111111111111111111111111111111111111 failed: fatal: Not a valid object name 1111111111111111111111111111111111111111\n\n    at git (file:///workspace/repo/packages/legacy/dist/commands/gen-translation-brief.js:779:11)\n    at blobText (file:///workspace/repo/packages/legacy/dist/commands/gen-translation-brief.js:784:10)\n    at loadPair (file:///workspace/repo/packages/legacy/dist/commands/gen-translation-brief.js:813:18)\n    at file:///workspace/repo/packages/legacy/dist/commands/gen-translation-brief.js:949:16\n    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)\n    at async node:internal/modules/esm/loader:639:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.15.0\n"
+    },
+    {
+      "name": "confirm shared code example",
+      "command": "pnpm run verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.md",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-translation-pairing: recorded packages/legacy/docs/guide/acceptance/workflow.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n$ bv-legacy verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.md\n"
+    },
+    {
+      "name": "apply code-fence-only update",
+      "command": "pnpm run gen-translation-brief --apply packages/legacy/docs/guide/acceptance/workflow.md",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "# Translation update briefing: packages/legacy/docs/guide/acceptance/workflow.md\n\nThe English side changed; bring `packages/legacy/docs/guide/acceptance/workflow.zh.md` along with the smallest edit that covers the change.\n\n## Mechanical update — no translation judgment involved\n\nEvery change since the last confirmed state is inside fenced code blocks, which are byte-identical across the pair. Run `bv-legacy gen-translation-brief --apply packages/legacy/docs/guide/acceptance/workflow.md` to splice the updated fences into the counterpart (the result is structure-validated before writing), then record per the Finish steps.\n\n## English diff (last-confirmed → current)\n\n````diff\n@@ -8,4 +8,4 @@ Either language can lead an update; review the counterpart before confirmation a\n \n ```sh\n-printf one\n+printf two\n ```\n````\n\n## Binding terminology rows matching this change (docs/i18n/terminology.md)\n\n| English | 中文 | 首次出现 | 不要译作 | 备注 |\n|---|---|---|---|---|\n| counterpart | 对侧文件 | | 对应物、配对物 | 双语配对语境；泛指\"另一侧\"时可写「另一侧」 |\n| workflow | 工作流 | | | |\n\nFor any term you introduce that is not listed above, consult the full table before inventing a rendering.\n\n## Rules digest (full rules: docs/i18n/translation-rules.md)\n\n- Edit ONLY what the change requires; preserve the reviewed phrasing of everything unchanged.\n- Nothing added, nothing dropped: the Chinese must state exactly what the new English states.\n- Write natural institutional technical Chinese, not word-by-word gloss; terse stays terse.\n- Code fences byte-identical to the English side, comments included; inline code spans verbatim.\n- Repository-relative document links keep the same semantic target and exact query/fragment; targets in the active bilingual corpus use `.zh.md` for Chinese, a missing in-scope counterpart is an error, and targets outside the corpus keep the authored path. The switcher remains the cross-locale exception.\n- Structure mirrors the counterpart: heading depths and order, list kinds and item counts, table rows and columns.\n- 首次出现 annotations attach to the document-wide first occurrence only; later occurrences use the bare form, and an empty 首次出现 cell means never gloss.\n- Typography: one half-width space between Chinese and Latin or digits; full-width punctuation in Chinese prose; 顿号 for enumerations; second person is 你.\n- One physical line per paragraph; exactly one trailing newline.\n\n## Finish\n\n1. Apply the smallest counterpart edit that covers the change, then verify the changed spans clause by clause against the source.\n2. `bv-legacy verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.md`\n3. `bv-legacy verify-translation-pairing packages/legacy/docs/guide/acceptance/workflow.md`\n\n$ bv-legacy gen-translation-brief --apply packages/legacy/docs/guide/acceptance/workflow.md\ngen-translation-brief: applied code-fence splice to packages/legacy/docs/guide/acceptance/workflow.zh.md; review the diff, then record the pair.\n"
+    },
+    {
+      "name": "confirm mechanical update",
+      "command": "pnpm run verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.md",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-translation-pairing: recorded packages/legacy/docs/guide/acceptance/workflow.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n$ bv-legacy verify-translation-pairing --write packages/legacy/docs/guide/acceptance/workflow.md\n"
+    },
+    {
+      "name": "restored aggregate passes",
+      "command": "pnpm run test:docs",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 269 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 269 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 1 cross-product skill policy pair(s) aligned.\nverify-translation-pairing: 50 pair(s) checked across all in-scope documentation, all consistent.\nverify-migration: recorded targets, originals, and patches match the migration ledger.\nverify-capabilities: managed ownership, static dependencies and local check delivery are valid.\nverify-agent-note-classification: 15 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 15 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-translation-pairing\n$ tsx migration/scripts/verify-migration.ts\n$ tsx packages/legacy/scripts/module-checks/verify-capabilities.ts\n$ bv-legacy verify-agent-note-classification\n$ bv-legacy verify-agent-note-format\n$ bv-legacy verify-archived-agent-notes\n$ bv-legacy verify-translation-prompt\n"
+    }
+  ]
+}

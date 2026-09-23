@@ -1,0 +1,20 @@
+{
+  "include": [
+    "README.md",
+    "README.zh.md",
+    "AGENTS.md",
+    "docs/**/*.md",
+    "scripts/**/*.md",
+    "tests/adoption/**/*.md",
+    ".agents/skills/**/*.md",
+    ".agents/notes/**/*.md",
+    "migration/*.md",
+    "migration/designs/**/*.md",
+    "migration/records/**/*.md",
+    "migration/scripts/**/*.md",
+    "packages/cli/README*.md"
+  ],
+  "ignore": [
+    ".agents/notes/archived/**"
+  ]
+}

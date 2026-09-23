@@ -1,0 +1,14 @@
+--- migration/upstream/docs/i18n/translation-rules.md.txt
++++ b/packages/legacy/docs/i18n/translation-rules.md
+@@ -19 +19 @@
+-- Split long paragraphs by semantic unit — one idea per paragraph. Paragraph boundaries MAY differ from the source; the structural signature does not count paragraphs.
++- Split long paragraphs by semantic unit — one idea per paragraph. Keep corresponding paragraph boundaries aligned in both files; the structural signature does not count paragraphs, so review owns this requirement.
+@@ -29 +29 @@
+-- fenced code blocks — **byte-identical, including comments**; the pairing signature compares their info strings and contents, and ` ```ts ` blocks compile under `doc-typecheck`,
++- fenced code blocks — **byte-identical, including comments**; the pairing signature compares their info strings and contents, and source-derived examples use the host’s source-consistency or executable-example checks,
+@@ -31 +31 @@
+-- links and anchors: every relative document link MUST keep the same semantic target and exact query/fragment suffix. When the target belongs to the active bilingual corpus, the English side uses its `.md` path and the Chinese side uses its `.zh.md` path; a missing counterpart in that corpus is an error, while targets outside it keep the original path. External URLs, images, and pure in-page fragments stay unchanged. The language switcher remains the explicit cross-locale exception, and a README rendered outside GitHub MAY use the canonical public repository URL to its exact counterpart as documented in [README.md](README.md). Link TEXT is translated.
++- links and anchors: every relative document link MUST keep the same semantic target and exact query/fragment suffix. When the target belongs to the active bilingual corpus, the English side uses its `.md` path and the Chinese side uses its `.zh.md` path; a missing counterpart in that corpus is an error, while targets outside it keep the original path. External URLs, images, and pure in-page fragments stay unchanged. The language switcher remains the explicit cross-locale exception, and MUST use the relative sibling path documented in [README.md](README.md). Link TEXT is translated.
+@@ -57 +57 @@
+-- Run `pnpm run verify-translation-pairing` and the rest of `doc-sync` for records, switchers, heading depths, code blocks, table row and column counts, list kinds, ordered-list starts, list item counts, links, and repository Markdown rules. Human review owns list and table order, noncanonical list numbering, inline code, emphasis, meaning, terminology, and tone.
++- Run `bv-legacy verify-translation-pairing` and the host’s documentation aggregate for records, switchers, heading depths, code blocks, table row and column counts, list kinds, ordered-list starts, list item counts, links, and repository Markdown rules. Human review owns list and table order, noncanonical list numbering, inline code, emphasis, meaning, terminology, and tone.

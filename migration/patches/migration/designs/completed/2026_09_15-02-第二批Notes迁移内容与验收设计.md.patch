@@ -1,8 +1,8 @@
 --- migration/upstream/seed-before-routing/docs/designs/2026_09_15-02-第二批Notes迁移内容与验收设计.md.txt
-+++ migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md
++++ b/migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md
 @@ -6 +6 @@
 -- 依据: 根 [AGENTS.md](../../AGENTS.md)；沿用第一批固定 DSH 来源提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。
 +- 依据: 根 [AGENTS.md](../../../AGENTS.md)；沿用第一批固定 DSH 来源提交 `c291e7961a515f6d7af9304e7fd1d257929aef26`。
 @@ -45 +45 @@
 -`scripts/notes/` 延续[现有脚本分组](../../scripts/README.zh.md)，测试与配置随所属工具放置，配套双语 README。原版的 `verify-agent-note-classification`、`verify-agent-note-format`、`verify-archived-agent-notes` 保留专项职责；结构与归档辅助逻辑由 Notes 维护，已有公共解析和 i18n 能力复用同一份实现。
-+`scripts/notes/` 延续[现有脚本分组](../../../scripts/README.zh.md)，测试与配置随所属工具放置，配套双语 README。原版的 `verify-agent-note-classification`、`verify-agent-note-format`、`verify-archived-agent-notes` 保留专项职责；结构与归档辅助逻辑由 Notes 维护，已有公共解析和 i18n 能力复用同一份实现。
++`scripts/notes/` 延续[现有脚本分组](../../../packages/legacy/scripts/README.zh.md)，测试与配置随所属工具放置，配套双语 README。原版的 `verify-agent-note-classification`、`verify-agent-note-format`、`verify-archived-agent-notes` 保留专项职责；结构与归档辅助逻辑由 Notes 维护，已有公共解析和 i18n 能力复用同一份实现。

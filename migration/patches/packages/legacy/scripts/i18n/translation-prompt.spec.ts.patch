@@ -1,0 +1,11 @@
+--- migration/upstream/scripts/translation-prompt.spec.ts.txt
++++ b/packages/legacy/scripts/i18n/translation-prompt.spec.ts
+@@ -14 +14 @@
+-const root = resolve(import.meta.dirname, '..')
++const root = resolve(import.meta.dirname, '../..')
+@@ -25 +25 @@
+-  ['### Terminology — do not translate what should be kept in English', 'typed service seams, and explicit extension points', '类型化的服务 seam 与显式扩展点'],
++  ['### Terminology — do not translate what should be kept in English', 'mock dependencies, and explicit extension points', 'mock 依赖与显式扩展点'],
+@@ -28 +28 @@
+-  ['### Code block comments — NEVER translate', '# full-screen TUI coding agent (needs DEEPSEEK_API_KEY)', 'keep exactly as-is, byte-for-byte'],
++  ['### Code block comments — NEVER translate', '# upload client (needs SERVICE_API_KEY)', 'keep exactly as-is, byte-for-byte'],

@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/packages/legacy/docs/guide/recipe-template.i18n.yaml
+@@ -0,0 +1,6 @@
++# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
++# side as of the last confirmed-consistent state. Both languages carry equal authority;
++# after editing either side, bring the other along and re-record with:
++#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/guide/recipe-template.md
++recipe-template.md: 27a3a89bf7fe644fed09be2a39089b17746312f1
++recipe-template.zh.md: 2aa027ffb5c2ec485a1d171001d1c0912ffa162b

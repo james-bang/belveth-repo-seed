@@ -1,0 +1,22 @@
+--- /dev/null
++++ b/packages/legacy/tsconfig.json
+@@ -0,0 +1,19 @@
++{
++  "compilerOptions": {
++    "target": "ES2023",
++    "module": "NodeNext",
++    "moduleResolution": "NodeNext",
++    "strict": true,
++    "noEmit": true,
++    "allowImportingTsExtensions": true,
++    "skipLibCheck": true,
++    "types": [
++      "node"
++    ]
++  },
++  "include": [
++    "scripts/**/*.ts",
++    "tests/**/*.ts",
++    "vitest.config.ts"
++  ]
++}

@@ -20,12 +20,12 @@
 
 | 页面 | 英文/中文物理行数 |
 |---|---|
-| [scripts](../../../scripts/README.md) | 59/59 |
-| [scripts/i18n](../../../scripts/i18n/README.md) | 57/57 |
-| [scripts/markdown](../../../scripts/markdown/README.md) | 46/46 |
+| [scripts](../../../packages/legacy/scripts/README.md) | 59/59 |
+| [scripts/i18n](../../../packages/legacy/scripts/i18n/README.md) | 57/57 |
+| [scripts/markdown](../../../packages/legacy/scripts/markdown/README.md) | 46/46 |
 | [scripts/migration](../../scripts/README.md) | 45/45 |
-| [scripts/shared](../../../scripts/README.md#modules) | 42/42 |
-| [scripts/skills](../../../scripts/skills/README.md) | 42/42 |
+| [scripts/shared](../../../packages/legacy/scripts/README.md#modules) | 42/42 |
+| [scripts/skills](../../../packages/legacy/scripts/skills/README.md) | 42/42 |
 
 ## 边界
 

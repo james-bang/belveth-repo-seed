@@ -7,7 +7,7 @@
 
 ## 调整范围
 
-模块清单与接入三件套迁到仓库根目录。能力检查、只读退出预检、接入验收及生命周期工具、测试和样例迁到 [scripts/capabilities](../../../scripts/module-checks/README.zh.md)。来源验证与迁移维护验收保留在 migration/scripts。命令名、能力组合及 Notes 历史保护约束不变。
+模块清单与接入三件套迁到仓库根目录。能力检查、只读退出预检、接入验收及生命周期工具、测试和样例迁到 [scripts/capabilities](../../../packages/legacy/scripts/module-checks/README.zh.md)。来源验证与迁移维护验收保留在 migration/scripts。命令名、能力组合及 Notes 历史保护约束不变。
 
 当前清单对新目录逐文件声明 seed 维护例外，不增加可选模块或通配豁免；架构检查拒绝交付材料反向引用新目录，包含符号链接真实目标。宿主接入验收断言不交付能力工具及根模块清单。历史 Markdown 仅调整有效链接，原始结果、来源快照和冻结材料保持不变。当前精确补丁及逐文件总账更新目标路径与身份。
 

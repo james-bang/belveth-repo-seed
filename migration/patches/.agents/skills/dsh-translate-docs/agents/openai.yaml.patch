@@ -1,5 +1,5 @@
 --- /dev/null
-+++ seed/.agents/skills/dsh-translate-docs/agents/openai.yaml
++++ b/.agents/skills/dsh-translate-docs/agents/openai.yaml
 @@ -0,0 +1,2 @@
 +policy:
 +  allow_implicit_invocation: false

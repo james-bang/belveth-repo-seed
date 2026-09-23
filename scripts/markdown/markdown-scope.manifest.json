@@ -12,7 +12,13 @@
     "migration/designs/**/*.md",
     "migration/records/**/*.md",
     "migration/scripts/**/*.md",
-    "packages/cli/README*.md"
+    "packages/cli/README*.md",
+    "packages/legacy/README*.md",
+    "packages/legacy/AGENTS.md",
+    "packages/legacy/docs/**/*.md",
+    "packages/legacy/scripts/**/*.md",
+    "packages/legacy/.agents/**/*.md",
+    "packages/legacy/tests/**/*.md"
   ],
   "ignore": [
     ".agents/notes/archived/**"

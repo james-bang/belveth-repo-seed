@@ -1,6 +1,6 @@
 # 迁移材料规则
 
-这里维护 seed 自身的迁移设计与证据。先读[迁移总览](README.zh.md)，文档格式遵循[公共文档规则](../docs/AGENTS.md)。
+这里维护 seed 自身的迁移设计与证据。先读[迁移总览](README.zh.md)，文档格式遵循[公共文档规则](../packages/legacy/docs/AGENTS.md)。
 
 - 迁移根目录只放规则、总览与跨批次总账：AGENTS.md、README 双语三件套、files.json、changes.md。长期能力清单与接入说明归[仓库根目录](../README.zh.md#adopt-modules)，不随迁移批次归档；某轮实施产生的材料不得新增在迁移根目录。
 - 报告、蒸馏、演练、原始结果、日志与该轮调整清单放入 `records/<主题>/`，同一主题放在一起，不按文件格式拆成全局 reports/results/logs。主题使用简短英文 `kebab-case`，只为实际材料建目录；整理既有材料时保留文件名，新材料在主题内使用能说明用途的名称。
@@ -12,5 +12,5 @@
 - 日常重跑输出留在忽略的 `.artifacts/`；正式保留的验收证据放入对应主题目录，报告注明版本、环境、命令和未覆盖范围，并链接原始结果。同一主题再次验收时使用可区分的日期或版本文件名，不覆盖既有结果。
 - `changes.md` 维护原要求、适配理由与能力影响，`files.json` 维护逐文件追溯，专题报告维护实际结果；总览提供导航，不重复正文。历史整理补丁随该轮记录保存，`patches/` 继续保存当前清单关联的逐文件精确补丁。
 - 整理时原始 JSON、日志、历史补丁与来源快照保持字节不变；非冻结 Markdown 只修复必要导航，保留原版本、数字和结论。已冻结 Notes 不移动、不修改。历史输出中的旧路径按当时版本理解，不作全局替换。
-- 当前仍需维护的决定理由放入 [Notes](../.agents/notes/README.md)，链接完整迁移设计。通用工具说明由 [scripts](../scripts/README.zh.md)维护；来源验证与迁移维护验收归 migration/scripts，模块交付与退出预检归[模块检查](../scripts/module-checks/README.zh.md)，独立接入及生命周期验收与样例归[接入验收](../tests/adoption/README.zh.md)。
+- 当前仍需维护的决定理由放入 [Notes](../packages/legacy/.agents/notes/README.md)，链接完整迁移设计。通用工具说明由 [scripts](../packages/legacy/scripts/README.zh.md)维护；来源验证与迁移维护验收归 migration/scripts，模块交付与退出预检归[模块检查](../packages/legacy/scripts/module-checks/README.zh.md)，独立接入及生命周期验收与样例归[接入验收](../packages/legacy/tests/adoption/README.zh.md)。
 - 移动文档时同步修复有效入站链接、相对链接、检查范围和配对配置；不得为修复历史路径改写已封存内容。文档改动运行 `pnpm run test:docs`，工具变动还运行 `pnpm run lint` 与 `pnpm run test:tools`；流程变化执行对应隔离验收。

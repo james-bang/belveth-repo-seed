@@ -1,0 +1,23 @@
+--- migration/upstream/scripts/verify-translation-prompt.ts.txt
++++ b/packages/legacy/scripts/i18n/verify-translation-prompt.ts
+@@ -16 +16 @@
+-const root = resolve(import.meta.dirname, '..')
++const root = resolve(process.cwd())
+@@ -19 +19 @@
+-  return readFileSync(join(root, path), 'utf8')
++  return readFileSync(join(path.startsWith('scripts/i18n/fixtures/') ? resolve(import.meta.dirname, '../..') : root, path), 'utf8')
+@@ -31,2 +31,2 @@
+-    ['scripts/fixtures/translation-prompt/examples/product.md', 'scripts/fixtures/translation-prompt/examples/product.zh.md'],
+-    ['scripts/fixtures/translation-prompt/examples/rules.md', 'scripts/fixtures/translation-prompt/examples/rules.zh.md'],
++    ['scripts/i18n/fixtures/translation-prompt/examples/product.md', 'scripts/i18n/fixtures/translation-prompt/examples/product.zh.md'],
++    ['scripts/i18n/fixtures/translation-prompt/examples/rules.md', 'scripts/i18n/fixtures/translation-prompt/examples/rules.zh.md'],
+@@ -34,2 +34,2 @@
+-      'scripts/fixtures/translation-prompt/examples/agent-note.md',
+-      'scripts/fixtures/translation-prompt/examples/agent-note.zh.md',
++      'scripts/i18n/fixtures/translation-prompt/examples/agent-note.md',
++      'scripts/i18n/fixtures/translation-prompt/examples/agent-note.zh.md',
+@@ -42,2 +42,2 @@
+-  const sourceDocument = read('scripts/fixtures/translation-prompt/snapshot-note.md')
+-  const recordedResponse = read('scripts/fixtures/translation-prompt/response.txt')
++  const sourceDocument = read('scripts/i18n/fixtures/translation-prompt/snapshot-note.md')
++  const recordedResponse = read('scripts/i18n/fixtures/translation-prompt/response.txt')

@@ -1,0 +1,12 @@
+--- migration/upstream/scripts/verify-archived-agent-notes.ts.txt
++++ b/packages/legacy/scripts/notes/verify-archived-agent-notes.ts
+@@ -19 +19 @@
+-  console.error('verify-archived-agent-notes: usage: tsx scripts/verify-archived-agent-notes.ts [--write]')
++  console.error('verify-archived-agent-notes: usage: bv-legacy verify-archived-agent-notes [--write]')
+@@ -56,3 +55,0 @@
+-for (const kind of AGENT_NOTE_CLASSES) {
+-  if (!kinds.has(kind)) errors.push(`archived/${kind}/: required kind directory is missing`)
+-}
+@@ -86 +83 @@
+-// CI supplies its trusted pre-change commit; local writes compare with committed HEAD.
++// CI supplies its trusted pre-change commit; an empty value must not fall back to HEAD.

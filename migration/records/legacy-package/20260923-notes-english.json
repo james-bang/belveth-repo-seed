@@ -1,0 +1,610 @@
+{
+  "complete": true,
+  "bilingual": false,
+  "baselineRevision": "9b4e52d1ec7ee3bde136b2dbf85cf3e501910313",
+  "toolHash": "aa9f0b9cc08e1bab1030f7c0156414f7ef3c98e73f3ae782ef01750c15a54412",
+  "node": "v24.15.0",
+  "workspace": "/tmp/repo-seed-run-2c59d290e0",
+  "results": [
+    {
+      "name": "install packed legacy",
+      "command": "pnpm install --offline",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "Progress: resolved 0, reused 0, downloaded 1, added 0\nPackages: +61\n+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 61, reused 60, downloaded 1, added 61, done\n\ndevDependencies:\n+ @belveth/legacy 0.1.0\n\nDone in 479ms using pnpm v11.7.0\n"
+    },
+    {
+      "name": "initialize own Git database",
+      "command": "git init --quiet --initial-branch=main",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "set author",
+      "command": "git config user.name Notes acceptance",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "set email",
+      "command": "git config user.email notes@example.invalid",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "stage seed snapshot",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit seed snapshot",
+      "command": "git commit --quiet -m seed snapshot",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify seed snapshot",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "9b4e52d1ec7ee3bde136b2dbf85cf3e501910313\n"
+    },
+    {
+      "name": "clone committed seed without empty directories",
+      "command": "git clone --quiet --no-local /tmp/repo-seed-run-2c59d290e0/origin /tmp/repo-seed-run-2c59d290e0/clone",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/origin",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "install locked package in fresh clone",
+      "command": "pnpm install --offline --frozen-lockfile",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "✓ Lockfile passes supply-chain policies (verified 299ms ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +61\n+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 61, reused 61, downloaded 0, added 61, done\n\ndevDependencies:\n+ @belveth/legacy 0.1.0\n\nDone in 384ms using pnpm v11.7.0\n"
+    },
+    {
+      "name": "set clone author",
+      "command": "git config user.name Notes acceptance",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "set clone email",
+      "command": "git config user.email notes@example.invalid",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "fresh clone aggregate",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 29 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 29 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 0 cross-product skill policy pair(s) aligned.\nverify-agent-note-classification: 0 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 0 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-agent-note-classification\n$ bv-legacy verify-agent-note-format\n$ bv-legacy verify-archived-agent-notes\n"
+    },
+    {
+      "name": "empty archive append is valid",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-archived-agent-notes: sealed 0 new artifact(s); existing seals unchanged.\n$ bv-legacy verify-archived-agent-notes --write\n"
+    },
+    {
+      "name": "stage before archive adoption",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit before archive adoption",
+      "command": "git commit --quiet -m before archive adoption",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify before archive adoption",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "6c37397044f5fc84998855e592a698c13e0a65d8\n"
+    },
+    {
+      "name": "valid baseline without manifest",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\n$ bv-legacy verify-archived-agent-notes\n"
+    },
+    {
+      "name": "stage adopt empty archive",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit adopt empty archive",
+      "command": "git commit --quiet -m adopt empty archive",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify adopt empty archive",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "d9cb4c171b3e330da26edacc3e6fa1e9b8bd7918\n"
+    },
+    {
+      "name": "invalid baseline rejected \"\"",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes\nverify-archived-agent-notes: archive rules violated:\n  archived/manifest.json: cannot read baseline \"\": fatal: Not a valid object name ^{commit}\n"
+    },
+    {
+      "name": "invalid baseline rejected \"0000000000000000000000000000000000000000\"",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes\nverify-archived-agent-notes: archive rules violated:\n  archived/manifest.json: cannot read baseline \"0000000000000000000000000000000000000000\": fatal: Not a valid object name 0000000000000000000000000000000000000000^{commit}\n"
+    },
+    {
+      "name": "invalid baseline rejected \"missing-baseline\"",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes\nverify-archived-agent-notes: archive rules violated:\n  archived/manifest.json: cannot read baseline \"missing-baseline\": fatal: Not a valid object name missing-baseline^{commit}\n"
+    },
+    {
+      "name": "proposal aggregate",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 30 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 30 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 0 cross-product skill policy pair(s) aligned.\nverify-agent-note-classification: 1 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 1 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-agent-note-classification\n$ bv-legacy verify-agent-note-format\n$ bv-legacy verify-archived-agent-notes\n"
+    },
+    {
+      "name": "English-only proposal maintenance accepted",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 30 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 30 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 0 cross-product skill policy pair(s) aligned.\nverify-agent-note-classification: 1 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 1 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-agent-note-classification\n$ bv-legacy verify-agent-note-format\n$ bv-legacy verify-archived-agent-notes\n"
+    },
+    {
+      "name": "status folder mismatch rejected",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-agent-note-format\nverify-agent-note-format: violations found:\n  format: proposed/process/2026-09-15-fixture.md — line 3 must match the proposed status grammar (/^Status: proposed$/)\n"
+    },
+    {
+      "name": "missing alternatives rejected",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-agent-note-format\nverify-agent-note-format: violations found:\n  format: proposed/process/2026-09-15-fixture.md — missing `## Alternatives considered` — see .agents/notes/README.md § The file format\n"
+    },
+    {
+      "name": "old date with complete format accepted",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-agent-note-format: 1 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\n$ bv-legacy verify-agent-note-format\n"
+    },
+    {
+      "name": "old date does not waive alternatives",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-agent-note-format\nverify-agent-note-format: violations found:\n  format: proposed/process/2020-01-01-fixture.md — missing `## Alternatives considered` — see .agents/notes/README.md § The file format\n"
+    },
+    {
+      "name": "historical marker text does not change valid format",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-agent-note-format: 1 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\n$ bv-legacy verify-agent-note-format\n"
+    },
+    {
+      "name": "project RFC directories coexist with Notes",
+      "command": "pnpm run verify-agent-note-classification",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-agent-note-classification: 1 Agent Note(s) checked, structure consistent.\n$ bv-legacy verify-agent-note-classification\n"
+    },
+    {
+      "name": "unknown active class rejected",
+      "command": "pnpm run verify-agent-note-classification",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-agent-note-classification\nverify-agent-note-classification: violations found:\n  structure: proposed/unknown/2026-09-15-bad.md — unknown class folder \"unknown\" (allowed: feature, bug-fix, simplification, architecture, process, testing)\n"
+    },
+    {
+      "name": "active note links scanned",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ bv-legacy verify-md-links\nverify-md-links: broken relative cross-links found:\n  .agents/notes/proposed/process/2026-09-15-fixture.md:25  missing.md  (target does not exist)\n"
+    },
+    {
+      "name": "active note paragraphs scanned",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "verify-md-links: 30 file(s) checked, all relative cross-links and fragments resolve.\n[ELIFECYCLE] Command failed with exit code 1.\n[ELIFECYCLE] Command failed with exit code 1.\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\nverify-md-wrap: hard-wrapped prose paragraphs found (write one physical line per paragraph):\n  .agents/notes/proposed/process/2026-09-15-fixture.md:25  Hard wrapped\n"
+    },
+    {
+      "name": "proposal cannot be archived",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes --write\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.md: line 3 must be `Status: implemented`\n  process/2026-09-15-fixture.md: line 4 must be `Archived: YYYY-MM-DD` with a valid date\n  process/2026-09-15-fixture.md: line 5 must be blank\n"
+    },
+    {
+      "name": "rejected proposal valid",
+      "command": "pnpm run verify-agent-note-format",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-agent-note-format: 2 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\n$ bv-legacy verify-agent-note-format\n"
+    },
+    {
+      "name": "obsolete rejected English note removed",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 30 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 30 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 0 cross-product skill policy pair(s) aligned.\nverify-agent-note-classification: 1 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 1 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 1 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-agent-note-classification\n$ bv-legacy verify-agent-note-format\n$ bv-legacy verify-archived-agent-notes\n"
+    },
+    {
+      "name": "implemented aggregate",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 30 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 30 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 0 cross-product skill policy pair(s) aligned.\nverify-agent-note-classification: 1 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 1 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 0 frozen artifact(s) checked across 1 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-agent-note-classification\n$ bv-legacy verify-agent-note-format\n$ bv-legacy verify-archived-agent-notes\n"
+    },
+    {
+      "name": "stage implemented fixture",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit implemented fixture",
+      "command": "git commit --quiet -m implemented fixture",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify implemented fixture",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "f428bd04173d806d57fa55ad8a793d4463663d6a\n"
+    },
+    {
+      "name": "unsealed archive rejected",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.md: archived artifact is not sealed in manifest.json\n"
+    },
+    {
+      "name": "seal English-only lifecycle archive",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-archived-agent-notes: sealed 1 new artifact(s); existing seals unchanged.\n$ bv-legacy verify-archived-agent-notes --write\n"
+    },
+    {
+      "name": "frozen outgoing links and wrap skipped",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 29 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 29 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 0 cross-product skill policy pair(s) aligned.\nverify-agent-note-classification: 0 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 0 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 1 frozen artifact(s) checked across 1 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-agent-note-classification\n$ bv-legacy verify-agent-note-format\n$ bv-legacy verify-archived-agent-notes\n"
+    },
+    {
+      "name": "stage sealed fixture",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit sealed fixture",
+      "command": "git commit --quiet -m sealed fixture",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify sealed fixture",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "514b935a7faedefd9044fe041f8a777f358af40d\n"
+    },
+    {
+      "name": "active link into archive resolves",
+      "command": "pnpm run verify-md-links",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 29 file(s) checked, all relative cross-links and fragments resolve.\n$ bv-legacy verify-md-links\n"
+    },
+    {
+      "name": "invalid inbound archive anchor rejected",
+      "command": "pnpm run verify-md-links",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-md-links\nverify-md-links: broken relative cross-links found:\n  scripts/notes/README.md:55  ../../.agents/notes/archived/process/2026-09-15-fixture.md#missing-anchor  (no such anchor in target)\n"
+    },
+    {
+      "name": "frozen body edit rejected",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.md: sealed content hash changed\n"
+    },
+    {
+      "name": "write cannot repair changed seal",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes --write\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.md: sealed content hash changed\n"
+    },
+    {
+      "name": "frozen deletion rejected",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.md: sealed artifact is missing\n"
+    },
+    {
+      "name": "frozen move rejected",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.md: sealed artifact is missing\n  testing/2026-09-15-fixture.md: archived artifact is not sealed in manifest.json\n"
+    },
+    {
+      "name": "nonempty unknown archive class rejected",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes\nverify-archived-agent-notes: archive rules violated:\n  archived/unknown/: unknown Agent Note kind\n"
+    },
+    {
+      "name": "append English-only archive",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-archived-agent-notes: sealed 1 new artifact(s); existing seals unchanged.\n$ bv-legacy verify-archived-agent-notes --write\n"
+    },
+    {
+      "name": "English-only archives aggregate",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 29 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 29 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 0 cross-product skill policy pair(s) aligned.\nverify-agent-note-classification: 0 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 0 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 2 frozen artifact(s) checked across 2 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-agent-note-classification\n$ bv-legacy verify-agent-note-format\n$ bv-legacy verify-archived-agent-notes\n"
+    },
+    {
+      "name": "partial archive rejected .md,.zh.md",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes --write\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-incomplete: incomplete archived triplet; missing process/2026-09-15-incomplete.i18n.yaml\n"
+    },
+    {
+      "name": "partial archive rejected .md,.i18n.yaml",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes --write\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-incomplete: incomplete archived triplet; missing process/2026-09-15-incomplete.zh.md\n"
+    },
+    {
+      "name": "partial archive rejected .zh.md,.i18n.yaml",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes --write\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-incomplete: incomplete archived triplet; missing process/2026-09-15-incomplete.md\n"
+    },
+    {
+      "name": "partial archive rejected .zh.md",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes --write\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-incomplete: incomplete archived triplet; missing process/2026-09-15-incomplete.md, process/2026-09-15-incomplete.i18n.yaml\n"
+    },
+    {
+      "name": "partial archive rejected .i18n.yaml",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes --write\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-incomplete: incomplete archived triplet; missing process/2026-09-15-incomplete.md, process/2026-09-15-incomplete.zh.md\n"
+    },
+    {
+      "name": "append another archive",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-archived-agent-notes: sealed 1 new artifact(s); existing seals unchanged.\n$ bv-legacy verify-archived-agent-notes --write\n"
+    },
+    {
+      "name": "read sealed manifest",
+      "command": "git show 514b935a7faedefd9044fe041f8a777f358af40d:.agents/notes/archived/manifest.json",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "{\n  \"version\": 1,\n  \"files\": {\n    \"process/2026-09-15-fixture.md\": \"sha256:2490e63b92a91e85c401b50a06adb408be11039f356bdc579190db17d078d93c\"\n  }\n}\n"
+    },
+    {
+      "name": "valid second seal",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-archived-agent-notes: 3 frozen artifact(s) checked across 2 kind(s).\n$ bv-legacy verify-archived-agent-notes\n"
+    },
+    {
+      "name": "body plus manifest forgery rejected locally",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.md: sealed manifest hash changed\n"
+    },
+    {
+      "name": "write rejects forged manifest",
+      "command": "pnpm run verify-archived-agent-notes --write",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes --write\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.md: sealed manifest hash changed\n"
+    },
+    {
+      "name": "stage forged fixture for CI simulation",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit forged fixture for CI simulation",
+      "command": "git commit --quiet -m forged fixture for CI simulation",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify forged fixture for CI simulation",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "fb432b9bdf021155885b5523db34f6136af27af3\n"
+    },
+    {
+      "name": "PR base catches committed forgery",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.md: sealed manifest hash changed\n"
+    },
+    {
+      "name": "stage second push commit",
+      "command": "git add .",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "commit second push commit",
+      "command": "git commit --quiet -m second push commit",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": ""
+    },
+    {
+      "name": "identify second push commit",
+      "command": "git rev-parse HEAD",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "7ade3d1a3176bb196beb9e6391fb5e73c1822a93\n"
+    },
+    {
+      "name": "push-before catches multi-commit forgery",
+      "command": "pnpm run verify-archived-agent-notes",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "[ELIFECYCLE] Command failed with exit code 1.\n$ bv-legacy verify-archived-agent-notes\nverify-archived-agent-notes: archive rules violated:\n  process/2026-09-15-fixture.md: sealed manifest hash changed\n"
+    },
+    {
+      "name": "restored aggregate against trusted baseline",
+      "command": "pnpm run test:docs",
+      "cwd": "/tmp/repo-seed-run-2c59d290e0/clone",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "verify-md-links: 29 file(s) checked, all relative cross-links and fragments resolve.\nverify-md-wrap: 29 file(s) checked, no hard-wrapped prose paragraphs.\nverify-doc-budgets: 2 budgeted docs within ceiling.\nverify-skill-invocation-metadata: 0 cross-product skill policy pair(s) aligned.\nverify-agent-note-classification: 0 Agent Note(s) checked, structure consistent.\nverify-agent-note-format: 0 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.\nverify-archived-agent-notes: 3 frozen artifact(s) checked across 2 kind(s).\n$ pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes\n$ bv-legacy verify-md-links\n$ bv-legacy verify-md-wrap\n$ bv-legacy verify-doc-budgets\n$ bv-legacy verify-skill-invocation-metadata\n$ bv-legacy verify-agent-note-classification\n$ bv-legacy verify-agent-note-format\n$ bv-legacy verify-archived-agent-notes\n"
+    }
+  ]
+}

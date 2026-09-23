@@ -1,9 +1,0 @@
---- /dev/null
-+++ docs/reference/reference-template.i18n.yaml
-@@ -0,0 +1,6 @@
-+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
-+# side as of the last confirmed-consistent state. Both languages carry equal authority;
-+# after editing either side, bring the other along and re-record with:
-+#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/reference/reference-template.md
-+reference-template.md: f2f7433620270aa3e4ebb2359b7eae244e9ff533
-+reference-template.zh.md: 06321b8df359fbf96ef6ab2e434c14d9a40beece

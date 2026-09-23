@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/packages/legacy/docs/testing/testing.i18n.yaml
+@@ -0,0 +1,6 @@
++# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
++# side as of the last confirmed-consistent state. Both languages carry equal authority;
++# after editing either side, bring the other along and re-record with:
++#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write docs/testing/testing.md
++testing.md: 51e2fb111b97335995496d51da684562ee29bd36
++testing.zh.md: fffea979f0f3ccffb3d9c029016b7e8d453ddce0

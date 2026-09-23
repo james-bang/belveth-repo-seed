@@ -1,0 +1,9 @@
+--- /dev/null
++++ b/packages/legacy/.agents/notes/README.i18n.yaml
+@@ -0,0 +1,6 @@
++# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
++# side as of the last confirmed-consistent state. Both languages carry equal authority;
++# after editing either side, bring the other along and re-record with:
++#   bv-legacy verify-translation-pairing --write packages/legacy/.agents/notes/README.md
++README.md: 8f3b4047f78b06afd08cea95c2823cd455ba4d93
++README.zh.md: 25932e6037a45315c5c410db84656f7becf525de

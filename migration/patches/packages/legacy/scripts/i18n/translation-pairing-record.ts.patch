@@ -1,0 +1,5 @@
+--- migration/upstream/scripts/translation-pairing-record.ts.txt
++++ b/packages/legacy/scripts/i18n/translation-pairing-record.ts
+@@ -94 +94 @@
+-    `#   pnpm run verify-translation-pairing --write ${paths.source}`,
++    `#   bv-legacy verify-translation-pairing --write ${paths.source}`,

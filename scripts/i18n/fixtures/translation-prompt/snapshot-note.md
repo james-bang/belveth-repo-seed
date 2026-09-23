@@ -1,7 +1,1 @@
----
-layout: doc
----
-
-# Snapshot note
-
-The agent performs one step.
+../../../../packages/legacy/materials/scripts/i18n/fixtures/translation-prompt/snapshot-note.md

@@ -4,31 +4,33 @@
   "type": "module",
   "description": "A foundation for AI agent collaboration, with shared practices and lasting project knowledge.",
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "node": ">=24"
   },
   "packageManager": "pnpm@11.7.0",
   "scripts": {
-    "verify-md-links": "tsx scripts/markdown/verify-md-links.ts",
-    "verify-md-wrap": "tsx scripts/markdown/verify-md-wrap.ts",
-    "verify-doc-budgets": "tsx scripts/markdown/verify-doc-budgets.ts",
-    "verify-skill-invocation-metadata": "tsx scripts/skills/verify-skill-invocation-metadata.ts",
-    "verify-translation-pairing": "tsx scripts/i18n/verify-translation-pairing.ts",
-    "gen-translation-brief": "tsx scripts/i18n/gen-translation-brief.ts",
+    "verify-md-links": "bv-legacy verify-md-links",
+    "verify-md-wrap": "bv-legacy verify-md-wrap",
+    "verify-doc-budgets": "bv-legacy verify-doc-budgets",
+    "verify-skill-invocation-metadata": "bv-legacy verify-skill-invocation-metadata",
+    "verify-translation-pairing": "bv-legacy verify-translation-pairing",
+    "gen-translation-brief": "bv-legacy gen-translation-brief",
     "verify-migration": "tsx migration/scripts/verify-migration.ts",
     "test:docs": "pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt",
-    "lint": "tsc --noEmit && pnpm --filter @belveth/cli lint",
-    "test:tools": "vitest run && pnpm --filter @belveth/cli build && pnpm --filter @belveth/cli test",
+    "lint": "tsc --noEmit && pnpm --filter @belveth/legacy lint && pnpm --filter @belveth/cli lint",
+    "test:tools": "pnpm --filter @belveth/legacy test && pnpm --filter @belveth/cli build && pnpm --filter @belveth/cli test",
     "test:acceptance": "tsx migration/scripts/acceptance.ts",
-    "verify-agent-note-classification": "tsx scripts/notes/verify-agent-note-classification.ts",
-    "verify-agent-note-format": "tsx scripts/notes/verify-agent-note-format.ts",
-    "verify-archived-agent-notes": "tsx scripts/notes/verify-archived-agent-notes.ts",
-    "test:acceptance:notes": "tsx scripts/notes/acceptance.ts",
-    "resolve-translation-pairing-conflicts": "tsx scripts/i18n/merge-translation-pairing.ts --resolve",
-    "verify-translation-prompt": "tsx scripts/i18n/verify-translation-prompt.ts",
-    "test:acceptance:adoption": "tsx tests/adoption/acceptance.ts",
-    "test:all": "pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption",
-    "verify-capabilities": "tsx scripts/module-checks/verify-capabilities.ts",
-    "build:cli": "pnpm --filter @belveth/cli build"
+    "verify-agent-note-classification": "bv-legacy verify-agent-note-classification",
+    "verify-agent-note-format": "bv-legacy verify-agent-note-format",
+    "verify-archived-agent-notes": "bv-legacy verify-archived-agent-notes",
+    "test:acceptance:notes": "tsx packages/legacy/tests/adoption/notes-acceptance.ts",
+    "resolve-translation-pairing-conflicts": "bv-legacy merge-translation-pairing --resolve",
+    "verify-translation-prompt": "bv-legacy verify-translation-prompt",
+    "test:acceptance:adoption": "pnpm --filter @belveth/legacy test:acceptance",
+    "test:all": "pnpm run build:legacy && pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption && pnpm run test:acceptance:package",
+    "verify-capabilities": "tsx packages/legacy/scripts/module-checks/verify-capabilities.ts",
+    "build:cli": "pnpm --filter @belveth/cli build",
+    "build:legacy": "pnpm --filter @belveth/legacy build",
+    "test:acceptance:package": "tsx packages/legacy/tests/package-acceptance.ts"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
@@ -40,6 +42,7 @@
     "micromark-extension-gfm": "^3.0.0",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.8",
+    "@belveth/legacy": "workspace:*"
   }
 }

@@ -1,0 +1,7 @@
+--- migration/upstream/scripts/merge-translation-pairing.ts.txt
++++ b/packages/legacy/scripts/i18n/merge-translation-pairing.ts
+@@ -49,2 +49,2 @@
+-    + '`pnpm run verify-translation-pairing --write <pair>`; rerun '
+-    + '`pnpm run resolve-translation-pairing-conflicts` for other safe records',
++    + '`bv-legacy verify-translation-pairing --write <pair>`; rerun '
++    + '`bv-legacy merge-translation-pairing --resolve` for other safe records',

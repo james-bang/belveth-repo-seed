@@ -1,0 +1,16 @@
+--- /dev/null
++++ b/packages/legacy/commands.json
+@@ -0,0 +1,13 @@
++{
++  "verify-md-links": "scripts/markdown/verify-md-links.ts",
++  "verify-md-wrap": "scripts/markdown/verify-md-wrap.ts",
++  "verify-doc-budgets": "scripts/markdown/verify-doc-budgets.ts",
++  "verify-skill-invocation-metadata": "scripts/skills/verify-skill-invocation-metadata.ts",
++  "verify-translation-pairing": "scripts/i18n/verify-translation-pairing.ts",
++  "gen-translation-brief": "scripts/i18n/gen-translation-brief.ts",
++  "verify-agent-note-classification": "scripts/notes/verify-agent-note-classification.ts",
++  "verify-agent-note-format": "scripts/notes/verify-agent-note-format.ts",
++  "verify-archived-agent-notes": "scripts/notes/verify-archived-agent-notes.ts",
++  "merge-translation-pairing": "scripts/i18n/merge-translation-pairing.ts",
++  "verify-translation-prompt": "scripts/i18n/verify-translation-prompt.ts"
++}

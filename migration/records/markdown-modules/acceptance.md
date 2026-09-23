@@ -9,13 +9,13 @@
 
 | 原材料 | 当前归属 | 保留要求 |
 |---|---|---|
-| docs/architecture 三件套 | [Reference 架构模板](../../../docs/reference/architecture.md) | 项目边界、真实输入到结果、失败及所有权转移、扩展约束、维护时机 |
-| docs/subsystems 全目录 | [Reference](../../../docs/reference/README.md) | 局部接口、失败与部分副作用、资源所有权、时序、取消、并发、持久性、生成内容、新增接口审查 |
-| Guide 查阅模板与查阅规则 | [Reference SCHEMA](../../../docs/reference/SCHEMA.md)与[行为模板](../../../docs/reference/reference-template.md) | 范围、选择语义、配置优先级、非法输入、支持范围与示例限制 |
-| Guide 任务规则与教程模板 | [Guide](../../../docs/guide/README.md) | 受众、起点、操作、观察、失败恢复、实际运行与维护 |
-| docs/cookbook 全目录 | Guide 内[配方要求](../../../docs/guide/recipe-rules.md)、[模板](../../../docs/guide/recipe-template.md)与[配方导航](../../../docs/guide/README.md) | 适用与不适用条件、备份、不可逆操作、分支、最终验证、重试、清理、恢复和持久数据保护 |
-| docs/development 三件套 | [Guide 开发模板](../../../docs/guide/development.md) | 平台与运行环境、安装配置、工作目录、就绪信号、失败、真实命令、变更验证、CI 与恢复；具体政策由已有测试归属维护，真实理由由已有决定归属维护 |
-| docs/testing 三件套 | [Testing](../../../docs/testing/README.md) | 业务与文档证据区分、回归、隔离、诊断、覆盖与未验证限制；新增 SCHEMA 明确层级、真实实现与 mock 的项目政策归属 |
+| docs/architecture 三件套 | [Reference 架构模板](../../../packages/legacy/docs/reference/architecture.md) | 项目边界、真实输入到结果、失败及所有权转移、扩展约束、维护时机 |
+| docs/subsystems 全目录 | [Reference](../../../packages/legacy/docs/reference/README.md) | 局部接口、失败与部分副作用、资源所有权、时序、取消、并发、持久性、生成内容、新增接口审查 |
+| Guide 查阅模板与查阅规则 | [Reference SCHEMA](../../../packages/legacy/docs/reference/SCHEMA.md)与[行为模板](../../../packages/legacy/docs/reference/reference-template.md) | 范围、选择语义、配置优先级、非法输入、支持范围与示例限制 |
+| Guide 任务规则与教程模板 | [Guide](../../../packages/legacy/docs/guide/README.md) | 受众、起点、操作、观察、失败恢复、实际运行与维护 |
+| docs/cookbook 全目录 | Guide 内[配方要求](../../../packages/legacy/docs/guide/recipe-rules.md)、[模板](../../../packages/legacy/docs/guide/recipe-template.md)与[配方导航](../../../packages/legacy/docs/guide/README.md) | 适用与不适用条件、备份、不可逆操作、分支、最终验证、重试、清理、恢复和持久数据保护 |
+| docs/development 三件套 | [Guide 开发模板](../../../packages/legacy/docs/guide/development.md) | 平台与运行环境、安装配置、工作目录、就绪信号、失败、真实命令、变更验证、CI 与恢复；具体政策由已有测试归属维护，真实理由由已有决定归属维护 |
+| docs/testing 三件套 | [Testing](../../../packages/legacy/docs/testing/README.md) | 业务与文档证据区分、回归、隔离、诊断、覆盖与未验证限制；新增 SCHEMA 明确层级、真实实现与 mock 的项目政策归属 |
 | development-methods、翻译与归档 skills | 公共基础 `.agents/skills/` | 全部文件保留；专用流程适用条件和翻译显式调用限制保留 |
 | Notes、Postmortem、i18n | 各自原目录与入口 | Notes 显式依赖 i18n；生命周期、配对、冻结保护及独立事件证据职责保留 |
 

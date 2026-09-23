@@ -5,7 +5,7 @@
 +import { createHash } from 'node:crypto'
 +import { existsSync, readFileSync } from 'node:fs'
 +import { resolve } from 'node:path'
-+import { uniqueRepoFiles } from '../../scripts/repository/repo-files.ts'
++import { uniqueRepoFiles } from '../../packages/legacy/scripts/repository/repo-files.ts'
 +
 +interface MigrationFile {
 +  target: string
@@ -38,7 +38,7 @@
 +    if (!file.change) violations.push(`${file.target}: missing change record`)
 +  }
 +  for (const reference of manifest.references) check(reference.path, reference.hash)
-+  for (const file of uniqueRepoFiles(root, ['migration/scripts/**/*.ts', 'migration/scripts/**/*.py', 'tests/adoption/**/*.ts', 'tests/adoption/**/*.py', 'scripts/**/*.ts', 'scripts/**/*.py', 'scripts/**/*.sh', '.agents/skills/**/*.md', '.agents/skills/*/agents/*.yaml', 'docs/i18n/*.md', 'docs/i18n/*.yaml', '.agents/notes/AGENTS.md', '.agents/notes/README*', '.agents/notes/*/AGENTS.md'])) {
++  for (const file of uniqueRepoFiles(root, ['migration/scripts/**/*.ts', 'migration/scripts/**/*.py', 'packages/legacy/tests/adoption/**/*.ts', 'packages/legacy/tests/adoption/**/*.py', 'packages/legacy/scripts/**/*.ts', 'packages/legacy/scripts/**/*.py', 'packages/legacy/scripts/**/*.sh', 'packages/legacy/.agents/skills/**/*.md', 'packages/legacy/.agents/skills/*/agents/*.yaml', 'packages/legacy/docs/i18n/*.md', 'packages/legacy/docs/i18n/*.yaml', 'packages/legacy/.agents/notes/AGENTS.md', 'packages/legacy/.agents/notes/README*', 'packages/legacy/.agents/notes/*/AGENTS.md'])) {
 +    const relative = file.abs.slice(resolve(root).length + 1)
 +    if (!recorded.has(relative)) violations.push(`${relative}: migration-owned file is absent from the ledger`)
 +  }

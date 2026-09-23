@@ -1,6 +1,7 @@
---- migration/upstream/scripts/translation-pairing.manifest.json.txt
-+++ scripts/i18n/translation-pairing.manifest.json
-@@ -1,0 +2,21 @@
+--- /dev/null
++++ b/scripts/i18n/translation-pairing.manifest.json
+@@ -0,0 +1,47 @@
++{
 +  "include": [
 +    "**/[Rr][Ee][Aa][Dd][Mm][Ee].md",
 +    "[Bb][Rr][Aa][Nn][Dd]_[Gg][Uu][Ii][Dd][Ee][Ll][Ii][Nn][Ee][Ss].md",
@@ -8,7 +9,10 @@
 +    "[Ss][Aa][Ff][Ee][Tt][Yy].md",
 +    ".agents/notes/**/*.md",
 +    "scripts/i18n/merge-setup.md",
-+    "docs/**/*.md"
++    "docs/**/*.md",
++    "packages/legacy/docs/**/*.md",
++    "packages/legacy/.agents/notes/**/*.md",
++    "packages/legacy/scripts/i18n/merge-setup.md"
 +  ],
 +  "ignore": [
 +    ".agents/notes/archived/**",
@@ -20,20 +24,27 @@
 +    "**/__pycache__/**",
 +    "**/.pytest_cache/**",
 +    "**/.artifacts/**",
-+    "**/vendor/**"
++    "**/vendor/**",
++    "packages/legacy/materials/**",
++    "packages/legacy/.agents/notes/archived/**",
++    "docs/**",
++    "scripts/**"
 +  ],
-@@ -3,4 +23,0 @@
--    ".agents/notes/AGENTS.md",
--    ".agents/notes/implemented/AGENTS.md",
--    ".agents/notes/implemented/CLAUDE.md",
--    ".github/review-ownership/README.md",
-@@ -8 +24,0 @@
--    "docs/cordis-api/inherited.md",
-@@ -11 +27,6 @@
--    "docs/i18n/translation-prompt.md"
++  "excluded": [
++    "docs/AGENTS.md",
++    "docs/i18n/style-samples.md",
++    "docs/i18n/terminology.md",
 +    "docs/i18n/translation-prompt.md",
-+    "migration/designs/completed/2026_09_11-01-belveth-repo-seed-设计与移植打磨指南.md",
-+    "migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md",
-+    "migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md",
++    "migration/designs/completed/2026_09_11-01-belveth-repo-seed-\u8bbe\u8ba1\u4e0e\u79fb\u690d\u6253\u78e8\u6307\u5357.md",
++    "migration/designs/completed/2026_09_15-01-\u7b2c\u4e00\u6279\u8fc1\u79fb\u5185\u5bb9\u4e0e\u9a8c\u6536\u8bbe\u8ba1.md",
++    "migration/designs/completed/2026_09_15-02-\u7b2c\u4e8c\u6279Notes\u8fc1\u79fb\u5185\u5bb9\u4e0e\u9a8c\u6536\u8bbe\u8ba1.md",
 +    ".agents/notes/AGENTS.md",
-+    ".agents/notes/implemented/AGENTS.md"
++    ".agents/notes/implemented/AGENTS.md",
++    "packages/legacy/docs/AGENTS.md",
++    "packages/legacy/docs/i18n/style-samples.md",
++    "packages/legacy/docs/i18n/terminology.md",
++    "packages/legacy/docs/i18n/translation-prompt.md",
++    "packages/legacy/.agents/notes/AGENTS.md",
++    "packages/legacy/.agents/notes/implemented/AGENTS.md"
++  ]
++}

@@ -1,0 +1,124 @@
+--- migration/upstream/.agents/skills/dsh-doc/templates/package-bundle.md.txt
++++ b/packages/legacy/.agents/skills/dsh-doc/templates/package-bundle.md
+@@ -1 +1 @@
+-# Template: package-bundle
++# Template: Configuration collection
+@@ -3 +3 @@
+-Use this template for a package whose manifest declares `dsh.bundle.patch` — an installable profile layer: `packages/bundle/*`, `dsh-subagent-codex`, `dsh-subagent-claude-code`. The `bundle/base` README pair is the worked example.
++Use only when the target project has a real installable collection or configuration layer. Verify its declaration and activation path; do not assume any particular package manager or framework.
+@@ -5 +5 @@
+-A bundle README leads with the profile-install path and the layer semantics; the implementation fold explains the patch document. It never presents the package as a library to import or as a single plugin to mount.
++This is an optional writing skeleton, not a machine-checked package kind. Use the target format’s metadata if required; a description should say what the page covers and when to read it. Replace placeholders with verified project facts and retain only applicable sections. Follow the [consumer review](../references/review.md#package-readme-review).
+@@ -7 +7 @@
+-## Frontmatter
++## Suggested page
+@@ -9,6 +9 @@
+-```yaml
+----
+-description: "What the bundle layer adds to a dsh --profile surface, for users composing or customizing a profile."
+-kind: "package-bundle"
+----
+-```
++### Title
+@@ -16 +11 @@
+-## Skeleton
++Name the actual subject. Follow the project-selected format for any additional title metadata or navigation.
+@@ -18,2 +13 @@
+-```markdown
+-# @deepseek-ai/dsh-<name>
++### Summary and contents
+@@ -21 +15 @@
+-English | [中文](README.zh.md)
++Write three to five sentences covering reader-visible capability, when to choose it, main cost, and the most important boundary. Add links to the actual sections. Honor the owning format’s size constraints; no product-specific Summary gate is assumed.
+@@ -23 +17 @@
+-## Summary
++## Apply the collection
+@@ -25 +19 @@
+-Three to five sentences and at most 100 `wc -w`-style words: what a profile gains from this layer, which profiles already include it, how a user adds or removes it, and the main boundary. Apply the [Summary voice rules](../SKILL.md#voice-rules).
++Run the actual add, activation, and removal operations in an isolated project configuration. Explain what is already included, how items resolve, which component owns each effect, ordering and overrides, platform conditions, conflicts, and failure when a required declaration is missing. Do not present a configuration collection as a callable library or a single loaded extension.
+@@ -27 +21 @@
+-## Table of Contents
++## Composition
+@@ -29,6 +23 @@
+-- [Use this package](#use-this-package)
+-- [Understand the implementation](#understand-the-implementation)
+-- [Further Exploration](#further-exploration)
+-- [Model Experience](#model-experience)
+-- [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
+-- [Dev Note](#dev-note)
++Explain the collection document, item identity, insertion order, platform selection, and override semantics at concept level. Link source for exact detail instead of copying the full declaration.
+@@ -36,23 +24,0 @@
+------
+-
+-<a id="use-this-package"></a>
+-## Use this package
+-
+-### Install into a profile
+-
+-The verified install path — run it against the current checkout before writing:
+-
+-```text
+-dsh plugin --profile <name> add @deepseek-ai/dsh-<name>
+-dsh plugin --profile <name> remove @deepseek-ai/dsh-<name>
+-```
+-
+-State where in-box bundles resolve from, what the reconcile step activates, and what fails when the patch declaration is missing.
+-
+-### What you get
+-
+-The observable surface this layer adds: tools, providers, or UI rows, and which package owns each row's behavior.
+-
+------
+-
+-<a id="understand-the-implementation"></a>
+@@ -61,2 +27 @@
+-<details>
+-<summary>Implementation internals — click to expand</summary>
++Explain the overall design, ownership, lifecycle, and dataflow needed by maintainers. Keep heavy detail in a fold with its heading visible, and link source for exact implementation. Do not reproduce API catalogs or declaration comments.
+@@ -64 +29 @@
+-The patch document: insert list, row ids, platform gating, override semantics. Source-map table links `cordis.patch.yml` and `src/`. No API catalogs.
++## Limits and consumer-visible effects
+@@ -66 +31 @@
+-</details>
++State current limitations, security and performance constraints, persistent-data consequences, and non-obvious maintainer traps where applicable. Explain text or behavior exposed to users or automated consumers only when the component actually owns it; quote stable owned text and link generated or other-component content. A component with no such effect must not invent one. Durable gaps belong here; ordinary cleanup inventories do not.
+@@ -68,3 +32,0 @@
+------
+-
+-<a id="further-exploration"></a>
+@@ -73 +35 @@
+-Adjacent pages: the group map, the profile contract, the composition graph.
++Link useful adjacent owners, closest prerequisite first. Avoid repeating their rules.
+@@ -75 +37 @@
+------
++## Dev Note
+@@ -77,2 +39 @@
+-<a id="model-experience"></a>
+-## Model Experience
++Keep active hypotheses or rough alternatives explicitly non-authoritative. Promote resolved facts and durable rationale to their owners, then remove resolved chatter. Use `None.` when empty.
+@@ -80 +41 @@
+-The form the verify-package-readme-model-experience gate assigns (bundle carriers are `indirect` or `none`: each inserted row's package owns its model-facing behavior).
++## Verification
+@@ -82,22 +43 @@
+-## Known Limitations and Deferred Work
+-
+-<a id="known-limitations-and-deferred-work"></a>
+-
+-Current constraints: override semantics, platform gates, and conflict rules a user must respect.
+-
+-<a id="dev-note"></a>
+-### Dev Note
+-
+-<details>
+-<summary>Working context for maintainers — click to expand</summary>
+-
+-None.
+-
+-</details>
+-```
+-
+-## Rules
+-
+-- **Only `dsh.bundle.patch` packages use this template.** Verify the declaration in `package.json` before classifying; the `dsh plugin` reconcile activates a layer for exactly these packages.
+-- **Test the install path.** Run `dsh plugin --profile <name> add <this-package>` in a scratch profile and reproduce the documented warning, layer activation, and failure modes before writing them.
+-- Re-run `pnpm run verify-translation-pairing --write packages/<group>/<pkg>/README.md` after editing the pair.
++Execute each claimed operation against the current checkout; record unavailable prerequisites and the verification owner rather than assert an unobserved outcome. Resolve applicable behavior and documentation checks from the project entry, run them, and review the complete text against its factual owners. Templates do not prove the target project’s behavior.

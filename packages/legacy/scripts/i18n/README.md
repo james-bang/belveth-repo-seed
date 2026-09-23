@@ -1,0 +1,65 @@
+---
+description: "Check paired documents, confirm reviewed content, and inspect changes against the last confirmed text."
+---
+
+# Bilingual maintenance tools
+
+English | [中文](README.zh.md)
+
+## Summary
+
+Check paired documents, confirm reviewed content, and inspect changes against the last confirmed text.
+
+## Table of Contents
+
+- [Maintenance flow](#workflow)
+- [Responsibilities and configuration](#internals)
+- [Validation](#validation)
+
+<a id="workflow"></a>
+
+## Maintenance flow
+
+Follow the [pairing rules](../../docs/i18n/README.md) for scope, translation review, and durable Git recovery. From the repository root, replace `<pair>` with an in-scope document path and run the stable tool entry point (or its host-defined alias):
+
+```sh
+bv-legacy verify-translation-pairing <pair>
+```
+
+Either language may lead an edit. Routine agent work compares the changed text directly with the confirmed baseline. When a user requests a brief or invokes the extended workflow, inspect that context using `bv-legacy gen-translation-brief <pair>`; this explicit request fails if the pair is already synchronized, incomplete, or outside scope. Review and update the counterpart before confirming:
+
+```sh
+bv-legacy verify-translation-pairing --write <pair>
+```
+
+Checking does not change the pair. Confirmation writes the pair’s sidecar and stores exact content in the local Git object database with snapshot references. Submit both documents and their record together. A missing historical object is an error; recover it from a repository that owns it. Structural and hash checks do not establish semantic fidelity.
+
+The brief command prints change context rather than translating prose. Explicit requests and discovery report malformed or incomplete recorded pairs as errors. Its optional --apply flag writes the counterpart only for eligible code-fence-only changes; review and confirmation remain separate steps.
+
+<a id="internals"></a>
+
+## Responsibilities and configuration
+
+[verify-translation-pairing.ts](verify-translation-pairing.ts) coordinates checking and confirmation. [translation-pairing.ts](translation-pairing.ts) owns scope and structural comparison, [translation-pairing-record.ts](translation-pairing-record.ts) owns record paths and parsing, and [translation-pairing-git.ts](translation-pairing-git.ts) owns Git content access and snapshots.
+
+[gen-translation-brief.ts](gen-translation-brief.ts) loads confirmed text and renders a brief through [translation-brief.ts](translation-brief.ts). [translation-links.ts](translation-links.ts) checks link locales and normalizes targets for comparison. [translation-pairing.manifest.json](translation-pairing.manifest.json) defines `include` and `ignore` globs plus explicit `excluded` exceptions. Includes match English anchor paths; all three artifacts share that scope. `ignore` skips active maintenance while allowing existing triplets; `excluded` forbids a translation and sidecar. Review scope changes under the pairing contract.
+
+<a id="validation"></a>
+
+## Validation
+
+The colocated [pairing](translation-pairing.spec.ts), [brief](translation-brief.spec.ts), and [link](translation-links.spec.ts) tests run through the package’s development test command. They cover pairing and scope, committed and uncommitted recovery, one-sided drift, missing objects, and mechanical updates. Run the host documentation aggregate as well; its configured corpus must include every document that the host promises to maintain bilingually.
+
+[Fixture cleanup](test-fixture-cleanup.ts) serves this directory’s tests. It removes symlinks or Windows junctions before deleting temporary directories so cleanup does not delete linked external contents. This helper has no standalone command.
+
+<a id="dev-note"></a>
+
+## Pairing merges and prompt tools
+
+Follow [merge setup](merge-setup.md) for explicit Git registration, recovery and undo. [Merge composition](translation-pairing-merge.ts) and its Git tests preserve owner conflicts and reject unverifiable records. Run `bv-legacy merge-translation-pairing --resolve` for a stopped merge; review and confirmation remain required.
+
+[Prompt rendering](translation-prompt.ts) assembles either direction and parses the three response sections; `bv-legacy verify-translation-prompt` checks the contract and recorded examples. It does not call a model. The preserved tests include a runnable request/response snapshot using the supplied terminology.
+
+## Dev Note
+
+None.

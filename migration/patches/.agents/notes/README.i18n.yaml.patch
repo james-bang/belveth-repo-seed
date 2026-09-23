@@ -1,9 +1,9 @@
 --- /dev/null
-+++ .agents/notes/README.i18n.yaml
++++ b/.agents/notes/README.i18n.yaml
 @@ -0,0 +1,6 @@
 +# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
-+#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/README.md
-+README.md: 6b9660ad47d9dbed8ef6bb8423656be0dfdbe3c3
-+README.zh.md: ff11305c917c13858d82bbbac419e54b285c0262
++#   bv-legacy verify-translation-pairing --write packages/legacy/.agents/notes/README.md
++README.md: a84cbce6b5971c089fc5848e75d2b4114bbaa4c1
++README.zh.md: 364fc9b21e249d2e3b0cf1ca0934d5ca93a8d758

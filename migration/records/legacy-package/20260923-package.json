@@ -1,0 +1,112 @@
+{
+  "complete": true,
+  "node": "v24.15.0",
+  "directory": "/tmp/repo-seed-run-49803495f8",
+  "results": [
+    {
+      "label": "npm installs tarball without build scripts",
+      "status": 0,
+      "output": "\nadded 61 packages in 341ms\nnpm warn Unknown env config \"manage-package-manager-versions\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    },
+    {
+      "label": "npm-installed executable entry works",
+      "status": 0,
+      "output": "Usage: bv-legacy [--project <directory>] <command> [arguments]\n\nverify-md-links\nverify-md-wrap\nverify-doc-budgets\nverify-skill-invocation-metadata\nverify-translation-pairing\ngen-translation-brief\nverify-agent-note-classification\nverify-agent-note-format\nverify-archived-agent-notes\nmerge-translation-pairing\nverify-translation-prompt\n"
+    },
+    {
+      "label": "help lists installed commands",
+      "status": 0,
+      "output": "Usage: bv-legacy [--project <directory>] <command> [arguments]\n\nverify-md-links\nverify-md-wrap\nverify-doc-budgets\nverify-skill-invocation-metadata\nverify-translation-pairing\ngen-translation-brief\nverify-agent-note-classification\nverify-agent-note-format\nverify-archived-agent-notes\nmerge-translation-pairing\nverify-translation-prompt\n"
+    },
+    {
+      "label": "unknown command fails",
+      "status": 2,
+      "output": "bv-legacy: unknown command \"missing-command\"; use --help\n"
+    },
+    {
+      "label": "missing project argument fails",
+      "status": 2,
+      "output": "bv-legacy: --project requires a directory\n"
+    },
+    {
+      "label": "missing host configuration fails",
+      "status": 1,
+      "output": "node:fs:441\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\n                   ^\n\nError: ENOENT: no such file or directory, open '/tmp/repo-seed-run-49803495f8/host with spaces/scripts/markdown/markdown-scope.manifest.json'\n    at readFileSync (node:fs:441:20)\n    at markdownFiles (file:///tmp/legacy-install-Nyk4M8/tools/node_modules/@belveth/legacy/dist/commands/verify-md-links.js:155:31)\n    at file:///tmp/legacy-install-Nyk4M8/tools/node_modules/@belveth/legacy/dist/commands/verify-md-links.js:272:17\n    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)\n    at async node:internal/modules/esm/loader:639:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'open',\n  path: '/tmp/repo-seed-run-49803495f8/host with spaces/scripts/markdown/markdown-scope.manifest.json'\n}\n\nNode.js v24.15.0\n"
+    },
+    {
+      "label": "external invocation checks selected host",
+      "status": 0,
+      "output": "verify-md-links: 2 file(s) checked, all relative cross-links and fragments resolve.\n"
+    },
+    {
+      "label": "host broken link is diagnosed",
+      "status": 1,
+      "output": "verify-md-links: broken relative cross-links found:\n  README.md:7  missing.md  (target does not exist)\n"
+    },
+    {
+      "label": "read-only pairing works without Git",
+      "status": 0,
+      "output": "verify-translation-pairing: 1 named pair(s) consistent; run verify-translation-pairing without paths for the corpus-wide check.\n"
+    },
+    {
+      "label": "initialize host Git",
+      "status": 0,
+      "output": "Initialized empty Git repository in /tmp/repo-seed-run-49803495f8/host with spaces/.git/\n"
+    },
+    {
+      "label": "author",
+      "status": 0,
+      "output": ""
+    },
+    {
+      "label": "email",
+      "status": 0,
+      "output": ""
+    },
+    {
+      "label": "explicit write records host pair",
+      "status": 0,
+      "output": "verify-translation-pairing: recorded README.i18n.yaml\nverify-translation-pairing: 1 record(s) written; run the check to validate the pairs.\n"
+    },
+    {
+      "label": "read host pair",
+      "status": 0,
+      "output": "verify-translation-pairing: 1 named pair(s) consistent; run verify-translation-pairing without paths for the corpus-wide check.\n"
+    },
+    {
+      "label": "stage host",
+      "status": 0,
+      "output": ""
+    },
+    {
+      "label": "commit recoverable baseline",
+      "status": 0,
+      "output": "[main (root-commit) 5f21248] host baseline\n 5 files changed, 18 insertions(+)\n create mode 100644 README.i18n.yaml\n create mode 100644 README.md\n create mode 100644 README.zh.md\n create mode 100644 scripts/i18n/translation-pairing.manifest.json\n create mode 100644 scripts/markdown/markdown-scope.manifest.json\n"
+    },
+    {
+      "label": "index input is the host index",
+      "status": 0,
+      "output": "verify-translation-pairing: 1 named staged pair(s) consistent; run verify-translation-pairing without paths for the corpus-wide check.\n"
+    },
+    {
+      "label": "create linked worktree",
+      "status": 0,
+      "output": "HEAD is now at 5f21248 host baseline\nPreparing worktree (new branch 'linked')\n"
+    },
+    {
+      "label": "linked worktree Git lookup",
+      "status": 0,
+      "output": "verify-translation-pairing: 1 named pair(s) consistent; run verify-translation-pairing without paths for the corpus-wide check.\n"
+    },
+    {
+      "label": "Git subdirectory is rejected",
+      "status": 2,
+      "output": "bv-legacy: --project must name the Git worktree root\n"
+    },
+    {
+      "label": "different caller Git does not capture target writes",
+      "status": 0,
+      "output": "verify-translation-pairing: 0 record(s) written; run the check to validate the pairs.\n"
+    }
+  ]
+}

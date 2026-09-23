@@ -1,6 +1,6 @@
 --- /dev/null
-+++ seed/.gitignore
-@@ -0,0 +1,10 @@
++++ b/.gitignore
+@@ -0,0 +1,14 @@
 +# Node.js dependencies
 +node_modules/
 +
@@ -11,3 +11,7 @@
 +__pycache__/
 +*.pyc
 +*.pyo
++
++# Built legacy executable and manual adoption materials
++packages/legacy/dist/
++packages/legacy/materials/

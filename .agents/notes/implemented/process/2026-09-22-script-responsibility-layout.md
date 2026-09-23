@@ -4,6 +4,8 @@ Status: implemented
 
 English | [中文](2026-09-22-script-responsibility-layout.zh.md)
 
+The [legacy package decision](../architecture/2026-09-23-legacy-package.md) partially supersedes source-location and delivery-shape clauses here. Those clauses describe source-copy adoption; package delivery follows that owner. Independent responsibility, provenance and lifecycle rationale remains active.
+
 ## Problem
 
 Grouping real-repository checks with independent host acceptance obscures which programs inspect actual state and which create test scenarios. A shared directory combines Markdown semantics, repository discovery and one consumer's test cleanup without stating ownership. Directory changes can also hide files from delivery or type checks and leave adopted hosts with missing dependencies.

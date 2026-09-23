@@ -1,0 +1,7 @@
+--- /dev/null
++++ b/packages/legacy/.agents/notes/archived/manifest.json
+@@ -0,0 +1,4 @@
++{
++  "version": 1,
++  "files": {}
++}

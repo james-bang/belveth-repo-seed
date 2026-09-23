@@ -4,6 +4,8 @@ Status: implemented
 
 [English](2026-09-22-script-responsibility-layout.md) | 中文
 
+[Legacy 包决定](../architecture/2026-09-23-legacy-package.zh.md)部分替代本记录的源码位置与交付形式条款。这些条款描述源码复制式接入，包交付遵循新归属；独立的职责、追溯与生命周期理由继续有效。
+
 ## 问题
 
 真实仓库检查与独立宿主验收放在一起，无法直观区分检查实际状态的程序和创建测试场景的程序。shared 目录混合 Markdown 语义、仓库发现和单个消费者的测试清理，缺少明确归属。目录调整还可能使文件逃出交付或类型检查，导致宿主接入后缺少依赖。

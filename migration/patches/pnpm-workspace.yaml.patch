@@ -1,6 +1,6 @@
 --- migration/upstream/pnpm-workspace.yaml.txt
-+++ pnpm-workspace.yaml
-@@ -2,32 +2,2 @@
++++ b/pnpm-workspace.yaml
+@@ -2,32 +2,3 @@
 -  - vendor/*
 -  - packages/*/*
 -  # The Landlock launcher is developed with its harness consumers but keeps
@@ -34,8 +34,9 @@
 -# default and only allow scripts we need. esbuild (native binary) and lefthook
 -# (git hooks) genuinely need theirs.
 +  - 'packages/cli'
++  - 'packages/legacy'
 +# Only the native transformer used by tsx/Vitest needs its install script.
-@@ -36,54 +5,0 @@
+@@ -36,54 +6,0 @@
 -  lefthook: true
 -  # Cross-platform boundary for the persistent PTY backend, including ConPTY on Windows.
 -  node-pty: true

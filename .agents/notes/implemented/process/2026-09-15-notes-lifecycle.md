@@ -12,7 +12,7 @@ The seed needs durable decision rationale and a way to retire records without si
 
 ## Decision
 
-Notes keep the original lifecycle, six classes and bilingual triplets. The [project entry](../../../../AGENTS.md) enables the requirement to record non-trivial changes and names the owner for new decisions; [Notes rules](../../README.md#when-to-write-one) define stopping new records while retaining existing maintenance and archive protection. Their dedicated checks run in test:docs. Local archive checks compare with HEAD; CI supplies the pull request base or push-before commit through DSH_ARCHIVE_BASE_REF. Missing or unreadable event baselines fail rather than falling back to the checked commit.
+Notes keep the original lifecycle, six classes and bilingual triplets. The [project entry](../../../../AGENTS.md) enables the requirement to record non-trivial changes and names the owner for new decisions; [Notes rules](../../../../packages/legacy/.agents/notes/README.md#when-to-write-one) define stopping new records while retaining existing maintenance and archive protection. Their dedicated checks run in test:docs. Local archive checks compare with HEAD; CI supplies the pull request base or push-before commit through DSH_ARCHIVE_BASE_REF. Missing or unreadable event baselines fail rather than falling back to the checked commit.
 
 Empty archive classes may be absent because Git does not store empty directories. Present files still undergo full class, triplet, metadata, and seal validation. Source history remains in migration snapshots; active records describe this seed. Complete migration designs remain in migration/designs and link to durable decisions when useful.
 
@@ -28,4 +28,4 @@ The aggregate checks more files. While Notes creation is enabled, meaningful cha
 
 ## Verification
 
-The [Notes acceptance workflow](../../../../scripts/notes/acceptance.ts) exercises an independent clone, state changes, append-only seals, invalid baselines, and committed content-plus-manifest forgery. The [migration report](../../../../migration/records/notes/notes-acceptance.md) records actual results and platform limits. The [accepted design](../../../../migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md) owns the full migration scope.
+The [Notes acceptance workflow](../../../../packages/legacy/tests/adoption/notes-acceptance.ts) exercises an independent clone, state changes, append-only seals, invalid baselines, and committed content-plus-manifest forgery. The [migration report](../../../../migration/records/notes/notes-acceptance.md) records actual results and platform limits. The [accepted design](../../../../migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md) owns the full migration scope.

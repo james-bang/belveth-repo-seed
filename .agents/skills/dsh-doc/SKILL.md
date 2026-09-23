@@ -104,7 +104,7 @@ Load only the reference needed for the task. Each reference links directly from 
 - [Review criteria](references/review.md): newcomer test, evidence checks, package README review, the reference example, and verification commands.
 - [Website publication](references/website-sync.md): conditional source ownership, link behavior, preview validation, and deployment separation.
 
-The README templates in [`templates/`](templates/) are optional starting points for verified component shapes. They do not introduce a metadata classifier or package-specific checks.
+The README templates in [`templates/`](templates) are optional starting points for verified component shapes. They do not introduce a metadata classifier or package-specific checks.
 
 Use [dsh-prose-standard](../dsh-prose-standard/SKILL.md) for sentence-level contract coverage and editorial judgment. The [neutral example](references/review.md#reference-example) illustrates layered explanation; it is not evidence about any target project.
 
