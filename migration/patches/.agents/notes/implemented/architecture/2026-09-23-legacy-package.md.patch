@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/.agents/notes/implemented/architecture/2026-09-23-legacy-package.md
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,45 @@
 +# Agent Note: Independently installable legacy tools
 +
 +Status: implemented
@@ -24,6 +24,8 @@
 +Reusable instructions invoke tools through `bv-legacy`; the project entry binds aggregate checks through `pnpm run`. Configuration and actual Notes belong to the host. Delivered source links point into `node_modules/@belveth/legacy`, while repository implementation records link to `packages/legacy` or `migration`. Pairing examples name the host copy after material generation. Author changes in the package, then build and manually synchronize the root copies; sealed history retains its original text.
 +
 +Host manifests live in `.belveth/legacy/`, with paths still relative to the host root and no fallback to former locations. Installed tool guides and fixtures remain in the package; adopting legacy does not require a host `scripts/` directory. The [host configuration design](../../../../migration/designs/completed/2026_09_23-06-Legacy宿主配置与根scripts移除设计.md) owns this boundary.
++
++The root workspace declares only its own tool dependency and migration toolchain: `@belveth/legacy`, `tsx`, `typescript` and `@types/node`. Package parsing and test dependencies belong to their consuming packages. Root TypeScript options are independent of legacy, and package acceptance aliases delegate to package commands. Capability exit preflight keeps the caller working directory so relative host arguments retain their meaning.
 +
 +## Alternatives considered
 +

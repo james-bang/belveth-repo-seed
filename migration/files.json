@@ -365,14 +365,14 @@
     },
     {
       "target": "README.i18n.yaml",
-      "targetHash": "de5da98dfef15d5f3600672527e22ffda4e6147c0ce1b9cda45482bcf83b8db9",
+      "targetHash": "1ee69a479e9f2067cd99d0d19270941c9fa89f455962031696d8e80db4a3177b",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/README.i18n.yaml.patch",
-      "patchHash": "28e262b102c8d6f8f5d98dba88fd499f15555b2e8d53df99b9cf6195f00ac75c",
-      "change": "L07",
+      "patchHash": "3404d36b92ec64d25b5a2a816869c82bd11792162ede23151bc42405d99b224a",
+      "change": "L09",
       "previousTarget": "README.i18n.yaml",
-      "previousChange": "L03",
+      "previousChange": "L07",
       "changeHistory": [
         "M07",
         "M15",
@@ -393,19 +393,20 @@
         "P05",
         "L01",
         "K05",
-        "L03"
+        "L03",
+        "L07"
       ]
     },
     {
       "target": "README.md",
-      "targetHash": "ed520593ca667da601ae5fbbecb6af74d2ba3b0a2423f23ae91d95182ebb8155",
+      "targetHash": "db1c40547ed14c2f846e221c196064691d3f488acd3584c7fa01d5af109a925e",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/README.md.patch",
-      "patchHash": "5f7034492dcd70d07ac5efd838c1454e572775f77324fdc86aee9eca896d1ace",
-      "change": "L07",
+      "patchHash": "1366a3ef4f3fe2e084c5bf486e73b1b980a62f7a27667717059bcde403c14f26",
+      "change": "L09",
       "previousTarget": "README.md",
-      "previousChange": "L03",
+      "previousChange": "L07",
       "changeHistory": [
         "M06",
         "M15",
@@ -426,19 +427,20 @@
         "P05",
         "L01",
         "K05",
-        "L03"
+        "L03",
+        "L07"
       ]
     },
     {
       "target": "README.zh.md",
-      "targetHash": "176774a673f1f6947e77064cdbf64ce41fbe22c63581fcc9524ec02c3e80d4bd",
+      "targetHash": "e4273691b11b2c554cf838b2b637b5b719888656f0e17fd1d4535e17de58f415",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/README.zh.md.patch",
-      "patchHash": "d6ae56ddf0a163f9495501f1518a618b10c3d93195db6698dac093291aaae5a3",
-      "change": "L07",
+      "patchHash": "717efbc6d515d41b6f5e0eb9e7726b6b493e3b12b81cc54e8d61719fb8449b10",
+      "change": "L09",
       "previousTarget": "README.zh.md",
-      "previousChange": "L03",
+      "previousChange": "L07",
       "changeHistory": [
         "M06",
         "M15",
@@ -459,7 +461,8 @@
         "P05",
         "L01",
         "K05",
-        "L03"
+        "L03",
+        "L07"
       ]
     },
     {
@@ -658,14 +661,14 @@
     },
     {
       "target": "package.json",
-      "targetHash": "3e9709e17665415ad29551e906c27cbdfe3b420fa9f2be6dbab53d7001c3e24c",
+      "targetHash": "a235b8aa0020a146ea1a719e4f10b55fa8b0e281b772b4df1b789201d9f1dd8f",
       "original": "migration/upstream/package.json.txt",
       "originalHash": "766b5a990aca5d203457c11937f543256725d4a11487a85df5976c2e55a8e967",
       "patch": "migration/patches/package.json.patch",
-      "patchHash": "c72253ed892163f5afa7125e6a229f741ba98233c0ea44db66c44c89c44338aa",
-      "change": "L03",
+      "patchHash": "4860c96be0fc9e14c68353c28a9ecbd82b9802a889343d548d7d96a5862e1557",
+      "change": "L08",
       "previousTarget": "package.json",
-      "previousChange": "K05",
+      "previousChange": "L03",
       "changeHistory": [
         "M12",
         "M15",
@@ -674,22 +677,24 @@
         "P02",
         "P04",
         "L01",
-        "K05"
+        "K05",
+        "L03"
       ]
     },
     {
       "target": "pnpm-lock.yaml",
-      "targetHash": "a82cb66b6eafa9679cf72ce2aa189ae69988a8d9526fd6c4c8eff7b3864d7af4",
+      "targetHash": "dc017143a2a51c21ec0c67326721f75365e576e5aabadb4fb0a05d637af89b19",
       "original": "migration/upstream/pnpm-lock.yaml.txt",
       "originalHash": "8477193cdc4bff957d95e8b6ca419f23a64082730ccb82a3a1f6f4498ccfd80b",
       "patch": "migration/patches/pnpm-lock.yaml.patch",
-      "patchHash": "9bb42d8591f38538c8e3ace5a56d5c45b149cf92c2ee307146bcfea982d5cb7b",
-      "change": "L03",
+      "patchHash": "f32aac2cb64fae1a71516455d9b6e7bf5f80b5782855485e180010821a550845",
+      "change": "L08",
       "changeHistory": [
         "M12",
-        "K05"
+        "K05",
+        "L03"
       ],
-      "previousChange": "K05"
+      "previousChange": "L03"
     },
     {
       "target": "pnpm-workspace.yaml",
@@ -4278,50 +4283,53 @@
     },
     {
       "target": ".agents/notes/implemented/architecture/2026-09-23-legacy-package.md",
-      "targetHash": "005e03eec11f4c3f164369a889d738d4b1157ad749cdab345950708a939addf5",
+      "targetHash": "f02320df1d9e747ef2c746dc098e9bfb0b78536cbe85589a6fe9323cc8df612a",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/.agents/notes/implemented/architecture/2026-09-23-legacy-package.md.patch",
-      "patchHash": "8910eca654c8c6449212a0d0bc4a5eb15361b6404327fdb7c1292882164d9069",
-      "change": "L07",
+      "patchHash": "4e5dcad4da691693cb794bb570b151b8d703ce307ad2b59ed37aeb70d93eee57",
+      "change": "L08",
       "previousTarget": ".agents/notes/proposed/architecture/2026-09-23-legacy-package.md",
-      "previousChange": "L05",
+      "previousChange": "L07",
       "changeHistory": [
         "L02",
         "L03",
-        "L05"
+        "L05",
+        "L07"
       ]
     },
     {
       "target": ".agents/notes/implemented/architecture/2026-09-23-legacy-package.zh.md",
-      "targetHash": "6c48fdde459c8fef3c6961a312c833157b8246264a82a863c8fa013c00294ffc",
+      "targetHash": "bbc14e62c4dd7a7ac010134272268a5115353d00e5761fde49c65da6c11cd744",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/.agents/notes/implemented/architecture/2026-09-23-legacy-package.zh.md.patch",
-      "patchHash": "d3cf7d554a194ea956d0c485ed353670b0058f3b7aa48731fff6eed55c0bca7b",
-      "change": "L07",
+      "patchHash": "e255f3286aa49a903da67e48068135c170faebfcf95ea383ca7cc3b155e72098",
+      "change": "L08",
       "previousTarget": ".agents/notes/proposed/architecture/2026-09-23-legacy-package.zh.md",
-      "previousChange": "L05",
+      "previousChange": "L07",
       "changeHistory": [
         "L02",
         "L03",
-        "L05"
+        "L05",
+        "L07"
       ]
     },
     {
       "target": ".agents/notes/implemented/architecture/2026-09-23-legacy-package.i18n.yaml",
-      "targetHash": "e82c66909c10991c3075e2e282bcbf1d2acc5006ba3c69ae88e519a078887d91",
+      "targetHash": "ec2743230f9191f4daeae3fd8a7be8272c54a2e662ea3da20f0f9cb2d71ff81e",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/.agents/notes/implemented/architecture/2026-09-23-legacy-package.i18n.yaml.patch",
-      "patchHash": "a49adc2109cc0a8f29eef8b1ef84225fa2c395cf0ace665844d3891007c2028b",
-      "change": "L07",
+      "patchHash": "a3a62c3c292e2ee2af08c390f475f378e750c3e2cd92ad8b5ae85fe5622f49c7",
+      "change": "L08",
       "previousTarget": ".agents/notes/proposed/architecture/2026-09-23-legacy-package.i18n.yaml",
-      "previousChange": "L05",
+      "previousChange": "L07",
       "changeHistory": [
         "L02",
         "L03",
-        "L05"
+        "L05",
+        "L07"
       ]
     },
     {
@@ -4777,12 +4785,16 @@
     },
     {
       "target": "tsconfig.json",
-      "targetHash": "29539ea373546019792555fdc692ef40d8e9d28375d155168f8422ebfb07a4be",
+      "targetHash": "a8889c5fa2a807cb8b9314d4dd84bb2e320e5030ad23f2713dc67d363201f768",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/tsconfig.json.patch",
-      "patchHash": "02a2d43cc4bc4fe1ff4debc7d45473ce88026ca9acd72ae7ddab263adc1dc3d5",
-      "change": "L03"
+      "patchHash": "76ba0a212a13de86b1d912cd4b7c80cf8f6ee2f5cd5ea4682cee6433551bb88a",
+      "change": "L08",
+      "previousChange": "L03",
+      "changeHistory": [
+        "L03"
+      ]
     }
   ],
   "references": [

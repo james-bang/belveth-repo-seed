@@ -22,7 +22,7 @@
     "verify-agent-note-classification": "bv-legacy verify-agent-note-classification",
     "verify-agent-note-format": "bv-legacy verify-agent-note-format",
     "verify-archived-agent-notes": "bv-legacy verify-archived-agent-notes",
-    "test:acceptance:notes": "tsx packages/legacy/tests/adoption/notes-acceptance.ts",
+    "test:acceptance:notes": "pnpm --filter @belveth/legacy test:acceptance:notes",
     "resolve-translation-pairing-conflicts": "bv-legacy merge-translation-pairing --resolve",
     "verify-translation-prompt": "bv-legacy verify-translation-prompt",
     "test:acceptance:adoption": "pnpm --filter @belveth/legacy test:acceptance",
@@ -30,19 +30,12 @@
     "verify-capabilities": "tsx packages/legacy/scripts/module-checks/verify-capabilities.ts",
     "build:cli": "pnpm --filter @belveth/cli build",
     "build:legacy": "pnpm --filter @belveth/legacy build",
-    "test:acceptance:package": "tsx packages/legacy/tests/package-acceptance.ts"
+    "test:acceptance:package": "pnpm --filter @belveth/legacy test:acceptance:package"
   },
   "devDependencies": {
-    "@types/js-yaml": "^4.0.9",
-    "@types/mdast": "^4.0.4",
     "@types/node": "^22.20.0",
-    "js-yaml": "^4.2.0",
-    "mdast-util-from-markdown": "^2.0.3",
-    "mdast-util-gfm": "^3.1.0",
-    "micromark-extension-gfm": "^3.0.0",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.8",
     "@belveth/legacy": "workspace:*"
   }
 }

@@ -5,5 +5,5 @@
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
 +#   bv-legacy verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-23-legacy-package.md
-+2026-09-23-legacy-package.md: 4c79298f92fd98b7940a535adfe60603fadf1361
-+2026-09-23-legacy-package.zh.md: 1eb3037539cac1ce72257ae039d3386c25db6ac2
++2026-09-23-legacy-package.md: 9b55fdca22c7ce9d01df6fcf3b14cd28615247ab
++2026-09-23-legacy-package.zh.md: 24ce4a8d19968c4dae61c95d9e68cad4bd0c61b8

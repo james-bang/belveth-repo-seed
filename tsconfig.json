@@ -1,5 +1,16 @@
 {
-  "extends": "./packages/legacy/tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ]
+  },
   "include": [
     "migration/scripts/**/*.ts"
   ]

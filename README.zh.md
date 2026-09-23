@@ -8,20 +8,31 @@ description: "开发 BelVeth CLI 与可独立安装的旧文档工具。"
 
 ## 摘要
 
-面向 AI Agent 协作的基础，提供共享实践和持久项目知识。使用 [BelVeth CLI](packages/cli/README.zh.md) 初始化代码 Wiki 并检查 OKF，或使用 [legacy](packages/legacy/README.zh.md) 执行 Markdown、双语和 Notes 检查，手动采用规则与模板。各包维护自己的安装约定和许可。
+使用可独立安装的工具建设和维护项目知识与文档实践。本工作区维护 [BelVeth CLI](packages/cli/README.zh.md)、[legacy](packages/legacy/README.zh.md) 及面向 AI Agent 协作的可复用规则。各包维护自己的安装约定和许可。
 
 ## 目录
 
-- [开始](#start)
-- [采用模块](#adopt-modules)
+- [选择工具](#adopt-modules)
+- [开发本仓库](#start)
 - [维护文档](#maintain-documents)
 - [检查与范围](#checks-and-scope)
 - [来源与边界](#source-and-limits)
 - [开发备注](#dev-note)
 
+<a id="adopt-modules"></a>
+
+## 选择工具
+
+| 需求 | 包 | 采用方式 |
+|---|---|---|
+| 初始化代码 Wiki 并检查 OKF 知识 | [BelVeth CLI](packages/cli/README.zh.md) | 安装包，使用 `bv seed` 和 `bv lint` |
+| 检查 Markdown、双语配对和 Agent Notes，采用文档规则与模板 | [legacy](packages/legacy/README.zh.md) | 安装 `bv-legacy`，手动复制和合并选定材料 |
+
+采用项目可以使用其他编程语言；使用工具包不要求接入整个工作区。CLI 运行独立于 legacy。两个包当前通过本地构建的 tarball 安装。具体安装和使用见各包入口；模块选择、配置及 Git 流程见 [legacy 手动接入](packages/legacy/README.zh.md#adopt-modules)。安装 legacy 不会自动配置宿主规则或 Git。
+
 <a id="start"></a>
 
-## 开始
+## 开发本仓库
 
 完整工作区需要 Node.js 24 和 pnpm `11.7.0`。安装锁定依赖并构建 legacy 后，再使用仓库文档命令：
 
@@ -31,19 +42,13 @@ pnpm run build:legacy
 pnpm run test:docs
 ```
 
-阅读 [AGENTS.md](AGENTS.md) 了解采用规则和任务路由。采用项目的业务代码可以使用其他语言。依赖安装仅启用 esbuild 的原生转换器构建脚本。
-
-<a id="adopt-modules"></a>
-
-## 采用模块
-
-按 [legacy 手动接入](packages/legacy/README.zh.md#adopt-modules)完成独立安装、模块选择、配置及 Git 流程。工具保留在包中，选定材料手动复制和合并。CLI 用法由其包入口说明。安装不会自动配置宿主规则或 Git。
+阅读 [AGENTS.md](AGENTS.md) 了解采用规则和任务路由。依赖安装仅启用 esbuild 的原生转换器构建脚本。
 
 <a id="maintain-documents"></a>
 
 ## 维护文档
 
-在 `packages/legacy` 编辑规则源文件，`materials/` 与 `dist/` 是构建产物。根目录文档引用构建材料，供本仓库自身采用。双语历史维护在包内源文件上，不维护这些生成别名。根 Skills 和 Notes 规则是手动同步的材料副本；仓库 Notes 和冻结归档保留在根目录。按 [i18n](packages/legacy/docs/i18n/README.zh.md)维护声明的双语范围，仅确认已审查配对：
+在 `packages/legacy` 编辑可复用的 legacy 规则，其 `materials/` 与 `dist/` 是构建产物。根 `docs/` 指向构建材料，供本仓库自身采用，因此这些规则及其双语历史在包内源文件上维护。根 Skills 和 Notes 规则是手动同步的材料副本。根 README、CLI 文档和实际仓库 Notes 在各自位置维护；冻结归档保留在根目录。按 [i18n](packages/legacy/docs/i18n/README.zh.md)维护声明的双语范围，仅确认已审查配对：
 
 ```sh
 pnpm run verify-translation-pairing --write README.md
@@ -59,6 +64,7 @@ pnpm run test:docs
 
 | 命令 | 职责 |
 |---|---|
+| `pnpm run build:cli` | 构建 CLI 可执行产物 |
 | `pnpm run build:legacy` | 构建 legacy 可执行产物和手动接入材料 |
 | `pnpm run test:docs` | 文档、双语状态、Notes、追溯和包能力声明 |
 | `pnpm run lint` | 仓库维护代码与两个包的类型检查 |
@@ -66,6 +72,7 @@ pnpm run test:docs
 | `pnpm run test:acceptance` | 隔离仓库维护与失败场景 |
 | `pnpm run test:acceptance:notes` | 已安装 legacy 的 Notes 生命周期与冻结历史检查 |
 | `pnpm run test:acceptance:adoption` | 独立包安装、手动接入与生命周期演练 |
+| `pnpm run test:acceptance:package` | 在工作区外安装并验证 legacy tarball |
 | `pnpm run test:all` | 完整本地工作区验证 |
 
 [Markdown 范围](.belveth/legacy/markdown-scope.manifest.json)与[双语范围](.belveth/legacy/translation-pairing.manifest.json)属于本仓库。包验证不能证明任意宿主兼容、远端 CI 或未测平台可用，业务检查仍由宿主维护。

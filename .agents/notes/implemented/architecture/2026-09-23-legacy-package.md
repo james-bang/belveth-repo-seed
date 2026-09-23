@@ -22,6 +22,8 @@ Reusable instructions invoke tools through `bv-legacy`; the project entry binds 
 
 Host manifests live in `.belveth/legacy/`, with paths still relative to the host root and no fallback to former locations. Installed tool guides and fixtures remain in the package; adopting legacy does not require a host `scripts/` directory. The [host configuration design](../../../../migration/designs/completed/2026_09_23-06-Legacy宿主配置与根scripts移除设计.md) owns this boundary.
 
+The root workspace declares only its own tool dependency and migration toolchain: `@belveth/legacy`, `tsx`, `typescript` and `@types/node`. Package parsing and test dependencies belong to their consuming packages. Root TypeScript options are independent of legacy, and package acceptance aliases delegate to package commands. Capability exit preflight keeps the caller working directory so relative host arguments retain their meaning.
+
 ## Alternatives considered
 
 **Historical archive only:** does not preserve operational use.

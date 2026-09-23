@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/.agents/notes/implemented/architecture/2026-09-23-legacy-package.zh.md
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,45 @@
 +# Agent Note: 可独立安装的旧工具包
 +
 +Status: implemented
@@ -24,6 +24,8 @@
 +可复用指引通过 `bv-legacy` 调用工具；项目入口通过 `pnpm run` 绑定组合检查。配置和实际 Notes 属于宿主。交付材料的源码链接指向 `node_modules/@belveth/legacy`，仓库实施记录则链接到 `packages/legacy` 或 `migration`。材料生成后的配对示例指向宿主副本。在包内修改源文件，再构建并手动同步根目录副本；冻结历史保留原文。
 +
 +宿主清单位于 `.belveth/legacy/`，内容路径仍相对于宿主根目录，不回退到旧位置。工具说明和样例保留在安装包，采用 legacy 不需要宿主 `scripts/` 目录。[宿主配置设计](../../../../migration/designs/completed/2026_09_23-06-Legacy宿主配置与根scripts移除设计.md)维护这一边界。
++
++根工作区只声明自身工具依赖及迁移工具链：`@belveth/legacy`、`tsx`、`typescript` 和 `@types/node`。包内解析与测试依赖由消费它们的包声明。根 TypeScript 配置独立于 legacy，包内验收别名转发到包命令。能力退出预检保留调用者工作目录，确保相对宿主参数的含义不变。
 +
 +## 考虑过的替代方案
 +

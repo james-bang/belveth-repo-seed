@@ -22,6 +22,8 @@ Status: implemented
 
 宿主清单位于 `.belveth/legacy/`，内容路径仍相对于宿主根目录，不回退到旧位置。工具说明和样例保留在安装包，采用 legacy 不需要宿主 `scripts/` 目录。[宿主配置设计](../../../../migration/designs/completed/2026_09_23-06-Legacy宿主配置与根scripts移除设计.md)维护这一边界。
 
+根工作区只声明自身工具依赖及迁移工具链：`@belveth/legacy`、`tsx`、`typescript` 和 `@types/node`。包内解析与测试依赖由消费它们的包声明。根 TypeScript 配置独立于 legacy，包内验收别名转发到包命令。能力退出预检保留调用者工作目录，确保相对宿主参数的含义不变。
+
 ## 考虑过的替代方案
 
 **仅保留历史档案：**不能保留实际运行使用的能力。
