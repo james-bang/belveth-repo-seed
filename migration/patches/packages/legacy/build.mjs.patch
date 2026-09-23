@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/packages/legacy/build.mjs
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,62 @@
 +import { createHash } from 'node:crypto';
 +import { build } from 'esbuild';
 +import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -32,6 +32,10 @@
 +          return `](${installed}${fragment ? '#' + fragment : ''})`;
 +        });
 +        writeFileSync(target, body);
++      } else if (source.endsWith('.i18n.yaml')) {
++        const owner = source.slice(0, -'.i18n.yaml'.length) + '.md';
++        const record = readFileSync(source, 'utf8').replace(/^#   bv-legacy verify-translation-pairing --write .+$/m, `#   bv-legacy verify-translation-pairing --write ${owner}`);
++        writeFileSync(target, record);
 +      } else cpSync(source, target);
 +    }
 +  }

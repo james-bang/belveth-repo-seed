@@ -39,7 +39,7 @@ The active lifecycle tree is the working inventory: browse its lifecycle/class f
 
 ## Classification
 
-Each Agent Note belongs to one path-encoded class from the closed set in `scripts/notes/agent-note-tree.ts`; the classification gate rejects other folders. Adding a class requires updating the canonical set and this section.
+Each Agent Note belongs to one path-encoded class from the closed set in [`agent-note-tree.ts`](../../scripts/notes/agent-note-tree.ts); the classification gate rejects other folders. Adding a class requires updating the canonical set and this section.
 
 | Class | What it covers |
 |---|---|
@@ -88,7 +88,7 @@ Full Notes exit requires no active records, no current archived artifacts, no cu
 
 ## The file format
 
-Every active Agent Note follows one in-file format, enforced by `pnpm run verify-agent-note-format` ([scripts/notes/verify-agent-note-format.ts](../../scripts/notes/verify-agent-note-format.ts), part of `test:docs`). Canonical headers and lifecycle sections prevent copied templates and lifecycle moves from leaving mixed formats; header-only normalization would leave body ambiguity, while a rigid complete template would erase necessary technical sections. Folder-checked status and the title prefix keep files self-describing outside the tree; filename dates and Git history carry chronology. A single README keeps the contract discoverable, and mechanical checks enforce what conventions alone can miss. Archived notes retain the format they had when sealed plus the archive-date line above.
+Every active Agent Note follows one in-file format, enforced by `bv-legacy verify-agent-note-format` ([`verify-agent-note-format`](../../scripts/notes/verify-agent-note-format.ts), part of `test:docs`). Canonical headers and lifecycle sections prevent copied templates and lifecycle moves from leaving mixed formats; header-only normalization would leave body ambiguity, while a rigid complete template would erase necessary technical sections. Folder-checked status and the title prefix keep files self-describing outside the tree; filename dates and Git history carry chronology. A single README keeps the contract discoverable, and mechanical checks enforce what conventions alone can miss. Archived notes retain the format they had when sealed plus the archive-date line above.
 
 ### The header block
 

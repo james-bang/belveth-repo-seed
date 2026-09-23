@@ -39,7 +39,7 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
 
 ## 分类
 
-每份 Agent Note 属于 `scripts/notes/agent-note-tree.ts` 中封闭集合里的一个路径编码类别；分类门禁拒绝其他文件夹。新增类别需要同时更新规范集合与本节。
+每份 Agent Note 属于 [`agent-note-tree.ts`](../../node_modules/@belveth/legacy/scripts/notes/agent-note-tree.ts) 中封闭集合里的一个路径编码类别；分类门禁拒绝其他文件夹。新增类别需要同时更新规范集合与本节。
 
 | 类别 | 覆盖范围 |
 |---|---|
@@ -88,7 +88,7 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
 
 ## 文件格式
 
-每份活跃 Agent Note 遵循统一的文件内格式，由 `pnpm run verify-agent-note-format`（[scripts/notes/verify-agent-note-format.ts](../../node_modules/@belveth/legacy/scripts/notes/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
+每份活跃 Agent Note 遵循统一的文件内格式，由 `bv-legacy verify-agent-note-format`（[`verify-agent-note-format`](../../node_modules/@belveth/legacy/scripts/notes/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
 
 ### 头部块
 

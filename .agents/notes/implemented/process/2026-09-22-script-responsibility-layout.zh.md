@@ -12,9 +12,9 @@ Status: implemented
 
 ## 决定
 
-scripts/module-checks 维护模块交付检查与只读退出预检，单元测试紧邻源码。tests/adoption 维护隔离接入和生命周期验收、样例与宿主辅助代码。两者均属于 seed 专用材料，明确不交付；交付材料不能依赖它们，包括符号链接解析后的真实目标。
+packages/legacy/scripts/module-checks 维护模块交付检查与只读退出预检，单元测试紧邻源码。packages/legacy/tests/adoption 维护隔离接入和生命周期验收、样例与宿主辅助代码。两者均属于 seed 专用材料，明确不交付；交付材料不能依赖它们，包括符号链接解析后的真实目标。
 
-Markdown 解析与条件链接规则归 scripts/markdown，仓库文件发现及其测试归 scripts/repository，i18n 测试清理工具归 scripts/i18n。Markdown 与仓库工具随 foundation 交付，清理工具跟随 i18n 消费者交付。调用方按职责直接跨目录导入。条件链接规则继续提供给宿主 Markdown 检查，无需交付 seed 模块清单。
+Markdown 解析与条件链接规则归 packages/legacy/scripts/markdown，仓库文件发现及其测试归 packages/legacy/scripts/repository，i18n 测试清理工具归 packages/legacy/scripts/i18n。Markdown 与仓库工具随 foundation 交付，清理工具跟随 i18n 消费者交付。调用方按职责直接跨目录导入。条件链接规则继续提供给宿主 Markdown 检查，无需交付 seed 模块清单。
 
 公开命令名、参数、验收结果位置与行为保持不变。源码使用职责目录，不提供旧路径转发包装。受管理范围与类型检查覆盖接入验收目录，验收仍单独执行。文档、双语配对、生命周期移除、干净克隆样例和来源追溯采用相同的文件归属。[完整设计](../../../../migration/designs/completed/2026_09_22-04-脚本职责归位设计.md)维护迁移映射与执行要求。
 

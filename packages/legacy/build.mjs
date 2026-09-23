@@ -29,6 +29,10 @@ function copyMaterial(path) {
           return `](${installed}${fragment ? '#' + fragment : ''})`;
         });
         writeFileSync(target, body);
+      } else if (source.endsWith('.i18n.yaml')) {
+        const owner = source.slice(0, -'.i18n.yaml'.length) + '.md';
+        const record = readFileSync(source, 'utf8').replace(/^#   bv-legacy verify-translation-pairing --write .+$/m, `#   bv-legacy verify-translation-pairing --write ${owner}`);
+        writeFileSync(target, record);
       } else cpSync(source, target);
     }
   }

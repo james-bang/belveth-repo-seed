@@ -18,6 +18,8 @@ Bilingual history belongs to authored package files. Generated root documentatio
 
 This decision partially supersedes source-location and delivery-shape clauses in the [script responsibility decision](../process/2026-09-22-script-responsibility-layout.md) and [maintenance ownership decision](../process/2026-09-21-capability-maintenance-ownership.md). Their independent responsibility, provenance and lifecycle rationale remains active. The [headless framework proposal](../../proposed/process/2026-09-22-open-knowledge-headless-reuse.md) owns a separate integration direction; packaging legacy does not implement its plugins or merge tools into `bv`. No existing Note is fully superseded or eligible for archival.
 
+Reusable instructions invoke tools through `bv-legacy`; the project entry binds aggregate checks through `pnpm run`. Configuration and actual Notes belong to the host. Delivered source links point into `node_modules/@belveth/legacy`, while repository implementation records link to `packages/legacy` or `migration`. Pairing examples name the host copy after material generation. Author changes in the package, then build and manually synchronize the root copies; sealed history retains its original text.
+
 ## Alternatives considered
 
 **Historical archive only:** does not preserve operational use.

@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv-legacy verify-translation-pairing --write .agents/notes/implemented/process/2026-09-22-script-responsibility-layout.md
-2026-09-22-script-responsibility-layout.md: a3b148c24af57f33b597946fe742d0fc341511c4
-2026-09-22-script-responsibility-layout.zh.md: b919031deee5daa87142179d24730f1546acc3e1
+2026-09-22-script-responsibility-layout.md: 82801dc447ed04a2a511d8547029a58d163d837a
+2026-09-22-script-responsibility-layout.zh.md: fdaa34513c289b12e0ac88eca628c1f85c9400a8

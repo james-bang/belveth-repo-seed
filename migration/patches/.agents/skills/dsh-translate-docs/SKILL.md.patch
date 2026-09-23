@@ -18,7 +18,7 @@
 +
 +## What this skill is
 +
-+Runtime requirement: this extended workflow requires an agent runtime with subagent delegation. Keep that requirement; if unavailable, report the extended branch as unverified rather than silently replacing it. Routine bilingual maintenance is owned by the pairing contract. Use the host project entry for the configured scope, command aliases, and documentation aggregate; the commands below use stable tool paths. Pairing merges and prompt rendering are available under scripts/i18n; this skill does not automatically invoke either.
++Runtime requirement: this extended workflow requires an agent runtime with subagent delegation. Keep that requirement; if unavailable, report the extended branch as unverified rather than silently replacing it. Routine bilingual maintenance is owned by the pairing contract. Use the host project entry for the configured scope, command aliases, and documentation aggregate; the commands below use stable tool paths. Pairing merges use `bv-legacy merge-translation-pairing`; prompt rendering is provided by the installed package. This skill does not automatically invoke either.
 +
 +**This skill is guidance, not a translation memory.** It is the workflow map for keeping `foo.md ↔ foo.zh.md` pairs consistent and natural in both languages. Both languages carry equal authority — a change is authored in either one, and that side is the source for that update. You are the translator: the rules below say what must hold, not how to phrase any particular sentence — phrasing judgment is yours, terminology is not.
 +

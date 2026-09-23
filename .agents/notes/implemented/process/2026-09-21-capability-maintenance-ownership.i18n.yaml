@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv-legacy verify-translation-pairing --write .agents/notes/implemented/process/2026-09-21-capability-maintenance-ownership.md
-2026-09-21-capability-maintenance-ownership.md: f700f0002c01b3b9bf02ddf20edabdb3855300b1
-2026-09-21-capability-maintenance-ownership.zh.md: 732b51ff5c1d44148adc12123ca92efdf51c7732
+2026-09-21-capability-maintenance-ownership.md: 4467d7134226956ade32aa954a4259136842d728
+2026-09-21-capability-maintenance-ownership.zh.md: c9a91a17768411fec7cdba83e6efd3b7c4cb2526

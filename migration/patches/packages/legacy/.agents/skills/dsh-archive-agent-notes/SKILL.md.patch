@@ -60,10 +60,10 @@
 +3. For a bilingual Note, re-record the sidecar hashes mechanically for the two metadata-only edits. A monolingual Note has no counterpart or sidecar. Do not translate, reformat, update facts, or repair links inside the note.
 @@ -60 +66 @@
 -5. Run `pnpm run verify-archived-agent-notes --write`. Its append-only mode first proves every existing seal still matches, then adds only the new triplet hashes. Run the normal verifier afterward.
-+5. Run `pnpm run verify-archived-agent-notes --write`. Its append-only mode first proves every existing seal still matches, then adds only the new artifact hashes. Run the normal verifier afterward.
++5. Run `bv-legacy verify-archived-agent-notes --write`. Its append-only mode first proves every existing seal still matches, then adds only the new artifact hashes. Run the normal verifier afterward.
 @@ -62 +68 @@
 -After the triplet is sealed, never edit, move, translate, reformat, or delete it. Archived notes remain valid inbound-link targets but are historical snapshots, not authority for current behavior.
 +After the Note is sealed, never edit, move, translate, reformat, or delete it. Archived notes remain valid inbound-link targets but are historical snapshots, not authority for current behavior.
 @@ -66 +72 @@
 -Run the archive verifier's focused test, `pnpm run verify-archived-agent-notes`, `pnpm run doc-sync`, `pnpm run lint`, and `git diff --check`; select any additional evidence through [dsh-pre-push-checks](../dsh-pre-push-checks/SKILL.md).
-+Run the archive verifier’s focused tests and `pnpm run verify-archived-agent-notes`, plus the documentation aggregate, type checks and tool tests bound by the [project entry](../../../AGENTS.md). Check `git diff --check` and run the [Notes lifecycle workflow](../../../scripts/notes/README.md#validation) when lifecycle or archive behavior changes. Confirm the selected commands cover the actual diff; a missing command or unrun check is a verification gap. No separate development-method skill is required.
++Run the archive verifier’s focused tests and `bv-legacy verify-archived-agent-notes`, plus the documentation aggregate, type checks and tool tests bound by the [project entry](../../../AGENTS.md). Check `git diff --check` and run the [Notes lifecycle workflow](../../../scripts/notes/README.md#validation) when lifecycle or archive behavior changes. Confirm the selected commands cover the actual diff; a missing command or unrun check is a verification gap. No separate development-method skill is required.

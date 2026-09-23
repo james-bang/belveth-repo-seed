@@ -18,6 +18,8 @@ Status: implemented
 
 本决定部分替代[脚本职责决定](../process/2026-09-22-script-responsibility-layout.zh.md)和[维护归属决定](../process/2026-09-21-capability-maintenance-ownership.zh.md)中的源码位置与交付形式条款。它们独立的职责、追溯与生命周期理由继续有效。[无服务框架提案](../../proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)维护另一条整合方向；打包 legacy 不实现其插件，也不将工具合并进 `bv`。没有已有 Note 被完整替代或满足封存条件。
 
+可复用指引通过 `bv-legacy` 调用工具；项目入口通过 `pnpm run` 绑定组合检查。配置和实际 Notes 属于宿主。交付材料的源码链接指向 `node_modules/@belveth/legacy`，仓库实施记录则链接到 `packages/legacy` 或 `migration`。材料生成后的配对示例指向宿主副本。在包内修改源文件，再构建并手动同步根目录副本；冻结历史保留原文。
+
 ## 考虑过的替代方案
 
 **仅保留历史档案：**不能保留实际运行使用的能力。
