@@ -1,0 +1,33 @@
+{
+  "generatedFileCount": 16,
+  "packFileCount": 12,
+  "hiddenResourceFileCount": 10,
+  "installedOutputMatchesBaseline": true,
+  "tarballSha256": "36e94ad21dbb5ec7997ecfb4ab0c23e91a1228bdb064e0b65ecc4c7469b0fdcd",
+  "installedLint": {
+    "status": "passed",
+    "fileCount": 2,
+    "ran": [
+      "okf-project",
+      "frontmatter-syntax",
+      "okf",
+      "markdownlint"
+    ],
+    "diagnostics": [],
+    "failures": []
+  },
+  "assets": {
+    "log.md": "e383daa43079ec4f3bd4968aa86d4127511c488d66a442b6b52f98cb310a4a1b",
+    "OVERVIEW.md": "bb060623a7210a4d6afee90333bdc22f52760336ee7b42c6044c3c9a20588574",
+    "architecture/.belveth/frontmatter.yml": "3063ee358169c78e62d3565129260be602ae3190a5e6b7ab4e232166748afb59",
+    "architecture/.belveth/templates/architecture-page.md": "2451562d6bb3058e3874ddfcfaf36197063302867121b1181ea775f35cc4a2d9",
+    "flows/.belveth/frontmatter.yml": "ffd7303d8620f7c6c425a4d429a9594d8847b799157741739150e749ba98c662",
+    "flows/.belveth/templates/flow-page.md": "7c4d35bc1e88224712a82a1d325a98419a83efc49a6b19c9c6883fd8ca9faeff",
+    "guides/.belveth/frontmatter.yml": "5d799a31fd8547cb60c7294566801409a2e2b00d81036f6d383c26c887221f7f",
+    "guides/.belveth/templates/guide-page.md": "a2070f60ae82ebf5f44468a304151ec279d254dff493de1d56f675e650fc96e3",
+    "modules/.belveth/frontmatter.yml": "ee00604c04e22f71f60da7034770425ed7e96408d283ba1288cc75d74eecc2ff",
+    "modules/.belveth/templates/module-page.md": "7d31c1ec2b36916ae47cb3c5c3b71bee000d02b40fbfbf7b9cd12aa4041a8a1b",
+    "concepts/.belveth/frontmatter.yml": "e8a3ac42db677950e5bc8cc0a64a6d42ed25c083d20d33b42e0e8e7da16af0ed",
+    "concepts/.belveth/templates/concept-page.md": "7dcf17e571f314288ef980a2ad3fbe0759aa3acc5446bc9554ae39b04805f4e2"
+  }
+}

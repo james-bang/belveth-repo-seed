@@ -1,13 +1,13 @@
 # 基于 OpenKnowledge 的 BelVeth 无服务知识框架设计
 
 - 日期：2026-09-22。
-- 状态：已验收。架构方向已经确认；CLI 与插件尚未实现，待定细节见[开放事项](#10-开放事项)。
+- 状态：已验收。架构方向已经确认；基础 CLI 已完成第一阶段抽取，后续插件尚未实现，待定细节见[开放事项](#10-开放事项)。
 - 来源：brainstorming 设计讨论、OpenKnowledge 源码核对及无服务实验；版本与依据见[来源记录](#11-来源与依据)。
 - 关联：[对应提案](../../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)、[源码与依赖分析](../records/open-knowledge/cli-source-map.md)。
 
 ## 1 目标与核心选择
 
-本文件保留总体架构与后续整合方向。第一阶段交付范围由[独立 CLI 抽取设计](2026_09_23-01-OpenKnowledge独立CLI抽取设计.md)单独定义：先抽取 seed、lint、codebase-wiki 与必要的无服务适配，再整合现有能力。本文件中的通用插件机制、`plugins` 配置、能力归属调整与插件验收均属于后续阶段，不作为第一阶段交付要求；第一阶段配置和扫描行为以该专项设计为准。
+本文件保留总体架构与后续整合方向。第一阶段交付范围由[独立 CLI 抽取设计](completed/2026_09_23-01-OpenKnowledge独立CLI抽取设计.md)单独定义：先抽取 seed、lint、codebase-wiki 与必要的无服务适配，再整合现有能力。本文件中的通用插件机制、`plugins` 配置、能力归属调整与插件验收均属于后续阶段，不作为第一阶段交付要求；第一阶段配置和扫描行为以该专项设计为准。
 
 让 Agent 在普通代码仓库中建立和维护有源码依据的知识库。Agent 使用原生文件工具调查、编写和刷新 Markdown，用 Git 保留版本；BelVeth CLI 提供两个一次性命令：`bv seed` 初始化骨架与方法，`bv lint` 检查文档并报告问题。整个过程无需启动 MCP、HTTP 项目服务、桌面应用或浏览器编辑器。
 

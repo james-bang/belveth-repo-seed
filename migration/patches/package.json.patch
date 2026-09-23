@@ -1,5 +1,5 @@
---- a/package.json
-+++ b/package.json
+--- migration/upstream/package.json.txt
++++ package.json
 @@ -2,3 +2 @@
 -  "name": "@deepseek-ai/dsh-root",
 -  "version": "0.1.5-rc.2",
@@ -18,7 +18,7 @@
 -    "website"
 -  ],
 +  "packageManager": "pnpm@11.7.0",
-@@ -20,165 +11,20 @@
+@@ -20,165 +11,21 @@
 -    "build": "tsx scripts/build.ts",
 -    "build:bench": "npm run build:native-system && npm run build:lib && tsdown --config benchmarks/tsdown.config.ts",
 -    "build:official": "tsx scripts/build.ts --profile official",
@@ -192,8 +192,8 @@
 +    "gen-translation-brief": "tsx scripts/i18n/gen-translation-brief.ts",
 +    "verify-migration": "tsx migration/scripts/verify-migration.ts",
 +    "test:docs": "pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt",
-+    "lint": "tsc --noEmit",
-+    "test:tools": "vitest run",
++    "lint": "tsc --noEmit && pnpm --filter @belveth/cli lint",
++    "test:tools": "vitest run && pnpm --filter @belveth/cli build && pnpm --filter @belveth/cli test",
 +    "test:acceptance": "tsx migration/scripts/acceptance.ts",
 +    "verify-agent-note-classification": "tsx scripts/notes/verify-agent-note-classification.ts",
 +    "verify-agent-note-format": "tsx scripts/notes/verify-agent-note-format.ts",
@@ -203,17 +203,18 @@
 +    "verify-translation-prompt": "tsx scripts/i18n/verify-translation-prompt.ts",
 +    "test:acceptance:adoption": "tsx tests/adoption/acceptance.ts",
 +    "test:all": "pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption",
-+    "verify-capabilities": "tsx scripts/module-checks/verify-capabilities.ts"
-@@ -187,6 +32,0 @@
++    "verify-capabilities": "tsx scripts/module-checks/verify-capabilities.ts",
++    "build:cli": "pnpm --filter @belveth/cli build"
+@@ -187,6 +33,0 @@
 -    "@deepseek-ai/dsh-agent": "workspace:^",
 -    "@deepseek-ai/dsh-tool-session-query": "workspace:^",
 -    "@deepseek-ai/dsh-web-fetch-http": "workspace:^",
 -    "@stylistic/eslint-plugin": "^5.10.0",
 -    "@testing-library/dom": "^10.4.1",
 -    "@testing-library/react": "^16.3.2",
-@@ -194 +33,0 @@
+@@ -194 +34,0 @@
 -    "@types/jsdom": "^28.0.3",
-@@ -197,8 +35,0 @@
+@@ -197,8 +36,0 @@
 -    "@types/spdx-expression-parse": "^4.0.0",
 -    "@vitest/coverage-v8": "^4.1.8",
 -    "@yao-pkg/pkg": "6.21.0",
@@ -222,19 +223,19 @@
 -    "execa": "^10.0.0",
 -    "fast-check": "^4.8.0",
 -    "istanbul-lib-report": "^3.0.1",
-@@ -206,4 +36,0 @@
+@@ -206,4 +37,0 @@
 -    "jscpd": "^5.0.12",
 -    "jsdom": "29.1.1",
 -    "lefthook": "^2.1.9",
 -    "lightningcss": "^1.32.0",
-@@ -212 +38,0 @@
+@@ -212 +39,0 @@
 -    "mermaid": "11.16.0",
-@@ -214,6 +39,0 @@
+@@ -214,6 +40,0 @@
 -    "oxlint": "1.76.0",
 -    "oxlint-tsgolint": "7.0.2001",
 -    "publint": "^0.3.21",
 -    "smol-toml": "^1.7.1",
 -    "spdx-expression-parse": "^5.0.0",
 -    "tsdown": "^0.22.2",
-@@ -222 +41,0 @@
+@@ -222 +42,0 @@
 -    "vite-tsconfig-paths": "^6.1.1",

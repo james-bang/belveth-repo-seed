@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   node --import tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md
-2026-09-22-open-knowledge-headless-reuse.md: f76a71fe2a83e732d119fd603c732c2c7e79f329
-2026-09-22-open-knowledge-headless-reuse.zh.md: dc3cd342141c72b11d44bcff461a998dac8047fe
+2026-09-22-open-knowledge-headless-reuse.md: a4cf8f3254b441e2d87bfe43d6e7827b07e277c7
+2026-09-22-open-knowledge-headless-reuse.zh.md: cb64ffafcae8d894fe08aaee38229361636115e7

@@ -1,0 +1,5 @@
+--- migration/upstream/open-knowledge/packages/core/src/markdown/lint/okf-frontmatter/paths.ts.txt
++++ packages/cli/src/upstream/markdown/lint/okf-frontmatter/paths.ts
+@@ -3 +3 @@
+-export const OKF_SCHEMA_DIR = '.ok/okf';
++export const OKF_SCHEMA_DIR = '.belveth/okf';

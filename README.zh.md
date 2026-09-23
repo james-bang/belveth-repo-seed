@@ -10,6 +10,8 @@ description: "使用和维护仓库的文档规则、写作 skills 与双语检�
 
 为 AI agent 协作提供基础，沉淀共享实践与长期项目知识。提供双语内容模板、Notes 生命周期、写作与开发 skills、配对合并和提示词工具。按项目需要选择模块，业务代码可以使用其他语言。
 
+可独立安装的 [BelVeth CLI](packages/cli/README.zh.md) 提供代码 Wiki 与 OKF 的 `bv seed`、`bv lint`。它需要 Node.js 24，完整工作区检查已纳入该包；已有接入文档工具仍保持各自要求。CLI 包单独采用 GPL-3.0-or-later 许可。
+
 ## 目录
 
 - [开始使用](#start)

@@ -1,0 +1,6 @@
+---
+title: Wiki Log
+description: Append-only audit trail of wiki generation and refresh runs.
+---
+
+Append-only audit trail. Prepend one dated entry per generation or refresh run, recording the profile, the `source_commit` it was anchored to, and the coverage. The codebase-wiki skill describes the entry shape.

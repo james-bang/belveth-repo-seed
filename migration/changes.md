@@ -263,6 +263,12 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 本项新增[提案](../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)、设计入口和[来源调研](records/open-knowledge/source-review.md)，只记录设计及上游实验，没有交付目标工具或适配后的 Skill。已有模块组合与写作契约决定继续有效，没有决定被替代或归档。入口与提案由逐文件清单及精确补丁追踪，既有变更历史保留；调研 JSON 保持原始字节。文档检查只验证此次材料，真实宿主初始化、生成与刷新仍按设计另行验收。
 
+## K02 — 独立 seed/lint CLI 架构
+
+在[已有设计](designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md)中固定单 npm 包、`bv seed` 与 `bv lint` 两个命令、项目配置、Pack 资源及文件处理与文档规则的边界。可执行名称取自 BelVeth，项目名保留 `belveth-repo-seed`，npm 发布包名单独确定。上游 seed 的初始化前提、Skill 安装耦合及 lint 的报告语义需要明确适配：新项目由 seed 创建最小配置，已有材料保留；lint 只读，以 `0/1/2` 区分通过、文档问题和未完成检查。完整配置兼容、自动修复、服务配置与动态插件不进入首版接口。
+
+本项更新原提案及其双语配对，保留模块写作契约和既有能力归属，没有新增或归档 Note。来源清单保留 K01 并更新提案的当前精确补丁；原始调研证据不改写。架构、包布局和验收要求均为待实施内容，文档检查不证明独立包已构建或真实安装成功。
+
 ## P05 — 接入说明归并
 
 独立 adoption 三件套的说明合入现有使用入口，移除该文件及其扫描配置、验收复制项和当前精确补丁；接入、退出、替换及历史保护能力保留。文件归属依据[能力维护决定](../.agents/notes/implemented/process/2026-09-21-capability-maintenance-ownership.zh.md)，当前目标哈希和补丁由逐文件清单维护。既有设计与报告只修复必要导航，来源、原始运行结果、日志及冻结材料保持原字节。
@@ -291,6 +297,14 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 补丁与哈希按当前目标更新，保留原来源和 changeHistory。测试支持、脚本加载的样例、入口可达的规则与方法以及历史保护材料继续服务当前工作流；原始来源、日志与 JSON 保持原样。已有 OpenKnowledge 改动由其原任务维护。
 
+## K03 — 统一知识框架与可选插件
+
+[框架设计](designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md)以 OpenKnowledge 抽取的能力为基础，将现有 seed 能力选择性地作为插件接入。插件按需提供骨架、方法与单文档／多文档检查；项目 `.belveth/config.yml` 的插件配置同时驱动 seed 和 lint，OKF 成为纳入管理知识的基础约束，配置与 Skill 资源保持自身格式。工具目录从上游 `.ok/` 适配为 `.belveth/`，Skill 默认位置保持 `.agents/skills/`。
+
+`codebase-wiki` 承担首个领域场景，Reference 与 Guide 方法增强对应页面，Notes 和 Postmortem 保留独立记录职责，i18n 与链接检查作为专项能力。拟调整的是未来接入和执行方式；既有模块组合决定仍记录已实现行为，不因设计方向确认而归档历史或删除旧工具。各插件字段、首批交付集合与命令边界中尚未确认的细节列为开放事项。
+
+本项更新原提案及双语配对，保留 K01、K02 历史和当前精确补丁；新增[源码与依赖分析](records/open-knowledge/cli-source-map.md)及[静态导入原始结果](records/open-knowledge/cli-rule-imports.json)。分析区分规则所需依赖、产品集成、构建交付和目标适配；19 个源码文件、14 个直接包的统计只针对标明的规则 import 范围。既有实验 JSON 不变，文档与来源检查不构成目标 CLI、插件或真实 Agent 验收。
+
 ## L01 — 脚本职责归位
 
 依据已确认的职责划分，将模块交付检查和宿主只读退出预检归入 `scripts/module-checks/`，将独立接入、生命周期演练及样例归入 `tests/adoption/`。公共 Markdown 解析与条件引用归入 `scripts/markdown/`，仓库文件发现归入 `scripts/repository/`，仅由 i18n 测试使用的清理工具归入 `scripts/i18n/`；撤销原 capabilities 与 shared 目录。公开命令、模块依赖、工具行为和历史保护契约保持不变。
@@ -298,3 +312,38 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 交付清单明确 foundation 与 i18n 的新文件归属，受管理范围、TypeScript 检查和来源发现纳入验收新位置；交付材料不得依赖 seed 专用检查或验收目录。导入、临时宿主复制、退出处理和错误注入同步调整，以独立宿主的真实流程验证交付完整性。文档说明分别归入[模块检查](../scripts/module-checks/README.zh.md)、[接入验收](../tests/adoption/README.zh.md)与各领域入口。原 shared 说明的解析、发现、条件引用、清理职责和调用方验证要求全部迁入相应说明。
 
 当前来源条目保留 original、历史变更和移动前目标，新目标及精确补丁按字节更新；被拆分的说明保留原历史来源，新的验收说明单独记录。历史 Markdown 只修复有效链接，来源快照、原始输出和冻结 Notes 不改写。本次已有 OpenKnowledge 改动保持原样。实际命令、结果与覆盖限制由[本轮实施记录](records/script-layout/acceptance.md)维护。
+
+## K04 — 先抽取独立 CLI，再整合现有能力
+
+[第一阶段设计](designs/completed/2026_09_23-01-OpenKnowledge独立CLI抽取设计.md)收敛为上游 seed、lint、codebase-wiki 和 Wiki／OKF Skills 的独立抽取与必要适配。保留 `bv`、`.belveth/`、OKF 基础约束和成熟规则栈；Pack 为普通数据，规则为普通函数。现有能力归属、通用插件注册与生命周期后置，总体方向仍由 K03 保留。
+
+第一阶段以 `content.dir`、`pack` 和可选 `schemas` 取代尚未交付的插件配置；明确首次 seed 选择、配置冲突、`.belvethignore` 和 `project-no-mdx` 接入。验收分独立安装、命令行为、真实 Agent 生成与刷新三层。既有工具与历史不变，不宣称已替代原能力。提案同步阶段边界，保留 K01 至 K03 的追溯；本项只形成待验收设计，不包含产品实现或运行验收结果。
+
+## K05 — 独立 CLI 抽取与无服务验收
+
+在 `packages/cli/` 交付 `@belveth/cli`：`bv seed` 读取内置 codebase-wiki 数据，计划后排他写入；`bv lint` 直接调用上游 OKF、Frontmatter 和 Markdown 规则，另接 MDX 项目规则。目录与配置改用 `.belveth/`，Skills 使用原生文件工具。保留单包 TypeScript 源码、GPL-3.0-or-later 许可与 NOTICE，不变更原仓库许可；移除无消费者的 Skill 分发 plugin.json，不引入运行时插件机制。
+
+| 上游要求或行为 | 目标适配与理由 | 验证 |
+|---|---|---|
+| server 中的 seed 与宿主探测、服务配置及安装上报耦合 | 保留 Pack、模板与 YAML 生成，外层改为普通项目文件计划、创建和保留；写入失败立即停止并报告已完成部分 | 预览、首次创建、重复运行、路径冲突、部分失败恢复 |
+| Wiki 路径含 wiki 前缀，首页缺类型；根占位页的 title 与一级标题重复 | 路径相对内容根，补充 Overview 类型，保留 title 并去掉重复标题 | 新骨架直接 lint 通过，无 wiki/wiki |
+| 上游规则包装吞掉异常，unified-lint-rule 还会将异常转成普通诊断 | 单独保留规则执行错误并在解析管线后抛出，入口归入失败；无效 Schema 显式报告 | 故障注入、缺失及不可编译 Schema 返回失败 |
+| 无效文档 YAML 可被当作空对象 | 先检查 YAML 语法、重复键与映射类型，作为文档问题报告 | 文档语法负例退出 1，工具配置错误退出 2 |
+| 产品配置支持多层覆盖，完整 lint 与产品扫描范围不同 | 单项目严格配置，共用显式文件与目录的范围，项目 ignore 与 MDX 检查明确执行 | 路径、空范围、映射覆盖、ignore 继承与 MDX 正反例 |
+| Skill 依赖 MCP、服务预览与链接索引 | 保留调查、范围及页面确认、来源、profile、刷新和日志方法；改用原生文件与 bv lint，声明图谱和事实核对限度 | 格式检查、隔离宿主生成和真实代码变更刷新 |
+
+逐文件上游原文、目标、哈希和补丁进入清单，来源基线固定为 `d167c0252601810781c408417c65b215ccee846f`。原有代码和历史不改写；工作区新增包入口与检查接入不改变既有工具职责。具体版本、操作和覆盖限度见[本轮验收记录](records/open-knowledge/cli-acceptance-20260923/acceptance.md)。
+
+## K06 — 内置 Pack 文件树解耦设计
+
+[文件树设计](designs/completed/2026_09_23-02-内置Pack文件树解耦设计.md)将 codebase-wiki 的维护入口从 TypeScript 内容常量调整为拟交付的 Markdown／YAML 资源树，资源相对路径直接对应 content.dir 内的目标。选择文件树而非额外 pack.yml 映射，减少当前一一对应资源的重复维护；配置仍按参数生成，Skills 安装保持原样。
+
+本项只形成待验收设计并同步提案，未修改产品代码或创建 Pack 资源。实施须证明迁移前后输出字节一致、资源修改可生效、预览及文件保护不变，以及仓库外安装包含隐藏目录资源。不引入本地自定义 Pack、模板引擎、自动升级或 AGENTS.md 知识入口。
+
+## K07 — 内置 Pack 文件树实施
+
+按[文件树设计](designs/completed/2026_09_23-02-内置Pack文件树解耦设计.md)，将现有 TypeScript 常量实际生成的 12 份 Wiki 文件原样迁入 `packages/cli/assets/packs/codebase-wiki/`，包括 5 份目录说明、5 份模板、首页与日志。`pack.ts` 改为读取普通文件树，包含隐藏目录并保留 Buffer 字节；拒绝符号链接与非普通文件。seed 将相对路径放到 content.dir 下，先完成资源读取和路径计划，再沿用原有创建／保留逻辑。
+
+迁移前后的 16 份生成文件（含配置和 Skills）路径及 SHA-256 一致。独立安装实际包含 12 份 Pack 文件，其中 10 份位于隐藏目录；安装后的输出再次与基线一致。隔离测试修改资源、新增模板后无需重新构建即可改变新项目结果，不可读资源在写入前失败。预览、重跑、配置和 Skills 行为继续由原测试验证，详见[验收记录](records/open-knowledge/pack-tree-20260923/acceptance.md)。
+
+本次没有改写 Pack 正文，没有增加自定义 Pack、变量替换、自动升级或 AGENTS.md 入口。历史上游 starter.ts、第一阶段映射与验收记录不变；新的资源条目以本次迁移前生成文件为字节来源，关联原 Pack 实现快照及既有 OpenKnowledge 来源。当前 pack.ts 的补丁保留从原常量到读取器的演进，不能将读取器误认为上游原样实现。

@@ -1,0 +1,117 @@
+{
+  "sourceRepository": "inkeep/open-knowledge",
+  "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+  "files": [
+    {
+      "source": "packages/core/src/constants/doc-extensions.ts",
+      "target": "packages/cli/src/upstream/constants/doc-extensions.ts"
+    },
+    {
+      "source": "packages/core/src/constants/reserved-docs.ts",
+      "target": "packages/cli/src/upstream/constants/reserved-docs.ts"
+    },
+    {
+      "source": "packages/core/src/extensions/frontmatter.ts",
+      "target": "packages/cli/src/upstream/extensions/frontmatter.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/applies-to.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/applies-to.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/default-config.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/default-config.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/frontmatter-validate.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/frontmatter-validate.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/markdownlint-runner.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/markdownlint-runner.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/okf-frontmatter/paths.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/okf-frontmatter/paths.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/okf-frontmatter/registry.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/okf-frontmatter/registry.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/okf-frontmatter/schemas.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/okf-frontmatter/schemas.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/okf-rule-meta.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/okf-rule-meta.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/okf-rules.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/okf-rules.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/okf-runner.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/okf-runner.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/rules/index-shape.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/rules/index-shape.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/rules/log-shape.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/rules/log-shape.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/rules/no-wiki-links.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/rules/no-wiki-links.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/rules/reserved-casing.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/rules/reserved-casing.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/types.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/types.ts"
+    },
+    {
+      "source": "packages/core/src/markdown/lint/okf-project/rules.ts",
+      "target": "packages/cli/src/upstream/markdown/lint/okf-project/rules.ts"
+    },
+    {
+      "source": "packages/server/src/seed/starter.ts",
+      "target": "packages/cli/src/pack.ts"
+    },
+    {
+      "source": "packages/server/assets/skills/packs/codebase-wiki/SKILL.md",
+      "target": "packages/cli/assets/skills/codebase-wiki/SKILL.md"
+    },
+    {
+      "source": "packages/server/assets/skills/packs/codebase-wiki/references/generate-and-refresh.md",
+      "target": "packages/cli/assets/skills/codebase-wiki/references/generate-and-refresh.md"
+    },
+    {
+      "source": "packages/server/assets/skills/packs/okf/SKILL.md",
+      "target": "packages/cli/assets/skills/okf/SKILL.md"
+    },
+    {
+      "source": "LICENSE",
+      "target": "packages/cli/LICENSE"
+    },
+    {
+      "source": "packages/server/src/lint/markdownlint-discovery.ts",
+      "target": "packages/cli/src/markdown-config.ts"
+    }
+  ],
+  "excludedDistributionManifests": [
+    {
+      "source": "packages/server/assets/skills/packs/codebase-wiki/plugin.json",
+      "target": "packages/cli/assets/skills/codebase-wiki/plugin.json"
+    },
+    {
+      "source": "packages/server/assets/skills/packs/okf/plugin.json",
+      "target": "packages/cli/assets/skills/okf/plugin.json"
+    }
+  ],
+  "seedOuterLayer": "Reimplemented from plan/apply behavior; no service discovery, telemetry or host projection"
+}

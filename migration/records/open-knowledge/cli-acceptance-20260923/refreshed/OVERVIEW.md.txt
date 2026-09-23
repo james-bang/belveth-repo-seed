@@ -1,0 +1,28 @@
+---
+type: Overview
+profile: internal/tour
+source_commit: fd1e3fd4749f398ddd727e2b4200604f0896c914
+---
+
+# Markdown link checker
+
+This Wiki covers the relative-link checker in belveth-repo-seed at the recorded source revision. It is an acceptance exercise for the standalone CLI, not a description of the entire repository or of its current working tree.
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+    Manifest[Markdown scope] --> Checker[Link checker]
+    Parser[GFM parser] --> Checker
+    Checker --> Files[Filesystem targets]
+    Checker --> Anchors[Cached heading anchors]
+    Checker --> Result[Diagnostics and exit code]
+```
+
+## Navigation
+
+- [Architecture](architecture/link-checker.md): responsibilities and limits.
+- [Link validation flow](flows/check-links.md): from source Markdown to a violation.
+- [Wiki log](log.md): generation and refresh evidence.
+
+Source entry: [verify-md-links.ts](../scripts/markdown/verify-md-links.ts), particularly `findViolations()` and its command entry. Existing repository guidance remains in [README](../README.md).

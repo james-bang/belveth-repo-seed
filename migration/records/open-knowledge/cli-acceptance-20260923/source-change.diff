@@ -1,0 +1,40 @@
+diff --git a/scripts/markdown/verify-md-links.ts b/scripts/markdown/verify-md-links.ts
+index af3c905..556f454 100644
+--- a/scripts/markdown/verify-md-links.ts
++++ b/scripts/markdown/verify-md-links.ts
+@@ -12,6 +12,7 @@ import { dirname, relative, resolve } from 'node:path'
+ import type { Nodes } from 'mdast'
+ import { markdownHeadingLines, parseMarkdown, visitMarkdown } from '../shared/markdown.ts'
+ import { markdownFiles } from './markdown-scope.ts'
++import { conditionalSkillLinks } from '../shared/conditional-links.ts'
+ 
+ const root = resolve(import.meta.dirname, '../..')
+ 
+@@ -161,6 +162,8 @@ export function findViolations(
+     const target = pathPart(url)
+     const resolved = target === '' ? absPath : resolve(dir, target)
+     if (!existsSync(resolved)) {
++      const conditional = conditionalSkillLinks[file]
++      if (conditional?.targets.includes(relative(scanRoot, resolved)) && !existsSync(resolve(scanRoot, conditional.entry))) return
+       out.push({ file, line: node.position?.start.line ?? 0, url, reason: 'target' })
+       return
+     }
+diff --git a/scripts/shared/conditional-links.ts b/scripts/shared/conditional-links.ts
+new file mode 100644
+index 0000000..ad69665
+--- /dev/null
++++ b/scripts/shared/conditional-links.ts
+@@ -0,0 +1,13 @@
++/** Exact optional references used only after the project adopts the named capability. */
++export const conditionalSkillLinks: Record<string, { entry: string; module: string; targets: string[] }> = {
++  '.agents/skills/dsh-archive-agent-notes/SKILL.md': {
++    entry: '.agents/notes/README.md',
++    module: 'notes',
++    targets: ['.agents/notes/README.md', '.agents/notes/archived/AGENTS.md', 'scripts/notes/README.md'],
++  },
++  '.agents/skills/dsh-translate-docs/SKILL.md': {
++    entry: 'docs/i18n/README.md',
++    module: 'i18n',
++    targets: ['docs/i18n/README.md', 'docs/i18n/translation-rules.md', 'docs/i18n/terminology.md', 'docs/i18n/translation-prompt.md', 'docs/i18n/style-samples.md', 'scripts/i18n/translation-pairing.manifest.json'],
++  },
++}

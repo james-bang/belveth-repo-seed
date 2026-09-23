@@ -1,0 +1,76 @@
+$ vitest run && pnpm --filter @belveth/cli build && pnpm --filter @belveth/cli test
+
+ RUN  v4.1.11 /workspace/repo
+
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+
+ Test Files  14 passed (14)
+      Tests  313 passed (313)
+   Start at  10:45:28
+   Duration  27.96s (transform 1.02s, setup 0ms, import 2.00s, tests 57.85s, environment 1ms)
+
+$ node build.mjs
+$ node --import tsx --test test/*.test.ts
+✔ dry-run checks resources without creating paths; seed preserves edited files and complete Skills (706.490304ms)
+✔ configuration selection, invalid data and unsupported arguments fail with one JSON result (820.283414ms)
+✔ seed validates all target conflicts before writing (165.531036ms)
+✔ project escape and dangling symlinks are rejected without outside writes (490.974014ms)
+✔ OKF metadata, reserved files and real locations; lint is read-only (584.50774ms)
+✔ malformed, duplicate, non-map and unclosed YAML yield document findings (688.159899ms)
+✔ project Schema matches extensionless paths, combines constraints and fails for missing or invalid resources (939.775399ms)
+✔ invalid globs and zero-match mappings are execution failures (342.801216ms)
+✔ ignore rules apply equally to explicit targets, resources are excluded, MDX is reported (914.061767ms)
+✔ nearest native config and local extends work; executable configs are never executed (758.110472ms)
+✔ rule exceptions propagate rather than disappearing as a clean result (4.598507ms)
+✔ body rules retain Wiki-link, log order, index shape and casing findings (202.244646ms)
+✔ nested ignores can reinclude files; custom Skill resources are not knowledge pages (391.896707ms)
+✔ two matching schemas both constrain a document (196.864497ms)
+✔ seed reports partial writes and a retry completes without replacing prior content (334.050585ms)
+✔ Pack reader preserves hidden paths and exact bytes and rejects missing, unreadable or symlinked resources (4.550769ms)
+✔ editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective (337.797828ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8111.441139

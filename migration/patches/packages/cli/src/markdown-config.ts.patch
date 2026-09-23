@@ -1,0 +1,14 @@
+--- migration/upstream/open-knowledge/packages/server/src/lint/markdownlint-discovery.ts.txt
++++ packages/cli/src/markdown-config.ts
+@@ -3 +3 @@
+-import type { MarkdownlintRuleSetting } from '@inkeep/open-knowledge-core';
++import type { MarkdownlintRuleSetting } from './upstream/markdown/lint/types.ts';
+@@ -6 +6,2 @@
+-import { isInside } from './fs-safety.ts';
++import { inside } from './config.ts';
++const isInside = (path: string, root: string) => inside(root, path);
+@@ -12,0 +14 @@
++  '.markdownlint.js',
+@@ -178 +180 @@
+-    if (name.endsWith('.yaml') || name.endsWith('.yml')) return { value: parseYaml(raw) };
++    if (name.endsWith('.yaml') || name.endsWith('.yml') || (name.endsWith('.markdownlintrc') && !raw.trimStart().startsWith('{'))) return { value: parseYaml(raw) };

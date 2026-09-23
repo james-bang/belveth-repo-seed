@@ -1,0 +1,33 @@
+--- migration/upstream/open-knowledge/packages/server/assets/skills/packs/okf/SKILL.md.txt
++++ packages/cli/assets/skills/okf/SKILL.md
+@@ -2,5 +2,2 @@
+-name: okf-knowledge-base
+-description: "Open Knowledge Format (OKF) v0.2 guidance. Use when creating, reading, reviewing, or maintaining an OKF bundle; responding to OpenKnowledge `okf` plugin warnings; or choosing types, provenance, links, indexes, or logs."
+-compatibility: "Any agent host with the OpenKnowledge MCP server configured. The optional `okf` plugin provides continuous conformance feedback."
+-# This skill may live inside an OKF bundle, so it carries the required type.
+-type: Document
++name: okf
++description: "Open Knowledge Format (OKF) v0.2 guidance. Use when creating, reading, reviewing, or maintaining an OKF bundle; responding to `bv lint` OKF diagnostics; or choosing types, provenance, links, indexes, or logs."
+@@ -7,0 +5 @@
++  compatibility: "Agent with native file tools and bv lint. OKF checks apply to managed knowledge documents."
+@@ -14 +12 @@
+-[OKF v0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md) is a portable format for agent-readable knowledge: Markdown files, YAML frontmatter, and standard links. The `/open-knowledge` skill governs tool use; this skill covers OKF semantics.
++[OKF v0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md) is a portable format for agent-readable knowledge: Markdown files, YAML frontmatter, and standard links. Use native file tools to read and write knowledge, then run `bv lint`. This skill covers OKF semantics.
+@@ -47 +45 @@
+-## OpenKnowledge's `okf` plugin
++## BelVeth checks
+@@ -49 +47 @@
+-The optional project plugin provides continuous portability feedback without blocking writes:
++Run `bv lint --project <project>` after edits. OKF checks are the baseline for managed knowledge; project JSON Schemas add explicit domain constraints through `.belveth/config.yml`.
+@@ -51,7 +49,4 @@
+-- Write-time warnings and project audits check structure, frontmatter, reserved files, links, and `.mdx` use.
+-- `.ok/okf/*.schema.json` contains the precise field contracts. Read these generated files instead of guessing; do not edit them.
+-- Deterministic lint findings establish conformance. Agent judgment still establishes whether metadata is true and useful.
+-- Optional index generation maintains `index.md` files. Generated indexes are machine-owned: never edit them, because OpenKnowledge replaces their contents.
+-- `log.md` remains authored, not generated.
+-
+-The plugin is off by default and each rule can be disabled. Its value is early warning when OpenKnowledge-native content would be misread by another OKF consumer.
++- Built-in Schema definitions ship with the CLI source under `src/upstream/markdown/lint/okf-frontmatter/schemas.ts`; do not assume a service-generated `.ok/okf/` directory exists.
++- Exit 0 means checks completed without findings; 1 means document findings; 2 means configuration or execution failed. Resolve failures instead of interpreting them as clean content.
++- Lint checks metadata, reserved files, body structure, Markdown format and MDX portability. It does not validate link targets, generate indexes or establish factual truth.
++- Indexes and logs are authored files; keep links useful and logs truthful. Metadata authorship and verification must reflect real actions.

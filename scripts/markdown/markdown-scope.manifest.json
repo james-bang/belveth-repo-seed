@@ -11,7 +11,8 @@
     "migration/*.md",
     "migration/designs/**/*.md",
     "migration/records/**/*.md",
-    "migration/scripts/**/*.md"
+    "migration/scripts/**/*.md",
+    "packages/cli/README*.md"
   ],
   "ignore": [
     ".agents/notes/archived/**"

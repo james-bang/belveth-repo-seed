@@ -1,0 +1,35 @@
+---
+type: architecture
+tags: [wiki, architecture]
+---
+
+# Link checker architecture
+
+## Summary
+
+The checker validates relative Markdown links, images and definitions without rewriting documents. It checks local file existence and Markdown fragments; external URLs and root-absolute targets are outside its scope.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    Scope[markdownFiles] --> Scan[findViolations]
+    Parse[parseMarkdown] --> Scan
+    Scan --> Exists[existsSync]
+    Scan --> Cache[anchorCache]
+    Cache --> Slugs[documentAnchors]
+```
+
+## Key components
+
+[markdown-scope.ts](../../scripts/markdown/markdown-scope.ts) reads the host manifest and discovers eligible source documents. [markdown.ts](../../scripts/shared/markdown.ts) supplies GFM parsing and tree traversal. [verify-md-links.ts](../../scripts/markdown/verify-md-links.ts) owns path resolution, violations and anchor extraction.
+
+`anchorCache()` memoizes each target's anchors. `documentAnchors()` collects rendered headings and explicit HTML anchors, excluding fenced examples and comments. Repeated heading slugs receive available numeric suffixes.
+
+## Design decisions
+
+Scan exclusions do not prevent an included page from linking to an excluded target. A missing relative target produces a `target` violation unless it is an exact declared conditional Skill reference and that capability entry is absent. [conditional-links.ts](../../scripts/shared/conditional-links.ts) owns these references for Notes and i18n. Once the capability entry exists, a missing declared target is again a violation. An absent fragment in an existing Markdown file produces an `anchor` violation. Fragments on non-Markdown files are renderer-owned and are not judged.
+
+## Related
+
+[Validation flow](../flows/check-links.md) describes the resolution sequence. [Overview](../OVERVIEW.md) defines this Wiki's scope.

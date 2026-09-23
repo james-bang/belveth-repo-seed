@@ -16,8 +16,8 @@
     "gen-translation-brief": "tsx scripts/i18n/gen-translation-brief.ts",
     "verify-migration": "tsx migration/scripts/verify-migration.ts",
     "test:docs": "pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt",
-    "lint": "tsc --noEmit",
-    "test:tools": "vitest run",
+    "lint": "tsc --noEmit && pnpm --filter @belveth/cli lint",
+    "test:tools": "vitest run && pnpm --filter @belveth/cli build && pnpm --filter @belveth/cli test",
     "test:acceptance": "tsx migration/scripts/acceptance.ts",
     "verify-agent-note-classification": "tsx scripts/notes/verify-agent-note-classification.ts",
     "verify-agent-note-format": "tsx scripts/notes/verify-agent-note-format.ts",
@@ -27,7 +27,8 @@
     "verify-translation-prompt": "tsx scripts/i18n/verify-translation-prompt.ts",
     "test:acceptance:adoption": "tsx tests/adoption/acceptance.ts",
     "test:all": "pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption",
-    "verify-capabilities": "tsx scripts/module-checks/verify-capabilities.ts"
+    "verify-capabilities": "tsx scripts/module-checks/verify-capabilities.ts",
+    "build:cli": "pnpm --filter @belveth/cli build"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",

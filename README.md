@@ -10,6 +10,8 @@ English | [中文](README.zh.md)
 
 A foundation for AI agent collaboration, with shared practices and lasting project knowledge. Use bilingual content templates, Notes lifecycle rules, writing and development skills, pairing merges, and prompt tools. Adopt only the modules your project needs; business code can use another language.
 
+The independently installable [BelVeth CLI](packages/cli/README.md) provides `bv seed` and `bv lint` for codebase Wiki and OKF. It requires Node.js 24; the complete workspace checks now include this package. Existing adopted documentation tools retain their own requirements. The CLI package carries its own GPL-3.0-or-later license.
+
 ## Table of Contents
 
 - [Start](#start)

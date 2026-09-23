@@ -1,0 +1,16 @@
+--- migration/upstream/open-knowledge/packages/core/src/markdown/lint/okf-runner.ts.txt
++++ packages/cli/src/upstream/markdown/lint/okf-runner.ts
+@@ -15,0 +16 @@
++    okfFailure?: Error;
+@@ -25,5 +26,4 @@
+-    } catch (err) {
+-      console.warn(
+-        `[lint] OKF rule "${id}" failed${file.data.okfDocName ? ` on "${file.data.okfDocName}"` : ''}`,
+-        err,
+-      );
++    } catch (cause) {
++      // unified-lint-rule converts thrown errors into ordinary VFile messages.
++      // Preserve execution failures separately so the CLI can return exit 2.
++      file.data.okfFailure = new Error(`OKF rule ${id} failed: ${cause instanceof Error ? cause.message : String(cause)}`, { cause });
+@@ -75,0 +76 @@
++  if (file.data.okfFailure) throw file.data.okfFailure;

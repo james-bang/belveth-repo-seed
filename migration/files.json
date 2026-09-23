@@ -304,14 +304,14 @@
     },
     {
       "target": "README.i18n.yaml",
-      "targetHash": "7206447c10d50cdda42964d3aefbf0ee06020463334b866e165d31a2500ae522",
+      "targetHash": "d76bbe22b0a2aa060d5d17f7f6f5ec2f08c691b764e720e417b681f72fe4f108",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/README.i18n.yaml.patch",
-      "patchHash": "11807e721a16b70060c68efb1cc2495c6ef8aeed436f2dd345a58a24e246cbc2",
-      "change": "L01",
+      "patchHash": "33decfa5dc8af3fb2ef75ec25cb750c3ddf95ebaefe6fab368c69e4e19902042",
+      "change": "K05",
       "previousTarget": "README.i18n.yaml",
-      "previousChange": "P05",
+      "previousChange": "L01",
       "changeHistory": [
         "M07",
         "M15",
@@ -329,19 +329,20 @@
         "U01",
         "N03",
         "O02",
-        "P05"
+        "P05",
+        "L01"
       ]
     },
     {
       "target": "README.md",
-      "targetHash": "981e68ef6c0aab221a97444fb671524305ab8f256d80832895bfb6eeff06ccbb",
+      "targetHash": "6ec79d88507e2a83e47cebf5b8f08b910247442f677df1a044ccebb076eee247",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/README.md.patch",
-      "patchHash": "5a6e9ee78863dba1501ab21072c1efe5068767af5928e044f0142eddd4d18d55",
-      "change": "L01",
+      "patchHash": "fb707df78120c4be240897992dabf0936be942aadbdf7fc7fc2da6f6163727fd",
+      "change": "K05",
       "previousTarget": "README.md",
-      "previousChange": "P05",
+      "previousChange": "L01",
       "changeHistory": [
         "M06",
         "M15",
@@ -359,19 +360,20 @@
         "U01",
         "N03",
         "O02",
-        "P05"
+        "P05",
+        "L01"
       ]
     },
     {
       "target": "README.zh.md",
-      "targetHash": "f495279d5778baf8b6dfaa8873b7978ca157bc37923fe8bb0bef3ffc7e4bd7e1",
+      "targetHash": "e6701a78f9a9b4342b888966c0ccd86fbff5ab0e54a1feb6da505e5433b2569a",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/README.zh.md.patch",
-      "patchHash": "0c26ae7efc7d13db1f2d66c9b6fa91a48ec73c753b73f4239c60dc90c04e00aa",
-      "change": "L01",
+      "patchHash": "2cec358ef3aac8e7bf779d71c5fa8fe427eae5a2cf25dc90eba1dbb448b23b23",
+      "change": "K05",
       "previousTarget": "README.zh.md",
-      "previousChange": "P05",
+      "previousChange": "L01",
       "changeHistory": [
         "M06",
         "M15",
@@ -389,7 +391,8 @@
         "U01",
         "N03",
         "O02",
-        "P05"
+        "P05",
+        "L01"
       ]
     },
     {
@@ -562,40 +565,49 @@
     },
     {
       "target": "package.json",
-      "targetHash": "15b7de5e08987af54375d8d54955ad884e6563977528632465eac8a6f6e0cbe5",
+      "targetHash": "935f24f6597bd27293ec13c91feba4f972855f8a9a999075f61e9a57afe66d26",
       "original": "migration/upstream/package.json.txt",
       "originalHash": "766b5a990aca5d203457c11937f543256725d4a11487a85df5976c2e55a8e967",
       "patch": "migration/patches/package.json.patch",
-      "patchHash": "89304d8162d6589826a7600b4a89d1d2b9d779411963e6121a563507207ec826",
-      "change": "L01",
+      "patchHash": "c9f4326c561da32ec090432dccf3ae8f5b2c267373c0beba529970c314793a26",
+      "change": "K05",
       "previousTarget": "package.json",
-      "previousChange": "P04",
+      "previousChange": "L01",
       "changeHistory": [
         "M12",
         "M15",
         "N01",
         "F01",
         "P02",
-        "P04"
+        "P04",
+        "L01"
       ]
     },
     {
       "target": "pnpm-lock.yaml",
-      "targetHash": "b3c6396e615c58c9b6d44040fbb95739e28962a49be08a284ba6676a420cd981",
+      "targetHash": "fc61b6f30f955897db84ff63cc25e25762fa4e7602fea8fc7650cb3ba11e7326",
       "original": "migration/upstream/pnpm-lock.yaml.txt",
       "originalHash": "8477193cdc4bff957d95e8b6ca419f23a64082730ccb82a3a1f6f4498ccfd80b",
       "patch": "migration/patches/pnpm-lock.yaml.patch",
-      "patchHash": "1be99ee0e25daa7a47f7046b5256cad4260db47686ed3a26ab0f90f5418b2c44",
-      "change": "M12"
+      "patchHash": "653e15b52a4f52d6a7cf8c952fc65fbe27262c8c0613c5993e374feb4112c809",
+      "change": "K05",
+      "changeHistory": [
+        "M12"
+      ],
+      "previousChange": "M12"
     },
     {
       "target": "pnpm-workspace.yaml",
-      "targetHash": "b54116c133b74b3be37b21b615ef52cb91033d494efc9e5f49ce519ab45be2f8",
+      "targetHash": "80462a5c36194346739d0da92050f514fb29b9af4ae12f4077f81ca3b230b7af",
       "original": "migration/upstream/pnpm-workspace.yaml.txt",
       "originalHash": "88c2bbd65298646033589bb28eb9adabb6cb63f6ccbcd49c7f13475cb186e284",
       "patch": "migration/patches/pnpm-workspace.yaml.patch",
-      "patchHash": "f9fa9687695bc14aeb08680e131714cd4c376e34a21f5fcc9d21f016439de13f",
-      "change": "M12"
+      "patchHash": "c15e799c2dce8af309de70bb5ae211ab1484803d2aeeb59bb0b7d1824300efaa",
+      "change": "K05",
+      "changeHistory": [
+        "M12"
+      ],
+      "previousChange": "M12"
     },
     {
       "target": "migration/scripts/acceptance.ts",
@@ -2620,18 +2632,19 @@
     },
     {
       "target": "scripts/markdown/markdown-scope.manifest.json",
-      "targetHash": "2915f202e22c6e595a73a2bf9866effe19e23320bc79f9d905b31cdcda7f544f",
+      "targetHash": "084abb5cbe936e5e6f717b59c1b5876abadb4b82920acef6991c652bc9922eab",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/scripts/markdown/markdown-scope.manifest.json.patch",
-      "patchHash": "0b8d2cfef25abba8d517c409f37d9b2ce1a45064e1b09ccdeac07c1a6482b18f",
-      "change": "L01",
+      "patchHash": "12412597aaa6a0c267bf1c04adb4ae3d6587f3ad73f48f7b512730be76f7339b",
+      "change": "K05",
       "changeHistory": [
         "P01",
         "P04",
-        "P05"
+        "P05",
+        "L01"
       ],
-      "previousChange": "P05"
+      "previousChange": "L01"
     },
     {
       "target": "scripts/markdown/markdown-scope.ts",
@@ -3026,30 +3039,57 @@
     },
     {
       "target": ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md",
-      "targetHash": "f1c78f76c09dc8539e5147f5b3170c4daa5141dfa5f01e95ac09185ef0ef19a4",
+      "targetHash": "788f67b15a829caf93720d71d4e961bf657a36b2a4462f0b4c572d2215412e0f",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md.patch",
-      "patchHash": "43a59cabfb6d8a7530ee09dc937e9e34c13e20616684768cd9983e9a0bd0da39",
-      "change": "K01"
+      "patchHash": "3a47a06bf0ae8a9ac69217bf3879cf4fb899c7d3a320f653658e82861c7b73ff",
+      "change": "K07",
+      "changeHistory": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06"
+      ],
+      "previousChange": "K06"
     },
     {
       "target": ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md",
-      "targetHash": "70340b4da878c584fbce0be0a9712b80a065d01cba761c19958f2903b3ea3fd2",
+      "targetHash": "e05115667a1e675ad3b1e2ba6374b81b00f5f26c16ad40de2f4f65c7fe6fa612",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md.patch",
-      "patchHash": "a47c586ca8d8ea20875f332dcc77743c0df54eeea86058922fb6d8abaf05efde",
-      "change": "K01"
+      "patchHash": "462ccfd3e7e7f9e069d12de43f5bed29bd41c8d96f4b4c9cec12983112c11747",
+      "change": "K07",
+      "changeHistory": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06"
+      ],
+      "previousChange": "K06"
     },
     {
       "target": ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.i18n.yaml",
-      "targetHash": "b777b8b14cefbf7d4f869ec5ac5177ea060c6169b68bb27373ba6dd7b48fc061",
+      "targetHash": "0a0c109e8359964ba85a9c27fb32bbe42ac267d4f6de6e00e9b06c3d7bb784af",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.i18n.yaml.patch",
-      "patchHash": "3fc4f40848721824ca1f9baa21726216e35d7390d76804f1c02be2f2e4362772",
-      "change": "K01"
+      "patchHash": "b71633d0867cea9ab6a2f37df2080415f55c04ea3e5e412b3b5837d102e2d1df",
+      "change": "K07",
+      "changeHistory": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06"
+      ],
+      "previousChange": "K06"
     },
     {
       "target": ".agents/notes/implemented/simplification/2026-09-22-remove-unconsumed-material.md",
@@ -3085,16 +3125,8 @@
       "originalHash": null,
       "patch": "migration/patches/tests/adoption/README.zh.md.patch",
       "patchHash": "a09d50528cda816c06df2d410488e3583a6f2150fc2f58f1f241567695d92eb6",
-      "change": "L01"
-    },
-    {
-      "target": "tests/adoption/README.i18n.yaml",
-      "targetHash": "3e80f01ce5df9a8153187b09d7153c416700fcdbb8304ca7ce95b9aebc879620",
-      "original": null,
-      "originalHash": null,
-      "patch": "migration/patches/tests/adoption/README.i18n.yaml.patch",
-      "patchHash": "caafdd4755b9531c49a2be375a4f792c79248a1cffe35237660fb80156369a97",
-      "change": "L01"
+      "change": "L01",
+      "changeHistory": []
     },
     {
       "target": "tests/adoption/README.md",
@@ -3103,16 +3135,18 @@
       "originalHash": null,
       "patch": "migration/patches/tests/adoption/README.md.patch",
       "patchHash": "3c9f47a88b72789b515aca67f72b6dd80505050cae8d37d64e936a6b363099b1",
-      "change": "L01"
+      "change": "L01",
+      "changeHistory": []
     },
     {
-      "target": ".agents/notes/implemented/process/2026-09-22-script-responsibility-layout.md",
-      "targetHash": "650bded446f524d6ffffff176999a2167c258e697dc7f918da28cd3bdba0e830",
+      "target": "tests/adoption/README.i18n.yaml",
+      "targetHash": "3e80f01ce5df9a8153187b09d7153c416700fcdbb8304ca7ce95b9aebc879620",
       "original": null,
       "originalHash": null,
-      "patch": "migration/patches/.agents/notes/implemented/process/2026-09-22-script-responsibility-layout.md.patch",
-      "patchHash": "d2f3f7e8cdacb0a405ec6b876057e38bc889f5cbfb34e438f797bfc043542517",
-      "change": "L01"
+      "patch": "migration/patches/tests/adoption/README.i18n.yaml.patch",
+      "patchHash": "caafdd4755b9531c49a2be375a4f792c79248a1cffe35237660fb80156369a97",
+      "change": "L01",
+      "changeHistory": []
     },
     {
       "target": ".agents/notes/implemented/process/2026-09-22-script-responsibility-layout.zh.md",
@@ -3121,7 +3155,9 @@
       "originalHash": null,
       "patch": "migration/patches/.agents/notes/implemented/process/2026-09-22-script-responsibility-layout.zh.md.patch",
       "patchHash": "2d2aaba8498184ac2c4c60512436ab742a1f26061b4345464dd098fe96d4a93f",
-      "change": "L01"
+      "change": "L01",
+      "changeHistory": [],
+      "previousTarget": ".agents/notes/proposed/process/2026-09-22-script-responsibility-layout.zh.md"
     },
     {
       "target": ".agents/notes/implemented/process/2026-09-22-script-responsibility-layout.i18n.yaml",
@@ -3130,7 +3166,626 @@
       "originalHash": null,
       "patch": "migration/patches/.agents/notes/implemented/process/2026-09-22-script-responsibility-layout.i18n.yaml.patch",
       "patchHash": "b06ed7aa2313fa73b01236b7a89217cc8acf5646ec6cfd237651b7f7dd10b967",
-      "change": "L01"
+      "change": "L01",
+      "changeHistory": [],
+      "previousTarget": ".agents/notes/proposed/process/2026-09-22-script-responsibility-layout.i18n.yaml"
+    },
+    {
+      "target": ".agents/notes/implemented/process/2026-09-22-script-responsibility-layout.md",
+      "targetHash": "650bded446f524d6ffffff176999a2167c258e697dc7f918da28cd3bdba0e830",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/.agents/notes/implemented/process/2026-09-22-script-responsibility-layout.md.patch",
+      "patchHash": "d2f3f7e8cdacb0a405ec6b876057e38bc889f5cbfb34e438f797bfc043542517",
+      "change": "L01",
+      "changeHistory": [],
+      "previousTarget": ".agents/notes/proposed/process/2026-09-22-script-responsibility-layout.md"
+    },
+    {
+      "target": "packages/cli/.gitignore",
+      "targetHash": "824fe4c5608404c9fa88b0aefc1a42521db182276d01c8ba99cd1c59dfc381f7",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/.gitignore.patch",
+      "patchHash": "1e049ec3d5d434b5c2acc0ebfe7a61bc1430be353af6d41cc8ff17809c8cc364",
+      "change": "K05"
+    },
+    {
+      "target": "packages/cli/LICENSE",
+      "targetHash": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "original": "migration/upstream/open-knowledge/LICENSE.txt",
+      "originalHash": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "patch": "migration/patches/packages/cli/LICENSE.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "LICENSE"
+    },
+    {
+      "target": "packages/cli/NOTICE",
+      "targetHash": "6ab00f54358ae3336b317d2629c0054811cbf0c0bd12036f403ec99e220ddcc4",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/NOTICE.patch",
+      "patchHash": "38dfbe70b0956ba788a950c443ce31b43c8884c0e2044fbef438b3669e2f9fa2",
+      "change": "K05"
+    },
+    {
+      "target": "packages/cli/README.i18n.yaml",
+      "targetHash": "c8328518487934b13f5f93c7bf3e8e3d73bb39cd6cc1582424329a58c336f0e6",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/README.i18n.yaml.patch",
+      "patchHash": "bcd4dc9f3e37d6f67759d43d3c15eb72dcd3afe269aad931047644fca0d55b83",
+      "change": "K07",
+      "changeHistory": [
+        "K05"
+      ],
+      "previousChange": "K05"
+    },
+    {
+      "target": "packages/cli/README.md",
+      "targetHash": "983dc8a55f62c9c8a9150cc4921188cbe17d68e6a90868aed46ffd727d5ebaf6",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/README.md.patch",
+      "patchHash": "0aeffe87da20354c0ec6ba276bbd4a55ff4a7233528fa1d6e746e7692530f5a7",
+      "change": "K07",
+      "changeHistory": [
+        "K05"
+      ],
+      "previousChange": "K05"
+    },
+    {
+      "target": "packages/cli/README.zh.md",
+      "targetHash": "a2f5494868a7002c3c03463e7f3a324f6fb198dfa3d20416cb82cdf4b7a50157",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/README.zh.md.patch",
+      "patchHash": "a6e259139d441dcd17861a63c66366d63493cf50b815ebd6156f40427d1b9c0a",
+      "change": "K07",
+      "changeHistory": [
+        "K05"
+      ],
+      "previousChange": "K05"
+    },
+    {
+      "target": "packages/cli/assets/skills/codebase-wiki/SKILL.md",
+      "targetHash": "f73ba4066a6e240dff3f8bd62e3b9bd31984025e60639bc505711db65a147c07",
+      "original": "migration/upstream/open-knowledge/packages/server/assets/skills/packs/codebase-wiki/SKILL.md.txt",
+      "originalHash": "f68b7f77c8998190265758ff15fea85e6d81731961af469c9ddd8a1552f75f95",
+      "patch": "migration/patches/packages/cli/assets/skills/codebase-wiki/SKILL.md.patch",
+      "patchHash": "e551b727946fac015ed3883706e58acbc42e4a15501586ff311062541d4db56d",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/SKILL.md"
+    },
+    {
+      "target": "packages/cli/assets/skills/codebase-wiki/references/generate-and-refresh.md",
+      "targetHash": "a1eb8b67e87ea18896665f58a657aa3fbb88319880b1aedc8ebae73167bb26b8",
+      "original": "migration/upstream/open-knowledge/packages/server/assets/skills/packs/codebase-wiki/references/generate-and-refresh.md.txt",
+      "originalHash": "a5b1dc120905b5bfc796e7fd6a47ce606a1a254da3eaa4d4536e28cd8752a54c",
+      "patch": "migration/patches/packages/cli/assets/skills/codebase-wiki/references/generate-and-refresh.md.patch",
+      "patchHash": "9a68631f54ab4c36aaa8a50a922c45ccb2b8c2b06e2b491845dab3777ae68709",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/references/generate-and-refresh.md"
+    },
+    {
+      "target": "packages/cli/assets/skills/okf/SKILL.md",
+      "targetHash": "d72a1f0c18c866d6e616f470521f01aab583653d5600b1fb00978f703406f98d",
+      "original": "migration/upstream/open-knowledge/packages/server/assets/skills/packs/okf/SKILL.md.txt",
+      "originalHash": "f61ed100b8b72b1c28374f1ac3de064c3353ebf8bf6fb8e75eeed35a5a16bc59",
+      "patch": "migration/patches/packages/cli/assets/skills/okf/SKILL.md.patch",
+      "patchHash": "0eafc271e6ccf3316ba0c3772c70670365d05259fd168b49ce45ccefb3654d34",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/okf/SKILL.md"
+    },
+    {
+      "target": "packages/cli/build.mjs",
+      "targetHash": "3ca4bc0af6be212b16fa3de23f8acfa61f78d61b026c07516e0f57af46e24af4",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/build.mjs.patch",
+      "patchHash": "dc0c25278aaf7c59c5fd6af952f27f91ed5469e7e17481cf5dedd094920df664",
+      "change": "K05"
+    },
+    {
+      "target": "packages/cli/package.json",
+      "targetHash": "54ced0ee43752612b2c2ae41eb184760199fe199427d4dc3c950481e0d4699e2",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/package.json.patch",
+      "patchHash": "e8bf7f63be1364bf2ba9811718d541f0953bff160f6f739e04a746baa3b85052",
+      "change": "K05"
+    },
+    {
+      "target": "packages/cli/src/cli.ts",
+      "targetHash": "b8d844ef10ef6b59fd73220cc18f4752655cf986e547407381c3f6903b7d5da9",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/src/cli.ts.patch",
+      "patchHash": "4aa5dc6d8831e4153e77d44a6c563d48cce4f8649e3951c7d6085db0ade34db1",
+      "change": "K05"
+    },
+    {
+      "target": "packages/cli/src/config.ts",
+      "targetHash": "0062d9d709fa1ed6749bf2e9d390e2e0725ebd5145b4b3a7a2fd6ab0a771bbda",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/src/config.ts.patch",
+      "patchHash": "d4b047f5ec56d0d8686c4dc975ed6073e2134faf4d79f3e554249f5d7622d8f3",
+      "change": "K05"
+    },
+    {
+      "target": "packages/cli/src/lint.ts",
+      "targetHash": "1b0287fb98df8bda6ed3d9dfe292ab8ff76443d307b1078b4a4a1a9e99ec222f",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/src/lint.ts.patch",
+      "patchHash": "227db35783ef33d45156907e9d697ebf4afac404e831abeb24df66ca97ee2188",
+      "change": "K05"
+    },
+    {
+      "target": "packages/cli/src/markdown-config.ts",
+      "targetHash": "0563c438c40510dd771555e9eda5dc3a0625111d8ba9992fca6d00b2e109594c",
+      "original": "migration/upstream/open-knowledge/packages/server/src/lint/markdownlint-discovery.ts.txt",
+      "originalHash": "cdfa8cb1c83470e1ef4be30f3fd49d559b6f68ec0337e3e4f61f5e5caa6c51c7",
+      "patch": "migration/patches/packages/cli/src/markdown-config.ts.patch",
+      "patchHash": "0479bddf571f18dd3895a1e5bd6164e4dcff5839baf6b7f43ce7a00d2061d733",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/lint/markdownlint-discovery.ts"
+    },
+    {
+      "target": "packages/cli/src/pack.ts",
+      "targetHash": "594757e135df39e6cdf7d93b04ffbb970e291cfd6ef81da07a3f5aa20c2cd55d",
+      "original": "migration/upstream/open-knowledge/packages/server/src/seed/starter.ts.txt",
+      "originalHash": "c7afe4d287b162a5fd2bf2c8a71ebac7216988f83b882fcc91daeaef11ce9445",
+      "patch": "migration/patches/packages/cli/src/pack.ts.patch",
+      "patchHash": "a65982db55779a3afe6a3b9a52937817a5fd664a2edb81be12bbdc982948dfcf",
+      "change": "K07",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts",
+      "changeHistory": [
+        "K05"
+      ],
+      "previousChange": "K05"
+    },
+    {
+      "target": "packages/cli/src/result.ts",
+      "targetHash": "ca10cf9516793861636a90812a47a6599677f9bf8afc640f4e333014a761b930",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/src/result.ts.patch",
+      "patchHash": "ff9948fced7873e135fdb96a3ed4802ea2601919bdcccf889dd29d78889c8136",
+      "change": "K05"
+    },
+    {
+      "target": "packages/cli/src/seed.ts",
+      "targetHash": "3dd27fd9ef8b489b3f094a6030279f3a76a2b115c973f7fa0b417f0fa150cc7d",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/src/seed.ts.patch",
+      "patchHash": "27eaa957984356b2ce677d89b10a54e7cb5415e9121208c04d5f0f5f0b61d74e",
+      "change": "K07",
+      "changeHistory": [
+        "K05"
+      ],
+      "previousChange": "K05"
+    },
+    {
+      "target": "packages/cli/src/upstream/constants/doc-extensions.ts",
+      "targetHash": "79f3d7ee66b936c6271a234febebd58c8865451982b61fd00260682cdd5333b4",
+      "original": "migration/upstream/open-knowledge/packages/core/src/constants/doc-extensions.ts.txt",
+      "originalHash": "79f3d7ee66b936c6271a234febebd58c8865451982b61fd00260682cdd5333b4",
+      "patch": "migration/patches/packages/cli/src/upstream/constants/doc-extensions.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/constants/doc-extensions.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/constants/reserved-docs.ts",
+      "targetHash": "307a29a045f949f19f791cd643d0b62cbef89c1c079760c68b8344d0f382f689",
+      "original": "migration/upstream/open-knowledge/packages/core/src/constants/reserved-docs.ts.txt",
+      "originalHash": "307a29a045f949f19f791cd643d0b62cbef89c1c079760c68b8344d0f382f689",
+      "patch": "migration/patches/packages/cli/src/upstream/constants/reserved-docs.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/constants/reserved-docs.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/extensions/frontmatter.ts",
+      "targetHash": "9bb833003976975c87c9eb343f88f830ea4a8db3431c36dbfc7cf35b6f51eb80",
+      "original": "migration/upstream/open-knowledge/packages/core/src/extensions/frontmatter.ts.txt",
+      "originalHash": "9bb833003976975c87c9eb343f88f830ea4a8db3431c36dbfc7cf35b6f51eb80",
+      "patch": "migration/patches/packages/cli/src/upstream/extensions/frontmatter.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/extensions/frontmatter.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/applies-to.ts",
+      "targetHash": "2b898dbddf131cf0eb6f533f33325cbd85df7ca54965c153c48ab5bafff67ecd",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/applies-to.ts.txt",
+      "originalHash": "2b898dbddf131cf0eb6f533f33325cbd85df7ca54965c153c48ab5bafff67ecd",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/applies-to.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/applies-to.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/default-config.ts",
+      "targetHash": "b07e625532faf68c1e034b53f0a49d6b72f4eb67ff38ad8078e485f4592eb3ea",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/default-config.ts.txt",
+      "originalHash": "b07e625532faf68c1e034b53f0a49d6b72f4eb67ff38ad8078e485f4592eb3ea",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/default-config.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/default-config.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/frontmatter-validate.ts",
+      "targetHash": "c2155047e0e4fa641b4bab4975b37cccf9af35947c50c0cf65edfba9cb1d2898",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/frontmatter-validate.ts.txt",
+      "originalHash": "cfcc3e60b9516f7ed95bc5e0eb7745c149a91f023d4112f0603ddc6e81ce4938",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/frontmatter-validate.ts.patch",
+      "patchHash": "f5334d878e070c58a619b51ced51cc9fcc2e4d2347d79b67b96b2d05e97264f7",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/frontmatter-validate.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/markdownlint-runner.ts",
+      "targetHash": "2c10d0092a93c9418820cba1b46de09ab69213353529c71fb6ab544f3bb369a1",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/markdownlint-runner.ts.txt",
+      "originalHash": "2c10d0092a93c9418820cba1b46de09ab69213353529c71fb6ab544f3bb369a1",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/markdownlint-runner.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/markdownlint-runner.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/okf-frontmatter/paths.ts",
+      "targetHash": "0f5d404cdb12fc20ae4953a59762ca95dc1ee115adcafa8694897ecf9731b3f7",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/okf-frontmatter/paths.ts.txt",
+      "originalHash": "84b7e49a28ed4760e560d1e3af7a4314a422053368a1c59a4985fb3bc3a1c786",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/okf-frontmatter/paths.ts.patch",
+      "patchHash": "0a2fc08ef216f79994016600a093d37afc42467576cb9554fccd5ae3cd95ac79",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/okf-frontmatter/paths.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/okf-frontmatter/registry.ts",
+      "targetHash": "5ad5ed9d4d4736e03ac055df4afd8f574594ebe8263d05db4a171d7cf78deb3d",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/okf-frontmatter/registry.ts.txt",
+      "originalHash": "5ad5ed9d4d4736e03ac055df4afd8f574594ebe8263d05db4a171d7cf78deb3d",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/okf-frontmatter/registry.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/okf-frontmatter/registry.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/okf-frontmatter/schemas.ts",
+      "targetHash": "59010bb3b3e8fa9f4dd35c5fe911adff431efb26c5c49b7db36fa5bd97df0b35",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/okf-frontmatter/schemas.ts.txt",
+      "originalHash": "59010bb3b3e8fa9f4dd35c5fe911adff431efb26c5c49b7db36fa5bd97df0b35",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/okf-frontmatter/schemas.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/okf-frontmatter/schemas.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/okf-project/rules.ts",
+      "targetHash": "d5e4183247b7fba2d28b3307d2ada8da9a9e2c3918010f901fc9eab77468c2d3",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/okf-project/rules.ts.txt",
+      "originalHash": "d5e4183247b7fba2d28b3307d2ada8da9a9e2c3918010f901fc9eab77468c2d3",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/okf-project/rules.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/okf-project/rules.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/okf-rule-meta.ts",
+      "targetHash": "448bf94094d1b4d1a05f90b8e9fefd6f5f7fb68bb9333bd382049c23239b3630",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/okf-rule-meta.ts.txt",
+      "originalHash": "448bf94094d1b4d1a05f90b8e9fefd6f5f7fb68bb9333bd382049c23239b3630",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/okf-rule-meta.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/okf-rule-meta.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/okf-rules.ts",
+      "targetHash": "80dea00dcf60765adc42ffb6f3c54603b58ded40c1c3571918676b42e2bd81c4",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/okf-rules.ts.txt",
+      "originalHash": "80dea00dcf60765adc42ffb6f3c54603b58ded40c1c3571918676b42e2bd81c4",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/okf-rules.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/okf-rules.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/okf-runner.ts",
+      "targetHash": "fab818d547fd62294633e135bdc974341f5f18d955608487e9782bbd348ff536",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/okf-runner.ts.txt",
+      "originalHash": "69a989936c452d8d4299bcb07f5000f811ca7c39adfab5bae81464a5301fdc24",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/okf-runner.ts.patch",
+      "patchHash": "3b1f02bc79e26345b52d86c9f3cd29a396a910e063f6554502a07c01718fd96e",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/okf-runner.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/rules/index-shape.ts",
+      "targetHash": "022989cf589771278c0bd8241d844a9461deed32f374873c7553838510f6038c",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/rules/index-shape.ts.txt",
+      "originalHash": "022989cf589771278c0bd8241d844a9461deed32f374873c7553838510f6038c",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/rules/index-shape.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/rules/index-shape.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/rules/log-shape.ts",
+      "targetHash": "d98212a098c95b4d35fd8694be80e732daed54660c0444cf5d5c279c13c149e0",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/rules/log-shape.ts.txt",
+      "originalHash": "d98212a098c95b4d35fd8694be80e732daed54660c0444cf5d5c279c13c149e0",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/rules/log-shape.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/rules/log-shape.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/rules/no-wiki-links.ts",
+      "targetHash": "00765c98622f047a9a7a08a0cab9ae061bf7b25ddc74b8f977e4f29852c85d11",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/rules/no-wiki-links.ts.txt",
+      "originalHash": "00765c98622f047a9a7a08a0cab9ae061bf7b25ddc74b8f977e4f29852c85d11",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/rules/no-wiki-links.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/rules/no-wiki-links.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/rules/reserved-casing.ts",
+      "targetHash": "90fbd3421da59e35da39bce0a8778383a76f1b5878947e0b8cc288291d49d88a",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/rules/reserved-casing.ts.txt",
+      "originalHash": "90fbd3421da59e35da39bce0a8778383a76f1b5878947e0b8cc288291d49d88a",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/rules/reserved-casing.ts.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/rules/reserved-casing.ts"
+    },
+    {
+      "target": "packages/cli/src/upstream/markdown/lint/types.ts",
+      "targetHash": "fad66a86121853c95685f10efaa50cd578ab2f909c5fcf4f037d4b4cf5d7be3e",
+      "original": "migration/upstream/open-knowledge/packages/core/src/markdown/lint/types.ts.txt",
+      "originalHash": "629f70ce32db25375af4e03b0616135ee19e5f3c167c3bda0752f63cab3ce348",
+      "patch": "migration/patches/packages/cli/src/upstream/markdown/lint/types.ts.patch",
+      "patchHash": "09705732f3a09038c99e3c508211c5b4efb762c9b443df90fd586529a4c07c23",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/core/src/markdown/lint/types.ts"
+    },
+    {
+      "target": "packages/cli/test/cli.test.ts",
+      "targetHash": "ab44e1ecd64d2807249daa8a826f5f45df113e5ae81656b08291ad7d30ad95c6",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/test/cli.test.ts.patch",
+      "patchHash": "ae7c708fd970d5f68c5a649f05e1c181d7549150ebc32511bf6fe6789b7c9403",
+      "change": "K07",
+      "changeHistory": [
+        "K05"
+      ],
+      "previousChange": "K05"
+    },
+    {
+      "target": "packages/cli/tsconfig.json",
+      "targetHash": "861f5abe79cc3f48edbab8d96ea8af62bbee52c4bd53f22c6de56ffba22b6a87",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/tsconfig.json.patch",
+      "patchHash": "1c22df7a2f0bfda97de912bfeb8d56a79823055d106a5ca0a454c7f3a050bd74",
+      "change": "K05"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/log.md",
+      "targetHash": "e383daa43079ec4f3bd4968aa86d4127511c488d66a442b6b52f98cb310a4a1b",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/log.md.txt",
+      "originalHash": "e383daa43079ec4f3bd4968aa86d4127511c488d66a442b6b52f98cb310a4a1b",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/log.md.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/OVERVIEW.md",
+      "targetHash": "bb060623a7210a4d6afee90333bdc22f52760336ee7b42c6044c3c9a20588574",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/OVERVIEW.md.txt",
+      "originalHash": "bb060623a7210a4d6afee90333bdc22f52760336ee7b42c6044c3c9a20588574",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/OVERVIEW.md.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/guides/.belveth/frontmatter.yml",
+      "targetHash": "5d799a31fd8547cb60c7294566801409a2e2b00d81036f6d383c26c887221f7f",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/guides/.belveth/frontmatter.yml.txt",
+      "originalHash": "5d799a31fd8547cb60c7294566801409a2e2b00d81036f6d383c26c887221f7f",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/guides/.belveth/frontmatter.yml.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/guides/.belveth/templates/guide-page.md",
+      "targetHash": "a2070f60ae82ebf5f44468a304151ec279d254dff493de1d56f675e650fc96e3",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/guides/.belveth/templates/guide-page.md.txt",
+      "originalHash": "a2070f60ae82ebf5f44468a304151ec279d254dff493de1d56f675e650fc96e3",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/guides/.belveth/templates/guide-page.md.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/architecture/.belveth/frontmatter.yml",
+      "targetHash": "3063ee358169c78e62d3565129260be602ae3190a5e6b7ab4e232166748afb59",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/architecture/.belveth/frontmatter.yml.txt",
+      "originalHash": "3063ee358169c78e62d3565129260be602ae3190a5e6b7ab4e232166748afb59",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/architecture/.belveth/frontmatter.yml.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/architecture/.belveth/templates/architecture-page.md",
+      "targetHash": "2451562d6bb3058e3874ddfcfaf36197063302867121b1181ea775f35cc4a2d9",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/architecture/.belveth/templates/architecture-page.md.txt",
+      "originalHash": "2451562d6bb3058e3874ddfcfaf36197063302867121b1181ea775f35cc4a2d9",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/architecture/.belveth/templates/architecture-page.md.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/concepts/.belveth/frontmatter.yml",
+      "targetHash": "e8a3ac42db677950e5bc8cc0a64a6d42ed25c083d20d33b42e0e8e7da16af0ed",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/concepts/.belveth/frontmatter.yml.txt",
+      "originalHash": "e8a3ac42db677950e5bc8cc0a64a6d42ed25c083d20d33b42e0e8e7da16af0ed",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/concepts/.belveth/frontmatter.yml.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/concepts/.belveth/templates/concept-page.md",
+      "targetHash": "7dcf17e571f314288ef980a2ad3fbe0759aa3acc5446bc9554ae39b04805f4e2",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/concepts/.belveth/templates/concept-page.md.txt",
+      "originalHash": "7dcf17e571f314288ef980a2ad3fbe0759aa3acc5446bc9554ae39b04805f4e2",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/concepts/.belveth/templates/concept-page.md.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/flows/.belveth/frontmatter.yml",
+      "targetHash": "ffd7303d8620f7c6c425a4d429a9594d8847b799157741739150e749ba98c662",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/flows/.belveth/frontmatter.yml.txt",
+      "originalHash": "ffd7303d8620f7c6c425a4d429a9594d8847b799157741739150e749ba98c662",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/flows/.belveth/frontmatter.yml.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/flows/.belveth/templates/flow-page.md",
+      "targetHash": "7c4d35bc1e88224712a82a1d325a98419a83efc49a6b19c9c6883fd8ca9faeff",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/flows/.belveth/templates/flow-page.md.txt",
+      "originalHash": "7c4d35bc1e88224712a82a1d325a98419a83efc49a6b19c9c6883fd8ca9faeff",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/flows/.belveth/templates/flow-page.md.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/modules/.belveth/frontmatter.yml",
+      "targetHash": "ee00604c04e22f71f60da7034770425ed7e96408d283ba1288cc75d74eecc2ff",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/modules/.belveth/frontmatter.yml.txt",
+      "originalHash": "ee00604c04e22f71f60da7034770425ed7e96408d283ba1288cc75d74eecc2ff",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/modules/.belveth/frontmatter.yml.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/modules/.belveth/templates/module-page.md",
+      "targetHash": "7d31c1ec2b36916ae47cb3c5c3b71bee000d02b40fbfbf7b9cd12aa4041a8a1b",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/modules/.belveth/templates/module-page.md.txt",
+      "originalHash": "7d31c1ec2b36916ae47cb3c5c3b71bee000d02b40fbfbf7b9cd12aa4041a8a1b",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/modules/.belveth/templates/module-page.md.patch",
+      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "K07",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts"
     }
   ],
   "references": [
@@ -3877,6 +4532,10 @@
       "hash": "1fcc6058a0a482265c299511868ea53bf1ddad302889cf13cee4ffe2c0609cdc",
       "sourceCommit": "27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb",
       "sourcePath": "docs/postmortem/0004-landlock-partial-notice-misclassified-child-failures.md"
+    },
+    {
+      "path": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "hash": "2867ee2e82183cca88fb6b285d3a2169e721480e7ec27f3fa2d42217efd64199"
     }
   ]
 }
