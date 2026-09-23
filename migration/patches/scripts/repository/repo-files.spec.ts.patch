@@ -1,0 +1,43 @@
+--- a/scripts/repository/repo-files.spec.ts
++++ b/scripts/repository/repo-files.spec.ts
+@@ -5 +5 @@
+-import { uniqueRepoFiles } from './repo-files.ts'
++import { repoPathMatches, uniqueRepoFiles } from './repo-files.ts'
+@@ -28,0 +29,30 @@
++  it('discovers mixed-case names through explicit character classes', () => {
++    const tree = makeTree()
++    try {
++      writeFileSync(join(tree.root, 'a', 'ReadMe.md'), 'mixed case\n')
++      const pattern = '**/[Rr][Ee][Aa][Dd][Mm][Ee].md'
++      expect(uniqueRepoFiles(tree.root, [pattern]).map(file => relative(tree.root, file.abs)))
++        .toEqual([join('a', 'ReadMe.md')])
++      expect(repoPathMatches('a/ReadMe.md', pattern)).toBe(true)
++      expect(repoPathMatches('.hidden/ReadMe.md', pattern)).toBe(false)
++      expect(repoPathMatches('a/readme.txt', pattern)).toBe(false)
++    } finally {
++      tree.clean()
++    }
++  })
++
++  it('prunes caller-owned ignored trees before encountering broken symlinks', () => {
++    const tree = makeTree()
++    try {
++      mkdirSync(join(tree.root, 'cache'))
++      symlinkSync(join(tree.root, 'missing.md'), join(tree.root, 'cache', 'broken.md'))
++      const ignored = (path: string): boolean => repoPathMatches(path, 'cache/**')
++      expect(uniqueRepoFiles(tree.root, ['**/*.md'], ignored, ignored).map(file => relative(tree.root, file.abs)))
++        .toEqual([join('a', 'snap.md')])
++      expect(repoPathMatches('cache/file.md', 'cache/**')).toBe(true)
++      expect(repoPathMatches('cache2/file.md', 'cache/**')).toBe(false)
++    } finally {
++      tree.clean()
++    }
++  })
++
+@@ -140,4 +170,2 @@
+-      // Node glob would interpret the bracket class; the walker must fail
+-      // loudly rather than expand the pattern as a literal and quietly match
+-      // nothing.
+-      expect(() => uniqueRepoFiles(tree.root, ['**/*.[cm]d'])).toThrow(/does not model glob syntax/)
++      expect(() => uniqueRepoFiles(tree.root, ['**/*.{md,txt}'])).toThrow(/does not model glob syntax/)
++      expect(() => uniqueRepoFiles(tree.root, ['**/*.[md'])).toThrow(/does not model glob syntax/)

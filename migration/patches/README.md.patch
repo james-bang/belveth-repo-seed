@@ -1,5 +1,5 @@
 --- /dev/null
-+++ README.md
++++ b/README.md
 @@ -0,0 +1,137 @@
 +---
 +description: "Use and maintain the repository's documentation rules, writing skills, and bilingual checks."
@@ -131,7 +131,7 @@
 +
 +For Notes, establish a real Git baseline and follow the [lifecycle workflow](scripts/notes/README.md#validation). Configure `DSH_ARCHIVE_BASE_REF` so CI checks frozen history against a [trusted pre-change baseline](scripts/notes/README.md#baseline). Successful adoption does not prove protection survives capability removal.
 +
-+Complete the applicable [host validation exercises](scripts/capabilities/README.md#host-validation). Use the [exit procedure](scripts/capabilities/README.md#exit) before retiring capabilities and the [replacement procedure](scripts/capabilities/README.md#replace) before transferring their responsibilities. Seed acceptance commands and their coverage belong to [capability maintenance](scripts/capabilities/README.md#adoption); Python 3 is needed only for those seed exercises. Run `pnpm run test:all` for seed self-validation. [Earlier minimum-combination evidence](migration/records/minimal-capabilities/acceptance.md) remains specific to its recorded version.
++Complete the applicable [host validation exercises](tests/adoption/README.md#host-validation). Use the [exit procedure](scripts/module-checks/README.md#exit) before retiring capabilities and the [replacement procedure](scripts/module-checks/README.md#replace) before transferring their responsibilities. Seed acceptance commands and their coverage belong to [independent adoption acceptance](tests/adoption/README.md#adoption); Python 3 is needed only for those seed exercises. Run `pnpm run test:all` for seed self-validation. [Earlier minimum-combination evidence](migration/records/minimal-capabilities/acceptance.md) remains specific to its recorded version.
 +
 +<a id="dev-note"></a>
 +

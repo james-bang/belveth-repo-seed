@@ -1,6 +1,6 @@
 --- /dev/null
-+++ migration/scripts/acceptance.ts
-@@ -0,0 +1,152 @@
++++ b/migration/scripts/acceptance.ts
+@@ -0,0 +1,153 @@
 +/** Exercise real public commands in a copied repository, including committed recovery and rejecting violations. */
 +import assert from 'node:assert/strict'
 +import { createHash } from 'node:crypto'
@@ -36,7 +36,7 @@
 +let complete = false
 +let baselineRevision = ''
 +try {
-+  for (const name of ['scripts', 'docs', '.agents', '.github', 'migration', 'node_modules']) cpSync(join(seed, name), join(root, name), { recursive: true })
++  for (const name of ['scripts', 'tests', 'docs', '.agents', '.github', 'migration', 'node_modules']) cpSync(join(seed, name), join(root, name), { recursive: true })
 +  for (const name of ['modules.json', 'AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vitest.config.ts', '.gitignore']) cpSync(join(seed, name), join(root, name))
 +  run('initialize independent Git database', 'git', ['init', '--quiet', '--initial-branch=main'])
 +  run('set fixture author', 'git', ['config', 'user.name', 'Seed acceptance'])
@@ -85,12 +85,12 @@
 +    write('docs/guide/acceptance/workflow.md', en3 + '\nA paragraph split\nacross physical lines.\n')
 +    pnpm('hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
 +  })
-+  mutate('scripts/shared/README.md', () => {
-+    write('scripts/shared/README.md', original('scripts/shared/README.md') + '\n[Broken](missing-script-doc.md)\n')
++  mutate('scripts/markdown/README.md', () => {
++    write('scripts/markdown/README.md', original('scripts/markdown/README.md') + '\n[Broken](missing-script-doc.md)\n')
 +    pnpm('nested script README broken link rejected by aggregate', 'test:docs', [], 1, 'missing-script-doc.md')
 +  })
-+  mutate('scripts/shared/README.md', () => {
-+    write('scripts/shared/README.md', original('scripts/shared/README.md') + '\nA script paragraph split\nacross physical lines.\n')
++  mutate('scripts/markdown/README.md', () => {
++    write('scripts/markdown/README.md', original('scripts/markdown/README.md') + '\nA script paragraph split\nacross physical lines.\n')
 +    pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
 +  })
 +  const migrationDesign = 'migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md'
@@ -123,16 +123,17 @@
 +    write('.agents/skills/dsh-translate-docs/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: true\n')
 +    pnpm('manual-only mismatch rejected by aggregate', 'test:docs', [], 1, 'manual-only')
 +  })
-+  mutate('scripts/shared/markdown.ts', () => {
-+    write('scripts/shared/markdown.ts', original('scripts/shared/markdown.ts') + '\n// Undocumented adaptation\n')
++  mutate('scripts/markdown/markdown.ts', () => {
++    write('scripts/markdown/markdown.ts', original('scripts/markdown/markdown.ts') + '\n// Undocumented adaptation\n')
 +    pnpm('unrecorded implementation change rejected by aggregate', 'test:docs', [], 1, 'unrecorded change')
 +  })
-+  const unrecorded = 'scripts/shared/unrecorded.ts'
-+  write(unrecorded, '// Unrecorded nested script\n')
-+  try {
-+    pnpm('unrecorded nested script rejected by aggregate', 'test:docs', [], 1, 'absent from the ledger')
-+  } finally {
-+    rmSync(join(root, unrecorded))
++  for (const unrecorded of ['scripts/markdown/unrecorded.ts', 'tests/adoption/unrecorded.ts', 'tests/adoption/fixtures/unrecorded.py']) {
++    write(unrecorded, '')
++    try {
++      pnpm(`unrecorded ${unrecorded} rejected by aggregate`, 'test:docs', [], 1, `${unrecorded}: migration-owned file is absent from the ledger`)
++    } finally {
++      rmSync(join(root, unrecorded))
++    }
 +  }
 +  mutate('docs/guide/acceptance/workflow.i18n.yaml', () => {
 +    write('docs/guide/acceptance/workflow.i18n.yaml', original('docs/guide/acceptance/workflow.i18n.yaml').replace(/workflow.md: [a-f0-9]{40}/, `workflow.md: ${'1'.repeat(40)}`))

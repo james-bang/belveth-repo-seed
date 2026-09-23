@@ -1,5 +1,5 @@
 --- /dev/null
-+++ scripts/markdown/README.zh.md
++++ b/scripts/markdown/README.zh.md
 @@ -0,0 +1,48 @@
 +---
 +description: "检查相对链接、段落格式和文档预算，不改写源文件。"
@@ -36,11 +36,11 @@
 +
 +<a id="internals"></a>
 +
-+只有[条件引用](../shared/conditional-links.ts)列出的专用 skill 精确链接，才可在对应可选模块入口不存在时缺少目标。入口或目标存在后照常检查目标和锚点。这用于独立交付的可选材料，不解析 Markdown 采用声明，也不豁免普通 skill 链接。
++只有[条件引用](conditional-links.ts)列出的专用 skill 精确链接，才可在对应可选模块入口不存在时缺少目标。入口或目标存在后照常检查目标和锚点。这用于独立交付的可选材料，不解析 Markdown 采用声明，也不豁免普通 skill 链接。
 +
 +## 实现与验证
 +
-+[verify-md-links.ts](verify-md-links.ts)解析链接目标与锚点；[verify-md-wrap.ts](verify-md-wrap.ts)定位多行正文段落；[verify-doc-budgets.ts](verify-doc-budgets.ts)按空白分隔统计词数。链接和段落检查使用[公共辅助能力](../shared/README.zh.md)解析文档和发现文件。
++[verify-md-links.ts](verify-md-links.ts)解析链接目标与锚点；[verify-md-wrap.ts](verify-md-wrap.ts)定位多行正文段落；[verify-doc-budgets.ts](verify-doc-budgets.ts)按空白分隔统计词数。链接和段落检查使用 [Markdown 解析器](markdown.ts)和[仓库文件发现](../repository/repo-files.ts)。解析器向 Markdown 检查及 i18n 工具提供 GFM 解析、遍历、链接目标和标题；导入这些内部模块不会运行公开检查。修改解析行为前核对两类调用方，链接检查和双语结构比较都可能受影响。
 +
 +[链接测试](verify-md-links.spec.ts)验证目标与锚点语义；[范围测试](markdown-scope.spec.ts)覆盖宿主路径、无效配置和指向排除历史的入站链接。修改这些工具后，运行宿主定义的工具测试和文档聚合检查。修改格式规则或预算时遵循[文档规范](../../docs/AGENTS.md)。
 +

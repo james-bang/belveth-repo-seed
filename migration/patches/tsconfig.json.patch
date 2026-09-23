@@ -1,6 +1,6 @@
 --- /dev/null
-+++ tsconfig.json
-@@ -0,0 +1,19 @@
++++ b/tsconfig.json
+@@ -0,0 +1,20 @@
 +{
 +  "compilerOptions": {
 +    "target": "ES2023",
@@ -17,6 +17,7 @@
 +  "include": [
 +    "scripts/**/*.ts",
 +    "vitest.config.ts",
-+    "migration/scripts/**/*.ts"
++    "migration/scripts/**/*.ts",
++    "tests/**/*.ts"
 +  ]
 +}

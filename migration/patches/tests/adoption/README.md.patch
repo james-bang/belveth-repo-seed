@@ -1,0 +1,45 @@
+--- /dev/null
++++ b/tests/adoption/README.md
+@@ -0,0 +1,42 @@
++---
++description: "Verify module adoption, replacement, exit and recovery in independent hosts."
++---
++
++# Independent adoption acceptance
++
++English | [中文](README.zh.md)
++
++## Summary
++
++Verify module adoption and lifecycle behavior in temporary new and existing hosts. These acceptance materials belong only to the seed and are not delivered to target projects. See [module delivery and exit checks](../../scripts/module-checks/README.md) for real-host exit prerequisites and procedures.
++
++## Table of Contents
++
++- [Independent adoption](#adoption)
++- [Host validation](#host-validation)
++
++<a id="adoption"></a>
++
++## Independent adoption
++
++Run `pnpm run test:acceptance:adoption` to exercise the [adoption procedure](../../README.md#adopt-modules). [acceptance.ts](acceptance.ts) uses one stable-copy path for independent new and existing Python hosts: foundation, each content module and Notes with and without i18n, and all modules. Each host installs locked dependencies without copying node_modules or migration material, compares stable delivered bytes, preserves host facts, business commands and history, and rejects unselected modules. Python 3, Git, Node and pnpm are required; installation needs packages available in the configured registry or pnpm store.
++
++Content exercises cover new public behavior, executed input-rejection recipes, and an explicitly labeled boolean-defect postmortem. Base templates remain unchanged while generated pages have individual source and fact records. Development methods use the host's engineering facts outside fixed template paths. Notes-only hosts run the [Notes-owned lifecycle and frozen-protection workflow](../../scripts/notes/README.md#validation); existing-host samples retain sealed history. Invalid documents, disabled checkers and injected business defects provide negative controls.
++
++Lifecycle branches reuse adopted Git checkpoints and record retained capabilities, file identities, command bindings, trusted baselines and local Git configuration. [Content exercises](content-lifecycle.ts), [i18n exercises](i18n-lifecycle.ts) and [Notes exercises](notes-lifecycle.ts) separately verify retirement, replacement, rejection, protection and recovery in new and existing hosts. Routine branches share installed dependencies; representative final states use `git clone --no-local` and fresh locked installation. Fully exited Python hosts run their own business checks without a fictitious Node installation.
++
++Results overwrite .artifacts/adoption-acceptance.json; failures retain the temporary host. For a focused rerun, set `SEED_ADOPTION_CASES=new-guide-i18n,existing-guide-i18n` before the adoption command. Results name the selected cases; a filtered run does not prove the full matrix. The default runs every adoption and lifecycle case.
++
++The [host source](fixtures/python-host/report.py), [business tests](fixtures/python-host/test_report.py) and [content examples](fixtures/capability-samples.ts) are acceptance material, not target-project templates. Results record executed commands, stream outputs and generated-document origins. These scripted tool and content exercises do not prove agent entry-reading behavior, arbitrary package or configuration merges, remote CI, publication platforms or translation quality. Semantic review separately judges guarantees, recovery, causal attribution and surviving decision obligations; dated reports belong under the [migration records](../../migration/records/).
++
++<a id="host-validation"></a>
++
++### Host validation
++
++For host acceptance of i18n, follow the [pairing rules](../../docs/i18n/README.md) and [tool workflow](../../scripts/i18n/README.md#workflow): review and confirm each selected pair, commit recoverable content, exercise a one-sided edit and its translation brief, synchronize and confirm the pair, recover former text through recorded Git blobs, and validate a composed pairing merge. Verify that missing counterparts and unavailable baselines fail, while monolingual content outside the declared scope requires no pairing. Confirmed hashes do not replace semantic review.
++
++For host acceptance of Notes, follow the [Notes lifecycle](../../.agents/notes/README.md) and [archive baseline](../../scripts/notes/README.md#baseline) rules. Exercise proposed-to-implemented rewriting, full and partial supersession, rejected-record retention or deletion, and qualifying archival. Verify rejection of frozen body, companion-file, location and seal changes, including simultaneous body-and-manifest forgery against a trusted pre-change baseline. Lifecycle checks alone do not establish that capability removal preserves continuing obligations.
++
++## Dev Note
++
++None.

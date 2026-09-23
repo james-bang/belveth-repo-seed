@@ -1,0 +1,189 @@
+{
+  "checkedAtUtc": "2026-09-22T16:25:38.440934+00:00",
+  "baseCommit": "d4f2cc564f382543271fc1a0f3fb528a188a16a6",
+  "state": "uncommitted worktree; no remote CI",
+  "node": "v24.15.0",
+  "migration": {
+    "complete": true,
+    "commands": 40,
+    "expectedRejections": 19,
+    "testedManifestHash": "9f907394e4fc55f1a280425ce6ba2e763a254f830e28fa96da502cf9f74618b0"
+  },
+  "notes": {
+    "complete": true,
+    "commands": 89,
+    "expectedRejections": 31
+  },
+  "adoption": {
+    "complete": true,
+    "requestedCases": null,
+    "cases": [
+      "new-public",
+      "existing-public",
+      "new-guide-mono",
+      "existing-guide-mono",
+      "new-guide-i18n",
+      "existing-guide-i18n",
+      "new-reference-mono",
+      "existing-reference-mono",
+      "new-reference-i18n",
+      "existing-reference-i18n",
+      "new-testing-mono",
+      "existing-testing-mono",
+      "new-testing-i18n",
+      "existing-testing-i18n",
+      "new-postmortem-mono",
+      "existing-postmortem-mono",
+      "new-postmortem-i18n",
+      "existing-postmortem-i18n",
+      "new-notes-mono",
+      "existing-notes-mono",
+      "new-notes",
+      "existing-notes",
+      "new-full",
+      "existing-full",
+      "new-notes-empty",
+      "existing-notes-empty"
+    ],
+    "lifecycleStates": 74,
+    "commands": 5512,
+    "negativeControls": 102,
+    "testedManifestHash": "7e5f79bb804adc4ac8b6439c29642b9269ae9348c4d368a2dffc49f8f55fd7cf"
+  },
+  "toolTests": {
+    "files": 14,
+    "tests": 313
+  },
+  "testedCode": {
+    "scripts/repository/repo-files.spec.ts": "e7be0f12489a812fc5fe7ac0f257e11c81f5ce03835b3bf05ce68e283464a2d2",
+    "scripts/repository/repo-files.ts": "dcae7dbc5028102eca4826dc1bdaa3215df8687a9d3a45865875462229187eb7",
+    "scripts/notes/archived-agent-notes.spec.ts": "35ada650ada8cc067a134819fefd4eb825cea44c3b4b423ab5c8f8e8865c2091",
+    "scripts/notes/archived-agent-notes.ts": "eebd95b50f95355db8c8dbe0eb8563ad8d07f1d293166302f55831de340118f7",
+    "scripts/notes/acceptance.ts": "94cc9044c0f2d36223c22d67121030c53dd544d07f8ef59f6627f6f496d34114",
+    "scripts/notes/verify-agent-note-classification.ts": "a615cfafe9b58174dfefd1d5165af4dde3f0c4147cb5b67536b11e63c3a8ead1",
+    "scripts/notes/agent-note-tree.spec.ts": "2fd966c0314262ac70ccd793d1dce7162915682aa5cb8f2a41dc5fb71f733196",
+    "scripts/notes/verify-archived-agent-notes.ts": "a1b74669d492c23efb5b177c4b2b982fe2cafc8ca19e535dc14e3c733c91ebe3",
+    "scripts/notes/verify-agent-note-format.ts": "170c1ba8ba0509282eca6aa479fa3433e59692ddd789e44bf9eb94e6576ad6ac",
+    "scripts/notes/agent-note-tree.ts": "17655e214b052111d8d7c9543f1afdd54091838f7afbf051076b63a0e6dd10d6",
+    "scripts/markdown/verify-md-links.spec.ts": "779d9466be8bc1fd1a9f152d172250497b19434ff010cee5703a8ce13246960c",
+    "scripts/markdown/conditional-links.ts": "de2164673adc5a4ace6699a05a34f59ee207c36f805b6cc29e3fabfd44825b0f",
+    "scripts/markdown/markdown.ts": "9d5dca16ea5a208b15c4845a881e026469b7c126cc5f57863230537f1aa55b6c",
+    "scripts/markdown/verify-md-wrap.ts": "cdd3647afe9da8295ec6971b0b62a9aa64dba313268a3fee95cfe6cc2629ddcf",
+    "scripts/markdown/verify-md-links.ts": "7a4f0900dba92bd5b3173eef6f6102568ddbe63d3672c221109556232cc993a1",
+    "scripts/markdown/markdown-scope.spec.ts": "6a87748f7b7d45ee53c7a776a7650c401c92331b2abd2700284d2276904a9b72",
+    "scripts/markdown/verify-doc-budgets.ts": "687f7c4c10dc09f59568675541037f9615f11a9d1bd4010840a147099b803c9c",
+    "scripts/markdown/markdown-scope.ts": "47862ed8d17139c9d217420ae4a5010f517cb5ec91cb3c3989e994b59d7e70f9",
+    "scripts/skills/verify-skill-invocation-metadata.spec.ts": "82271fd2ab7fa3281879b4cb3a21574901b5ca18ae32bae481f7dfdc53ebf779",
+    "scripts/skills/verify-skill-invocation-metadata.ts": "7b0a31ad524cfd628ab191f2235a7f7709e56d3c68fe930c1aa3a7360f85d8fd",
+    "scripts/i18n/translation-pairing-git.ts": "06167b21e1b0bb398dff5d214ea74af0fedc2ecbcf0f6056ef2fcbac929483e9",
+    "scripts/i18n/translation-links.spec.ts": "42f8978ba0e9f987258bbdd67a56601d890ebe8f6ec6fe369dbf98c82760c4ae",
+    "scripts/i18n/translation-brief.spec.ts": "170fe266ed873ac0c7645cb1778b1a53ae42820205aef926397fac6ef14fa209",
+    "scripts/i18n/translation-pairing-merge.ts": "5fab2ae9538729e62640c4a24104376d484f8a3855ded371af185dfcd61bec54",
+    "scripts/i18n/translation-links.ts": "fa1d858518fe5ea5e4673c48951e9679151645f2e54929e071e4fcc2c4d6f5e6",
+    "scripts/i18n/translation-pairing-merge.spec.ts": "4cd997ca0a9af4cb5f6a14b2adb6080831405d561397fb487460c119259d3a2b",
+    "scripts/i18n/translation-prompt.spec.ts": "13c1de4f139158ab4d6d39088fd154d9eebbcaaf96f3eee9c6ee188b3ce5b43b",
+    "scripts/i18n/translation-prompt.expected.spec.ts": "8e8fc27b34cc77e54d7a2aa270f5f89a6c6b9f92fb41c2c8dc101df7966b565e",
+    "scripts/i18n/verify-translation-prompt.ts": "247c2a99142814baaeff8abde68cb4c23e6cfc93758df4c90fbca3de4aa01453",
+    "scripts/i18n/translation-prompt.ts": "7d30262e661ae91118f548921ec8ea89de42c9049bb286aa18718a7f02d11b24",
+    "scripts/i18n/translation-pairing.ts": "41770002422c8095c2344140ddf313738d303315d67c832fab916009f1e9da4a",
+    "scripts/i18n/translation-pairing.spec.ts": "a59a5bc0ff58bd74f459d6d9a5c75ad0f0db7815796cd1c0adf93aa70c72a10b",
+    "scripts/i18n/test-fixture-cleanup.ts": "5cb65324e3a5bb33dfced34f1c29b6336dd3bd206511b01f14f83483ab263e6e",
+    "scripts/i18n/gen-translation-brief.ts": "d1c9e0c5048a5e13761b95036fa38359d50ceb8e707a2a7246e4f039041163d5",
+    "scripts/i18n/translation-brief.ts": "24e4b7704689a7d1f9f708aac0e9f74b9a41ce94a530d94c6de5df0eabec2184",
+    "scripts/i18n/merge-translation-pairing.ts": "84fb43c2b5db46ee33026a45693e6cc4e9d6d8658256ceefa620cf46742f21d1",
+    "scripts/i18n/translation-pairing-record.ts": "97150b77efa1f5366471d346fafa0ca379cb7e2a8c152fcaebfef90685ee092b",
+    "scripts/i18n/verify-translation-pairing.ts": "2afd352a14f085f58dab471115caf922e5976b7c40f3b7261fb636aff00ac31d",
+    "scripts/module-checks/verify-capabilities.spec.ts": "da1baa03a316cdca998ba2005cf370ea7c2448dc7109843f779cec6bd7c7ef0e",
+    "scripts/module-checks/verify-capabilities.ts": "be4c40072432549e128c33798388aa2495b91126ac64761bc696ad3f1df1eace",
+    "scripts/module-checks/capability-exit.spec.ts": "9927f128eda7b5eaf378faf1b968614fcb05aba0f3dd56d52a678ed47c1bd74f",
+    "scripts/module-checks/capability-exit.ts": "557c274a7466e345ad25898211e5fca0094dabd841158dcb687f1098d57127ad",
+    "tests/adoption/content-lifecycle.ts": "252fe4ed47f0338f80763b0f130065471182d915cac464730fef2d2260fe19d8",
+    "tests/adoption/acceptance.ts": "cd527fa132c878b5e32be1f1d5b3af50ebc2290ca86fd05735f053646d4ea333",
+    "tests/adoption/notes-lifecycle.ts": "4ac93415bde1d0460e78674bd1b72d1ef585739701e405f3df059aeffc929ecc",
+    "tests/adoption/lifecycle-host.ts": "988b21118aa71542ccc939200764eef99d7a81c222af39ac47b47418a6286528",
+    "tests/adoption/i18n-lifecycle.ts": "5b6803c30cb9a84b50057ff5cbe553d9ddbb121d281ed3edec2956b3a872848a",
+    "tests/adoption/fixtures/capability-samples.ts": "d797a9bf81c861053521e43807711c09fe92f1c1490af3e01763237c2852283f",
+    "tests/adoption/fixtures/python-host/report.py": "94ac458206aabc6d8a825634ea6b77632cb2439a105019ab653169cb7249e4bd",
+    "tests/adoption/fixtures/python-host/test_report.py": "54fa8ef00cd3f114051ad282f43a692ad0edf18e0dcaba0635846adcd974704f",
+    "migration/scripts/acceptance.ts": "92bce78ad0e0b99e3c253aba774e698381801bc9a769dc61e379f286a5617e27",
+    "migration/scripts/verify-migration.ts": "cdd1ab80d6fdf5e4fb7366ae0b1012f9de13f9bbea867549f527fc000405982a",
+    "modules.json": "a11d55a4e995a3c6c46b43cf5648812d84d3258733102548ccdc3a96fd48c3fb",
+    "package.json": "15b7de5e08987af54375d8d54955ad884e6563977528632465eac8a6f6e0cbe5",
+    "tsconfig.json": "b8db98c08da917395f55232cc191f340222c436d9a7f683e52b01a2a4fd0c898",
+    "vitest.config.ts": "38fc01bd267cc63cd17ebd1c7933c53e301916a2bdb0d5fbac502ac5883dd180"
+  },
+  "logs": {
+    "docs.log": "5a603c5b1f4103179b805a9e41f86c2c8173991d51232764dbd0132824402a7c",
+    "adoption.log": "3fa1dbeeecbdab43bb4828204609a52ff801ff610d4158b8b010bb6bad7b1f7e",
+    "notes.log": "dfa94007309a1585dd269668d94a8e98e184596a139011c251ae1557b8b68c40",
+    "migration-acceptance.log": "f204409674a38a679a4c1f901b3616196a7004ba115770c6619f8699e9c9196d",
+    "module-checks.log": "d7ccc25afbbf60e63528e5ac195ef064255b79b46e6910f2e9e8f521dfdacd78",
+    "tools.log": "a291868f03596b27b7f8ea8f027391798bc7a02f3534dd9b4afe8f7514e3e492",
+    "final-docs.log": "951358b00bcb920800edf42f6de666fcd2c964fb5a0debfad6cae0e51998dcd7",
+    "final-provenance-review.json": "d827fb8f500ab38ea266390ef443068e40a3f8f160be27fe24688249d3b1124e"
+  },
+  "artifacts": {
+    ".artifacts/acceptance.json": "fab36e855ab316482b85c4893a2211d0f88427bc40dc2d0c0dc9315d7a14f5b5",
+    ".artifacts/notes-acceptance.json": "9dee69e5985c6a3d0df80e8fc4dfd1f656c2c0da5d98a2215c8a49b7a275e31f",
+    ".artifacts/adoption-acceptance.json": "458c98b0a2abc080a401a70af34e1c10d8a93b68acf89c09f1d69c4999bd4781"
+  },
+  "unrelatedDirtyFilesAtStart": {
+    ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md": "7547d92de1e97d78470f97dc6f4ee3e2fd78e44931042c1911eef44402c87822",
+    ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md": "e55dd11471d8fe9e430b043b7218974fcf38b64a911f4cf5ff82f5fc7c15347b",
+    ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.i18n.yaml": "db4591ed2eb23d5af18afec859a07bf3761e9cb7f503fb82bb26d034544b235c",
+    "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md.patch": "b100e9c4fe974848e251709fde1ff5c2f0d8295b456b47875a751b4a60aa80e2",
+    "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.i18n.yaml.patch": "c0b2fe8fa2a3bcf559e5e56824c0ea1ef89988dcc19826dbbbfd979ffd4b447e",
+    "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md.patch": "5907446a4d532ef563f7bdb8b8808739144e4925cbbbef356c573a764b4505b8"
+  },
+  "unrelatedDirtyFilesAtFinalization": {
+    ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md": "004e60d19e6e984f03781d45f3fb6fc6654c2b239670d8219fe4b9614d8ab7c9",
+    ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md": "6a491b609ebc379eff828a9f374113657728c24cdd6b9e24953154318e40dedd",
+    ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.i18n.yaml": "c666a7a4e3af325ab68f0c8d22c9e6764875a6233974b62517e1774f2a48ee42",
+    "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md.patch": "95a6515d4295a76d8794ef0fceb92f41de2695e42b8f8ec05f4653dd8fd40ef7",
+    "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.i18n.yaml.patch": "e732edda11deb174b2c8cf5e4315475a8dda40fbc9a5e5633c15dfa650717bef",
+    "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md.patch": "b7ab00c0f5f8f02f0c46507cf33248ee0f268d568539334345e060e532cc5d84"
+  },
+  "finalChecks": {
+    "documentationAggregate": {
+      "exit": 1,
+      "failures": [
+        "pnpm-lock.yaml: unrecorded change",
+        "pnpm-workspace.yaml: unrecorded change"
+      ],
+      "scope": "Concurrent CLI changes; not adopted into L01"
+    },
+    "links": {
+      "files": 169,
+      "passed": true
+    },
+    "paragraphs": {
+      "files": 169,
+      "passed": true
+    },
+    "pairing": {
+      "pairs": 46,
+      "passed": true
+    },
+    "moduleChecks": true,
+    "notesClassification": true,
+    "notesFormat": true,
+    "archiveChecks": true,
+    "translationPrompt": true,
+    "diffCheck": true,
+    "ownProvenance": {
+      "entries": 66,
+      "passed": true
+    },
+    "finalManifestHash": "6e0478364664f5c2a2ed84cc1696ab86964886731052727c6dcd290e8e718bcd"
+  },
+  "postAcceptanceConcurrentChanges": {
+    "observedAtUtc": "2026-09-22T16:36:27.289118+00:00",
+    "files": {
+      "package.json": {
+        "tested": "15b7de5e08987af54375d8d54955ad884e6563977528632465eac8a6f6e0cbe5",
+        "observed": "935f24f6597bd27293ec13c91feba4f972855f8a9a999075f61e9a57afe66d26"
+      }
+    },
+    "scope": "Concurrent CLI additions to root package commands; the CLI build/test/lint extensions were not part of the completed refactor acceptance."
+  }
+}

@@ -10,7 +10,7 @@ import {
   splitMarkdownUrlTarget,
   visitMarkdown,
   type MarkdownDestination,
-} from '../shared/markdown.ts'
+} from '../markdown/markdown.ts'
 
 /** Repository and source document used to resolve one relative link. */
 export interface TranslationLinkContext {

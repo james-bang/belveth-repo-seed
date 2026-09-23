@@ -1,0 +1,49 @@
+
+ RUN  v4.1.11 /tmp/repo-seed-run-6363b3b288
+
+
+ Test Files  14 passed (14)
+      Tests  313 passed (313)
+   Start at  23:54:38
+   Duration  28.64s (transform 1.03s, setup 0ms, import 2.00s, tests 59.39s, environment 1ms)
+
+$ vitest run
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'

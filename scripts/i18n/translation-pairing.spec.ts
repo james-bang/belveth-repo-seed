@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symli
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { parseMarkdown } from '../shared/markdown.ts'
+import { parseMarkdown } from '../markdown/markdown.ts'
 import {
   gitBlobHash,
   gitIndexPaths,
@@ -618,7 +618,8 @@ describe('translation scope CLI', () => {
       cpSync(import.meta.dirname, join(root, 'scripts/i18n'), {
         recursive: true, filter: path => !path.endsWith('.md') && !path.endsWith('.yaml'),
       })
-      cpSync(join(import.meta.dirname, '../shared'), join(root, 'scripts/shared'), { recursive: true })
+      cpSync(join(import.meta.dirname, '../markdown'), join(root, 'scripts/markdown'), { recursive: true })
+      cpSync(join(import.meta.dirname, '../repository'), join(root, 'scripts/repository'), { recursive: true })
       symlinkSync(join(process.cwd(), 'node_modules'), join(root, 'node_modules'), 'dir')
       writeFileSync(join(root, 'package.json'), '{"type":"module"}')
       execFileSync('git', ['init', '--quiet', root])
@@ -718,7 +719,8 @@ describe('translation scope CLI', () => {
       cpSync(import.meta.dirname, join(root, 'scripts/i18n'), {
         recursive: true, filter: path => !path.endsWith('.md') && !path.endsWith('.yaml'),
       })
-      cpSync(join(import.meta.dirname, '../shared'), join(root, 'scripts/shared'), { recursive: true })
+      cpSync(join(import.meta.dirname, '../markdown'), join(root, 'scripts/markdown'), { recursive: true })
+      cpSync(join(import.meta.dirname, '../repository'), join(root, 'scripts/repository'), { recursive: true })
       symlinkSync(join(process.cwd(), 'node_modules'), join(root, 'node_modules'), 'dir')
       writeFileSync(join(root, 'package.json'), '{"type":"module"}')
       writeFileSync(join(root, 'scripts/i18n/translation-pairing.manifest.json'), JSON.stringify({ ...scopeFixture, excluded: [] }))

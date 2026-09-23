@@ -25,7 +25,7 @@ import {
   renderTranslationPairingRecord,
   translationPairPaths,
 } from './translation-pairing-record.ts'
-import { removeFixtureSafely } from '../shared/test-fixture-cleanup.ts'
+import { removeFixtureSafely } from './test-fixture-cleanup.ts'
 
 const driver = fileURLToPath(new URL('./merge-translation-pairing.ts', import.meta.url))
 const driverLauncher = fileURLToPath(new URL('./merge-translation-pairing-driver.sh', import.meta.url))
@@ -88,7 +88,8 @@ function installFixtureRuntime(root: string): void {
     linkType,
   )
   cpSync(join(workspaceRoot, 'scripts/i18n'), join(root, 'scripts/i18n'), { recursive: true })
-  cpSync(join(workspaceRoot, 'scripts/shared'), join(root, 'scripts/shared'), { recursive: true })
+  cpSync(join(workspaceRoot, 'scripts/markdown'), join(root, 'scripts/markdown'), { recursive: true })
+  cpSync(join(workspaceRoot, 'scripts/repository'), join(root, 'scripts/repository'), { recursive: true })
   write(root, 'package.json', '{"type":"module"}\n')
   write(root, 'scripts/i18n/translation-pairing.manifest.json', JSON.stringify({
     include: ['docs/**/*.md'], ignore: [], excluded: [],

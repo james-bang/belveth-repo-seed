@@ -1,0 +1,41 @@
+$ tsx migration/scripts/acceptance.ts
+PASS initialize independent Git database
+PASS set fixture author
+PASS set fixture email
+PASS stage independent seed
+PASS commit recovery baseline
+PASS identify independent baseline
+PASS baseline public aggregate
+PASS independent tool typecheck
+PASS independent upstream tests
+PASS missing counterpart rejected in a new directory
+PASS confirm reviewed bilingual pair
+PASS stage reviewed pair
+PASS commit reviewed pair
+PASS English-only drift rejected by aggregate
+PASS recover committed English baseline
+PASS confirm English-led update
+PASS English-led pair accepted
+PASS Chinese-only drift rejected
+PASS recover uncommitted Chinese confirmation
+PASS confirm Chinese-led update
+PASS broken link rejected by aggregate
+PASS hard wrap rejected by aggregate
+PASS nested script README broken link rejected by aggregate
+PASS nested script README hard wrap rejected by aggregate
+PASS migration design links scanned
+PASS migration design paragraphs scanned
+PASS migration record links scanned
+PASS migration record paragraphs scanned
+PASS structural mismatch rejected
+PASS budget overflow rejected by aggregate
+PASS manual-only mismatch rejected by aggregate
+PASS unrecorded implementation change rejected by aggregate
+PASS unrecorded scripts/markdown/unrecorded.ts rejected by aggregate
+PASS unrecorded tests/adoption/unrecorded.ts rejected by aggregate
+PASS unrecorded tests/adoption/fixtures/unrecorded.py rejected by aggregate
+PASS missing recovery object fails loudly
+PASS confirm shared code example
+PASS apply code-fence-only update
+PASS confirm mechanical update
+PASS restored aggregate passes

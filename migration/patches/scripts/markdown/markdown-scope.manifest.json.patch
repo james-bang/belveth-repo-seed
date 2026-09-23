@@ -1,6 +1,6 @@
 --- /dev/null
-+++ scripts/markdown/markdown-scope.manifest.json
-@@ -0,0 +1,18 @@
++++ b/scripts/markdown/markdown-scope.manifest.json
+@@ -0,0 +1,19 @@
 +{
 +  "include": [
 +    "README.md",
@@ -8,6 +8,7 @@
 +    "AGENTS.md",
 +    "docs/**/*.md",
 +    "scripts/**/*.md",
++    "tests/adoption/**/*.md",
 +    ".agents/skills/**/*.md",
 +    ".agents/notes/**/*.md",
 +    "migration/*.md",

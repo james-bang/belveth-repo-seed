@@ -1,7 +1,7 @@
 --- a/scripts/i18n/translation-pairing-merge.ts
 +++ b/scripts/i18n/translation-pairing-merge.ts
 @@ -6,0 +7 @@
-+import { parseMarkdown } from '../shared/markdown.ts'
++import { parseMarkdown } from '../markdown/markdown.ts'
 @@ -16 +16,0 @@
 -  isTranslationScopeFile,
 @@ -18 +17,0 @@

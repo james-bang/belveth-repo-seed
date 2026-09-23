@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/scripts/i18n/README.zh.md
-@@ -0,0 +1,63 @@
+@@ -0,0 +1,65 @@
 +---
 +description: "检查双语文档，确认已审查内容，并对照最后确认的正文查看变化。"
 +---
@@ -52,6 +52,8 @@
 +## 验证
 +
 +同目录的[配对](translation-pairing.spec.ts)、[简报](translation-brief.spec.ts)和[链接](translation-links.spec.ts)测试通过宿主工具测试命令执行，覆盖配对与范围、已提交及未提交内容恢复、单侧变化、对象缺失和机械更新。同时运行宿主文档聚合检查，其配置范围必须包括宿主承诺双语维护的每篇文档。
++
++[测试样例清理](test-fixture-cleanup.ts)供本目录测试使用，在删除临时目录前先解除符号链接或 Windows junction，避免沿链接删除外部内容。该辅助模块没有独立命令。
 +
 +<a id="dev-note"></a>
 +

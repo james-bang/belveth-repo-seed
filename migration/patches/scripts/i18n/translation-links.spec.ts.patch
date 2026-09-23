@@ -2,9 +2,6 @@
 +++ b/scripts/i18n/translation-links.spec.ts
 @@ -9 +8,0 @@
 -  rewriteTranslationLinkLocales,
-@@ -13 +12 @@
--import { removeFixtureSafely } from './test-fixture-cleanup.ts'
-+import { removeFixtureSafely } from '../shared/test-fixture-cleanup.ts'
 @@ -54 +52,0 @@
 -  expect(rewriteTranslationLinkLocales(input, context)).toEqual({ content: input, rewritten: 0 })
 @@ -72 +70 @@

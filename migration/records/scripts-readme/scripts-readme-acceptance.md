@@ -24,7 +24,7 @@
 | [scripts/i18n](../../../scripts/i18n/README.md) | 57/57 |
 | [scripts/markdown](../../../scripts/markdown/README.md) | 46/46 |
 | [scripts/migration](../../scripts/README.md) | 45/45 |
-| [scripts/shared](../../../scripts/shared/README.md) | 42/42 |
+| [scripts/shared](../../../scripts/README.md#modules) | 42/42 |
 | [scripts/skills](../../../scripts/skills/README.md) | 42/42 |
 
 ## 边界

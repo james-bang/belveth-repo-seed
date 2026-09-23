@@ -25,9 +25,9 @@
     "test:acceptance:notes": "tsx scripts/notes/acceptance.ts",
     "resolve-translation-pairing-conflicts": "tsx scripts/i18n/merge-translation-pairing.ts --resolve",
     "verify-translation-prompt": "tsx scripts/i18n/verify-translation-prompt.ts",
-    "test:acceptance:adoption": "tsx scripts/capabilities/adoption-acceptance.ts",
+    "test:acceptance:adoption": "tsx tests/adoption/acceptance.ts",
     "test:all": "pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption",
-    "verify-capabilities": "tsx scripts/capabilities/verify-capabilities.ts"
+    "verify-capabilities": "tsx scripts/module-checks/verify-capabilities.ts"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",

@@ -42,6 +42,10 @@ The [Notes and i18n decoupling design](designs/completed/2026_09_22-02-Notes与i
 
 The [OpenKnowledge reuse design](designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md) defines a workflow using files, Git, seed and lint without a project service, with OKF conventions and optional domain schemas. Its [source review](records/open-knowledge/source-review.md) preserves upstream CLI observations and separates them from target implementation acceptance.
 
+The [script responsibility design](designs/completed/2026_09_22-04-脚本职责归位设计.md) defines module checks, independent adoption acceptance and domain-owned helpers, including delivery boundaries and required verification.
+
+Its [implementation acceptance](records/script-layout/acceptance.md) records the executed checks and concurrent-work boundaries.
+
 <a id="layout"></a>
 
 ## Directory map

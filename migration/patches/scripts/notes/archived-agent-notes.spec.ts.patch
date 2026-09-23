@@ -1,30 +1,17 @@
---- migration/upstream/scripts/archived-agent-notes.spec.ts.txt
-+++ scripts/notes/archived-agent-notes.spec.ts
-@@ -1,4 +1,5 @@
- import { describe, expect, it } from 'vitest'
-+import { repoPathMatches } from '../shared/repo-files.ts'
- import {
-   extendArchiveManifest,
-   gitBlobHash,
-@@ -8,7 +9,6 @@
-   validateArchiveManifestExtension,
-   type ArchiveManifest,
- } from './archived-agent-notes.ts'
+--- a/scripts/notes/archived-agent-notes.spec.ts
++++ b/scripts/notes/archived-agent-notes.spec.ts
+@@ -1,0 +2 @@
++import { repoPathMatches } from '../repository/repo-files.ts'
+@@ -11 +11,0 @@
 -import { isArchivedAgentNotePath } from './repo-files.ts'
-
- function fixture(): Map<string, Buffer> {
-   const base = '2026-07-26-example'
-@@ -22,25 +22,93 @@
-   ])
- }
-
+@@ -24,0 +25,6 @@
 +function singleFileFixture(): Map<string, Buffer> {
 +  return new Map([
 +    ['process/2026-07-27-english.md', Buffer.from('# Agent Note: English\n\nStatus: implemented\nArchived: 2026-07-28\n\n## Problem\n\nExample.\n')],
 +  ])
 +}
 +
- describe('archived Agent Notes', () => {
+@@ -26,4 +32,5 @@
 -  it('recognizes archived paths with POSIX and Windows separators', () => {
 -    expect(isArchivedAgentNotePath('.agents/notes/archived/process/example.md')).toBe(true)
 -    expect(isArchivedAgentNotePath('.agents\\notes\\archived\\process\\example.md')).toBe(true)
@@ -34,12 +21,7 @@
 +    expect(repoPathMatches('.agents/notes/archived/process/example.md', archived)).toBe(true)
 +    expect(repoPathMatches('.agents\\notes\\archived\\process\\example.md', archived)).toBe(true)
 +    expect(repoPathMatches('.agents/notes/implemented/process/example.md', archived)).toBe(false)
-   })
-
-   it('accepts one complete implemented triplet with matching archive metadata', () => {
-     expect(validateArchiveArtifacts(fixture())).toEqual([])
-   })
-
+@@ -36 +43,35 @@
 -  it('rejects incomplete triplets and invalid archive headers', () => {
 +  it('accepts an English single-file archive without a language switcher', () => {
 +    expect(validateArchiveArtifacts(singleFileFixture())).toEqual([])
@@ -76,18 +58,18 @@
 +  })
 +
 +  it('rejects different bilingual archive dates even when the sidecar hashes are current', () => {
-     const artifacts = fixture()
+@@ -38 +79,4 @@
 -    artifacts.delete('process/2026-07-26-example.i18n.yaml')
 +    const base = '2026-07-26-example'
 +    const source = artifacts.get(`process/${base}.md`)!
 +    const zh = Buffer.from(artifacts.get(`process/${base}.zh.md`)!.toString('utf8').replace('Archived: 2026-07-26', 'Archived: 2026-07-27'))
 +    artifacts.set(`process/${base}.zh.md`, zh)
-     artifacts.set(
+@@ -40,2 +84,2 @@
 -      'process/2026-07-26-example.md',
 -      Buffer.from('# Agent Note: Example\n\nStatus: proposed\nArchived: yesterday\n'),
 +      `process/${base}.i18n.yaml`,
 +      Buffer.from(`${base}.md: ${gitBlobHash(source)}\n${base}.zh.md: ${gitBlobHash(zh)}\n`),
-     )
+@@ -43 +87,25 @@
 -    expect(validateArchiveArtifacts(artifacts).join('\n')).toMatch(/incomplete archived triplet/)
 +    expect(validateArchiveArtifacts(artifacts)).toEqual([
 +      `process/${base}: English and Chinese archive dates differ (2026-07-26 vs 2026-07-27)`,
@@ -114,13 +96,7 @@
 +      '',
 +    ].join('\n')))
 +    expect(validateArchiveArtifacts(artifacts)).toEqual([expect.stringContaining(`${path}: line 6 must be`)])
-   })
-
-   it('extends the manifest without permitting a sealed change or removal', () => {
-@@ -85,6 +153,39 @@
-     )
-   })
-
+@@ -87,0 +156,33 @@
 +  it('appends a single-file archive without changing existing bilingual seals', () => {
 +    const artifacts = fixture()
 +    const initial = extendArchiveManifest({ version: 1, files: {} }, artifacts)
@@ -154,6 +130,3 @@
 +    )
 +  })
 +
-   it('round-trips the deterministic manifest schema', () => {
-     const content = renderArchiveManifest({ 'process/z.md': `sha256:${'a'.repeat(64)}` })
-     expect(parseArchiveManifest(content)).toEqual({

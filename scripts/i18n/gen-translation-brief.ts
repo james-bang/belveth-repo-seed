@@ -15,7 +15,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
-import { parseMarkdown } from '../shared/markdown.ts'
+import { parseMarkdown } from '../markdown/markdown.ts'
 import { parseTranslationPairingRecord, translationPairPaths } from './translation-pairing-record.ts'
 import {
   isTranslationPairingManifestExcluded,

@@ -1,5 +1,5 @@
 --- /dev/null
-+++ README.zh.md
++++ b/README.zh.md
 @@ -0,0 +1,137 @@
 +---
 +description: "使用和维护仓库的文档规则、写作 skills 与双语检查。"
@@ -131,7 +131,7 @@
 +
 +采用 Notes 时，建立真实 Git 基线，遵循[生命周期流程](scripts/notes/README.zh.md#validation)。配置 `DSH_ARCHIVE_BASE_REF`，使 CI 对照[可信变更前基线](scripts/notes/README.zh.md#baseline)检查冻结历史。接入成功不能证明能力移除后仍有保护。
 +
-+完成适用的[宿主验证演练](scripts/capabilities/README.zh.md#host-validation)。撤销能力前遵循[退出流程](scripts/capabilities/README.zh.md#exit)，移交职责前遵循[替换流程](scripts/capabilities/README.zh.md#replace)。Seed 验收命令及其覆盖范围归[能力维护](scripts/capabilities/README.zh.md#adoption)，Python 3 仅用于这些 seed 演练。运行 `pnpm run test:all` 完成 seed 自检。[早期最小组合证据](migration/records/minimal-capabilities/acceptance.md)继续只对应其记录版本。
++完成适用的[宿主验证演练](tests/adoption/README.zh.md#host-validation)。撤销能力前遵循[退出流程](scripts/module-checks/README.zh.md#exit)，移交职责前遵循[替换流程](scripts/module-checks/README.zh.md#replace)。Seed 验收命令及其覆盖范围归[独立接入验收](tests/adoption/README.zh.md#adoption)，Python 3 仅用于这些 seed 演练。运行 `pnpm run test:all` 完成 seed 自检。[早期最小组合证据](migration/records/minimal-capabilities/acceptance.md)继续只对应其记录版本。
 +
 +<a id="dev-note"></a>
 +

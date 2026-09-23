@@ -34,4 +34,4 @@ Markdown 链接与段落检查共用一份宿主清单。所有 i18n 消费者�
 
 ## Verification
 
-[接入流程](../../../../scripts/capabilities/adoption-acceptance.ts)包含首批六个隔离宿主的稳定文件比较、执行文档中的业务任务、保留已有命令与历史，并核对负例的预期诊断。范围测试覆盖所有仍存在的配对文件及各消费者；Notes 生命周期测试提供归档保护证据。机械检查不能证明文字忠实或前提完整；[实施记录](../../../../migration/records/minimal-capabilities/acceptance.md)单独记录语义审查、实际命令与剩余边界。
+[接入流程](../../../../tests/adoption/acceptance.ts)包含首批六个隔离宿主的稳定文件比较、执行文档中的业务任务、保留已有命令与历史，并核对负例的预期诊断。范围测试覆盖所有仍存在的配对文件及各消费者；Notes 生命周期测试提供归档保护证据。机械检查不能证明文字忠实或前提完整；[实施记录](../../../../migration/records/minimal-capabilities/acceptance.md)单独记录语义审查、实际命令与剩余边界。

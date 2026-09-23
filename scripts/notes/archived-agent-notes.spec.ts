@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { repoPathMatches } from '../shared/repo-files.ts'
+import { repoPathMatches } from '../repository/repo-files.ts'
 import {
   extendArchiveManifest,
   gitBlobHash,

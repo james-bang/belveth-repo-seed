@@ -5,7 +5,7 @@
 + * The CLI wrapper is `scripts/i18n/gen-translation-brief.ts`; the workflow that
 @@ -14 +14 @@
 -import { parseTranslationMarkdown } from './translation-pairing.ts'
-+import { parseMarkdown } from '../shared/markdown.ts'
++import { parseMarkdown } from '../markdown/markdown.ts'
 @@ -82 +82 @@
 -  visit(parseTranslationMarkdown(markdown), 'root')
 +  visit(parseMarkdown(markdown), 'root')

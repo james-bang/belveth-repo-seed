@@ -12,7 +12,7 @@
 
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
-import { parseMarkdown } from '../shared/markdown.ts'
+import { parseMarkdown } from '../markdown/markdown.ts'
 import {
   gitBlobHash,
   gitIndexPaths,

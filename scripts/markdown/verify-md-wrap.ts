@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import type { Nodes } from 'mdast'
-import { parseMarkdown, visitMarkdown } from '../shared/markdown.ts'
+import { parseMarkdown, visitMarkdown } from './markdown.ts'
 import { markdownFiles } from './markdown-scope.ts'
 
 const root = resolve(import.meta.dirname, '../..')

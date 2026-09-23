@@ -10,7 +10,7 @@
 -import { basename, join, resolve, sep } from 'node:path'
 +import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 +import { basename, join, resolve } from 'node:path'
-+import { parseMarkdown } from '../shared/markdown.ts'
++import { parseMarkdown } from '../markdown/markdown.ts'
 @@ -28 +28,0 @@
 -  parseTranslationMarkdown,
 @@ -32 +31,0 @@

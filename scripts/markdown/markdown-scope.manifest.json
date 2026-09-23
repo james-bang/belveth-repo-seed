@@ -5,6 +5,7 @@
     "AGENTS.md",
     "docs/**/*.md",
     "scripts/**/*.md",
+    "tests/adoption/**/*.md",
     ".agents/skills/**/*.md",
     ".agents/notes/**/*.md",
     "migration/*.md",

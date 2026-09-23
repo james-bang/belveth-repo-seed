@@ -10,9 +10,9 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import type { Nodes } from 'mdast'
-import { markdownHeadingLines, parseMarkdown, visitMarkdown } from '../shared/markdown.ts'
+import { markdownHeadingLines, parseMarkdown, visitMarkdown } from './markdown.ts'
 import { markdownFiles } from './markdown-scope.ts'
-import { conditionalSkillLinks } from '../shared/conditional-links.ts'
+import { conditionalSkillLinks } from './conditional-links.ts'
 
 const root = resolve(import.meta.dirname, '../..')
 

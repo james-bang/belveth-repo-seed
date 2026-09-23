@@ -1,0 +1,44 @@
+--- /dev/null
++++ b/.agents/notes/implemented/process/2026-09-22-script-responsibility-layout.md
+@@ -0,0 +1,41 @@
++# Agent Note: Script responsibilities and adoption acceptance
++
++Status: implemented
++
++English | [中文](2026-09-22-script-responsibility-layout.zh.md)
++
++## Problem
++
++Grouping real-repository checks with independent host acceptance obscures which programs inspect actual state and which create test scenarios. A shared directory combines Markdown semantics, repository discovery and one consumer's test cleanup without stating ownership. Directory changes can also hide files from delivery or type checks and leave adopted hosts with missing dependencies.
++
++## Decision
++
++scripts/module-checks owns module delivery checks and read-only exit preflight, with their unit tests beside them. tests/adoption owns isolated adoption and lifecycle acceptance, fixtures and host helpers. Both directories remain seed-only and explicitly excluded from delivery; delivered materials must not depend on them, including through canonical symlink targets.
++
++scripts/markdown owns Markdown parsing and conditional-link rules; scripts/repository owns repository file discovery and its tests; scripts/i18n owns its test cleanup helper. Markdown and repository utilities follow foundation delivery; cleanup follows its i18n consumers. Callers import directly across responsibility directories. Conditional-link rules remain available to host Markdown checks without delivering the seed module inventory.
++
++Public command names, arguments, acceptance result locations and behavior remain unchanged. Source paths use responsibility directories without forwarding wrappers. Managed scope and type checking include the adoption directory, with separate acceptance execution. Documentation, bilingual pairing, lifecycle removal, clean-clone fixtures and source provenance use the same file ownership. The [full design](../../../../migration/designs/completed/2026_09_22-04-脚本职责归位设计.md) owns the migration mapping and execution requirements.
++
++This decision partially supersedes [capability maintenance ownership](../../implemented/process/2026-09-21-capability-maintenance-ownership.md) only where operational checks and acceptance share a directory. Root inventory ownership, seed-only delivery, provenance and historical-preservation obligations remain active. The earlier record retains independent rationale and is not eligible for archival or consolidation. Other active Notes retain their decisions and reference current paths; frozen records and unrelated work remain unchanged.
++
++## Alternatives considered
++
++**Rename the whole directory to tests:** the real-repository checkers are directly callable maintenance tools, while acceptance constructs independent hosts and asserts outcomes. They need distinct homes.
++
++**Rename shared to utils or common, or put repository files at the scripts root:** these choices still leave responsibility unclear. Reuse and file count do not determine ownership.
++
++**Put conditional-link rules in modules.json:** host checks need those rules but do not receive the seed inventory. Adding a generation or configuration-delivery mechanism exceeds this refactor.
++
++**Create global test helpers:** the cleanup helper currently serves only i18n tests. Keeping it beside its consumers avoids an unnecessary shared layer.
++
++## Consequences
++
++Source-path callers must update, while public command entry points remain compatible. Responsibility directories identify code ownership and host delivery scope; cross-directory consumers import the owning implementation without another shared wrapper layer. Pairing and exact provenance patches follow current target paths without changing source identities or historical bytes.
++
++Missed paths can break clean clones, module removal or delivery even when local imports compile, so complete host acceptance remains necessary. This refactor does not prove arbitrary external host compatibility.
++
++## Verification
++
++Active imports, commands and configuration use current paths. Moved files remain covered by type, ownership, documentation or relevant test checks. Isolated host acceptance checks complete tool delivery without seed-only dependencies; exit workflows verify retention of content, business behavior, attribution and history.
++
++Direct and symlinked dependencies into both seed-only directories have negative coverage. Existing failure injection, read-only preflight, frozen-history protection and restoration cases continue to constrain the implementation. The [implementation record](../../../../migration/records/script-layout/acceptance.md) owns executed results and limitations for documentation, type and tool checks, migration acceptance, Notes acceptance and complete adoption/lifecycle acceptance; filtered runs do not replace complete acceptance evidence.

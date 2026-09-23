@@ -1,5 +1,5 @@
 --- /dev/null
-+++ scripts/markdown/README.md
++++ b/scripts/markdown/README.md
 @@ -0,0 +1,48 @@
 +---
 +description: "Check relative links, paragraph layout, and document budgets without rewriting source files."
@@ -36,11 +36,11 @@
 +
 +<a id="internals"></a>
 +
-+Only the exact specialist links listed in [conditional references](../shared/conditional-links.ts) may have absent targets when their corresponding optional module entry is absent. Once that entry or target exists, normal target and anchor checks apply. This handles separately delivered optional materials; it does not parse adoption from Markdown or exempt ordinary skill links.
++Only the exact specialist links listed in [conditional references](conditional-links.ts) may have absent targets when their corresponding optional module entry is absent. Once that entry or target exists, normal target and anchor checks apply. This handles separately delivered optional materials; it does not parse adoption from Markdown or exempt ordinary skill links.
 +
 +## Implementation and validation
 +
-+[verify-md-links.ts](verify-md-links.ts) resolves parsed destinations and anchors; [verify-md-wrap.ts](verify-md-wrap.ts) locates multiline prose; [verify-doc-budgets.ts](verify-doc-budgets.ts) counts whitespace-delimited words. Link and paragraph checks use [shared helpers](../shared/README.md) for parsing and file discovery.
++[verify-md-links.ts](verify-md-links.ts) resolves parsed destinations and anchors; [verify-md-wrap.ts](verify-md-wrap.ts) locates multiline prose; [verify-doc-budgets.ts](verify-doc-budgets.ts) counts whitespace-delimited words. Link and paragraph checks use the [Markdown parser](markdown.ts) and [repository file discovery](../repository/repo-files.ts). The parser supplies GFM parsing, traversal, link destinations and headings to Markdown checks and i18n tools; importing these internal modules does not run public checks. Inspect both consumer groups before changing parsing behavior because link checks and bilingual structural comparisons can both be affected.
 +
 +[Link tests](verify-md-links.spec.ts) exercise target and anchor semantics; [scope tests](markdown-scope.spec.ts) cover host paths, invalid configuration, and inbound links to ignored history. Run the host-defined tool tests and documentation aggregate after changing these tools. Follow [the documentation standard](../../docs/AGENTS.md) when changing formatting rules or budgets.
 +

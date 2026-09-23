@@ -273,8 +273,8 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 | 合并宿主配置、绑定事实与任务路由 | [宿主配置](../README.zh.md#host-configuration)：新旧项目分别处理依赖、锁文件、工程配置、业务命令及真实事实，不用模板覆盖既有内容 |
 | 配置范围与检查 | [宿主检查](../README.zh.md#host-checks)：按已选能力装配检查，不将 seed 专用检查交给宿主；专项范围语义引用原有规则 |
 | 初始化与验证 | [宿主验证](../README.zh.md#host-validation)：实际执行文档操作、比较交付材料，分别报告文档与业务结果；双语及封存验证按所属规则执行 |
-| 退出与替换 | [能力工具](../scripts/capabilities/README.zh.md#exit)：显式保留集合、可信基线预检、内容归属、保护验证和局部恢复；替代方法须实际承担消费方保证 |
-| 验收覆盖范围 | [独立采用验收](../scripts/capabilities/README.zh.md#adoption)：实际宿主、负例、生命周期及未覆盖范围，脚本演练不冒充 Agent 行为证据 |
+| 退出与替换 | [能力工具](../scripts/module-checks/README.zh.md#exit)：显式保留集合、可信基线预检、内容归属、保护验证和局部恢复；替代方法须实际承担消费方保证 |
+| 验收覆盖范围 | [独立采用验收](../tests/adoption/README.zh.md#adoption)：实际宿主、负例、生命周期及未覆盖范围，脚本演练不冒充 Agent 行为证据 |
 
 双语发现测试将被删除的根文件移到范围外样例，保留断言数量；迁移外层验收从实际剩余入口复制材料。文档聚合、类型与工具检查及迁移外层验收验证新的归属和入口，不改能力工具的行为或重放历史业务结论。
 
@@ -290,3 +290,11 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 | 接入验收反复输出固定人工评审判词 | 删除固定数组和专用输出字段，历史判定保留在原语义审查 | 继续执行真实 Guide 命令、业务保护、状态检查和生命周期记录 |
 
 补丁与哈希按当前目标更新，保留原来源和 changeHistory。测试支持、脚本加载的样例、入口可达的规则与方法以及历史保护材料继续服务当前工作流；原始来源、日志与 JSON 保持原样。已有 OpenKnowledge 改动由其原任务维护。
+
+## L01 — 脚本职责归位
+
+依据已确认的职责划分，将模块交付检查和宿主只读退出预检归入 `scripts/module-checks/`，将独立接入、生命周期演练及样例归入 `tests/adoption/`。公共 Markdown 解析与条件引用归入 `scripts/markdown/`，仓库文件发现归入 `scripts/repository/`，仅由 i18n 测试使用的清理工具归入 `scripts/i18n/`；撤销原 capabilities 与 shared 目录。公开命令、模块依赖、工具行为和历史保护契约保持不变。
+
+交付清单明确 foundation 与 i18n 的新文件归属，受管理范围、TypeScript 检查和来源发现纳入验收新位置；交付材料不得依赖 seed 专用检查或验收目录。导入、临时宿主复制、退出处理和错误注入同步调整，以独立宿主的真实流程验证交付完整性。文档说明分别归入[模块检查](../scripts/module-checks/README.zh.md)、[接入验收](../tests/adoption/README.zh.md)与各领域入口。原 shared 说明的解析、发现、条件引用、清理职责和调用方验证要求全部迁入相应说明。
+
+当前来源条目保留 original、历史变更和移动前目标，新目标及精确补丁按字节更新；被拆分的说明保留原历史来源，新的验收说明单独记录。历史 Markdown 只修复有效链接，来源快照、原始输出和冻结 Notes 不改写。本次已有 OpenKnowledge 改动保持原样。实际命令、结果与覆盖限制由[本轮实施记录](records/script-layout/acceptance.md)维护。

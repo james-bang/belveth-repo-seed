@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /workspace/repo
+
+
+ Test Files  1 passed (1)
+      Tests  44 passed (44)
+   Start at  23:51:28
+   Duration  27.61s (transform 69ms, setup 0ms, import 240ms, tests 27.30s, environment 0ms)
+

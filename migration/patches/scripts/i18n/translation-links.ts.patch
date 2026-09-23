@@ -5,7 +5,7 @@
 +/** Locale validation and comparison normalization for bilingual Markdown links. */
 @@ -13 +13 @@
 -} from './markdown.ts'
-+} from '../shared/markdown.ts'
++} from '../markdown/markdown.ts'
 @@ -35,6 +34,0 @@
 -/** Result of rewriting wrong-locale relative document links. */
 -export interface TranslationLinkRewriteResult {

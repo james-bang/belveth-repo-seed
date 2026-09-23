@@ -12,7 +12,7 @@
 @@ -17 +17,3 @@
 -import { basename, join, resolve, sep } from 'node:path'
 +import { basename, join, resolve } from 'node:path'
-+import { parseMarkdown } from '../shared/markdown.ts'
++import { parseMarkdown } from '../markdown/markdown.ts'
 +import { parseTranslationPairingRecord, translationPairPaths } from './translation-pairing-record.ts'
 @@ -22 +23,0 @@
 -  parseTranslationMarkdown,

@@ -4,7 +4,7 @@
 -import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 +import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 @@ -7,0 +8 @@
-+import { parseMarkdown } from '../shared/markdown.ts'
++import { parseMarkdown } from '../markdown/markdown.ts'
 @@ -20 +20,0 @@
 -  blobHash,
 @@ -25 +24,0 @@
@@ -192,7 +192,7 @@
 -  const END = '<!-- END GENERATED cordis-surface -->'
 +  const BEGIN = '<!-- BEGIN GENERATED api-surface (generate-api.ts) — do not edit between markers -->'
 +  const END = '<!-- END GENERATED api-surface -->'
-@@ -547,7 +610,148 @@
+@@ -547,7 +610,150 @@
 -
 -  it('computes the exact git blob hash', () => {
 -    // `git hash-object` of the empty file and of "x\n" — pinned upstream values.
@@ -211,7 +211,8 @@
 +      cpSync(import.meta.dirname, join(root, 'scripts/i18n'), {
 +        recursive: true, filter: path => !path.endsWith('.md') && !path.endsWith('.yaml'),
 +      })
-+      cpSync(join(import.meta.dirname, '../shared'), join(root, 'scripts/shared'), { recursive: true })
++      cpSync(join(import.meta.dirname, '../markdown'), join(root, 'scripts/markdown'), { recursive: true })
++      cpSync(join(import.meta.dirname, '../repository'), join(root, 'scripts/repository'), { recursive: true })
 +      symlinkSync(join(process.cwd(), 'node_modules'), join(root, 'node_modules'), 'dir')
 +      writeFileSync(join(root, 'package.json'), '{"type":"module"}')
 +      execFileSync('git', ['init', '--quiet', root])
@@ -311,7 +312,8 @@
 +      cpSync(import.meta.dirname, join(root, 'scripts/i18n'), {
 +        recursive: true, filter: path => !path.endsWith('.md') && !path.endsWith('.yaml'),
 +      })
-+      cpSync(join(import.meta.dirname, '../shared'), join(root, 'scripts/shared'), { recursive: true })
++      cpSync(join(import.meta.dirname, '../markdown'), join(root, 'scripts/markdown'), { recursive: true })
++      cpSync(join(import.meta.dirname, '../repository'), join(root, 'scripts/repository'), { recursive: true })
 +      symlinkSync(join(process.cwd(), 'node_modules'), join(root, 'node_modules'), 'dir')
 +      writeFileSync(join(root, 'package.json'), '{"type":"module"}')
 +      writeFileSync(join(root, 'scripts/i18n/translation-pairing.manifest.json'), JSON.stringify({ ...scopeFixture, excluded: [] }))

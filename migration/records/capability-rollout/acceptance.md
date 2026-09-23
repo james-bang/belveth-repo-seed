@@ -9,7 +9,7 @@
 
 Subsystems、Cookbook、Postmortem、base-docs 和 development-methods 的可选能力依赖均为空，Notes 继续依赖 i18n；所有组合带入公共基础。稳定规则、skills、SCHEMA、原始模板、工具及说明在各宿主中逐字节相同。宿主只绑定自己的入口、实际事实、导航、内容和配置，既有 Notes 封存属于历史状态，不能作为可覆盖配置处理。
 
-[接入验收](../../../scripts/capabilities/adoption-acceptance.ts)使用一个原样交付路径，删除了旧 Notes/methods/full 正文替换和缺失链接转纯文字逻辑。模板填写、业务缺陷注入和 Notes 生命周期正文改写仍保留为明确的演练动作。每个宿主检查未采用模块及其命令没有被复制或执行，且不携带 migration。
+[接入验收](../../../tests/adoption/acceptance.ts)使用一个原样交付路径，删除了旧 Notes/methods/full 正文替换和缺失链接转纯文字逻辑。模板填写、业务缺陷注入和 Notes 生命周期正文改写仍保留为明确的演练动作。每个宿主检查未采用模块及其命令没有被复制或执行，且不携带 migration。
 
 基础事实模板与填写结果分别核对；30 份生成页逐项记录模板来源、目标位置及事实依据。开发方法使用 engineering 下的实际架构、贡献及质量说明，不携带或读取未采用的 base-docs。已有 README、AGENTS、业务命令、源码、RFC、许可证与归属声明先保留再合并，既有事实不会被模板覆盖。
 

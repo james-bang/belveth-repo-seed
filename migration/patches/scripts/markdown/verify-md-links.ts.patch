@@ -1,7 +1,6 @@
---- migration/upstream/scripts/verify-md-links.ts.txt
-+++ scripts/markdown/verify-md-links.ts
-@@ -13,17 +13,5 @@
--import { markdownHeadingLines, parseMarkdown, visitMarkdown } from './markdown.ts'
+--- a/scripts/markdown/verify-md-links.ts
++++ b/scripts/markdown/verify-md-links.ts
+@@ -14,16 +14,4 @@
 -import { isArchivedAgentNotePath, uniqueRepoFiles } from './repo-files.ts'
 -
 -const root = resolve(import.meta.dirname, '..')
@@ -18,9 +17,8 @@
 -  'packages/AGENTS.md',
 -  '.agents/skills/**/*.md',
 -]
-+import { markdownHeadingLines, parseMarkdown, visitMarkdown } from '../shared/markdown.ts'
 +import { markdownFiles } from './markdown-scope.ts'
-+import { conditionalSkillLinks } from '../shared/conditional-links.ts'
++import { conditionalSkillLinks } from './conditional-links.ts'
 +
 +const root = resolve(import.meta.dirname, '../..')
 @@ -90,4 +78,2 @@

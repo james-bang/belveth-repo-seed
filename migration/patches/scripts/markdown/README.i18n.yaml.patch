@@ -1,9 +1,9 @@
 --- /dev/null
-+++ scripts/markdown/README.i18n.yaml
++++ b/scripts/markdown/README.i18n.yaml
 @@ -0,0 +1,6 @@
 +# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
 +#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write scripts/markdown/README.md
-+README.md: fec2ce79ef5bf9d31e08858710f1b29f33a9f2c2
-+README.zh.md: 564197abfeca87bbf9789ee115f324f5afbddc77
++README.md: 3b79baed3043c23182ddb13f197e1a3b2f73c903
++README.zh.md: f88ff901ac3d6e5f6dac50e7a18d7d0f7e1a1025

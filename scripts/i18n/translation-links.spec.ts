@@ -9,7 +9,7 @@ import {
   translationLinkLocaleViolations,
   type TranslationLinkContext,
 } from './translation-links.ts'
-import { removeFixtureSafely } from '../shared/test-fixture-cleanup.ts'
+import { removeFixtureSafely } from './test-fixture-cleanup.ts'
 
 const roots: string[] = []
 

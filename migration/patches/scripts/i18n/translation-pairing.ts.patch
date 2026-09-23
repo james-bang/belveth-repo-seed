@@ -15,7 +15,7 @@
 -import { gfmFromMarkdown } from 'mdast-util-gfm'
 -import { gfm } from 'micromark-extension-gfm'
 +import { basename, relative, sep } from 'node:path'
-+import { repoPathMatches, uniqueRepoFiles } from '../shared/repo-files.ts'
++import { repoPathMatches, uniqueRepoFiles } from '../repository/repo-files.ts'
 @@ -71,56 +65 @@
 -/**
 - * Full git blob hash of file content (what `git hash-object` prints).

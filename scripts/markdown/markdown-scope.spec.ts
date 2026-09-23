@@ -26,7 +26,7 @@ describe('host Markdown scope', () => {
   it('both public commands honor the same nondefault scope and preserve inbound checks', () => {
     const root = fixture({ include: ['handbook/**/*.md'], ignore: ['handbook/history/**'] })
     cpSync(import.meta.dirname, join(root, 'scripts/markdown'), { recursive: true })
-    cpSync(join(import.meta.dirname, '../shared'), join(root, 'scripts/shared'), { recursive: true })
+    cpSync(join(import.meta.dirname, '../repository'), join(root, 'scripts/repository'), { recursive: true })
     write(root, 'scripts/markdown/markdown-scope.manifest.json', JSON.stringify({
       include: ['handbook/**/*.md'], ignore: ['handbook/history/**'],
     }))

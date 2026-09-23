@@ -58,7 +58,7 @@ let complete = false
 let baselineRevision = ''
 try {
   mkdirSync(root)
-  for (const name of ['scripts/markdown', 'scripts/shared', 'scripts/skills', 'scripts/notes', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', 'node_modules', ...(bilingual ? ['scripts/i18n', 'docs/i18n', '.agents/skills/dsh-translate-docs'] : [])]) {
+  for (const name of ['scripts/markdown', 'scripts/repository', 'scripts/skills', 'scripts/notes', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', 'node_modules', ...(bilingual ? ['scripts/i18n', 'docs/i18n', '.agents/skills/dsh-translate-docs'] : [])]) {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(seed, name), join(root, name), { recursive: true })
   }

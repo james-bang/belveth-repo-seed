@@ -42,6 +42,10 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 [OpenKnowledge 借鉴设计](designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md)定义使用文件、Git、seed 和 lint 的无项目服务工作流，采用 OKF 约定并按需增加领域 Schema。其[来源调研](records/open-knowledge/source-review.md)保留上游 CLI 观察，并将其与目标实施验收分开。
 
+[脚本职责归位设计](designs/completed/2026_09_22-04-脚本职责归位设计.md)定义模块检查、独立接入验收及辅助代码的领域归属，明确交付边界与必需验收。
+
+其[实施验收](records/script-layout/acceptance.md)记录实际检查及并行工作的验证边界。
+
 <a id="layout"></a>
 
 ## 目录导航
