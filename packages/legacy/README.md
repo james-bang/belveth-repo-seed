@@ -108,6 +108,8 @@ In the source workspace, use pnpm `11.7.0`, install locked dependencies, then ru
 
 Legacy retains its MIT license and upstream attribution in [LICENSE](LICENSE) and [NOTICE](NOTICE). The CLI's separate license does not replace them.
 
+Legacy derives from deepseek-harness (DSH); [NOTICE](NOTICE) records the adopted commits and attribution. The import is complete. Subsequent changes are maintained through this repository’s Git history, decisions and tests, without refreshing DSH patches or target hashes. A deliberate future import records its own source and version.
+
 <a id="dev-note"></a>
 
 ## Dev Note

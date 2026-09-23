@@ -4,6 +4,8 @@ Status: implemented
 
 [English](2026-09-17-migration-material-organization.md) | 中文
 
+[Legacy 决定](../architecture/2026-09-23-legacy-package.zh.md)结束 DSH 当前目标及补丁的持续维护。本记录保留历史保真与组织理由；活动 CLI/OpenKnowledge 追溯独立维护。
+
 ## 问题
 
 迁移证据在接入入口旁不断累积。仅靠文件名前缀难以跟读同一主题，不加区分地移动历史输出又可能改变其保存的证据。

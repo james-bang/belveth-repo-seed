@@ -6,6 +6,8 @@ English | [中文](2026-09-21-capability-maintenance-ownership.zh.md)
 
 The [legacy package decision](../architecture/2026-09-23-legacy-package.md) partially supersedes source-location and delivery-shape clauses here. Those clauses describe source-copy adoption; package delivery follows that owner. Independent responsibility, provenance and lifecycle rationale remains active.
 
+The [legacy decision](../architecture/2026-09-23-legacy-package.md) ends ongoing DSH target and patch maintenance. This record retains its historical preservation and organization rationale; active CLI/OpenKnowledge provenance is independent.
+
 ## Problem
 
 Capability declarations, adoption instructions and lifecycle validation remain necessary after the original migration finishes. Keeping these entry points beside migration tools makes the maintained product boundary unclear and encourages treating current architecture as historical migration material.

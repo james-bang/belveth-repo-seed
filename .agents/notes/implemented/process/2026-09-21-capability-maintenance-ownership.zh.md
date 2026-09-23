@@ -6,6 +6,8 @@ Status: implemented
 
 [Legacy 包决定](../architecture/2026-09-23-legacy-package.zh.md)部分替代本记录的源码位置与交付形式条款。这些条款描述源码复制式接入，包交付遵循新归属；独立的职责、追溯与生命周期理由继续有效。
 
+[Legacy 决定](../architecture/2026-09-23-legacy-package.zh.md)结束 DSH 当前目标及补丁的持续维护。本记录保留历史保真与组织理由；活动 CLI/OpenKnowledge 追溯独立维护。
+
 ## 问题
 
 能力声明、接入说明与生命周期验证在原始迁移完成后仍需持续维护。将这些入口与迁移工具混放，会模糊长期产品边界，容易让当前架构被当成历史迁移材料。

@@ -10,6 +10,8 @@ English | [中文](README.zh.md)
 
 Find the seed migration designs, adaptations, original sources, and versioned acceptance evidence.
 
+DSH/legacy source import is complete. The [ledger](files.json) retains its entries under `historicalFiles`; those target hashes describe the historical import and do not constrain current code. Snapshots, patches and recorded evidence stay unchanged. Ordinary legacy development uses Git history, decisions and tests. CLI/OpenKnowledge entries remain active under `files`. See the [closure record](records/legacy-package/20260923-dsh-provenance-closure.md).
+
 ## Table of Contents
 
 - [Reading path](#reading)
@@ -66,7 +68,7 @@ Use the [adoption checklist](../README.md#adopt-modules) and [module inventory](
 | [records/](records/) | Topic-specific adaptations, exercises, reports and raw evidence kept together |
 | [scripts/](scripts/README.md) | Provenance verification and migration maintenance acceptance |
 | [upstream/](upstream/) | Fixed-version source originals |
-| [patches/](patches/) | Exact per-file patches associated with the current ledger |
+| [patches/](patches/) | Active CLI patches and frozen DSH/legacy patches |
 
 Records are grouped under batch-one, scripts-readme, design-routing, notes, first-release, schema and decoupling. [Design routing](records/design-routing/design-routing-acceptance.md) records the design placement change; [material organization](records/material-organization/acceptance.md) records topic grouping and evidence preservation. Each report owns the results and limits of its recorded version; a new run does not refresh old evidence.
 

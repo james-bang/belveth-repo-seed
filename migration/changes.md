@@ -393,3 +393,7 @@ Notes 与独立安装验收的根命令转发给 legacy 包已有命令。能力
 ## L09 — 根 README 产品与开发入口
 
 根 README 先按用途并列引导 CLI 与 legacy 的独立采用，再说明本仓库开发。安装与使用细节继续归包内入口；宿主业务语言与工作区工具链分开说明，保留本地 tarball 安装事实及各包许可。文档维护区分可复用规则源、生成别名和根 README、CLI 文档、实际 Notes 的各自归属；检查表补齐现有 CLI 构建和 legacy 独立安装验收入口。原有导航锚点保留，不改变命令实现。
+
+## L10 — 结束 DSH 持续目标追溯
+
+DSH/legacy 引入收束为冻结历史，保留来源提交、许可、快照、补丁及验收证据。旧条目原样归入 `historicalFiles`，停止比较当前目标和要求新增 legacy 文件登记；CLI/OpenKnowledge 活动条目保持原检查。普通 legacy 与工作区开发不再刷新 DSH 补丁、目标哈希或本总账。未来主动引入上游改动时单独记录该次来源；边界见[收束记录](records/legacy-package/20260923-dsh-provenance-closure.md)。

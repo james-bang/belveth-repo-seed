@@ -24,6 +24,8 @@ Host manifests live in `.belveth/legacy/`, with paths still relative to the host
 
 The root workspace declares only its own tool dependency and migration toolchain: `@belveth/legacy`, `tsx`, `typescript` and `@types/node`. Package parsing and test dependencies belong to their consuming packages. Root TypeScript options are independent of legacy, and package acceptance aliases delegate to package commands. Capability exit preflight keeps the caller working directory so relative host arguments retain their meaning.
 
+DSH provenance is a completed source import. NOTICE and licenses retain upstream identity and adopted commits; frozen migration entries retain the original evidence. Current legacy and workspace files no longer have to match DSH target hashes or regenerate adaptation patches. Git history, decisions and tests own subsequent development; deliberate future upstream imports record their own provenance. This partially supersedes the ongoing target-tracking duties in the [migration organization](../process/2026-09-17-migration-material-organization.md) and [maintenance ownership](../process/2026-09-21-capability-maintenance-ownership.md) decisions. Their historical preservation and ownership rationale remains active. CLI/OpenKnowledge provenance is unchanged.
+
 ## Alternatives considered
 
 **Historical archive only:** does not preserve operational use.
@@ -42,4 +44,4 @@ The root workspace declares only its own tool dependency and migration toolchain
 
 ## Consequences
 
-Changing paths requires coordinated updates to source, copied materials and provenance. Workspace-only checks cannot establish that runtime dependencies and resources reach installed users; tarball and clone checks protect that boundary. Runtime commands leave the installed package unchanged. Historical evidence and frozen Notes remain protected. Copied host materials require manual review and merging when tool versions change.
+Changing paths requires coordinated updates to source and copied materials; completed DSH provenance stays frozen. Workspace-only checks cannot establish that runtime dependencies and resources reach installed users; tarball and clone checks protect that boundary. Runtime commands leave the installed package unchanged. Historical evidence and frozen Notes remain protected. Copied host materials require manual review and merging when tool versions change.

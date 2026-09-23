@@ -1,6 +1,6 @@
 # 迁移参考
 
-借鉴项目为 `deepseek-harness`，本地路径：`/data/repos/deepseek-harness`。该路径仅供核对上游；seed 的运行和验证不依赖它。
+Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE](packages/legacy/NOTICE)。DSH 引入已完成，普通开发不再对照上游、刷新差异补丁或登记目标哈希；当前实现由本仓库 Git、决定记录和测试维护。再次主动引入上游改动时，单独记录该次来源。CLI 的 OpenKnowledge 追溯独立保留。
 
 # 项目入口
 

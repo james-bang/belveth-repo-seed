@@ -10,6 +10,8 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 查找 seed 自身的迁移设计、适配记录、原始来源和对应版本的验收证据。
 
+DSH/legacy 来源引入已完成。[清单](files.json)以 `historicalFiles` 保留结束时条目，目标哈希描述历史引入，不再约束当前代码。快照、补丁及已登记证据保持原样；legacy 日常开发由 Git 历史、决定记录和测试维护。CLI/OpenKnowledge 条目仍在 `files` 中持续追溯。见[收束记录](records/legacy-package/20260923-dsh-provenance-closure.md)。
+
 ## 目录
 
 - [阅读路径](#reading)
@@ -66,7 +68,7 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 | [records/](records/) | 按主题相邻存放适配、演练、报告与原始证据 |
 | [scripts/](scripts/README.zh.md) | 来源验证与迁移维护验收 |
 | [upstream/](upstream/) | 固定版本的来源原文 |
-| [patches/](patches/) | 当前清单关联的逐文件精确补丁 |
+| [patches/](patches/) | 活动 CLI 补丁与冻结的 DSH/legacy 补丁 |
 
 记录按 batch-one、scripts-readme、design-routing、notes、first-release、schema 和 decoupling 分组。[设计路由](records/design-routing/design-routing-acceptance.md)记录设计归属调整；[材料整理](records/material-organization/acceptance.md)记录主题分组与证据保真。各报告维护其记录版本的结果与边界，新运行不会刷新旧证据。
 

@@ -108,6 +108,8 @@ npx bv-legacy gen-translation-brief README.md
 
 Legacy 保留 MIT 许可及上游归属，见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。CLI 的独立许可不替代它们。
 
+Legacy 来源为 deepseek-harness（DSH），[NOTICE](NOTICE)记录采用版本与归属。来源引入已完成，后续修改由本仓库 Git 历史、决定记录和测试维护，不再刷新 DSH 补丁或目标哈希。未来主动引入上游改动时，单独记录该次来源与版本。
+
 <a id="dev-note"></a>
 
 ## 开发备注

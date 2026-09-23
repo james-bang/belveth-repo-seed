@@ -137,16 +137,20 @@ try {
   })
   mutate('packages/legacy/scripts/markdown/markdown.ts', () => {
     write('packages/legacy/scripts/markdown/markdown.ts', original('packages/legacy/scripts/markdown/markdown.ts') + '\n// Undocumented adaptation\n')
-    pnpm('unrecorded implementation change rejected by aggregate', 'test:docs', [], 1, 'unrecorded change')
+    pnpm('legacy evolves without refreshing DSH hashes', 'verify-migration')
   })
   for (const unrecorded of ['packages/legacy/scripts/markdown/unrecorded.ts', 'packages/legacy/tests/adoption/unrecorded.ts', 'packages/legacy/tests/adoption/fixtures/unrecorded.py']) {
     write(unrecorded, '')
     try {
-      pnpm(`unrecorded ${unrecorded} rejected by aggregate`, 'test:docs', [], 1, `${unrecorded}: migration-owned file is absent from the ledger`)
+      pnpm(`new legacy file ${unrecorded} needs no DSH ledger entry`, 'verify-migration')
     } finally {
       rmSync(join(root, unrecorded))
     }
   }
+  mutate('packages/cli/src/config.ts', () => {
+    write('packages/cli/src/config.ts', original('packages/cli/src/config.ts') + '\n// Unrecorded OpenKnowledge adaptation\n')
+    pnpm('CLI provenance remains active', 'verify-migration', [], 1, 'unrecorded change')
+  })
   mutate('packages/legacy/docs/guide/acceptance/workflow.i18n.yaml', () => {
     write('packages/legacy/docs/guide/acceptance/workflow.i18n.yaml', original('packages/legacy/docs/guide/acceptance/workflow.i18n.yaml').replace(/workflow.md: [a-f0-9]{40}/, `workflow.md: ${'1'.repeat(40)}`))
     pnpm('missing recovery object fails loudly', 'gen-translation-brief', ['packages/legacy/docs/guide/acceptance/workflow.md'], 1, 'git cat-file')

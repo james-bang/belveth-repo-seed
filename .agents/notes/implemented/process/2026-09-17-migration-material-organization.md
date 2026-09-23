@@ -4,6 +4,8 @@ Status: implemented
 
 English | [中文](2026-09-17-migration-material-organization.zh.md)
 
+The [legacy decision](../architecture/2026-09-23-legacy-package.md) ends ongoing DSH target and patch maintenance. This record retains its historical preservation and organization rationale; active CLI/OpenKnowledge provenance is independent.
+
 ## Problem
 
 Migration evidence accumulates beside adoption entry points. Filename prefixes alone make a topic hard to follow, while moving historical outputs indiscriminately can alter the evidence they preserve.
