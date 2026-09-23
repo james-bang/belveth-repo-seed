@@ -4,21 +4,13 @@
     "README.zh.md",
     "AGENTS.md",
     "docs/**/*.md",
-    "scripts/**/*.md",
-    "tests/adoption/**/*.md",
     ".agents/skills/**/*.md",
     ".agents/notes/**/*.md",
     "migration/*.md",
     "migration/designs/**/*.md",
     "migration/records/**/*.md",
     "migration/scripts/**/*.md",
-    "packages/cli/README*.md",
-    "packages/legacy/README*.md",
-    "packages/legacy/AGENTS.md",
-    "packages/legacy/docs/**/*.md",
-    "packages/legacy/scripts/**/*.md",
-    "packages/legacy/.agents/**/*.md",
-    "packages/legacy/tests/**/*.md"
+    "packages/cli/README*.md"
   ],
   "ignore": [
     ".agents/notes/archived/**"

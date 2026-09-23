@@ -59,7 +59,7 @@
 +npx bv-legacy --project /absolute/path/to/project verify-md-links
 +```
 +
-+相对文档参数和配置路径属于该项目，不属于安装目录。宿主配置保留在 `scripts/markdown/markdown-scope.manifest.json`、`scripts/markdown/doc-budgets.manifest.json`，以及采用 i18n 时的 `scripts/i18n/translation-pairing.manifest.json`。缺少必需配置会失败，不回退到包内示例。
++相对文档参数和配置路径属于该项目，不属于安装目录。宿主配置保留在 `.belveth/legacy/markdown-scope.manifest.json`、`.belveth/legacy/doc-budgets.manifest.json`，以及采用 i18n 时的 `.belveth/legacy/translation-pairing.manifest.json`。缺少必需配置会失败，不回退到包内示例。 清单内的路径和 glob 仍相对于宿主根目录。Legacy 只读取 `.belveth/legacy/`，不支持旧 `scripts/` 配置，与 CLI 配置独立。安装包内的工具说明以 `<host>/` 标识宿主文件；工具及样例保留在包内，无需创建宿主 `scripts/` 目录。
 +
 +Markdown include/ignore 范围覆盖采用材料与宿主文档，链接和段落共用范围；预算只检查声明页面。i18n 的 include/ignore/excluded 语义遵循复制的规则：忽略的历史可以保留配对，不配对例外禁止伴随译文。冻结 Notes 排除活动扫描，但保留入站链接与归档检查。不能通过缩小范围隐藏已采用文档的问题。
 +
@@ -93,7 +93,7 @@
 +
 +仅确认已审查配对，提交两种语言和 sidecar；后续出现未确认修改时才生成 brief。缺失旧对象必须从拥有它的仓库恢复，不能用当前文本替代历史证据。Notes CI 必须提供可信的变更前 `DSH_ARCHIVE_BASE_REF`。
 +
-+按复制的 i18n 合并流程检查并保留已有属性和注册。显式将 `sh node_modules/@belveth/legacy/scripts/i18n/merge-translation-pairing-driver.sh %O %A %B %P` 注册为驱动。Node 无法执行已安装工具时，回退保留普通未解决冲突。恢复依赖后使用 `bv-legacy merge-translation-pairing --resolve`，或中止合并。安装不修改 Git 配置、hooks 或 `.gitattributes`。
++按安装包内的 [i18n 合并流程](materials/scripts/i18n/merge-setup.md)（[中文](materials/scripts/i18n/merge-setup.zh.md)）检查并保留已有属性和注册。显式将 `sh node_modules/@belveth/legacy/scripts/i18n/merge-translation-pairing-driver.sh %O %A %B %P` 注册为驱动。Node 无法执行已安装工具时，回退保留普通未解决冲突。恢复依赖后使用 `bv-legacy merge-translation-pairing --resolve`，或中止合并。安装不修改 Git 配置、hooks 或 `.gitattributes`。
 +
 +<a id="maintain-and-upgrade"></a>
 +

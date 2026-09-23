@@ -5,7 +5,7 @@ import { repoPathMatches, uniqueRepoFiles, type RepoFile } from '../repository/r
 
 /** Discover active Markdown; ignored files can still be checked as link targets. */
 export function markdownFiles(root: string): RepoFile[] {
-  const path = 'scripts/markdown/markdown-scope.manifest.json'
+  const path = '.belveth/legacy/markdown-scope.manifest.json'
   const manifest = JSON.parse(readFileSync(resolve(root, path), 'utf8')) as {
     include?: unknown
     ignore?: unknown

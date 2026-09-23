@@ -12,8 +12,8 @@ afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: 
 function fixture(manifest: unknown): string {
   const root = mkdtempSync(join(tmpdir(), 'markdown-scope-'))
   roots.push(root)
-  mkdirSync(join(root, 'scripts/markdown'), { recursive: true })
-  writeFileSync(join(root, 'scripts/markdown/markdown-scope.manifest.json'), JSON.stringify(manifest))
+  mkdirSync(join(root, '.belveth/legacy'), { recursive: true })
+  writeFileSync(join(root, '.belveth/legacy/markdown-scope.manifest.json'), JSON.stringify(manifest))
   return root
 }
 
@@ -27,7 +27,7 @@ describe('host Markdown scope', () => {
     const root = fixture({ include: ['handbook/**/*.md'], ignore: ['handbook/history/**'] })
     cpSync(import.meta.dirname, join(root, 'scripts/markdown'), { recursive: true })
     cpSync(join(import.meta.dirname, '../repository'), join(root, 'scripts/repository'), { recursive: true })
-    write(root, 'scripts/markdown/markdown-scope.manifest.json', JSON.stringify({
+    write(root, '.belveth/legacy/markdown-scope.manifest.json', JSON.stringify({
       include: ['handbook/**/*.md'], ignore: ['handbook/history/**'],
     }))
     write(root, 'package.json', '{"type":"module"}')

@@ -28,7 +28,7 @@ pnpm run test:acceptance
 
 [verify-migration.ts](verify-migration.ts)读取[清单](../../migration/files.json)，检查目标、原文、补丁和参考文件的哈希，还会拒绝配置的发现范围内未登记的文件。它不修改文件。失败时需要审查实际变化并更新证据，不能只替换哈希来消除诊断。清单提供审查证据，无法防止有人同时篡改文件与哈希。
 
-[acceptance.ts](acceptance.ts)将 seed 文件和已安装依赖复制到临时目录，初始化独立的 SHA-1 Git 数据库，并提交样例内容。它运行公开命令，验证检查、确认、恢复和预期失败，不复制 seed 的 Git 数据库。完整通过后清理样例；失败时保留现场供诊断。结果覆盖 seed 中的 .artifacts/acceptance.json，包含临时基线提交、清单哈希、命令、退出码和输出。
+[acceptance.ts](acceptance.ts)将 seed 文件和已安装依赖复制到临时目录，初始化独立的 SHA-1 Git 数据库，并提交样例内容。它运行公开命令，验证检查、确认、恢复和预期失败，不复制 seed 的 Git 数据库。完整通过后清理样例；失败时保留现场供诊断。结果覆盖 seed 中的 migration/.artifacts/acceptance.json，包含临时基线提交、清单哈希、命令、退出码和输出。
 
 <a id="maintenance"></a>
 

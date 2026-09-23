@@ -106,7 +106,7 @@ test('retained dependencies are rejected with a chain instead of being added aut
 
 test.each(['proposed', 'implemented', 'rejected'])('actual %s fragments cannot be hidden by host scan configuration', lifecycle => {
   const f = fixture()
-  f.write('scripts/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['docs/**'], ignore: ['.agents/notes/**'] }))
+  f.write('.belveth/legacy/translation-pairing.manifest.json', JSON.stringify({ include: ['docs/**'], ignore: ['.agents/notes/**'] }))
   for (const suffix of ['md', 'zh.md', 'i18n.yaml']) {
     const path = `.agents/notes/${lifecycle}/process/2026-09-20-fragment.${suffix}`
     f.write(path, 'Remaining record fragment.\n')
@@ -127,7 +127,7 @@ test.each(['zh.md', 'i18n.yaml'])('active %s residue prevents i18n exit regardle
   const stem = '.agents/notes/implemented/process/2026-09-20-active'
   f.write(stem + '.md', '# Agent Note: Active\n\nStatus: implemented\n')
   f.write(stem + '.' + suffix, 'Retained bilingual material.\n')
-  f.write('scripts/i18n/translation-pairing.manifest.json', JSON.stringify({ include: [], ignore: ['.agents/notes/**'] }))
+  f.write('.belveth/legacy/translation-pairing.manifest.json', JSON.stringify({ include: [], ignore: ['.agents/notes/**'] }))
   expect(f.verify(protectedSet).join('\n')).toContain(`${stem}.${suffix}: active bilingual Agent Note artifact requires retained i18n`)
   expect(f.verify([...protectedSet, 'i18n'])).toEqual([])
   rmSync(join(f.root, stem + '.' + suffix))

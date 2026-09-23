@@ -7,7 +7,8 @@
       "tests/adoption/**/*",
       ".agents/skills/**/*",
       ".agents/notes/*",
-      ".agents/notes/*/AGENTS.md"
+      ".agents/notes/*/AGENTS.md",
+      ".belveth/legacy/*.json"
     ],
     "exceptions": [
       {
@@ -112,7 +113,9 @@
       "scripts/markdown",
       "scripts/repository",
       "scripts/skills",
-      ".agents/skills"
+      ".agents/skills",
+      ".belveth/legacy/markdown-scope.manifest.json",
+      ".belveth/legacy/doc-budgets.manifest.json"
     ],
     "checks": [
       "verify-md-links",
@@ -124,9 +127,9 @@
       "LICENSE",
       "NOTICE",
       "docs/AGENTS.md",
-      "scripts/markdown",
-      "scripts/skills",
-      ".agents/skills"
+      ".agents/skills",
+      ".belveth/legacy/markdown-scope.manifest.json",
+      ".belveth/legacy/doc-budgets.manifest.json"
     ]
   },
   "modules": {
@@ -134,7 +137,8 @@
       "requires": [],
       "files": [
         "docs/i18n",
-        "scripts/i18n"
+        "scripts/i18n",
+        ".belveth/legacy/translation-pairing.manifest.json"
       ],
       "checks": [
         "verify-translation-pairing",
@@ -142,7 +146,7 @@
       ],
       "materials": [
         "docs/i18n",
-        "scripts/i18n"
+        ".belveth/legacy/translation-pairing.manifest.json"
       ]
     },
     "guide": {
@@ -187,8 +191,7 @@
         ".agents/notes/README.i18n.yaml",
         ".agents/notes/implemented/AGENTS.md",
         ".agents/notes/archived/AGENTS.md",
-        ".agents/notes/archived/manifest.json",
-        "scripts/notes"
+        ".agents/notes/archived/manifest.json"
       ]
     },
     "reference": {

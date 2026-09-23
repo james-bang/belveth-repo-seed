@@ -31,10 +31,10 @@
 -]
 -
 -const manifestContent = readRepositoryFile('scripts/translation-pairing.manifest.json')
-+const manifestContent = readRepositoryFile('scripts/i18n/translation-pairing.manifest.json')
++const manifestContent = readRepositoryFile('.belveth/legacy/translation-pairing.manifest.json')
 @@ -88 +79 @@
 -  throw new Error('scripts/translation-pairing.manifest.json is missing from the selected content plane')
-+  throw new Error('scripts/i18n/translation-pairing.manifest.json is missing from the selected content plane')
++  throw new Error('.belveth/legacy/translation-pairing.manifest.json is missing from the selected content plane')
 @@ -119,6 +110 @@
 -  for (const pattern of SCOPE_PATTERNS) {
 -    for (const match of globSync(pattern, { cwd: root, exclude: TRANSLATION_SCOPE_GLOB_EXCLUDES })) {

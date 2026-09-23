@@ -45,7 +45,7 @@ Placement: failure evidence → incident records; rationale → the project deci
 
 ## Wordcount Budgets
 
-[scripts/markdown/doc-budgets.manifest.json](../scripts/markdown/doc-budgets.manifest.json) sets standing-doc ceilings. Run the project command for `verify-doc-budgets`; the checker rejects excess or missing files.
+[.belveth/legacy/doc-budgets.manifest.json](../.belveth/legacy/doc-budgets.manifest.json) sets standing-doc ceilings. Run the project command for `verify-doc-budgets`; the checker rejects excess or missing files.
 
 When the gate goes red:
 

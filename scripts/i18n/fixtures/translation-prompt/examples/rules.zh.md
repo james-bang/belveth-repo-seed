@@ -1,1 +1,0 @@
-../../../../../packages/legacy/materials/scripts/i18n/fixtures/translation-prompt/examples/rules.zh.md

@@ -619,6 +619,7 @@ describe('translation scope CLI', () => {
         recursive: true, filter: path => !path.endsWith('.md') && !path.endsWith('.yaml'),
       })
       cpSync(join(import.meta.dirname, '../markdown'), join(root, 'scripts/markdown'), { recursive: true })
+      cpSync(join(import.meta.dirname, '../../.belveth'), join(root, '.belveth'), { recursive: true })
       cpSync(join(import.meta.dirname, '../repository'), join(root, 'scripts/repository'), { recursive: true })
       symlinkSync(join(process.cwd(), 'node_modules'), join(root, 'node_modules'), 'dir')
       writeFileSync(join(root, 'package.json'), '{"type":"module"}')
@@ -626,7 +627,7 @@ describe('translation scope CLI', () => {
       mkdirSync(join(root, 'docs/i18n'), { recursive: true })
       writeFileSync(join(root, 'docs/i18n/terminology.md'), '# Terminology\n')
       mkdirSync(join(root, 'handbook/frozen'), { recursive: true })
-      const manifestPath = join(root, 'scripts/i18n/translation-pairing.manifest.json')
+      const manifestPath = join(root, '.belveth/legacy/translation-pairing.manifest.json')
       const manifest = { include: ['handbook/**'], ignore: ['handbook/frozen/**'], excluded: ['handbook/reference.md'] }
       writeFileSync(manifestPath, JSON.stringify(manifest))
       writeFileSync(join(root, 'README.md'), '# Single language\n')
@@ -655,7 +656,7 @@ describe('translation scope CLI', () => {
         expect(briefing.stderr).toContain('not an in-scope documentation pair')
       }
 
-      execFileSync('git', ['-C', root, 'add', 'handbook', 'scripts/i18n/translation-pairing.manifest.json'])
+      execFileSync('git', ['-C', root, 'add', 'handbook', '.belveth/legacy/translation-pairing.manifest.json'])
       writeFileSync(manifestPath, JSON.stringify({ include: ['README.md'], ignore: [], excluded: [] }))
       expect(verify(['--cached', 'handbook/guide.md']).status).toBe(0)
       const outsideWorktreeScope = verify(['handbook/guide.md'])
@@ -720,10 +721,11 @@ describe('translation scope CLI', () => {
         recursive: true, filter: path => !path.endsWith('.md') && !path.endsWith('.yaml'),
       })
       cpSync(join(import.meta.dirname, '../markdown'), join(root, 'scripts/markdown'), { recursive: true })
+      cpSync(join(import.meta.dirname, '../../.belveth'), join(root, '.belveth'), { recursive: true })
       cpSync(join(import.meta.dirname, '../repository'), join(root, 'scripts/repository'), { recursive: true })
       symlinkSync(join(process.cwd(), 'node_modules'), join(root, 'node_modules'), 'dir')
       writeFileSync(join(root, 'package.json'), '{"type":"module"}')
-      writeFileSync(join(root, 'scripts/i18n/translation-pairing.manifest.json'), JSON.stringify({ ...scopeFixture, excluded: [] }))
+      writeFileSync(join(root, '.belveth/legacy/translation-pairing.manifest.json'), JSON.stringify({ ...scopeFixture, excluded: [] }))
       execFileSync('git', ['init', '--quiet', root])
       for (const path of ['lib', 'python', 'rust', 'docs']) mkdirSync(join(root, path))
       writeFileSync(join(root, 'lib/README.md'), '# Library\n')

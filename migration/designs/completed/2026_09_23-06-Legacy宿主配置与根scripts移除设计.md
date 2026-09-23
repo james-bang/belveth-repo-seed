@@ -4,7 +4,7 @@
 - 状态: 已验收
 - 来源: brainstorming；本任务关于移除宿主根 `scripts/`、统一配置位置及材料归属的设计讨论。
 - 依据: `migration/AGENTS.md`、`packages/legacy/modules.json`、`packages/legacy/README.zh.md`。
-- 关联: [Legacy 独立包与手动接入设计](completed/2026_09_23-03-Legacy独立包与手动接入设计.md)。本设计替代其中保留宿主 `scripts/` 配置位置的约定，延续独立安装、手动接入与宿主所有权边界。
+- 关联: [Legacy 独立包与手动接入设计](2026_09_23-03-Legacy独立包与手动接入设计.md)。本设计替代其中保留宿主 `scripts/` 配置位置的约定，延续独立安装、手动接入与宿主所有权边界。
 
 ## 1 目标与范围
 

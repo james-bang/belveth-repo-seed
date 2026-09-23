@@ -1,11 +1,11 @@
 --- /dev/null
 +++ b/packages/legacy/tests/package-acceptance.ts
-@@ -0,0 +1,98 @@
+@@ -0,0 +1,100 @@
 +/** Exercise the installed executable from outside the host and protect package/host boundaries. */
 +import assert from 'node:assert/strict'
 +import { spawnSync } from 'node:child_process'
 +import { createHash } from 'node:crypto'
-+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
++import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 +import { tmpdir } from 'node:os'
 +import { dirname, join, resolve } from 'node:path'
 +import { packLegacy } from './adoption/package-install.ts'
@@ -55,20 +55,21 @@
 +  assert.ok(!notesRecord.includes('packages/legacy/'), 'delivered pairing command leaks the source checkout')
 +  const notesRules = readFileSync(join(pkg, 'materials/.agents/notes/README.md'), 'utf8')
 +  assert.ok(notesRules.includes('../../node_modules/@belveth/legacy/scripts/notes/agent-note-tree.ts'), 'classification source link must address the installed tool')
++  assert.ok(existsSync(join(pkg, 'materials/.belveth/legacy/markdown-scope.manifest.json')))
 +  const before = inventory(pkg)
 +  const invoke = (label: string, args: string[], expected = 0, diagnostic?: string) => run(label, directory, [process.execPath, cli, '--project', host, ...args], expected, diagnostic)
 +  invoke('help lists installed commands', ['--help'], 0, 'verify-archived-agent-notes')
 +  invoke('unknown command fails', ['missing-command'], 2, 'unknown command')
 +  run('missing project argument fails', directory, [process.execPath, cli, '--project'], 2, 'requires a directory')
 +  invoke('missing host configuration fails', ['verify-md-links'], 1, 'markdown-scope.manifest.json')
-+  write('scripts/markdown/markdown-scope.manifest.json', JSON.stringify({ include: ['README*.md'], ignore: [] }))
++  write('.belveth/legacy/markdown-scope.manifest.json', JSON.stringify({ include: ['README*.md'], ignore: [] }))
 +  write('README.md', '# Host\n\nEnglish | [中文](README.zh.md)\n\nText.\n')
 +  write('README.zh.md', '# 宿主\n\n[English](README.md) | 中文\n\n正文。\n')
 +  invoke('external invocation checks selected host', ['verify-md-links'])
 +  write('README.md', readFileSync(join(host, 'README.md'), 'utf8') + '\n[Broken](missing.md)\n')
 +  invoke('host broken link is diagnosed', ['verify-md-links'], 1, 'missing.md')
 +  write('README.md', '# Host\n\nEnglish | [中文](README.zh.md)\n\nText.\n')
-+  write('scripts/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['README.md'], ignore: [], excluded: [] }))
++  write('.belveth/legacy/translation-pairing.manifest.json', JSON.stringify({ include: ['README.md'], ignore: [], excluded: [] }))
 +  write('README.i18n.yaml', ['README.md', 'README.zh.md'].map(name => {
 +    const body = readFileSync(join(host, name));
 +    return `${name}: ${createHash('sha1').update(`blob ${body.length}\0`).update(body).digest('hex')}`
@@ -77,7 +78,7 @@
 +  run('initialize host Git', host, ['git', 'init', '--object-format=sha1', '-b', 'main'])
 +  run('author', host, ['git', 'config', 'user.name', 'Legacy acceptance'])
 +  run('email', host, ['git', 'config', 'user.email', 'legacy@example.invalid'])
-+  write('scripts/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['README.md'], ignore: [], excluded: [] }))
++  write('.belveth/legacy/translation-pairing.manifest.json', JSON.stringify({ include: ['README.md'], ignore: [], excluded: [] }))
 +  invoke('explicit write records host pair', ['verify-translation-pairing', '--write', 'README.md'])
 +  invoke('read host pair', ['verify-translation-pairing', 'README.md'])
 +  run('stage host', host, ['git', 'add', '.'])
@@ -86,12 +87,13 @@
 +  const worktree = join(directory, 'linked worktree')
 +  run('create linked worktree', host, ['git', 'worktree', 'add', '-b', 'linked', worktree])
 +  run('linked worktree Git lookup', directory, [process.execPath, cli, '--project', worktree, 'verify-translation-pairing', 'README.md'])
-+  run('Git subdirectory is rejected', directory, [process.execPath, cli, '--project', join(host, 'scripts'), 'verify-translation-pairing', '--cached'], 2, 'worktree root')
++  run('Git subdirectory is rejected', directory, [process.execPath, cli, '--project', join(host, '.belveth'), 'verify-translation-pairing', '--cached'], 2, 'worktree root')
 +  // The target is supplied explicitly even when the caller is inside another Git repository.
 +  run('different caller Git does not capture target writes', seed, [process.execPath, cli, '--project', worktree, 'verify-translation-pairing', '--write', 'README.md'])
 +  assert.deepEqual(inventory(pkg), before, 'runtime modified the installed package')
 +  assert.ok(!readdirSync(pkg).includes('migration'))
 +  assert.ok(!readdirSync(join(pkg, 'materials/.agents/notes')).includes('proposed'))
++  assert.ok(!existsSync(join(host, 'scripts')), 'legacy checks must not require a host scripts directory')
 +  complete = true
 +} finally {
 +  mkdirSync(join(seed, '.artifacts'), { recursive: true })

@@ -1,1 +1,0 @@
-../../packages/legacy/materials/scripts/notes/README.zh.md

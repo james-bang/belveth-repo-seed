@@ -23,4 +23,4 @@
 -  }
 @@ -293 +287 @@
 -  const path = 'scripts/translation-pairing.manifest.json'
-+  const path = 'scripts/i18n/translation-pairing.manifest.json'
++  const path = '.belveth/legacy/translation-pairing.manifest.json'

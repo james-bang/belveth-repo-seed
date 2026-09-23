@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv-legacy verify-translation-pairing --write packages/legacy/scripts/i18n/README.md
-README.md: fd76e48b3aaf02b2cd8398a670b3acc1d61e5093
-README.zh.md: 3292a2db43eaad863186d71ae3b500bd3388c209
+README.md: 279b022318ec93d5f4e31a3f612c34555d54d2ef
+README.zh.md: 708a391de0597d29e621184fa8e46a382dd51e06

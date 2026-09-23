@@ -68,7 +68,7 @@ Commit reviewed language files with their sidecar so fresh clones can recover co
 | `pnpm run test:acceptance:adoption` | Independent package installation, manual adoption and lifecycle exercises |
 | `pnpm run test:all` | Complete local workspace validation |
 
-[Markdown scope](scripts/markdown/markdown-scope.manifest.json) and [bilingual scope](scripts/i18n/translation-pairing.manifest.json) belong to this repository. Package validation does not prove arbitrary host compatibility, remote CI or untested platforms. Business checks remain host-owned.
+[Markdown scope](.belveth/legacy/markdown-scope.manifest.json) and [bilingual scope](.belveth/legacy/translation-pairing.manifest.json) belong to this repository. Package validation does not prove arbitrary host compatibility, remote CI or untested platforms. Business checks remain host-owned.
 
 <a id="source-and-limits"></a>
 

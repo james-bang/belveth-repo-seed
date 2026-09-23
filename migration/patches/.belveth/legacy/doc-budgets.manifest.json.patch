@@ -1,5 +1,5 @@
 --- /dev/null
-+++ b/scripts/markdown/doc-budgets.manifest.json
++++ b/.belveth/legacy/doc-budgets.manifest.json
 @@ -0,0 +1,4 @@
 +{
 +  "AGENTS.md": 1950,

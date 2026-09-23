@@ -1,5 +1,5 @@
 /**
- * Enforce `wc -w`-style ceilings from `scripts/markdown/doc-budgets.manifest.json`.
+ * Enforce `wc -w`-style ceilings from `.belveth/legacy/doc-budgets.manifest.json`.
  * Missing files and invalid ceilings fail; `--list` reports current usage.
  * Only listed standing docs are budgeted. Ceilings ratchet down with at least
  * 5% headroom; raising one requires the justification defined in
@@ -11,7 +11,7 @@ import { resolve } from 'node:path'
 
 const root = resolve(process.cwd())
 
-const MANIFEST_PATH = resolve(root, 'scripts/markdown/doc-budgets.manifest.json')
+const MANIFEST_PATH = resolve(root, '.belveth/legacy/doc-budgets.manifest.json')
 
 /** `wc -w` equivalent: count whitespace-delimited tokens. */
 function countWords(text: string): number {
@@ -33,7 +33,7 @@ for (const [path, ceiling] of Object.entries(manifest)) {
   const abs = resolve(root, path)
   if (!existsSync(abs)) {
     rows.push(`MISS  ${'—'.padStart(6)} / ${String(ceiling).padEnd(6)} ${path}`)
-    failures.push(`${path}: budgeted file does not exist (renamed or deleted? update scripts/markdown/doc-budgets.manifest.json in the same change)`)
+    failures.push(`${path}: budgeted file does not exist (renamed or deleted? update .belveth/legacy/doc-budgets.manifest.json in the same change)`)
     continue
   }
   const words = countWords(readFileSync(abs, 'utf8'))

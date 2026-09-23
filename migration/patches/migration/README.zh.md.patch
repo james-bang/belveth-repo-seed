@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/migration/README.zh.md
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,81 @@
 +---
 +description: "查找 seed 自身的迁移设计、适配记录、原始来源和对应版本的验收证据。"
 +---
@@ -49,9 +49,11 @@
 +
 +其[实施验收](records/script-layout/acceptance.md)记录实际检查及并行工作的验证边界。
 +
-+[Legacy 独立包设计](designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md)提出可独立安装的工具包，由接入者手动采用选定材料。设计定义包与仓库归属、宿主路径及必需验收；尚未实施。
++[Legacy 独立包设计](designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md)提出可独立安装的工具包，由接入者手动采用选定材料。设计定义包与仓库归属、宿主路径及必需验收；已完成实施。
 +
 +[Legacy 最终整合记录](records/legacy-package/20260923-final-acceptance.md)记录包验证、源文件双语历史及真实 clone 恢复。
++
++[宿主配置设计](designs/completed/2026_09_23-06-Legacy宿主配置与根scripts移除设计.md)及[验收](records/legacy-package/20260923-host-config.md)将宿主清单归入 `.belveth/legacy/`，工具说明保留在安装包，移除宿主脚本目录。
 +
 +<a id="layout"></a>
 +

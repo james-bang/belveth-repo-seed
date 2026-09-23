@@ -46,9 +46,11 @@ The [script responsibility design](designs/completed/2026_09_22-04-脚本职责�
 
 Its [implementation acceptance](records/script-layout/acceptance.md) records the executed checks and concurrent-work boundaries.
 
-The [legacy package design](designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md) proposes an independently installable tool package with manual adoption of selected materials. It defines package and repository ownership, host paths and required acceptance; implementation is pending.
+The [legacy package design](designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md) proposes an independently installable tool package with manual adoption of selected materials. It defines package and repository ownership, host paths and required acceptance; implementation is complete.
 
 The [final legacy integration record](records/legacy-package/20260923-final-acceptance.md) records package validation, source-owned bilingual history and recovery in a real clone.
+
+The [host configuration design](designs/completed/2026_09_23-06-Legacy宿主配置与根scripts移除设计.md) and [acceptance](records/legacy-package/20260923-host-config.md) place host manifests in `.belveth/legacy/` and keep tool guides in the installed package, removing the host scripts directory.
 
 <a id="layout"></a>
 

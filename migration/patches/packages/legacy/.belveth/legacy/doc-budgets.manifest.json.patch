@@ -1,5 +1,5 @@
 --- migration/upstream/scripts/doc-budgets.manifest.json.txt
-+++ b/packages/legacy/scripts/markdown/doc-budgets.manifest.json
++++ b/packages/legacy/.belveth/legacy/doc-budgets.manifest.json
 @@ -3,7 +3 @@
 -  "docs/AGENTS.md": 1320,
 -  "docs/architecture.md": 2400,

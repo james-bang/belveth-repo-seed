@@ -20,6 +20,8 @@ Status: implemented
 
 可复用指引通过 `bv-legacy` 调用工具；项目入口通过 `pnpm run` 绑定组合检查。配置和实际 Notes 属于宿主。交付材料的源码链接指向 `node_modules/@belveth/legacy`，仓库实施记录则链接到 `packages/legacy` 或 `migration`。材料生成后的配对示例指向宿主副本。在包内修改源文件，再构建并手动同步根目录副本；冻结历史保留原文。
 
+宿主清单位于 `.belveth/legacy/`，内容路径仍相对于宿主根目录，不回退到旧位置。工具说明和样例保留在安装包，采用 legacy 不需要宿主 `scripts/` 目录。[宿主配置设计](../../../../migration/designs/completed/2026_09_23-06-Legacy宿主配置与根scripts移除设计.md)维护这一边界。
+
 ## 考虑过的替代方案
 
 **仅保留历史档案：**不能保留实际运行使用的能力。
@@ -33,6 +35,8 @@ Status: implemented
 ## 验证
 
 [包与生命周期证据](../../../../migration/records/legacy-package/20260923-acceptance.md)记录独立安装、手动接入、语言组合与失败场景。[最终整合记录](../../../../migration/records/legacy-package/20260923-final-acceptance.md)验证真实 clone 中的源文件配对与历史恢复，保留生成别名且不继承私有快照 refs。
+
+[宿主配置验收](../../../../migration/records/legacy-package/20260923-host-config.md)记录新清单位置、安装包说明链接和无宿主脚本目录的接入结果。
 
 ## 影响
 

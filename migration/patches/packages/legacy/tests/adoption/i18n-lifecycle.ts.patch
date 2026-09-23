@@ -11,7 +11,7 @@
 +const guide = 'docs/guide/report.md'
 +const guideZh = 'docs/guide/report.zh.md'
 +const guideMeta = 'docs/guide/report.i18n.yaml'
-+const scope = 'scripts/i18n/translation-pairing.manifest.json'
++const scope = '.belveth/legacy/translation-pairing.manifest.json'
 +const driverKey = 'merge.dsh-translation-pairing.driver'
 +const nameKey = 'merge.dsh-translation-pairing.name'
 +const driver = 'sh node_modules/@belveth/legacy/scripts/i18n/merge-translation-pairing-driver.sh %O %A %B %P'
@@ -156,7 +156,7 @@
 +  const retained = new Map(retainedPaths.map(path => [path, read(host, path)]))
 +  const packageBefore = read(host, 'package.json')
 +  const routingBefore = read(host, 'AGENTS.md')
-+  const roots = ['docs/i18n/', 'scripts/i18n/']
++  const roots = ['docs/i18n/']
 +  const removed = [...host.stableFiles.keys()].filter(path => roots.some(root => path.startsWith(root)))
 +  removed.push(scope)
 +  for (const path of removed) {

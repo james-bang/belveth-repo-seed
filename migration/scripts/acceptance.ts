@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
-import { cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 
@@ -35,7 +35,7 @@ let complete = false
 let baselineRevision = ''
 try {
   mkdirSync(root)
-  for (const name of ['scripts', 'docs', '.agents', '.github', 'migration', 'packages']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
+  for (const name of ['.belveth', 'docs', '.agents', '.github', 'migration', 'packages']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
   for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', '.gitignore']) cpSync(join(seed, name), join(root, name))
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('build independent legacy', 'build:legacy')
@@ -60,7 +60,7 @@ try {
   run('clone committed source without local snapshot refs', 'git', ['clone', '--no-local', root, join(workspace, 'clone')])
   root = join(workspace, 'clone')
   assert.ok(lstatSync(join(root, 'docs')).isSymbolicLink())
-  assert.ok(lstatSync(join(root, 'scripts/markdown/README.md')).isSymbolicLink())
+  assert.ok(!existsSync(join(root, 'scripts')))
   assert.equal(run('clone does not inherit private snapshot refs', 'git', ['for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots']).trim(), '')
   run('install cloned workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('rebuild generated aliases in fresh clone', 'build:legacy')
@@ -97,12 +97,12 @@ try {
     write('packages/legacy/docs/guide/acceptance/workflow.md', en3 + '\nA paragraph split\nacross physical lines.\n')
     pnpm('hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
-  mutate('scripts/markdown/README.md', () => {
-    write('scripts/markdown/README.md', original('scripts/markdown/README.md') + '\n[Broken](missing-script-doc.md)\n')
+  mutate('packages/legacy/scripts/markdown/README.md', () => {
+    write('packages/legacy/scripts/markdown/README.md', original('packages/legacy/scripts/markdown/README.md') + '\n[Broken](missing-script-doc.md)\n')
     pnpm('nested script README broken link rejected by aggregate', 'test:docs', [], 1, 'missing-script-doc.md')
   })
-  mutate('scripts/markdown/README.md', () => {
-    write('scripts/markdown/README.md', original('scripts/markdown/README.md') + '\nA script paragraph split\nacross physical lines.\n')
+  mutate('packages/legacy/scripts/markdown/README.md', () => {
+    write('packages/legacy/scripts/markdown/README.md', original('packages/legacy/scripts/markdown/README.md') + '\nA script paragraph split\nacross physical lines.\n')
     pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
   const migrationDesign = 'migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md'
@@ -127,8 +127,8 @@ try {
     write('packages/legacy/docs/guide/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')
     pnpm('structural mismatch rejected', 'verify-translation-pairing', ['packages/legacy/docs/guide/acceptance/workflow.md'], 1, 'workflow')
   })
-  mutate('scripts/markdown/doc-budgets.manifest.json', () => {
-    write('scripts/markdown/doc-budgets.manifest.json', JSON.stringify({ 'AGENTS.md': 1 }))
+  mutate('.belveth/legacy/doc-budgets.manifest.json', () => {
+    write('.belveth/legacy/doc-budgets.manifest.json', JSON.stringify({ 'AGENTS.md': 1 }))
     pnpm('budget overflow rejected by aggregate', 'test:docs', [], 1, 'exceeds')
   })
   mutate('.agents/skills/dsh-translate-docs/agents/openai.yaml', () => {
@@ -161,8 +161,8 @@ try {
   pnpm('restored aggregate passes', 'test:docs')
   complete = true
 } finally {
-  mkdirSync(join(seed, '.artifacts'), { recursive: true })
-  writeFileSync(join(seed, '.artifacts/acceptance.json'), JSON.stringify({ complete, baselineRevision, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'migration/files.json'))).digest('hex'), node: process.version, source: 'c291e7961a515f6d7af9304e7fd1d257929aef26', isolatedRoot: root, results }, null, 2) + '\n')
+  mkdirSync(join(seed, 'migration/.artifacts'), { recursive: true })
+  writeFileSync(join(seed, 'migration/.artifacts/acceptance.json'), JSON.stringify({ complete, baselineRevision, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'migration/files.json'))).digest('hex'), node: process.version, source: 'c291e7961a515f6d7af9304e7fd1d257929aef26', isolatedRoot: root, results }, null, 2) + '\n')
   if (complete) rmSync(workspace, { recursive: true, force: true })
   else console.error(`Failed fixture retained for diagnosis: ${root}`)
 }

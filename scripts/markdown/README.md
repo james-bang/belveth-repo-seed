@@ -1,1 +1,0 @@
-../../packages/legacy/materials/scripts/markdown/README.md

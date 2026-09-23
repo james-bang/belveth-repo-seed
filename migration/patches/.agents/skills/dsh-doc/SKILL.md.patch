@@ -91,7 +91,7 @@
 +
 +## Wordcount budgets
 +
-+Run `bv-legacy verify-doc-budgets` to compare standing documents against ceilings in [scripts/markdown/doc-budgets.manifest.json](../../../scripts/markdown/doc-budgets.manifest.json); a red gate follows the ordered relocate-condense-raise policy in [docs/AGENTS.md](../../../docs/AGENTS.md#wordcount-budgets). Ceilings are guardrails, not reduction targets: at or below target, retain at least 5% headroom; raise a ceiling only when the words need the space, and justify the manifest diff in the PR.
++Run `bv-legacy verify-doc-budgets` to compare standing documents against ceilings in [.belveth/legacy/doc-budgets.manifest.json](../../../.belveth/legacy/doc-budgets.manifest.json); a red gate follows the ordered relocate-condense-raise policy in [docs/AGENTS.md](../../../docs/AGENTS.md#wordcount-budgets). Ceilings are guardrails, not reduction targets: at or below target, retain at least 5% headroom; raise a ceiling only when the words need the space, and justify the manifest diff in the PR.
 +
 +## Website publication
 +

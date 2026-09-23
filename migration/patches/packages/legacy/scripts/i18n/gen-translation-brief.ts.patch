@@ -23,7 +23,7 @@
 -const root = resolve(import.meta.dirname, '..')
 -const manifest = parseTranslationPairingManifest(readFileSync(join(root, 'scripts/translation-pairing.manifest.json'), 'utf8'))
 +const root = resolve(process.cwd())
-+const manifest = parseTranslationPairingManifest(readFileSync(join(root, 'scripts/i18n/translation-pairing.manifest.json'), 'utf8'))
++const manifest = parseTranslationPairingManifest(readFileSync(join(root, '.belveth/legacy/translation-pairing.manifest.json'), 'utf8'))
 @@ -51,12 +51,0 @@
 -}
 -

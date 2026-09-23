@@ -30,7 +30,7 @@
 +      delete pkg.devDependencies
 +      write(root, 'package.json', JSON.stringify(pkg, null, 2) + '\n')
 +      // These are fixture-owned configuration files, separately reviewed from delivered materials.
-+      for (const path of ['scripts/markdown/markdown-scope.manifest.json', 'pnpm-lock.yaml']) rmSync(join(root, path))
++      for (const path of ['.belveth/legacy/markdown-scope.manifest.json', 'pnpm-lock.yaml']) rmSync(join(root, path))
 +    } else {
 +      const route = module === 'guide' ? 'Guide is adopted.' : `${module} is adopted.`
 +      write(root, 'AGENTS.md', agents.split('\n').filter(line => !line.startsWith(route)).join('\n') + `\nThe ${module} capability is retired. Project maintainers own its retained documents under [host content maintenance](engineering/content-policy.md#${module}); remaining capabilities and bilingual checks still apply.\n`)
@@ -44,7 +44,7 @@
 +    }
 +    for (const [path, bytes] of source.stableFiles) if (!removed.includes(path)) assert.ok(readFileSync(join(root, path)).equals(bytes), `remaining stable material changed: ${path}`)
 +    for (const path of Object.keys(before)) {
-+      if (source.stableFiles.has(path) || path.startsWith('scripts/') || ['pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vitest.config.ts'].includes(path)) continue
++      if (source.stableFiles.has(path) || path.startsWith('.belveth/legacy/') || ['pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vitest.config.ts'].includes(path)) continue
 +      assert.ok(existsSync(join(root, path)), `host content deleted: ${path}`)
 +    }
 +    const after = JSON.parse(hostState(host)).files

@@ -68,7 +68,7 @@ pnpm run test:docs
 | `pnpm run test:acceptance:adoption` | 独立包安装、手动接入与生命周期演练 |
 | `pnpm run test:all` | 完整本地工作区验证 |
 
-[Markdown 范围](scripts/markdown/markdown-scope.manifest.json)与[双语范围](scripts/i18n/translation-pairing.manifest.json)属于本仓库。包验证不能证明任意宿主兼容、远端 CI 或未测平台可用，业务检查仍由宿主维护。
+[Markdown 范围](.belveth/legacy/markdown-scope.manifest.json)与[双语范围](.belveth/legacy/translation-pairing.manifest.json)属于本仓库。包验证不能证明任意宿主兼容、远端 CI 或未测平台可用，业务检查仍由宿主维护。
 
 <a id="source-and-limits"></a>
 

@@ -1,1 +1,0 @@
-../../packages/legacy/materials/scripts/i18n/merge-setup.zh.md

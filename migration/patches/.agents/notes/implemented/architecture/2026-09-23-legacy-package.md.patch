@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/.agents/notes/implemented/architecture/2026-09-23-legacy-package.md
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,43 @@
 +# Agent Note: Independently installable legacy tools
 +
 +Status: implemented
@@ -23,6 +23,8 @@
 +
 +Reusable instructions invoke tools through `bv-legacy`; the project entry binds aggregate checks through `pnpm run`. Configuration and actual Notes belong to the host. Delivered source links point into `node_modules/@belveth/legacy`, while repository implementation records link to `packages/legacy` or `migration`. Pairing examples name the host copy after material generation. Author changes in the package, then build and manually synchronize the root copies; sealed history retains its original text.
 +
++Host manifests live in `.belveth/legacy/`, with paths still relative to the host root and no fallback to former locations. Installed tool guides and fixtures remain in the package; adopting legacy does not require a host `scripts/` directory. The [host configuration design](../../../../migration/designs/completed/2026_09_23-06-Legacy宿主配置与根scripts移除设计.md) owns this boundary.
++
 +## Alternatives considered
 +
 +**Historical archive only:** does not preserve operational use.
@@ -36,6 +38,8 @@
 +## Verification
 +
 +[Package and lifecycle evidence](../../../../migration/records/legacy-package/20260923-acceptance.md) records independent installation, manual adoption, language variants and failure cases. The [final integration record](../../../../migration/records/legacy-package/20260923-final-acceptance.md) verifies source pairing and historical recovery in a real clone that preserves generated aliases and does not inherit private snapshot refs.
++
++[Host configuration acceptance](../../../../migration/records/legacy-package/20260923-host-config.md) records the new manifest locations, installed guide links and adoption without a host scripts directory.
 +
 +## Consequences
 +

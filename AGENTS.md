@@ -22,7 +22,7 @@
 - 故障分析遵循 [Postmortem](packages/legacy/docs/postmortem/README.md)。
 - 本仓库活动文档及 Notes 维护中英文，遵循 [i18n](packages/legacy/docs/i18n/README.md)，范围由下述清单声明。
 
-- 检查范围由 [Markdown 清单](scripts/markdown/markdown-scope.manifest.json)和[双语清单](scripts/i18n/translation-pairing.manifest.json)声明；宿主业务事实与命令由目标项目自己的入口绑定。
+- 检查范围由 [Markdown 清单](.belveth/legacy/markdown-scope.manifest.json)和[双语清单](.belveth/legacy/translation-pairing.manifest.json)声明；宿主业务事实与命令由目标项目自己的入口绑定。
 - 日常双语更新按 [i18n 规则](packages/legacy/docs/i18n/README.md) 执行；扩展翻译 skill 仅在用户显式调用时使用。
 - 设计、实施或审查 seed 自身的迁移时，先读[迁移规则](migration/AGENTS.md)。迁移设计写入 `migration/designs/`；目标项目采用的文档材料按 `docs/` 规则维护。
 - 文档改动运行 `pnpm run test:docs`；工具改动还运行 `pnpm run lint` 和 `pnpm run test:tools`。第一批外层验收使用 `pnpm run test:acceptance`，Notes 生命周期验收使用 `pnpm run test:acceptance:notes`。

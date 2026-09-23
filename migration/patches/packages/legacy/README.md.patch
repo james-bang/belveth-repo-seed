@@ -59,7 +59,7 @@
 +npx bv-legacy --project /absolute/path/to/project verify-md-links
 +```
 +
-+Relative document arguments and configuration paths belong to that project, never the installation directory. Keep host configuration at `scripts/markdown/markdown-scope.manifest.json`, `scripts/markdown/doc-budgets.manifest.json` and, when selected, `scripts/i18n/translation-pairing.manifest.json`. Missing required configuration fails; tools do not substitute package examples.
++Relative document arguments and configuration paths belong to that project, never the installation directory. Keep host configuration at `.belveth/legacy/markdown-scope.manifest.json`, `.belveth/legacy/doc-budgets.manifest.json` and, when selected, `.belveth/legacy/translation-pairing.manifest.json`. Missing required configuration fails; tools do not substitute package examples. Paths and globs inside these manifests remain relative to the host root. Legacy reads only `.belveth/legacy/`; old `scripts/` configuration is not supported, and CLI configuration is independent. Installed tool guides use `<host>/` to identify host-owned files; keep tools and their examples in the package, without creating a host `scripts/` directory.
 +
 +Configure Markdown include/ignore patterns for adopted material and host documents; links and paragraphs share that scope. Budgets select only declared pages. i18n include/ignore/excluded semantics follow its copied rules: ignored history may retain pairs; excluded no-pair exceptions forbid companions. Keep frozen Notes outside active scanning while retaining inbound-link and archive checks. Do not shrink scope to hide a broken adopted document.
 +
@@ -93,7 +93,7 @@
 +
 +Confirm only reviewed pairs, commit both language files and their sidecar, and create a brief only after a subsequent unconfirmed edit. Restore missing historical objects from a repository that owns them; current text cannot replace old evidence. Notes CI must supply a trusted pre-change `DSH_ARCHIVE_BASE_REF`.
 +
-+Follow the copied i18n merge procedure to inspect and preserve existing attributes and registrations. Explicitly register `sh node_modules/@belveth/legacy/scripts/i18n/merge-translation-pairing-driver.sh %O %A %B %P` as the driver. Its fallback leaves an ordinary unresolved conflict if Node cannot execute the installed tools. Restore dependencies and use `bv-legacy merge-translation-pairing --resolve`, or abort the merge. Installation does not change Git config, hooks or `.gitattributes`.
++Follow the installed [i18n merge procedure](materials/scripts/i18n/merge-setup.md) ([中文](materials/scripts/i18n/merge-setup.zh.md)) to inspect and preserve existing attributes and registrations. Explicitly register `sh node_modules/@belveth/legacy/scripts/i18n/merge-translation-pairing-driver.sh %O %A %B %P` as the driver. Its fallback leaves an ordinary unresolved conflict if Node cannot execute the installed tools. Restore dependencies and use `bv-legacy merge-translation-pairing --resolve`, or abort the merge. Installation does not change Git config, hooks or `.gitattributes`.
 +
 +<a id="maintain-and-upgrade"></a>
 +

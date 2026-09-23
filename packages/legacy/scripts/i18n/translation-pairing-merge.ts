@@ -284,7 +284,7 @@ export function mergeTranslationPairingRecords(
 
 /** Read the repository manifest and return its active bilingual-source predicate. */
 export function repositoryTranslationPairSource(root: string): (sourcePath: string) => boolean {
-  const path = 'scripts/i18n/translation-pairing.manifest.json'
+  const path = '.belveth/legacy/translation-pairing.manifest.json'
   const content = readGitIndexBlob(root, path)?.content ?? readFileSync(join(root, path))
   const manifest = parseTranslationPairingManifest(
     content.toString('utf8'),

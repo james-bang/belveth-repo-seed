@@ -14,19 +14,27 @@ function copyMaterial(path) {
   for (const entry of readdirSync(path, { withFileTypes: true })) {
     const source = `${path}/${entry.name}`;
     if (entry.isDirectory()) {
-      if (source === 'scripts/module-checks' || entry.name === 'snapshots') continue;
+      if (source === 'scripts/module-checks' || source === 'scripts/i18n/fixtures' || entry.name === 'snapshots') continue;
       copyMaterial(source);
     } else if (entry.isFile() && /\.(md|json|yaml|txt)$/.test(entry.name)) {
+      if (path === 'scripts' && entry.name.startsWith('README')) continue;
       const target = `materials/${source}`;
       mkdirSync(dirname(target), { recursive: true });
       if (source.endsWith('.md')) {
-        const body = readFileSync(source, 'utf8').replace(/\]\(([^)\s]+)\)/g, (match, url) => {
+        const body = readFileSync(source, 'utf8').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label, url) => {
           if (/^(?:[a-z]+:|\/|#)/i.test(url)) return match;
           const [path, fragment] = url.split('#');
           const destination = relative(process.cwd(), resolve(dirname(source), decodeURIComponent(path))).split(sep).join('/');
-          if (!destination.startsWith('scripts/') || !/\.(?:ts|sh)$/.test(destination)) return match;
-          const installed = relative(dirname(source), `node_modules/@belveth/legacy/${destination}`).split(sep).join('/');
-          return `](${installed}${fragment ? '#' + fragment : ''})`;
+          if (source.startsWith('scripts/')) {
+            if (!destination.startsWith('scripts/')) return `${label} (\`<host>/${destination}${fragment ? '#' + fragment : ''}\`)`;
+            const target = /\.(?:ts|sh)$/.test(destination) ? destination : `materials/${destination}`;
+            const installed = relative(dirname(`materials/${source}`), target).split(sep).join('/');
+            return `[${label}](${installed}${fragment ? '#' + fragment : ''})`;
+          }
+          if (!destination.startsWith('scripts/')) return match;
+          const target = /\.(?:ts|sh)$/.test(destination) ? destination : `materials/${destination}`;
+          const installed = relative(dirname(source), `node_modules/@belveth/legacy/${target}`).split(sep).join('/');
+          return `[${label}](${installed}${fragment ? '#' + fragment : ''})`;
         });
         writeFileSync(target, body);
       } else if (source.endsWith('.i18n.yaml')) {
@@ -37,7 +45,7 @@ function copyMaterial(path) {
     }
   }
 }
-for (const path of ['docs', '.agents', 'scripts']) copyMaterial(path);
+for (const path of ['docs', '.agents', '.belveth', 'scripts']) copyMaterial(path);
 for (const path of ['LICENSE', 'NOTICE']) cpSync(path, `materials/${path}`);
 
 // Link relocation is mechanical; retain reviewed text and record the delivered bytes.

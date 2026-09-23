@@ -1,1 +1,0 @@
-../../packages/legacy/materials/scripts/skills/README.zh.md

@@ -1,1 +1,0 @@
-../../packages/legacy/materials/scripts/i18n/README.md

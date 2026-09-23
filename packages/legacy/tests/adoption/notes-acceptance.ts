@@ -61,7 +61,7 @@ let complete = false
 let baselineRevision = ''
 try {
   mkdirSync(root)
-  for (const name of ['scripts/markdown', 'scripts/skills', 'scripts/notes', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', ...(bilingual ? ['scripts/i18n', 'docs/i18n', '.agents/skills/dsh-translate-docs'] : [])]) {
+  for (const name of ['.belveth/legacy/markdown-scope.manifest.json', '.belveth/legacy/doc-budgets.manifest.json', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', ...(bilingual ? ['.belveth/legacy/translation-pairing.manifest.json', 'docs/i18n', '.agents/skills/dsh-translate-docs'] : [])]) {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(materials, name), join(root, name), { recursive: true })
   }
@@ -73,8 +73,8 @@ try {
   write('README.md', '# Notes fixture\n\nUse [project rules](AGENTS.md). This is isolated lifecycle evidence.\n')
   write('.gitignore', 'node_modules/\n.artifacts/\n')
   write(archiveManifest, '{"version":1,"files":{}}\n')
-  write('scripts/markdown/markdown-scope.manifest.json', JSON.stringify({ include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'] }) + '\n')
-  if (bilingual) write('scripts/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'], excluded: ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] }) + '\n')
+  write('.belveth/legacy/markdown-scope.manifest.json', JSON.stringify({ include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'] }) + '\n')
+  if (bilingual) write('.belveth/legacy/translation-pairing.manifest.json', JSON.stringify({ include: ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'], excluded: ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] }) + '\n')
   const checks = ['verify-md-links', 'verify-md-wrap', 'verify-doc-budgets', 'verify-skill-invocation-metadata', ...(bilingual ? ['verify-translation-pairing', 'verify-translation-prompt'] : []), 'verify-agent-note-classification', 'verify-agent-note-format', 'verify-archived-agent-notes']
   toolPackage.scripts = Object.fromEntries([...checks, ...(bilingual ? ['gen-translation-brief'] : [])].map(name => [name, installedCommand(name)]))
   toolPackage.scripts['test:docs'] = checks.map(name => `pnpm run ${name}`).join(' && ')
@@ -196,7 +196,7 @@ try {
   command(bilingual ? 'seal complete triplet' : 'seal English-only lifecycle archive', 'verify-archived-agent-notes', ['--write'])
   command('frozen outgoing links and wrap skipped', 'test:docs')
   const sealed = commit('sealed fixture')
-  const guide = 'scripts/notes/README.md'
+  const guide = '.agents/notes/README.md'
   mutate(guide, () => {
     write(guide, read(guide) + '\n[History](../../' + archived + '.md)\n')
     command('active link into archive resolves', 'verify-md-links')

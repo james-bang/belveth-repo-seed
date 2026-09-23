@@ -5,5 +5,5 @@
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
 +#   bv-legacy verify-translation-pairing --write README.md
-+README.md: e88aa53898063205569bafb27c7f8b371f6fdfe2
-+README.zh.md: d6f98faab4cc7ec8682500389bdebb87a738712e
++README.md: 98729b03c061d1a9e299458d3e9014c64257c315
++README.zh.md: 41ef3f4f1a4eacc9f8565a35b24b2ef91c68c1ed

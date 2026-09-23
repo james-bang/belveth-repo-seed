@@ -2,13 +2,13 @@
 +++ b/packages/legacy/scripts/markdown/verify-doc-budgets.ts
 @@ -2 +2 @@
 - * Enforce `wc -w`-style ceilings from `scripts/doc-budgets.manifest.json`.
-+ * Enforce `wc -w`-style ceilings from `scripts/markdown/doc-budgets.manifest.json`.
++ * Enforce `wc -w`-style ceilings from `.belveth/legacy/doc-budgets.manifest.json`.
 @@ -12 +12 @@
 -const root = resolve(import.meta.dirname, '..')
 +const root = resolve(process.cwd())
 @@ -14 +14 @@
 -const MANIFEST_PATH = resolve(root, 'scripts/doc-budgets.manifest.json')
-+const MANIFEST_PATH = resolve(root, 'scripts/markdown/doc-budgets.manifest.json')
++const MANIFEST_PATH = resolve(root, '.belveth/legacy/doc-budgets.manifest.json')
 @@ -36 +36 @@
 -    failures.push(`${path}: budgeted file does not exist (renamed or deleted? update scripts/doc-budgets.manifest.json in the same change)`)
-+    failures.push(`${path}: budgeted file does not exist (renamed or deleted? update scripts/markdown/doc-budgets.manifest.json in the same change)`)
++    failures.push(`${path}: budgeted file does not exist (renamed or deleted? update .belveth/legacy/doc-budgets.manifest.json in the same change)`)

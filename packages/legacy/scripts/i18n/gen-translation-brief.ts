@@ -43,7 +43,7 @@ import {
 } from './translation-brief.ts'
 
 const root = resolve(process.cwd())
-const manifest = parseTranslationPairingManifest(readFileSync(join(root, 'scripts/i18n/translation-pairing.manifest.json'), 'utf8'))
+const manifest = parseTranslationPairingManifest(readFileSync(join(root, '.belveth/legacy/translation-pairing.manifest.json'), 'utf8'))
 const isTranslationPairSource = translationPairSourcePredicate(manifest)
 const terminology = readFileSync(join(root, 'docs/i18n/terminology.md'), 'utf8')
 

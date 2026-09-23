@@ -1,14 +1,12 @@
 --- /dev/null
-+++ b/packages/legacy/scripts/markdown/markdown-scope.manifest.json
-@@ -0,0 +1,20 @@
++++ b/packages/legacy/.belveth/legacy/markdown-scope.manifest.json
+@@ -0,0 +1,18 @@
 +{
 +  "include": [
 +    "README.md",
 +    "README.zh.md",
 +    "AGENTS.md",
 +    "docs/**/*.md",
-+    "scripts/**/*.md",
-+    "tests/adoption/**/*.md",
 +    ".agents/skills/**/*.md",
 +    ".agents/notes/**/*.md",
 +    "migration/*.md",
