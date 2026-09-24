@@ -1,0 +1,5 @@
+--- /dev/null
++++ packages/cli/test/permissions.ts
+@@ -0,0 +1,2 @@
++export const permissionSkip = process.platform === 'linux' && process.getuid?.() !== 0
++  ? false : 'uncovered: permission checks require non-root Linux';

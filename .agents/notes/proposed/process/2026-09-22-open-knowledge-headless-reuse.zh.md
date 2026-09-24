@@ -30,6 +30,8 @@ seed 创建缺失资源，保留已有配置、文档和同名 Skill 目录。li
 
 [内置 Pack 文件树设计](../../../../migration/designs/completed/2026_09_23-02-内置Pack文件树解耦设计.md)将代码中的目录说明、模板和根文档迁为普通 Markdown／YAML 文件，路径直接对应生成内容树。seed 将文件字节复制到 `content.dir` 下，保留已有文件的行为不变。该调整已实施，见[验收记录](../../../../migration/records/open-knowledge/pack-tree-20260923/acceptance.md)；本地自定义 Pack、升级、模板引擎与 AGENTS.md 入口不在范围内。
 
+[CLI 测试修订设计](../../../../migration/designs/completed/2026_09_23-04-CLI测试承接与独立安装验收修订设计.md)已实施选择性上游案例承接、本地适配测试与可重复 tarball 安装验收。[案例表](../../../../migration/records/open-knowledge/cli-tests-20260923/upstream-cases.md)区分保留、适配、不适用与本地补充。包内测试先构建；测试专用故障注入贯通到 CLI 退出码，不增加产品开关。完整验收入口将权限用例跳过记为未覆盖，与通过和失败分别报告。见[执行记录](../../../../migration/records/open-knowledge/cli-tests-20260923/acceptance.md)。Agent 多 profile 内容质量演练和更广泛的插件提案不属于本次实施。
+
 ## 考虑过的替代方案
 
 **采用完整 OpenKnowledge 服务：**能够提供协作和实时元数据，但这些能力不属于文件工作流的范围。

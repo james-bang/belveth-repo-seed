@@ -41,7 +41,9 @@ The nearest native Markdownlint data file governs a document. JSON, JSONC, YAML 
 
 Exit `0` means completed without findings; `1` means document findings; `2` means configuration or execution failure. Seed does not use `1`. Lint is read-only. `--json` emits one object with status, findings, failures and actual execution coverage; diagnostic line/column numbers start at one. A partial run cannot pass.
 
-Run `pnpm --filter @belveth/cli lint`, `pnpm --filter @belveth/cli build` and `pnpm --filter @belveth/cli test`. `pnpm --filter @belveth/cli pack --pack-destination <dir>` creates an installable package including source and resources. Repository checks do not replace installation outside the workspace.
+Run `pnpm --filter @belveth/cli lint` for type checks and `pnpm --filter @belveth/cli test` for rule and CLI tests; test builds the current source first. `pnpm --filter @belveth/cli test:acceptance:package` packs and installs a real tarball in a temporary directory, then checks assets, seed and lint without workspace dependency links. It requires npm registry access or a populated npm cache; install failures remain failures. `pnpm --filter @belveth/cli pack --pack-destination <dir>` creates a distributable package.
+
+`pnpm --filter @belveth/cli test:all` runs both test layers and writes logs plus JSON results under `packages/cli/.artifacts/`. Permission tests require non-root Linux; other environments explicitly skip those cases. The complete entry reports `passed`, `failed` or `uncovered` and exits 0, 1 or 2 respectively; a skipped permission case is not full acceptance.
 
 ## Source and license
 

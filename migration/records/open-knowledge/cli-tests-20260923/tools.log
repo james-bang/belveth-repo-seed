@@ -1,0 +1,703 @@
+$ pnpm --filter @belveth/legacy test && pnpm --filter @belveth/cli test
+$ node build.mjs && vitest run
+
+ RUN  v4.1.11 /workspace/repo/packages/legacy
+
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+Switched to a new branch 'current'
+Switched to branch 'master'
+Switched to branch 'current'
+
+ Test Files  14 passed (14)
+      Tests  313 passed (313)
+   Start at  17:57:38
+   Duration  27.98s (transform 1.16s, setup 0ms, import 2.16s, tests 57.66s, environment 1ms)
+
+$ pnpm run build && node --import tsx --test --test-reporter=tap test/*.test.ts
+$ node build.mjs
+TAP version 13
+# Subtest: dry-run checks resources without creating paths; seed preserves edited files and complete Skills
+ok 1 - dry-run checks resources without creating paths; seed preserves edited files and complete Skills
+  ---
+  duration_ms: 709.74596
+  type: 'test'
+  ...
+# Subtest: configuration selection, invalid data and unsupported arguments fail with one JSON result
+ok 2 - configuration selection, invalid data and unsupported arguments fail with one JSON result
+  ---
+  duration_ms: 824.902447
+  type: 'test'
+  ...
+# Subtest: seed validates all target conflicts before writing
+ok 3 - seed validates all target conflicts before writing
+  ---
+  duration_ms: 167.86668
+  type: 'test'
+  ...
+# Subtest: project escape and dangling symlinks are rejected without outside writes
+ok 4 - project escape and dangling symlinks are rejected without outside writes
+  ---
+  duration_ms: 495.201205
+  type: 'test'
+  ...
+# Subtest: OKF metadata, reserved files and real locations; lint is read-only
+ok 5 - OKF metadata, reserved files and real locations; lint is read-only
+  ---
+  duration_ms: 588.28491
+  type: 'test'
+  ...
+# Subtest: malformed, duplicate, non-map and unclosed YAML yield document findings
+ok 6 - malformed, duplicate, non-map and unclosed YAML yield document findings
+  ---
+  duration_ms: 689.596169
+  type: 'test'
+  ...
+# Subtest: project Schema matches extensionless paths, combines constraints and fails for missing or invalid resources
+ok 7 - project Schema matches extensionless paths, combines constraints and fails for missing or invalid resources
+  ---
+  duration_ms: 952.659517
+  type: 'test'
+  ...
+# Subtest: invalid globs and zero-match mappings are execution failures
+ok 8 - invalid globs and zero-match mappings are execution failures
+  ---
+  duration_ms: 347.761311
+  type: 'test'
+  ...
+# Subtest: ignore rules apply equally to explicit targets, resources are excluded, MDX is reported
+ok 9 - ignore rules apply equally to explicit targets, resources are excluded, MDX is reported
+  ---
+  duration_ms: 914.158468
+  type: 'test'
+  ...
+# Subtest: nearest native config and local extends work; executable configs are never executed
+ok 10 - nearest native config and local extends work; executable configs are never executed
+  ---
+  duration_ms: 761.165884
+  type: 'test'
+  ...
+# Subtest: rule exceptions propagate rather than disappearing as a clean result
+ok 11 - rule exceptions propagate rather than disappearing as a clean result
+  ---
+  duration_ms: 4.637406
+  type: 'test'
+  ...
+# Subtest: body rules retain Wiki-link, log order, index shape and casing findings
+ok 12 - body rules retain Wiki-link, log order, index shape and casing findings
+  ---
+  duration_ms: 199.008542
+  type: 'test'
+  ...
+# Subtest: nested ignores can reinclude files; custom Skill resources are not knowledge pages
+ok 13 - nested ignores can reinclude files; custom Skill resources are not knowledge pages
+  ---
+  duration_ms: 388.682377
+  type: 'test'
+  ...
+# Subtest: two matching schemas both constrain a document
+ok 14 - two matching schemas both constrain a document
+  ---
+  duration_ms: 196.888953
+  type: 'test'
+  ...
+# Subtest: seed reports partial writes and a retry completes without replacing prior content
+ok 15 - seed reports partial writes and a retry completes without replacing prior content
+  ---
+  duration_ms: 334.502687
+  type: 'test'
+  ...
+# Subtest: Pack reader preserves hidden paths and exact bytes and rejects missing, unreadable or symlinked resources
+    # Subtest: unreadable Pack resource
+    ok 1 - unreadable Pack resource
+      ---
+      duration_ms: 0.175154
+      type: 'test'
+      ...
+    1..1
+ok 16 - Pack reader preserves hidden paths and exact bytes and rejects missing, unreadable or symlinked resources
+  ---
+  duration_ms: 4.934747
+  type: 'test'
+  ...
+# Subtest: editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective
+    # Subtest: unreadable assets fail preflight without writes
+    ok 1 - unreadable assets fail preflight without writes
+      ---
+      duration_ms: 165.294277
+      type: 'test'
+      ...
+    1..1
+ok 17 - editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective
+  ---
+  duration_ms: 335.002208
+  type: 'test'
+  ...
+# Subtest: text and JSON agree on pass, findings, configuration failure and exact positions
+ok 18 - text and JSON agree on pass, findings, configuration failure and exact positions
+  ---
+  duration_ms: 1113.701776
+  type: 'test'
+  ...
+# Subtest: empty, MDX-only and selected scopes report actual execution coverage
+ok 19 - empty, MDX-only and selected scopes report actual execution coverage
+  ---
+  duration_ms: 897.004258
+  type: 'test'
+  ...
+# Subtest: read failure retains prior diagnostics and counts only completed documents
+ok 20 - read failure retains prior diagnostics and counts only completed documents
+  ---
+  duration_ms: 199.411165
+  type: 'test'
+  ...
+# Subtest: a throwing rule reaches CLI exit 2 with partial results and never becomes a finding
+ok 21 - a throwing rule reaches CLI exit 2 with partial results and never becomes a finding
+  ---
+  duration_ms: 414.998075
+  type: 'test'
+  ...
+# Subtest: seed rejects internal symlinks and escaping Skills paths before creating files
+ok 22 - seed rejects internal symlinks and escaping Skills paths before creating files
+  ---
+  duration_ms: 332.179426
+  type: 'test'
+  ...
+# Subtest: schema loader failures stop before checking documents and never become warnings
+ok 23 - schema loader failures stop before checking documents and never become warnings
+  ---
+  duration_ms: 1184.128513
+  type: 'test'
+  ...
+# Subtest: schema paths are project-relative, all symlinks and escapes are refused
+ok 24 - schema paths are project-relative, all symlinks and escapes are refused
+  ---
+  duration_ms: 695.355972
+  type: 'test'
+  ...
+# Subtest: an unreadable schema is an execution failure before lint runs
+ok 25 - an unreadable schema is an execution failure before lint runs
+  ---
+  duration_ms: 168.199522
+  type: 'test'
+  ...
+# Subtest: all schema dialects and negated mappings reach CLI diagnostics with one-based positions
+ok 26 - all schema dialects and negated mappings reach CLI diagnostics with one-based positions
+  ---
+  duration_ms: 823.157698
+  type: 'test'
+  ...
+# Subtest: hidden explicit files remain excluded and Markdownlint cascade reaches the CLI
+ok 27 - hidden explicit files remain excluded and Markdownlint cascade reaches the CLI
+  ---
+  duration_ms: 366.707089
+  type: 'test'
+  ...
+# Subtest: seed plans exact resource paths, preserves config and restores a deleted whole Skill
+ok 28 - seed plans exact resource paths, preserves config and restores a deleted whole Skill
+  ---
+  duration_ms: 672.890564
+  type: 'test'
+  ...
+# Subtest: seed path constraints preserve existing roots and reject external, null and symlink targets
+ok 29 - seed path constraints preserve existing roots and reject external, null and symlink targets
+  ---
+  duration_ms: 1838.565749
+  type: 'test'
+  ...
+# Subtest: a partial Skill copy leaves no adopted directory and the next seed retries
+ok 30 - a partial Skill copy leaves no adopted directory and the next seed retries
+  ---
+  duration_ms: 339.295848
+  type: 'test'
+  ...
+# Subtest: discoverMarkdownlintConfig
+    # Subtest: returns null when no native file exists
+    ok 1 - returns null when no native file exists
+      ---
+      duration_ms: 0.743113
+      type: 'test'
+      ...
+    # Subtest: reads a .markdownlint.json file
+    ok 2 - reads a .markdownlint.json file
+      ---
+      duration_ms: 1.345931
+      type: 'test'
+      ...
+    # Subtest: reads a .markdownlint.yaml file
+    ok 3 - reads a .markdownlint.yaml file
+      ---
+      duration_ms: 3.037351
+      type: 'test'
+      ...
+    # Subtest: strips comments from a .markdownlint.jsonc file
+    ok 4 - strips comments from a .markdownlint.jsonc file
+      ---
+      duration_ms: 0.407651
+      type: 'test'
+      ...
+    # Subtest: strips the `$schema` meta key (never reaches the rules object)
+    ok 5 - strips the `$schema` meta key (never reaches the rules object)
+      ---
+      duration_ms: 0.306937
+      type: 'test'
+      ...
+    # Subtest: jsonc wins over json when both exist (precedence)
+    ok 6 - jsonc wins over json when both exist (precedence)
+      ---
+      duration_ms: 0.291262
+      type: 'test'
+      ...
+    # Subtest: a malformed file yields rules null + a loud problem, not silence
+    ok 7 - a malformed file yields rules null + a loud problem, not silence
+      ---
+      duration_ms: 0.357718
+      type: 'test'
+      ...
+    # Subtest: a malformed-file problem carries the parser detail, not just the verdict
+    ok 8 - a malformed-file problem carries the parser detail, not just the verdict
+      ---
+      duration_ms: 0.321535
+      type: 'test'
+      ...
+    # Subtest: tolerates trailing commas in .markdownlint.jsonc (full JSONC)
+    ok 9 - tolerates trailing commas in .markdownlint.jsonc (full JSONC)
+      ---
+      duration_ms: 0.254282
+      type: 'test'
+      ...
+    # Subtest: tolerates a leading BOM (jsonc-parser flags it as an error but parses fine)
+    ok 10 - tolerates a leading BOM (jsonc-parser flags it as an error but parses fine)
+      ---
+      duration_ms: 0.274561
+      type: 'test'
+      ...
+    # Subtest: rejects a half-parseable file rather than linting with a partial config
+    ok 11 - rejects a half-parseable file rather than linting with a partial config
+      ---
+      duration_ms: 0.233518
+      type: 'test'
+      ...
+    # Subtest: an executable config is detected, declined, and loudly reported
+    ok 12 - an executable config is detected, declined, and loudly reported
+      ---
+      duration_ms: 0.197179
+      type: 'test'
+      ...
+    1..12
+ok 31 - discoverMarkdownlintConfig
+  ---
+  duration_ms: 8.47536
+  type: 'suite'
+  ...
+# Subtest: extends resolution
+    # Subtest: flattens a relative-path extends chain, child keys winning
+    ok 1 - flattens a relative-path extends chain, child keys winning
+      ---
+      duration_ms: 0.363175
+      type: 'test'
+      ...
+    # Subtest: extends resolves relative to the extending FILE, transitively
+    ok 2 - extends resolves relative to the extending FILE, transitively
+      ---
+      duration_ms: 0.346942
+      type: 'test'
+      ...
+    # Subtest: declines a package-name extends with a loud problem, keeping own keys
+    ok 3 - declines a package-name extends with a loud problem, keeping own keys
+      ---
+      duration_ms: 0.228654
+      type: 'test'
+      ...
+    # Subtest: refuses an extends target that escapes the project root
+    ok 4 - refuses an extends target that escapes the project root
+      ---
+      duration_ms: 0.217658
+      type: 'test'
+      ...
+    # Subtest: breaks an extends cycle with a problem instead of hanging
+    ok 5 - breaks an extends cycle with a problem instead of hanging
+      ---
+      duration_ms: 0.304046
+      type: 'test'
+      ...
+    # Subtest: refuses an extends target whose SYMLINK realpath escapes the project
+    ok 6 - refuses an extends target whose SYMLINK realpath escapes the project
+      ---
+      duration_ms: 0.335487
+      type: 'test'
+      ...
+    # Subtest: a missing extends target is a problem, own keys survive
+    ok 7 - a missing extends target is a problem, own keys survive
+      ---
+      duration_ms: 0.271159
+      type: 'test'
+      ...
+    # Subtest: a cannot-read problem carries the underlying errno detail
+    ok 8 - a cannot-read problem carries the underlying errno detail
+      ---
+      duration_ms: 0.26399
+      type: 'test'
+      ...
+    # Subtest: extends: null means no inheritance (markdownlint semantics), not a problem
+    ok 9 - extends: null means no inheritance (markdownlint semantics), not a problem
+      ---
+      duration_ms: 0.216116
+      type: 'test'
+      ...
+    1..9
+ok 32 - extends resolution
+  ---
+  duration_ms: 2.729973
+  type: 'suite'
+  ...
+# Subtest: resolveNativeMarkdownlintConfig (per-dir cascade, cli2 semantics)
+    # Subtest: nearest file on the doc→root walk governs, WHOLESALE (no per-rule merge)
+    ok 1 - nearest file on the doc→root walk governs, WHOLESALE (no per-rule merge)
+      ---
+      duration_ms: 0.367833
+      type: 'test'
+      ...
+    # Subtest: falls back to the root file when no nearer file exists
+    ok 2 - falls back to the root file when no nearer file exists
+      ---
+      duration_ms: 0.279924
+      type: 'test'
+      ...
+    # Subtest: returns null when nothing governs (no upward search above the root)
+    ok 3 - returns null when nothing governs (no upward search above the root)
+      ---
+      duration_ms: 0.162568
+      type: 'test'
+      ...
+    # Subtest: a subfolder inherits the root config the native way: explicit extends
+    ok 4 - a subfolder inherits the root config the native way: explicit extends
+      ---
+      duration_ms: 0.28015
+      type: 'test'
+      ...
+    # Subtest: a docDir outside the root clamps to the root
+    ok 5 - a docDir outside the root clamps to the root
+      ---
+      duration_ms: 0.188997
+      type: 'test'
+      ...
+    1..5
+ok 33 - resolveNativeMarkdownlintConfig (per-dir cascade, cli2 semantics)
+  ---
+  duration_ms: 1.375188
+  type: 'suite'
+  ...
+# Subtest: required accepts unknown type and keys
+ok 34 - required accepts unknown type and keys
+  ---
+  duration_ms: 25.267784
+  type: 'test'
+  ...
+# Subtest: required rejects absent type
+ok 35 - required rejects absent type
+  ---
+  duration_ms: 0.728759
+  type: 'test'
+  ...
+# Subtest: required rejects blank type
+ok 36 - required rejects blank type
+  ---
+  duration_ms: 0.545733
+  type: 'test'
+  ...
+# Subtest: required rejects numeric type
+ok 37 - required rejects numeric type
+  ---
+  duration_ms: 0.395079
+  type: 'test'
+  ...
+# Subtest: recommended accepts list tags and relative resource
+ok 38 - recommended accepts list tags and relative resource
+  ---
+  duration_ms: 2.542174
+  type: 'test'
+  ...
+# Subtest: recommended rejects string tags
+ok 39 - recommended rejects string tags
+  ---
+  duration_ms: 0.426235
+  type: 'test'
+  ...
+# Subtest: recommended leaves legacy timestamp unconstrained
+ok 40 - recommended leaves legacy timestamp unconstrained
+  ---
+  duration_ms: 0.31197
+  type: 'test'
+  ...
+# Subtest: provenance accepts absent verification
+ok 41 - provenance accepts absent verification
+  ---
+  duration_ms: 0.260297
+  type: 'test'
+  ...
+# Subtest: provenance accepts source scope prose and generated by only
+ok 42 - provenance accepts source scope prose and generated by only
+  ---
+  duration_ms: 0.595709
+  type: 'test'
+  ...
+# Subtest: provenance requires source resource
+ok 43 - provenance requires source resource
+  ---
+  duration_ms: 0.434395
+  type: 'test'
+  ...
+# Subtest: provenance requires generated by
+ok 44 - provenance requires generated by
+  ---
+  duration_ms: 0.333641
+  type: 'test'
+  ...
+# Subtest: provenance accepts verifier mapping
+ok 45 - provenance accepts verifier mapping
+  ---
+  duration_ms: 0.483252
+  type: 'test'
+  ...
+# Subtest: provenance accepts verifier list
+ok 46 - provenance accepts verifier list
+  ---
+  duration_ms: 0.382846
+  type: 'test'
+  ...
+# Subtest: provenance rejects invalid datetime
+ok 47 - provenance rejects invalid datetime
+  ---
+  duration_ms: 0.365342
+  type: 'test'
+  ...
+# Subtest: provenance accepts past stale_after
+ok 48 - provenance accepts past stale_after
+  ---
+  duration_ms: 0.306747
+  type: 'test'
+  ...
+# Subtest: provenance rejects unknown lifecycle state
+ok 49 - provenance rejects unknown lifecycle state
+  ---
+  duration_ms: 0.243314
+  type: 'test'
+  ...
+# Subtest: computation requires runtime only for exact type
+ok 50 - computation requires runtime only for exact type
+  ---
+  duration_ms: 0.231896
+  type: 'test'
+  ...
+# Subtest: computation accepts custom runtime and parameters
+ok 51 - computation accepts custom runtime and parameters
+  ---
+  duration_ms: 0.971265
+  type: 'test'
+  ...
+# Subtest: computation rejects nonboolean parameter required
+ok 52 - computation rejects nonboolean parameter required
+  ---
+  duration_ms: 0.326007
+  type: 'test'
+  ...
+# Subtest: reserved index rejects metadata
+ok 53 - reserved index rejects metadata
+  ---
+  duration_ms: 0.512311
+  type: 'test'
+  ...
+# Subtest: reserved index accepts empty mapping
+ok 54 - reserved index accepts empty mapping
+  ---
+  duration_ms: 0.170292
+  type: 'test'
+  ...
+# Subtest: root index accepts quoted version and extra keys
+ok 55 - root index accepts quoted version and extra keys
+  ---
+  duration_ms: 0.59647
+  type: 'test'
+  ...
+# Subtest: root index rejects numeric version
+ok 56 - root index rejects numeric version
+  ---
+  duration_ms: 0.212843
+  type: 'test'
+  ...
+# Subtest: root index rejects malformed version
+ok 57 - root index rejects malformed version
+  ---
+  duration_ms: 0.20246
+  type: 'test'
+  ...
+# Subtest: log is exempt from concept metadata
+ok 58 - log is exempt from concept metadata
+  ---
+  duration_ms: 0.068946
+  type: 'test'
+  ...
+# Subtest: missing frontmatter and root index without version use distinct scopes
+ok 59 - missing frontmatter and root index without version use distinct scopes
+  ---
+  duration_ms: 0.304688
+  type: 'test'
+  ...
+# Subtest: a matching doc reports the worked-example diagnostics
+ok 60 - a matching doc reports the worked-example diagnostics
+  ---
+  duration_ms: 0.705702
+  type: 'test'
+  ...
+# Subtest: a 2020-12 schema validates, including $defs/$ref and prefixItems
+ok 61 - a 2020-12 schema validates, including $defs/$ref and prefixItems
+  ---
+  duration_ms: 12.854714
+  type: 'test'
+  ...
+# Subtest: a 2019-09 schema validates, including $defs/$ref and dependentRequired
+ok 62 - a 2019-09 schema validates, including $defs/$ref and dependentRequired
+  ---
+  duration_ms: 10.340739
+  type: 'test'
+  ...
+# Subtest: draft-06, default draft-07, internal refs and stacked schemas
+ok 63 - draft-06, default draft-07, internal refs and stacked schemas
+  ---
+  duration_ms: 5.164818
+  type: 'test'
+  ...
+# Subtest: extensionless matching includes normalized paths and excludes reserved names
+ok 64 - extensionless matching includes normalized paths and excludes reserved names
+  ---
+  duration_ms: 0.385348
+  type: 'test'
+  ...
+# Subtest: wiki link precise position
+ok 65 - wiki link precise position
+  ---
+  duration_ms: 4.546749
+  type: 'test'
+  ...
+# Subtest: code and image wiki syntax excluded
+ok 66 - code and image wiki syntax excluded
+  ---
+  duration_ms: 1.220961
+  type: 'test'
+  ...
+# Subtest: log newest first with equal dates
+ok 67 - log newest first with equal dates
+  ---
+  duration_ms: 0.710532
+  type: 'test'
+  ...
+# Subtest: log rejects impossible date
+ok 68 - log rejects impossible date
+  ---
+  duration_ms: 0.398074
+  type: 'test'
+  ...
+# Subtest: log rejects non ISO date
+ok 69 - log rejects non ISO date
+  ---
+  duration_ms: 0.431537
+  type: 'test'
+  ...
+# Subtest: log rejects undated entry
+ok 70 - log rejects undated entry
+  ---
+  duration_ms: 0.387357
+  type: 'test'
+  ...
+# Subtest: log rejects ascending dates
+ok 71 - log rejects ascending dates
+  ---
+  duration_ms: 0.38997
+  type: 'test'
+  ...
+# Subtest: log rule ignores ordinary page
+ok 72 - log rule ignores ordinary page
+  ---
+  duration_ms: 0.852901
+  type: 'test'
+  ...
+# Subtest: index accepts heading and linked entries
+ok 73 - index accepts heading and linked entries
+  ---
+  duration_ms: 1.496897
+  type: 'test'
+  ...
+# Subtest: index rejects headingless list
+ok 74 - index rejects headingless list
+  ---
+  duration_ms: 0.512563
+  type: 'test'
+  ...
+# Subtest: index rejects unlinked leaf
+ok 75 - index rejects unlinked leaf
+  ---
+  duration_ms: 0.344408
+  type: 'test'
+  ...
+# Subtest: index allows linked nested children
+ok 76 - index allows linked nested children
+  ---
+  duration_ms: 0.535153
+  type: 'test'
+  ...
+# Subtest: reserved casing is reported
+ok 77 - reserved casing is reported
+  ---
+  duration_ms: 0.20525
+  type: 'test'
+  ...
+# Subtest: MDX findings include shadows and ignore non-doc resources
+ok 78 - MDX findings include shadows and ignore non-doc resources
+  ---
+  duration_ms: 0.189556
+  type: 'test'
+  ...
+1..78
+# tests 103
+# suites 3
+# pass 103
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17223.401238

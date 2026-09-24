@@ -41,7 +41,9 @@ lint 执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项目内 `
 
 退出 `0` 表示完成且无问题，`1` 表示文档问题，`2` 表示配置或执行失败；seed 不使用 `1`。lint 只读。`--json` 输出单个对象，包含状态、诊断、失败和实际执行范围；诊断行列从一开始。部分完成不能通过。
 
-运行 `pnpm --filter @belveth/cli lint`、`pnpm --filter @belveth/cli build` 和 `pnpm --filter @belveth/cli test`。`pnpm --filter @belveth/cli pack --pack-destination <dir>` 生成包含源码与资源的安装包。仓库检查不能替代工作区外安装验证。
+运行 `pnpm --filter @belveth/cli lint` 做类型检查，运行 `pnpm --filter @belveth/cli test` 做规则与 CLI 测试；test 先构建当前源码。`pnpm --filter @belveth/cli test:acceptance:package` 在临时目录打包并安装真实 tarball，再验证资源、seed 和 lint，不链接工作区依赖。它需要访问 npm registry 或已有 npm 缓存；安装失败仍报告失败。`pnpm --filter @belveth/cli pack --pack-destination <dir>` 生成可分发安装包。
+
+`pnpm --filter @belveth/cli test:all` 串联两层测试，将日志和 JSON 结果写入 `packages/cli/.artifacts/`。权限测试要求非 root Linux，其他环境显式跳过相关用例。完整入口区分 `passed`、`failed` 和 `uncovered`，分别退出 0、1、2；权限用例跳过不算完整验收通过。
 
 ## 来源与许可
 

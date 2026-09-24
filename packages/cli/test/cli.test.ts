@@ -1,7 +1,9 @@
+import { permissionSkip } from './permissions.ts';
+import { build } from 'esbuild';
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, symlinkSync, chmodSync, cpSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, symlinkSync, chmodSync, cpSync, readlinkSync } from 'node:fs';
 import { readPack } from '../src/pack.ts';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -19,7 +21,7 @@ function init(root: string) { assert.equal(run(root, 'seed', '--pack', 'codebase
 const good = '---\ntype: Module\n---\n\n# Module\n\nA useful module.\n';
 function config(root: string, schemas = '') { put(root, '.belveth/config.yml', `content:\n  dir: wiki\npack: codebase-wiki\n${schemas}`); }
 function snapshot(root: string) {
-  return readdirSync(root, { recursive: true, withFileTypes: true }).map(entry => [join(entry.parentPath, entry.name).slice(root.length), entry.isDirectory() ? null : readFileSync(join(entry.parentPath, entry.name), 'utf8')]);
+  return readdirSync(root, { recursive: true, withFileTypes: true }).map(entry => [join(entry.parentPath, entry.name).slice(root.length), entry.isSymbolicLink() ? readlinkSync(join(entry.parentPath, entry.name)) : entry.isDirectory() ? null : readFileSync(join(entry.parentPath, entry.name), 'utf8')]);
 }
 test('dry-run checks resources without creating paths; seed preserves edited files and complete Skills', () => {
   const root = host(); const before = snapshot(root);
@@ -125,7 +127,7 @@ test('two matching schemas both constrain a document', () => {
   const out = run(root, 'lint'); assert.equal(out.code, 1);
   for (const field of ['owner', 'team']) assert(out.result.diagnostics.some((d: any) => d.message.includes(field)));
 });
-test('seed reports partial writes and a retry completes without replacing prior content', () => {
+test('seed reports partial writes and a retry completes without replacing prior content', { skip: permissionSkip }, () => {
   const root = host(); mkdirSync(join(root, 'wiki/modules/.belveth'), { recursive: true }); chmodSync(join(root, 'wiki/modules/.belveth'), 0o555);
   try {
     const out = run(root, 'seed', '--pack', 'codebase-wiki'); assert.equal(out.code, 2);
@@ -136,18 +138,20 @@ test('seed reports partial writes and a retry completes without replacing prior 
   assert.equal(run(root, 'seed').code, 0); assert.equal(readFileSync(join(root, 'wiki/architecture/.belveth/frontmatter.yml'), 'utf8'), 'preserved');
 });
 
-test('Pack reader preserves hidden paths and exact bytes and rejects missing, unreadable or symlinked resources', () => {
+test('Pack reader preserves hidden paths and exact bytes and rejects missing, unreadable or symlinked resources', async (t) => {
   const pack = host(); const file = '.belveth/templates/example.md';
   put(pack, file, '---\r\ntype: Example\r\n---\r\n');
   const bytes = Buffer.from([0, 255, 10]); writeFileSync(join(pack, 'bytes.bin'), bytes);
   const files = readPack(pack); assert.deepEqual(files.get(file), readFileSync(join(pack, file))); assert.deepEqual(files.get('bytes.bin'), bytes);
   assert.throws(() => readPack(join(pack, 'missing')), /ENOENT/);
-  chmodSync(join(pack, file), 0o000);
-  try { assert.throws(() => readPack(pack), /EACCES/); } finally { chmodSync(join(pack, file), 0o644); }
+  await t.test('unreadable Pack resource', { skip: permissionSkip }, () => {
+    chmodSync(join(pack, file), 0o000);
+    try { assert.throws(() => readPack(pack), /EACCES/); } finally { chmodSync(join(pack, file), 0o644); }
+  });
   symlinkSync(join(pack, 'bytes.bin'), join(pack, 'link'));
   assert.throws(() => readPack(pack), /symlinks/);
 });
-test('editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective', () => {
+test('editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective', async (t) => {
   const isolated = host(); cpSync(resolve('dist'), join(isolated, 'dist'), { recursive: true }); cpSync(resolve('assets'), join(isolated, 'assets'), { recursive: true });
   put(isolated, 'package.json', '{"type":"module"}'); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   const root = host(); put(root, '.belveth/config.yml', 'content:\n  dir: knowledge\npack: codebase-wiki\n');
@@ -158,9 +162,207 @@ test('editing packaged assets changes new seed output without rebuilding; conten
   assert.equal(execution.status, 0, execution.stdout + execution.stderr);
   assert.equal(readFileSync(join(root, 'knowledge/OVERVIEW.md'), 'utf8'), edited);
   assert.equal(readFileSync(join(root, 'knowledge/new-section/.belveth/templates/new-page.md'), 'utf8'), 'new template\n');
+  await t.test('unreadable assets fail preflight without writes', { skip: permissionSkip }, () => {
   const blocked = host(); chmodSync(join(pack, 'OVERVIEW.md'), 0o000);
   try {
     const failed = spawnSync('node', [cli, 'seed', '--project', blocked, '--pack', 'codebase-wiki', '--json'], { encoding: 'utf8' });
     assert.equal(failed.status, 2); assert.deepEqual(readdirSync(blocked), []);
   } finally { chmodSync(join(pack, 'OVERVIEW.md'), 0o644); }
+  });
+});
+
+test('text and JSON agree on pass, findings, configuration failure and exact positions', () => {
+  const root = host(); config(root); put(root, 'wiki/a.md', good);
+  for (const state of ['passed', 'findings', 'failed']) {
+    if (state === 'findings') put(root, 'wiki/a.md', good + '\nSee [[Other]].\n');
+    if (state === 'failed') put(root, '.markdownlint.json', '{ nope');
+    const json = run(root, 'lint');
+    const text = spawnSync(process.execPath, [resolve('dist/cli.js'), '--project', root, 'lint'], { encoding: 'utf8' });
+    assert.equal(text.stderr, ''); assert.equal(text.status, json.code);
+    assert.equal(json.result.status, state);
+    assert.ok(text.stdout.includes(`${state}: ${json.result.fileCount} documents checked`));
+    for (const d of json.result.diagnostics) assert.ok(text.stdout.includes(`${d.file}:${d.line}:${d.column} ${d.source}/${d.code}: ${d.message}`));
+    for (const f of json.result.failures) assert.ok(text.stdout.includes(`error: ${f.message}`));
+    if (state === 'findings') {
+      const d = json.result.diagnostics.find((d: any) => d.code === 'no-wiki-links');
+      assert.deepEqual([d.file, d.line, d.column], ['a.md', 9, 5]);
+    }
+    if (state === 'failed') { assert.equal(json.result.fileCount, 0); assert.deepEqual(json.result.ran, []); }
+  }
+});
+
+test('empty, MDX-only and selected scopes report actual execution coverage', () => {
+  const root = host(); config(root); mkdirSync(join(root, 'wiki'));
+  let out = run(root, 'lint'); assert.equal(out.code, 2); assert.equal(out.result.fileCount, 0); assert.deepEqual(out.result.ran, []);
+  put(root, 'wiki/only.mdx', '# MDX\n'); out = run(root, 'lint');
+  assert.equal(out.code, 1); assert.equal(out.result.fileCount, 0); assert.deepEqual(out.result.ran, ['okf-project']);
+  put(root, 'wiki/sub/a.md', good); put(root, 'wiki/b.md', good);
+  out = run(root, 'lint', 'wiki/sub'); assert.equal(out.code, 0); assert.equal(out.result.fileCount, 1);
+  assert.deepEqual(out.result.ran, ['okf-project', 'frontmatter-syntax', 'okf', 'markdownlint']);
+  assert.equal(run(root, 'lint', 'wiki/b.md').result.fileCount, 1);
+  put(root, 'wiki/sub/a.md', '---\ntype: [\n---\n\n# Bad\n'); out = run(root, 'lint', 'wiki/sub');
+  assert.equal(out.code, 1); assert.equal(out.result.fileCount, 1);
+  assert.deepEqual(out.result.ran, ['okf-project', 'frontmatter-syntax', 'markdownlint']);
+});
+
+test('read failure retains prior diagnostics and counts only completed documents', { skip: permissionSkip }, () => {
+  const root = host(); config(root); put(root, 'wiki/a.md', good + '\n[[Other]]\n'); put(root, 'wiki/b.md', good);
+  chmodSync(join(root, 'wiki/b.md'), 0o000);
+  try {
+    const out = run(root, 'lint'); assert.equal(out.code, 2); assert.equal(out.result.status, 'failed');
+    assert.equal(out.result.fileCount, 1); assert.deepEqual(out.result.ran, ['okf-project', 'frontmatter-syntax', 'okf', 'markdownlint']);
+    assert.equal(out.result.failures[0].path, 'b.md'); assert.equal(out.result.failures[0].base, 'content');
+    assert.match(out.result.failures[0].message, /EACCES/);
+    assert.ok(out.result.diagnostics.some((d: any) => d.file === 'a.md' && d.code === 'no-wiki-links'));
+  } finally { chmodSync(join(root, 'wiki/b.md'), 0o644); }
+});
+
+test('a throwing rule reaches CLI exit 2 with partial results and never becomes a finding', async () => {
+  const isolated = host(); const cli = join(isolated, 'cli.mjs');
+  symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
+  await build({ entryPoints: [resolve('src/cli.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
+    name: 'test-rule-failure', setup(builder) {
+      builder.onLoad({ filter: /rules\/no-wiki-links\.ts$/ }, args => ({
+        contents: readFileSync(args.path, 'utf8').replace("const source = typeof file.value", "if (file.data.okfDocName === 'b.md') throw new Error('injected rule failure');\n  const source = typeof file.value"),
+        loader: 'ts', resolveDir: dirname(args.path),
+      }));
+    },
+  }] });
+  const root = host(); config(root); put(root, 'wiki/a.md', good + '\n[[Other]]\n'); put(root, 'wiki/b.md', good);
+  for (const args of [['--json'], []]) {
+    const out = spawnSync(process.execPath, [cli, '--project', root, ...args, 'lint'], { encoding: 'utf8' });
+    assert.equal(out.status, 2); assert.equal(out.stderr, '');
+    if (args.length) {
+      const r = JSON.parse(out.stdout); assert.equal(r.status, 'failed'); assert.equal(r.fileCount, 1);
+      assert.deepEqual(r.ran, ['okf-project', 'frontmatter-syntax', 'okf', 'markdownlint']);
+      assert.deepEqual(r.failures, [{ message: 'OKF rule no-wiki-links failed: injected rule failure', path: 'b.md', base: 'content' }]);
+      assert.ok(r.diagnostics.some((d: any) => d.file === 'a.md' && d.code === 'no-wiki-links'));
+      assert.ok(r.diagnostics.every((d: any) => !d.message.includes('injected')));
+    } else { assert.match(out.stdout, /error: OKF rule no-wiki-links failed/); assert.match(out.stdout, /failed: 1 documents checked/); }
+  }
+});
+
+test('seed rejects internal symlinks and escaping Skills paths before creating files', () => {
+  const root = host(); config(root); mkdirSync(join(root, 'real')); symlinkSync('real', join(root, 'wiki'));
+  const before = snapshot(root); assert.equal(run(root, 'seed').code, 2); assert.deepEqual(snapshot(root), before);
+  const empty = host(); assert.equal(run(empty, 'seed', '--pack', 'codebase-wiki', '--skills-dir', '../escape').code, 2);
+  assert.deepEqual(snapshot(empty), []);
+});
+
+test('schema loader failures stop before checking documents and never become warnings', () => {
+  const root = host(); put(root, 'wiki/a.md', good);
+  const cases = [
+    ['{ not json', '"**"'], ['[]', '"**"'], ['{"$schema":"http://json-schema.org/draft-04/schema#"}', '"**"'],
+    ['{"properties":{"x":{"pattern":"["}}}', '"**"'], ['{}', '"docs/"'], ['{}', '"**/*.md"'],
+  ];
+  for (const [schema, appliesTo] of cases) {
+    config(root, `schemas:\n  - appliesTo: ${appliesTo}\n    file: schemas/custom.json\n`); put(root, 'schemas/custom.json', schema!);
+    const out = run(root, 'lint'); assert.equal(out.code, 2); assert.equal(out.result.fileCount, 0);
+    assert.deepEqual(out.result.ran, []); assert.deepEqual(out.result.diagnostics, []); assert.equal(out.result.failures.length, 1);
+  }
+  config(root, 'schemas:\n  - appliesTo: "**"\n    file: schemas/custom.json\n  - appliesTo: "**"\n    file: schemas/custom.json\n');
+  put(root, 'schemas/custom.json', '{ nope'); assert.equal(run(root, 'lint').result.failures.length, 1);
+});
+
+test('schema paths are project-relative, all symlinks and escapes are refused', () => {
+  const root = host(); const outside = host(); put(root, 'wiki/a.md', good);
+  put(root, 'schemas/custom.json', '{"required":["type"]}'); put(outside, 'external.json', '{}');
+  config(root, 'schemas:\n  - appliesTo: "**"\n    file: schemas/custom.json\n'); assert.equal(run(root, 'lint').code, 0);
+  symlinkSync(join(root, 'schemas/custom.json'), join(root, 'internal.json'));
+  symlinkSync(join(outside, 'external.json'), join(root, 'external.json'));
+  for (const path of ['internal.json', 'external.json', join(outside, 'external.json')]) {
+    config(root, `schemas:\n  - appliesTo: "**"\n    file: ${path}\n`);
+    const out = run(root, 'lint'); assert.equal(out.code, 2); assert.equal(out.result.fileCount, 0);
+  }
+});
+
+test('an unreadable schema is an execution failure before lint runs', { skip: permissionSkip }, () => {
+  const root = host(); config(root, 'schemas:\n  - appliesTo: "**"\n    file: locked.json\n'); put(root, 'wiki/a.md', good); put(root, 'locked.json', '{}');
+  chmodSync(join(root, 'locked.json'), 0o000);
+  try {
+    const out = run(root, 'lint'); assert.equal(out.code, 2); assert.equal(out.result.fileCount, 0);
+    assert.deepEqual(out.result.ran, []); assert.match(out.result.failures[0].message, /EACCES/);
+  } finally { chmodSync(join(root, 'locked.json'), 0o644); }
+});
+
+test('all schema dialects and negated mappings reach CLI diagnostics with one-based positions', () => {
+  const root = host();
+  config(root, 'schemas:\n  - appliesTo: ["docs/**", "!**/{index,log}"]\n    file: custom.json\n');
+  put(root, 'wiki/docs/guide.md', '---\ntype: Module\nstatus: shipped\n---\n\n# Guide\n'); put(root, 'wiki/docs/index.md', '# Index\n');
+  for (const dialect of ['http://json-schema.org/draft-06/schema#', 'http://json-schema.org/draft-07/schema#', 'https://json-schema.org/draft/2019-09/schema', 'https://json-schema.org/draft/2020-12/schema']) {
+    put(root, 'custom.json', JSON.stringify({ $schema: dialect, type: 'object', definitions: { Status: { enum: ['draft', 'published'] } }, properties: { status: { $ref: '#/definitions/Status' } }, required: ['owner'] }));
+    const out = run(root, 'lint'); assert.equal(out.code, 1); assert.equal(out.result.fileCount, 2);
+    assert.ok(out.result.ran.includes('frontmatter-schema'));
+    const found = out.result.diagnostics.filter((d: any) => d.source === 'frontmatter');
+    assert.deepEqual(found.map((d: any) => d.code).sort(), ['enum', 'required']);
+    assert.ok(found.every((d: any) => d.file === 'docs/guide.md'));
+    const enumeration = found.find((d: any) => d.code === 'enum'); assert.deepEqual([enumeration.line, enumeration.column], [3, 1]);
+  }
+});
+
+test('hidden explicit files remain excluded and Markdownlint cascade reaches the CLI', () => {
+  const root = host(); config(root); put(root, 'wiki/a.md', good + '\na\tb\n'); put(root, 'wiki/sub/b.md', good + '\na\tb\n');
+  put(root, 'wiki/.hidden/a.md', good); put(root, 'wiki/notes.txt', 'not markdown');
+  assert.equal(run(root, 'lint', 'wiki/.hidden/a.md').code, 2);
+  put(root, '.markdownlint.json', '{"MD047":false}'); put(root, 'wiki/sub/.markdownlint.json', '{"MD010":false,"MD047":false}');
+  const out = run(root, 'lint'); assert.equal(out.result.fileCount, 2);
+  assert.ok(out.result.diagnostics.some((d: any) => d.file === 'a.md' && d.code === 'MD010'));
+  assert.ok(out.result.diagnostics.every((d: any) => d.file !== 'sub/b.md'));
+});
+
+test('seed plans exact resource paths, preserves config and restores a deleted whole Skill', () => {
+  const root = host(); config(root); const original = readFileSync(join(root, '.belveth/config.yml'));
+  const plan = run(root, 'seed', '--dry-run'); assert.equal(plan.code, 0);
+  const resources = [...readPack(resolve('assets/packs/codebase-wiki')).keys()].map(path => join('wiki', path));
+  assert.deepEqual(plan.result.entries.filter((e: any) => e.kind === 'file').map((e: any) => e.path).sort(), ['.belveth/config.yml', ...resources].sort());
+  assert.equal(run(root, 'seed').code, 0); assert.deepEqual(readFileSync(join(root, '.belveth/config.yml')), original);
+  rmSync(join(root, '.agents/skills/okf'), { recursive: true }); assert.equal(run(root, 'seed').code, 0);
+  assert.deepEqual(readFileSync(join(root, '.agents/skills/okf/SKILL.md')), readFileSync(resolve('assets/skills/okf/SKILL.md')));
+  const repeated = run(root, 'seed', '--dry-run'); assert.equal(repeated.code, 0); assert.equal(repeated.result.dryRun, true);
+  assert.ok(repeated.result.entries.every((e: any) => e.action === 'preserve'));
+});
+
+test('seed path constraints preserve existing roots and reject external, null and symlink targets', () => {
+  const outside = host();
+  for (const content of ['../escape', outside, 'bad\0path']) {
+    const root = host(); put(root, '.belveth/config.yml', `content:\n  dir: ${JSON.stringify(content)}\npack: codebase-wiki\n`);
+    const before = snapshot(root); assert.equal(run(root, 'seed').code, 2); assert.deepEqual(snapshot(root), before);
+  }
+  const root = host(); symlinkSync(outside, join(root, 'linked'));
+  put(root, '.belveth/config.yml', 'content:\n  dir: linked/sub\npack: codebase-wiki\n');
+  assert.equal(run(root, 'seed').code, 2); assert.deepEqual(snapshot(outside), []);
+  const skillsHost = host(); symlinkSync(outside, join(skillsHost, '.agents'));
+  const skillsBefore = snapshot(skillsHost);
+  assert.equal(run(skillsHost, 'seed', '--pack', 'codebase-wiki').code, 2);
+  assert.deepEqual(snapshot(skillsHost), skillsBefore); assert.deepEqual(snapshot(outside), []);
+  const local = host();
+  for (const content of ['.', 'knowledge', 'second']) {
+    put(local, '.belveth/config.yml', `content:\n  dir: ${content}\npack: codebase-wiki\n`);
+    put(local, join(content, '.keep'), 'preserved');
+    assert.equal(run(local, 'seed').code, 0); assert.equal(readFileSync(join(local, content, '.keep'), 'utf8'), 'preserved');
+    assert.equal(run(local, 'seed').code, 0);
+  }
+  for (const content of ['.', 'knowledge', 'second']) assert.equal(readFileSync(join(local, content, 'OVERVIEW.md'), 'utf8'), readFileSync(resolve('assets/packs/codebase-wiki/OVERVIEW.md'), 'utf8'));
+});
+
+test('a partial Skill copy leaves no adopted directory and the next seed retries', async () => {
+  const isolated = host(); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
+  symlinkSync(resolve('assets'), join(isolated, 'assets'), 'dir');
+  const cli = join(isolated, 'dist/cli.mjs');
+  await build({ entryPoints: [resolve('src/cli.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
+    name: 'test-copy-failure', setup(builder) {
+      builder.onLoad({ filter: /\/seed\.ts$/ }, args => ({
+        contents: readFileSync(args.path, 'utf8').replace('cpSync(skills.get(entry.path)!, temp, { recursive: true });', "writeFileSync(join(temp, 'partial.md'), 'partial'); throw new Error('injected copy failure');"),
+        loader: 'ts', resolveDir: dirname(args.path),
+      }));
+    },
+  }] });
+  const root = host();
+  const out = spawnSync(process.execPath, [cli, '--project', root, '--json', 'seed', '--pack', 'codebase-wiki'], { encoding: 'utf8' });
+  assert.equal(out.status, 2); const result = JSON.parse(out.stdout);
+  assert.match(result.failures[0].message, /injected copy failure/);
+  assert.ok(result.entries.some((e: any) => e.action === 'created'));
+  assert.deepEqual(readdirSync(join(root, '.agents/skills')), []);
+  assert.equal(run(root, 'seed').code, 0);
+  assert.deepEqual(readFileSync(join(root, '.agents/skills/codebase-wiki/SKILL.md')), readFileSync(resolve('assets/skills/codebase-wiki/SKILL.md')));
 });

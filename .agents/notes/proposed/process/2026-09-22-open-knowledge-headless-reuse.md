@@ -30,6 +30,8 @@ The first-stage CLI is implemented under `packages/cli/`; its installation and g
 
 The [built-in Pack file-tree design](../../../../migration/designs/completed/2026_09_23-02-内置Pack文件树解耦设计.md) moves embedded directory descriptions, templates and root documents into ordinary Markdown/YAML files whose paths mirror the generated content tree. Seed copies their bytes beneath `content.dir` while preserving existing-file behavior. The adjustment is implemented; see its [acceptance record](../../../../migration/records/open-knowledge/pack-tree-20260923/acceptance.md); local custom Packs, upgrades, template engines and AGENTS.md routing are outside its scope.
 
+The [CLI test revision design](../../../../migration/designs/completed/2026_09_23-04-CLI测试承接与独立安装验收修订设计.md) is implemented with selective upstream case adoption, local adaptation tests and repeatable tarball-install acceptance. The [case map](../../../../migration/records/open-knowledge/cli-tests-20260923/upstream-cases.md) distinguishes preserved, adapted and inapplicable cases from local supplements. Package tests build first; test-only fault injection verifies failures through CLI exit codes without product switches. The complete acceptance entry treats skipped permission checks as uncovered, distinct from pass and failure. See the [execution record](../../../../migration/records/open-knowledge/cli-tests-20260923/acceptance.md). Agent multi-profile quality exercises and the broader plugin proposal remain outside this implementation.
+
 ## Alternatives considered
 
 **Adopt the full OpenKnowledge service:** provides collaboration and live metadata, but those capabilities are outside the file-based workflow.

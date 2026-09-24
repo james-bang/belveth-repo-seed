@@ -17,7 +17,7 @@
     "verify-migration": "tsx migration/scripts/verify-migration.ts",
     "test:docs": "pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt",
     "lint": "tsc --noEmit && pnpm --filter @belveth/legacy lint && pnpm --filter @belveth/cli lint",
-    "test:tools": "pnpm --filter @belveth/legacy test && pnpm --filter @belveth/cli build && pnpm --filter @belveth/cli test",
+    "test:tools": "pnpm --filter @belveth/legacy test && pnpm --filter @belveth/cli test",
     "test:acceptance": "tsx migration/scripts/acceptance.ts",
     "verify-agent-note-classification": "bv-legacy verify-agent-note-classification",
     "verify-agent-note-format": "bv-legacy verify-agent-note-format",
@@ -26,11 +26,12 @@
     "resolve-translation-pairing-conflicts": "bv-legacy merge-translation-pairing --resolve",
     "verify-translation-prompt": "bv-legacy verify-translation-prompt",
     "test:acceptance:adoption": "pnpm --filter @belveth/legacy test:acceptance",
-    "test:all": "pnpm run build:legacy && pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption && pnpm run test:acceptance:package",
+    "test:all": "pnpm run build:legacy && pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption && pnpm run test:acceptance:package && pnpm run test:acceptance:cli",
     "verify-capabilities": "tsx packages/legacy/scripts/module-checks/verify-capabilities.ts",
     "build:cli": "pnpm --filter @belveth/cli build",
     "build:legacy": "pnpm --filter @belveth/legacy build",
-    "test:acceptance:package": "pnpm --filter @belveth/legacy test:acceptance:package"
+    "test:acceptance:package": "pnpm --filter @belveth/legacy test:acceptance:package",
+    "test:acceptance:cli": "pnpm --filter @belveth/cli test:acceptance:package"
   },
   "devDependencies": {
     "@types/node": "^22.20.0",

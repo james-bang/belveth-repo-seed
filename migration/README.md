@@ -54,6 +54,8 @@ The [final legacy integration record](records/legacy-package/20260923-final-acce
 
 The [host configuration design](designs/completed/2026_09_23-06-Legacy宿主配置与根scripts移除设计.md) and [acceptance](records/legacy-package/20260923-host-config.md) place host manifests in `.belveth/legacy/` and keep tool guides in the installed package, removing the host scripts directory.
 
+The [CLI test revision](designs/completed/2026_09_23-04-CLI测试承接与独立安装验收修订设计.md) has a [case map](records/open-knowledge/cli-tests-20260923/upstream-cases.md) and [execution evidence](records/open-knowledge/cli-tests-20260923/acceptance.md) for upstream behavior adoption, CLI failures and independent installation.
+
 <a id="layout"></a>
 
 ## Directory map

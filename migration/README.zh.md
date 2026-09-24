@@ -54,6 +54,8 @@ DSH/legacy 来源引入已完成。[清单](files.json)以 `historicalFiles` 保
 
 [宿主配置设计](designs/completed/2026_09_23-06-Legacy宿主配置与根scripts移除设计.md)及[验收](records/legacy-package/20260923-host-config.md)将宿主清单归入 `.belveth/legacy/`，工具说明保留在安装包，移除宿主脚本目录。
 
+[CLI 测试修订](designs/completed/2026_09_23-04-CLI测试承接与独立安装验收修订设计.md)的[案例表](records/open-knowledge/cli-tests-20260923/upstream-cases.md)与[执行证据](records/open-knowledge/cli-tests-20260923/acceptance.md)记录上游行为承接、CLI 失败及独立安装验证。
+
 <a id="layout"></a>
 
 ## 目录导航

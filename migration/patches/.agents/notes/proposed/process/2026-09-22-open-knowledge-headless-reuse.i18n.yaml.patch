@@ -4,6 +4,6 @@
 +# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
 +# side as of the last confirmed-consistent state. Both languages carry equal authority;
 +# after editing either side, bring the other along and re-record with:
-+#   node --import tsx scripts/i18n/verify-translation-pairing.ts --write .agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md
-+2026-09-22-open-knowledge-headless-reuse.md: a4cf8f3254b441e2d87bfe43d6e7827b07e277c7
-+2026-09-22-open-knowledge-headless-reuse.zh.md: cb64ffafcae8d894fe08aaee38229361636115e7
++#   bv-legacy verify-translation-pairing --write .agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md
++2026-09-22-open-knowledge-headless-reuse.md: 40442f7d867b0f102392080c1641b4880c62329a
++2026-09-22-open-knowledge-headless-reuse.zh.md: a786ef6a1149026d387c07e8315a7b60c1283fc1
