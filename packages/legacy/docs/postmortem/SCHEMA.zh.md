@@ -22,7 +22,7 @@ description: "从证据解释事故复盘（postmortem）中的失败，查明�
 
 ## 触发与归属
 
-遵循[文档规则](../AGENTS.md)、[证据审查](../../.agents/skills/dsh-doc/references/review.md)、[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)。本 SCHEMA 是供人和 LLM（大语言模型）执行的写作与审查约定，不是机器解析格式。[项目入口](../../AGENTS.md)指明实际源码、操作、测试、决定归属、语言范围和检查。行为依据源码与测试；理由缺失时报告缺口，不编造记录。仅在声明的双语范围内执行翻译与配对。
+遵循[文档规则](../AGENTS.zh.md)、[证据审查](../../.agents/skills/dsh-doc/references/review.md)、[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)。本 SCHEMA 是供人和 LLM（大语言模型）执行的写作与审查约定，不是机器解析格式。[项目入口](../../AGENTS.md)指明实际源码、操作、测试、决定归属、语言范围和检查。行为依据源码与测试；理由缺失时报告缺口，不编造记录。仅在声明的双语范围内执行翻译与配对。
 
 故障越过本应拦截它的防护，且机制隐蔽、暴露系统性缺口、重新发现成本高时，编写复盘。用户可见故障，或进入已合并代码或发布版本的缺陷，都可能符合条件。普通修复归相应变更记录；主动设计取舍归决定记录。
 

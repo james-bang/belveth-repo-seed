@@ -35,7 +35,6 @@
     "migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md",
     ".agents/notes/AGENTS.md",
     ".agents/notes/implemented/AGENTS.md",
-    "packages/legacy/docs/AGENTS.md",
     "packages/legacy/docs/i18n/style-samples.md",
     "packages/legacy/docs/i18n/terminology.md",
     "packages/legacy/docs/i18n/translation-prompt.md",

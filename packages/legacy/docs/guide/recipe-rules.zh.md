@@ -22,7 +22,7 @@ description: "将仓库实践写成具有已知起点、真实操作和可观察
 
 ## 适用范围与归属
 
-遵循[文档规则](../AGENTS.md)、[证据审查](../../.agents/skills/dsh-doc/references/review.md)、[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)。本 SCHEMA 是供人和 LLM（大语言模型）执行的写作与审查约定，不是机器解析格式。[项目入口](../../AGENTS.md)指明实际源码、操作、测试、决定归属、语言范围和检查。行为依据源码与测试；理由缺失时报告缺口，不编造记录。仅在声明的双语范围内执行翻译与配对。
+遵循[文档规则](../AGENTS.zh.md)、[证据审查](../../.agents/skills/dsh-doc/references/review.md)、[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)。本 SCHEMA 是供人和 LLM（大语言模型）执行的写作与审查约定，不是机器解析格式。[项目入口](../../AGENTS.md)指明实际源码、操作、测试、决定归属、语言范围和检查。行为依据源码与测试；理由缺失时报告缺口，不编造记录。仅在声明的双语范围内执行翻译与配对。
 
 Guide 内的可重复操作使用这些补充要求，包括产品使用、扩展、仓库贡献、工程维护与协作。[Guide SCHEMA](SCHEMA.zh.md)维护共同的任务写作要求。说明问题、何时执行及何时不适用。同一任务优先更新既有配方；理由链接宿主决定记录。
 

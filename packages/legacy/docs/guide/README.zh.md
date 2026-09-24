@@ -26,4 +26,4 @@
 
 ## 公共方法
 
-按适用条件遵循[文档规则](../AGENTS.md)、[文档方法](../../.agents/skills/dsh-doc/SKILL.md)、[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)与[文字清理方法](../../.agents/skills/dsh-trim-cot-leakage/SKILL.md)。交付材料保留两种语言；项目指南可以保持单语。
+按适用条件遵循[文档规则](../AGENTS.zh.md)、[文档方法](../../.agents/skills/dsh-doc/SKILL.md)、[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)与[文字清理方法](../../.agents/skills/dsh-trim-cot-leakage/SKILL.md)。交付材料保留两种语言；项目指南可以保持单语。

@@ -3,4 +3,4 @@
 # after editing either side, bring the other along and re-record with:
 #   bv-legacy verify-translation-pairing --write packages/legacy/.agents/notes/README.md
 README.md: 488dfb8e849f3edf4abd554b4abc04d84fc2c757
-README.zh.md: de5043a982d7f4b5207bdd576994e37ff8183bb3
+README.zh.md: 77bbbae3fb84e03a9869554c1c68eef1f3f23f37

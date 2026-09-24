@@ -110,6 +110,8 @@
       "LICENSE",
       "NOTICE",
       "docs/AGENTS.md",
+      "docs/AGENTS.zh.md",
+      "docs/AGENTS.i18n.yaml",
       "scripts/markdown",
       "scripts/repository",
       "scripts/skills",
@@ -127,6 +129,8 @@
       "LICENSE",
       "NOTICE",
       "docs/AGENTS.md",
+      "docs/AGENTS.zh.md",
+      "docs/AGENTS.i18n.yaml",
       ".agents/skills",
       ".belveth/legacy/markdown-scope.manifest.json",
       ".belveth/legacy/doc-budgets.manifest.json"

@@ -34,7 +34,7 @@ description: "理解失败机制、漏检环节与改进证据。"
 
 ## 公共依赖
 
-遵循[文档规则](../AGENTS.md)、[文档方法](../../.agents/skills/dsh-doc/SKILL.md)和[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)。[项目入口](../../AGENTS.md)绑定实际源码、测试、决定归属和检查。这些材料需要核实宿主事实，不导入其他产品历史。
+遵循[文档规则](../AGENTS.zh.md)、[文档方法](../../.agents/skills/dsh-doc/SKILL.md)和[文字标准](../../.agents/skills/dsh-prose-standard/SKILL.md)。[项目入口](../../AGENTS.md)绑定实际源码、测试、决定归属和检查。这些材料需要核实宿主事实，不导入其他产品历史。
 
 交付的参考材料保留英文、中文配对。宿主声明项目内容的语言范围；单语内容无需译文或配对记录，仅在项目选定范围内执行双语维护。
 

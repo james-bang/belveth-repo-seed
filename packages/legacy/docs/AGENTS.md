@@ -1,5 +1,7 @@
 # AGENTS.md — The documentation standard
 
+English | [中文](AGENTS.zh.md)
+
 This file defines document structure, Markdown tiers, writing rules, and `verify-doc-budgets` ceilings. Use [dsh-doc](../.agents/skills/dsh-doc/SKILL.md) for placement and validation, and [dsh-prose-standard](../.agents/skills/dsh-prose-standard/SKILL.md) for required coverage and editorial judgment. One home per fact keeps rules consistent; standing instructions link to details so every session need not load the full corpus.
 
 ## Project applicability
