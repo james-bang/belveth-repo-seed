@@ -36,7 +36,7 @@ pnpm run test:acceptance
 
 [Adaptation records](../../migration/changes.md) own original requirements, reasons, capability effects, and verification methods; [the acceptance report](../records/batch-one/acceptance.md) records a dated run. A fresh run does not automatically update the committed report. Compare the recorded manifest hash before using old evidence for a new change.
 
-Preserve completed DSH/legacy evidence without refreshing its patches or target hashes. Update active CLI/OpenKnowledge adaptations under their existing provenance rules, then run verification. When changing acceptance behavior, rerun the isolated workflow as well as type checks and tool tests from the [script overview](../../packages/legacy/scripts/README.md#validation). Local success does not establish remote CI or other-platform behavior.
+Preserve completed DSH/legacy evidence without refreshing its patches or target hashes. Update active CLI/OpenKnowledge adaptations under their existing provenance rules, then run verification. When changing acceptance behavior, rerun the isolated workflow as well as type checks and tool tests from the [script overview](../../packages/cli/src/README.md#validation). Local success does not establish remote CI or other-platform behavior.
 
 ## Dev Note
 

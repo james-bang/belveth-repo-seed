@@ -9,6 +9,5 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Built legacy executable and manual adoption materials
-packages/legacy/dist/
-packages/legacy/materials/
+# Built executable
+packages/cli/dist/

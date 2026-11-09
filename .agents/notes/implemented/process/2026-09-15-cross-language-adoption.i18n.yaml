@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv-legacy verify-translation-pairing --write .agents/notes/implemented/process/2026-09-15-cross-language-adoption.md
-2026-09-15-cross-language-adoption.md: c40ad4b9a42074f67948c5ce5b09edd244fdbef4
-2026-09-15-cross-language-adoption.zh.md: 5651f3f896c6422c7f7ec4af062af578af4a19af
+#   bv i18n confirm .agents/notes/implemented/process/2026-09-15-cross-language-adoption.md
+2026-09-15-cross-language-adoption.md: 21825ab70f17dda31ca8408f3394a3993389bebd
+2026-09-15-cross-language-adoption.zh.md: 786373f97fc3aab3fdcadbe4d518ee5d6f790c52

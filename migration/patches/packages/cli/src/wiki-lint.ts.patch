@@ -1,0 +1,28 @@
+--- migration/records/legacy-cli-integration/before-lint.ts.txt
++++ packages/cli/src/wiki-lint.ts
+@@ -61,14 +61,14 @@
+ function diagnostic(file: string, item: LintDiagnostic): Diagnostic {
+   return { file, line: item.range.start.line + 1, column: item.range.start.character + 1, source: item.source, code: item.code, severity: item.severity, message: item.message };
+ }
+-export function lint(root: string, requested?: string): Result {
++export function lintWiki(root: string, requested?: string): Result {
+   const result: Result = { status: 'passed', fileCount: 0, ran: [], diagnostics: [], failures: [] };
+   const ran = new Set<string>();
+   let active: string | undefined;
+   try {
+     const { config } = loadConfig(root);
+-    const content = projectPath(root, config.content.dir);
+-    if (!present(content)?.isDirectory()) throw new Error(`Content directory does not exist: ${config.content.dir}`);
++    const content = projectPath(root, config.content!.dir);
++    if (!present(content)?.isDirectory()) throw new Error(`Content directory does not exist: ${config.content!.dir}`);
+     const target = requested === undefined ? content : projectPath(root, requested);
+     if (!inside(content, target)) throw new Error('Lint target is outside the configured content directory');
+     const stat = present(target);
+@@ -117,6 +117,7 @@
+       ran.add('markdownlint');
+       result.diagnostics!.push(...runMarkdownlint(text, configs.get(file)!).map(item => diagnostic(name, item)));
+       result.fileCount!++;
++      (result.files ??= []).push(relative(root, file));
+     }
+     if (result.diagnostics!.length) result.status = 'findings';
+   } catch (error) {

@@ -14,7 +14,7 @@ Status: implemented
 
 ## Decision
 
-普通内容模块、base-docs 和开发方法只依赖公共基础。Notes 保留必需 i18n 依赖及冻结双语三件套契约。[模块清单](../../../../packages/legacy/modules.json)声明归属与必需依赖；[能力检查](../../../../packages/legacy/scripts/module-checks/verify-capabilities.ts)验证机械关系，与来源追溯及语义审查分开。
+普通内容模块、base-docs 和开发方法只依赖公共基础。Notes 保留必需 i18n 依赖及冻结双语三件套契约。[模块清单](../../../../migration/records/legacy-cli-integration/legacy-modules.json)声明归属与必需依赖；[能力检查](../../../../packages/cli/test/maintenance/verify-capabilities.ts)验证机械关系，与来源追溯及语义审查分开。
 
 稳定模块规则、skills、模板、工具及配套材料原样复制。宿主 AGENTS 绑定实际架构、贡献说明、检查、决定归属和选定维护规则。根导航及两个范围清单属于宿主。事实模板与逐项标识的生成页分开保留，不覆盖既有事实与历史。
 
@@ -36,4 +36,4 @@ Notes 历史及归档清单属于宿主。新项目从空状态开始，已有�
 
 ## Verification
 
-[接入流程](../../../../packages/legacy/tests/adoption/acceptance.ts)在新建和已有 Python 宿主中比较最小及完整组合的稳定文件，记录真实操作、生成页来源、预期失败和检查器禁用负对照。[语义审查](../../../../migration/records/capability-rollout/semantic-review.md)覆盖要求保留、方法、反例及保留价值判断。机械检查不能证明语义完整或任意宿主兼容；实际结果与限制由注明日期的能力推广报告维护。
+[接入流程](../../../../packages/cli/tests/adoption/acceptance.ts)在新建和已有 Python 宿主中比较最小及完整组合的稳定文件，记录真实操作、生成页来源、预期失败和检查器禁用负对照。[语义审查](../../../../migration/records/capability-rollout/semantic-review.md)覆盖要求保留、方法、反例及保留价值判断。机械检查不能证明语义完整或任意宿主兼容；实际结果与限制由注明日期的能力推广报告维护。

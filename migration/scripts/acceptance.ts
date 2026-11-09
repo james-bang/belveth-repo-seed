@@ -21,7 +21,17 @@ const run = (name: string, executable: string, args: string[], expectedExit = 0,
   console.log(`PASS ${name}`)
   return output
 }
-const pnpm = (name: string, command: string, args: string[] = [], code = 0, contains?: string): string => run(name, 'pnpm', ['run', command, ...args], code, contains)
+const pnpm = (name: string, command: string, args: string[] = [], code = 0, contains?: string): string => {
+  const commands: Record<string, string[]> = {
+    'verify-translation-pairing': ['i18n', args.includes('--write') ? 'confirm' : 'check'],
+    'gen-translation-brief': ['i18n', 'brief'],
+    'verify-translation-prompt': ['i18n', 'check-prompt'],
+    'verify-md-links': ['lint'], 'verify-md-wrap': ['lint'],
+    'verify-doc-budgets': ['docs', 'budgets'],
+  }
+  return commands[command] ? run(name, process.execPath, ['packages/cli/dist/cli.js', ...commands[command], ...args.filter(arg => arg !== '--write')], code, contains)
+    : run(name, 'pnpm', ['run', command, ...args], code, contains)
+}
 const write = (path: string, text: string): void => {
   mkdirSync(dirname(join(root, path)), { recursive: true })
   writeFileSync(join(root, path), text)
@@ -38,7 +48,7 @@ try {
   for (const name of ['.belveth', 'docs', '.agents', '.github', 'migration', 'packages']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
   for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', '.gitignore']) cpSync(join(seed, name), join(root, name))
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
-  pnpm('build independent legacy', 'build:legacy')
+  pnpm('build independent CLI', 'build:cli')
   run('initialize independent Git database', 'git', ['init', '--quiet', '--initial-branch=main'])
   run('set fixture author', 'git', ['config', 'user.name', 'Seed acceptance'])
   run('set fixture email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
@@ -51,11 +61,11 @@ try {
 
   const en = '# Recovery example\n\nEnglish | [中文](workflow.zh.md)\n\n## Behavior\n\nEither language can lead an update.\n'
   const zh = '# 恢复示例\n\n[English](workflow.md) | 中文\n\n## 行为\n\n任一语言都可以先修改。\n'
-  write('packages/legacy/docs/guide/acceptance/workflow.md', en)
-  pnpm('missing counterpart rejected in a new directory', 'verify-translation-pairing', ['packages/legacy/docs/guide/acceptance/workflow.md'], 1, 'workflow')
-  write('packages/legacy/docs/guide/acceptance/workflow.zh.md', zh)
-  pnpm('confirm reviewed bilingual pair', 'verify-translation-pairing', ['--write', 'packages/legacy/docs/guide/acceptance/workflow.md'])
-  run('stage reviewed pair', 'git', ['add', 'packages/legacy/docs/guide/acceptance'])
+  write('packages/cli/assets/docs/guide/acceptance/workflow.md', en)
+  pnpm('missing counterpart rejected in a new directory', 'verify-translation-pairing', ['packages/cli/assets/docs/guide/acceptance/workflow.md'], 1, 'workflow')
+  write('packages/cli/assets/docs/guide/acceptance/workflow.zh.md', zh)
+  pnpm('confirm reviewed bilingual pair', 'verify-translation-pairing', ['--write', 'packages/cli/assets/docs/guide/acceptance/workflow.md'])
+  run('stage reviewed pair', 'git', ['add', 'packages/cli/assets/docs/guide/acceptance'])
   run('commit reviewed pair', 'git', ['commit', '--quiet', '-m', 'Confirm bilingual example'])
   run('clone committed source without local snapshot refs', 'git', ['clone', '--no-local', root, join(workspace, 'clone')])
   root = join(workspace, 'clone')
@@ -63,46 +73,46 @@ try {
   assert.ok(!existsSync(join(root, 'scripts')))
   assert.equal(run('clone does not inherit private snapshot refs', 'git', ['for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots']).trim(), '')
   run('install cloned workspace', 'pnpm', ['install', '--frozen-lockfile'])
-  pnpm('rebuild generated aliases in fresh clone', 'build:legacy')
+  pnpm('build CLI in fresh clone', 'build:cli')
   run('set clone author', 'git', ['config', 'user.name', 'Seed acceptance'])
   run('set clone email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
-  pnpm('fresh clone source pair is recoverable', 'verify-translation-pairing', ['--cached', 'packages/legacy/docs/guide/acceptance/workflow.md'])
-  pnpm('generated alias cannot be confirmed as authored content', 'verify-translation-pairing', ['--write', 'docs/guide/acceptance/workflow.md'], 2, 'not an in-scope pair')
+  pnpm('fresh clone source pair is recoverable', 'verify-translation-pairing', ['--cached', 'packages/cli/assets/docs/guide/acceptance/workflow.md'])
+  pnpm('source alias cannot be confirmed as authored content', 'verify-translation-pairing', ['--write', 'docs/guide/acceptance/workflow.md'], 2, 'not an in-scope pair')
   const en2 = en.replace('Either language can lead an update.', 'Either language can lead an update; review the counterpart before confirmation.')
   const zh2 = zh.replace('任一语言都可以先修改。', '任一语言都可以先修改；确认前需要审查另一侧。')
-  write('packages/legacy/docs/guide/acceptance/workflow.md', en2)
+  write('packages/cli/assets/docs/guide/acceptance/workflow.md', en2)
   pnpm('English-only drift rejected by aggregate', 'test:docs', [], 1, 'workflow')
-  const brief = pnpm('recover committed English baseline', 'gen-translation-brief', ['packages/legacy/docs/guide/acceptance/workflow.md'])
+  const brief = pnpm('recover committed English baseline', 'gen-translation-brief', ['packages/cli/assets/docs/guide/acceptance/workflow.md'])
   assert.ok(brief.includes('Either language can lead an update.'))
   assert.ok(brief.includes('review the counterpart'))
-  write('packages/legacy/docs/guide/acceptance/workflow.zh.md', zh2)
-  pnpm('confirm English-led update', 'verify-translation-pairing', ['--write', 'packages/legacy/docs/guide/acceptance/workflow.md'])
-  pnpm('English-led pair accepted', 'verify-translation-pairing', ['packages/legacy/docs/guide/acceptance/workflow.md'])
+  write('packages/cli/assets/docs/guide/acceptance/workflow.zh.md', zh2)
+  pnpm('confirm English-led update', 'verify-translation-pairing', ['--write', 'packages/cli/assets/docs/guide/acceptance/workflow.md'])
+  pnpm('English-led pair accepted', 'verify-translation-pairing', ['packages/cli/assets/docs/guide/acceptance/workflow.md'])
 
   const zh3 = zh2.replace('确认前需要审查另一侧。', '确认前需要审查另一侧，并保留未修改的正文。')
   const en3 = en2.replace('before confirmation.', 'before confirmation and preserve untouched prose.')
-  write('packages/legacy/docs/guide/acceptance/workflow.zh.md', zh3)
-  pnpm('Chinese-only drift rejected', 'verify-translation-pairing', ['packages/legacy/docs/guide/acceptance/workflow.zh.md'], 1, 'workflow')
-  const zhBrief = pnpm('recover uncommitted Chinese confirmation', 'gen-translation-brief', ['packages/legacy/docs/guide/acceptance/workflow.zh.md'])
+  write('packages/cli/assets/docs/guide/acceptance/workflow.zh.md', zh3)
+  pnpm('Chinese-only drift rejected', 'verify-translation-pairing', ['packages/cli/assets/docs/guide/acceptance/workflow.zh.md'], 1, 'workflow')
+  const zhBrief = pnpm('recover uncommitted Chinese confirmation', 'gen-translation-brief', ['packages/cli/assets/docs/guide/acceptance/workflow.zh.md'])
   assert.ok(zhBrief.includes('确认前需要审查另一侧'))
   assert.ok(zhBrief.includes('保留未修改'))
-  write('packages/legacy/docs/guide/acceptance/workflow.md', en3)
-  pnpm('confirm Chinese-led update', 'verify-translation-pairing', ['--write', 'packages/legacy/docs/guide/acceptance/workflow.zh.md'])
+  write('packages/cli/assets/docs/guide/acceptance/workflow.md', en3)
+  pnpm('confirm Chinese-led update', 'verify-translation-pairing', ['--write', 'packages/cli/assets/docs/guide/acceptance/workflow.zh.md'])
 
-  mutate('packages/legacy/docs/guide/acceptance/workflow.md', () => {
-    write('packages/legacy/docs/guide/acceptance/workflow.md', en3 + '\n[Broken](missing.md)\n')
+  mutate('packages/cli/assets/docs/guide/acceptance/workflow.md', () => {
+    write('packages/cli/assets/docs/guide/acceptance/workflow.md', en3 + '\n[Broken](missing.md)\n')
     pnpm('broken link rejected by aggregate', 'test:docs', [], 1, 'missing.md')
   })
-  mutate('packages/legacy/docs/guide/acceptance/workflow.md', () => {
-    write('packages/legacy/docs/guide/acceptance/workflow.md', en3 + '\nA paragraph split\nacross physical lines.\n')
+  mutate('packages/cli/assets/docs/guide/acceptance/workflow.md', () => {
+    write('packages/cli/assets/docs/guide/acceptance/workflow.md', en3 + '\nA paragraph split\nacross physical lines.\n')
     pnpm('hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
-  mutate('packages/legacy/scripts/markdown/README.md', () => {
-    write('packages/legacy/scripts/markdown/README.md', original('packages/legacy/scripts/markdown/README.md') + '\n[Broken](missing-script-doc.md)\n')
+  mutate('packages/cli/src/markdown/README.md', () => {
+    write('packages/cli/src/markdown/README.md', original('packages/cli/src/markdown/README.md') + '\n[Broken](missing-script-doc.md)\n')
     pnpm('nested script README broken link rejected by aggregate', 'test:docs', [], 1, 'missing-script-doc.md')
   })
-  mutate('packages/legacy/scripts/markdown/README.md', () => {
-    write('packages/legacy/scripts/markdown/README.md', original('packages/legacy/scripts/markdown/README.md') + '\nA script paragraph split\nacross physical lines.\n')
+  mutate('packages/cli/src/markdown/README.md', () => {
+    write('packages/cli/src/markdown/README.md', original('packages/cli/src/markdown/README.md') + '\nA script paragraph split\nacross physical lines.\n')
     pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
   const migrationDesign = 'migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md'
@@ -123,9 +133,9 @@ try {
     write(migrationRecord, original(migrationRecord) + '\nA record paragraph\nsplit across lines.\n')
     pnpm('migration record paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
   })
-  mutate('packages/legacy/docs/guide/acceptance/workflow.zh.md', () => {
-    write('packages/legacy/docs/guide/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')
-    pnpm('structural mismatch rejected', 'verify-translation-pairing', ['packages/legacy/docs/guide/acceptance/workflow.md'], 1, 'workflow')
+  mutate('packages/cli/assets/docs/guide/acceptance/workflow.zh.md', () => {
+    write('packages/cli/assets/docs/guide/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')
+    pnpm('structural mismatch rejected', 'verify-translation-pairing', ['packages/cli/assets/docs/guide/acceptance/workflow.md'], 1, 'workflow')
   })
   mutate('.belveth/legacy/doc-budgets.manifest.json', () => {
     write('.belveth/legacy/doc-budgets.manifest.json', JSON.stringify({ 'AGENTS.md': 1 }))
@@ -135,11 +145,11 @@ try {
     write('.agents/skills/dsh-translate-docs/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: true\n')
     pnpm('manual-only mismatch rejected by aggregate', 'test:docs', [], 1, 'manual-only')
   })
-  mutate('packages/legacy/scripts/markdown/markdown.ts', () => {
-    write('packages/legacy/scripts/markdown/markdown.ts', original('packages/legacy/scripts/markdown/markdown.ts') + '\n// Undocumented adaptation\n')
+  mutate('packages/cli/src/markdown/markdown.ts', () => {
+    write('packages/cli/src/markdown/markdown.ts', original('packages/cli/src/markdown/markdown.ts') + '\n// Undocumented adaptation\n')
     pnpm('legacy evolves without refreshing DSH hashes', 'verify-migration')
   })
-  for (const unrecorded of ['packages/legacy/scripts/markdown/unrecorded.ts', 'packages/legacy/tests/adoption/unrecorded.ts', 'packages/legacy/tests/adoption/fixtures/unrecorded.py']) {
+  for (const unrecorded of ['packages/cli/src/markdown/unrecorded.ts', 'packages/cli/tests/adoption/unrecorded.ts', 'packages/cli/tests/adoption/fixtures/unrecorded.py']) {
     write(unrecorded, '')
     try {
       pnpm(`new legacy file ${unrecorded} needs no DSH ledger entry`, 'verify-migration')
@@ -151,17 +161,17 @@ try {
     write('packages/cli/src/config.ts', original('packages/cli/src/config.ts') + '\n// Unrecorded OpenKnowledge adaptation\n')
     pnpm('CLI provenance remains active', 'verify-migration', [], 1, 'unrecorded change')
   })
-  mutate('packages/legacy/docs/guide/acceptance/workflow.i18n.yaml', () => {
-    write('packages/legacy/docs/guide/acceptance/workflow.i18n.yaml', original('packages/legacy/docs/guide/acceptance/workflow.i18n.yaml').replace(/workflow.md: [a-f0-9]{40}/, `workflow.md: ${'1'.repeat(40)}`))
-    pnpm('missing recovery object fails loudly', 'gen-translation-brief', ['packages/legacy/docs/guide/acceptance/workflow.md'], 1, 'git cat-file')
+  mutate('packages/cli/assets/docs/guide/acceptance/workflow.i18n.yaml', () => {
+    write('packages/cli/assets/docs/guide/acceptance/workflow.i18n.yaml', original('packages/cli/assets/docs/guide/acceptance/workflow.i18n.yaml').replace(/workflow.md: [a-f0-9]{40}/, `workflow.md: ${'1'.repeat(40)}`))
+    pnpm('missing recovery object fails loudly', 'gen-translation-brief', ['packages/cli/assets/docs/guide/acceptance/workflow.md'], 2, 'git cat-file')
   })
-  write('packages/legacy/docs/guide/acceptance/workflow.md', en3 + '\n```sh\nprintf one\n```\n')
-  write('packages/legacy/docs/guide/acceptance/workflow.zh.md', zh3 + '\n```sh\nprintf one\n```\n')
-  pnpm('confirm shared code example', 'verify-translation-pairing', ['--write', 'packages/legacy/docs/guide/acceptance/workflow.md'])
-  write('packages/legacy/docs/guide/acceptance/workflow.md', original('packages/legacy/docs/guide/acceptance/workflow.md').replace('printf one', 'printf two'))
-  pnpm('apply code-fence-only update', 'gen-translation-brief', ['--apply', 'packages/legacy/docs/guide/acceptance/workflow.md'])
-  assert.ok(original('packages/legacy/docs/guide/acceptance/workflow.zh.md').includes('printf two'))
-  pnpm('confirm mechanical update', 'verify-translation-pairing', ['--write', 'packages/legacy/docs/guide/acceptance/workflow.md'])
+  write('packages/cli/assets/docs/guide/acceptance/workflow.md', en3 + '\n```sh\nprintf one\n```\n')
+  write('packages/cli/assets/docs/guide/acceptance/workflow.zh.md', zh3 + '\n```sh\nprintf one\n```\n')
+  pnpm('confirm shared code example', 'verify-translation-pairing', ['--write', 'packages/cli/assets/docs/guide/acceptance/workflow.md'])
+  write('packages/cli/assets/docs/guide/acceptance/workflow.md', original('packages/cli/assets/docs/guide/acceptance/workflow.md').replace('printf one', 'printf two'))
+  pnpm('apply code-fence-only update', 'gen-translation-brief', ['--apply', 'packages/cli/assets/docs/guide/acceptance/workflow.md'])
+  assert.ok(original('packages/cli/assets/docs/guide/acceptance/workflow.zh.md').includes('printf two'))
+  pnpm('confirm mechanical update', 'verify-translation-pairing', ['--write', 'packages/cli/assets/docs/guide/acceptance/workflow.md'])
   pnpm('restored aggregate passes', 'test:docs')
   complete = true
 } finally {

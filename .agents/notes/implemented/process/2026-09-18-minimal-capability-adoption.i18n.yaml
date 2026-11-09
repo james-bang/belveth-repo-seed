@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv-legacy verify-translation-pairing --write .agents/notes/implemented/process/2026-09-18-minimal-capability-adoption.md
-2026-09-18-minimal-capability-adoption.md: d4bd3b4c29ba4465edf0b9acfc9ac117565b149d
-2026-09-18-minimal-capability-adoption.zh.md: 49c584f4296d2e745c9ca627cd576fb8ee38a2c4
+#   bv i18n confirm .agents/notes/implemented/process/2026-09-18-minimal-capability-adoption.md
+2026-09-18-minimal-capability-adoption.md: 8135a74a8a905c782ec6783832786817e8fa9146
+2026-09-18-minimal-capability-adoption.zh.md: 77753d070e31d50bf80744ec24976c7f7c82222c

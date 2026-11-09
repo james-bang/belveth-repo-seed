@@ -293,7 +293,7 @@ Git 不可用、基线缺失或变化过于结构化时，可以改做完整调�
 
 ### 6.3 链接与事实检查的限度
 
-上游 `ok audit` 依赖运行中的链接索引。已有[相对链接与锚点检查](../../packages/legacy/scripts/markdown/README.zh.md)是专项插件的来源：接入前由原工具承担，接入后由统一 lint 调度。它不访问外部 URL，也不验证以 `/` 开头的目标，不能据此声称完整图谱或全部 OKF 链接已经通过。
+上游 `ok audit` 依赖运行中的链接索引。已有[相对链接与锚点检查](../../packages/cli/src/markdown/README.zh.md)是专项插件的来源：接入前由原工具承担，接入后由统一 lint 调度。它不访问外部 URL，也不验证以 `/` 开头的目标，不能据此声称完整图谱或全部 OKF 链接已经通过。
 
 首页覆盖和未被引用的页面由 Agent 核对。一个非空 `sources` 列表不能证明正文有依据，`verified` 字段通过 Schema 也不能证明验证真实发生。格式校验、关系检查、实际操作验证与人工语义审查分别提供证据。
 
@@ -369,7 +369,7 @@ JSON Schema 校验沿用 Ajv，YAML 解析使用 `yaml`，OKF 正文沿用 `rema
 
 [模块组合决定](../../.agents/notes/implemented/process/2026-09-22-markdown-module-composition.zh.md)描述当前已实现的 Markdown 入口方式。本文拟调整未来的接入和执行机制，保留其事实归属、独立采用、方法与历史保护理由；插件实际接入前，不将既有决定标记为已被实施替代。
 
-[模块清单](../../packages/legacy/modules.json)记录当前交付归属，项目 `.belveth/config.yml` 选择未来运行时启用的能力，两者用途不同。
+[模块清单](../records/legacy-cli-integration/legacy-modules.json)记录当前交付归属，项目 `.belveth/config.yml` 选择未来运行时启用的能力，两者用途不同。
 
 ### 8.2 上游材料的必要适配
 
@@ -441,7 +441,7 @@ MCP、HTTP、编辑器、CRDT、服务日志、遥测和安装上报不进入执
 | 初始调研的目标仓库基线 | `8e5572936bbc1d497c0ca1e7f6408f71140be2bc` |
 | 独立 CLI 架构的补充基线 | `755d822b3130867a3079be1aba9dff1798bbe2fc` |
 | 框架整编基线 | `dcf981ce0b95e14cd49c7d894f8e942ec55aec64` |
-| 项目规则 | [项目入口](../../AGENTS.md)、[迁移规则](../AGENTS.md)、[模块清单](../../packages/legacy/modules.json) |
+| 项目规则 | [项目入口](../../AGENTS.md)、[迁移规则](../AGENTS.md)、[模块清单](../records/legacy-cli-integration/legacy-modules.json) |
 | 相关设计 | [Markdown 模块组合](2026_09_22-01-Markdown模块引入与渐进式披露设计.md)、[模块写作契约](completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md) |
 | 调研与证据 | [上游实验记录](../records/open-knowledge/source-review.md)、[CLI 源码与依赖分析](../records/open-knowledge/cli-source-map.md) |
 

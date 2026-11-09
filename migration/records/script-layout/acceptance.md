@@ -6,7 +6,7 @@
 
 ## 实施范围
 
-模块交付检查与退出预检归入 [module-checks](../../../packages/legacy/scripts/module-checks/README.zh.md)，独立宿主接入、生命周期演练和样例归入 [tests/adoption](../../../packages/legacy/tests/adoption/README.zh.md)。Markdown 解析与条件引用规则归 Markdown，仓库发现归 repository，测试清理归 i18n。原 capabilities/shared 目录撤销，公开命令、参数、结果位置和模块依赖保持不变。
+模块交付检查与退出预检归入 [module-checks](../../../packages/cli/test/maintenance/README.zh.md)，独立宿主接入、生命周期演练和样例归入 [tests/adoption](../../../packages/cli/tests/adoption/README.zh.md)。Markdown 解析与条件引用规则归 Markdown，仓库发现归 repository，测试清理归 i18n。原 capabilities/shared 目录撤销，公开命令、参数、结果位置和模块依赖保持不变。
 
 导入、临时宿主复制、交付清单、类型检查与来源扫描同步更新；宿主不得依赖两个 seed 专用目录，新负例覆盖直接引用、符号链接和验收目录中漏记的 TS/Python 文件。文档中检查、验收、退出、替换及公共辅助契约各有归属，独立审查未发现必需契约或例子丢失。旧归属决定仅部分替代，没有归档既有 Notes。
 

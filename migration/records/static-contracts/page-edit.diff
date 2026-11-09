@@ -1,0 +1,7 @@
+--- before/modules/catalog.md
++++ after/modules/catalog.md
+@@ -24,0 +25,4 @@
++同一模块实例内，对同一标识的成功查询返回同一个对象引用。调用者应把返回对象视为只读：修改它的 `name` 或 `priceCents` 会修改内部目录记录，后续查询也会读到修改后的值。例如，执行 `product('pen').priceCents = 900` 后，再调用 `product('pen')` 得到的 `priceCents` 就是 `900`。这里的只读是调用约束，实现没有冻结对象或阻止赋值。[^catalog]
++
++需要编辑本地商品数据时，先用 `{ ...product(id) }` 创建副本，再修改副本。当前商品字段都是字符串或数字，修改副本的这些字段不会影响内部目录记录。[^catalog]
++

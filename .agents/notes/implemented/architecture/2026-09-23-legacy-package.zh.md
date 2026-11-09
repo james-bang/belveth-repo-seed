@@ -10,21 +10,13 @@ Status: implemented
 
 ## 决定
 
-`@belveth/legacy` 提供 `bv-legacy`。工具保留在安装包，用户或 Agent 手动复制选定规则、Skills、模板和配置。[完整设计](../../../../migration/designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md)维护交付、命令、路径与验收要求。
+安装工具拥有可执行代码与依赖；宿主拥有采用的指令、正文、配置和 Git 历史。[统一 CLI 决定](2026-11-09-unified-knowledge-cli.zh.md)维护当前包路由与交付，其单包替代独立 Legacy 可执行入口与生成材料；留存的 Node.js 22/MIT 源版本和 tarball 保证旧版可复现。[原设计](../../../../migration/designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md)描述先前发布边界。
 
-包资源与宿主内容、写入和 Git 操作分离，保留现有配置格式与工具行为。运行依赖和可执行产物随包交付，仓库 Notes 与迁移证据不交付。CLI 运行不依赖 legacy，仓库维护通过工作区使用它。
+资源在 `packages/cli/assets` 维护，代码在 `packages/cli/src` 维护。根指令链接包内源文件；Skills 和 Notes 规则仍是手动采用副本。实际 Notes 与冻结归档保留根目录归属。宿主 `.belveth/legacy/` 清单仍相对项目根，不回退旧位置，也不要求宿主 scripts 目录。工作区依赖 `@belveth/cli` 和自身迁移工具链。仓库退出检查保留调用者工作目录。
 
-双语历史属于包内源文件。根目录生成文档别名不参与配对维护，源文件配对和 Markdown 链接检查继续启用。根 Skills 与 Notes 规则是手动同步的宿主材料副本，实际 Notes 与冻结归档保持根目录归属。
+DSH 仍是已完成的来源引入：许可与 NOTICE 保留身份和采用提交，历史清单条目与来源补丁冻结。Git、决定和测试维护当前行为。再次主动引入 DSH 改动时单独记录来源。CLI/OpenKnowledge 活动追溯继续独立维护。
 
-本决定部分替代[脚本职责决定](../process/2026-09-22-script-responsibility-layout.zh.md)和[维护归属决定](../process/2026-09-21-capability-maintenance-ownership.zh.md)中的源码位置与交付形式条款。它们独立的职责、追溯与生命周期理由继续有效。[无服务框架提案](../../proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)维护另一条整合方向；打包 legacy 不实现其插件，也不将工具合并进 `bv`。没有已有 Note 被完整替代或满足封存条件。
-
-可复用指引通过 `bv-legacy` 调用工具；项目入口通过 `pnpm run` 绑定组合检查。配置和实际 Notes 属于宿主。交付材料的源码链接指向 `node_modules/@belveth/legacy`，仓库实施记录则链接到 `packages/legacy` 或 `migration`。材料生成后的配对示例指向宿主副本。在包内修改源文件，再构建并手动同步根目录副本；冻结历史保留原文。
-
-宿主清单位于 `.belveth/legacy/`，内容路径仍相对于宿主根目录，不回退到旧位置。工具说明和样例保留在安装包，采用 legacy 不需要宿主 `scripts/` 目录。[宿主配置设计](../../../../migration/designs/completed/2026_09_23-06-Legacy宿主配置与根scripts移除设计.md)维护这一边界。
-
-根工作区只声明自身工具依赖及迁移工具链：`@belveth/legacy`、`tsx`、`typescript` 和 `@types/node`。包内解析与测试依赖由消费它们的包声明。根 TypeScript 配置独立于 legacy，包内验收别名转发到包命令。能力退出预检保留调用者工作目录，确保相对宿主参数的含义不变。
-
-DSH 追溯收束为已完成的来源引入。NOTICE 与许可保留上游身份和采用版本，冻结的迁移条目保留原始证据。当前 legacy 和工作区文件不再要求匹配 DSH 目标哈希或重新生成适配补丁，后续开发由 Git 历史、决定记录和测试维护；未来主动引入上游改动时单独记录来源。本决定部分替代[迁移材料组织](../process/2026-09-17-migration-material-organization.zh.md)及[维护归属](../process/2026-09-21-capability-maintenance-ownership.zh.md)中持续跟踪目标文件的义务，其历史保真和职责归属理由继续有效。CLI/OpenKnowledge 追溯保持原约定。
+[职责决定](../process/2026-09-22-script-responsibility-layout.zh.md)和[维护决定](../process/2026-09-21-capability-maintenance-ownership.zh.md)的源码位置条款遵循上述归属。独立职责、来源和生命周期理由仍有效；仅凭包装变化，没有整篇历史 Note 被完全替代。
 
 ## 考虑过的替代方案
 

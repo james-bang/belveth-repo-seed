@@ -1,0 +1,29 @@
+commit 91b350400aeb72cc230b26978b586c4dc9138756
+Author:     Knowledge acceptance fixture <fixture@example.invalid>
+AuthorDate: Thu Sep 24 10:45:33 2026 +0800
+Commit:     Knowledge acceptance fixture <fixture@example.invalid>
+CommitDate: Thu Sep 24 10:45:33 2026 +0800
+
+    Include a flat delivery fee in checkout totals
+
+diff --git a/src/checkout.js b/src/checkout.js
+index 9169bb8..493d53a 100644
+--- a/src/checkout.js
++++ b/src/checkout.js
+@@ -3 +3,2 @@ import { product } from './catalog.js';
+-export function totalCents(lines) {
++export function totalCents(lines, deliveryCents = 0) {
++  if (!Number.isInteger(deliveryCents) || deliveryCents < 0) throw new Error('Delivery must be a non-negative integer');
+@@ -7 +8 @@ export function totalCents(lines) {
+-  }, 0);
++  }, deliveryCents);
+diff --git a/test/checkout.test.js b/test/checkout.test.js
+index 5318d93..75716b7 100644
+--- a/test/checkout.test.js
++++ b/test/checkout.test.js
+@@ -12,0 +13,5 @@ test('rejects invalid quantities and unknown products', () => {
++
++test('adds a flat delivery fee and rejects invalid fees', () => {
++  assert.equal(totalCents([{ id: 'notebook', quantity: 2 }, { id: 'pen', quantity: 1 }], 300), 1500);
++  assert.throws(() => totalCents([], -1), /non-negative integer/);
++});

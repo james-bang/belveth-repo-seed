@@ -10,7 +10,7 @@ English | [中文](README.zh.md)
 
 Find the seed migration designs, adaptations, original sources, and versioned acceptance evidence.
 
-DSH/legacy source import is complete. The [ledger](files.json) retains its entries under `historicalFiles`; those target hashes describe the historical import and do not constrain current code. Snapshots, patches and recorded evidence stay unchanged. Ordinary legacy development uses Git history, decisions and tests. CLI/OpenKnowledge entries remain active under `files`. See the [closure record](records/legacy-package/20260923-dsh-provenance-closure.md).
+DSH/legacy source import is complete. The [ledger](files.json) retains its entries under `historicalFiles`; those target hashes describe the historical import and do not constrain current code. Snapshots, patches and recorded evidence stay unchanged. Ordinary legacy development uses Git history, decisions and tests. Current CLI/OpenKnowledge source entries remain active under `files`; retired Skill files retain their historical provenance. See the [closure record](records/legacy-package/20260923-dsh-provenance-closure.md).
 
 ## Table of Contents
 
@@ -56,11 +56,17 @@ The [host configuration design](designs/completed/2026_09_23-06-Legacy宿主配�
 
 The [CLI test revision](designs/completed/2026_09_23-04-CLI测试承接与独立安装验收修订设计.md) has a [case map](records/open-knowledge/cli-tests-20260923/upstream-cases.md) and [execution evidence](records/open-knowledge/cli-tests-20260923/acceptance.md) for upstream behavior adoption, CLI failures and independent installation.
 
+The [static contract design](designs/completed/2026_09_23-05-公共契约与Pack静态规则规范设计.md), [source mapping](records/static-contracts/source-mapping.md) and [implementation evidence](records/static-contracts/acceptance.md) cover shared OKF rules, Pack contracts and task routes, independent static delivery and observed Agent reading and maintenance.
+
+The [Pack entrance revision](records/static-contracts/entrance-snippet-20260924/acceptance.md) places root AGENTS.md entry text in each Pack’s `entrance-snippet.md`, with manual path adjustment and installation checks.
+
+The [Legacy-to-CLI integration design](designs/completed/2026_11_09-01-Legacy向CLI整合与退役方案.md) is implemented and locally accepted. The [PDCA execution record](records/legacy-cli-integration/acceptance.md) records the unified CLI, current-branch package removal, preserved history and old-version support boundaries. Complete Wiki content and the maintenance index remain separate work under the [fixed MVP design](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md).
+
 <a id="layout"></a>
 
 ## Directory map
 
-Use the [adoption checklist](../README.md#adopt-modules) and [module inventory](../packages/legacy/modules.json) to adopt the seed. To maintain migration evidence, follow the directory ownership below and the [placement rules](AGENTS.md).
+For adoption, use the [CLI instructions](../packages/cli/README.md#adopt-modules); the resource tree owns actual delivery. To maintain migration evidence, follow the directory ownership below and the [placement rules](AGENTS.md).
 
 | Location | Contents |
 |---|---|
@@ -78,7 +84,7 @@ Records are grouped under batch-one, scripts-readme, design-routing, notes, firs
 
 ## Ownership
 
-Read [migration rules](AGENTS.md) before creating or moving migration material. Full migration designs live in migration/designs; adopted project documentation follows the docs rules. [Scripts](../packages/legacy/scripts/README.md) own tool usage and tests; [Agent Notes](../packages/legacy/.agents/notes/README.md) own maintained decision rationale. Source snapshots provide evidence, not active instructions.
+Read [migration rules](AGENTS.md) before creating or moving migration material. Full migration designs live in migration/designs; adopted project documentation follows the docs rules. [Scripts](../packages/cli/src/README.md) own tool usage and tests; [Agent Notes](../packages/cli/assets/.agents/notes/README.md) own maintained decision rationale. Source snapshots provide evidence, not active instructions.
 
 ## Dev Note
 

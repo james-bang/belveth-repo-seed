@@ -1,0 +1,52 @@
+---
+type: architecture
+title: 系统边界与依赖
+tags: [wiki, architecture]
+sources:
+  - id: readme
+    resource: ../../../README.md
+  - id: checkout
+    resource: ../../../src/checkout.js
+  - id: catalog
+    resource: ../../../src/catalog.js
+---
+
+## 概述
+
+这个库只计算订单金额。调用方提供订单行，`totalCents` 返回总额；固定商品表提供单价。支付和持久化不在项目职责内，项目用途由 [README](../../../README.md) 说明。[^readme]
+
+## 组件图
+
+```mermaid
+flowchart TD
+    Caller[调用方: 订单行数组] --> Total[checkout.js: totalCents]
+    Total --> Quantity[校验数量为正整数]
+    Quantity --> Lookup[catalog.js: product]
+    Lookup --> Catalog[固定商品 Map]
+    Lookup --> Sum[单价乘数量并累加]
+    Sum --> Caller
+```
+
+图描述成功路径；异常终止与空订单行为见[计算流程](../flows/calculate-total.md)。
+
+## 关键组件
+
+| 组件 | 职责与依据 | 详细入口 |
+| --- | --- | --- |
+| `totalCents` | 校验数量、查询商品并累加总额；[checkout.js](../../../src/checkout.js) | [订单计算模块](../modules/checkout.md) |
+| `product` | 根据标识查询固定商品表；[catalog.js](../../../src/catalog.js) | [商品目录模块](../modules/catalog.md) |
+| `products` | 存储 `notebook` 和 `pen` 的名称、`priceCents`；[catalog.js](../../../src/catalog.js) | [金额单位](../concepts/order-total.md) |
+
+`checkout.js` 单向导入 `catalog.js`，目录模块不反向依赖订单计算。[^checkout][^catalog]
+
+## 设计边界
+
+源码把商品数据查询和订单运算分在两个模块，并以分为价格字段和返回值的单位。这些是可见实现事实；授权材料没有解释为何选择固定目录、`Map` 或这些模块边界，因此不推断设计动机。[^checkout][^catalog]
+
+## 相关页面
+
+从[知识概览](../OVERVIEW.md)返回全局入口；需要调整商品时阅读[商品维护指南](../guides/update-catalog.md)。
+
+[^readme]: [README](../../../README.md)，项目职责。
+[^checkout]: [checkout.js](../../../src/checkout.js)，`totalCents`。
+[^catalog]: [catalog.js](../../../src/catalog.js)，`products` 与 `product`。

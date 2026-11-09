@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "command": "pnpm run test:all",
+  "exitCode": 0,
+  "baseline": "bb747d143e968d2febaa89a572017572d4535d32 plus pre-existing uncommitted changes",
+  "node": "v24.15.0",
+  "pnpm": "11.7.0",
+  "platform": "non-root Linux",
+  "unitTests": {
+    "node": 113,
+    "vitest": 269,
+    "failed": 0,
+    "skipped": 0
+  },
+  "adoption": {
+    "cases": 26,
+    "lifecycleBranches": 74,
+    "commandResults": 5495
+  },
+  "notes": {
+    "bilingualCommandResults": 91,
+    "englishCommandResults": 75
+  },
+  "repositoryCommandResults": 51,
+  "integrationInstallCommandResults": 37,
+  "wikiInstallChecks": 10,
+  "rawEvidence": {
+    "all.log": {
+      "file": "20261109-all.log.gz",
+      "sha256": "298a2e3857f4c989a2cf422625677bd921a5fde971214ba707cdacd033731d8c"
+    },
+    "repository.json": {
+      "file": "20261109-repository.json.gz",
+      "sha256": "ecf4e6a10adcbe4e713b235fd0ca9280cb8dbfeb25f0c060de2bf4a4b2e33952"
+    },
+    "adoption.json": {
+      "file": "20261109-adoption.json.gz",
+      "sha256": "90b72e773f6ca530769519b397fabeafd78e8ae07a47e3f4d7c62c691ccc2cf7"
+    },
+    "notes-bilingual.json": {
+      "file": "20261109-notes-bilingual.json.gz",
+      "sha256": "84225b9c899dce7f5cad695bdbf14f0e9726c559e89a58f64ed7bd609c0010e3"
+    },
+    "notes-english.json": {
+      "file": "20261109-notes-english.json.gz",
+      "sha256": "f2a508ffd70ef4d3d10058fd40c0e9d4fcf1e2cd0b9b71f40ba00491c537e4c1"
+    },
+    "integration-install.json": {
+      "file": "20261109-integration-install.json.gz",
+      "sha256": "d7ba279e582c53574656d78d755f0f35799fba00f3344ff323906018fc0e5ec3"
+    },
+    "wiki-install.json": {
+      "file": "20261109-wiki-install.json.gz",
+      "sha256": "e9a07319f44c6b3d9579cf9c0461341f21c31f1506b8319dfba9f16ea0d67ccd"
+    },
+    "wiki-install.log": {
+      "file": "20261109-wiki-install.log.gz",
+      "sha256": "18e6b964594e2a41ca405650efdbf91d755f5d1c1bf6da515003a1e7a1144b89"
+    },
+    "notes-final.log": {
+      "file": "20261109-notes-final.log.gz",
+      "sha256": "8a7ec1432df82bc389970e6107dc07c6d82f09ac688d2f57f08ccc75bd67d9fc"
+    }
+  },
+  "limits": [
+    "No commit, push or publication",
+    "No remote CI execution",
+    "No Node.js 22 rerun",
+    "No real model translation assessment",
+    "Full Wiki content and maintenance index remain separate MVP work"
+  ]
+}

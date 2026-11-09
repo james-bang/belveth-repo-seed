@@ -14,7 +14,7 @@
 
 | 材料 | 删除理由及现有归属 |
 |---|---|
-| docs/guide/recipes.md、recipes.zh.md、recipes.i18n.yaml | 无活动入站引用；[Guide](../../../packages/legacy/docs/guide/README.md)直接路由配方规则和模板，并拥有导航、公共方法与语言范围说明 |
+| docs/guide/recipes.md、recipes.zh.md、recipes.i18n.yaml | 无活动入站引用；[Guide](../../../packages/cli/assets/docs/guide/README.md)直接路由配方规则和模板，并拥有导航、公共方法与语言范围说明 |
 | shared/markdown.ts：MarkdownFence、markdownFences | 无调用的围栏提取接口；实际检查使用 AST |
 | shared/markdown.ts：markdownProseLines、htmlCommentRanges、hasRenderedTextOutsideComments、ColumnRange、OffsetRange、MarkdownProseLine；MarkdownHeadingLine.index/raw/depth | 无调用的正文提取链和无人读取的标题元数据；标题结果仅保留调用方读取的 text |
 | shared/repo-files.ts：ReferenceViolation、findReferenceViolations | 无调用的逐行引用扫描器；保留文件发现与 glob 语义 |
@@ -26,7 +26,7 @@
 | migration/scripts/verify-migration.ts：verifyMigration 导出、MigrationManifest.sourceCommit 类型字段 | 无外部调用或字段读取；保留 CLI 和来源 JSON 元数据 |
 | capabilities/content-lifecycle.ts 与 adoption-acceptance.ts：replacementReviews | 删除每次原样输出的三条人工判词及专用样例；保留真实 Guide 执行、业务保护和历史语义审查 |
 
-代码位置通过 [scripts](../../../packages/legacy/scripts/README.zh.md)及[迁移工具](../../scripts/README.zh.md)导航。只服务已删除 API 的断言随之移除；共享链接定位器仍由实际使用的规范化和检查路径验证。三个被删除文档的当前补丁与清单项同步撤下，历史 Markdown 入站仅修复链接，原始证据保留。
+代码位置通过 [scripts](../../../packages/cli/src/README.zh.md)及[迁移工具](../../scripts/README.zh.md)导航。只服务已删除 API 的断言随之移除；共享链接定位器仍由实际使用的规范化和检查路径验证。三个被删除文档的当前补丁与清单项同步撤下，历史 Markdown 入站仅修复链接，原始证据保留。
 
 ## 验证结果
 

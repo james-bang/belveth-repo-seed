@@ -1,0 +1,394 @@
+$ npm pack --json --pack-destination /tmp/repo-seed-run-8206ae4536
+[
+  {
+    "id": "@belveth/cli@0.1.0",
+    "name": "@belveth/cli",
+    "version": "0.1.0",
+    "size": 76667,
+    "unpackedSize": 244903,
+    "shasum": "0c10c8914b3fc48b36a67e9cd0cdb43e6978e5fa",
+    "integrity": "sha512-7pzDU2tSypXvYkDDJvsvdJnC9ukCZChX5yOJ/eiwKaNYIhyZ3UrzkpzhLehgIly05KW5nlPo1FuTui0VQ73hIg==",
+    "filename": "belveth-cli-0.1.0.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 35149,
+        "mode": 420
+      },
+      {
+        "path": "NOTICE",
+        "size": 645,
+        "mode": 420
+      },
+      {
+        "path": "README.i18n.yaml",
+        "size": 423,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 6969,
+        "mode": 420
+      },
+      {
+        "path": "README.zh.md",
+        "size": 6131,
+        "mode": 420
+      },
+      {
+        "path": "assets/common/SCHEMA.md",
+        "size": 5163,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/.belveth/generate.md",
+        "size": 5011,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/.belveth/refresh.md",
+        "size": 3142,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/.belveth/SCHEMA.md",
+        "size": 9217,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/architecture/.belveth/frontmatter.yml",
+        "size": 131,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/architecture/.belveth/SCHEMA.md",
+        "size": 1663,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/architecture/.belveth/templates/architecture-page.md",
+        "size": 280,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/concepts/.belveth/frontmatter.yml",
+        "size": 104,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/concepts/.belveth/SCHEMA.md",
+        "size": 1492,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/concepts/.belveth/templates/concept-page.md",
+        "size": 259,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/flows/.belveth/frontmatter.yml",
+        "size": 101,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/flows/.belveth/SCHEMA.md",
+        "size": 1732,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/flows/.belveth/templates/flow-page.md",
+        "size": 244,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/guides/.belveth/frontmatter.yml",
+        "size": 127,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/guides/.belveth/SCHEMA.md",
+        "size": 1537,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/guides/.belveth/templates/guide-page.md",
+        "size": 245,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/log.md",
+        "size": 248,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/modules/.belveth/frontmatter.yml",
+        "size": 120,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/modules/.belveth/SCHEMA.md",
+        "size": 1505,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/modules/.belveth/templates/module-page.md",
+        "size": 298,
+        "mode": 420
+      },
+      {
+        "path": "assets/packs/codebase-wiki/OVERVIEW.md",
+        "size": 986,
+        "mode": 420
+      },
+      {
+        "path": "build.mjs",
+        "size": 209,
+        "mode": 420
+      },
+      {
+        "path": "dist/cli.js",
+        "size": 68921,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1493,
+        "mode": 420
+      },
+      {
+        "path": "src/cli.ts",
+        "size": 2001,
+        "mode": 420
+      },
+      {
+        "path": "src/config.ts",
+        "size": 3461,
+        "mode": 420
+      },
+      {
+        "path": "src/lint.ts",
+        "size": 7793,
+        "mode": 420
+      },
+      {
+        "path": "src/markdown-config.ts",
+        "size": 6515,
+        "mode": 420
+      },
+      {
+        "path": "src/pack.ts",
+        "size": 899,
+        "mode": 420
+      },
+      {
+        "path": "src/result.ts",
+        "size": 634,
+        "mode": 420
+      },
+      {
+        "path": "src/seed.ts",
+        "size": 2157,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/constants/doc-extensions.ts",
+        "size": 196,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/constants/reserved-docs.ts",
+        "size": 543,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/extensions/frontmatter.ts",
+        "size": 947,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/applies-to.ts",
+        "size": 7951,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/default-config.ts",
+        "size": 407,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/frontmatter-validate.ts",
+        "size": 10308,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/markdownlint-runner.ts",
+        "size": 4080,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/okf-frontmatter/paths.ts",
+        "size": 342,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/okf-frontmatter/registry.ts",
+        "size": 2928,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/okf-frontmatter/schemas.ts",
+        "size": 23534,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/okf-project/rules.ts",
+        "size": 2099,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/okf-rule-meta.ts",
+        "size": 1444,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/okf-rules.ts",
+        "size": 1023,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/okf-runner.ts",
+        "size": 2873,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/rules/index-shape.ts",
+        "size": 1362,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/rules/log-shape.ts",
+        "size": 2206,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/rules/no-wiki-links.ts",
+        "size": 1697,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/rules/reserved-casing.ts",
+        "size": 788,
+        "mode": 420
+      },
+      {
+        "path": "src/upstream/markdown/lint/types.ts",
+        "size": 2858,
+        "mode": 420
+      },
+      {
+        "path": "tsconfig.json",
+        "size": 312,
+        "mode": 420
+      }
+    ],
+    "entryCount": 56,
+    "bundled": []
+  }
+]
+
+> @belveth/cli@0.1.0 prepack
+> pnpm run build
+
+$ node build.mjs
+
+$ npm install --ignore-scripts --no-audit --no-fund --prefix /tmp/repo-seed-run-8206ae4536/tools /tmp/repo-seed-run-8206ae4536/belveth-cli-0.1.0.tgz
+
+added 105 packages in 1s
+
+$ bv --project host seed --pack codebase-wiki --dry-run
+{"status":"passed","dryRun":true,"entries":[{"path":".belveth/config.yml","kind":"file","action":"create"},{"path":".belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"wiki/.belveth/generate.md","kind":"file","action":"create"},{"path":"wiki/.belveth/refresh.md","kind":"file","action":"create"},{"path":"wiki/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"wiki/architecture/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"wiki/architecture/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"wiki/architecture/.belveth/templates/architecture-page.md","kind":"file","action":"create"},{"path":"wiki/concepts/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"wiki/concepts/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"wiki/concepts/.belveth/templates/concept-page.md","kind":"file","action":"create"},{"path":"wiki/flows/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"wiki/flows/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"wiki/flows/.belveth/templates/flow-page.md","kind":"file","action":"create"},{"path":"wiki/guides/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"wiki/guides/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"wiki/guides/.belveth/templates/guide-page.md","kind":"file","action":"create"},{"path":"wiki/log.md","kind":"file","action":"create"},{"path":"wiki/modules/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"wiki/modules/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"wiki/modules/.belveth/templates/module-page.md","kind":"file","action":"create"},{"path":"wiki/OVERVIEW.md","kind":"file","action":"create"}],"failures":[]}
+
+$ bv --project host seed --pack codebase-wiki
+{"status":"passed","dryRun":false,"entries":[{"path":".belveth/config.yml","kind":"file","action":"created"},{"path":".belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"wiki/.belveth/generate.md","kind":"file","action":"created"},{"path":"wiki/.belveth/refresh.md","kind":"file","action":"created"},{"path":"wiki/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"wiki/architecture/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"wiki/architecture/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"wiki/architecture/.belveth/templates/architecture-page.md","kind":"file","action":"created"},{"path":"wiki/concepts/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"wiki/concepts/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"wiki/concepts/.belveth/templates/concept-page.md","kind":"file","action":"created"},{"path":"wiki/flows/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"wiki/flows/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"wiki/flows/.belveth/templates/flow-page.md","kind":"file","action":"created"},{"path":"wiki/guides/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"wiki/guides/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"wiki/guides/.belveth/templates/guide-page.md","kind":"file","action":"created"},{"path":"wiki/log.md","kind":"file","action":"created"},{"path":"wiki/modules/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"wiki/modules/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"wiki/modules/.belveth/templates/module-page.md","kind":"file","action":"created"},{"path":"wiki/OVERVIEW.md","kind":"file","action":"created"}],"failures":[]}
+
+$ bv --project host lint
+{"status":"passed","fileCount":2,"ran":["okf-project","frontmatter-syntax","okf","markdownlint"],"diagnostics":[],"failures":[]}
+
+$ bv --project knowledge seed --pack codebase-wiki --dry-run
+{"status":"passed","dryRun":true,"entries":[{"path":".belveth/config.yml","kind":"file","action":"preserve"},{"path":".belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"knowledge/.belveth/generate.md","kind":"file","action":"create"},{"path":"knowledge/.belveth/refresh.md","kind":"file","action":"create"},{"path":"knowledge/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"knowledge/architecture/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"knowledge/architecture/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"knowledge/architecture/.belveth/templates/architecture-page.md","kind":"file","action":"create"},{"path":"knowledge/concepts/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"knowledge/concepts/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"knowledge/concepts/.belveth/templates/concept-page.md","kind":"file","action":"create"},{"path":"knowledge/flows/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"knowledge/flows/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"knowledge/flows/.belveth/templates/flow-page.md","kind":"file","action":"create"},{"path":"knowledge/guides/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"knowledge/guides/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"knowledge/guides/.belveth/templates/guide-page.md","kind":"file","action":"create"},{"path":"knowledge/log.md","kind":"file","action":"create"},{"path":"knowledge/modules/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"knowledge/modules/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"knowledge/modules/.belveth/templates/module-page.md","kind":"file","action":"create"},{"path":"knowledge/OVERVIEW.md","kind":"file","action":"create"}],"failures":[]}
+
+$ bv --project knowledge seed --pack codebase-wiki
+{"status":"passed","dryRun":false,"entries":[{"path":".belveth/config.yml","kind":"file","action":"preserve"},{"path":".belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"knowledge/.belveth/generate.md","kind":"file","action":"created"},{"path":"knowledge/.belveth/refresh.md","kind":"file","action":"created"},{"path":"knowledge/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"knowledge/architecture/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"knowledge/architecture/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"knowledge/architecture/.belveth/templates/architecture-page.md","kind":"file","action":"created"},{"path":"knowledge/concepts/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"knowledge/concepts/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"knowledge/concepts/.belveth/templates/concept-page.md","kind":"file","action":"created"},{"path":"knowledge/flows/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"knowledge/flows/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"knowledge/flows/.belveth/templates/flow-page.md","kind":"file","action":"created"},{"path":"knowledge/guides/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"knowledge/guides/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"knowledge/guides/.belveth/templates/guide-page.md","kind":"file","action":"created"},{"path":"knowledge/log.md","kind":"file","action":"created"},{"path":"knowledge/modules/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"knowledge/modules/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"knowledge/modules/.belveth/templates/module-page.md","kind":"file","action":"created"},{"path":"knowledge/OVERVIEW.md","kind":"file","action":"created"}],"failures":[]}
+
+$ bv --project knowledge lint
+{"status":"passed","fileCount":2,"ran":["okf-project","frontmatter-syntax","okf","markdownlint"],"diagnostics":[],"failures":[]}
+
+$ bv --project docs-knowledge seed --pack codebase-wiki --dry-run
+{"status":"passed","dryRun":true,"entries":[{"path":".belveth/config.yml","kind":"file","action":"preserve"},{"path":".belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"docs/knowledge/.belveth/generate.md","kind":"file","action":"create"},{"path":"docs/knowledge/.belveth/refresh.md","kind":"file","action":"create"},{"path":"docs/knowledge/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"docs/knowledge/architecture/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"docs/knowledge/architecture/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"docs/knowledge/architecture/.belveth/templates/architecture-page.md","kind":"file","action":"create"},{"path":"docs/knowledge/concepts/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"docs/knowledge/concepts/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"docs/knowledge/concepts/.belveth/templates/concept-page.md","kind":"file","action":"create"},{"path":"docs/knowledge/flows/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"docs/knowledge/flows/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"docs/knowledge/flows/.belveth/templates/flow-page.md","kind":"file","action":"create"},{"path":"docs/knowledge/guides/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"docs/knowledge/guides/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"docs/knowledge/guides/.belveth/templates/guide-page.md","kind":"file","action":"create"},{"path":"docs/knowledge/log.md","kind":"file","action":"create"},{"path":"docs/knowledge/modules/.belveth/frontmatter.yml","kind":"file","action":"create"},{"path":"docs/knowledge/modules/.belveth/SCHEMA.md","kind":"file","action":"create"},{"path":"docs/knowledge/modules/.belveth/templates/module-page.md","kind":"file","action":"create"},{"path":"docs/knowledge/OVERVIEW.md","kind":"file","action":"create"}],"failures":[]}
+
+$ bv --project docs-knowledge seed --pack codebase-wiki
+{"status":"passed","dryRun":false,"entries":[{"path":".belveth/config.yml","kind":"file","action":"preserve"},{"path":".belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"docs/knowledge/.belveth/generate.md","kind":"file","action":"created"},{"path":"docs/knowledge/.belveth/refresh.md","kind":"file","action":"created"},{"path":"docs/knowledge/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"docs/knowledge/architecture/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"docs/knowledge/architecture/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"docs/knowledge/architecture/.belveth/templates/architecture-page.md","kind":"file","action":"created"},{"path":"docs/knowledge/concepts/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"docs/knowledge/concepts/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"docs/knowledge/concepts/.belveth/templates/concept-page.md","kind":"file","action":"created"},{"path":"docs/knowledge/flows/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"docs/knowledge/flows/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"docs/knowledge/flows/.belveth/templates/flow-page.md","kind":"file","action":"created"},{"path":"docs/knowledge/guides/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"docs/knowledge/guides/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"docs/knowledge/guides/.belveth/templates/guide-page.md","kind":"file","action":"created"},{"path":"docs/knowledge/log.md","kind":"file","action":"created"},{"path":"docs/knowledge/modules/.belveth/frontmatter.yml","kind":"file","action":"created"},{"path":"docs/knowledge/modules/.belveth/SCHEMA.md","kind":"file","action":"created"},{"path":"docs/knowledge/modules/.belveth/templates/module-page.md","kind":"file","action":"created"},{"path":"docs/knowledge/OVERVIEW.md","kind":"file","action":"created"}],"failures":[]}
+
+$ bv --project docs-knowledge lint
+{"status":"passed","fileCount":2,"ran":["okf-project","frontmatter-syntax","okf","markdownlint"],"diagnostics":[],"failures":[]}
+
+$ bv --project host seed --dry-run
+{"status":"passed","dryRun":true,"entries":[{"path":".belveth/config.yml","kind":"file","action":"preserve"},{"path":".belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/.belveth/generate.md","kind":"file","action":"preserve"},{"path":"wiki/.belveth/refresh.md","kind":"file","action":"preserve"},{"path":"wiki/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/architecture/.belveth/frontmatter.yml","kind":"file","action":"preserve"},{"path":"wiki/architecture/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/architecture/.belveth/templates/architecture-page.md","kind":"file","action":"preserve"},{"path":"wiki/concepts/.belveth/frontmatter.yml","kind":"file","action":"preserve"},{"path":"wiki/concepts/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/concepts/.belveth/templates/concept-page.md","kind":"file","action":"preserve"},{"path":"wiki/flows/.belveth/frontmatter.yml","kind":"file","action":"preserve"},{"path":"wiki/flows/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/flows/.belveth/templates/flow-page.md","kind":"file","action":"preserve"},{"path":"wiki/guides/.belveth/frontmatter.yml","kind":"file","action":"preserve"},{"path":"wiki/guides/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/guides/.belveth/templates/guide-page.md","kind":"file","action":"preserve"},{"path":"wiki/log.md","kind":"file","action":"preserve"},{"path":"wiki/modules/.belveth/frontmatter.yml","kind":"file","action":"preserve"},{"path":"wiki/modules/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/modules/.belveth/templates/module-page.md","kind":"file","action":"preserve"},{"path":"wiki/OVERVIEW.md","kind":"file","action":"preserve"}],"failures":[]}
+
+$ bv --project host seed
+{"status":"passed","dryRun":false,"entries":[{"path":".belveth/config.yml","kind":"file","action":"preserve"},{"path":".belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/.belveth/generate.md","kind":"file","action":"preserve"},{"path":"wiki/.belveth/refresh.md","kind":"file","action":"preserve"},{"path":"wiki/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/architecture/.belveth/frontmatter.yml","kind":"file","action":"preserve"},{"path":"wiki/architecture/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/architecture/.belveth/templates/architecture-page.md","kind":"file","action":"preserve"},{"path":"wiki/concepts/.belveth/frontmatter.yml","kind":"file","action":"preserve"},{"path":"wiki/concepts/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/concepts/.belveth/templates/concept-page.md","kind":"file","action":"preserve"},{"path":"wiki/flows/.belveth/frontmatter.yml","kind":"file","action":"preserve"},{"path":"wiki/flows/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/flows/.belveth/templates/flow-page.md","kind":"file","action":"preserve"},{"path":"wiki/guides/.belveth/frontmatter.yml","kind":"file","action":"preserve"},{"path":"wiki/guides/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/guides/.belveth/templates/guide-page.md","kind":"file","action":"preserve"},{"path":"wiki/log.md","kind":"file","action":"preserve"},{"path":"wiki/modules/.belveth/frontmatter.yml","kind":"file","action":"preserve"},{"path":"wiki/modules/.belveth/SCHEMA.md","kind":"file","action":"preserve"},{"path":"wiki/modules/.belveth/templates/module-page.md","kind":"file","action":"preserve"},{"path":"wiki/OVERVIEW.md","kind":"file","action":"preserve"}],"failures":[]}
+
+$ bv --project host seed --skills-dir custom-skills
+{"status":"failed","failures":[{"message":"error: unknown option '--skills-dir'"}]}
+
+$ bv --project host lint
+{"status":"findings","fileCount":2,"ran":["okf-project","frontmatter-syntax","okf","markdownlint"],"diagnostics":[{"file":"OVERVIEW.md","line":1,"column":1,"source":"okf","code":"frontmatter-required","severity":"warning","message":"Frontmatter property \"type\" is required"}],"failures":[]}
+
+$ bv --project host lint
+{"status":"failed","fileCount":0,"ran":[],"diagnostics":[],"failures":[{"message":"Flow sequence in block collection must be sufficiently indented and end with a ] at line 2, column 1:\n\ncontent: [\n\n^\n"}]}
+
+$ bv --project invalid seed --dry-run
+{"status":"failed","dryRun":true,"entries":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid seed
+{"status":"failed","dryRun":false,"entries":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid lint
+{"status":"failed","fileCount":0,"ran":[],"diagnostics":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid seed --dry-run
+{"status":"failed","dryRun":true,"entries":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid seed
+{"status":"failed","dryRun":false,"entries":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid lint
+{"status":"failed","fileCount":0,"ran":[],"diagnostics":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid seed --dry-run
+{"status":"failed","dryRun":true,"entries":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid seed
+{"status":"failed","dryRun":false,"entries":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid lint
+{"status":"failed","fileCount":0,"ran":[],"diagnostics":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid seed --dry-run
+{"status":"failed","dryRun":true,"entries":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid seed
+{"status":"failed","dryRun":false,"entries":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid lint
+{"status":"failed","fileCount":0,"ran":[],"diagnostics":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid seed --dry-run
+{"status":"failed","dryRun":true,"entries":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid seed
+{"status":"failed","dryRun":false,"entries":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+
+$ bv --project invalid lint
+{"status":"failed","fileCount":0,"ran":[],"diagnostics":[],"failures":[{"message":"content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml"}]}
+

@@ -1,0 +1,10 @@
+const products = new Map([
+  ['notebook', { name: 'Notebook', priceCents: 500 }],
+  ['pen', { name: 'Pen', priceCents: 200 }],
+]);
+
+export function product(id) {
+  const item = products.get(id);
+  if (!item) throw new Error(`Unknown product: ${id}`);
+  return item;
+}

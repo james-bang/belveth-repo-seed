@@ -1,0 +1,61 @@
+---
+type: flow
+title: 计算订单总额
+tags: [wiki, flow]
+sources:
+  - id: checkout
+    resource: ../../../src/checkout.js
+  - id: catalog
+    resource: ../../../src/catalog.js
+  - id: tests
+    resource: ../../../test/checkout.test.js
+---
+
+## 概述与触发
+
+调用方执行 `totalCents(lines)`，触发从订单行到[订单总额](../concepts/order-total.md)的同步计算。入口是 [checkout.js](../../../src/checkout.js) 的 `totalCents`。[^checkout]
+
+## 顺序图
+
+```mermaid
+sequenceDiagram
+    participant Caller as 调用方
+    participant Checkout as totalCents
+    participant Catalog as product
+    Caller->>Checkout: lines
+    loop 每个订单行
+        Checkout->>Checkout: 校验 quantity 为正整数
+        Checkout->>Catalog: product(id)
+        Catalog-->>Checkout: 商品记录
+        Checkout->>Checkout: 累加 priceCents * quantity
+    end
+    Checkout-->>Caller: 总额
+```
+
+图展示全部订单行有效时的路径；空订单不进入循环，直接返回 `0`。[^checkout]
+
+## 执行步骤
+
+1. [订单计算模块](../modules/checkout.md)用 `reduce` 从 `0` 开始累计。
+2. 对当前行先校验 `quantity`；只有正整数才能继续。
+3. [商品目录模块](../modules/catalog.md)的 `product` 从 `products` 查询 `id`。
+4. 将 `priceCents * quantity` 加入累计值，所有行完成后返回结果。[^checkout][^catalog]
+
+现有 [checkout.test.js](../../../test/checkout.test.js) 中，`totalCents` 接收 2 本 `notebook` 和 1 支 `pen`，由 `assert.equal` 检查结果为 `1200`；同一测试还检查空订单返回 `0`。[^tests]
+
+## 失败模式
+
+| 条件 | 可见行为 | 测试边界 |
+| --- | --- | --- |
+| 数量不是正整数 | `totalCents` 抛出 `Quantity must be a positive integer`，该行不会查询商品 | 现有 `assert.throws` 使用数量 `0` |
+| 数量有效，但商品标识不存在 | `product` 抛出 `Unknown product: ${id}`，异常直接传播给调用方 | 现有 `assert.throws` 使用 `missing` 与数量 `1` |
+
+两种失败都会中止计算，调用方不会收到部分总额；源码没有捕获这些异常。[^checkout][^catalog][^tests]
+
+## 相关页面
+
+[系统边界](../architecture/system.md)说明参与组件，[商品维护指南](../guides/update-catalog.md)说明如何增加目录项及验证，完整入口见[知识概览](../OVERVIEW.md)。
+
+[^checkout]: [checkout.js](../../../src/checkout.js)，`totalCents`。
+[^catalog]: [catalog.js](../../../src/catalog.js)，`product` 与 `products`。
+[^tests]: [checkout.test.js](../../../test/checkout.test.js)，`assert.equal` 与 `assert.throws`。

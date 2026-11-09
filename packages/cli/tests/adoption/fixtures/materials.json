@@ -1,0 +1,68 @@
+{
+  "foundation": {
+    "files": [
+      "LICENSE",
+      "NOTICE",
+      "docs/AGENTS.md",
+      "docs/AGENTS.zh.md",
+      "docs/AGENTS.i18n.yaml",
+      ".agents/skills",
+      ".belveth/legacy/markdown-scope.manifest.json",
+      ".belveth/legacy/doc-budgets.manifest.json"
+    ],
+    "checks": [
+      "verify-md-links",
+      "verify-md-wrap",
+      "verify-doc-budgets",
+      "verify-skill-invocation-metadata"
+    ]
+  },
+  "modules": {
+    "i18n": {
+      "files": [
+        "docs/i18n",
+        ".belveth/legacy/translation-pairing.manifest.json"
+      ],
+      "checks": [
+        "verify-translation-pairing",
+        "verify-translation-prompt"
+      ]
+    },
+    "guide": {
+      "files": [
+        "docs/guide"
+      ]
+    },
+    "postmortem": {
+      "files": [
+        "docs/postmortem"
+      ]
+    },
+    "notes": {
+      "files": [
+        ".agents/notes/AGENTS.md",
+        ".agents/notes/README.md",
+        ".agents/notes/README.zh.md",
+        ".agents/notes/README.i18n.yaml",
+        ".agents/notes/implemented/AGENTS.md",
+        ".agents/notes/archived/AGENTS.md",
+        ".agents/notes/archived/manifest.json"
+      ],
+      "checks": [
+        "verify-agent-note-classification",
+        "verify-agent-note-format",
+        "verify-archived-agent-notes"
+      ]
+    },
+    "reference": {
+      "files": [
+        "docs/reference"
+      ]
+    },
+    "testing": {
+      "files": [
+        "docs/testing"
+      ]
+    }
+  }
+}

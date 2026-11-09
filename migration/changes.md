@@ -276,11 +276,11 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 | 原说明 | 当前归属与保留要求 |
 |---|---|
 | 选择能力、首次复制 | [根 README](../README.zh.md#adopt-modules)：项目入口引入模块，稳定材料原样交付，保留许可与宿主记录 |
-| 合并宿主配置、绑定事实与任务路由 | [宿主配置](../packages/legacy/README.zh.md#adopt-modules)：新旧项目分别处理依赖、锁文件、工程配置、业务命令及真实事实，不用模板覆盖既有内容 |
-| 配置范围与检查 | [宿主检查](../packages/legacy/README.zh.md#configure-checks)：按已选能力装配检查，不将 seed 专用检查交给宿主；专项范围语义引用原有规则 |
-| 初始化与验证 | [宿主验证](../packages/legacy/README.zh.md#configure-checks)：实际执行文档操作、比较交付材料，分别报告文档与业务结果；双语及封存验证按所属规则执行 |
-| 退出与替换 | [能力工具](../packages/legacy/scripts/module-checks/README.zh.md#exit)：显式保留集合、可信基线预检、内容归属、保护验证和局部恢复；替代方法须实际承担消费方保证 |
-| 验收覆盖范围 | [独立采用验收](../packages/legacy/tests/adoption/README.zh.md#adoption)：实际宿主、负例、生命周期及未覆盖范围，脚本演练不冒充 Agent 行为证据 |
+| 合并宿主配置、绑定事实与任务路由 | [宿主配置](../packages/cli/README.zh.md#adopt-modules)：新旧项目分别处理依赖、锁文件、工程配置、业务命令及真实事实，不用模板覆盖既有内容 |
+| 配置范围与检查 | [宿主检查](../packages/cli/README.zh.md#configure-checks)：按已选能力装配检查，不将 seed 专用检查交给宿主；专项范围语义引用原有规则 |
+| 初始化与验证 | [宿主验证](../packages/cli/README.zh.md#configure-checks)：实际执行文档操作、比较交付材料，分别报告文档与业务结果；双语及封存验证按所属规则执行 |
+| 退出与替换 | [能力工具](../packages/cli/test/maintenance/README.zh.md#exit)：显式保留集合、可信基线预检、内容归属、保护验证和局部恢复；替代方法须实际承担消费方保证 |
+| 验收覆盖范围 | [独立采用验收](../packages/cli/tests/adoption/README.zh.md#adoption)：实际宿主、负例、生命周期及未覆盖范围，脚本演练不冒充 Agent 行为证据 |
 
 双语发现测试将被删除的根文件移到范围外样例，保留断言数量；迁移外层验收从实际剩余入口复制材料。文档聚合、类型与工具检查及迁移外层验收验证新的归属和入口，不改能力工具的行为或重放历史业务结论。
 
@@ -309,7 +309,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 依据已确认的职责划分，将模块交付检查和宿主只读退出预检归入 `scripts/module-checks/`，将独立接入、生命周期演练及样例归入 `tests/adoption/`。公共 Markdown 解析与条件引用归入 `scripts/markdown/`，仓库文件发现归入 `scripts/repository/`，仅由 i18n 测试使用的清理工具归入 `scripts/i18n/`；撤销原 capabilities 与 shared 目录。公开命令、模块依赖、工具行为和历史保护契约保持不变。
 
-交付清单明确 foundation 与 i18n 的新文件归属，受管理范围、TypeScript 检查和来源发现纳入验收新位置；交付材料不得依赖 seed 专用检查或验收目录。导入、临时宿主复制、退出处理和错误注入同步调整，以独立宿主的真实流程验证交付完整性。文档说明分别归入[模块检查](../packages/legacy/scripts/module-checks/README.zh.md)、[接入验收](../packages/legacy/tests/adoption/README.zh.md)与各领域入口。原 shared 说明的解析、发现、条件引用、清理职责和调用方验证要求全部迁入相应说明。
+交付清单明确 foundation 与 i18n 的新文件归属，受管理范围、TypeScript 检查和来源发现纳入验收新位置；交付材料不得依赖 seed 专用检查或验收目录。导入、临时宿主复制、退出处理和错误注入同步调整，以独立宿主的真实流程验证交付完整性。文档说明分别归入[模块检查](../packages/cli/test/maintenance/README.zh.md)、[接入验收](../packages/cli/tests/adoption/README.zh.md)与各领域入口。原 shared 说明的解析、发现、条件引用、清理职责和调用方验证要求全部迁入相应说明。
 
 当前来源条目保留 original、历史变更和移动前目标，新目标及精确补丁按字节更新；被拆分的说明保留原历史来源，新的验收说明单独记录。历史 Markdown 只修复有效链接，来源快照、原始输出和冻结 Notes 不改写。本次已有 OpenKnowledge 改动保持原样。实际命令、结果与覆盖限制由[本轮实施记录](records/script-layout/acceptance.md)维护。
 
@@ -362,11 +362,17 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## L03 — Legacy 独立包实现与安装验收
 
-按[独立包设计](designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md)，旧工具、规则源文件、模块清单和接入测试归 `packages/legacy`；根目录维护宿主配置、仓库记录和来源证据。`bv-legacy` 选择目标项目后执行包内编译产物，源码位置不再决定宿主位置。运行依赖随包声明，检查缺少配置时失败，不使用示例回退。
+按[独立包设计](designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md)，旧工具、规则源文件、模块清单和接入测试归 `packages/cli`；根目录维护宿主配置、仓库记录和来源证据。`bv-legacy` 选择目标项目后执行包内编译产物，源码位置不再决定宿主位置。运行依赖随包声明，检查缺少配置时失败，不使用示例回退。
 
 模块清单分别声明源码归属与手动接入材料。构建从规则源生成材料，机械调整工具源码链接和对应配对哈希；宿主复制材料并调用已安装工具，不复制执行源码。合并驱动由用户显式通过 `sh` 注册，避免依赖包归档中的执行位。Git 配对、索引、快照和归档仍属于目标工作树，普通检查不写安装目录。
 
 旧源码路径的调用改为包入口，根维护命令保持职责；Notes 隔离验收归包内接入测试，运行工具不导入验收设施。原有单元测试保留，接入和生命周期演练改用独立 tarball；另行验证 npm 无安装脚本安装、跨目录调用、worktree、参数错误及包目录不变。根规则目录保留普通文件，手动同步包内材料并逐字节核对，不删除目录或替换 symlink；实际结果分别记录，历史日志、来源原文和冻结 Notes 不改写。
+
+## K09 — 公共契约与 Pack 静态规则规范设计
+
+[静态规则规范](designs/completed/2026_09_23-05-公共契约与Pack静态规则规范设计.md)将框架公共 OKF 契约与 Pack 专属方法分离：项目 .belveth/SCHEMA.md 承载公共规则，内容根及各级 .belveth/SCHEMA.md 承载 Pack 与目录要求，具体任务流程按需链接。规则与方法不再以 Wiki／OKF Skill 交付，逐项映射原内容归属，取消安装与 --skills-dir；知识查阅和知识维护使用不同阅读路径。
+
+content.dir 限定为项目内的非根内容子目录，以隔离公共与 Pack 契约；现有根目录配置报错并明确迁移要求，不自动搬迁。根 AGENTS 本轮手动接入，自动接入保留 TODO；已有规则、正文和旧 Skill 不自动覆盖或删除。隐藏目录资源不参与知识 lint，但需验证链接、完整交付与实际 Agent 阅读路径。本项仅形成待验收设计和提案说明，没有修改产品实现或已有验收证据。
 
 ## L04 — Legacy 生成别名范围与真实 clone 恢复
 
@@ -382,7 +388,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## L06 — 迁移验收输出归属
 
-仓库迁移验收将临时结果写入 `migration/.artifacts/acceptance.json`，与维护脚本归属一致；Legacy 包的验收结果仍归 `packages/legacy/.artifacts/`。调整仅改变输出路径，不改变验收流程与结果格式，既有历史记录保留当时路径。
+仓库迁移验收将临时结果写入 `migration/.artifacts/acceptance.json`，与维护脚本归属一致；Legacy 包的验收结果仍归 `packages/cli/.artifacts/`。调整仅改变输出路径，不改变验收流程与结果格式，既有历史记录保留当时路径。
 
 ## L07 — Legacy 宿主配置与根 scripts 移除
 
@@ -409,3 +415,31 @@ DSH/legacy 引入收束为冻结历史，保留来源提交、许可、快照、
 按[测试修订设计](designs/completed/2026_09_23-04-CLI测试承接与独立安装验收修订设计.md)承接固定 OpenKnowledge 基线的相关行为断言，沿用 node:test。配置发现保留原输入与预期；HTTP Schema 案例提取纯校验，CLI 的执行失败、范围及文件保护按既有抽取约定适配。[逐案例表](records/open-knowledge/cli-tests-20260923/upstream-cases.md)记录每项去向及理由；未找到上游直接规则用例的边界明确标为本地补充。
 
 包内 test 先构建，根 test:tools 移除重复构建。新增真实 tarball 安装验收与完整入口；产物、日志归 packages/cli/.artifacts，权限条件不足报告 uncovered。故障注入仅存在于测试构建；未新增运行参数、生产插件机制或服务依赖。活动 CLI 目标与补丁按本条更新，DSH historicalFiles、旧上游快照及历史验收原件保持不变。[验收记录](records/open-knowledge/cli-tests-20260923/acceptance.md)维护本轮结果。
+
+## K11 — 公共契约与 Pack 静态规则实施
+
+框架单独交付公共 OKF 契约，Pack 文件树交付入口、首次生成与刷新流程及五类目录契约。旧 Skill 和参考文件的逐项去向、去重与歧义处理见[来源映射](records/static-contracts/source-mapping.md)。普通页面审查与整库完成标记分开；profile 改变触发重新调查覆盖。
+
+seed 取消 Skill 安装及 --skills-dir，按文件保护项目公共契约和 Pack 资源；配置边界拒绝解析到项目根或既有 lint 排除的工具目录。根 AGENTS 只提供手动接入指引，不自动写入。知识 lint 不解析 Markdown 契约；独立安装验收单独检查资源路径、字节和链接。实际检查、Agent 演练及未覆盖范围见[实施记录](records/static-contracts/acceptance.md)。
+
+活动 CLI 清单继续维护当前源文件及差异；退出交付的三份 Skill/参考条目转为 historicalFiles，保留其上游原文、旧补丁和退出前目标哈希。该处理只冻结已删除的交付文件，不结束其余 CLI 追溯。新增契约与方法记录原适配版快照及固定上游关联；本轮之前的快照、历史输出与冻结 Notes 不改写。现有 proposed Note 仍拥有后续能力整合的独立理由，本轮只更新其中静态交付实现，无完整替代或归档。
+
+## K12 — Pack 入口片段归属
+
+codebase-wiki 在 `.belveth/entrance-snippet.md` 维护合入宿主根 AGENTS.md 的入口文字及路径调整规则。CLI README 保留通用手动接入操作并链接 Pack 归属，Pack SCHEMA 的接入路由指向片段；原入口正文原样迁移，避免多个 Pack 的专属文字集中在 CLI README。seed 继续原样复制资源并保护已有文件，不增加合并机制、语言选择或多 Pack 同时启用。
+
+独立安装验收增加默认、非默认与嵌套内容根的片段合入和链接核对，验证重跑保留宿主根指令及已编辑片段。来源对应、实际验证和覆盖边界见[入口修订记录](records/static-contracts/entrance-snippet-20260924/acceptance.md)。本轮不调整 i18n 清单，仅同步原有双语文档；前序验收输出保留原版本结果。
+
+## K13 — 固定 MVP 知识维护设计
+
+[MVP 设计](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)将当前集成范围限定为 Wiki、Notes 与 i18n 的固定组合，明确分层 CLI、五类知识正文、宿主配置及维护验收要求。插件接口与通用组合后置，文档维护详情归提交信息，log.md 作为可重建索引。本文及[新提案](../.agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)记录目标设计，不代表产品实现或运行验收已完成。
+
+原无服务框架提案增加当前 MVP 方向的双语交叉引用，保留此前动机、交付证据及原有未提交内容。该提案仍在 CLI/OpenKnowledge 活动追溯清单内，因此同步正文补丁与目标哈希；不修改 DSH 冻结追溯、已封存 Notes 或产品实现。
+
+## K14 — Legacy 能力直接并入 CLI
+
+[统一 CLI 决定](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)将公共文档、Notes 和 i18n 接入同一可执行包。CLI 解析参数并呈现结构化结果；领域函数显式接收宿主路径。有限 `checks` 选择保留原宿主范围，旧配置仍为 Wiki-only；全量检查只执行一次，保留独立失败和实际覆盖范围。
+
+Wiki 实现从 lint 聚合中分离到 `wiki-lint.ts`，规则行为保持；新聚合不把公共 Markdown 或 Notes 误当成 OKF 内容。静态资源只有 assets 一份可编辑源，运行时只适配真实 Markdown 链接。安装后链接、字节和历史行为验证接替旧包生成链与通用模块登记。配置路径、确认与归档格式、来源许可保留，旧包源码和产物取得方式见[实施记录](records/legacy-cli-integration/acceptance.md)。
+
+原有 OpenKnowledge 活动条目随代码及说明更新，拆出的 Wiki 实现登记整合前原文；DSH historicalFiles、历史补丁和固定上游快照保持不变。完整 Wiki 内容、维护索引和通用插件继续由各自提案拥有，工具整合不等于它们已经验收。

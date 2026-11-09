@@ -1,0 +1,15 @@
+
+> test
+> node --test test/*.test.js
+
+✔ prices each line and returns zero for an empty order (0.396567ms)
+✔ rejects invalid quantities and unknown products (0.220147ms)
+✔ adds a flat delivery fee and rejects invalid fees (0.074872ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38.993137

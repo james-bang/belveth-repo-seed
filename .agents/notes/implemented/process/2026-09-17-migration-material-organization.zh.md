@@ -26,7 +26,7 @@ Status: implemented
 
 ## 后果
 
-[能力维护材料归属](2026-09-21-capability-maintenance-ownership.zh.md)部分替代长期能力材料的放置安排：其清单与接入流程位于仓库根目录，[模块检查](../../../../packages/legacy/scripts/module-checks/README.zh.md)与[接入验收](../../../../packages/legacy/tests/adoption/README.zh.md)分别位于各自职责目录。本记录继续维护 migration 内的主题归集与历史保真约束。
+[能力维护材料归属](2026-09-21-capability-maintenance-ownership.zh.md)部分替代长期能力材料的放置安排：其清单与接入流程位于仓库根目录，[模块检查](../../../../packages/cli/test/maintenance/README.zh.md)与[接入验收](../../../../packages/cli/tests/adoption/README.zh.md)分别位于各自职责目录。本记录继续维护 migration 内的主题归集与历史保真约束。
 
 链接增加一级目录，移动时需要同步导航、双语确认、检查范围与追溯。原始输出中的历史路径有意保持不变，它们描述记录版本，而非当前检出。
 

@@ -1,0 +1,5 @@
+--- migration/records/open-knowledge/pack-tree-20260923/before/wiki/concepts/.belveth/frontmatter.yml.txt
++++ packages/cli/assets/packs/codebase-wiki/concepts/.belveth/frontmatter.yml
+@@ -2 +2 @@
+-description: "Glossary of atomic pages for domain terms and core abstractions — the vocabulary a newcomer needs. Uses the `concept-page` template: definition, why it matters, where it lives in the code. Keep pages small and densely cross-linked so concepts become hubs for everywhere they appear."
++description: Glossary of domain terms and core abstractions.

@@ -1,0 +1,16 @@
+$ bv-legacy verify-translation-pairing packages/cli/README.md migration/README.md .agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md
+verify-translation-pairing: 3 named pair(s) consistent; run verify-translation-pairing without paths for the corpus-wide check.
+$ tsx migration/scripts/verify-migration.ts
+verify-migration: active targets and preserved historical evidence match the migration ledger.
+$ tsx packages/legacy/scripts/module-checks/verify-capabilities.ts
+verify-capabilities:
+managed: unowned material docs/AGENTS.zh.md
+[ELIFECYCLE] Command failed with exit code 1.
+$ bv-legacy verify-agent-note-classification
+verify-agent-note-classification: 15 Agent Note(s) checked, structure consistent.
+$ bv-legacy verify-agent-note-format
+verify-agent-note-format: 15 Agent Note(s) checked, all conform to .agents/notes/README.md § The file format.
+$ bv-legacy verify-archived-agent-notes
+verify-archived-agent-notes: 0 frozen artifact(s) checked across 0 kind(s).
+$ bv-legacy verify-translation-prompt
+verify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.

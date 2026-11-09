@@ -63,12 +63,12 @@ For rejected notes:
 2. Make no body edits. Insert only `Archived: YYYY-MM-DD` immediately below `Status: implemented` in the English file and, for a bilingual Note, its Chinese counterpart, using the same archival date.
 3. For a bilingual Note, re-record the sidecar hashes mechanically for the two metadata-only edits. A monolingual Note has no counterpart or sidecar. Do not translate, reformat, update facts, or repair links inside the note.
 4. Search for inbound links from active prose. Redirect them to current authority, retarget them to the archived path only when the historical snapshot is intentionally cited, or delete them. Never verify or repair links out of the archived note.
-5. Run `bv-legacy verify-archived-agent-notes --write`. Its append-only mode first proves every existing seal still matches, then adds only the new artifact hashes. Run the normal verifier afterward.
+5. Run `bv notes seal --base <commit>`. Its append-only mode first proves every existing seal still matches, then adds only the new artifact hashes. Run the normal verifier afterward.
 
 After the Note is sealed, never edit, move, translate, reformat, or delete it. Archived notes remain valid inbound-link targets but are historical snapshots, not authority for current behavior.
 
 ## Validate and report
 
-Run the archive verifier’s focused tests and `bv-legacy verify-archived-agent-notes`, plus the documentation aggregate, type checks and tool tests bound by the [project entry](../../../AGENTS.md). Check `git diff --check` and run the [Notes lifecycle workflow](../../../node_modules/@belveth/legacy/materials/scripts/notes/README.md#validation) when lifecycle or archive behavior changes. Confirm the selected commands cover the actual diff; a missing command or unrun check is a verification gap. No separate development-method skill is required.
+Run the archive verifier’s focused tests and `bv lint`, plus the documentation aggregate, type checks and tool tests bound by the [project entry](../../../AGENTS.md). Check `git diff --check` and run the [Notes lifecycle workflow](../../../node_modules/@belveth/cli/src/notes/README.md#validation) when lifecycle or archive behavior changes. Confirm the selected commands cover the actual diff; a missing command or unrun check is a verification gap. No separate development-method skill is required.
 
 Report active implemented notes kept, implemented notes archived, rejected notes kept/deleted, proposed notes rejected if any, and every genuinely borderline case with its word count and chosen outcome. Do not claim archived outbound links are valid: the archive verifier intentionally never checks them.

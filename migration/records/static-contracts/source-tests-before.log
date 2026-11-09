@@ -1,0 +1,14 @@
+
+> test
+> node --test test/*.test.js
+
+✔ prices each line and returns zero for an empty order (0.377322ms)
+✔ rejects invalid quantities and unknown products (0.221874ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39.095227

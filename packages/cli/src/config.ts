@@ -1,14 +1,17 @@
 import { lstatSync, readFileSync, realpathSync } from 'node:fs';
-import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parseDocument } from 'yaml';
 import { z } from 'zod';
 
 const nonempty = z.string().trim().min(1);
 const schema = z.object({
-  content: z.object({ dir: nonempty }).strict(),
-  pack: z.literal('codebase-wiki'),
+  checks: z.array(z.enum(['docs', 'wiki', 'notes', 'i18n'])).min(1).default(['wiki']),
+  content: z.object({ dir: nonempty }).strict().optional(),
+  pack: z.literal('codebase-wiki').optional(),
   schemas: z.array(z.object({ appliesTo: z.union([nonempty, z.array(nonempty).min(1)]), file: nonempty }).strict()).default([]),
-}).strict();
+}).strict().superRefine((config, context) => {
+  if (config.checks.includes('wiki') && (!config.content || !config.pack)) context.addIssue({ code: 'custom', message: 'Wiki checks require content.dir and pack' });
+});
 export type Config = z.infer<typeof schema>;
 export function present(path: string) {
   try { return lstatSync(path); } catch (error) {
@@ -45,13 +48,27 @@ export function yamlData(text: string): unknown {
 }
 export function loadConfig(root: string, pack?: string): { config: Config; fresh: boolean } {
   const file = projectPath(root, '.belveth/config.yml');
-  if (!present(file)) {
-    if (pack !== 'codebase-wiki') throw new Error('No configuration; initialize with bv seed --pack codebase-wiki');
-    return { config: { content: { dir: 'wiki' }, pack, schemas: [] }, fresh: true };
-  }
-  const config = schema.parse(yamlData(readFileSync(file, 'utf8')));
+  const fresh = !present(file);
+  if (fresh && pack !== 'codebase-wiki') throw new Error('No configuration; initialize with bv seed --pack codebase-wiki');
+  const config: Config = fresh ? { checks: ['docs', 'wiki', 'notes', 'i18n'], content: { dir: 'wiki' }, pack: 'codebase-wiki', schemas: [] } : schema.parse(yamlData(readFileSync(file, 'utf8')));
   if (pack !== undefined && pack !== config.pack) throw new Error(`Pack conflicts with configuration: ${pack}`);
-  projectPath(root, config.content.dir);
+  if (!config.content) {
+    for (const mapping of config.schemas) projectPath(root, mapping.file);
+    return { config, fresh };
+  }
+  const content = projectPath(root, config.content.dir);
+  if (content === root) {
+    throw new Error('content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml');
+  }
+  if (relative(root, content).split(sep).some(part => part.startsWith('.') || part === 'node_modules')) {
+    throw new Error(`content.dir is inside an excluded resource directory: ${config.content.dir}; choose a visible content directory outside node_modules`);
+  }
+  let current = content;
+  while (true) {
+    if (present(join(current, 'SKILL.md'))?.isFile()) throw new Error(`content.dir is inside a Skill resource directory: ${config.content.dir}; choose a content directory outside Skills`);
+    if (current === root) break;
+    current = dirname(current);
+  }
   for (const mapping of config.schemas) projectPath(root, mapping.file);
-  return { config, fresh: false };
+  return { config, fresh };
 }

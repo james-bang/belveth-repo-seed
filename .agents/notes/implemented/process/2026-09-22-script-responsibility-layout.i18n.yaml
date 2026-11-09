@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv-legacy verify-translation-pairing --write .agents/notes/implemented/process/2026-09-22-script-responsibility-layout.md
-2026-09-22-script-responsibility-layout.md: 82801dc447ed04a2a511d8547029a58d163d837a
-2026-09-22-script-responsibility-layout.zh.md: fdaa34513c289b12e0ac88eca628c1f85c9400a8
+#   bv i18n confirm .agents/notes/implemented/process/2026-09-22-script-responsibility-layout.md
+2026-09-22-script-responsibility-layout.md: 55a055d115833e907e3ce3f71c6ac165b9e0e86d
+2026-09-22-script-responsibility-layout.zh.md: fe4a680595e16492932fc969436f8463c1c9f0f2

@@ -3,12 +3,12 @@
   "files": [
     {
       "target": ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md",
-      "targetHash": "57c86a4014106a0d4d720eb400c1c626888b6e9d546e3da4ff53c689fb5e46fe",
+      "targetHash": "fb81027f621c88dcc0baa1f40b66e54ee10bd27a54edbc0d5c71a6ff4ee9782b",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md.patch",
-      "patchHash": "77dbfc415ebd74a2612eaf4faa83fe835088eca27f0ac12c4b32fc3abe296ad9",
-      "change": "K10",
+      "patchHash": "969913d3331dde3dc296a70c4327bfc39ba13ac35a7631ea4fae7a0d9de5b356",
+      "change": "K14",
       "changeHistory": [
         "K01",
         "K02",
@@ -17,18 +17,22 @@
         "K05",
         "K06",
         "K07",
-        "K08"
+        "L03",
+        "K10",
+        "K11",
+        "K12",
+        "K13"
       ],
-      "previousChange": "K08"
+      "previousChange": "K13"
     },
     {
       "target": ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md",
-      "targetHash": "0133741ff973cb3946f0fc64b9f7e9687c6322742b2f3401f87aad6b2a907f1a",
+      "targetHash": "48c4fd8474c3afd3ccb4a1e4909b81ae8ecc7252a7021efd948d08c186cff80b",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md.patch",
-      "patchHash": "50954b28ade7ee36c835fd7a5fe37f0e698389a1d35b64a431dded8b7e2c1d71",
-      "change": "K10",
+      "patchHash": "12688865fc96b5df43dd174fe8154f0d5826fa4c6ffffe89ab9e6c6b1b7211f5",
+      "change": "K14",
       "changeHistory": [
         "K01",
         "K02",
@@ -37,18 +41,22 @@
         "K05",
         "K06",
         "K07",
-        "K08"
+        "L03",
+        "K10",
+        "K11",
+        "K12",
+        "K13"
       ],
-      "previousChange": "K08"
+      "previousChange": "K13"
     },
     {
       "target": ".agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.i18n.yaml",
-      "targetHash": "8b18e1b680e866771b7c594072285459e66aeae876102f61454c59710323ffc9",
+      "targetHash": "ca6f2af64495b6cfa12282b948ffd9a0753b8718f4212ea21c0936e7127e2d49",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.i18n.yaml.patch",
-      "patchHash": "b263e4037638a2d4d2ddd94d583768bf2ffeba075ca75e71897dc5ebe82a5aa3",
-      "change": "K10",
+      "patchHash": "60e45ae2580b041593717865ae7fb56f6f7938cd3738eaea80ad49d06f130ba1",
+      "change": "K14",
       "changeHistory": [
         "K01",
         "K02",
@@ -57,9 +65,12 @@
         "K05",
         "K06",
         "K07",
-        "K08"
+        "L03",
+        "K10",
+        "K11",
+        "K12"
       ],
-      "previousChange": "K08"
+      "previousChange": "K12"
     },
     {
       "target": "packages/cli/.gitignore",
@@ -84,90 +95,68 @@
     },
     {
       "target": "packages/cli/NOTICE",
-      "targetHash": "6ab00f54358ae3336b317d2629c0054811cbf0c0bd12036f403ec99e220ddcc4",
+      "targetHash": "6ad9007853c3da58b068ded19cb4c27d2398c26ef07448416e6222fe1d1b2c4a",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/NOTICE.patch",
-      "patchHash": "38dfbe70b0956ba788a950c443ce31b43c8884c0e2044fbef438b3669e2f9fa2",
-      "change": "K05"
+      "patchHash": "d7b3bc7a28161628288b89a06abb36619d7f9cc2591c3b7886bae28d892137c7",
+      "change": "K14",
+      "changeHistory": [
+        "K05",
+        "K11"
+      ],
+      "previousChange": "K11"
     },
     {
       "target": "packages/cli/README.i18n.yaml",
-      "targetHash": "8a6bee9147f6ac7ca437024c6bc2214ee88e4612749727dd7ed2c67a72d7e6c7",
+      "targetHash": "648af9d011811799ef834f01fd591c908c9a9121eaa7107f486383d211e6007c",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/README.i18n.yaml.patch",
-      "patchHash": "6ab62d7b36b828e49dd55c91006a5defd5a0cb9363ebf182ed9ba4c774636f6b",
-      "change": "K10",
+      "patchHash": "00ed46f617263012270cc37b2af06adcc518f4d42da7176d7f760a682a04c877",
+      "change": "K14",
       "changeHistory": [
         "K05",
-        "K07"
+        "K07",
+        "K10",
+        "K11",
+        "K12"
       ],
-      "previousChange": "K07"
+      "previousChange": "K12"
     },
     {
       "target": "packages/cli/README.md",
-      "targetHash": "8d7405a860d935c6316feb61698fbd12af32c063dceaf723128049debbcd99c8",
+      "targetHash": "e0f445d391b9a98fa5ef5ea20eac59b711400f358151c25d91db8609c30cda63",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/README.md.patch",
-      "patchHash": "d7ce53503d22a9a28d9ba383fa8be5c9b970f10f1c52439411bb5f020ea3521c",
-      "change": "K10",
+      "patchHash": "0fc3fbfd32d36bf8287a28c98e3a171aa27eaa68c9c9d32cd1fb2cffd772038e",
+      "change": "K14",
       "changeHistory": [
         "K05",
-        "K07"
+        "K07",
+        "K10",
+        "K11",
+        "K12"
       ],
-      "previousChange": "K07"
+      "previousChange": "K12"
     },
     {
       "target": "packages/cli/README.zh.md",
-      "targetHash": "261f8d926b5b69e8371828c8ccee8c89a5db5805fc1dcfc134b84f05f2f9f7e7",
+      "targetHash": "217e502bfc878c9343dfe113837f26c8b28ea6b90219f1a787a7a92b5558c15b",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/README.zh.md.patch",
-      "patchHash": "9c9b5e1b66b37ae6155de06a6a7b8ff902af25d652bb363d393a65c49dd71581",
-      "change": "K10",
+      "patchHash": "8532416ae112e2413127334150803bfd0f923432b5de3264b1476caa41a56038",
+      "change": "K14",
       "changeHistory": [
         "K05",
-        "K07"
+        "K07",
+        "K10",
+        "K11",
+        "K12"
       ],
-      "previousChange": "K07"
-    },
-    {
-      "target": "packages/cli/assets/skills/codebase-wiki/SKILL.md",
-      "targetHash": "f73ba4066a6e240dff3f8bd62e3b9bd31984025e60639bc505711db65a147c07",
-      "original": "migration/upstream/open-knowledge/packages/server/assets/skills/packs/codebase-wiki/SKILL.md.txt",
-      "originalHash": "f68b7f77c8998190265758ff15fea85e6d81731961af469c9ddd8a1552f75f95",
-      "patch": "migration/patches/packages/cli/assets/skills/codebase-wiki/SKILL.md.patch",
-      "patchHash": "e551b727946fac015ed3883706e58acbc42e4a15501586ff311062541d4db56d",
-      "change": "K05",
-      "sourceRepository": "inkeep/open-knowledge",
-      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
-      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/SKILL.md"
-    },
-    {
-      "target": "packages/cli/assets/skills/codebase-wiki/references/generate-and-refresh.md",
-      "targetHash": "a1eb8b67e87ea18896665f58a657aa3fbb88319880b1aedc8ebae73167bb26b8",
-      "original": "migration/upstream/open-knowledge/packages/server/assets/skills/packs/codebase-wiki/references/generate-and-refresh.md.txt",
-      "originalHash": "a5b1dc120905b5bfc796e7fd6a47ce606a1a254da3eaa4d4536e28cd8752a54c",
-      "patch": "migration/patches/packages/cli/assets/skills/codebase-wiki/references/generate-and-refresh.md.patch",
-      "patchHash": "9a68631f54ab4c36aaa8a50a922c45ccb2b8c2b06e2b491845dab3777ae68709",
-      "change": "K05",
-      "sourceRepository": "inkeep/open-knowledge",
-      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
-      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/references/generate-and-refresh.md"
-    },
-    {
-      "target": "packages/cli/assets/skills/okf/SKILL.md",
-      "targetHash": "d72a1f0c18c866d6e616f470521f01aab583653d5600b1fb00978f703406f98d",
-      "original": "migration/upstream/open-knowledge/packages/server/assets/skills/packs/okf/SKILL.md.txt",
-      "originalHash": "f61ed100b8b72b1c28374f1ac3de064c3353ebf8bf6fb8e75eeed35a5a16bc59",
-      "patch": "migration/patches/packages/cli/assets/skills/okf/SKILL.md.patch",
-      "patchHash": "0eafc271e6ccf3316ba0c3772c70670365d05259fd168b49ce45ccefb3654d34",
-      "change": "K05",
-      "sourceRepository": "inkeep/open-knowledge",
-      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
-      "sourcePath": "packages/server/assets/skills/packs/okf/SKILL.md"
+      "previousChange": "K12"
     },
     {
       "target": "packages/cli/build.mjs",
@@ -180,43 +169,58 @@
     },
     {
       "target": "packages/cli/package.json",
-      "targetHash": "59e41f0aeed3e0119f0bcaa11ca6494c6e9bb00a9b49ebd3c97d73fb0bbfa105",
+      "targetHash": "758f2b85b1825e007d307de3978382624ce8c7c73156deb0679c2daa4384b469",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/package.json.patch",
-      "patchHash": "2bf450cf0256eed70154f921a3674fc7e09194bd8114854642a59bcc82b74908",
-      "change": "K10",
+      "patchHash": "5879f2825691dc5b06451252c95c9eabf0bdfbc54bc8ab99dc1638cac7941e58",
+      "change": "K14",
       "changeHistory": [
-        "K05"
+        "K05",
+        "K10"
       ],
-      "previousChange": "K05"
+      "previousChange": "K10"
     },
     {
       "target": "packages/cli/src/cli.ts",
-      "targetHash": "b8d844ef10ef6b59fd73220cc18f4752655cf986e547407381c3f6903b7d5da9",
+      "targetHash": "4862e8c6ecd8d246425156bced364e803c4b88a1e4b76f40fca0e714aeec85aa",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/src/cli.ts.patch",
-      "patchHash": "4aa5dc6d8831e4153e77d44a6c563d48cce4f8649e3951c7d6085db0ade34db1",
-      "change": "K05"
+      "patchHash": "70d8ae02f215dd008ddccab8ba7cc09238a66c794f1d63d9714e28724ab3da77",
+      "change": "K14",
+      "changeHistory": [
+        "K05",
+        "K11"
+      ],
+      "previousChange": "K11"
     },
     {
       "target": "packages/cli/src/config.ts",
-      "targetHash": "0062d9d709fa1ed6749bf2e9d390e2e0725ebd5145b4b3a7a2fd6ab0a771bbda",
+      "targetHash": "7b33a8de1d85078155f3bd80be1fd7ce8c6233420ec914e823728f450243f1a6",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/src/config.ts.patch",
-      "patchHash": "d4b047f5ec56d0d8686c4dc975ed6073e2134faf4d79f3e554249f5d7622d8f3",
-      "change": "K05"
+      "patchHash": "9da0eb606cbb6de1fd49c8b174b3f9835dca2b2c39386c69be4995b5cb555f48",
+      "change": "K14",
+      "changeHistory": [
+        "K05",
+        "K11"
+      ],
+      "previousChange": "K11"
     },
     {
       "target": "packages/cli/src/lint.ts",
-      "targetHash": "1b0287fb98df8bda6ed3d9dfe292ab8ff76443d307b1078b4a4a1a9e99ec222f",
+      "targetHash": "a5c6a4aceae84bde10420e074879de6fd0d4ad99a7a638ce941b449f87d1a56b",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/src/lint.ts.patch",
-      "patchHash": "227db35783ef33d45156907e9d697ebf4afac404e831abeb24df66ca97ee2188",
-      "change": "K05"
+      "patchHash": "1ca8f7f8bf9246fee12b6a2967e78a3b33ad175b8596cf2bc76d067a7ae85c7e",
+      "change": "K14",
+      "previousChange": "K05",
+      "changeHistory": [
+        "K05"
+      ]
     },
     {
       "target": "packages/cli/src/markdown-config.ts",
@@ -248,25 +252,32 @@
     },
     {
       "target": "packages/cli/src/result.ts",
-      "targetHash": "ca10cf9516793861636a90812a47a6599677f9bf8afc640f4e333014a761b930",
+      "targetHash": "dc94fc6672e2ff21d338055cdb8db63a13d8d1159f02a494bf54f3aeeda07353",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/src/result.ts.patch",
-      "patchHash": "ff9948fced7873e135fdb96a3ed4802ea2601919bdcccf889dd29d78889c8136",
-      "change": "K05"
+      "patchHash": "de96e1f0b03672d6324c0b695a497105609f76525d717d830a670587935e7df8",
+      "change": "K14",
+      "changeHistory": [
+        "K05",
+        "K11"
+      ],
+      "previousChange": "K11"
     },
     {
       "target": "packages/cli/src/seed.ts",
-      "targetHash": "3dd27fd9ef8b489b3f094a6030279f3a76a2b115c973f7fa0b417f0fa150cc7d",
+      "targetHash": "efec7cc43fb1f3ce976a9183caebd6b3f66784d61ebcfff4bb7fae4810846c91",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/src/seed.ts.patch",
-      "patchHash": "27eaa957984356b2ce677d89b10a54e7cb5415e9121208c04d5f0f5f0b61d74e",
-      "change": "K07",
+      "patchHash": "2023a86141a3357c463ceec58c171c7fdae76ac03b00e1f801dcabde2945ea8c",
+      "change": "K14",
       "changeHistory": [
-        "K05"
+        "K05",
+        "K07",
+        "K11"
       ],
-      "previousChange": "K05"
+      "previousChange": "K11"
     },
     {
       "target": "packages/cli/src/upstream/constants/doc-extensions.ts",
@@ -498,65 +509,83 @@
     },
     {
       "target": "packages/cli/test/cli.test.ts",
-      "targetHash": "a5fbaf4e7926fb57bb018d8d35cae3154eab2628c962b1e151ec4dbe9fc39a66",
+      "targetHash": "8e99d3ed0c0d80342bea9aeae78befa04e54a5ac068e3aae9cd431e5396ab08a",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/test/cli.test.ts.patch",
-      "patchHash": "e817c779648a70a86102e4321516409068b4003873c53911ee498e0988ec8407",
-      "change": "K10",
+      "patchHash": "b1e5a37a177fe3c2754a14234709f3ba47656591b7fa3079d9c3999ae85c7f87",
+      "change": "K14",
       "changeHistory": [
         "K05",
+        "K07",
+        "K10",
+        "K11"
+      ],
+      "previousChange": "K11"
+    },
+    {
+      "target": "packages/cli/tsconfig.json",
+      "targetHash": "4794fa94e884a957e210d35044686d621c206703bef468cb94b4f9fea488dc2f",
+      "original": null,
+      "originalHash": null,
+      "patch": "migration/patches/packages/cli/tsconfig.json.patch",
+      "patchHash": "74ea0bcfbf17bbc7380ffc1ea6a972248dd7f919a553933d16c94d7b5c7cf319",
+      "change": "K14",
+      "previousChange": "K05",
+      "changeHistory": [
+        "K05"
+      ]
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/log.md",
+      "targetHash": "64182e21ea0336a2e2a8ce9a5201c73242c9635b45b3a88b8504cd7871255b40",
+      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/log.md.txt",
+      "originalHash": "e383daa43079ec4f3bd4968aa86d4127511c488d66a442b6b52f98cb310a4a1b",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/log.md.patch",
+      "patchHash": "7a4b78183ab1d2c9a780be65b1979a0fd212d017efbec3c163e942e391d0127b",
+      "change": "K11",
+      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/src/seed/starter.ts",
+      "changeHistory": [
         "K07"
       ],
       "previousChange": "K07"
     },
     {
-      "target": "packages/cli/tsconfig.json",
-      "targetHash": "861f5abe79cc3f48edbab8d96ea8af62bbee52c4bd53f22c6de56ffba22b6a87",
-      "original": null,
-      "originalHash": null,
-      "patch": "migration/patches/packages/cli/tsconfig.json.patch",
-      "patchHash": "1c22df7a2f0bfda97de912bfeb8d56a79823055d106a5ca0a454c7f3a050bd74",
-      "change": "K05"
-    },
-    {
-      "target": "packages/cli/assets/packs/codebase-wiki/log.md",
-      "targetHash": "e383daa43079ec4f3bd4968aa86d4127511c488d66a442b6b52f98cb310a4a1b",
-      "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/log.md.txt",
-      "originalHash": "e383daa43079ec4f3bd4968aa86d4127511c488d66a442b6b52f98cb310a4a1b",
-      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/log.md.patch",
-      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "change": "K07",
-      "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
-      "sourceRepository": "inkeep/open-knowledge",
-      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
-      "sourcePath": "packages/server/src/seed/starter.ts"
-    },
-    {
       "target": "packages/cli/assets/packs/codebase-wiki/OVERVIEW.md",
-      "targetHash": "bb060623a7210a4d6afee90333bdc22f52760336ee7b42c6044c3c9a20588574",
+      "targetHash": "732c5eb235c04749583853253123b7b8f9208b6f5dfb2720187bc9aaf0486b1e",
       "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/OVERVIEW.md.txt",
       "originalHash": "bb060623a7210a4d6afee90333bdc22f52760336ee7b42c6044c3c9a20588574",
       "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/OVERVIEW.md.patch",
-      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "change": "K07",
+      "patchHash": "77008e72de573afc49c02e6d90cfb2bebba71b7662d1f77f0c3c18f7bfc05a7f",
+      "change": "K11",
       "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
       "sourceRepository": "inkeep/open-knowledge",
       "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
-      "sourcePath": "packages/server/src/seed/starter.ts"
+      "sourcePath": "packages/server/src/seed/starter.ts",
+      "changeHistory": [
+        "K07"
+      ],
+      "previousChange": "K07"
     },
     {
       "target": "packages/cli/assets/packs/codebase-wiki/guides/.belveth/frontmatter.yml",
-      "targetHash": "5d799a31fd8547cb60c7294566801409a2e2b00d81036f6d383c26c887221f7f",
+      "targetHash": "4aeac17a92242952f935814df061b4175c97f164399fa74f590c13d9ebd8a7af",
       "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/guides/.belveth/frontmatter.yml.txt",
       "originalHash": "5d799a31fd8547cb60c7294566801409a2e2b00d81036f6d383c26c887221f7f",
       "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/guides/.belveth/frontmatter.yml.patch",
-      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "change": "K07",
+      "patchHash": "e11a0e2d7217a41e9df367408cf3a6339e0b448687970fc302098524cb1e05a6",
+      "change": "K11",
       "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
       "sourceRepository": "inkeep/open-knowledge",
       "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
-      "sourcePath": "packages/server/src/seed/starter.ts"
+      "sourcePath": "packages/server/src/seed/starter.ts",
+      "changeHistory": [
+        "K07"
+      ],
+      "previousChange": "K07"
     },
     {
       "target": "packages/cli/assets/packs/codebase-wiki/guides/.belveth/templates/guide-page.md",
@@ -573,16 +602,20 @@
     },
     {
       "target": "packages/cli/assets/packs/codebase-wiki/architecture/.belveth/frontmatter.yml",
-      "targetHash": "3063ee358169c78e62d3565129260be602ae3190a5e6b7ab4e232166748afb59",
+      "targetHash": "f4300f7fcdd34d32a57cccd129fdb1447c6d0d66c24cd5e339d9a9eb0cab14d0",
       "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/architecture/.belveth/frontmatter.yml.txt",
       "originalHash": "3063ee358169c78e62d3565129260be602ae3190a5e6b7ab4e232166748afb59",
       "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/architecture/.belveth/frontmatter.yml.patch",
-      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "change": "K07",
+      "patchHash": "1455f7deb4054af762f614794f1797e3e1e161290bde8d0e81c805eb6ec2385a",
+      "change": "K11",
       "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
       "sourceRepository": "inkeep/open-knowledge",
       "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
-      "sourcePath": "packages/server/src/seed/starter.ts"
+      "sourcePath": "packages/server/src/seed/starter.ts",
+      "changeHistory": [
+        "K07"
+      ],
+      "previousChange": "K07"
     },
     {
       "target": "packages/cli/assets/packs/codebase-wiki/architecture/.belveth/templates/architecture-page.md",
@@ -599,16 +632,20 @@
     },
     {
       "target": "packages/cli/assets/packs/codebase-wiki/concepts/.belveth/frontmatter.yml",
-      "targetHash": "e8a3ac42db677950e5bc8cc0a64a6d42ed25c083d20d33b42e0e8e7da16af0ed",
+      "targetHash": "3a5e2e3fb9323755c5c3eee39df816334c127ff0e53f3dee968abd5e4d32cd79",
       "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/concepts/.belveth/frontmatter.yml.txt",
       "originalHash": "e8a3ac42db677950e5bc8cc0a64a6d42ed25c083d20d33b42e0e8e7da16af0ed",
       "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/concepts/.belveth/frontmatter.yml.patch",
-      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "change": "K07",
+      "patchHash": "04dc400ead5712c521158f64d2817b8cd349df5f3044a88e1a13335c31506893",
+      "change": "K11",
       "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
       "sourceRepository": "inkeep/open-knowledge",
       "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
-      "sourcePath": "packages/server/src/seed/starter.ts"
+      "sourcePath": "packages/server/src/seed/starter.ts",
+      "changeHistory": [
+        "K07"
+      ],
+      "previousChange": "K07"
     },
     {
       "target": "packages/cli/assets/packs/codebase-wiki/concepts/.belveth/templates/concept-page.md",
@@ -625,16 +662,20 @@
     },
     {
       "target": "packages/cli/assets/packs/codebase-wiki/flows/.belveth/frontmatter.yml",
-      "targetHash": "ffd7303d8620f7c6c425a4d429a9594d8847b799157741739150e749ba98c662",
+      "targetHash": "e566ee5da1553534391f29c5cbbc3961c6f29ff394d36d742d2492856c1f7988",
       "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/flows/.belveth/frontmatter.yml.txt",
       "originalHash": "ffd7303d8620f7c6c425a4d429a9594d8847b799157741739150e749ba98c662",
       "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/flows/.belveth/frontmatter.yml.patch",
-      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "change": "K07",
+      "patchHash": "16e5c283f906408bc8c91f5a3b283cf19d392c50a7cf6badc2d57de5461d4217",
+      "change": "K11",
       "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
       "sourceRepository": "inkeep/open-knowledge",
       "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
-      "sourcePath": "packages/server/src/seed/starter.ts"
+      "sourcePath": "packages/server/src/seed/starter.ts",
+      "changeHistory": [
+        "K07"
+      ],
+      "previousChange": "K07"
     },
     {
       "target": "packages/cli/assets/packs/codebase-wiki/flows/.belveth/templates/flow-page.md",
@@ -651,16 +692,20 @@
     },
     {
       "target": "packages/cli/assets/packs/codebase-wiki/modules/.belveth/frontmatter.yml",
-      "targetHash": "ee00604c04e22f71f60da7034770425ed7e96408d283ba1288cc75d74eecc2ff",
+      "targetHash": "ec4ee41985336d54108ca5730366cb6d318d61d35b09eb4671875eb45dda626d",
       "original": "migration/records/open-knowledge/pack-tree-20260923/before/wiki/modules/.belveth/frontmatter.yml.txt",
       "originalHash": "ee00604c04e22f71f60da7034770425ed7e96408d283ba1288cc75d74eecc2ff",
       "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/modules/.belveth/frontmatter.yml.patch",
-      "patchHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "change": "K07",
+      "patchHash": "1accc7edca8b0b89d2ded523bd2e367e2542b36e1f025702affddd6da32f9033",
+      "change": "K11",
       "derivedFrom": "migration/records/open-knowledge/pack-tree-20260923/before-pack.ts.txt",
       "sourceRepository": "inkeep/open-knowledge",
       "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
-      "sourcePath": "packages/server/src/seed/starter.ts"
+      "sourcePath": "packages/server/src/seed/starter.ts",
+      "changeHistory": [
+        "K07"
+      ],
+      "previousChange": "K07"
     },
     {
       "target": "packages/cli/assets/packs/codebase-wiki/modules/.belveth/templates/module-page.md",
@@ -680,9 +725,13 @@
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/test/acceptance.mjs.patch",
-      "change": "K10",
-      "targetHash": "3ba4092fb19332d843f3b7321d60776e9430588565ccf48efa69310e5dba1d8b",
-      "patchHash": "1cbac122dd598280aecf8ecd04be9645e70601de36129ed4905f0841dd2d34ee"
+      "change": "K14",
+      "targetHash": "2a8ca5b95d862da9da116ee64df299da0c1f6e4ed3640fb667b6c32019489dfc",
+      "patchHash": "c736a0abc4de05296135f439d1355037b3d177f7d43fcc4234a4d8b0e9ac8ab3",
+      "previousChange": "K10",
+      "changeHistory": [
+        "K10"
+      ]
     },
     {
       "target": "packages/cli/test/markdown-config.test.ts",
@@ -710,9 +759,15 @@
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/test/package-acceptance.mjs.patch",
-      "change": "K10",
-      "targetHash": "e940bb830934d3949178076ba0a87eca7cdd9fc412c8f53dff638e3b304d6993",
-      "patchHash": "5e16b430c5c328ab6725623bad094fc07830bae50dc50ee365631dcc4ee15d3a"
+      "change": "K14",
+      "targetHash": "8eb8e2ea906f069f9670aca919b8a7570bcdb4a6873c079dbeca0c1b8d9dd762",
+      "patchHash": "9174972816821eb04964789333fe864ada97b10893f21dfb463929093fb6fd86",
+      "changeHistory": [
+        "K10",
+        "K11",
+        "K12"
+      ],
+      "previousChange": "K12"
     },
     {
       "target": "packages/cli/test/rules.test.ts",
@@ -722,6 +777,154 @@
       "change": "K10",
       "targetHash": "bc4e9124e3bfc6d1faed98313e48fc008c1d7052ec1482b63134ab4600484b40",
       "patchHash": "22acb4195da5a972bdd3ad2235d9f522468da3eaf5139804fbcfe806e11a81c5"
+    },
+    {
+      "target": "packages/cli/assets/common/SCHEMA.md",
+      "targetHash": "6b2a94d6989e0e475833e8d35d420d71795b3f65bdf4efa86c117c66998f673f",
+      "original": "migration/records/static-contracts/before/okf-SKILL.md.txt",
+      "originalHash": "d72a1f0c18c866d6e616f470521f01aab583653d5600b1fb00978f703406f98d",
+      "patch": "migration/patches/packages/cli/assets/common/SCHEMA.md.patch",
+      "patchHash": "56ea7d7e11f6d967255126d31de163be756374eda91b7bc1fd6140569f946404",
+      "change": "K14",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/okf/SKILL.md",
+      "derivedFrom": "migration/records/static-contracts/before/okf-SKILL.md.txt",
+      "previousChange": "K11",
+      "changeHistory": [
+        "K11"
+      ]
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/.belveth/SCHEMA.md",
+      "targetHash": "dbdaf454ef023e696bf346f6b5166e2f7af5d6a2253f639270dd8fc194a60fbf",
+      "original": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt",
+      "originalHash": "f73ba4066a6e240dff3f8bd62e3b9bd31984025e60639bc505711db65a147c07",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/.belveth/SCHEMA.md.patch",
+      "patchHash": "556879210a532c9556c0fba5dee6f0f5c0220486f4e07c810b18853ba5b40149",
+      "change": "K12",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/SKILL.md",
+      "derivedFrom": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt",
+      "changeHistory": [
+        "K11"
+      ],
+      "previousChange": "K11"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/.belveth/generate.md",
+      "targetHash": "5b557c7bbe9f3ad130ffd5cebe03b4ddd16a47cdc62add9090102ff137cb5210",
+      "original": "migration/records/static-contracts/before/generate-and-refresh.md.txt",
+      "originalHash": "a1eb8b67e87ea18896665f58a657aa3fbb88319880b1aedc8ebae73167bb26b8",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/.belveth/generate.md.patch",
+      "patchHash": "46516050687f40a160c3656ef17913ea354e3f3249ef31bbcd78ae767a811b98",
+      "change": "K11",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/references/generate-and-refresh.md",
+      "derivedFrom": "migration/records/static-contracts/before/generate-and-refresh.md.txt"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/.belveth/refresh.md",
+      "targetHash": "8062e1220572693110c153c98c612d002fc860b731037dc8739de99ba9e163bf",
+      "original": "migration/records/static-contracts/before/generate-and-refresh.md.txt",
+      "originalHash": "a1eb8b67e87ea18896665f58a657aa3fbb88319880b1aedc8ebae73167bb26b8",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/.belveth/refresh.md.patch",
+      "patchHash": "59aeaaf551fd117f70d42aa83ce8afed098e81329589a8679bb6a82037436a7f",
+      "change": "K11",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/references/generate-and-refresh.md",
+      "derivedFrom": "migration/records/static-contracts/before/generate-and-refresh.md.txt"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/architecture/.belveth/SCHEMA.md",
+      "targetHash": "929caf230d99dbe9c26b43af3baec61677a467f7de1fc57a88f9fb50ac16afb1",
+      "original": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt",
+      "originalHash": "f73ba4066a6e240dff3f8bd62e3b9bd31984025e60639bc505711db65a147c07",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/architecture/.belveth/SCHEMA.md.patch",
+      "patchHash": "f7519b7fbdec20407a5164f9b07d22f44315fa51d99d5ef867c40b5f715cd6f3",
+      "change": "K11",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/SKILL.md",
+      "derivedFrom": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/concepts/.belveth/SCHEMA.md",
+      "targetHash": "9bacffc1cbe7fdf427c49376ce79ae67a15912cbb37204d430ffd468ba5781a8",
+      "original": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt",
+      "originalHash": "f73ba4066a6e240dff3f8bd62e3b9bd31984025e60639bc505711db65a147c07",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/concepts/.belveth/SCHEMA.md.patch",
+      "patchHash": "2ccf7ea11923f3fdaaaee1bbaa5c0e51023e1b7f2f23795175aac886adcffd46",
+      "change": "K11",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/SKILL.md",
+      "derivedFrom": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/flows/.belveth/SCHEMA.md",
+      "targetHash": "a9f5947dacbf5098a1340a5ad7b2d41bb51e244e18eb69eef665a6fd66060b02",
+      "original": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt",
+      "originalHash": "f73ba4066a6e240dff3f8bd62e3b9bd31984025e60639bc505711db65a147c07",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/flows/.belveth/SCHEMA.md.patch",
+      "patchHash": "ddbd3c591de9b5351026e0806451ba738ead351f0c4a89614ff58c102c9d6563",
+      "change": "K11",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/SKILL.md",
+      "derivedFrom": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/guides/.belveth/SCHEMA.md",
+      "targetHash": "17ad308bf64c7210975b0991281ef9906b4d7d9a4fddac59be7e285be7622718",
+      "original": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt",
+      "originalHash": "f73ba4066a6e240dff3f8bd62e3b9bd31984025e60639bc505711db65a147c07",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/guides/.belveth/SCHEMA.md.patch",
+      "patchHash": "02f92cbac7b3fdd9d32059b220e2fe46cc61ebbd8b5c018f6d7d0cc0ad443bdf",
+      "change": "K11",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/SKILL.md",
+      "derivedFrom": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/modules/.belveth/SCHEMA.md",
+      "targetHash": "aab5b0831c5eb0399d427e75b2cc2c12f299b59fcfa88f3ba203371c41be0cc5",
+      "original": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt",
+      "originalHash": "f73ba4066a6e240dff3f8bd62e3b9bd31984025e60639bc505711db65a147c07",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/modules/.belveth/SCHEMA.md.patch",
+      "patchHash": "c225ca9596e23c64ae95158ea3f74a36cd37d903c12df4b70a1c18b00c2ed212",
+      "change": "K11",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/SKILL.md",
+      "derivedFrom": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt"
+    },
+    {
+      "target": "packages/cli/assets/packs/codebase-wiki/.belveth/entrance-snippet.md",
+      "targetHash": "cdd0d07df0467b38f77ab4584fd35fbc7a941901a68470d559cd70d0b6776027",
+      "original": "migration/records/static-contracts/entrance-snippet-20260924/before-cli-README.md.txt",
+      "originalHash": "6330553a991e386d28db7c5f2965eb816ef5995288e1448eeff2dc42a63e5d2c",
+      "patch": "migration/patches/packages/cli/assets/packs/codebase-wiki/.belveth/entrance-snippet.md.patch",
+      "patchHash": "a690f00ae4078706417929814ef8a6fe6f76b6cfbbe79463081f91517d2ecfa9",
+      "change": "K14",
+      "derivedFrom": "migration/records/static-contracts/entrance-snippet-20260924/before-cli-README.md.txt",
+      "previousChange": "K12",
+      "changeHistory": [
+        "K12"
+      ]
+    },
+    {
+      "target": "packages/cli/src/wiki-lint.ts",
+      "targetHash": "b2eac46f6f0c1a69e109bc562d2123b8e30d6d0f5b818c4667e18e99d1e7c06c",
+      "original": "migration/records/legacy-cli-integration/before-lint.ts.txt",
+      "originalHash": "1b0287fb98df8bda6ed3d9dfe292ab8ff76443d307b1078b4a4a1a9e99ec222f",
+      "patch": "migration/patches/packages/cli/src/wiki-lint.ts.patch",
+      "patchHash": "83e72a07cac11e1858d71edbb7d7221434e7404b9a9eb7ffe735ef8383b28e4f",
+      "change": "K14"
     }
   ],
   "historicalFiles": [
@@ -4859,6 +5062,42 @@
       "changeHistory": [
         "L03"
       ]
+    },
+    {
+      "target": "packages/cli/assets/skills/codebase-wiki/SKILL.md",
+      "targetHash": "f73ba4066a6e240dff3f8bd62e3b9bd31984025e60639bc505711db65a147c07",
+      "original": "migration/upstream/open-knowledge/packages/server/assets/skills/packs/codebase-wiki/SKILL.md.txt",
+      "originalHash": "f68b7f77c8998190265758ff15fea85e6d81731961af469c9ddd8a1552f75f95",
+      "patch": "migration/patches/packages/cli/assets/skills/codebase-wiki/SKILL.md.patch",
+      "patchHash": "e551b727946fac015ed3883706e58acbc42e4a15501586ff311062541d4db56d",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/SKILL.md"
+    },
+    {
+      "target": "packages/cli/assets/skills/codebase-wiki/references/generate-and-refresh.md",
+      "targetHash": "a1eb8b67e87ea18896665f58a657aa3fbb88319880b1aedc8ebae73167bb26b8",
+      "original": "migration/upstream/open-knowledge/packages/server/assets/skills/packs/codebase-wiki/references/generate-and-refresh.md.txt",
+      "originalHash": "a5b1dc120905b5bfc796e7fd6a47ce606a1a254da3eaa4d4536e28cd8752a54c",
+      "patch": "migration/patches/packages/cli/assets/skills/codebase-wiki/references/generate-and-refresh.md.patch",
+      "patchHash": "9a68631f54ab4c36aaa8a50a922c45ccb2b8c2b06e2b491845dab3777ae68709",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/codebase-wiki/references/generate-and-refresh.md"
+    },
+    {
+      "target": "packages/cli/assets/skills/okf/SKILL.md",
+      "targetHash": "d72a1f0c18c866d6e616f470521f01aab583653d5600b1fb00978f703406f98d",
+      "original": "migration/upstream/open-knowledge/packages/server/assets/skills/packs/okf/SKILL.md.txt",
+      "originalHash": "f61ed100b8b72b1c28374f1ac3de064c3353ebf8bf6fb8e75eeed35a5a16bc59",
+      "patch": "migration/patches/packages/cli/assets/skills/okf/SKILL.md.patch",
+      "patchHash": "0eafc271e6ccf3316ba0c3772c70670365d05259fd168b49ce45ccefb3654d34",
+      "change": "K05",
+      "sourceRepository": "inkeep/open-knowledge",
+      "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
+      "sourcePath": "packages/server/assets/skills/packs/okf/SKILL.md"
     }
   ],
   "references": [
@@ -5757,6 +5996,22 @@
     {
       "path": "migration/records/open-knowledge/cli-tests-20260923/docs.log",
       "hash": "381af9dd220278a2c57e37c2f892a9514722504cddc77e01ee367a1e90cd507d"
+    },
+    {
+      "path": "migration/records/static-contracts/before/codebase-wiki-SKILL.md.txt",
+      "hash": "f73ba4066a6e240dff3f8bd62e3b9bd31984025e60639bc505711db65a147c07"
+    },
+    {
+      "path": "migration/records/static-contracts/before/generate-and-refresh.md.txt",
+      "hash": "a1eb8b67e87ea18896665f58a657aa3fbb88319880b1aedc8ebae73167bb26b8"
+    },
+    {
+      "path": "migration/records/static-contracts/before/okf-SKILL.md.txt",
+      "hash": "d72a1f0c18c866d6e616f470521f01aab583653d5600b1fb00978f703406f98d"
+    },
+    {
+      "path": "migration/records/static-contracts/entrance-snippet-20260924/before-cli-README.md.txt",
+      "hash": "6330553a991e386d28db7c5f2965eb816ef5995288e1448eeff2dc42a63e5d2c"
     }
   ]
 }

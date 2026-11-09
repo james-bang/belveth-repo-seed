@@ -12,7 +12,7 @@ Adoption cannot establish a reusable capability when a fixture deletes missing-m
 
 ## Decision
 
-The public foundation owns general documentation methods and Markdown checks. Guide adds its content contract; i18n adds translation, confirmation, recovery and pairing merges. The host entry declares selected capabilities, actual facts, commands and protected material. The [module inventory](../../../../packages/legacy/modules.json) keeps delivery ownership and required dependencies in one place.
+The [CLI resource source tree](../../../../packages/cli/assets/) owns reusable rules and templates; hosts declare adopted scope, facts, checks and retained history. The [unified CLI decision](../architecture/2026-11-09-unified-knowledge-cli.md) owns fixed delivery and finite check selection. [Resource verification and exit preflight](../../../../packages/cli/test/maintenance/README.md) own completeness and safe withdrawal; [adoption acceptance](../../../../packages/cli/tests/adoption/README.md) owns real host exercises. The former module inventory remains migration evidence only, outside runtime and delivery.
 
 Stable rules, skills, tools and their companion documents are copied unchanged. The host edits its entry points and explicit scope configuration, and writes new documents from templates. The Guide README describes its materials; the host README owns the project guide catalog. Supplied bilingual reference files are retained, without imposing translation obligations on a single-language host.
 
@@ -34,4 +34,4 @@ The [adoption decision](2026-09-15-cross-language-adoption.md) is partially supe
 
 ## Verification
 
-The [adoption workflow](../../../../packages/legacy/tests/adoption/acceptance.ts) includes the first-batch stable comparisons in six isolated hosts, runs the documented business task, preserves existing commands and history, and checks expected diagnostics for negative cases. Scope tests exercise all surviving pair artifacts and every consumer; the Notes lifecycle test supplies archive protection evidence. Mechanical checks cannot establish prose fidelity or prerequisite completeness; the [implementation record](../../../../migration/records/minimal-capabilities/acceptance.md) separately records semantic review, actual commands and remaining limits.
+The [adoption workflow](../../../../packages/cli/tests/adoption/acceptance.ts) includes the first-batch stable comparisons in six isolated hosts, runs the documented business task, preserves existing commands and history, and checks expected diagnostics for negative cases. Scope tests exercise all surviving pair artifacts and every consumer; the Notes lifecycle test supplies archive protection evidence. Mechanical checks cannot establish prose fidelity or prerequisite completeness; the [implementation record](../../../../migration/records/minimal-capabilities/acceptance.md) separately records semantic review, actual commands and remaining limits.

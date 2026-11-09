@@ -3,7 +3,6 @@
     "README.md",
     "README.zh.md",
     "AGENTS.md",
-    "docs/**/*.md",
     ".agents/skills/**/*.md",
     ".agents/notes/**/*.md",
     "migration/*.md",
@@ -11,14 +10,16 @@
     "migration/records/**/*.md",
     "migration/scripts/**/*.md",
     "packages/cli/README*.md",
-    "packages/legacy/README*.md",
-    "packages/legacy/AGENTS.md",
-    "packages/legacy/docs/**/*.md",
-    "packages/legacy/scripts/**/*.md",
-    "packages/legacy/.agents/**/*.md",
-    "packages/legacy/tests/**/*.md"
+    "packages/cli/AGENTS.md",
+    "packages/cli/assets/docs/**/*.md",
+    "packages/cli/assets/.agents/**/*.md",
+    "packages/cli/src/**/*.md",
+    "packages/cli/test/maintenance/**/*.md",
+    "packages/cli/tests/**/*.md"
   ],
   "ignore": [
-    ".agents/notes/archived/**"
+    ".agents/notes/archived/**",
+    "packages/cli/assets/.agents/notes/archived/**",
+    "migration/records/legacy-package/20260923-dsh-provenance-closure.md"
   ]
 }

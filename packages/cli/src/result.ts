@@ -16,5 +16,17 @@ export interface Result {
   fileCount?: number;
   ran?: string[];
   dryRun?: boolean;
-  entries?: { path: string; action: 'create' | 'preserve' | 'created'; kind: 'file' | 'skill' }[];
+  files?: string[];
+  output?: string[];
+  entries?: { path: string; action: 'create' | 'preserve' | 'created'; kind: 'file' }[];
+}
+
+/** Preserve domain diagnostics and actual coverage without printing from checks. */
+export function checkResult(source: string, files: string[], errors: string[] = [], output: string[] = [], code = errors.length ? 1 : 0): Result {
+  return {
+    status: code === 2 ? 'failed' : code === 1 ? 'findings' : 'passed',
+    failures: code === 2 ? errors.map(message => ({ message })) : [],
+    diagnostics: code === 1 ? errors.map(message => ({ file: '.', line: 1, column: 1, source, code: 'invalid', severity: 'error', message })) : [],
+    files, fileCount: files.length, ran: [source], output,
+  };
 }

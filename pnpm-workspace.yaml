@@ -1,6 +1,5 @@
 packages:
   - 'packages/cli'
-  - 'packages/legacy'
 # Only the native transformer used by tsx/Vitest needs its install script.
 allowBuilds:
   esbuild: true

@@ -10,7 +10,7 @@ description: "查找 seed 自身的迁移设计、适配记录、原始来源和
 
 查找 seed 自身的迁移设计、适配记录、原始来源和对应版本的验收证据。
 
-DSH/legacy 来源引入已完成。[清单](files.json)以 `historicalFiles` 保留结束时条目，目标哈希描述历史引入，不再约束当前代码。快照、补丁及已登记证据保持原样；legacy 日常开发由 Git 历史、决定记录和测试维护。CLI/OpenKnowledge 条目仍在 `files` 中持续追溯。见[收束记录](records/legacy-package/20260923-dsh-provenance-closure.md)。
+DSH/legacy 来源引入已完成。[清单](files.json)以 `historicalFiles` 保留结束时条目，目标哈希描述历史引入，不再约束当前代码。快照、补丁及已登记证据保持原样；legacy 日常开发由 Git 历史、决定记录和测试维护。当前 CLI/OpenKnowledge 源文件条目仍在 `files` 中持续追溯；退出交付的 Skill 文件保留历史追溯。见[收束记录](records/legacy-package/20260923-dsh-provenance-closure.md)。
 
 ## 目录
 
@@ -56,11 +56,17 @@ DSH/legacy 来源引入已完成。[清单](files.json)以 `historicalFiles` 保
 
 [CLI 测试修订](designs/completed/2026_09_23-04-CLI测试承接与独立安装验收修订设计.md)的[案例表](records/open-knowledge/cli-tests-20260923/upstream-cases.md)与[执行证据](records/open-knowledge/cli-tests-20260923/acceptance.md)记录上游行为承接、CLI 失败及独立安装验证。
 
+[静态契约设计](designs/completed/2026_09_23-05-公共契约与Pack静态规则规范设计.md)、[来源映射](records/static-contracts/source-mapping.md)与[实施证据](records/static-contracts/acceptance.md)记录公共 OKF 规则、Pack 契约和任务路由、独立静态交付及实际 Agent 阅读与维护。
+
+[Pack 入口修订](records/static-contracts/entrance-snippet-20260924/acceptance.md)将根 AGENTS.md 入口文字归入各 Pack 的 `entrance-snippet.md`，并验证手动路径调整与安装交付。
+
+[Legacy 向 CLI 整合设计](designs/completed/2026_11_09-01-Legacy向CLI整合与退役方案.md)已实施并通过本地验收。[PDCA 实施记录](records/legacy-cli-integration/acceptance.md)记录统一 CLI、当前分支删旧、历史保护和旧版支持边界。完整 Wiki 正文与维护索引继续由[固定 MVP 设计](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)单独验收。
+
 <a id="layout"></a>
 
 ## 目录导航
 
-接入 seed 时使用[接入清单](../README.zh.md#adopt-modules)和[模块清单](../packages/legacy/modules.json)。维护迁移证据时按下表确定归属，并遵循[放置规则](AGENTS.md)。
+接入时使用 [CLI 说明](../packages/cli/README.zh.md#adopt-modules)，资源树维护实际交付。维护迁移证据时按下表确定归属，并遵循[放置规则](AGENTS.md)。
 
 | 位置 | 内容 |
 |---|---|
@@ -78,7 +84,7 @@ DSH/legacy 来源引入已完成。[清单](files.json)以 `historicalFiles` 保
 
 ## 材料归属
 
-创建或移动迁移材料前阅读[迁移规则](AGENTS.md)。完整迁移设计位于 migration/designs；目标项目采用的文档遵循 docs 规则。[Scripts](../packages/legacy/scripts/README.zh.md)维护工具使用与测试说明，[Agent Notes](../packages/legacy/.agents/notes/README.zh.md)维护当前决定理由。来源快照提供证据，不是活动指令。
+创建或移动迁移材料前阅读[迁移规则](AGENTS.md)。完整迁移设计位于 migration/designs；目标项目采用的文档遵循 docs 规则。[Scripts](../packages/cli/src/README.zh.md)维护工具使用与测试说明，[Agent Notes](../packages/cli/assets/.agents/notes/README.zh.md)维护当前决定理由。来源快照提供证据，不是活动指令。
 
 ## 开发备注
 

@@ -1,7 +1,7 @@
 {
   "name": "@belveth/cli",
   "version": "0.1.0",
-  "description": "Standalone codebase wiki scaffolding and OKF lint",
+  "description": "Project knowledge scaffolding, documentation checks, Notes and bilingual maintenance",
   "type": "module",
   "license": "GPL-3.0-or-later",
   "engines": {
@@ -19,15 +19,21 @@
     "README.md",
     "README.zh.md",
     "build.mjs",
-    "tsconfig.json"
+    "tsconfig.json",
+    "licenses",
+    "AGENTS.md"
   ],
   "scripts": {
     "build": "node build.mjs",
     "lint": "tsc --noEmit",
-    "test": "pnpm run build && node --import tsx --test --test-reporter=tap test/*.test.ts",
+    "test": "pnpm run build && node --import tsx --test --test-reporter=tap test/*.test.ts && pnpm run test:domains",
     "prepack": "pnpm run build",
     "test:acceptance:package": "node test/package-acceptance.mjs",
-    "test:all": "node test/acceptance.mjs"
+    "test:all": "node test/acceptance.mjs",
+    "test:domains": "vitest run",
+    "test:acceptance:adoption": "tsx tests/adoption/acceptance.ts",
+    "test:acceptance:notes": "tsx tests/adoption/notes-acceptance.ts && LEGACY_NOTES_LANGUAGE=en tsx tests/adoption/notes-acceptance.ts",
+    "test:acceptance:integration": "tsx tests/package-acceptance.ts"
   },
   "dependencies": {
     "ajv": "^8.18.0",
@@ -46,7 +52,11 @@
     "zod": "^4.3.6",
     "commander": "^14.0.0",
     "ignore": "^5.3.2",
-    "jsonc-parser": "^3.3.1"
+    "jsonc-parser": "^3.3.1",
+    "js-yaml": "^4.2.0",
+    "mdast-util-from-markdown": "^2.0.3",
+    "mdast-util-gfm": "^3.1.0",
+    "micromark-extension-gfm": "^3.0.0"
   },
   "devDependencies": {
     "typescript": "^6.0.3",
@@ -56,6 +66,8 @@
     "@types/mdast": "^4.0.4",
     "@types/picomatch": "^4.0.2",
     "@types/unist": "^3.0.3",
-    "vfile-message": "^4.0.3"
+    "vfile-message": "^4.0.3",
+    "vitest": "^4.1.8",
+    "@types/js-yaml": "^4.0.9"
   }
 }

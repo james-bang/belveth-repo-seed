@@ -1,0 +1,5 @@
+--- migration/records/open-knowledge/pack-tree-20260923/before/wiki/modules/.belveth/frontmatter.yml.txt
++++ packages/cli/assets/packs/codebase-wiki/modules/.belveth/frontmatter.yml
+@@ -2 +2 @@
+-description: "One page per package or module: purpose, responsibilities, public API / entry points, key files (linked per the source-reference convention), dependencies, and the flows it participates in. Uses the `module-page` template. At `depth: tour` these fold into the architecture pages; at `standard`+ each package gets its own page. Cross-link concepts and flows."
++description: Package and module responsibilities, interfaces and dependencies.

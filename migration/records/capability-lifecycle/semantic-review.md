@@ -2,18 +2,18 @@
 
 - 日期：2026-09-20。
 - 范围：[第三批设计](../../designs/completed/2026_09_20-01-第三批能力退出替换与整体验收设计.md)中的内容退出、具体 Guide 替换、i18n 退出与重新采用、Notes 停止新增及旧记录保留，以及相关活动决定的替代关系。
-- 方法：对照原要求阅读当前稳定规则、[内容退出样例](../../../packages/legacy/tests/adoption/content-lifecycle.ts)、[i18n 生命周期样例](../../../packages/legacy/tests/adoption/i18n-lifecycle.ts)、[Notes 生命周期样例](../../../packages/legacy/tests/adoption/notes-lifecycle.ts)、[真实 Python 源码](../../../packages/legacy/tests/adoption/fixtures/python-host/report.py)和[业务测试](../../../packages/legacy/tests/adoption/fixtures/python-host/test_report.py)。本记录给出语义判断；源码中存在断言不等于命令已执行，正式运行结果与受检身份由本专题验收记录维护。
+- 方法：对照原要求阅读当前稳定规则、[内容退出样例](../../../packages/cli/tests/adoption/content-lifecycle.ts)、[i18n 生命周期样例](../../../packages/cli/tests/adoption/i18n-lifecycle.ts)、[Notes 生命周期样例](../../../packages/cli/tests/adoption/notes-lifecycle.ts)、[真实 Python 源码](../../../packages/cli/tests/adoption/fixtures/python-host/report.py)和[业务测试](../../../packages/cli/tests/adoption/fixtures/python-host/test_report.py)。本记录给出语义判断；源码中存在断言不等于命令已执行，正式运行结果与受检身份由本专题验收记录维护。
 
 ## 原要求、当前实现与语义判断
 
 | 原要求 | 当前实现 | 语义判断 | 未覆盖边界 |
 |---|---|---|---|
-| 停止采用普通内容方法时保留宿主产物，并交接维护 | [接入规则](../../../packages/legacy/scripts/module-checks/README.zh.md#exit)区分稳定交付与宿主产物；样例按稳定文件清单逐项移除，宿主 content-policy 承接读者、事实来源、验证及维护，实际内容入链转向新归属 | 可撤销方法采用而保留文档。目录仍含宿主产物，路径属于某模块不构成递归删除授权。其余稳定能力继续原样保留，内容退出也不解除仍在活动范围中的双语义务 | 任意宿主改写过的稳定材料需人工盘点，样例不能自动判断其归属或删除资格 |
+| 停止采用普通内容方法时保留宿主产物，并交接维护 | [接入规则](../../../packages/cli/test/maintenance/README.zh.md#exit)区分稳定交付与宿主产物；样例按稳定文件清单逐项移除，宿主 content-policy 承接读者、事实来源、验证及维护，实际内容入链转向新归属 | 可撤销方法采用而保留文档。目录仍含宿主产物，路径属于某模块不构成递归删除授权。其余稳定能力继续原样保留，内容退出也不解除仍在活动范围中的双语义务 | 任意宿主改写过的稳定材料需人工盘点，样例不能自动判断其归属或删除资格 |
 | Guide 的具体替换保留依赖方使用的保证 | 宿主方法要求 Python 3、根目录、字面 stdin、stdout/stderr、退出码、恢复、无文件副作用及变更后的维护；保留 Guide 的真实任务、拒绝和重试由样例调用 | 对这个整数报表任务，新方法具有明确 owner、完整起点、可观察结果和失败恢复责任，文档继续受公共检查。更换 SCHEMA 入链只完成导航，内容与操作义务共同成立才构成替换 | 不认证任意第三方 Guide 方法，也不将字符串断言当通用自然语言判定器；具体反例的拒绝理由见下表 |
 | 事实位置、决定归属或检查命令可替换 | 绑定样例保留原工程事实，新增真实事实入口及决定归属，业务命令绑定到真实测试，并注入 bool 回归验证新命令的失败行为 | 可以证明宿主绑定变更；已有事实、决定和兼容契约仍保留。命令别名及 wrapper 本身不证明内容方法或第三方 checker 兼容 | 不从这个绑定样例推广到任意实现替换 |
-| i18n 局部退出保留文档，处理仍活动配对的链接与合并 | [i18n 规则](../../../packages/legacy/docs/i18n/README.zh.md#leave-and-rejoin)由 include/ignore 缩范围，保留 sidecar 最后确认语义；样例先让 locale 入链失去等价性，再让两侧共同指向英文权威目标，并保留 query/fragment；Git 属性分别选择 pairing 与宿主策略 | 链接判断仍以活动范围为准，没有因 sibling 存在而豁免；范围外文档继续受公共链接检查。Git 属性拥有独立匹配语义，不能仅改 manifest 就声称撤销 driver | 两侧共同列出独立语言资源是规则允许的另一种人工处理，本样例选择共同权威目标；不证明所有自定义 Git 属性和共享 worktree 配置组合 |
-| i18n 完全退出及重新采用保留原配置与恢复数据 | [合并规则](../../../packages/legacy/scripts/i18n/merge-setup.zh.md#section-6)明确原值、作用域、已注册与未注册差异、无关 hooks/driver 保留和中断恢复；样例覆盖三种注册状态、完整退出后的普通文本冲突与其他 driver 实际合并、单侧变化先拒绝、brief 取回基线、同步后确认和普通 clone | 配对记录退出后只说明最后确认；恢复材料不能通过批量重写 hash 跳过差异审查。Git 历史和 snapshot refs 属于恢复数据，clone 恢复必须依赖实际可达提交内容 | 普通 clone 不继承本地 refs 和 driver 注册；没有覆盖其他操作系统、共享 worktree 配置的实际演练或任意包依赖冲突 |
-| Notes 停止新增后旧义务继续，外部 owner 不授权删除 | [Notes 规则](../../../packages/legacy/.agents/notes/README.zh.md#stop-creating-notes)、implemented 指令和[归档方法](../../../packages/legacy/.agents/skills/dsh-archive-agent-notes/SKILL.md)同步声明条件；样例把新决定转到工程记录，给部分替代的旧 Note 建立有效双向引用并维护三件套 | 新 owner 承担新决定，旧 Note 继续保留兼容保证、原有理由与具名验证缺口。停止新增不是归档标准，也不扩大 Notes 内部完整合并删除规则到外部记录格式 | 预检不自动阅读新 owner 或证明其语义充分；外部只写结论的替代方案必须由人工拒绝 |
+| i18n 局部退出保留文档，处理仍活动配对的链接与合并 | [i18n 规则](../../../packages/cli/assets/docs/i18n/README.zh.md#leave-and-rejoin)由 include/ignore 缩范围，保留 sidecar 最后确认语义；样例先让 locale 入链失去等价性，再让两侧共同指向英文权威目标，并保留 query/fragment；Git 属性分别选择 pairing 与宿主策略 | 链接判断仍以活动范围为准，没有因 sibling 存在而豁免；范围外文档继续受公共链接检查。Git 属性拥有独立匹配语义，不能仅改 manifest 就声称撤销 driver | 两侧共同列出独立语言资源是规则允许的另一种人工处理，本样例选择共同权威目标；不证明所有自定义 Git 属性和共享 worktree 配置组合 |
+| i18n 完全退出及重新采用保留原配置与恢复数据 | [合并规则](../../../packages/cli/src/i18n/merge-setup.zh.md#section-6)明确原值、作用域、已注册与未注册差异、无关 hooks/driver 保留和中断恢复；样例覆盖三种注册状态、完整退出后的普通文本冲突与其他 driver 实际合并、单侧变化先拒绝、brief 取回基线、同步后确认和普通 clone | 配对记录退出后只说明最后确认；恢复材料不能通过批量重写 hash 跳过差异审查。Git 历史和 snapshot refs 属于恢复数据，clone 恢复必须依赖实际可达提交内容 | 普通 clone 不继承本地 refs 和 driver 注册；没有覆盖其他操作系统、共享 worktree 配置的实际演练或任意包依赖冲突 |
+| Notes 停止新增后旧义务继续，外部 owner 不授权删除 | [Notes 规则](../../../packages/cli/assets/.agents/notes/README.zh.md#stop-creating-notes)、implemented 指令和[归档方法](../../../packages/cli/assets/.agents/skills/dsh-archive-agent-notes/SKILL.md)同步声明条件；样例把新决定转到工程记录，给部分替代的旧 Note 建立有效双向引用并维护三件套 | 新 owner 承担新决定，旧 Note 继续保留兼容保证、原有理由与具名验证缺口。停止新增不是归档标准，也不扩大 Notes 内部完整合并删除规则到外部记录格式 | 预检不自动阅读新 owner 或证明其语义充分；外部只写结论的替代方案必须由人工拒绝 |
 | 历史存在时仍执行保护，无记录时不制造永久义务 | Notes 样例独立枚举实际活动残片与两套范围，区分 checker 空实现和删除聚合项；仅历史分支从创建兼容记录之前的可信采用提交开始，为低未来价值的本地演练走正常归档流程；空记录分支分别保留或退出 i18n | 活动兼容记录和 rejected 防误记录不能为构造历史样例而批量归档。冻结历史有字节、路径、三件套、追加清单、可信基线和入站链接义务；空清单与参考 README 本身没有永续采用义务 | 保护源码仍在不等于聚合实际调用；每项诊断、无写入、恢复及干净安装结果须由正式运行记录证明 |
 
 ## 具体替换与内容反例

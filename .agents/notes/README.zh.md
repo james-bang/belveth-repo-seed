@@ -39,7 +39,7 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
 
 ## 分类
 
-每份 Agent Note 属于 [`agent-note-tree.ts`](../../node_modules/@belveth/legacy/scripts/notes/agent-note-tree.ts) 中封闭集合里的一个路径编码类别；分类门禁拒绝其他文件夹。新增类别需要同时更新规范集合与本节。
+每份 Agent Note 属于 [`agent-note-tree.ts`](../../node_modules/@belveth/cli/src/notes/agent-note-tree.ts) 中封闭集合里的一个路径编码类别；分类门禁拒绝其他文件夹。新增类别需要同时更新规范集合与本节。
 
 | 类别 | 覆盖范围 |
 |---|---|
@@ -58,7 +58,7 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
 
 归档路径编码为 `archived/{class}/yyyy-mm-dd-topic-title.md`；其中有意省略 `implemented`，因为只有 implemented Note 可以进入归档。移动英文文件或完整双语三件套，保留 `Status: implemented`，并在该状态行下插入 `Archived: YYYY-MM-DD`。双语 Notes 的两份正文使用相同日期，再机械重记 sidecar。修复或删除活动入站链接。归档时只允许这些内容变更；需要显式切换语言时，先在活动状态完成。
 
-封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../node_modules/@belveth/legacy/scripts/notes/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、英文单文件或完整三件套、归档元数据、适用的伴随记录 hash，以及仅追加的冻结内容 manifest（元数据清单）。冻结历史保留证据，同时避免活跃规则的事实、翻译和链接维护成本。继续执行普通检查或允许事实刷新会重建这种负担，并模糊历史真实性；删除所有已完成记录则会抹掉有用证据。调查历史时显式搜索归档，不将其当作活跃决策清单。
+封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../node_modules/@belveth/cli/src/notes/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、英文单文件或完整三件套、归档元数据、适用的伴随记录 hash，以及仅追加的冻结内容 manifest（元数据清单）。冻结历史保留证据，同时避免活跃规则的事实、翻译和链接维护成本。继续执行普通检查或允许事实刷新会重建这种负担，并模糊历史真实性；删除所有已完成记录则会抹掉有用证据。调查历史时显式搜索归档，不将其当作活跃决策清单。
 
 <a id="when-to-write-one"></a>
 
@@ -88,7 +88,7 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
 
 ## 文件格式
 
-每份活跃 Agent Note 遵循统一的文件内格式，由 `bv-legacy verify-agent-note-format`（[`verify-agent-note-format`](../../node_modules/@belveth/legacy/scripts/notes/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
+每份活跃 Agent Note 遵循统一的文件内格式，由 `bv lint`（[`verify-agent-note-format`](../../node_modules/@belveth/cli/src/notes/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
 
 ### 头部块
 
@@ -135,7 +135,7 @@ Status: <status>
 ## Consequences
 ```
 
-`## Decision` 以现在时态描述已交付的现实，整个文件按 [implemented/AGENTS.md](implemented/AGENTS.md) 的要求与之保持同步。`## Consequences` 记录权衡的代价**与**收益。提案阶段的标题在此属于规格用语，门禁会拒绝它们：`## Proposal`、`## Plan`、`## Migration plan` 和 `## Acceptance criteria` 不得出现在 implemented Agent Note 中（原因见 [slop 检查清单](../../docs/AGENTS.md)）。`## Testing`、`## Deferred` 或 `## Related` 章节在陈述现在时态的事实时是允许的。
+`## Decision` 以现在时态描述已交付的现实，整个文件按 [implemented/AGENTS.md](implemented/AGENTS.md) 的要求与之保持同步。`## Consequences` 记录权衡的代价**与**收益。提案阶段的标题在此属于规格用语，门禁会拒绝它们：`## Proposal`、`## Plan`、`## Migration plan` 和 `## Acceptance criteria` 不得出现在 implemented Agent Note 中（原因见 [slop 检查清单](../../packages/cli/assets/docs/AGENTS.zh.md)）。`## Testing`、`## Deferred` 或 `## Related` 章节在陈述现在时态的事实时是允许的。
 
 #### `rejected/`
 

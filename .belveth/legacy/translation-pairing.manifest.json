@@ -6,9 +6,9 @@
     "[Ss][Aa][Ff][Ee][Tt][Yy].md",
     ".agents/notes/**/*.md",
     "docs/**/*.md",
-    "packages/legacy/docs/**/*.md",
-    "packages/legacy/.agents/notes/**/*.md",
-    "packages/legacy/scripts/i18n/merge-setup.md"
+    "packages/cli/assets/docs/**/*.md",
+    "packages/cli/assets/.agents/notes/**/*.md",
+    "packages/cli/src/i18n/merge-setup.md"
   ],
   "ignore": [
     ".agents/notes/archived/**",
@@ -21,8 +21,7 @@
     "**/.pytest_cache/**",
     "**/.artifacts/**",
     "**/vendor/**",
-    "packages/legacy/materials/**",
-    "packages/legacy/.agents/notes/archived/**",
+    "packages/cli/assets/.agents/notes/archived/**",
     "docs/**"
   ],
   "excluded": [
@@ -35,10 +34,10 @@
     "migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md",
     ".agents/notes/AGENTS.md",
     ".agents/notes/implemented/AGENTS.md",
-    "packages/legacy/docs/i18n/style-samples.md",
-    "packages/legacy/docs/i18n/terminology.md",
-    "packages/legacy/docs/i18n/translation-prompt.md",
-    "packages/legacy/.agents/notes/AGENTS.md",
-    "packages/legacy/.agents/notes/implemented/AGENTS.md"
+    "packages/cli/assets/docs/i18n/style-samples.md",
+    "packages/cli/assets/docs/i18n/terminology.md",
+    "packages/cli/assets/docs/i18n/translation-prompt.md",
+    "packages/cli/assets/.agents/notes/AGENTS.md",
+    "packages/cli/assets/.agents/notes/implemented/AGENTS.md"
   ]
 }

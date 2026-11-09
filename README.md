@@ -1,5 +1,5 @@
 ---
-description: "Develop BelVeth CLI and independently installable legacy documentation tools."
+description: "Develop the unified BelVeth CLI for project knowledge and documentation maintenance."
 ---
 
 # belveth-repo-seed
@@ -8,55 +8,49 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Build and maintain project knowledge and documentation practices with independently installable tools. This workspace maintains [BelVeth CLI](packages/cli/README.md), [legacy](packages/legacy/README.md) and reusable rules for AI Agent collaboration. Each package owns its installation contract and license.
+[BelVeth CLI](packages/cli/README.md) provides Wiki scaffolding, documentation checks, Notes and bilingual maintenance through `bv`. Host content, configuration and Git history remain host-owned. Other-language projects can install the package without adopting this workspace.
 
 ## Table of Contents
 
-- [Choose tools](#adopt-modules)
+- [Adopt the CLI](#adopt-modules)
 - [Develop this repository](#start)
 - [Maintain documents](#maintain-documents)
 - [Checks and scope](#checks-and-scope)
 - [Source and limits](#source-and-limits)
-- [Dev Note](#dev-note)
 
 <a id="adopt-modules"></a>
 
-## Choose tools
+## Adopt the CLI
 
-| Need | Package | Adoption |
-|---|---|---|
-| Initialize a codebase Wiki and check OKF knowledge | [BelVeth CLI](packages/cli/README.md) | Install the package and use `bv seed` and `bv lint` |
-| Check Markdown, bilingual pairs and Agent Notes; adopt documentation rules and templates | [legacy](packages/legacy/README.md) | Install `bv-legacy` and manually copy and merge selected materials |
-
-Adopting projects may use other programming languages; using a package does not require adopting this entire workspace. The CLI runs independently of legacy. Both packages currently use locally built tarballs for installation. Follow the package entries for installation and usage, and [legacy manual adoption](packages/legacy/README.md#adopt-modules) for module selection, configuration and Git workflows. Installing legacy does not automatically configure host rules or Git.
+Build a local tarball and follow the [package instructions](packages/cli/README.md#adopt-modules). New projects use the fixed composition; existing projects select built-in checks and manually merge rules. Reference, Guide, Testing and Postmortem remain optional resources. Installing tools does not configure Git or merge root instructions.
 
 <a id="start"></a>
 
 ## Develop this repository
 
-The complete workspace requires Node.js 24 and pnpm `11.7.0`. Install locked dependencies and build legacy before using repository documentation commands:
+Use Node.js 24 and pnpm 11.7.0:
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm run build:legacy
+pnpm run build:cli
 pnpm run test:docs
 ```
 
-Read [AGENTS.md](AGENTS.md) for adopted rules and task routing. Only esbuild's native-transformer build script is enabled during dependency installation.
+[AGENTS.md](AGENTS.md) owns repository rules. Only esbuild's native-transformer build script is enabled during dependency installation.
 
 <a id="maintain-documents"></a>
 
 ## Maintain documents
 
-Edit reusable legacy rules under `packages/legacy`; its `materials/` and `dist/` are build outputs. Root `docs/` points to built material for this repository's own adoption, so maintain those rules and their bilingual history in the package sources. Root Skills and Notes rules are manually synchronized material copies. Maintain the root README, CLI documentation and actual repository Notes at their own locations; frozen archives remain at the root. Follow [i18n](packages/legacy/docs/i18n/README.md) for the declared bilingual scope and confirm only reviewed pairs:
+Edit rules in `packages/cli/assets`, tools in `packages/cli/src`. Root instructions link directly to package resources. The `docs/` symlink supplies the standard host paths needed by bilingual tools; checks and confirmation use the canonical package sources. Root Skills and Notes rules are adopted copies; manually review and synchronize them after source changes. Actual Notes and frozen archives remain at the root. Follow [i18n](packages/cli/assets/docs/i18n/README.md) and confirm only reviewed pairs:
 
 ```sh
-pnpm run verify-translation-pairing --write README.md
-pnpm run verify-translation-pairing README.md
+pnpm exec bv i18n confirm README.md
+pnpm exec bv i18n check README.md
 pnpm run test:docs
 ```
 
-Commit reviewed language files with their sidecar so fresh clones can recover confirmed Git objects. Pairing verifies structure and recorded hashes; human or Agent review establishes faithful meaning. Frozen records and raw historical evidence are not rewrite targets.
+Commit language files with their sidecar so ordinary clones can recover confirmed Git objects. Hash checks do not prove translation fidelity. Frozen records and raw historical evidence remain unchanged.
 
 <a id="checks-and-scope"></a>
 
@@ -64,26 +58,24 @@ Commit reviewed language files with their sidecar so fresh clones can recover co
 
 | Command | Responsibility |
 |---|---|
-| `pnpm run build:cli` | Build the CLI executable |
-| `pnpm run build:legacy` | Build legacy executables and manual adoption materials |
-| `pnpm run test:docs` | Documentation, bilingual state, Notes, provenance and package capability declarations |
-| `pnpm run lint` | Type checks for repository maintenance and both packages |
-| `pnpm run test:tools` | Legacy tool tests and CLI build/tests |
-| `pnpm run test:acceptance` | Isolated repository maintenance and failure cases |
-| `pnpm run test:acceptance:notes` | Installed legacy Notes lifecycle and frozen-history checks |
-| `pnpm run test:acceptance:adoption` | Independent package installation, manual adoption and lifecycle exercises |
-| `pnpm run test:acceptance:package` | Install and exercise the legacy tarball outside the workspace |
-| `pnpm run test:all` | Complete local workspace validation |
+| `pnpm run build:cli` | Build the executable |
+| `pnpm run test:docs` | One aggregate lint, translation prompt, active provenance and delivered resources |
+| `pnpm run lint` | Repository and package type checks |
+| `pnpm run test:tools` | Wiki, shared documentation, Notes and i18n regression tests |
+| `pnpm run test:acceptance` | Independent repository and ordinary clone recovery |
+| `pnpm run test:acceptance:notes` | English-only and bilingual Notes lifecycles |
+| `pnpm run test:acceptance:adoption` | Independent host adoption, business tasks and safe withdrawal |
+| `pnpm run test:acceptance:package` | Installed aggregate, host boundaries and specialized operations |
+| `pnpm run test:acceptance:cli` | Installed Wiki contracts, schemas, paths and file protection |
+| `pnpm run test:all` | All required local checks |
 
-[Markdown scope](.belveth/legacy/markdown-scope.manifest.json) and [bilingual scope](.belveth/legacy/translation-pairing.manifest.json) belong to this repository. Package validation does not prove arbitrary host compatibility, remote CI or untested platforms. Business checks remain host-owned.
+[Configuration](.belveth/config.yml) selects `docs`, `notes` and `i18n` here. [Markdown scope](.belveth/legacy/markdown-scope.manifest.json) and [pairing scope](.belveth/legacy/translation-pairing.manifest.json) retain their existing paths. CI supplies a trusted pre-change `DSH_ARCHIVE_BASE_REF`; `bv lint --base <commit>` overrides it. [Exit preflight](packages/cli/test/maintenance/README.md#exit) protects retained content and history when checks are withdrawn. Business validation belongs to the host.
 
 <a id="source-and-limits"></a>
 
 ## Source and limits
 
-[Migration materials](migration/README.md) retain designs, upstream snapshots, exact patches and versioned evidence for both packages. [Legacy packaging design](migration/designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md) defines its delivery boundaries. Historical results apply to their recorded versions. Legacy retains MIT attribution; the CLI carries GPL-3.0-or-later independently. This workspace does not publish packages automatically.
-
-<a id="dev-note"></a>
+[Migration materials](migration/README.md) retain provenance and versioned evidence. [Legacy integration](migration/records/legacy-cli-integration/acceptance.md) records the migration and old-version support boundary. The CLI retains OpenKnowledge GPL-3.0-or-later and DSH MIT notices. No publication, remote CI run or untested platform support is implied. Full Wiki content and its maintenance index remain separate MVP work.
 
 ## Dev Note
 

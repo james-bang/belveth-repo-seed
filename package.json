@@ -8,35 +8,24 @@
   },
   "packageManager": "pnpm@11.7.0",
   "scripts": {
-    "verify-md-links": "bv-legacy verify-md-links",
-    "verify-md-wrap": "bv-legacy verify-md-wrap",
-    "verify-doc-budgets": "bv-legacy verify-doc-budgets",
-    "verify-skill-invocation-metadata": "bv-legacy verify-skill-invocation-metadata",
-    "verify-translation-pairing": "bv-legacy verify-translation-pairing",
-    "gen-translation-brief": "bv-legacy gen-translation-brief",
-    "verify-migration": "tsx migration/scripts/verify-migration.ts",
-    "test:docs": "pnpm run verify-md-links && pnpm run verify-md-wrap && pnpm run verify-doc-budgets && pnpm run verify-skill-invocation-metadata && pnpm run verify-translation-pairing && pnpm run verify-migration && pnpm run verify-capabilities && pnpm run verify-agent-note-classification && pnpm run verify-agent-note-format && pnpm run verify-archived-agent-notes && pnpm run verify-translation-prompt",
-    "lint": "tsc --noEmit && pnpm --filter @belveth/legacy lint && pnpm --filter @belveth/cli lint",
-    "test:tools": "pnpm --filter @belveth/legacy test && pnpm --filter @belveth/cli test",
-    "test:acceptance": "tsx migration/scripts/acceptance.ts",
-    "verify-agent-note-classification": "bv-legacy verify-agent-note-classification",
-    "verify-agent-note-format": "bv-legacy verify-agent-note-format",
-    "verify-archived-agent-notes": "bv-legacy verify-archived-agent-notes",
-    "test:acceptance:notes": "pnpm --filter @belveth/legacy test:acceptance:notes",
-    "resolve-translation-pairing-conflicts": "bv-legacy merge-translation-pairing --resolve",
-    "verify-translation-prompt": "bv-legacy verify-translation-prompt",
-    "test:acceptance:adoption": "pnpm --filter @belveth/legacy test:acceptance",
-    "test:all": "pnpm run build:legacy && pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption && pnpm run test:acceptance:package && pnpm run test:acceptance:cli",
-    "verify-capabilities": "tsx packages/legacy/scripts/module-checks/verify-capabilities.ts",
     "build:cli": "pnpm --filter @belveth/cli build",
-    "build:legacy": "pnpm --filter @belveth/legacy build",
-    "test:acceptance:package": "pnpm --filter @belveth/legacy test:acceptance:package",
-    "test:acceptance:cli": "pnpm --filter @belveth/cli test:acceptance:package"
+    "test:docs": "bv lint && bv i18n check-prompt && pnpm run verify-migration && pnpm run verify-resources",
+    "lint": "tsc --noEmit && pnpm --filter @belveth/cli lint",
+    "test:tools": "pnpm --filter @belveth/cli test",
+    "verify-migration": "tsx migration/scripts/verify-migration.ts",
+    "verify-resources": "tsx packages/cli/test/maintenance/verify-resources.ts",
+    "check:exit": "tsx packages/cli/test/maintenance/verify-capabilities.ts",
+    "test:acceptance": "tsx migration/scripts/acceptance.ts",
+    "test:acceptance:notes": "pnpm --filter @belveth/cli test:acceptance:notes",
+    "test:acceptance:adoption": "pnpm --filter @belveth/cli test:acceptance:adoption",
+    "test:acceptance:package": "pnpm --filter @belveth/cli test:acceptance:integration",
+    "test:acceptance:cli": "pnpm --filter @belveth/cli test:acceptance:package",
+    "test:all": "pnpm run build:cli && pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption && pnpm run test:acceptance:package && pnpm run test:acceptance:cli"
   },
   "devDependencies": {
     "@types/node": "^22.20.0",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
-    "@belveth/legacy": "workspace:*"
+    "@belveth/cli": "workspace:*"
   }
 }

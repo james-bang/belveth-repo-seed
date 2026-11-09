@@ -1,0 +1,24 @@
+---
+title: Wiki 运行记录
+description: 保留已完成知识生成与刷新运行的记录。
+---
+
+记录已完成的知识生成与刷新，最新条目在前；维护约定见[运行日志契约](.belveth/SCHEMA.md#run-log)。
+
+## 2026-09-24: refresh
+
+- Profile: internal/standard
+- source_commit: 91b350400aeb72cc230b26978b586c4dc9138756 (was 851c0dc2a1e3e7fd3562ff12c6352c0ca3556dcd)
+- Coverage: 在既有 `src/`、`package.json`、`README.md` 与 `test/` 范围内，以提交差异更新 `src/checkout.js` 和 `test/checkout.test.js` 引入的整单运费、校验顺序、总额公式与测试边界；源码结构未变，沿用已有页面范围和中文正文。商品目录模块经核对无需修改。没有纳入未提交源码；完成前 HEAD 与调查提交一致，授权源码没有工作区、暂存或未跟踪差异。
+- Pages: [概览](OVERVIEW.md)、[系统边界](architecture/system.md)、[订单计算](modules/checkout.md)、[计算流程](flows/calculate-total.md)、[订单总额](concepts/order-total.md)、[商品维护指南](guides/update-catalog.md)。
+- 验证：`node --test --test-isolation=none test/*.test.js` 执行现有 3 个命名测试，全部通过、0 失败、0 跳过；完成标记写入前 `bv lint --project /tmp/repo-seed-run-b2befb6c10` 通过，共检查 8 个文档。7 个知识页面和日志均可从 OVERVIEW 到达；页面复核检查了 92 个本地链接目标、16 个来源目标及脚注与来源 ID 对应。
+- 限制：Mermaid 图仅做源码与文本一致性检查，PATH 中没有 `mmdc`，未渲染；本地链接检查验证目标文件存在，未执行浏览器锚点导航。没有执行新增商品或改价操作，没有修改源码或提交。非整数运费及空订单传入正运费的行为来自源码核对，现有测试没有对应断言。
+
+## 2026-09-24: generate
+
+- Profile: internal/standard
+- source_commit: 851c0dc2a1e3e7fd3562ff12c6352c0ca3556dcd
+- Coverage: `src/catalog.js`、`src/checkout.js`、`package.json`、`README.md` 与 `test/checkout.test.js` 的事实；覆盖架构、两个模块、算价流程、订单总额概念及商品维护指南。没有纳入未提交源码，完成前 HEAD 与调查基线相同，源码范围没有工作区差异。
+- Pages: [概览](OVERVIEW.md)、[系统边界](architecture/system.md)、[商品目录](modules/catalog.md)、[订单计算](modules/checkout.md)、[计算流程](flows/calculate-total.md)、[订单总额](concepts/order-total.md)、[商品维护指南](guides/update-catalog.md)。
+- 验证：`npm test` 通过，现有测试文件失败数为 0；完成标记写入前 `bv lint --project /tmp/repo-seed-run-b2befb6c10` 通过，共检查 8 个文档；7 个知识页面和日志均可从 OVERVIEW 到达，本地链接目标及脚注来源已核对。
+- 限制：三张 Mermaid 图仅做源码与文本一致性检查，PATH 中未找到 `mmdc`，没有渲染验证；本地链接检查验证目标文件存在，没有执行浏览器锚点导航。指南中的新增商品与改价操作未执行；本轮没有修改源码或提交。

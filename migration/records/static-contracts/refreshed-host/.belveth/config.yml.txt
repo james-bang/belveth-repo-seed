@@ -1,0 +1,3 @@
+content:
+  dir: docs/knowledge
+pack: codebase-wiki

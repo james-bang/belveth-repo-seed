@@ -1,0 +1,39 @@
+---
+type: module
+title: 商品目录模块
+tags: [wiki, module]
+sources:
+  - id: catalog
+    resource: ../../../src/catalog.js
+---
+
+## 概述与职责
+
+[catalog.js](../../../src/catalog.js) 保存固定商品目录，通过 `product` 按标识查询商品。模块只提供商品记录，订单行数量与总额由[订单计算模块](checkout.md)处理。[^catalog]
+
+## 公共接口
+
+`product(id)` 从内部 `products` 这个 `Map` 查询记录。当前目录包含：
+
+| 标识 | `name` | `priceCents` |
+| --- | --- | ---: |
+| `notebook` | `Notebook` | 500 |
+| `pen` | `Pen` | 200 |
+
+成功时直接返回目录中的对象；不存在时抛出 `Error`，消息为 `Unknown product: ${id}`。函数没有复制商品对象。以上行为直接来自 `product` 与 `products`。[^catalog]
+
+## 关键文件与依赖
+
+唯一实现文件是 [catalog.js](../../../src/catalog.js)，关键符号为未导出的 `products` 和导出的 `product`。该文件没有模块导入，使用 JavaScript 内置 `Map` 与 `Error`。[^catalog]
+
+## 参与流程
+
+[计算订单总额](../flows/calculate-total.md)在数量通过校验后调用 `product`，取得 `priceCents`；未知标识会终止本次计算。金额含义见[订单总额与金额单位](../concepts/order-total.md)。
+
+## 相关页面
+
+- [系统边界与依赖](../architecture/system.md)。
+- [新增或调整商品](../guides/update-catalog.md)。
+- [知识概览](../OVERVIEW.md)。
+
+[^catalog]: [catalog.js](../../../src/catalog.js)，`products` 与 `product`。

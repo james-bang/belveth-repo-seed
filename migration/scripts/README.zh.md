@@ -36,7 +36,7 @@ pnpm run test:acceptance
 
 [适配记录](../../migration/changes.md)维护原要求、理由、能力影响与验证方式；[验收报告](../records/batch-one/acceptance.md)记录特定日期的一次运行。重新运行不会自动更新已提交的报告。使用旧证据判断新改动前，先比较记录中的清单哈希。
 
-已完成的 DSH/legacy 证据原样保留，不再刷新其补丁与目标哈希。活动 CLI/OpenKnowledge 适配继续按既有追溯规则更新，再运行来源校验。修改验收行为时，除[脚本总览](../../packages/legacy/scripts/README.zh.md#validation)中的类型检查和工具测试外，还需重新运行隔离流程。本地通过不证明远端 CI 或其他平台的行为。
+已完成的 DSH/legacy 证据原样保留，不再刷新其补丁与目标哈希。活动 CLI/OpenKnowledge 适配继续按既有追溯规则更新，再运行来源校验。修改验收行为时，除[脚本总览](../../packages/cli/src/README.zh.md#validation)中的类型检查和工具测试外，还需重新运行隔离流程。本地通过不证明远端 CI 或其他平台的行为。
 
 ## 开发备注
 

@@ -1,39 +1,42 @@
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stringify } from 'yaml';
 import { loadConfig, present, projectPath } from './config.ts';
 import { readPack } from './pack.ts';
+import { readMaterials } from './resources.ts';
 import { message, type Result } from './result.ts';
 
-export function seed(root: string, options: { pack?: string; dryRun?: boolean; skillsDir?: string }): Result {
+export function seed(root: string, options: { pack?: string; dryRun?: boolean }): Result {
   const result: Result = { status: 'passed', dryRun: options.dryRun ?? false, entries: [], failures: [] };
   let active: string | undefined;
   try {
     const { config } = loadConfig(root, options.pack);
     const resources = new Map<string, string | Buffer>();
-    resources.set('.belveth/config.yml', stringify({ content: config.content, pack: config.pack }));
-    const packRoot = fileURLToPath(new URL(`../assets/packs/${config.pack}/`, import.meta.url));
-    for (const [path, body] of readPack(packRoot)) resources.set(join(config.content.dir, path), body);
-    const skills = new Map<string, string>();
-    for (const name of ['codebase-wiki', 'okf']) {
-      const source = fileURLToPath(new URL(`../assets/skills/${name}/`, import.meta.url));
-      // Read every resource during planning so dry-run detects incomplete installations.
-      for (const file of readdirSync(source, { recursive: true, withFileTypes: true })) {
-        if (file.isFile()) readFileSync(join(file.parentPath, file.name));
+    resources.set('.belveth/config.yml', stringify({ checks: config.checks, ...(config.content ? { content: config.content } : {}), ...(config.pack ? { pack: config.pack } : {}) }));
+    if (config.checks.includes('wiki')) {
+      resources.set('.belveth/SCHEMA.md', readFileSync(new URL('../assets/common/SCHEMA.md', import.meta.url)));
+      const packRoot = fileURLToPath(new URL(`../assets/packs/${config.pack}/`, import.meta.url));
+      for (const [path, body] of readPack(packRoot)) resources.set(join(config.content!.dir, path), body);
+    }
+    if (config.checks.some(check => check !== 'wiki')) {
+      for (const [path, body] of readMaterials()) {
+        if (path.startsWith('.agents/notes/') && !config.checks.includes('notes')) continue;
+        if ((path.startsWith('docs/i18n/') || path.endsWith('translation-pairing.manifest.json')) && !config.checks.includes('i18n')) continue;
+        if (/^docs\/(reference|guide|testing|postmortem)\//.test(path)) continue;
+        resources.set(path, body);
       }
-      readFileSync(join(source, 'SKILL.md'));
-      skills.set(join(options.skillsDir ?? '.agents/skills', name), source);
+      if (config.content) {
+        const path = '.belveth/legacy/markdown-scope.manifest.json';
+        const manifest = JSON.parse(resources.get(path)!.toString());
+        manifest.include.push(`${config.content.dir}/**/*.md`);
+        resources.set(path, JSON.stringify(manifest, null, 2) + '\n');
+      }
     }
     for (const path of resources.keys()) {
       const stat = present(projectPath(root, path));
       if (stat && !stat.isFile()) throw new Error(`Expected file: ${path}`);
       result.entries!.push({ path, kind: 'file', action: stat ? 'preserve' : 'create' });
-    }
-    for (const path of skills.keys()) {
-      const stat = present(projectPath(root, path));
-      if (stat && !stat.isDirectory()) throw new Error(`Expected Skill directory: ${path}`);
-      result.entries!.push({ path, kind: 'skill', action: stat ? 'preserve' : 'create' });
     }
     if (options.dryRun) return result;
     for (const entry of result.entries!) {
@@ -41,25 +44,11 @@ export function seed(root: string, options: { pack?: string; dryRun?: boolean; s
       if (entry.action === 'preserve') continue;
       const path = projectPath(root, entry.path);
       mkdirSync(dirname(path), { recursive: true });
-      if (entry.kind === 'file') {
-        try { writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }
-        catch (error) {
-          if ((error as NodeJS.ErrnoException).code !== 'EEXIST' || !present(projectPath(root, entry.path))?.isFile()) throw error;
-          entry.action = 'preserve';
-          continue;
-        }
-      } else {
-        const temp = mkdtempSync(join(dirname(path), '.bv-skill-'));
-        try {
-          cpSync(skills.get(entry.path)!, temp, { recursive: true });
-          const existing = present(projectPath(root, entry.path));
-          if (existing) {
-            if (!existing.isDirectory()) throw new Error(`Expected Skill directory: ${entry.path}`);
-            entry.action = 'preserve';
-            continue;
-          }
-          renameSync(temp, path);
-        } finally { rmSync(temp, { recursive: true, force: true }); }
+      try { writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }
+      catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'EEXIST' || !present(projectPath(root, entry.path))?.isFile()) throw error;
+        entry.action = 'preserve';
+        continue;
       }
       entry.action = 'created';
     }

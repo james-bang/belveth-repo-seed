@@ -1,0 +1,21 @@
+$ node test/package-acceptance.mjs
+{
+  "status": "passed",
+  "node": "v24.15.0",
+  "platform": "linux",
+  "at": "2026-09-24T06:47:26.281Z",
+  "checks": [
+    "real tarball and dependencies installed without workspace links; all asset paths and bytes match",
+    "wiki: exact common and Pack paths/bytes, no Skills or root instructions, dry-run unchanged, 84 local resource links/anchors resolve, hidden rules excluded from lint",
+    "wiki: README routes to installed entrance; manually rebased lookup and maintenance links resolve; reseed preserves merged host instructions",
+    "knowledge: exact common and Pack paths/bytes, no Skills or root instructions, dry-run unchanged, 84 local resource links/anchors resolve, hidden rules excluded from lint",
+    "knowledge: README routes to installed entrance; manually rebased lookup and maintenance links resolve; reseed preserves merged host instructions",
+    "docs/knowledge: exact common and Pack paths/bytes, no Skills or root instructions, dry-run unchanged, 84 local resource links/anchors resolve, hidden rules excluded from lint",
+    "docs/knowledge: README routes to installed entrance; manually rebased lookup and maintenance links resolve; reseed preserves merged host instructions",
+    "repeat seed and dry-run preserve edited knowledge, contracts, entrance snippet, workflows, templates, old Skills and root AGENTS; --skills-dir is rejected",
+    "lint positive, negative and configuration failure exit 0/1/2",
+    "literal, normalized and absolute project-root content.dir values fail without writes"
+  ],
+  "failures": [],
+  "tarballSha256": "0c8615cdbce81d38a3656dfed96bd2847661b09179bd156219552becb46269f7"
+}
