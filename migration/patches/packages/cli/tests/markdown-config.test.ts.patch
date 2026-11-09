@@ -1,5 +1,5 @@
 --- migration/upstream/open-knowledge/packages/server/src/lint/markdownlint-discovery.test.ts.txt
-+++ packages/cli/test/markdown-config.test.ts
++++ packages/cli/tests/markdown-config.test.ts
 @@ -1,5 +1,5 @@
 +// Adapted from inkeep/open-knowledge@d167c025, packages/server/src/lint/markdownlint-discovery.test.ts (GPL-3.0-or-later).
  import {

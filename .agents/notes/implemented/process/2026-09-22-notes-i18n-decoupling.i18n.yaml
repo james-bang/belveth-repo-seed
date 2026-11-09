@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.md
-2026-09-22-notes-i18n-decoupling.md: 0eab895dd5cf3c8d41304ed50a308ac06433923a
-2026-09-22-notes-i18n-decoupling.zh.md: 0bad69ca3f8e6b1a26158097174c2fb16bd06ae7
+2026-09-22-notes-i18n-decoupling.md: 791cc163d03ecbd96e91b002e144132774d7d8e2
+2026-09-22-notes-i18n-decoupling.zh.md: 5a6f14c00e9162324d2c69fbeccfa55c93f28dab

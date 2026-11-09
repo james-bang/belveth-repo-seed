@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   bv i18n confirm .agents/notes/implemented/process/2026-11-09-test-and-maintenance-layout.md
+2026-11-09-test-and-maintenance-layout.md: 08a5f4bc3a39a2e5e7682f98bb836dd6228e4dc0
+2026-11-09-test-and-maintenance-layout.zh.md: 9954c882d5a303eeb11efd42985ca3edfeb6522b

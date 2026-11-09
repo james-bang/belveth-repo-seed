@@ -1,5 +1,5 @@
 --- /dev/null
-+++ packages/cli/test/cli.test.ts
++++ packages/cli/tests/cli.test.ts
 @@ -0,0 +1,445 @@
 +import { permissionSkip } from './permissions.ts';
 +import { build } from 'esbuild';

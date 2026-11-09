@@ -109,54 +109,57 @@
     },
     {
       "target": "packages/cli/README.i18n.yaml",
-      "targetHash": "648af9d011811799ef834f01fd591c908c9a9121eaa7107f486383d211e6007c",
+      "targetHash": "344c4bf64977fe3ecb8aa9cf6af09383f02546868132d81dc423946943a25c14",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/README.i18n.yaml.patch",
-      "patchHash": "00ed46f617263012270cc37b2af06adcc518f4d42da7176d7f760a682a04c877",
-      "change": "K14",
+      "patchHash": "66c8f98930ab6f0338d18437167435b7b33e82183dd1032f8c1a1a1c271b6d35",
+      "change": "K15",
       "changeHistory": [
         "K05",
         "K07",
         "K10",
         "K11",
-        "K12"
+        "K12",
+        "K14"
       ],
-      "previousChange": "K12"
+      "previousChange": "K14"
     },
     {
       "target": "packages/cli/README.md",
-      "targetHash": "e0f445d391b9a98fa5ef5ea20eac59b711400f358151c25d91db8609c30cda63",
+      "targetHash": "8b40ab8a89d820bc7ff4002d97ff281492d5935c2c8447e81d69d2660c19307f",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/README.md.patch",
-      "patchHash": "0fc3fbfd32d36bf8287a28c98e3a171aa27eaa68c9c9d32cd1fb2cffd772038e",
-      "change": "K14",
+      "patchHash": "84be3dc38433f93e32629eda9aec8e9e69252e113cb6453e4618bfedf8406ab0",
+      "change": "K15",
       "changeHistory": [
         "K05",
         "K07",
         "K10",
         "K11",
-        "K12"
+        "K12",
+        "K14"
       ],
-      "previousChange": "K12"
+      "previousChange": "K14"
     },
     {
       "target": "packages/cli/README.zh.md",
-      "targetHash": "217e502bfc878c9343dfe113837f26c8b28ea6b90219f1a787a7a92b5558c15b",
+      "targetHash": "2f14128a3fc0e7179daa1471a15006f22cda649509e871dc4122cf95d6894cdb",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/README.zh.md.patch",
-      "patchHash": "8532416ae112e2413127334150803bfd0f923432b5de3264b1476caa41a56038",
-      "change": "K14",
+      "patchHash": "4f29f5179ef6a7ef9d7b7de6cb53e1918904f11625bf215c31898a0a0244a8f6",
+      "change": "K15",
       "changeHistory": [
         "K05",
         "K07",
         "K10",
         "K11",
-        "K12"
+        "K12",
+        "K14"
       ],
-      "previousChange": "K12"
+      "previousChange": "K14"
     },
     {
       "target": "packages/cli/build.mjs",
@@ -169,17 +172,18 @@
     },
     {
       "target": "packages/cli/package.json",
-      "targetHash": "758f2b85b1825e007d307de3978382624ce8c7c73156deb0679c2daa4384b469",
+      "targetHash": "e7f0c6dd53b2b16129819b2bfabd13f6ed0e90c664d2cd64f7292d7d2989949a",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/package.json.patch",
-      "patchHash": "5879f2825691dc5b06451252c95c9eabf0bdfbc54bc8ab99dc1638cac7941e58",
-      "change": "K14",
+      "patchHash": "02739893245282a37861357fc40bc5e198c4839c254069b6301ad9ae38940bd6",
+      "change": "K15",
       "changeHistory": [
         "K05",
-        "K10"
+        "K10",
+        "K14"
       ],
-      "previousChange": "K10"
+      "previousChange": "K14"
     },
     {
       "target": "packages/cli/src/cli.ts",
@@ -508,32 +512,35 @@
       "sourcePath": "packages/core/src/markdown/lint/types.ts"
     },
     {
-      "target": "packages/cli/test/cli.test.ts",
+      "target": "packages/cli/tests/cli.test.ts",
       "targetHash": "8e99d3ed0c0d80342bea9aeae78befa04e54a5ac068e3aae9cd431e5396ab08a",
       "original": null,
       "originalHash": null,
-      "patch": "migration/patches/packages/cli/test/cli.test.ts.patch",
-      "patchHash": "b1e5a37a177fe3c2754a14234709f3ba47656591b7fa3079d9c3999ae85c7f87",
-      "change": "K14",
+      "patch": "migration/patches/packages/cli/tests/cli.test.ts.patch",
+      "patchHash": "b463656ac6095138eb835b1c9eabe135afdc2c1d257829a538131924440e7906",
+      "change": "K15",
       "changeHistory": [
         "K05",
         "K07",
         "K10",
-        "K11"
+        "K11",
+        "K14"
       ],
-      "previousChange": "K11"
+      "previousChange": "K14",
+      "previousTarget": "packages/cli/test/cli.test.ts"
     },
     {
       "target": "packages/cli/tsconfig.json",
-      "targetHash": "4794fa94e884a957e210d35044686d621c206703bef468cb94b4f9fea488dc2f",
+      "targetHash": "1e0ca6b39fb9ab66e656c1dbe276f6d0b9422d601e6f8f914f61341155920454",
       "original": null,
       "originalHash": null,
       "patch": "migration/patches/packages/cli/tsconfig.json.patch",
-      "patchHash": "74ea0bcfbf17bbc7380ffc1ea6a972248dd7f919a553933d16c94d7b5c7cf319",
-      "change": "K14",
-      "previousChange": "K05",
+      "patchHash": "634e759a5b007b06bc4a757518c1e9a536d559e0a1f2e044ade46c59d094698e",
+      "change": "K15",
+      "previousChange": "K14",
       "changeHistory": [
-        "K05"
+        "K05",
+        "K14"
       ]
     },
     {
@@ -721,62 +728,81 @@
       "sourcePath": "packages/server/src/seed/starter.ts"
     },
     {
-      "target": "packages/cli/test/acceptance.mjs",
+      "target": "packages/cli/tests/acceptance.mjs",
       "original": null,
       "originalHash": null,
-      "patch": "migration/patches/packages/cli/test/acceptance.mjs.patch",
-      "change": "K14",
-      "targetHash": "2a8ca5b95d862da9da116ee64df299da0c1f6e4ed3640fb667b6c32019489dfc",
-      "patchHash": "c736a0abc4de05296135f439d1355037b3d177f7d43fcc4234a4d8b0e9ac8ab3",
-      "previousChange": "K10",
+      "patch": "migration/patches/packages/cli/tests/acceptance.mjs.patch",
+      "change": "K15",
+      "targetHash": "f274890806147c037615b34eddf5b1c795b2d48fe206a7d288e832fb39bae2d3",
+      "patchHash": "2c2087be6656f0bcad258ecd583c8eabb2edbbb9015868dbbcc3fd315b8080db",
+      "previousChange": "K14",
       "changeHistory": [
-        "K10"
-      ]
+        "K10",
+        "K14"
+      ],
+      "previousTarget": "packages/cli/test/acceptance.mjs"
     },
     {
-      "target": "packages/cli/test/markdown-config.test.ts",
+      "target": "packages/cli/tests/markdown-config.test.ts",
       "original": "migration/upstream/open-knowledge/packages/server/src/lint/markdownlint-discovery.test.ts.txt",
       "originalHash": "8990c1dee1cf1a1fd7c5b1d62097e6ac96538b6979477cd92ab3e53639ef99b9",
-      "patch": "migration/patches/packages/cli/test/markdown-config.test.ts.patch",
-      "change": "K10",
+      "patch": "migration/patches/packages/cli/tests/markdown-config.test.ts.patch",
+      "change": "K15",
       "sourceRepository": "inkeep/open-knowledge",
       "sourceCommit": "d167c0252601810781c408417c65b215ccee846f",
       "sourcePath": "packages/server/src/lint/markdownlint-discovery.test.ts",
       "targetHash": "b06b321a0307338ea258cf09714be2cbdef0979f6b5a9f96c1548209bdb29176",
-      "patchHash": "0940721830008a84c65580a197fe5ad053b953289336dc67340b8c554a0aed10"
+      "patchHash": "51c7554cf1a3309d0045268049430fb6930f7ad51177a2037d829ca9f9097647",
+      "changeHistory": [
+        "K10"
+      ],
+      "previousChange": "K10",
+      "previousTarget": "packages/cli/test/markdown-config.test.ts"
     },
     {
-      "target": "packages/cli/test/permissions.ts",
+      "target": "packages/cli/tests/permissions.ts",
       "original": null,
       "originalHash": null,
-      "patch": "migration/patches/packages/cli/test/permissions.ts.patch",
-      "change": "K10",
+      "patch": "migration/patches/packages/cli/tests/permissions.ts.patch",
+      "change": "K15",
       "targetHash": "e6c425af557c0c8fc73730d4cb08ce7034fd67d3be4308bb035d2bf277fcf645",
-      "patchHash": "686c0bf10f992ed76b6b06a65e2055314ba83f2108da871816aca442009ab5ab"
+      "patchHash": "e532e01e195ece60474411753cbd0aed19c571ebfa231b468e1c4c826bf40c4b",
+      "changeHistory": [
+        "K10"
+      ],
+      "previousChange": "K10",
+      "previousTarget": "packages/cli/test/permissions.ts"
     },
     {
-      "target": "packages/cli/test/package-acceptance.mjs",
+      "target": "packages/cli/tests/wiki-package-acceptance.mjs",
       "original": null,
       "originalHash": null,
-      "patch": "migration/patches/packages/cli/test/package-acceptance.mjs.patch",
-      "change": "K14",
+      "patch": "migration/patches/packages/cli/tests/wiki-package-acceptance.mjs.patch",
+      "change": "K15",
       "targetHash": "8eb8e2ea906f069f9670aca919b8a7570bcdb4a6873c079dbeca0c1b8d9dd762",
-      "patchHash": "9174972816821eb04964789333fe864ada97b10893f21dfb463929093fb6fd86",
+      "patchHash": "9e7a8b49d81269cf8b2c3d9034524728f7464f42a7c1df2cc7b36d7a7b3f68e7",
       "changeHistory": [
         "K10",
         "K11",
-        "K12"
+        "K12",
+        "K14"
       ],
-      "previousChange": "K12"
+      "previousChange": "K14",
+      "previousTarget": "packages/cli/test/package-acceptance.mjs"
     },
     {
-      "target": "packages/cli/test/rules.test.ts",
+      "target": "packages/cli/tests/rules.test.ts",
       "original": null,
       "originalHash": null,
-      "patch": "migration/patches/packages/cli/test/rules.test.ts.patch",
-      "change": "K10",
+      "patch": "migration/patches/packages/cli/tests/rules.test.ts.patch",
+      "change": "K15",
       "targetHash": "bc4e9124e3bfc6d1faed98313e48fc008c1d7052ec1482b63134ab4600484b40",
-      "patchHash": "22acb4195da5a972bdd3ad2235d9f522468da3eaf5139804fbcfe806e11a81c5"
+      "patchHash": "4056b8ceea3b268dfe08c49d9dc3b2b9f552857aae363d9fbf5656e349e6e154",
+      "changeHistory": [
+        "K10"
+      ],
+      "previousChange": "K10",
+      "previousTarget": "packages/cli/test/rules.test.ts"
     },
     {
       "target": "packages/cli/assets/common/SCHEMA.md",
@@ -5939,7 +5965,7 @@
     },
     {
       "path": "migration/records/open-knowledge/cli-tests-20260923/upstream-cases.md",
-      "hash": "c0dc0fdb46097f5d7095018820ada9ab4c7a3d769924c79990a70b7ba9ecea95"
+      "hash": "d1a83b6df7ea5619bbe550e6e212a05794c567d30e6a20dca98afb09ae02785a"
     },
     {
       "path": "migration/records/open-knowledge/cli-tests-20260923/acceptance.json",

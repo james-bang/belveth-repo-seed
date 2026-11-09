@@ -14,7 +14,7 @@
     "packages/cli/assets/docs/**/*.md",
     "packages/cli/assets/.agents/**/*.md",
     "packages/cli/src/**/*.md",
-    "packages/cli/test/maintenance/**/*.md",
+    "scripts/maintenance/**/*.md",
     "packages/cli/tests/**/*.md"
   ],
   "ignore": [

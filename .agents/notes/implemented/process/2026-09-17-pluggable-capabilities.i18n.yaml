@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/implemented/process/2026-09-17-pluggable-capabilities.md
-2026-09-17-pluggable-capabilities.md: 1567d20ae6f39c233ae7e844296621d8acc0d058
-2026-09-17-pluggable-capabilities.zh.md: 829a376fac8c9a2f89f173bddcb496c3f2bab4c8
+2026-09-17-pluggable-capabilities.md: f45aefbaf5cd37d162c640fcdf621411dea10f90
+2026-09-17-pluggable-capabilities.zh.md: 5fefbf46d4eae8b3c5fa230a4cdc992e9a14e732

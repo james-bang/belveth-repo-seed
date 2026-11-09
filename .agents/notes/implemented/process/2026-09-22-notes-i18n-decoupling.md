@@ -26,7 +26,7 @@ Archives accept an English file or a complete bilingual triplet, using the exist
 
 ## Verification
 
-The [core tests](../../../../packages/cli/src/notes/archived-agent-notes.spec.ts), [exit tests](../../../../packages/cli/test/maintenance/capability-exit.spec.ts) and [independent host workflows](../../../../packages/cli/tests/adoption/acceptance.ts) cover English-only Notes, bilingual completeness, exit and readoption, mixed archives and trusted-baseline protection. The [implementation record](../../../../migration/records/notes-i18n-decoupling/acceptance.md) owns executed results and coverage limits; test source alone does not establish a passing run.
+The [core tests](../../../../packages/cli/src/notes/archived-agent-notes.spec.ts), [exit tests](../../../../packages/cli/tests/maintenance/capability-exit.spec.ts) and [independent host workflows](../../../../packages/cli/tests/adoption/acceptance.ts) cover English-only Notes, bilingual completeness, exit and readoption, mixed archives and trusted-baseline protection. The [implementation record](../../../../migration/records/notes-i18n-decoupling/acceptance.md) owns executed results and coverage limits; test source alone does not establish a passing run.
 
 ## Consequences
 

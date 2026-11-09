@@ -25,7 +25,7 @@ English | [中文](README.zh.md)
 
 ## Validation
 
-Run `pnpm run lint` and `pnpm run test:tools` from the repository root. [Installed acceptance](../tests/package-acceptance.ts) checks host boundaries; [adoption](../tests/adoption/README.md) covers business tasks and history. Repository-only [resource and exit checks](../test/maintenance/README.md) are not host runtime APIs.
+Run `pnpm run lint` and `pnpm run test:tools` from the repository root. [Installed acceptance](../tests/host-package-acceptance.ts) checks host boundaries; [adoption](../tests/adoption/README.md) covers business tasks and history. Repository-only [resource and exit checks](../../../scripts/maintenance/README.md) are not host runtime APIs.
 
 ## Dev Note
 

@@ -14,7 +14,7 @@ Optional content and development methods cannot be independently adopted while t
 
 ## Decision
 
-Ordinary content modules, base-docs and development methods depend only on the public foundation. Notes retains its required i18n dependency and frozen bilingual triplet contract. The [module inventory](../../../../migration/records/legacy-cli-integration/legacy-modules.json) declares ownership and required dependencies; [capability verification](../../../../packages/cli/test/maintenance/verify-capabilities.ts) checks its mechanical relations separately from source provenance and semantic review.
+Ordinary content modules, base-docs and development methods depend only on the public foundation. Notes retains its required i18n dependency and frozen bilingual triplet contract. The [module inventory](../../../../migration/records/legacy-cli-integration/legacy-modules.json) declares ownership and required dependencies; [capability verification](../../../../scripts/maintenance/verify-capabilities.ts) checks its mechanical relations separately from source provenance and semantic review.
 
 Stable module rules, skills, templates, tools and companion materials are copied unchanged. Host AGENTS binds actual architecture, contributor instructions, checks, decision ownership and selected maintenance rules. Root navigation and the two scope manifests belong to the host. Fact templates remain distinct from individually identified generated pages; existing facts and history are not overwritten.
 

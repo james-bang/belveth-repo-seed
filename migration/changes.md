@@ -154,7 +154,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 调整理由是让同一主题的说明与原始证据相邻，并将接入入口和历史材料分开。原始 JSON、日志、历史整理补丁与来源快照不改写；非冻结 Markdown 仅修复必要导航，活动 Notes 保留原决定并同步链接。根目录 files.json 与 modules.json 的工具读取路径不变，公开命令和迁移能力不变。
 
-[目录规则](AGENTS.md)约束新增材料的位置、主题命名及证据保存。链接和段落检查增加 records 范围，[隔离验收](scripts/acceptance.ts)注入该目录中的断链与硬换行，确认公开聚合命令拒绝两者。当前目标的精确补丁与清单同步更新，原来源身份和历史 changeHistory 保留；实际运行结果与未覆盖范围见[本次验收](records/material-organization/acceptance.md)。
+[目录规则](AGENTS.md)约束新增材料的位置、主题命名及证据保存。链接和段落检查增加 records 范围，[隔离验收](../packages/cli/tests/workspace-acceptance.ts)注入该目录中的断链与硬换行，确认公开聚合命令拒绝两者。当前目标的精确补丁与清单同步更新，原来源身份和历史 changeHistory 保留；实际运行结果与未覆盖范围见[本次验收](records/material-organization/acceptance.md)。
 
 ## P01 — 最小能力组合
 
@@ -279,7 +279,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 | 合并宿主配置、绑定事实与任务路由 | [宿主配置](../packages/cli/README.zh.md#adopt-modules)：新旧项目分别处理依赖、锁文件、工程配置、业务命令及真实事实，不用模板覆盖既有内容 |
 | 配置范围与检查 | [宿主检查](../packages/cli/README.zh.md#configure-checks)：按已选能力装配检查，不将 seed 专用检查交给宿主；专项范围语义引用原有规则 |
 | 初始化与验证 | [宿主验证](../packages/cli/README.zh.md#configure-checks)：实际执行文档操作、比较交付材料，分别报告文档与业务结果；双语及封存验证按所属规则执行 |
-| 退出与替换 | [能力工具](../packages/cli/test/maintenance/README.zh.md#exit)：显式保留集合、可信基线预检、内容归属、保护验证和局部恢复；替代方法须实际承担消费方保证 |
+| 退出与替换 | [能力工具](../scripts/maintenance/README.zh.md#exit)：显式保留集合、可信基线预检、内容归属、保护验证和局部恢复；替代方法须实际承担消费方保证 |
 | 验收覆盖范围 | [独立采用验收](../packages/cli/tests/adoption/README.zh.md#adoption)：实际宿主、负例、生命周期及未覆盖范围，脚本演练不冒充 Agent 行为证据 |
 
 双语发现测试将被删除的根文件移到范围外样例，保留断言数量；迁移外层验收从实际剩余入口复制材料。文档聚合、类型与工具检查及迁移外层验收验证新的归属和入口，不改能力工具的行为或重放历史业务结论。
@@ -309,7 +309,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 依据已确认的职责划分，将模块交付检查和宿主只读退出预检归入 `scripts/module-checks/`，将独立接入、生命周期演练及样例归入 `tests/adoption/`。公共 Markdown 解析与条件引用归入 `scripts/markdown/`，仓库文件发现归入 `scripts/repository/`，仅由 i18n 测试使用的清理工具归入 `scripts/i18n/`；撤销原 capabilities 与 shared 目录。公开命令、模块依赖、工具行为和历史保护契约保持不变。
 
-交付清单明确 foundation 与 i18n 的新文件归属，受管理范围、TypeScript 检查和来源发现纳入验收新位置；交付材料不得依赖 seed 专用检查或验收目录。导入、临时宿主复制、退出处理和错误注入同步调整，以独立宿主的真实流程验证交付完整性。文档说明分别归入[模块检查](../packages/cli/test/maintenance/README.zh.md)、[接入验收](../packages/cli/tests/adoption/README.zh.md)与各领域入口。原 shared 说明的解析、发现、条件引用、清理职责和调用方验证要求全部迁入相应说明。
+交付清单明确 foundation 与 i18n 的新文件归属，受管理范围、TypeScript 检查和来源发现纳入验收新位置；交付材料不得依赖 seed 专用检查或验收目录。导入、临时宿主复制、退出处理和错误注入同步调整，以独立宿主的真实流程验证交付完整性。文档说明分别归入[模块检查](../scripts/maintenance/README.zh.md)、[接入验收](../packages/cli/tests/adoption/README.zh.md)与各领域入口。原 shared 说明的解析、发现、条件引用、清理职责和调用方验证要求全部迁入相应说明。
 
 当前来源条目保留 original、历史变更和移动前目标，新目标及精确补丁按字节更新；被拆分的说明保留原历史来源，新的验收说明单独记录。历史 Markdown 只修复有效链接，来源快照、原始输出和冻结 Notes 不改写。本次已有 OpenKnowledge 改动保持原样。实际命令、结果与覆盖限制由[本轮实施记录](records/script-layout/acceptance.md)维护。
 
@@ -443,3 +443,9 @@ codebase-wiki 在 `.belveth/entrance-snippet.md` 维护合入宿主根 AGENTS.md
 Wiki 实现从 lint 聚合中分离到 `wiki-lint.ts`，规则行为保持；新聚合不把公共 Markdown 或 Notes 误当成 OKF 内容。静态资源只有 assets 一份可编辑源，运行时只适配真实 Markdown 链接。安装后链接、字节和历史行为验证接替旧包生成链与通用模块登记。配置路径、确认与归档格式、来源许可保留，旧包源码和产物取得方式见[实施记录](records/legacy-cli-integration/acceptance.md)。
 
 原有 OpenKnowledge 活动条目随代码及说明更新，拆出的 Wiki 实现登记整合前原文；DSH historicalFiles、历史补丁和固定上游快照保持不变。完整 Wiki 内容、维护索引和通用插件继续由各自提案拥有，工具整合不等于它们已经验收。
+
+## K15 — 测试入口与维护工具归位
+
+[测试与维护目录决定](../.agents/notes/implemented/process/2026-11-09-test-and-maintenance-layout.zh.md)将可执行测试与整仓恢复验收集中到 packages/cli/tests，仓库维护程序归入 scripts/maintenance。工作区和包使用相同的 workspace、wiki-package、host-package 验收名称，保留各自断言、输出位置及覆盖状态，不增加旧名转发。领域单元测试保持原位。
+
+活动 OpenKnowledge 条目保留来源身份，移动目标登记 previousTarget，补丁与目标哈希按当前路径更新。历史原文、historicalFiles 和历史补丁保持不变；历史 Markdown 仅修复指向当前目标的导航，已登记导航参考随之更新哈希。[实施记录](records/test-layout/acceptance.md)维护 PDCA、独立审查及实际验证边界。

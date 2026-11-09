@@ -6,7 +6,7 @@ import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rm
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 
-const seed = resolve(import.meta.dirname, '../..')
+const seed = resolve(import.meta.dirname, '../../..')
 const workspace = mkdtempSync(join(tmpdir(), 'belveth-seed-acceptance-'))
 let root = join(workspace, 'origin')
 const results: { name: string; command: string; expectedExit: number; actualExit: number | null; output: string }[] = []
@@ -45,7 +45,7 @@ let complete = false
 let baselineRevision = ''
 try {
   mkdirSync(root)
-  for (const name of ['.belveth', 'docs', '.agents', '.github', 'migration', 'packages']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
+  for (const name of ['.belveth', 'docs', '.agents', '.github', 'migration', 'packages', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
   for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', '.gitignore']) cpSync(join(seed, name), join(root, name))
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('build independent CLI', 'build:cli')
@@ -70,7 +70,8 @@ try {
   run('clone committed source without local snapshot refs', 'git', ['clone', '--no-local', root, join(workspace, 'clone')])
   root = join(workspace, 'clone')
   assert.ok(lstatSync(join(root, 'docs')).isSymbolicLink())
-  assert.ok(!existsSync(join(root, 'scripts')))
+  assert.ok(existsSync(join(root, 'scripts/maintenance/verify-capabilities.ts')))
+  assert.ok(!existsSync(join(root, 'packages/cli/test')))
   assert.equal(run('clone does not inherit private snapshot refs', 'git', ['for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots']).trim(), '')
   run('install cloned workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('build CLI in fresh clone', 'build:cli')

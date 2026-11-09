@@ -1,6 +1,6 @@
 --- /dev/null
 +++ packages/cli/package.json
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,74 @@
 +{
 +  "name": "@belveth/cli",
 +  "version": "0.1.0",
@@ -29,14 +29,15 @@
 +  "scripts": {
 +    "build": "node build.mjs",
 +    "lint": "tsc --noEmit",
-+    "test": "pnpm run build && node --import tsx --test --test-reporter=tap test/*.test.ts && pnpm run test:domains",
++    "test": "pnpm run build && node --import tsx --test --test-reporter=tap tests/*.test.ts && pnpm run test:domains",
 +    "prepack": "pnpm run build",
-+    "test:acceptance:package": "node test/package-acceptance.mjs",
-+    "test:all": "node test/acceptance.mjs",
++    "test:all": "node tests/acceptance.mjs",
 +    "test:domains": "vitest run",
 +    "test:acceptance:adoption": "tsx tests/adoption/acceptance.ts",
 +    "test:acceptance:notes": "tsx tests/adoption/notes-acceptance.ts && LEGACY_NOTES_LANGUAGE=en tsx tests/adoption/notes-acceptance.ts",
-+    "test:acceptance:integration": "tsx tests/package-acceptance.ts"
++    "test:acceptance:wiki-package": "node tests/wiki-package-acceptance.mjs",
++    "test:acceptance:host-package": "tsx tests/host-package-acceptance.ts",
++    "test:acceptance:workspace": "tsx tests/workspace-acceptance.ts"
 +  },
 +  "dependencies": {
 +    "ajv": "^8.18.0",

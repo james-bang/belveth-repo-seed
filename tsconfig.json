@@ -12,6 +12,7 @@
     ]
   },
   "include": [
-    "migration/scripts/**/*.ts"
+    "migration/scripts/**/*.ts",
+    "scripts/**/*.ts"
   ]
 }

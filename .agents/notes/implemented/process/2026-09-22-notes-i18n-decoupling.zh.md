@@ -26,7 +26,7 @@ Status: implemented
 
 ## 验证
 
-[核心测试](../../../../packages/cli/src/notes/archived-agent-notes.spec.ts)、[退出测试](../../../../packages/cli/test/maintenance/capability-exit.spec.ts)及[独立宿主流程](../../../../packages/cli/tests/adoption/acceptance.ts)覆盖纯英文 Notes、双语完整性、退出与重新采用、混合归档及可信基线保护。[实施记录](../../../../migration/records/notes-i18n-decoupling/acceptance.md)维护实际结果和覆盖边界；测试源码本身不能证明运行通过。
+[核心测试](../../../../packages/cli/src/notes/archived-agent-notes.spec.ts)、[退出测试](../../../../packages/cli/tests/maintenance/capability-exit.spec.ts)及[独立宿主流程](../../../../packages/cli/tests/adoption/acceptance.ts)覆盖纯英文 Notes、双语完整性、退出与重新采用、混合归档及可信基线保护。[实施记录](../../../../migration/records/notes-i18n-decoupling/acceptance.md)维护实际结果和覆盖边界；测试源码本身不能证明运行通过。
 
 ## 影响
 

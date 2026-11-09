@@ -1,5 +1,5 @@
 --- /dev/null
-+++ packages/cli/test/rules.test.ts
++++ packages/cli/tests/rules.test.ts
 @@ -0,0 +1,119 @@
 +import { test } from 'node:test';
 +import assert from 'node:assert/strict';

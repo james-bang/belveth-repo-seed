@@ -6,13 +6,15 @@ English | [中文](2026-09-22-script-responsibility-layout.zh.md)
 
 The [legacy package decision](../architecture/2026-09-23-legacy-package.md) partially supersedes source-location and delivery-shape clauses here. Those clauses describe source-copy adoption; package delivery follows that owner. Independent responsibility, provenance and lifecycle rationale remains active.
 
+The [test and maintenance layout decision](2026-11-09-test-and-maintenance-layout.md) owns current acceptance names and maintenance-test placement. Independent delivery and history-protection obligations remain active.
+
 ## Problem
 
 Grouping real-repository checks with independent host acceptance obscures which programs inspect actual state and which create test scenarios. A shared directory combines Markdown semantics, repository discovery and one consumer's test cleanup without stating ownership. Directory changes can also hide files from delivery or type checks and leave adopted hosts with missing dependencies.
 
 ## Decision
 
-packages/cli/test/maintenance owns module delivery checks and read-only exit preflight, with their unit tests beside them. packages/cli/tests/adoption owns isolated adoption and lifecycle acceptance, fixtures and host helpers. Both directories remain seed-only and explicitly excluded from delivery; delivered materials must not depend on them, including through canonical symlink targets.
+scripts/maintenance owns module delivery checks and read-only exit preflight, with their unit tests in packages/cli/tests/maintenance. packages/cli/tests/adoption owns isolated adoption and lifecycle acceptance, fixtures and host helpers. Both directories remain seed-only and explicitly excluded from delivery; delivered materials must not depend on them, including through canonical symlink targets.
 
 packages/cli/src/markdown owns Markdown parsing and conditional-link rules; packages/cli/src/repository owns repository file discovery and its tests; packages/cli/src/i18n owns its test cleanup helper. Markdown and repository utilities follow foundation delivery; cleanup follows its i18n consumers. Callers import directly across responsibility directories. Conditional-link rules remain available to host Markdown checks without delivering the seed module inventory.
 

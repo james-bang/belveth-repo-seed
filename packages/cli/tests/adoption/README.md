@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Verify module adoption and lifecycle behavior in temporary new and existing hosts. These acceptance materials belong only to the seed and are not delivered to target projects. See [module delivery and exit checks](../../test/maintenance/README.md) for real-host exit prerequisites and procedures.
+Verify module adoption and lifecycle behavior in temporary new and existing hosts. These acceptance materials belong only to the seed and are not delivered to target projects. See [module delivery and exit checks](../../../../scripts/maintenance/README.md) for real-host exit prerequisites and procedures.
 
 ## Table of Contents
 

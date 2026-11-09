@@ -1,5 +1,5 @@
 --- /dev/null
-+++ packages/cli/test/package-acceptance.mjs
++++ packages/cli/tests/wiki-package-acceptance.mjs
 @@ -0,0 +1,217 @@
 +import assert from 'node:assert/strict';
 +import { spawnSync } from 'node:child_process';

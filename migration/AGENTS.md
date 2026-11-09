@@ -13,5 +13,5 @@
 - 迁移验收的日常重跑输出留在忽略的 `migration/.artifacts/`；正式保留的验收证据放入对应主题目录，报告注明版本、环境、命令和未覆盖范围，并链接原始结果。同一主题再次验收时使用可区分的日期或版本文件名，不覆盖既有结果。
 - `changes.md` 维护原要求、适配理由与能力影响，`files.json` 区分活动追溯与冻结的来源引入记录，专题报告维护实际结果；总览提供导航，不重复正文。历史整理补丁随该轮记录保存，`patches/` 按清单中的活动或历史归属保存逐文件补丁。
 - 整理时原始 JSON、日志、历史补丁与来源快照保持字节不变；非冻结 Markdown 只修复必要导航，保留原版本、数字和结论。已冻结 Notes 不移动、不修改。历史输出中的旧路径按当时版本理解，不作全局替换。
-- 当前仍需维护的决定理由放入 [Notes](../packages/cli/assets/.agents/notes/README.md)，链接完整迁移设计。通用工具说明由 [scripts](../packages/cli/src/README.zh.md)维护；来源验证与迁移维护验收归 migration/scripts，模块交付与退出预检归[模块检查](../packages/cli/test/maintenance/README.zh.md)，独立接入及生命周期验收与样例归[接入验收](../packages/cli/tests/adoption/README.zh.md)。
+- 当前仍需维护的决定理由放入 [Notes](../packages/cli/assets/.agents/notes/README.md)，链接完整迁移设计。通用工具说明由 [scripts](../packages/cli/src/README.zh.md)维护；来源验证归 migration/scripts，整仓恢复验收归 packages/cli/tests，模块交付与退出预检归[模块检查](../scripts/maintenance/README.zh.md)，独立接入及生命周期验收与样例归[接入验收](../packages/cli/tests/adoption/README.zh.md)。
 - 移动文档时同步修复有效入站链接、相对链接、检查范围和配对配置；不得为修复历史路径改写已封存内容。文档改动运行 `pnpm run test:docs`，工具变动还运行 `pnpm run lint` 与 `pnpm run test:tools`；流程变化执行对应隔离验收。

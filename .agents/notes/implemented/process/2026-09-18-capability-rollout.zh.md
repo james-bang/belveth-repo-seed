@@ -14,7 +14,7 @@ Status: implemented
 
 ## Decision
 
-普通内容模块、base-docs 和开发方法只依赖公共基础。Notes 保留必需 i18n 依赖及冻结双语三件套契约。[模块清单](../../../../migration/records/legacy-cli-integration/legacy-modules.json)声明归属与必需依赖；[能力检查](../../../../packages/cli/test/maintenance/verify-capabilities.ts)验证机械关系，与来源追溯及语义审查分开。
+普通内容模块、base-docs 和开发方法只依赖公共基础。Notes 保留必需 i18n 依赖及冻结双语三件套契约。[模块清单](../../../../migration/records/legacy-cli-integration/legacy-modules.json)声明归属与必需依赖；[能力检查](../../../../scripts/maintenance/verify-capabilities.ts)验证机械关系，与来源追溯及语义审查分开。
 
 稳定模块规则、skills、模板、工具及配套材料原样复制。宿主 AGENTS 绑定实际架构、贡献说明、检查、决定归属和选定维护规则。根导航及两个范围清单属于宿主。事实模板与逐项标识的生成页分开保留，不覆盖既有事实与历史。
 

@@ -62,14 +62,14 @@ pnpm run test:docs
 | `pnpm run test:docs` | 一次聚合 lint、翻译提示词、活动来源追溯和交付资源 |
 | `pnpm run lint` | 仓库与包类型检查 |
 | `pnpm run test:tools` | Wiki、公共文档、Notes 和 i18n 回归测试 |
-| `pnpm run test:acceptance` | 独立仓库及普通 clone 恢复 |
+| `pnpm run test:acceptance:workspace` | 独立仓库及普通 clone 恢复 |
 | `pnpm run test:acceptance:notes` | 纯英文和双语 Notes 生命周期 |
 | `pnpm run test:acceptance:adoption` | 独立宿主接入、业务任务和安全退出 |
-| `pnpm run test:acceptance:package` | 安装后聚合、宿主边界及专项操作 |
-| `pnpm run test:acceptance:cli` | 安装后 Wiki 契约、Schema、路径与文件保护 |
+| `pnpm run test:acceptance:host-package` | 安装后聚合、宿主边界及专项操作 |
+| `pnpm run test:acceptance:wiki-package` | 安装后 Wiki 契约、Schema、路径与文件保护 |
 | `pnpm run test:all` | 全部必需的本地检查 |
 
-本仓库[配置](.belveth/config.yml)选择 `docs`、`notes` 和 `i18n`。[Markdown 范围](.belveth/legacy/markdown-scope.manifest.json)和[配对范围](.belveth/legacy/translation-pairing.manifest.json)沿用原路径。CI 提供可信的变更前 `DSH_ARCHIVE_BASE_REF`；`bv lint --base <commit>` 可覆盖它。撤销检查时，[退出预检](packages/cli/test/maintenance/README.zh.md#exit)保护保留内容和历史。业务验收由宿主负责。
+本仓库[配置](.belveth/config.yml)选择 `docs`、`notes` 和 `i18n`。[Markdown 范围](.belveth/legacy/markdown-scope.manifest.json)和[配对范围](.belveth/legacy/translation-pairing.manifest.json)沿用原路径。CI 提供可信的变更前 `DSH_ARCHIVE_BASE_REF`；`bv lint --base <commit>` 可覆盖它。撤销检查时，[退出预检](scripts/maintenance/README.zh.md#exit)保护保留内容和历史。业务验收由宿主负责。
 
 <a id="source-and-limits"></a>
 

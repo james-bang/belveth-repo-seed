@@ -5,7 +5,7 @@ const pkg = resolve(import.meta.dirname, '..');
 const artifacts = join(pkg, '.artifacts');
 mkdirSync(artifacts, { recursive: true });
 const checks = [];
-for (const name of ['lint', 'test', 'test:acceptance:package', 'test:acceptance:integration', 'test:acceptance:notes', 'test:acceptance:adoption']) {
+for (const name of ['lint', 'test', 'test:acceptance:wiki-package', 'test:acceptance:host-package', 'test:acceptance:notes', 'test:acceptance:adoption']) {
   const result = spawnSync('pnpm', ['run', name], { cwd: pkg, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
   const log = `${result.stdout ?? ''}${result.stderr ?? ''}${result.error?.message ?? ''}`;
   writeFileSync(join(artifacts, `${name.replaceAll(':', '-')}.log`), log);

@@ -5,10 +5,10 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, expect, test } from 'vitest'
 import { extendArchiveManifest, gitBlobHash, renderArchiveManifest } from '../../src/notes/archived-agent-notes.ts'
-import { verifyCapabilityExit } from './capability-exit.ts'
+import { verifyCapabilityExit } from '../../../../scripts/maintenance/capability-exit.ts'
 
 const seedRoot = resolve(import.meta.dirname, '../..')
-const cli = resolve(import.meta.dirname, 'verify-capabilities.ts')
+const cli = resolve(import.meta.dirname, '../../../../scripts/maintenance/verify-capabilities.ts')
 const roots: string[] = []
 const archive = '.agents/notes/archived'
 const noteBase = '2026-09-20-history'

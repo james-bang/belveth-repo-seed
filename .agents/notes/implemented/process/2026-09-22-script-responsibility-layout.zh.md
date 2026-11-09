@@ -6,13 +6,15 @@ Status: implemented
 
 [Legacy 包决定](../architecture/2026-09-23-legacy-package.zh.md)部分替代本记录的源码位置与交付形式条款。这些条款描述源码复制式接入，包交付遵循新归属；独立的职责、追溯与生命周期理由继续有效。
 
+[测试与维护目录决定](2026-11-09-test-and-maintenance-layout.zh.md)维护当前验收命名与维护工具测试归属。独立交付和历史保护义务继续有效。
+
 ## 问题
 
 真实仓库检查与独立宿主验收放在一起，无法直观区分检查实际状态的程序和创建测试场景的程序。shared 目录混合 Markdown 语义、仓库发现和单个消费者的测试清理，缺少明确归属。目录调整还可能使文件逃出交付或类型检查，导致宿主接入后缺少依赖。
 
 ## 决定
 
-packages/cli/test/maintenance 维护模块交付检查与只读退出预检，单元测试紧邻源码。packages/cli/tests/adoption 维护隔离接入和生命周期验收、样例与宿主辅助代码。两者均属于 seed 专用材料，明确不交付；交付材料不能依赖它们，包括符号链接解析后的真实目标。
+scripts/maintenance 维护模块交付检查与只读退出预检，单元测试位于 packages/cli/tests/maintenance。packages/cli/tests/adoption 维护隔离接入和生命周期验收、样例与宿主辅助代码。两者均属于 seed 专用材料，明确不交付；交付材料不能依赖它们，包括符号链接解析后的真实目标。
 
 Markdown 解析与条件链接规则归 packages/cli/src/markdown，仓库文件发现及其测试归 packages/cli/src/repository，i18n 测试清理工具归 packages/cli/src/i18n。Markdown 与仓库工具随 foundation 交付，清理工具跟随 i18n 消费者交付。调用方按职责直接跨目录导入。条件链接规则继续提供给宿主 Markdown 检查，无需交付 seed 模块清单。
 
