@@ -58,17 +58,17 @@ test('public-only seed delivers rules without Wiki configuration or OKF resource
 test('public document checking needs no Wiki or Git and reports unique actual files', t => {
   const { write, run } = host(t);
   write('.belveth/config.yml', 'checks: [docs, docs]\n');
-  write('.belveth/legacy/markdown-scope.manifest.json', JSON.stringify({ include: ['README.md'], ignore: [] }));
-  write('.belveth/legacy/doc-budgets.manifest.json', '{}');
+  write('.belveth/docs/markdown-scope.manifest.json', JSON.stringify({ include: ['README.md'], ignore: [] }));
+  write('.belveth/docs/doc-budgets.manifest.json', '{}');
   write('README.md', '# Host\n\nText.\n');
   const checked = run('lint');
   assert.equal(checked.code, 0);
   assert.equal(checked.result.fileCount, 1);
   assert.deepEqual(checked.result.ran, ['md-links', 'md-wrap', 'doc-budgets', 'skill-metadata']);
   assert.equal(run('lint', '.belveth').code, 2);
-  write('.belveth/legacy/doc-budgets.manifest.json', '{"README.md": -1}');
+  write('.belveth/docs/doc-budgets.manifest.json', '{"README.md": -1}');
   assert.equal(run('docs', 'budgets', '--list').code, 2);
-  write('.belveth/legacy/doc-budgets.manifest.json', 'invalid');
+  write('.belveth/docs/doc-budgets.manifest.json', 'invalid');
   write('README.md', '# Host\n\n[Broken](missing.md)\n');
   const partial = run('lint');
   assert.equal(partial.code, 2);
@@ -78,7 +78,7 @@ test('public document checking needs no Wiki or Git and reports unique actual fi
 test('local pair lint expands counterpart and sidecar without scanning unrelated pairs or writing', t => {
   const { root, write, run } = host(t);
   write('.belveth/config.yml', 'checks: [i18n]\n');
-  write('.belveth/legacy/translation-pairing.manifest.json', JSON.stringify({ include: ['docs/*.md'], ignore: [], excluded: [] }));
+  write('.belveth/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['docs/*.md'], ignore: [], excluded: [] }));
   for (const name of ['one', 'two']) {
     const en = `# Example\n\nEnglish | [中文](${name}.zh.md)\n\nText.\n`;
     const zh = `# 示例\n\n[English](${name}.md) | 中文\n\n正文。\n`;
@@ -98,7 +98,7 @@ test('local pair lint expands counterpart and sidecar without scanning unrelated
 
 test('specialized read-only pairing works without Wiki configuration while writes require Git', t => {
   const { write, run } = host(t);
-  write('.belveth/legacy/translation-pairing.manifest.json', JSON.stringify({ include: [], ignore: [], excluded: [] }));
+  write('.belveth/i18n/translation-pairing.manifest.json', JSON.stringify({ include: [], ignore: [], excluded: [] }));
   assert.equal(run('i18n', 'check').code, 0);
   assert.equal(run('i18n', 'confirm', '--all').code, 2);
   assert.equal(run('i18n', 'check', '--cached').code, 2);

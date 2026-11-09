@@ -7,8 +7,8 @@
       "docs/AGENTS.zh.md",
       "docs/AGENTS.i18n.yaml",
       ".agents/skills",
-      ".belveth/legacy/markdown-scope.manifest.json",
-      ".belveth/legacy/doc-budgets.manifest.json"
+      ".belveth/docs/markdown-scope.manifest.json",
+      ".belveth/docs/doc-budgets.manifest.json"
     ],
     "checks": [
       "verify-md-links",
@@ -21,7 +21,7 @@
     "i18n": {
       "files": [
         "docs/i18n",
-        ".belveth/legacy/translation-pairing.manifest.json"
+        ".belveth/i18n/translation-pairing.manifest.json"
       ],
       "checks": [
         "verify-translation-pairing",

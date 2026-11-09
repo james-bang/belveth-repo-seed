@@ -12,8 +12,8 @@ afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: 
 function fixture(manifest: unknown): string {
   const root = mkdtempSync(join(tmpdir(), 'markdown-scope-'))
   roots.push(root)
-  mkdirSync(join(root, '.belveth/legacy'), { recursive: true })
-  writeFileSync(join(root, '.belveth/legacy/markdown-scope.manifest.json'), JSON.stringify(manifest))
+  mkdirSync(join(root, '.belveth/docs'), { recursive: true })
+  writeFileSync(join(root, '.belveth/docs/markdown-scope.manifest.json'), JSON.stringify(manifest))
   return root
 }
 
@@ -26,7 +26,7 @@ describe('host Markdown scope', () => {
   it('both public commands honor the same nondefault scope and preserve inbound checks', () => {
     const root = fixture({ include: ['handbook/**/*.md'], ignore: ['handbook/history/**'] })
     write(root, '.belveth/config.yml', 'checks: [docs]\n')
-    write(root, '.belveth/legacy/doc-budgets.manifest.json', '{}\n')
+    write(root, '.belveth/docs/doc-budgets.manifest.json', '{}\n')
     const run = (_name: string) => {
       const result = spawnSync(process.execPath, [join(import.meta.dirname, '../../dist/cli.js'), 'lint'], { cwd: root, encoding: 'utf8' })
       if (result.error) throw result.error

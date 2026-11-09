@@ -12,7 +12,7 @@ Status: implemented
 
 安装工具拥有可执行代码与依赖；宿主拥有采用的指令、正文、配置和 Git 历史。[统一 CLI 决定](2026-11-09-unified-knowledge-cli.zh.md)维护当前包路由与交付，其单包替代独立 Legacy 可执行入口与生成材料；留存的 Node.js 22/MIT 源版本和 tarball 保证旧版可复现。[原设计](../../../../migration/designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md)描述先前发布边界。
 
-资源在 `packages/cli/assets` 维护，代码在 `packages/cli/src` 维护。根指令链接包内源文件；Skills 和 Notes 规则仍是手动采用副本。实际 Notes 与冻结归档保留根目录归属。宿主 `.belveth/legacy/` 清单仍相对项目根，不回退旧位置，也不要求宿主 scripts 目录。工作区依赖 `@belveth/cli` 和自身迁移工具链。仓库退出检查保留调用者工作目录。
+资源在 `packages/cli/assets` 维护，代码在 `packages/cli/src` 维护。根指令链接包内源文件；Skills 和 Notes 规则仍是手动采用副本。实际 Notes 与冻结归档保留根目录归属。宿主清单仍相对项目根，按[领域布局决定](2026-11-09-domain-manifest-layout.zh.md)归 `.belveth/docs/` 与 `.belveth/i18n/`，不要求宿主 scripts 目录。工作区依赖 `@belveth/cli` 和自身迁移工具链。仓库退出检查保留调用者工作目录。
 
 DSH 仍是已完成的来源引入：许可与 NOTICE 保留身份和采用提交，历史清单条目与来源补丁冻结。Git、决定和测试维护当前行为。再次主动引入 DSH 改动时单独记录来源。[来源引入收束决定](../process/2026-11-09-source-import-closure.zh.md)结束 CLI/OpenKnowledge 目标及补丁的持续维护，同时保留其证据与署名。
 

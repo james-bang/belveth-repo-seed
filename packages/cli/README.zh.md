@@ -27,7 +27,7 @@ seed 将公共 OKF 契约安装到项目 `.belveth/SCHEMA.md`，将 Pack 文件�
 
 把选中的规则与检查命令显式合入宿主 AGENTS.md；seed 不自动合并该文件。采用 Notes 后，先在宿主 Git 根建立可信提交基线，再检查归档。已有配置和术语会被保留，需人工审查是否补充新增范围，重复 seed 不表示已完成合并。工具源码引用指向宿主 `node_modules/@belveth/cli`；若在独立 tools 目录安装，需显式调整这些引用。Wiki/OKF 的旧 Skills 可在自定义方法及有效引用迁移后按清单删除；seed 不负责删除或注册 Git。
 
-旧 `bv-legacy verify-*` 检查由 `bv lint` 聚合承接；配对写入改为 `bv i18n confirm`，简报改为 `bv i18n brief`，归档写入改为 `bv notes seal --base <commit>`。`.belveth/legacy/` 宿主清单、sidecar、恢复历史和归档格式保留。Git driver 已注册的宿主按[合并驱动说明](src/i18n/merge-setup.zh.md)更新路径并验证；不能把修改脚本路径当成自动完成迁移。
+旧 `bv-legacy verify-*` 检查由 `bv lint` 聚合承接；配对写入改为 `bv i18n confirm`，简报改为 `bv i18n brief`，归档写入改为 `bv notes seal --base <commit>`。sidecar、恢复历史和归档格式保留。已有宿主按[配置流程](#configuration-layout)移动清单。Git driver 已注册的宿主按[合并驱动说明](src/i18n/merge-setup.zh.md)更新路径并验证；不能把修改脚本路径当成自动完成迁移。
 
 简报术语可以在配对清单中选择，见 [i18n 配置](src/i18n/README.zh.md#internals)。
 
@@ -56,6 +56,24 @@ schemas:
 Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项目内 `.gitignore` 和根目录 `.belvethignore` 同时约束扫描及显式目标。隐藏的契约、流程、目录说明和模板属于工具资源，不参与知识 lint。排除隐藏目录、`node_modules`、符号链接及 Skill 目录；显式符号链接被拒绝。MDX 作为 OKF 文档问题报告，空范围属于执行失败。
 
 最近的 Markdownlint 数据配置控制文档。支持 JSON、JSONC、YAML、`.markdownlintrc` 及项目内 `extends`，拒绝 JavaScript 配置。默认格式规则与上游一致，关闭行长度检查；原生配置可以覆盖它们。
+
+<a id="configuration-layout"></a>
+
+### 宿主维护清单
+
+选定领域读取下列项目相对文件，其中的内容路径仍相对宿主根目录。
+
+| 文件 | 职责 |
+|---|---|
+| [.belveth/docs/markdown-scope.manifest.json](assets/.belveth/docs/markdown-scope.manifest.json) | Markdown 扫描范围与排除项 |
+| [.belveth/docs/doc-budgets.manifest.json](assets/.belveth/docs/doc-budgets.manifest.json) | 指定文档的字数上限 |
+| [.belveth/i18n/translation-pairing.manifest.json](assets/.belveth/i18n/translation-pairing.manifest.json) | 双语范围、例外与可选简报术语 |
+
+已有宿主将实际采用的文件从 `.belveth/legacy/` 移到上表对应位置，保留自定义纳入、忽略、例外、预算和术语配置。目标已存在时先审查并合并配置，再移除旧副本，不用模板覆盖任一配置。同步更新已采用文档、Skills 和根指令中的引用。seed 保留已有文件，不修复其中的旧链接。
+
+保留文档 sidecar、Git 历史、确认对象与冻结 Notes。仅移动清单无需重新确认配对；编辑过的双语文档须审查后才确认。配置移动与已审查链接一起暂存，`bv i18n check --cached <pair>` 从索引读取新清单。普通 clone 通过既有历史恢复已提交的确认正文。
+
+运行 `bv lint`；选定 i18n 时再运行 `bv i18n check <pair>`。初始化前审查 `bv seed --dry-run`。初始化非 Wiki 材料时，只要三份旧清单中任一仍存在，seed 就在写入前拒绝，包括新旧位置并存的情况。检查读取新位置，不回退旧文件。仅选择 Wiki 的宿主不创建共享文档材料。
 
 ## 专项操作
 

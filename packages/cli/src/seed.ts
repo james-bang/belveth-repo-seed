@@ -20,6 +20,14 @@ export function seed(root: string, options: { pack?: string; dryRun?: boolean })
       for (const [path, body] of readPack(packRoot)) resources.set(join(config.content!.dir, path), body);
     }
     if (config.checks.some(check => check !== 'wiki')) {
+      for (const [name, directory] of [
+        ['markdown-scope.manifest.json', 'docs'],
+        ['doc-budgets.manifest.json', 'docs'],
+        ['translation-pairing.manifest.json', 'i18n'],
+      ]) {
+        const legacy = `.belveth/legacy/${name}`;
+        if (present(projectPath(root, legacy))) throw new Error(`${legacy}: move the existing manifest to .belveth/${directory}/${name} before running seed; preserve its configuration`);
+      }
       for (const [path, body] of readMaterials()) {
         if (path.startsWith('.agents/notes/') && !config.checks.includes('notes')) continue;
         if ((path.startsWith('docs/i18n/') || path.endsWith('translation-pairing.manifest.json')) && !config.checks.includes('i18n')) continue;
@@ -27,7 +35,7 @@ export function seed(root: string, options: { pack?: string; dryRun?: boolean })
         resources.set(path, body);
       }
       if (config.content) {
-        const path = '.belveth/legacy/markdown-scope.manifest.json';
+        const path = '.belveth/docs/markdown-scope.manifest.json';
         const manifest = JSON.parse(resources.get(path)!.toString());
         manifest.include.push(`${config.content.dir}/**/*.md`);
         resources.set(path, JSON.stringify(manifest, null, 2) + '\n');

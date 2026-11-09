@@ -27,7 +27,7 @@ Install the tarball in the host with `npm install --save-dev <tarball>` and invo
 
 Explicitly merge selected rules and commands into host AGENTS.md; seed does not merge it. After adopting Notes, establish a trusted commit baseline at the host Git root before checking archives. Existing configuration and terminology are preserved; review whether new scope is needed. Repeated seed does not establish a completed merge. Tool source links address host `node_modules/@belveth/cli`; installation in a separate tools directory requires explicit link adjustment. Remove old Wiki/OKF Skills by an explicit inventory after migrating custom methods and valid references. Seed neither deletes them nor registers Git settings.
 
-Old `bv-legacy verify-*` checks are covered by aggregate `bv lint`; pairing writes become `bv i18n confirm`, briefs become `bv i18n brief`, and archive writes become `bv notes seal --base <commit>`. Host `.belveth/legacy/` manifests, sidecars, recovery history and archive formats remain. Hosts with a registered Git driver update and verify it through the [merge-driver procedure](src/i18n/merge-setup.md); changing a script path alone does not establish completed migration.
+Old `bv-legacy verify-*` checks are covered by aggregate `bv lint`; pairing writes become `bv i18n confirm`, briefs become `bv i18n brief`, and archive writes become `bv notes seal --base <commit>`. Sidecars, recovery history and archive formats remain. Existing hosts move their manifests through the [configuration procedure](#configuration-layout). Hosts with a registered Git driver update and verify it through the [merge-driver procedure](src/i18n/merge-setup.md); changing a script path alone does not establish completed migration.
 
 Briefing terminology can be selected in the pairing manifest; see [i18n configuration](src/i18n/README.md#internals).
 
@@ -56,6 +56,24 @@ The project defaults to the invocation directory, without upward discovery. Othe
 The Wiki check applies OKF, matching project schemas and Markdown format rules. Project `.gitignore` files and root `.belvethignore` govern both scans and explicit targets. Hidden contracts, procedures, descriptions and templates are tool resources, excluded from knowledge lint. Hidden directories, `node_modules`, symlinks and Skill directories are excluded; explicit symlinks are rejected. MDX is reported as an OKF finding. Empty scope is execution failure.
 
 The nearest native Markdownlint data file governs a document. JSON, JSONC, YAML and `.markdownlintrc` are supported, including project-local `extends`. JavaScript configs are rejected. The default format rules match upstream, with line length disabled; a native configuration can override them.
+
+<a id="configuration-layout"></a>
+
+### Host maintenance manifests
+
+The selected domains read these project-relative files. Their content paths remain relative to the host root.
+
+| File | Responsibility |
+|---|---|
+| [.belveth/docs/markdown-scope.manifest.json](assets/.belveth/docs/markdown-scope.manifest.json) | Markdown scan includes and exclusions |
+| [.belveth/docs/doc-budgets.manifest.json](assets/.belveth/docs/doc-budgets.manifest.json) | Word ceilings for listed documents |
+| [.belveth/i18n/translation-pairing.manifest.json](assets/.belveth/i18n/translation-pairing.manifest.json) | Bilingual scope, exceptions and optional brief terminology |
+
+For an existing host, move each adopted file from `.belveth/legacy/` to the corresponding location above. Preserve custom includes, ignores, exclusions, budgets and terminology. If a destination already exists, review and merge the settings before removing the old copy; do not overwrite either configuration with a template. Update references in adopted documents, Skills and root instructions. Seed preserves existing files and does not repair their old links.
+
+Keep document sidecars, Git history, confirmation objects and frozen Notes. Moving only the manifest does not require reconfirming pairs. Review any edited bilingual documents before confirming them. Stage the configuration move with reviewed link updates; `bv i18n check --cached <pair>` reads the new manifest from the index. Ordinary clones recover committed confirmation text through the existing history.
+
+Run `bv lint` and, when i18n is selected, `bv i18n check <pair>`. Review `bv seed --dry-run` before seeding. Seed rejects any of these three old manifests before writing non-Wiki materials, including when both locations exist. Verification reads the new locations; it does not fall back to old files. A Wiki-only host creates no shared documentation materials.
 
 ## Specialized operations
 

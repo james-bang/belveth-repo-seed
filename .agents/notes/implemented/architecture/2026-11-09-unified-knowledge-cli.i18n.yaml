@@ -1,6 +1,6 @@
-# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.md
-2026-11-09-unified-knowledge-cli.md: 8a963c089ecaafdd5519f72eb976b8ad4c756f38
-2026-11-09-unified-knowledge-cli.zh.md: eaf192d385eca39269fcd0398199ba68691e0d60
+2026-11-09-unified-knowledge-cli.md: ca0bfaa460c1de5a087cdb939848abb6ef11f0ae
+2026-11-09-unified-knowledge-cli.zh.md: f9aa2f5c9f393c9e1f200b15392ee874acf2e5c2

@@ -70,7 +70,7 @@ Commit language files with their sidecar so ordinary clones can recover confirme
 | `pnpm run verify-migration` | Verify frozen source imports and historical evidence |
 | `pnpm run test:all` | All required local checks |
 
-[Configuration](.belveth/config.yml) selects `docs`, `notes` and `i18n` here. [Markdown scope](.belveth/legacy/markdown-scope.manifest.json) and [pairing scope](.belveth/legacy/translation-pairing.manifest.json) retain their existing paths. CI supplies a trusted pre-change `DSH_ARCHIVE_BASE_REF`; `bv lint --base <commit>` overrides it. [Exit preflight](scripts/maintenance/README.md#exit) protects retained content and history when checks are withdrawn. Business validation belongs to the host.
+[Configuration](.belveth/config.yml) selects `docs`, `notes` and `i18n` here. [Markdown scope](.belveth/docs/markdown-scope.manifest.json) and [pairing scope](.belveth/i18n/translation-pairing.manifest.json) are owned by `.belveth/docs/` and `.belveth/i18n/`; see [existing-host migration](packages/cli/README.md#configuration-layout). CI supplies a trusted pre-change `DSH_ARCHIVE_BASE_REF`; `bv lint --base <commit>` overrides it. [Exit preflight](scripts/maintenance/README.md#exit) protects retained content and history when checks are withdrawn. Business validation belongs to the host.
 
 <a id="source-and-limits"></a>
 

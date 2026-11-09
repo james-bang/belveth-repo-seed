@@ -143,8 +143,8 @@ try {
     write('docs/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')
     pnpm('structural mismatch rejected', 'verify-translation-pairing', ['docs/acceptance/workflow.md'], 1, 'workflow')
   })
-  mutate('.belveth/legacy/doc-budgets.manifest.json', () => {
-    write('.belveth/legacy/doc-budgets.manifest.json', JSON.stringify({ 'AGENTS.md': 1 }))
+  mutate('.belveth/docs/doc-budgets.manifest.json', () => {
+    write('.belveth/docs/doc-budgets.manifest.json', JSON.stringify({ 'AGENTS.md': 1 }))
     pnpm('budget overflow rejected by aggregate', 'test:docs', [], 1, 'exceeds')
   })
   mutate('.agents/skills/dsh-translate-docs/agents/openai.yaml', () => {
