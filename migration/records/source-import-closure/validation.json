@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-09",
+  "base": "75d41bdd9ea96f52df44b0ffdcf201880cb503a4",
+  "environment": {
+    "node": "v24.15.0",
+    "pnpm": "11.7.0",
+    "platform": "Linux, non-root"
+  },
+  "cleanChange": {
+    "commands": [
+      "pnpm run build:cli",
+      "pnpm run lint",
+      "pnpm run test:docs",
+      "pnpm run verify-migration",
+      "pnpm run test:tools",
+      "pnpm run test:acceptance:workspace",
+      "pnpm run test:acceptance:wiki-package"
+    ],
+    "exitCode": 0,
+    "nodeTests": 115,
+    "vitestTests": 270,
+    "skipped": 0,
+    "workspaceCommands": 60,
+    "workspaceComplete": true,
+    "wikiPackageStatus": "passed",
+    "tarballSha256": "847d0cbd9d99d5f618990308a7d74a8d90f2decb6fc4d1ca5ee6e40089c18483",
+    "evidenceNegativeControls": [
+      "changed CLI original rejected",
+      "full self-check retains evidence protection",
+      "changed CLI patch rejected",
+      "changed DSH original rejected",
+      "changed DSH patch rejected",
+      "changed recorded reference rejected",
+      "missing frozen evidence rejected"
+    ],
+    "ordinarySourceEvolutionAccepted": true,
+    "dailyDocsIndependentOfImportHashes": true,
+    "fullCheckRejectsDamagedEvidence": true,
+    "baselineRejectedSourceEvolution": true
+  },
+  "preexistingWork": {
+    "preservedFiles": 10,
+    "originalFilesByteIdentical": 8,
+    "rootReadmesWithOnlyPlannedCheckTableEdits": 2,
+    "combinedBuildAndTypecheckExitCode": 0,
+    "combinedHistoryExitCode": 0,
+    "combinedNodeTests": {
+      "passed": 116,
+      "failed": 4,
+      "skipped": 0
+    },
+    "baselineDiagnosticsFailures": [
+      "Notes format diagnostics retain the actual file and physical lines outside code fences",
+      "pairing diagnostics identify the source and malformed record without parsing messages",
+      "pairing locale diagnostics retain the offending language file and link line",
+      "pairing drift diagnostics retain read-only list and staged-input semantics"
+    ],
+    "baselineEvidence": "../documentation-ownership/validation.json",
+    "combinedDocsExitCode": 1,
+    "outOfSyncPairs": [
+      "README.md",
+      "packages/cli/README.md"
+    ],
+    "originalModificationsIncludedInCommit": false
+  },
+  "protectedHistory": {
+    "protectedFilesByteIdentical": 966,
+    "frozenFiles": 67,
+    "historicalFiles": 263,
+    "references": 218,
+    "ledgerAndChangesByteIdentical": true,
+    "assetsAndLicensesByteIdentical": true,
+    "oldMarkdownOnlyLinkTargetsChanged": true
+  },
+  "frozenLedgerSha256": "a8c692df8e6ce41a941949c5ea801b9ca6eea0c55cf24c240447d25946d07358",
+  "frozenChangesSha256": "75ed55d3a5e59d93578e1e8ce88e5529568e0851a567e30bc92102274e23c07e",
+  "checksLogSha256": "712249a3fe2d350e96a538ea5bf782c6eeb9f5b7a70766869e3ef79da8db10f5",
+  "workspaceArtifactSha256": "4e7abc529cfbe4ca442b67cdc924bca82ff8a4cdd7d0063b4a167c2459552c82",
+  "freshReview": {
+    "independent": true,
+    "remainingBlockingFindings": 0,
+    "staleActiveNoteLocationsCorrected": true,
+    "newImplementedNotes": 1,
+    "partiallySupersededNotesRetained": 5,
+    "archivedNotes": 0,
+    "deletedNotes": 0
+  },
+  "limits": [
+    "Selected local Linux checks only; the entire test:all sequence and 26-case adoption matrix were not rerun. The actual test:all entry was exercised with damaged evidence and failed as intended.",
+    "Remote CI and other platforms were not run. CI retains its existing test:all invocation.",
+    "The mixed worktree retains four existing diagnostics failures and two unconfirmed README pairs.",
+    "Recorded-byte consistency does not detect coordinated modification of both ledger and evidence; Git diff and review retain that responsibility."
+  ]
+}

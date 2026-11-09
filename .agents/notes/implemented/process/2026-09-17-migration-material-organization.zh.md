@@ -4,7 +4,7 @@ Status: implemented
 
 [English](2026-09-17-migration-material-organization.md) | 中文
 
-[Legacy 决定](../architecture/2026-09-23-legacy-package.zh.md)结束 DSH 当前目标及补丁的持续维护。本记录保留历史保真与组织理由；活动 CLI/OpenKnowledge 追溯独立维护。
+[来源引入收束决定](2026-11-09-source-import-closure.zh.md)维护 DSH 与 CLI/OpenKnowledge 目标及补丁持续维护的结束边界。本记录保留历史保真与组织理由。
 
 [项目文档决定](2026-11-09-project-documentation-ownership.zh.md)维护项目页面与产品设计归属，本记录维护来源引入设计和历史迁移证据。
 
@@ -14,7 +14,7 @@ Status: implemented
 
 ## 决定
 
-迁移根目录保留公共入口与跨批次总账。专题报告、适配、演练和原始结果相邻存放在 records 中；设计、可执行工具、来源原文与当前逐文件补丁各有独立归属。[迁移规则](../../../../migration/AGENTS.md)定义放置与保真要求，[已验收设计](../../../../migration/designs/completed/2026_09_17-01-迁移材料归纳整理设计.md)定义本次整理范围。
+迁移根目录保留公共入口与跨批次总账。专题报告、适配、演练和原始结果相邻存放在 records 中；设计、来源原文与冻结逐文件补丁各有独立历史归属，[维护工具](../../../../scripts/maintenance/README.zh.md)具有自身当前代码目录。[迁移规则](../../../../migration/AGENTS.md)定义放置与保真要求，[已验收设计](../../../../migration/designs/completed/2026_09_17-01-迁移材料归纳整理设计.md)定义本次整理范围。
 
 实施及必需验收完成的设计放在 migration/designs/completed，未完成设计留在 migration/designs。完成状态依据实施证据判断，各设计保留原有历史表述与覆盖边界。
 
@@ -30,7 +30,7 @@ Status: implemented
 
 [能力维护材料归属](2026-09-21-capability-maintenance-ownership.zh.md)部分替代长期能力材料的放置安排：其清单与接入流程位于仓库根目录，[模块检查](../../../../scripts/maintenance/README.zh.md)与[接入验收](../../../../packages/cli/tests/adoption/README.zh.md)分别位于各自职责目录。本记录继续维护 migration 内的主题归集与历史保真约束。
 
-链接增加一级目录，移动时需要同步导航、双语确认、检查范围与追溯。原始输出中的历史路径有意保持不变，它们描述记录版本，而非当前检出。
+链接增加一级目录，移动时需要同步导航、双语确认与检查范围；冻结追溯遵循收束决定。原始输出中的历史路径有意保持不变，它们描述记录版本，而非当前检出。
 
 [接入决定](2026-09-15-cross-language-adoption.zh.md)、[Notes 生命周期](2026-09-15-notes-lifecycle.zh.md)、[模块写作约定](2026-09-16-module-writing-contracts.zh.md)和[独立方法](2026-09-16-independent-adopted-methods.zh.md)各自保留职责。没有记录被替代；它们的证据链接跟随材料的维护位置。
 

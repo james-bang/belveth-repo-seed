@@ -56,6 +56,7 @@ try {
   run('commit recovery baseline', 'git', ['commit', '--quiet', '-m', 'Independent seed baseline'])
   baselineRevision = run('identify independent baseline', 'git', ['rev-parse', 'HEAD']).trim()
   pnpm('baseline public aggregate', 'test:docs')
+  pnpm('baseline frozen evidence', 'verify-migration')
   pnpm('independent tool typecheck', 'lint')
   pnpm('independent upstream tests', 'test:tools')
 
@@ -72,6 +73,8 @@ try {
   assert.ok(lstatSync(join(root, 'docs')).isDirectory())
   assert.ok(!lstatSync(join(root, 'docs')).isSymbolicLink())
   assert.ok(existsSync(join(root, 'scripts/maintenance/verify-capabilities.ts')))
+  assert.ok(existsSync(join(root, 'scripts/maintenance/verify-migration.ts')))
+  assert.ok(!existsSync(join(root, 'migration/scripts/verify-migration.ts')))
   assert.ok(!existsSync(join(root, 'packages/cli/test')))
   assert.equal(run('clone does not inherit private snapshot refs', 'git', ['for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots']).trim(), '')
   run('install cloned workspace', 'pnpm', ['install', '--frozen-lockfile'])
@@ -162,8 +165,40 @@ try {
   }
   mutate('packages/cli/src/config.ts', () => {
     write('packages/cli/src/config.ts', original('packages/cli/src/config.ts') + '\n// Unrecorded OpenKnowledge adaptation\n')
-    pnpm('CLI provenance remains active', 'verify-migration', [], 1, 'unrecorded change')
+    pnpm('CLI evolves without refreshing import hashes', 'verify-migration')
   })
+  const frozenLedger = original('migration/files.json')
+  const ledger = JSON.parse(frozenLedger) as {
+    files: { original: string | null; patch: string | null }[]
+    historicalFiles: { original: string | null; patch: string | null }[]
+    references: { path: string }[]
+  }
+  for (const [name, path] of [
+    ['CLI original', ledger.files.find(file => file.original !== null)!.original!],
+    ['CLI patch', ledger.files.find(file => file.patch !== null)!.patch!],
+    ['DSH original', ledger.historicalFiles.find(file => file.original !== null)!.original!],
+    ['DSH patch', ledger.historicalFiles.find(file => file.patch !== null)!.patch!],
+    ['recorded reference', ledger.references[0].path],
+  ]) {
+    mutate(path, () => {
+      write(path, original(path) + '\nAltered historical evidence.\n')
+      pnpm(`changed ${name} rejected`, 'verify-migration', [], 1, path)
+      if (name === 'CLI original') {
+        pnpm('daily documentation checks do not require import hash updates', 'test:docs')
+        pnpm('full self-check retains evidence protection', 'test:all', [], 1, 'preserved evidence changed')
+      }
+    })
+  }
+  const missingEvidence = ledger.files.find(file => file.original !== null)!.original!
+  const evidenceBytes = readFileSync(join(root, missingEvidence))
+  try {
+    rmSync(join(root, missingEvidence))
+    pnpm('missing frozen evidence rejected', 'verify-migration', [], 1, 'recorded file is missing')
+  } finally {
+    writeFileSync(join(root, missingEvidence), evidenceBytes)
+  }
+  assert.equal(original('migration/files.json'), frozenLedger)
+  pnpm('restored frozen evidence passes', 'verify-migration')
   mutate('docs/acceptance/workflow.i18n.yaml', () => {
     write('docs/acceptance/workflow.i18n.yaml', original('docs/acceptance/workflow.i18n.yaml').replace(/workflow.md: [a-f0-9]{40}/, `workflow.md: ${'1'.repeat(40)}`))
     pnpm('missing recovery object fails loudly', 'gen-translation-brief', ['docs/acceptance/workflow.md'], 2, 'git cat-file')

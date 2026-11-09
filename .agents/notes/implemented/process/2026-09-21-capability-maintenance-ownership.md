@@ -6,7 +6,7 @@ English | [中文](2026-09-21-capability-maintenance-ownership.zh.md)
 
 The [legacy package decision](../architecture/2026-09-23-legacy-package.md) partially supersedes source-location and delivery-shape clauses here. Those clauses describe source-copy adoption; package delivery follows that owner. Independent responsibility, provenance and lifecycle rationale remains active.
 
-The [legacy decision](../architecture/2026-09-23-legacy-package.md) ends ongoing DSH target and patch maintenance. This record retains its historical preservation and organization rationale; active CLI/OpenKnowledge provenance is independent.
+The [source-import closure decision](2026-11-09-source-import-closure.md) owns the end of ongoing DSH and CLI/OpenKnowledge target and patch maintenance. This record retains its historical preservation and organization rationale.
 
 ## Problem
 
@@ -18,7 +18,7 @@ The [CLI resource source tree](../../../../packages/cli/assets/) owns reusable r
 
 These are repository maintenance materials. Installed acceptance checks actual artifacts and references; hosts declare choices, facts and checks through their own entries and configuration.
 
-[Migration](../../../../migration/README.md) retains source originals, exact current patches, adaptation and file ledgers, historical designs and evidence, provenance verification and migration maintenance acceptance. Raw historical outputs and frozen Notes retain their bytes and paths; non-frozen historical Markdown receives only necessary link repairs. Current provenance follows relocated target paths without rewriting source identities.
+[Migration](../../../../migration/README.md) retains frozen source originals, patches, adaptation and file ledgers, historical designs and evidence. [Maintenance checks](../../../../scripts/maintenance/README.md#history) verify retained evidence independently of current targets. Raw historical outputs and frozen Notes retain their bytes and paths; non-frozen historical Markdown receives only necessary link repairs.
 
 ## Alternatives considered
 

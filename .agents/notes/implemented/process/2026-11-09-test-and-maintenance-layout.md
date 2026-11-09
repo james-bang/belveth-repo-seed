@@ -28,4 +28,4 @@ This decision partially supersedes the naming and maintenance-test placement in 
 
 ## Consequences
 
-Maintainers use one test tree and explicit acceptance names. Direct source-path callers must update. Runtime behavior, installed resources, host configuration and retained history stay unchanged. Bilingual navigation, TypeScript inputs, test discovery and active OpenKnowledge provenance follow moved files. The [implementation record](../../../../migration/records/test-layout/acceptance.md) owns executed validation and remaining limits.
+Maintainers use one test tree and explicit acceptance names. Direct source-path callers must update. Runtime behavior, installed resources, host configuration and retained history stay unchanged. Bilingual navigation, TypeScript inputs and test discovery follow moved files. Source attribution and frozen migration evidence follow the [closure decision](2026-11-09-source-import-closure.md). The [implementation record](../../../../migration/records/test-layout/acceptance.md) owns executed validation and remaining limits.

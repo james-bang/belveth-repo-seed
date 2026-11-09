@@ -23,7 +23,7 @@
 | [scripts](../../../packages/cli/src/README.md) | 59/59 |
 | [scripts/i18n](../../../packages/cli/src/i18n/README.md) | 57/57 |
 | [scripts/markdown](../../../packages/cli/src/markdown/README.md) | 46/46 |
-| [scripts/migration](../../scripts/README.md) | 45/45 |
+| [scripts/migration](../../../scripts/maintenance/README.md#history) | 45/45 |
 | [scripts/shared](../../../packages/cli/src/README.md#modules) | 42/42 |
 | [scripts/skills](../../../packages/cli/src/skills/README.md) | 42/42 |
 

@@ -12,7 +12,7 @@ A reusable seed must distinguish host facts from templates and its own migration
 
 ## Decision
 
-Content modules use the shared documentation methods, while host code keeps its own language and verification commands. The [minimal-combination decision](2026-09-18-minimal-capability-adoption.md) partially supersedes mandatory bilingual composition: public documentation and Guide can be adopted without i18n. The [capability-rollout decision](2026-09-18-capability-rollout.md) extends independent adoption to the other ordinary content modules and development methods; Notes retains i18n. Module adoption follows an explicit checklist. Migration-only tools and Python acceptance fixtures live under migration/scripts; reusable tools stay in scripts. Git pairing drivers are configured explicitly, never by dependency installation.
+Content modules use the shared documentation methods, while host code keeps its own language and verification commands. The [minimal-combination decision](2026-09-18-minimal-capability-adoption.md) partially supersedes mandatory bilingual composition: public documentation and Guide can be adopted without i18n. The [capability-rollout decision](2026-09-18-capability-rollout.md) extends independent adoption to the other ordinary content modules and development methods; Notes retains i18n. Module adoption follows an explicit checklist. [Repository maintenance tools](../../../../scripts/maintenance/README.md) and [adoption fixtures](../../../../packages/cli/tests/adoption/README.md) have separate source owners; migration retains historical evidence. Git pairing drivers are configured explicitly, never by dependency installation.
 
 ## Alternatives considered
 

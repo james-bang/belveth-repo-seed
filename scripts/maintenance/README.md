@@ -1,5 +1,5 @@
 ---
-description: "Check delivered resource completeness and run read-only exit preflight against a specified host."
+description: "Check delivered resources, frozen import evidence and a selected host’s exit preconditions."
 ---
 
 # Resource delivery and exit checks
@@ -13,6 +13,7 @@ Check delivered resource completeness and run read-only exit preflight against a
 ## Table of Contents
 
 - [Architecture and exit checks](#checks)
+- [Historical evidence](#history)
 - [Exit capabilities](#exit)
 - [Replace owners or methods](#replace)
 
@@ -23,6 +24,14 @@ Check delivered resource completeness and run read-only exit preflight against a
 Run `pnpm run verify-resources` from the repository root.
 
 [verify-resources.ts](verify-resources.ts) creates a temporary host from the single [assets](../../packages/cli/assets) source tree and checks all delivered links and bilingual structure. Installed acceptance also compares tarball resource bytes and runs the real CLI. The resource tree describes delivered files without a second ownership registry or dependency graph. Runtime and static resources must be complete; [capability-exit.ts](capability-exit.ts) independently preserves historical exit protection.
+
+<a id="history"></a>
+
+## Historical evidence
+
+Run `pnpm run verify-migration` from the repository root. [verify-migration.ts](verify-migration.ts) checks the original, patch and reference hashes retained in the [frozen ledger](../../migration/files.json). Both file lists describe completed imports; historical target paths and hashes do not constrain current code or require new files to be registered. Missing or changed evidence fails without writing files. Jointly changing the ledger and its inputs remains a Git review responsibility.
+
+`pnpm run test:all` includes this check, including in the repository CI workflow. The ordinary documentation aggregate checks current documents and delivered resources. The [closure decision](../../.agents/notes/implemented/process/2026-11-09-source-import-closure.md) records the cutoff and future-import policy; [workspace acceptance](../../packages/cli/tests/workspace-acceptance.ts) exercises source evolution and evidence violations in an independent repository and clone.
 
 <a id="exit"></a>
 

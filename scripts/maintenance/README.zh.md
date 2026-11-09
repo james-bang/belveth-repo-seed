@@ -1,5 +1,5 @@
 ---
-description: "检查交付资源完整性，并对指定宿主执行只读退出预检。"
+description: "检查交付资源、冻结引入证据及指定宿主的退出前提。"
 ---
 
 # 资源交付与退出检查
@@ -13,6 +13,7 @@ description: "检查交付资源完整性，并对指定宿主执行只读退出
 ## 目录
 
 - [架构与退出检查](#checks)
+- [历史证据](#history)
 - [退出能力](#exit)
 - [替换归属或方法](#replace)
 
@@ -23,6 +24,14 @@ description: "检查交付资源完整性，并对指定宿主执行只读退出
 从仓库根目录运行 `pnpm run verify-resources`。
 
 [verify-resources.ts](verify-resources.ts) 从唯一的 [assets](../../packages/cli/assets) 源树生成临时宿主，校验全部交付链接和双语结构。安装验收另外对比 tarball 资源字节并运行真实 CLI。资源树本身描述交付文件，不维护第二套模块归属或依赖图。运行时与静态资源必须完整，历史退出保护由 [capability-exit.ts](capability-exit.ts) 独立维护。
+
+<a id="history"></a>
+
+## 历史证据
+
+从仓库根目录运行 `pnpm run verify-migration`。[verify-migration.ts](verify-migration.ts)校验[冻结账本](../../migration/files.json)中保留的原文、补丁和参考文件哈希。两份文件列表均描述已完成引入；历史目标路径与哈希不约束当前代码，也不要求登记新文件。证据缺失或变化时失败，不写文件。清单和输入被同时修改仍由 Git 审查保护。
+
+`pnpm run test:all` 包含此检查，仓库 CI 工作流也调用该完整自检。日常文档聚合检查当前文档和交付资源。[收束决定](../../.agents/notes/implemented/process/2026-11-09-source-import-closure.zh.md)记录截止版本与再次引入政策；[整仓验收](../../packages/cli/tests/workspace-acceptance.ts)在独立仓库和 clone 中演练源码演进及证据违规。
 
 <a id="exit"></a>
 

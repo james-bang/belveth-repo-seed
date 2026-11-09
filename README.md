@@ -59,7 +59,7 @@ Commit language files with their sidecar so ordinary clones can recover confirme
 | Command | Responsibility |
 |---|---|
 | `pnpm run build:cli` | Build the executable |
-| `pnpm run test:docs` | One aggregate lint, translation prompt, active provenance and delivered resources |
+| `pnpm run test:docs` | One aggregate lint, translation prompt and delivered resources |
 | `pnpm run lint` | Repository and package type checks |
 | `pnpm run test:tools` | Wiki, shared documentation, Notes and i18n regression tests |
 | `pnpm run test:acceptance:workspace` | Independent repository and ordinary clone recovery |
@@ -67,6 +67,7 @@ Commit language files with their sidecar so ordinary clones can recover confirme
 | `pnpm run test:acceptance:adoption` | Independent host adoption, business tasks and safe withdrawal |
 | `pnpm run test:acceptance:host-package` | Installed aggregate, host boundaries and specialized operations |
 | `pnpm run test:acceptance:wiki-package` | Installed Wiki contracts, schemas, paths and file protection |
+| `pnpm run verify-migration` | Verify frozen source imports and historical evidence |
 | `pnpm run test:all` | All required local checks |
 
 [Configuration](.belveth/config.yml) selects `docs`, `notes` and `i18n` here. [Markdown scope](.belveth/legacy/markdown-scope.manifest.json) and [pairing scope](.belveth/legacy/translation-pairing.manifest.json) retain their existing paths. CI supplies a trusted pre-change `DSH_ARCHIVE_BASE_REF`; `bv lint --base <commit>` overrides it. [Exit preflight](scripts/maintenance/README.md#exit) protects retained content and history when checks are withdrawn. Business validation belongs to the host.

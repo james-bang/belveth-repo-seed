@@ -28,4 +28,4 @@ CLI 同时使用 test 和 tests 目录，两份 package-acceptance 入口覆盖�
 
 ## 后果
 
-维护者使用单一测试树与明确的验收名称。直接使用源码路径的调用方需要更新。运行时行为、安装资源、宿主配置与保留历史保持不变。双语导航、TypeScript 输入、测试发现及活动 OpenKnowledge 追溯跟随移动文件。[实施记录](../../../../migration/records/test-layout/acceptance.md)维护实际验证与剩余边界。
+维护者使用单一测试树与明确的验收名称。直接使用源码路径的调用方需要更新。运行时行为、安装资源、宿主配置与保留历史保持不变。双语导航、TypeScript 输入和测试发现跟随移动文件。来源署名与冻结迁移证据遵循[收束决定](2026-11-09-source-import-closure.zh.md)。[实施记录](../../../../migration/records/test-layout/acceptance.md)维护实际验证与剩余边界。

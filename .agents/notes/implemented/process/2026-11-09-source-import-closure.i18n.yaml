@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   bv i18n confirm .agents/notes/implemented/process/2026-11-09-source-import-closure.md
+2026-11-09-source-import-closure.md: 50bb462d0b8c49564649fc92c28e295c1d3abb99
+2026-11-09-source-import-closure.zh.md: bfefa47f1c10a3a892171efbecc873088757b5e3

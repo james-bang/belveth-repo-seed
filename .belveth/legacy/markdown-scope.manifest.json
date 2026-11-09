@@ -9,7 +9,6 @@
     "migration/*.md",
     "migration/designs/**/*.md",
     "migration/records/**/*.md",
-    "migration/scripts/**/*.md",
     "packages/cli/README*.md",
     "packages/cli/AGENTS.md",
     "packages/cli/assets/docs/**/*.md",

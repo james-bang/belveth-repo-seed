@@ -26,7 +26,7 @@
 | migration/scripts/verify-migration.ts：verifyMigration 导出、MigrationManifest.sourceCommit 类型字段 | 无外部调用或字段读取；保留 CLI 和来源 JSON 元数据 |
 | capabilities/content-lifecycle.ts 与 adoption-acceptance.ts：replacementReviews | 删除每次原样输出的三条人工判词及专用样例；保留真实 Guide 执行、业务保护和历史语义审查 |
 
-代码位置通过 [scripts](../../../packages/cli/src/README.zh.md)及[迁移工具](../../scripts/README.zh.md)导航。只服务已删除 API 的断言随之移除；共享链接定位器仍由实际使用的规范化和检查路径验证。三个被删除文档的当前补丁与清单项同步撤下，历史 Markdown 入站仅修复链接，原始证据保留。
+代码位置通过 [scripts](../../../packages/cli/src/README.zh.md)及[迁移工具](../../../scripts/maintenance/README.zh.md#history)导航。只服务已删除 API 的断言随之移除；共享链接定位器仍由实际使用的规范化和检查路径验证。三个被删除文档的当前补丁与清单项同步撤下，历史 Markdown 入站仅修复链接，原始证据保留。
 
 ## 验证结果
 

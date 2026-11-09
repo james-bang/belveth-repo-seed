@@ -6,7 +6,7 @@ Status: implemented
 
 [Legacy 包决定](../architecture/2026-09-23-legacy-package.zh.md)部分替代本记录的源码位置与交付形式条款。这些条款描述源码复制式接入，包交付遵循新归属；独立的职责、追溯与生命周期理由继续有效。
 
-[Legacy 决定](../architecture/2026-09-23-legacy-package.zh.md)结束 DSH 当前目标及补丁的持续维护。本记录保留历史保真与组织理由；活动 CLI/OpenKnowledge 追溯独立维护。
+[来源引入收束决定](2026-11-09-source-import-closure.zh.md)维护 DSH 与 CLI/OpenKnowledge 目标及补丁持续维护的结束边界。本记录保留历史保真与组织理由。
 
 ## 问题
 
@@ -18,7 +18,7 @@ Status: implemented
 
 这些属于 seed 维护材料，不是新的可选模块或宿主注册表。受管理范围内的每份能力工具文件都有明确的不交付例外。架构检查拒绝交付材料引用这两个目录，也检查符号链接解析后的真实目标。宿主继续通过自身入口与配置声明能力选择、事实及检查。
 
-[迁移目录](../../../../migration/README.zh.md)保留来源原文、当前精确补丁、适配与文件总账、历史设计和证据、来源验证及迁移维护验收。历史原始输出与冻结 Notes 保持字节和路径不变；非冻结历史 Markdown 仅修复必要链接。当前追溯更新迁移后的目标路径，不改写来源身份。
+[迁移目录](../../../../migration/README.zh.md)保留冻结来源原文、补丁、适配与文件总账、历史设计和证据。[维护检查](../../../../scripts/maintenance/README.zh.md#history)独立于当前目标校验保留证据。历史原始输出与冻结 Notes 保持字节和路径不变；非冻结历史 Markdown 仅修复必要链接。
 
 ## 考虑过的替代方案
 

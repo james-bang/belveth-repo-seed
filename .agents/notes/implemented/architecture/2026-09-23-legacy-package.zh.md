@@ -14,7 +14,7 @@ Status: implemented
 
 资源在 `packages/cli/assets` 维护，代码在 `packages/cli/src` 维护。根指令链接包内源文件；Skills 和 Notes 规则仍是手动采用副本。实际 Notes 与冻结归档保留根目录归属。宿主 `.belveth/legacy/` 清单仍相对项目根，不回退旧位置，也不要求宿主 scripts 目录。工作区依赖 `@belveth/cli` 和自身迁移工具链。仓库退出检查保留调用者工作目录。
 
-DSH 仍是已完成的来源引入：许可与 NOTICE 保留身份和采用提交，历史清单条目与来源补丁冻结。Git、决定和测试维护当前行为。再次主动引入 DSH 改动时单独记录来源。CLI/OpenKnowledge 活动追溯继续独立维护。
+DSH 仍是已完成的来源引入：许可与 NOTICE 保留身份和采用提交，历史清单条目与来源补丁冻结。Git、决定和测试维护当前行为。再次主动引入 DSH 改动时单独记录来源。[来源引入收束决定](../process/2026-11-09-source-import-closure.zh.md)结束 CLI/OpenKnowledge 目标及补丁的持续维护，同时保留其证据与署名。
 
 [职责决定](../process/2026-09-22-script-responsibility-layout.zh.md)和[维护决定](../process/2026-09-21-capability-maintenance-ownership.zh.md)的源码位置条款遵循上述归属。独立职责、来源和生命周期理由仍有效；仅凭包装变化，没有整篇历史 Note 被完全替代。
 

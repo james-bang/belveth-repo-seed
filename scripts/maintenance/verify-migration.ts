@@ -1,16 +1,14 @@
-/** Check active OpenKnowledge adaptations and preserve completed migration evidence. */
+/** Check frozen source imports and their recorded evidence independently of current implementation. */
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 interface MigrationFile {
   target: string
-  targetHash: string
   original: string | null
   originalHash: string | null
   patch: string | null
   patchHash: string | null
-  change: string
 }
 interface MigrationManifest {
   files: MigrationFile[]
@@ -25,16 +23,10 @@ function verifyMigration(root: string): string[] {
   const check = (path: string, expected: string): void => {
     const file = resolve(root, path)
     if (!existsSync(file)) violations.push(`${path}: recorded file is missing`)
-    else if (sha256(file) !== expected) violations.push(`${path}: unrecorded change; review and update the migration ledger`)
+    else if (sha256(file) !== expected) violations.push(`${path}: preserved evidence changed; restore the recorded bytes`)
   }
-  for (const file of manifest.files) {
-    check(file.target, file.targetHash)
-    if (file.original !== null) check(file.original, file.originalHash!)
-    if (file.patch !== null) check(file.patch, file.patchHash!)
-    if (!file.change) violations.push(`${file.target}: missing change record`)
-  }
-  // Historical target hashes describe the completed import, not today's implementation.
-  for (const file of manifest.historicalFiles) {
+  // Target paths and hashes describe recorded imports, not the current implementation.
+  for (const file of [...manifest.files, ...manifest.historicalFiles]) {
     if (file.original !== null) check(file.original, file.originalHash!)
     if (file.patch !== null) check(file.patch, file.patchHash!)
   }
@@ -49,5 +41,5 @@ if (process.argv[1] && import.meta.filename === resolve(process.argv[1])) {
     console.error(`verify-migration: ${violations.join('\n')}`)
     process.exit(1)
   }
-  console.log('verify-migration: active targets and preserved historical evidence match the migration ledger.')
+  console.log('verify-migration: preserved source imports and historical evidence match the frozen ledger.')
 }

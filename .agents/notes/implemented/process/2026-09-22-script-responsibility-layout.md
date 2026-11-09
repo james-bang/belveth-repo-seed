@@ -34,7 +34,7 @@ This decision partially supersedes [capability maintenance ownership](../../impl
 
 ## Consequences
 
-Source-path callers must update, while public command entry points remain compatible. Responsibility directories identify code ownership and host delivery scope; cross-directory consumers import the owning implementation without another shared wrapper layer. Pairing and exact provenance patches follow current target paths without changing source identities or historical bytes.
+Source-path callers must update, while public command entry points remain compatible. Responsibility directories identify code ownership and host delivery scope; cross-directory consumers import the owning implementation without another shared wrapper layer. Pairing follows current target paths. The [source-import closure decision](2026-11-09-source-import-closure.md) freezes provenance patches while preserving source identities and historical bytes.
 
 Missed paths can break clean clones, module removal or delivery even when local imports compile, so complete host acceptance remains necessary. This refactor does not prove arbitrary external host compatibility.
 

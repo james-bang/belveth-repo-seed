@@ -14,7 +14,7 @@ Installed tools own executable code and dependencies; hosts own adopted instruct
 
 Resources are maintained under `packages/cli/assets`, code under `packages/cli/src`. Root instructions link to package sources; Skills and Notes rules remain manually adopted copies. Actual Notes and frozen archives retain root ownership. Host `.belveth/legacy/` manifests remain project-relative, with no fallback to former paths; no host scripts directory is required. The workspace depends on `@belveth/cli` and its own migration toolchain. Repository exit checks preserve the caller's working directory.
 
-DSH remains a completed source import: licenses and NOTICE preserve identity and adopted commits; historical ledger entries and source patches stay frozen. Git, decisions and tests maintain current behavior. Any deliberate new DSH import records its own provenance. CLI/OpenKnowledge active provenance remains independently maintained.
+DSH remains a completed source import: licenses and NOTICE preserve identity and adopted commits; historical ledger entries and source patches stay frozen. Git, decisions and tests maintain current behavior. Any deliberate new DSH import records its own provenance. The [source-import closure decision](../process/2026-11-09-source-import-closure.md) closes ongoing CLI/OpenKnowledge target and patch maintenance while retaining its evidence and attribution.
 
 The source-location clauses in the [responsibility decision](../process/2026-09-22-script-responsibility-layout.md) and [maintenance decision](../process/2026-09-21-capability-maintenance-ownership.md) follow these owners. Their independent responsibility, attribution and lifecycle rationale remains applicable; no historical Note is wholly superseded by packaging alone.
 
