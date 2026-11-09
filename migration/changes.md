@@ -432,7 +432,7 @@ codebase-wiki 在 `.belveth/entrance-snippet.md` 维护合入宿主根 AGENTS.md
 
 ## K13 — 固定 MVP 知识维护设计
 
-[MVP 设计](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)将当前集成范围限定为 Wiki、Notes 与 i18n 的固定组合，明确分层 CLI、五类知识正文、宿主配置及维护验收要求。插件接口与通用组合后置，文档维护详情归提交信息，log.md 作为可重建索引。本文及[新提案](../.agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)记录目标设计，不代表产品实现或运行验收已完成。
+[MVP 设计](../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)将当前集成范围限定为 Wiki、Notes 与 i18n 的固定组合，明确分层 CLI、五类知识正文、宿主配置及维护验收要求。插件接口与通用组合后置，文档维护详情归提交信息，log.md 作为可重建索引。本文及[新提案](../.agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)记录目标设计，不代表产品实现或运行验收已完成。
 
 原无服务框架提案增加当前 MVP 方向的双语交叉引用，保留此前动机、交付证据及原有未提交内容。该提案仍在 CLI/OpenKnowledge 活动追溯清单内，因此同步正文补丁与目标哈希；不修改 DSH 冻结追溯、已封存 Notes 或产品实现。
 
@@ -449,3 +449,9 @@ Wiki 实现从 lint 聚合中分离到 `wiki-lint.ts`，规则行为保持；新
 [测试与维护目录决定](../.agents/notes/implemented/process/2026-11-09-test-and-maintenance-layout.zh.md)将可执行测试与整仓恢复验收集中到 packages/cli/tests，仓库维护程序归入 scripts/maintenance。工作区和包使用相同的 workspace、wiki-package、host-package 验收名称，保留各自断言、输出位置及覆盖状态，不增加旧名转发。领域单元测试保持原位。
 
 活动 OpenKnowledge 条目保留来源身份，移动目标登记 previousTarget，补丁与目标哈希按当前路径更新。历史原文、historicalFiles 和历史补丁保持不变；历史 Markdown 仅修复指向当前目标的导航，已登记导航参考随之更新哈希。[实施记录](records/test-layout/acceptance.md)维护 PDCA、独立审查及实际验证边界。
+
+## K16 — 项目文档与交付规则分离
+
+[项目文档归属决定](../.agents/notes/implemented/process/2026-11-09-project-documentation-ownership.zh.md)将根 docs 改为实际项目文档目录，交付规则继续由 packages/cli/assets 维护。MVP 产品设计移入 docs/designs，保留正文、状态和实施边界，只修必要链接；来源引入设计与历史证据继续归 migration。当前说明与包内规则分别声明扫描和双语范围，既有中文设计具有明确格式例外。
+
+配对清单的可选 terminology 只选择简报术语输入，默认宿主路径及 seed 交付保持原样。仓库提示词检查通过已有项目选择参数读取包内资源。新生成记录和当前诊断不再引用固定的规则目录。活动 OpenKnowledge 条目按本轮正文与链接更新补丁及哈希，冻结来源、历史补丁和原始结果不改写。[实施记录](records/documentation-ownership/acceptance.md)维护实际验收与独立审查。

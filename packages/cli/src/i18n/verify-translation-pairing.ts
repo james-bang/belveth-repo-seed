@@ -8,7 +8,7 @@ import { checkResult, type Result } from '../result.ts'
  * checks exact index bytes for hooks. A check or write named with pair paths
  * touches only those pairs, so update iteration does not pay for a corpus
  * scan. Translation quality remains a review responsibility.
- * See `docs/i18n/README.md` for the owning contract.
+ * The project entry selects the owning bilingual contract.
  */
 
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
@@ -127,7 +127,7 @@ if (request.scope === 'pairs') {
   })
   if (rejected.length > 0 || (!indexMode && absent.length > 0)) {
     for (const anchor of rejected) {
-      problems.push(`verify-translation-pairing: ${anchor} is not an in-scope pair (excluded or outside the documentation corpus; see docs/i18n/README.md)`)
+      problems.push(`verify-translation-pairing: ${anchor} is not an in-scope pair (excluded or outside the configured documentation corpus)`)
     }
     for (const anchor of absent) {
       problems.push(`verify-translation-pairing: ${anchor} names no pair on disk (none of its three files exist)`)
@@ -179,7 +179,7 @@ for (const source of sources) {
   if (isExcluded(source)) continue
   const { zh } = translationPairPaths(source)
   if (!repositoryFileExists(zh)) {
-    errors.push(`${source}: in-scope documentation must merge bilingual (docs/i18n/README.md); add the counterpart and record the pair`)
+    errors.push(`${source}: in-scope documentation must merge bilingual; add the counterpart and record the pair`)
     state.set(source, 'missing')
   }
 }
@@ -344,7 +344,7 @@ if (errors.length === 0) {
   return finish(0)
 }
 
-problems.push('verify-translation-pairing: bilingual pairing rules violated (see docs/i18n/README.md):')
+problems.push('verify-translation-pairing: configured bilingual pairing rules violated:')
 for (const message of errors) problems.push(`  ${message}`)
 return finish(1)
 }

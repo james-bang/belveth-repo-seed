@@ -29,6 +29,8 @@ seed 将公共 OKF 契约安装到项目 `.belveth/SCHEMA.md`，将 Pack 文件�
 
 旧 `bv-legacy verify-*` 检查由 `bv lint` 聚合承接；配对写入改为 `bv i18n confirm`，简报改为 `bv i18n brief`，归档写入改为 `bv notes seal --base <commit>`。`.belveth/legacy/` 宿主清单、sidecar、恢复历史和归档格式保留。Git driver 已注册的宿主按[合并驱动说明](src/i18n/merge-setup.zh.md)更新路径并验证；不能把修改脚本路径当成自动完成迁移。
 
+简报术语可以在配对清单中选择，见 [i18n 配置](src/i18n/README.zh.md#internals)。
+
 ### 维护包内资源
 
 框架契约由 [assets/common/SCHEMA.md](assets/common/SCHEMA.md) 维护。内置 Pack 是 `assets/packs/codebase-wiki/` 下的普通文件树，以 [.belveth/SCHEMA.md](assets/packs/codebase-wiki/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，seed 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 seed 仍保留项目已有文件。

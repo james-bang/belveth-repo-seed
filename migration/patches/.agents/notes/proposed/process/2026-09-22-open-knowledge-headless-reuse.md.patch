@@ -13,7 +13,7 @@
 +
 +## Proposal
 +
-+The next integration step follows the [fixed MVP proposal](../architecture/2026-10-16-belveth-mvp-integration.md) and its [full design](../../../../migration/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md). Wiki, Notes and i18n form a fixed composition; plugin assembly and the `plugins` configuration described below remain deferred and are not MVP requirements. This scope decision preserves the extraction rationale and delivery evidence recorded here; it does not establish a replacement of shipped tools.
++The next integration step follows the [fixed MVP proposal](../architecture/2026-10-16-belveth-mvp-integration.md) and its [full design](../../../../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md). Wiki, Notes and i18n form a fixed composition; plugin assembly and the `plugins` configuration described below remain deferred and are not MVP requirements. This scope decision preserves the extraction rationale and delivery evidence recorded here; it does not establish a replacement of shipped tools.
 +
 +The [first-stage extraction design](../../../../migration/designs/completed/2026_09_23-01-OpenKnowledge独立CLI抽取设计.md) defines the initial delivery: extract seed, lint, codebase-wiki and the adapted Wiki/OKF Skills before integrating existing capabilities. Use plain Pack data and rule functions; defer generic plugin registration and lifecycle. Its configuration uses `content.dir`, `pack` and optional `schemas`; extra exclusions use `.belvethignore`, and lint reports MDX through `project-no-mdx`. The plugin model, capability assignments and `plugins` configuration below describe the later integration direction, not first-stage requirements.
 +

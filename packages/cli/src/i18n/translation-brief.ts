@@ -220,7 +220,7 @@ function plainTerm(cell: string): string {
 /**
  * Parse the data rows of the terminology table.
  *
- * @param terminology - Full `docs/i18n/terminology.md` contents.
+ * @param terminology - Full contents of the selected terminology table.
  * @returns Rows in table order.
  */
 export function parseTerminologyRows(terminology: string): TerminologyRow[] {
@@ -272,7 +272,7 @@ function rowOccurs(row: TerminologyRow, direction: BriefDirection, text: string)
  * Select the terminology rows whose source-language term occurs in the
  * changed text (old and new states combined).
  *
- * @param terminology - Full `docs/i18n/terminology.md` contents.
+ * @param terminology - Full contents of the selected terminology table.
  * @param direction - Update direction; decides which columns to match.
  * @param changedText - Concatenated old and new text of the changed spans.
  * @returns Matched rows in table order.
@@ -482,23 +482,23 @@ export function renderTranslationBrief(input: TranslationBriefInput): string {
       out.push('')
       out.push('## Whole-document update required')
       out.push('')
-      out.push(`${input.scope.reason} Open \`${input.counterpartPath}\` directly, locate the affected regions yourself, and reconcile under docs/i18n/translation-rules.md.`)
+      out.push(`${input.scope.reason} Open \`${input.counterpartPath}\` directly, locate the affected regions yourself, and reconcile under the bilingual rules selected by the project entry.`)
       break
     default:
       input.scope satisfies never
   }
   if (input.terminology.length > 0) {
     out.push('')
-    out.push('## Binding terminology rows matching this change (docs/i18n/terminology.md)')
+    out.push('## Binding terminology rows matching this change')
     out.push('')
     out.push('| English | 中文 | 首次出现 | 不要译作 | 备注 |')
     out.push('|---|---|---|---|---|')
     for (const row of input.terminology) out.push(row.line)
     out.push('')
-    out.push('For any term you introduce that is not listed above, consult the full table before inventing a rendering.')
+    out.push('For any term you introduce that is not listed above, consult the terminology table selected by the project pairing manifest before inventing a rendering.')
   }
   out.push('')
-  out.push('## Rules digest (full rules: docs/i18n/translation-rules.md)')
+  out.push('## Rules digest (project entry selects the full rules)')
   out.push('')
   out.push(...(input.direction === 'en-to-zh' ? ZH_TARGET_DIGEST : EN_TARGET_DIGEST))
   out.push('')

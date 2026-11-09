@@ -60,7 +60,7 @@ The [static contract design](designs/completed/2026_09_23-05-公共契约与Pack
 
 The [Pack entrance revision](records/static-contracts/entrance-snippet-20260924/acceptance.md) places root AGENTS.md entry text in each Pack’s `entrance-snippet.md`, with manual path adjustment and installation checks.
 
-The [Legacy-to-CLI integration design](designs/completed/2026_11_09-01-Legacy向CLI整合与退役方案.md) is implemented and locally accepted. The [PDCA execution record](records/legacy-cli-integration/acceptance.md) records the unified CLI, current-branch package removal, preserved history and old-version support boundaries. Complete Wiki content and the maintenance index remain separate work under the [fixed MVP design](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md).
+The [Legacy-to-CLI integration design](designs/completed/2026_11_09-01-Legacy向CLI整合与退役方案.md) is implemented and locally accepted. The [PDCA execution record](records/legacy-cli-integration/acceptance.md) records the unified CLI, current-branch package removal, preserved history and old-version support boundaries. Complete Wiki content and the maintenance index remain separate work under the [fixed MVP design](../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md).
 
 <a id="layout"></a>
 
@@ -84,7 +84,7 @@ Records are grouped under batch-one, scripts-readme, design-routing, notes, firs
 
 ## Ownership
 
-Read [migration rules](AGENTS.md) before creating or moving migration material. Full migration designs live in migration/designs; adopted project documentation follows the docs rules. [Scripts](../packages/cli/src/README.md) own tool usage and tests; [Agent Notes](../packages/cli/assets/.agents/notes/README.md) own maintained decision rationale. Source snapshots provide evidence, not active instructions.
+Read [migration rules](AGENTS.md) before creating or moving migration material. Source-import and migration designs live in migration/designs; BelVeth product designs live in [project documentation](../docs/README.md); adopted project documentation follows the docs rules. [Scripts](../packages/cli/src/README.md) own tool usage and tests; [Agent Notes](../packages/cli/assets/.agents/notes/README.md) own maintained decision rationale. Source snapshots provide evidence, not active instructions.
 
 ## Dev Note
 

@@ -41,6 +41,8 @@ The practical rule this gate creates: **when a PR edits either side of a paired 
 
 The gate's limit, stated plainly: **a green gate means the pair was confirmed consistent at these exact contents, not that the confirmation was sound.** It checks hashes and Markdown structure; it cannot judge whether the two sides say the same thing, or whether the wording is accurate, well-termed, and natural — that is the reviewer's half of the contract, per [translation-rules.md](translation-rules.md). A re-recorded pair with a sloppy counterpart passes the gate; it must not pass review.
 
+Briefs read the optional terminology file from the pairing manifest, relative to the project root; omitted configuration keeps docs/i18n/terminology.md. The file must be inside the project without symlinks. Missing explicit input fails. This setting does not change seed destinations or prompt validation inputs; the project entry selects the terminology used for routine translation.
+
 ## Scope and exclusions
 
 **Scope**: [translation-pairing.manifest.json](../../.belveth/legacy/translation-pairing.manifest.json) declares `include` and `ignore` as repository-relative globs and `excluded` as documented exact-path or directory exceptions. `include` matches English anchor paths; translations and sidecars share that scope. For example, `docs/guide/**/*.md` requires pairs only in that tree while root README can remain single-language. To include every README regardless of basename case, use `**/[Rr][Ee][Aa][Dd][Mm][Ee].md`. Verification, confirmation, briefs, link locale resolution, and merging use the same active scope.

@@ -1,0 +1,31 @@
+# Agent Note: Project documentation and delivered rules
+
+Status: implemented
+
+English | [中文](2026-11-09-project-documentation-ownership.zh.md)
+
+## Problem
+
+Root docs aliases CLI rule assets, so the apparent project documentation directory actually edits material delivered to other projects. The MVP product design also lives among source-import designs. Briefing's fixed terminology path requires that alias even though terminology and project pages have different owners.
+
+## Decision
+
+[Root docs](../../../../docs/README.md) is a real directory for BelVeth's implemented architecture and product designs. [CLI assets](../../../../packages/cli/assets/) remain the editable source of delivered rules and templates. Source-import designs and version-specific evidence remain in migration. The [MVP design](../../../../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md) keeps its original content, accepted-design status and implementation limits; navigation follows its new location. Its existing Chinese-only format has an explicit pairing exemption. The [MVP proposal](../../proposed/architecture/2026-10-16-belveth-mvp-integration.md) remains proposed.
+
+The repository pairing manifest explicitly selects package terminology through its optional terminology field. Briefs use that project-relative file; absent configuration keeps docs/i18n/terminology.md. Explicit missing, external or symlinked paths fail without a default replacement. The field only selects briefing input, not seed destinations or prompt resources. Repository prompt validation uses the existing project selector to check package assets. Ordinary host delivery and default paths remain unchanged.
+
+Project pages and delivered sources have separate Markdown and bilingual scope entries. Root project rules and the preserved Chinese design are explicit format exemptions. Clone recovery checks real project docs and its confirmed history; it no longer depends on a directory alias.
+
+This decision limits the [migration organization decision](2026-09-17-migration-material-organization.md) to source-import designs and migration evidence. Its topic grouping, historical preservation and version-bound validation remain useful. The [unified CLI decision](../architecture/2026-11-09-unified-knowledge-cli.md) retains resource ownership and host protection. Neither Note is fully superseded or eligible for archival.
+
+## Alternatives considered
+
+**Copy all delivered rules into project docs:** this preserves the ownership ambiguity and duplicates maintained prose.
+
+**Keep the directory alias and put project pages elsewhere:** the conventional documentation entry still presents templates as this project's explanation.
+
+**Introduce general resource relocation configuration:** this adds delivery and link-rewriting policy beyond the two current input bindings. The existing project selector and one briefing field cover the actual consumers.
+
+## Consequences
+
+Maintainers can edit project explanations without changing host templates. Direct consumers of the old alias must use canonical assets or real project pages. The terminology field adds one validated host configuration input; default hosts require no migration. Frozen sources, historical patches, sealed Notes and raw evidence keep their bytes. The [execution record](../../../../migration/records/documentation-ownership/acceptance.md) owns PDCA, independent review and executed results.

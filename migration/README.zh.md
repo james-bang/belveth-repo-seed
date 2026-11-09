@@ -60,7 +60,7 @@ DSH/legacy 来源引入已完成。[清单](files.json)以 `historicalFiles` 保
 
 [Pack 入口修订](records/static-contracts/entrance-snippet-20260924/acceptance.md)将根 AGENTS.md 入口文字归入各 Pack 的 `entrance-snippet.md`，并验证手动路径调整与安装交付。
 
-[Legacy 向 CLI 整合设计](designs/completed/2026_11_09-01-Legacy向CLI整合与退役方案.md)已实施并通过本地验收。[PDCA 实施记录](records/legacy-cli-integration/acceptance.md)记录统一 CLI、当前分支删旧、历史保护和旧版支持边界。完整 Wiki 正文与维护索引继续由[固定 MVP 设计](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)单独验收。
+[Legacy 向 CLI 整合设计](designs/completed/2026_11_09-01-Legacy向CLI整合与退役方案.md)已实施并通过本地验收。[PDCA 实施记录](records/legacy-cli-integration/acceptance.md)记录统一 CLI、当前分支删旧、历史保护和旧版支持边界。完整 Wiki 正文与维护索引继续由[固定 MVP 设计](../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)单独验收。
 
 <a id="layout"></a>
 
@@ -84,7 +84,7 @@ DSH/legacy 来源引入已完成。[清单](files.json)以 `historicalFiles` 保
 
 ## 材料归属
 
-创建或移动迁移材料前阅读[迁移规则](AGENTS.md)。完整迁移设计位于 migration/designs；目标项目采用的文档遵循 docs 规则。[Scripts](../packages/cli/src/README.zh.md)维护工具使用与测试说明，[Agent Notes](../packages/cli/assets/.agents/notes/README.zh.md)维护当前决定理由。来源快照提供证据，不是活动指令。
+创建或移动迁移材料前阅读[迁移规则](AGENTS.md)。来源引入和迁移实施设计位于 migration/designs；BelVeth 产品设计归[项目文档](../docs/README.zh.md)；目标项目采用的文档遵循 docs 规则。[Scripts](../packages/cli/src/README.zh.md)维护工具使用与测试说明，[Agent Notes](../packages/cli/assets/.agents/notes/README.zh.md)维护当前决定理由。来源快照提供证据，不是活动指令。
 
 ## 开发备注
 

@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   bv i18n confirm docs/architecture.md
+architecture.md: e54b26fda0b35a9396053242639918222730b5d0
+architecture.zh.md: 17a2a7fe848384d232165de82b479a8194c51a04

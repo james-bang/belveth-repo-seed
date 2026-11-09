@@ -41,6 +41,8 @@
 
 门禁的限制很明确：**门禁通过意味着这组文档在当前内容上的一致性得到了确认，不代表确认本身正确可靠。** 它检查记录的 hash 与 Markdown 结构；它无法判断两侧是否在说同样的话，也无法判断措辞是否准确、术语是否得当、行文是否自然；这部分约定由评审者把关，见 [translation-rules.md](translation-rules.zh.md)。重新记录了 hash 但另一侧翻得潦草的配对能通过门禁；它不得通过评审。
 
+简报从配对清单中可选的 terminology 文件读取术语，路径相对于项目根目录；未配置时沿用 docs/i18n/terminology.md。文件必须位于项目内，不能经过符号链接。显式输入缺失时失败。该设置不改变 seed 目标或提示词检查输入，日常翻译使用的术语由项目入口选定。
+
 ## 范围与排除
 
 **范围**：[translation-pairing.manifest.json](../../.belveth/legacy/translation-pairing.manifest.json) 以仓库相对 glob 声明 `include` 与 `ignore`，以带理由的精确路径或目录例外声明 `excluded`。`include` 匹配英文基准路径，译文与 sidecar 共用该范围。例如 `docs/guide/**/*.md` 仅要求该目录树配对，根 README 可以保持单语。需要不区分文件名大小写地纳入全部 README 时，使用 `**/[Rr][Ee][Aa][Dd][Mm][Ee].md`。检查、确认、简报、链接 locale 判定与合并使用同一活动范围。

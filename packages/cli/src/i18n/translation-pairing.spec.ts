@@ -195,6 +195,13 @@ describe('translation pairing snapshots', () => {
 })
 
 describe('translation pairing manifest', () => {
+  it('accepts an explicit terminology path and rejects empty or non-string paths', () => {
+    const scope = { include: ['docs/**/*.md'], ignore: [], excluded: [] }
+    expect(parseTranslationPairingManifest(JSON.stringify({ ...scope, terminology: 'rules/terms.md' })).terminology).toBe('rules/terms.md')
+    for (const terminology of ['', '  ', 1, null]) {
+      expect(() => parseTranslationPairingManifest(JSON.stringify({ ...scope, terminology }))).toThrow('terminology must be a nonempty project-relative file path')
+    }
+  })
   it('distinguishes ignored history from sources forbidden to carry pair artifacts', () => {
     const manifest = parseTranslationPairingManifest(JSON.stringify({
       include: ['handbook/**'], ignore: ['handbook/frozen/**'], excluded: ['handbook/reference.md'],

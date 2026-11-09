@@ -16,6 +16,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
+import { projectPath } from '../config.ts'
 import { parseMarkdown } from '../markdown/markdown.ts'
 import { parseTranslationPairingRecord, translationPairPaths } from './translation-pairing-record.ts'
 import {
@@ -50,7 +51,9 @@ let checked: string[] = []
 const finish = (code: number) => checkResult('translation-brief', checked, failures, output, code)
 const manifest = parseTranslationPairingManifest(readFileSync(join(root, '.belveth/legacy/translation-pairing.manifest.json'), 'utf8'))
 const isTranslationPairSource = translationPairSourcePredicate(manifest)
-const terminology = readFileSync(join(root, 'docs/i18n/terminology.md'), 'utf8')
+const terminology = readFileSync(manifest.terminology === undefined
+  ? join(root, 'docs/i18n/terminology.md')
+  : projectPath(root, manifest.terminology), 'utf8')
 
 function isExcluded(file: string): boolean {
   return isTranslationPairingManifestExcluded(file, manifest)
@@ -100,7 +103,7 @@ function loadPair(anchor: string): PairState | string {
   const paths = translationPairPaths(anchor)
   const { zh, meta } = paths
   if (!isTranslationScopeFile(anchor, manifest) || isExcluded(anchor)) {
-    return `${anchor}: not an in-scope documentation pair (docs/i18n/README.md)`
+    return `${anchor}: not an in-scope documentation pair; review the project's bilingual scope`
   }
   const missing = [anchor, zh, meta].filter(file => !existsSync(join(root, file)))
   if (missing.length > 0) {

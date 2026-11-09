@@ -10,7 +10,7 @@ Wiki initialization, documentation methods, Notes and bilingual maintenance need
 
 ## Proposal
 
-The [MVP design](../../../../migration/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md) defines a fixed Wiki, Notes and i18n composition behind `bv`. Separate CLI presentation, application operations, domain modules and shared mechanisms. Each domain owns its rules, resources and file scope; only actual shared mechanisms move into common code.
+The [MVP design](../../../../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md) defines a fixed Wiki, Notes and i18n composition behind `bv`. Separate CLI presentation, application operations, domain modules and shared mechanisms. Each domain owns its rules, resources and file scope; only actual shared mechanisms move into common code.
 
 Deliver substantive content in all five Wiki categories, with an overview and a rebuildable maintenance index. Commit messages own documentation maintenance details; the index points to them. Seed delivers resources, while the adopting Agent integrates the root instructions and builds source-grounded content. Preserve existing host instructions, files, language scope, confirmation records and frozen history.
 

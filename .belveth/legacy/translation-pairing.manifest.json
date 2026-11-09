@@ -21,14 +21,10 @@
     "**/.pytest_cache/**",
     "**/.artifacts/**",
     "**/vendor/**",
-    "packages/cli/assets/.agents/notes/archived/**",
-    "docs/**"
+    "packages/cli/assets/.agents/notes/archived/**"
   ],
   "excluded": [
     "docs/AGENTS.md",
-    "docs/i18n/style-samples.md",
-    "docs/i18n/terminology.md",
-    "docs/i18n/translation-prompt.md",
     "migration/designs/completed/2026_09_11-01-belveth-repo-seed-设计与移植打磨指南.md",
     "migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md",
     "migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md",
@@ -38,6 +34,8 @@
     "packages/cli/assets/docs/i18n/terminology.md",
     "packages/cli/assets/docs/i18n/translation-prompt.md",
     "packages/cli/assets/.agents/notes/AGENTS.md",
-    "packages/cli/assets/.agents/notes/implemented/AGENTS.md"
-  ]
+    "packages/cli/assets/.agents/notes/implemented/AGENTS.md",
+    "docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md"
+  ],
+  "terminology": "packages/cli/assets/docs/i18n/terminology.md"
 }

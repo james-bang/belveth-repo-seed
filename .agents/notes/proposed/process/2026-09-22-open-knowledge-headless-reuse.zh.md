@@ -10,7 +10,7 @@ Agent 需要可复用的文档结构和可执行检查，以普通文件和 Git 
 
 ## 提案
 
-下一步整合遵循[固定 MVP 提案](../architecture/2026-10-16-belveth-mvp-integration.zh.md)及其[完整设计](../../../../migration/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)。Wiki、Notes 和 i18n 采用固定组合；下文的插件装配与 `plugins` 配置继续后置，不是 MVP 要求。这项范围决定保留此处记录的抽取理由与交付证据，不代表已交付工具已经被替代。
+下一步整合遵循[固定 MVP 提案](../architecture/2026-10-16-belveth-mvp-integration.zh.md)及其[完整设计](../../../../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)。Wiki、Notes 和 i18n 采用固定组合；下文的插件装配与 `plugins` 配置继续后置，不是 MVP 要求。这项范围决定保留此处记录的抽取理由与交付证据，不代表已交付工具已经被替代。
 
 [第一阶段抽取设计](../../../../migration/designs/completed/2026_09_23-01-OpenKnowledge独立CLI抽取设计.md)定义初次交付：先抽取 seed、lint、codebase-wiki 及适配后的 Wiki／OKF Skills，再整合现有能力。Pack 使用普通数据，规则使用普通函数，通用插件注册与生命周期后置。配置使用 `content.dir`、`pack` 和可选 `schemas`，额外排除使用 `.belvethignore`，lint 通过 `project-no-mdx` 报告 MDX。下文的插件模型、能力归属和 `plugins` 配置描述后续整合方向，不是第一阶段要求。
 

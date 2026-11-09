@@ -4,7 +4,7 @@
 
 - 迁移根目录只放规则、总览与跨批次总账：AGENTS.md、README 双语三件套、files.json、changes.md。长期能力清单与接入说明归[仓库根目录](../README.zh.md#adopt-modules)，不随迁移批次归档；某轮实施产生的材料不得新增在迁移根目录。
 - 报告、蒸馏、演练、原始结果、日志与该轮调整清单放入 `records/<主题>/`，同一主题放在一起，不按文件格式拆成全局 reports/results/logs。主题使用简短英文 `kebab-case`，只为实际材料建目录；整理既有材料时保留文件名，新材料在主题内使用能说明用途的名称。
-- 完整迁移设计写入 `migration/designs/`，不要写入 `docs/designs/`；后者不是 seed 迁移设计入口。实施及必需验收完成后移入 `migration/designs/completed/`，以实施记录判定完成，不能只依据设计的“已验收”状态。保留原文中的历史状态与覆盖边界，只修复必要导航。迁移设计不属于目标项目模板，也不替代 Agent Notes。
+- 来源引入与迁移实施设计写入 `migration/designs/`；BelVeth 产品设计归 [docs/designs](../docs/designs/)，项目说明归 [docs](../docs/README.zh.md)。迁移设计实施及必需验收完成后移入 `migration/designs/completed/`，以实施记录判定完成，不能只依据设计的“已验收”状态。保留原文中的历史状态与覆盖边界，只修复必要导航。迁移设计不属于目标项目模板，也不替代 Agent Notes。
 - 设计文件使用 `YYYY_MM_DD-两位序号-主题.md`，同日序号递增；保留日期、来源、依据与关联信息。状态明确为“待验收”或“已验收”，未执行的验收要求不得写成实际结果。迁移设计使用中文，延续已验收的设计格式。
 - DSH/legacy 的来源引入已完成。[清单](files.json)中的 `historicalFiles` 保留结束时的登记信息，`targetHash` 描述历史版本，不要求当前文件匹配。Legacy 及本仓库普通开发不再刷新这些条目、旧补丁或迁移总账；Git、活动决定记录和测试维护后续演进。再次主动引入 DSH 改动时，单独记录该次来源、版本和适配。
 - CLI/OpenKnowledge 的持续追溯仍由 `files` 中的活动条目维护，相关适配理由进入[差异记录](changes.md)，目标、原文及补丁哈希按原约定更新。历史条目不得被当成活动条目重新维护。

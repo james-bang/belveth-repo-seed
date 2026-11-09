@@ -3,7 +3,7 @@
  * bilingual-document pairing gate.
  */
 
-import { basename, relative, sep } from 'node:path'
+import { basename, isAbsolute, relative, sep } from 'node:path'
 import { repoPathMatches, uniqueRepoFiles } from '../repository/repo-files.ts'
 import type { Nodes } from 'mdast'
 import {
@@ -70,6 +70,8 @@ export interface TranslationPairingManifest {
   ignore: string[]
   /** Exact sources or directory prefixes that must not have counterparts or sidecars. */
   excluded: string[]
+  /** Project-relative terminology file for briefs; defaults to docs/i18n/terminology.md. */
+  terminology?: string
 }
 
 /** Whether one Markdown or sidecar path belongs to the configured active corpus. */
@@ -94,7 +96,7 @@ export function translationScopeFiles(root: string, manifest: TranslationPairing
 }
 
 /** Read a required string-list field before enforcing the external project configuration. */
-function manifestStrings(record: Record<string, unknown>, field: keyof TranslationPairingManifest): string[] {
+function manifestStrings(record: Record<string, unknown>, field: 'include' | 'ignore' | 'excluded'): string[] {
   const value = record[field]
   if (!Array.isArray(value) || !value.every((entry): entry is string => typeof entry === 'string')) {
     throw new Error(`translation-pairing.manifest.json: ${field} must be an array of strings`)
@@ -109,14 +111,20 @@ export function parseTranslationPairingManifest(content: string): TranslationPai
     throw new Error('translation-pairing.manifest.json: expected an object')
   }
   const record = value as Record<string, unknown>
-  const unsupported = Object.keys(record).filter(field => !['include', 'ignore', 'excluded'].includes(field))
+  const unsupported = Object.keys(record).filter(field => !['include', 'ignore', 'excluded', 'terminology'].includes(field))
   if (unsupported.length > 0) {
     throw new Error(`translation-pairing.manifest.json: unsupported field(s): ${unsupported.join(', ')}; every in-scope document is required`)
   }
-  const manifest = {
+  const manifest: TranslationPairingManifest = {
     include: manifestStrings(record, 'include'),
     ignore: manifestStrings(record, 'ignore'),
     excluded: manifestStrings(record, 'excluded'),
+  }
+  if (record.terminology !== undefined) {
+    if (typeof record.terminology !== 'string' || !record.terminology.trim() || isAbsolute(record.terminology)) {
+      throw new Error('translation-pairing.manifest.json: terminology must be a nonempty project-relative file path')
+    }
+    manifest.terminology = record.terminology
   }
   for (const pattern of [...manifest.include, ...manifest.ignore]) repoPathMatches('scope-probe.md', pattern)
   return manifest

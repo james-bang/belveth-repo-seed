@@ -1,6 +1,6 @@
 --- /dev/null
 +++ packages/cli/README.md
-@@ -0,0 +1,82 @@
+@@ -0,0 +1,84 @@
 +# BelVeth CLI
 +
 +English | [中文](README.zh.md)
@@ -31,6 +31,8 @@
 +Explicitly merge selected rules and commands into host AGENTS.md; seed does not merge it. After adopting Notes, establish a trusted commit baseline at the host Git root before checking archives. Existing configuration and terminology are preserved; review whether new scope is needed. Repeated seed does not establish a completed merge. Tool source links address host `node_modules/@belveth/cli`; installation in a separate tools directory requires explicit link adjustment. Remove old Wiki/OKF Skills by an explicit inventory after migrating custom methods and valid references. Seed neither deletes them nor registers Git settings.
 +
 +Old `bv-legacy verify-*` checks are covered by aggregate `bv lint`; pairing writes become `bv i18n confirm`, briefs become `bv i18n brief`, and archive writes become `bv notes seal --base <commit>`. Host `.belveth/legacy/` manifests, sidecars, recovery history and archive formats remain. Hosts with a registered Git driver update and verify it through the [merge-driver procedure](src/i18n/merge-setup.md); changing a script path alone does not establish completed migration.
++
++Briefing terminology can be selected in the pairing manifest; see [i18n configuration](src/i18n/README.md#internals).
 +
 +### Maintain packaged resources
 +

@@ -1,6 +1,6 @@
 --- /dev/null
 +++ packages/cli/README.zh.md
-@@ -0,0 +1,82 @@
+@@ -0,0 +1,84 @@
 +# BelVeth CLI
 +
 +[English](README.md) | 中文
@@ -31,6 +31,8 @@
 +把选中的规则与检查命令显式合入宿主 AGENTS.md；seed 不自动合并该文件。采用 Notes 后，先在宿主 Git 根建立可信提交基线，再检查归档。已有配置和术语会被保留，需人工审查是否补充新增范围，重复 seed 不表示已完成合并。工具源码引用指向宿主 `node_modules/@belveth/cli`；若在独立 tools 目录安装，需显式调整这些引用。Wiki/OKF 的旧 Skills 可在自定义方法及有效引用迁移后按清单删除；seed 不负责删除或注册 Git。
 +
 +旧 `bv-legacy verify-*` 检查由 `bv lint` 聚合承接；配对写入改为 `bv i18n confirm`，简报改为 `bv i18n brief`，归档写入改为 `bv notes seal --base <commit>`。`.belveth/legacy/` 宿主清单、sidecar、恢复历史和归档格式保留。Git driver 已注册的宿主按[合并驱动说明](src/i18n/merge-setup.zh.md)更新路径并验证；不能把修改脚本路径当成自动完成迁移。
++
++简报术语可以在配对清单中选择，见 [i18n 配置](src/i18n/README.zh.md#internals)。
 +
 +### 维护包内资源
 +

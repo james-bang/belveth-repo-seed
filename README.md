@@ -42,7 +42,7 @@ pnpm run test:docs
 
 ## Maintain documents
 
-Edit rules in `packages/cli/assets`, tools in `packages/cli/src`. Root instructions link directly to package resources. The `docs/` symlink supplies the standard host paths needed by bilingual tools; checks and confirmation use the canonical package sources. Root Skills and Notes rules are adopted copies; manually review and synchronize them after source changes. Actual Notes and frozen archives remain at the root. Follow [i18n](packages/cli/assets/docs/i18n/README.md) and confirm only reviewed pairs:
+Edit rules in `packages/cli/assets`, tools in `packages/cli/src`. Root instructions link directly to package resources. Read [project documentation](docs/README.md) for the implemented architecture and product designs. Project documents in `docs/` and delivered rules in `packages/cli/assets/` have separate owners. The pairing manifest selects the package terminology; prompt validation explicitly selects the package assets. Root Skills and Notes rules are adopted copies; manually review and synchronize them after source changes. Actual Notes and frozen archives remain at the root. Follow [i18n](packages/cli/assets/docs/i18n/README.md) and confirm only reviewed pairs:
 
 ```sh
 pnpm exec bv i18n confirm README.md

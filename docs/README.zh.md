@@ -1,0 +1,42 @@
+---
+description: "理解 BelVeth 已实现的架构，并查找产品设计。"
+---
+
+# BelVeth 项目文档
+
+[English](README.md) | 中文
+
+## 摘要
+
+修改 BelVeth 前先了解已实现的架构，再通过产品设计理解拟议工作及其验收边界。本目录描述 BelVeth 自身。供其他项目采用的规则与模板在 [CLI（命令行界面）资源](../packages/cli/assets/)维护。
+
+## 目录
+
+- [阅读路径](#reading)
+- [文档归属](#ownership)
+
+<a id="reading"></a>
+
+## 阅读路径
+
+先通过 [CLI 指南](../packages/cli/README.zh.md)了解安装与命令，再读[架构](architecture.zh.md)理解职责与文件归属。[MVP 设计](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)定义产品目标，其设计已验收状态不代表实施或完整 Wiki 验收已经完成。
+
+当前理由归入 [Agent Notes](../.agents/notes/README.zh.md)。[迁移材料](../migration/README.zh.md)保留来源引入和分版本证据。[仓库 README](../README.zh.md)维护开发命令。
+
+<a id="ownership"></a>
+
+## 文档归属
+
+| 内容 | 归属 |
+|---|---|
+| BelVeth 当前架构与产品设计 | 本目录 |
+| 安装后的 CLI 用法与公开命令 | CLI README |
+| 交付给其他项目的规则与模板 | packages/cli/assets |
+| 当前决定理由 | 根 Agent Notes |
+| 来源快照与迁移证据 | migration |
+
+项目页面在适用处链接交付规则。编辑项目文档不会改变 seed 的交付内容。
+
+## 开发备注
+
+无。

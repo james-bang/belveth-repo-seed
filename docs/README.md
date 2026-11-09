@@ -1,0 +1,42 @@
+---
+description: "Understand BelVeth's implemented architecture and find its product designs."
+---
+
+# BelVeth project documentation
+
+English | [中文](README.zh.md)
+
+## Summary
+
+Read the implemented architecture before changing BelVeth, and use product designs to understand proposed work and its acceptance boundaries. This directory describes BelVeth itself. Rules and templates for other projects are maintained in [CLI assets](../packages/cli/assets/).
+
+## Table of Contents
+
+- [Reading path](#reading)
+- [Document ownership](#ownership)
+
+<a id="reading"></a>
+
+## Reading path
+
+Start with the [CLI guide](../packages/cli/README.md) for installation and commands, then read [architecture](architecture.md) for responsibilities and file ownership. The [MVP design](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md) defines a product target; its accepted design status does not establish implementation or complete Wiki acceptance.
+
+Current rationale lives in [Agent Notes](../.agents/notes/README.md). [Migration materials](../migration/README.md) preserve source imports and version-specific evidence. The [repository README](../README.md) owns development commands.
+
+<a id="ownership"></a>
+
+## Document ownership
+
+| Content | Owner |
+|---|---|
+| BelVeth's current architecture and product designs | This directory |
+| Installed CLI usage and public commands | The CLI README |
+| Rules and templates delivered to other projects | packages/cli/assets |
+| Current decision rationale | Root Agent Notes |
+| Source snapshots and migration evidence | migration |
+
+Project pages link to delivered rules when they apply. Editing project documentation does not change what seed delivers.
+
+## Dev Note
+
+None.

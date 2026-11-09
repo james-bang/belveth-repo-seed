@@ -88,7 +88,7 @@ export function renderTranslationPairingRecord(
   record: TranslationPairingRecord,
 ): string {
   return [
-    '# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each',
+    '# Bilingual-pair consistency record: the git blob hash of each',
     '# side as of the last confirmed-consistent state. Both languages carry equal authority;',
     '# after editing either side, bring the other along and re-record with:',
     `#   bv i18n confirm ${paths.source}`,

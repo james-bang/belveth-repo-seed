@@ -29,6 +29,8 @@ Explicitly merge selected rules and commands into host AGENTS.md; seed does not 
 
 Old `bv-legacy verify-*` checks are covered by aggregate `bv lint`; pairing writes become `bv i18n confirm`, briefs become `bv i18n brief`, and archive writes become `bv notes seal --base <commit>`. Host `.belveth/legacy/` manifests, sidecars, recovery history and archive formats remain. Hosts with a registered Git driver update and verify it through the [merge-driver procedure](src/i18n/merge-setup.md); changing a script path alone does not establish completed migration.
 
+Briefing terminology can be selected in the pairing manifest; see [i18n configuration](src/i18n/README.md#internals).
+
 ### Maintain packaged resources
 
 The framework contract is maintained in [assets/common/SCHEMA.md](assets/common/SCHEMA.md). The built-in Pack is an ordinary tree at `assets/packs/codebase-wiki/`, starting at its [.belveth/SCHEMA.md](assets/packs/codebase-wiki/.belveth/SCHEMA.md). Edit its linked procedures and directory contracts, short descriptions under `.belveth/frontmatter.yml`, and starter templates under `.belveth/templates/`. Pack-relative paths map to `content.dir`; seed copies exact bytes, including hidden resources, without a content registry or template engine. Repackage the CLI to distribute edits; existing project files remain unchanged when seed runs again.

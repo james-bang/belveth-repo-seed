@@ -42,7 +42,7 @@ pnpm run test:docs
 
 ## 维护文档
 
-规则在 `packages/cli/assets` 编辑，工具在 `packages/cli/src` 编辑。根指令直接链接包内资源。`docs/` 符号链接为双语工具提供标准宿主输入路径；检查与确认使用包内规范源路径。根 Skills 和 Notes 规则是采用副本，源文件变化后手动审查并同步。实际 Notes 与冻结归档保留根目录归属。遵循 [i18n](packages/cli/assets/docs/i18n/README.zh.md)，只确认已审查配对：
+规则在 `packages/cli/assets` 编辑，工具在 `packages/cli/src` 编辑。根指令直接链接包内资源。项目当前架构和产品设计见[项目文档](docs/README.zh.md)。`docs/` 项目正文与 `packages/cli/assets/` 交付规则分别维护。配对清单显式指定包内术语，提示词检查显式选择包内资源。根 Skills 和 Notes 规则是采用副本，源文件变化后手动审查并同步。实际 Notes 与冻结归档保留根目录归属。遵循 [i18n](packages/cli/assets/docs/i18n/README.zh.md)，只确认已审查配对：
 
 ```sh
 pnpm exec bv i18n confirm README.md

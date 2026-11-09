@@ -44,6 +44,8 @@ The brief command prints change context rather than translating prose. Explicit 
 
 [gen-translation-brief.ts](gen-translation-brief.ts) loads confirmed text and renders a brief through [translation-brief.ts](translation-brief.ts). [translation-links.ts](translation-links.ts) checks link locales and normalizes targets for comparison. [translation-pairing.manifest.json](../../assets/.belveth/legacy/translation-pairing.manifest.json) defines `include` and `ignore` globs plus explicit `excluded` exceptions. Includes match English anchor paths; all three artifacts share that scope. `ignore` skips active maintenance while allowing existing triplets; `excluded` forbids a translation and sidecar. Review scope changes under the pairing contract.
 
+The pairing manifest may set terminology to a project-relative file for briefs; the default is docs/i18n/terminology.md. Explicit paths must stay inside the project and cannot traverse symlinks. Missing files fail without a replacement. This field does not relocate seed output. Prompt validation reads docs/i18n under its selected project; repository maintainers can select package assets with the existing --project option.
+
 <a id="validation"></a>
 
 ## Validation
