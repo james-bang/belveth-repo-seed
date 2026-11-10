@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/implemented/process/2026-09-17-migration-material-organization.md
-2026-09-17-migration-material-organization.md: d1b250007ace6d131aa23f14de2378696aeff81a
-2026-09-17-migration-material-organization.zh.md: 01d356cebfc7bd27e6e778a63b37a941cf4cfb25
+2026-09-17-migration-material-organization.md: 29e20c88d650d17744d5cd712537c290f286e8b4
+2026-09-17-migration-material-organization.zh.md: d11baffb5ac13d6a2ba294f1258e6283c6901c17

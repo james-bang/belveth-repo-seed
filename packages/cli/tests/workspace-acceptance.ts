@@ -8,7 +8,9 @@ import { markdownFiles } from '../src/markdown/markdown-scope.ts'
 import { parseMarkdown, visitMarkdown } from '../src/markdown/markdown.ts'
 
 const seed = resolve(import.meta.dirname, '../../..')
-const archiveRevision = '511e68abda0a203c1a57ac2e425d5220eb2a220f'
+const evidenceRevision = '511e68abda0a203c1a57ac2e425d5220eb2a220f'
+const archiveRevision = '7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23'
+const archiveRevisions = [evidenceRevision, archiveRevision]
 const workspace = mkdtempSync(join(tmpdir(), 'belveth-seed-acceptance-'))
 let root = join(workspace, 'origin')
 const results: { name: string; command: string; expectedExit: number; actualExit: number | null; output: string }[] = []
@@ -46,8 +48,9 @@ const mutate = (path: string, body: () => void): void => {
 let complete = false
 let baselineRevision = ''
 try {
+  assert.ok(!existsSync(join(seed, 'migration')), 'source checkout must retire the root migration directory')
   mkdirSync(root)
-  for (const name of ['.belveth', 'docs', '.agents', '.github', 'migration', 'packages', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
+  for (const name of ['.belveth', 'docs', '.agents', '.github', 'packages', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
   for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.gitignore']) cpSync(join(seed, name), join(root, name))
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('build independent CLI', 'build:cli')
@@ -77,7 +80,9 @@ try {
   assert.ok(!lstatSync(join(root, 'docs')).isSymbolicLink())
   assert.ok(existsSync(join(root, 'scripts/maintenance/verify-capabilities.ts')))
   assert.ok(!existsSync(join(root, 'scripts/maintenance/verify-migration.ts')))
-  for (const directory of ['migration/upstream', 'migration/patches', 'migration/records']) assert.ok(!existsSync(join(root, directory)))
+  assert.ok(!existsSync(join(root, 'migration')))
+  assert.ok(existsSync(join(root, 'docs/records/source-import/README.md')))
+  assert.ok(existsSync(join(root, 'docs/records/source-import/README.zh.md')))
   assert.ok(existsSync(join(root, 'scripts/maintenance/tsconfig.json')))
   assert.ok(!existsSync(join(root, 'tsconfig.json')))
   assert.ok(!existsSync(join(root, 'migration/scripts/verify-migration.ts')))
@@ -88,25 +93,31 @@ try {
   assert.equal(run('clone does not inherit private snapshot refs', 'git', ['for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots']).trim(), '')
   run('install cloned workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('build CLI in fresh clone', 'build:cli')
-  run('retained archive survives an ordinary clone', 'git', ['merge-base', '--is-ancestor', archiveRevision, 'HEAD'])
+  for (const revision of archiveRevisions) run(`retained archive survives an ordinary clone: ${revision}`, 'git', ['merge-base', '--is-ancestor', revision, 'HEAD'])
   const historicalTargets = new Set<string>()
   for (const file of markdownFiles(root)) {
     visitMarkdown(parseMarkdown(readFileSync(file.abs, 'utf8')), node => {
       if (node.type !== 'link' && node.type !== 'definition' && node.type !== 'image') return
       const target = resolve(dirname(file.abs), node.url.split(/[?#]/)[0])
-      if (![join(root, 'migration/README.md'), join(root, 'migration/README.zh.md')].includes(target)) return
+      if (![join(root, 'docs/records/source-import/README.md'), join(root, 'docs/records/source-import/README.zh.md')].includes(target)) return
       const query = new URL(node.url, 'https://archive.invalid/').searchParams
       if (!query.has('ref') && !query.has('path')) return
-      assert.equal(query.get('ref'), archiveRevision)
+      const revision = query.get('ref')
       const path = query.get('path')
+      assert.ok(revision && archiveRevisions.includes(revision))
       assert.ok(path)
-      historicalTargets.add(path)
+      const earlierEvidence = /^(migration\/(upstream|patches|records)(\/|$)|scripts\/maintenance\/verify-migration\.ts$)/.test(path)
+      assert.equal(revision, earlierEvidence ? evidenceRevision : archiveRevision)
+      historicalTargets.add(`${revision}:${path}`)
     })
   }
   assert.ok(historicalTargets.size > 0)
-  for (const path of historicalTargets) run(`historical link resolves: ${path}`, 'git', ['cat-file', '-e', `${archiveRevision}:${path}`])
+  for (const target of historicalTargets) run(`historical link resolves: ${target}`, 'git', ['cat-file', '-e', target])
   for (const path of ['migration/upstream/AGENTS.md.txt', 'migration/patches/packages/cli/src/config.ts.patch', 'migration/records/legacy-cli-integration/acceptance.md']) {
-    assert.ok(run(`read archived material: ${path}`, 'git', ['show', `${archiveRevision}:${path}`]).length > 0)
+    assert.ok(run(`read archived material: ${path}`, 'git', ['show', `${evidenceRevision}:${path}`]).length > 0)
+  }
+  for (const path of ['migration/files.json', 'migration/changes.md', 'migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md']) {
+    assert.ok(run(`read archived ledger or design: ${path}`, 'git', ['show', `${archiveRevision}:${path}`]).length > 0)
   }
   pnpm('fresh clone maintenance and CLI types pass', 'lint')
   write('scripts/maintenance/typecheck-acceptance.ts', 'const maintenanceTypecheckProbe: never = "typecheck must reject this";\n')
@@ -158,14 +169,14 @@ try {
     write('packages/cli/src/markdown/README.md', original('packages/cli/src/markdown/README.md') + '\nA script paragraph split\nacross physical lines.\n')
     pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
-  const migrationDesign = 'migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md'
+  const migrationDesign = 'docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md'
   mutate(migrationDesign, () => {
     write(migrationDesign, original(migrationDesign) + '\n[Broken](missing-migration-design.md)\n')
-    pnpm('migration design links scanned', 'test:docs', [], 1, 'missing-migration-design.md')
+    pnpm('retained historical design links scanned', 'test:docs', [], 1, 'missing-migration-design.md')
   })
   mutate(migrationDesign, () => {
     write(migrationDesign, original(migrationDesign) + '\nA design paragraph\nsplit across lines.\n')
-    pnpm('migration design paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
+    pnpm('retained historical design paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
   })
   const engineeringRecord = 'docs/records/migration-retirement/acceptance.md'
   mutate(engineeringRecord, () => {
@@ -203,7 +214,7 @@ try {
   complete = true
 } finally {
   mkdirSync(join(seed, 'packages/cli/.artifacts'), { recursive: true })
-  writeFileSync(join(seed, 'packages/cli/.artifacts/workspace-acceptance.json'), JSON.stringify({ complete, baselineRevision, archiveRevision, node: process.version, isolatedRoot: root, results }, null, 2) + '\n')
+  writeFileSync(join(seed, 'packages/cli/.artifacts/workspace-acceptance.json'), JSON.stringify({ complete, baselineRevision, archiveRevisions, node: process.version, isolatedRoot: root, results }, null, 2) + '\n')
   if (complete) rmSync(workspace, { recursive: true, force: true })
   else console.error(`Failed fixture retained for diagnosis: ${root}`)
 }

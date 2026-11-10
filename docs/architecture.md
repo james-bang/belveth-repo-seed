@@ -29,7 +29,7 @@ BelVeth initializes missing knowledge resources and checks project documents, No
 | [Resources](../packages/cli/src/resources.ts) | Read package-owned rules and adapt source links for installed hosts |
 | Host files and Git | Retain authored content, reviewed pair snapshots and protected Notes history |
 
-The [assets tree](../packages/cli/assets/) is the editable source of delivered rules and templates. It contains no host's completed knowledge. Installation and ordinary checks do not register Git drivers; registration follows its explicit procedure.
+The [assets tree](../packages/cli/assets) is the editable source of delivered rules and templates. It contains no host's completed knowledge. Installation and ordinary checks do not register Git drivers; registration follows its explicit procedure.
 
 <a id="flow"></a>
 

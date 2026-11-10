@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm docs/records/migration-retirement/acceptance.md
-acceptance.md: 8907759f90db6e2a46968351cf32553d3c896434
-acceptance.zh.md: 4c2578512353c472ee262706459065eaaffed961
+acceptance.md: acf79fec1cb5be4a6d112b792a290e073f3d4c61
+acceptance.zh.md: 3854ae55b1c5dc3aeec4d1c4877265ed8ceee45b

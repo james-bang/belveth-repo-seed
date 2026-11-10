@@ -3,11 +3,11 @@
 - 日期：2026-09-22。
 - 状态：已验收。架构方向已经确认；基础 CLI 已完成第一阶段抽取，后续插件尚未实现，待定细节见[开放事项](#10-开放事项)。
 - 来源：brainstorming 设计讨论、OpenKnowledge 源码核对及无服务实验；版本与依据见[来源记录](#11-来源与依据)。
-- 关联：[对应提案](../../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)、[源码与依赖分析](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md")。
+- 关联：[对应提案](../../../../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)、[源码与依赖分析](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md")。
 
 ## 1 目标与核心选择
 
-本文件保留总体架构与后续整合方向。第一阶段交付范围由[独立 CLI 抽取设计](completed/2026_09_23-01-OpenKnowledge独立CLI抽取设计.md)单独定义：先抽取 seed、lint、codebase-wiki 与必要的无服务适配，再整合现有能力。本文件中的通用插件机制、`plugins` 配置、能力归属调整与插件验收均属于后续阶段，不作为第一阶段交付要求；第一阶段配置和扫描行为以该专项设计为准。
+本文件保留总体架构与后续整合方向。第一阶段交付范围由[独立 CLI 抽取设计](../README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_23-01-OpenKnowledge%E7%8B%AC%E7%AB%8BCLI%E6%8A%BD%E5%8F%96%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_23-01-OpenKnowledge独立CLI抽取设计.md")单独定义：先抽取 seed、lint、codebase-wiki 与必要的无服务适配，再整合现有能力。本文件中的通用插件机制、`plugins` 配置、能力归属调整与插件验收均属于后续阶段，不作为第一阶段交付要求；第一阶段配置和扫描行为以该专项设计为准。
 
 让 Agent 在普通代码仓库中建立和维护有源码依据的知识库。Agent 使用原生文件工具调查、编写和刷新 Markdown，用 Git 保留版本；BelVeth CLI 提供两个一次性命令：`bv seed` 初始化骨架与方法，`bv lint` 检查文档并报告问题。整个过程无需启动 MCP、HTTP 项目服务、桌面应用或浏览器编辑器。
 
@@ -293,7 +293,7 @@ Git 不可用、基线缺失或变化过于结构化时，可以改做完整调�
 
 ### 6.3 链接与事实检查的限度
 
-上游 `ok audit` 依赖运行中的链接索引。已有[相对链接与锚点检查](../../packages/cli/src/markdown/README.zh.md)是专项插件的来源：接入前由原工具承担，接入后由统一 lint 调度。它不访问外部 URL，也不验证以 `/` 开头的目标，不能据此声称完整图谱或全部 OKF 链接已经通过。
+上游 `ok audit` 依赖运行中的链接索引。已有[相对链接与锚点检查](../../../../packages/cli/src/markdown/README.zh.md)是专项插件的来源：接入前由原工具承担，接入后由统一 lint 调度。它不访问外部 URL，也不验证以 `/` 开头的目标，不能据此声称完整图谱或全部 OKF 链接已经通过。
 
 首页覆盖和未被引用的页面由 Agent 核对。一个非空 `sources` 列表不能证明正文有依据，`verified` 字段通过 Schema 也不能证明验证真实发生。格式校验、关系检查、实际操作验证与人工语义审查分别提供证据。
 
@@ -367,7 +367,7 @@ JSON Schema 校验沿用 Ajv，YAML 解析使用 `yaml`，OKF 正文沿用 `rema
 
 现有 Notes、双语记录和冻结历史不随 seed 自动迁移。仍被当前工具消费的实现不能立即删除；替换能力验证完成后，重复实现才具有删除依据。未迁入的能力不能被宣称已由新框架承担。
 
-[模块组合决定](../../.agents/notes/implemented/process/2026-09-22-markdown-module-composition.zh.md)描述当前已实现的 Markdown 入口方式。本文拟调整未来的接入和执行机制，保留其事实归属、独立采用、方法与历史保护理由；插件实际接入前，不将既有决定标记为已被实施替代。
+[模块组合决定](../../../../.agents/notes/implemented/process/2026-09-22-markdown-module-composition.zh.md)描述当前已实现的 Markdown 入口方式。本文拟调整未来的接入和执行机制，保留其事实归属、独立采用、方法与历史保护理由；插件实际接入前，不将既有决定标记为已被实施替代。
 
 [模块清单](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Flegacy-modules.json#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/legacy-modules.json")记录当前交付归属，项目 `.belveth/config.yml` 选择未来运行时启用的能力，两者用途不同。
 
@@ -383,13 +383,13 @@ JSON Schema 校验沿用 Ajv，YAML 解析使用 `yaml`，OKF 正文沿用 `rema
 
 ### 8.3 来源、依赖与许可
 
-先保留完整的所选材料与来源清单，再适配服务条款和依赖，最后删去无消费者的内容。这里的完整性针对本设计选定范围，不代表复制整个 OpenKnowledge 仓库。每个文件的来源、目标、保留要求、改动理由、能力影响与验证按[迁移规则](../AGENTS.md)记录。
+先保留完整的所选材料与来源清单，再适配服务条款和依赖，最后删去无消费者的内容。这里的完整性针对本设计选定范围，不代表复制整个 OpenKnowledge 仓库。每个文件的来源、目标、保留要求、改动理由、能力影响与验证按[迁移规则](../../../AGENTS.md)记录。
 
 发布包只保留参数处理、YAML/JSON、路径匹配、Schema 校验和 Markdown 解析校验所需依赖。包内资源从安装位置解析，不依赖调用目录、相邻 OpenKnowledge checkout 或 seed 仓库工具。
 
 MCP、HTTP、编辑器、CRDT、服务日志、遥测和安装上报不进入执行链。既要核对实际调用，也要检查安装后的依赖和资源；不能复制命令入口后继续依赖完整 `server` 包，或只凭打包器裁剪就宣称独立。
 
-来源包声明为 `GPL-3.0-or-later`，本仓库使用 [MIT 许可](../../LICENSE)。设计借鉴、依赖调用、文本复制和源码移植分别记录来源与交付方式；复制前明确许可与声明的处理，不把上游内容直接归入本仓库原有许可。本文不变更仓库许可。
+来源包声明为 `GPL-3.0-or-later`，本仓库使用 [MIT 许可](../../../../LICENSE)。设计借鉴、依赖调用、文本复制和源码移植分别记录来源与交付方式；复制前明确许可与声明的处理，不把上游内容直接归入本仓库原有许可。本文不变更仓库许可。
 
 ## 9 验收标准
 
@@ -415,7 +415,7 @@ MCP、HTTP、编辑器、CRDT、服务日志、遥测和安装上报不进入执
 
 规则用有意义的正反例验证，文件夹样例验证配置和读写，仓库外真实安装验证依赖与资源。真实 Agent 验收还必须观察它读取约定、执行方法和处理诊断；Skill 文件存在、CLI 可以启动或格式检查通过，都不能单独证明工作流完成。
 
-文档改动运行 `pnpm run test:docs`；工具实施还应按[项目入口](../../AGENTS.md)运行类型检查、工具测试和相关独立宿主验收。正式结果与原始输出放入对应迁移记录，标明源码版本、发布包版本、环境、操作范围及未覆盖部分。
+文档改动运行 `pnpm run test:docs`；工具实施还应按[项目入口](../../../../AGENTS.md)运行类型检查、工具测试和相关独立宿主验收。正式结果与原始输出放入对应迁移记录，标明源码版本、发布包版本、环境、操作范围及未覆盖部分。
 
 ## 10 开放事项
 
@@ -441,8 +441,8 @@ MCP、HTTP、编辑器、CRDT、服务日志、遥测和安装上报不进入执
 | 初始调研的目标仓库基线 | `8e5572936bbc1d497c0ca1e7f6408f71140be2bc` |
 | 独立 CLI 架构的补充基线 | `755d822b3130867a3079be1aba9dff1798bbe2fc` |
 | 框架整编基线 | `dcf981ce0b95e14cd49c7d894f8e942ec55aec64` |
-| 项目规则 | [项目入口](../../AGENTS.md)、[迁移规则](../AGENTS.md)、[模块清单](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Flegacy-modules.json#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/legacy-modules.json") |
-| 相关设计 | [Markdown 模块组合](2026_09_22-01-Markdown模块引入与渐进式披露设计.md)、[模块写作契约](completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md) |
+| 项目规则 | [项目入口](../../../../AGENTS.md)、[迁移规则](../../../AGENTS.md)、[模块清单](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Flegacy-modules.json#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/legacy-modules.json") |
+| 相关设计 | [Markdown 模块组合](2026_09_22-01-Markdown模块引入与渐进式披露设计.md)、[模块写作契约](../README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_16-01-%E5%9B%9B%E7%B1%BB%E6%96%87%E6%A1%A3SCHEMA%E4%B8%8E%E6%96%B9%E6%B3%95%E8%92%B8%E9%A6%8F%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md") |
 | 调研与证据 | [上游实验记录](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fsource-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/source-review.md")、[CLI 源码与依赖分析](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md") |
 
 下表链接固定到已核对的主仓库版本。Skills 分发仓库不是实现的唯一来源，本地相邻 checkout 也不是交付后的运行依赖。

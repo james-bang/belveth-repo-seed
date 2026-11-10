@@ -18,7 +18,7 @@ Wiki 初始化、文档方法、Notes 和双语维护需要形成一条可用流
 
 [Notes/i18n 独立性决定](../../implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)继续适用：MVP 同时采用二者，不意味着每份 Note 都依赖活动双语维护。既有归属与冻结历史保护理由仍有价值；本提案未完整替代任何 implemented Note，也未使它们满足归档条件。
 
-工具整合由[统一 CLI 决定](../../implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)维护：一份领域实现、唯一资源源文件及有限 `checks` 范围已落地，持久数据与历史格式保留。[实施记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md")维护验证结果和旧版支持边界。当前分支已撤下 Legacy 包源码；这不表示旧产品全部支持承诺终止，也不代表完整 MVP 内容已验收。
+工具整合由[统一 CLI 决定](../../implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)维护：一份领域实现、唯一资源源文件及有限 `checks` 范围已落地，持久数据与历史格式保留。[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md")维护验证结果和旧版支持边界。当前分支已撤下 Legacy 包源码；这不表示旧产品全部支持承诺终止，也不代表完整 MVP 内容已验收。
 
 ## 考虑过的替代方案
 

@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/implemented/process/2026-11-09-source-import-closure.md
-2026-11-09-source-import-closure.md: 34d2f4bcfc010a66049bc9f3208cb5d5f846dd88
-2026-11-09-source-import-closure.zh.md: 463f8b0dbb51099d660422a0e97c73f4c966d74a
+2026-11-09-source-import-closure.md: 57eb0aac65a051d97416b2f857919050d7e2a001
+2026-11-09-source-import-closure.zh.md: 63307c11d607389d9744cd670f60cba112158d76

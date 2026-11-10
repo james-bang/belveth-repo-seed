@@ -12,7 +12,7 @@ Status: implemented
 
 ## 决定
 
-[根 docs](../../../../docs/README.zh.md)是实际目录，维护 BelVeth 已实现的架构与产品设计。[CLI 资源](../../../../packages/cli/assets/)继续作为交付规则与模板的可编辑源。来源引入设计与分版本证据保留在 migration。[MVP 设计](../../../../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)保留原文、设计已验收状态及实施边界，导航跟随新位置。既有中文单语格式具有明确配对例外。[MVP 提案](../../proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)仍为 proposed。
+[根 docs](../../../../docs/README.zh.md)是实际目录，维护 BelVeth 已实现的架构与产品设计。[CLI 资源](../../../../packages/cli/assets)继续作为交付规则与模板的可编辑源。[来源引入入口](../../../../docs/records/source-import/README.zh.md)链接两份保留的历史设计与分版本 Git 证据；[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护该存储边界。[MVP 设计](../../../../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)保留原文、设计已验收状态及实施边界，导航跟随新位置。既有中文单语格式具有明确配对例外。[MVP 提案](../../proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)仍为 proposed。
 
 仓库配对清单通过可选 terminology 字段显式选择包内术语。简报读取该项目相对文件，未配置时沿用 docs/i18n/terminology.md。显式指定的缺失、外部或符号链接路径失败，不改读默认文件。该字段只选择简报输入，不改变 seed 目标或提示词资源。仓库提示词检查通过已有项目选择参数检查包内资源。普通宿主交付与默认路径保持不变。
 
@@ -30,4 +30,4 @@ Status: implemented
 
 ## 后果
 
-维护者可以编辑项目说明而不改变宿主模板。直接使用旧别名的消费方需要改用规范资源或实际项目页面。terminology 字段增加一个经过校验的宿主配置输入，默认宿主无须迁移。冻结来源、历史补丁、封存 Notes 和原始证据保持字节不变。[执行记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdocumentation-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/documentation-ownership/acceptance.md")维护 PDCA、独立审查及实际结果。
+维护者可以编辑项目说明而不改变宿主模板。直接使用旧别名的消费方需要改用规范资源或实际项目页面。terminology 字段增加一个经过校验的宿主配置输入，默认宿主无须迁移。冻结来源、历史补丁、封存 Notes 和原始证据保持字节不变。[执行记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdocumentation-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/documentation-ownership/acceptance.md")维护 PDCA、独立审查及实际结果。

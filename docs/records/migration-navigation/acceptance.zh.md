@@ -10,7 +10,7 @@
 
 ## Do
 
-双语[迁移入口](../../../migration/README.zh.md)将现有主题归为文档引入、能力接入、CLI 交付及仓库整理。设计状态区分 Markdown 模块缺少的 Agent 验收与后置的通用插件。设计正文、原始证据及历史路径保持字节不变。
+双语[迁移入口](../source-import/README.zh.md)将现有主题归为文档引入、能力接入、CLI 交付及仓库整理。设计状态区分 Markdown 模块缺少的 Agent 验收与后置的通用插件。设计正文、原始证据及历史路径保持字节不变。
 
 根目录、迁移和项目规则选择相应证据归属。既有[整理决定](../../../.agents/notes/implemented/process/2026-09-17-migration-material-organization.zh.md)记录当前落点与保真理由。本报告使用项目工程归属，没有给 migration 新增主题。
 

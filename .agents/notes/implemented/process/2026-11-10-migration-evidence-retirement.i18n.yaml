@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/implemented/process/2026-11-10-migration-evidence-retirement.md
-2026-11-10-migration-evidence-retirement.md: 26d029b84a2f34397b421aa3192ab0c0eee2b46f
-2026-11-10-migration-evidence-retirement.zh.md: 2281a3df87e3e75b7f18a97ed37b3abc56763498
+2026-11-10-migration-evidence-retirement.md: 728ef06061c93b7d24eae4e5378d079a591446ce
+2026-11-10-migration-evidence-retirement.zh.md: 75511778e1c8e3c4f84a1f9da6a5bf5c08798c20

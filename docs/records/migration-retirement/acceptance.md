@@ -12,7 +12,7 @@ Retire migration/upstream, migration/patches and migration/records from the work
 
 The three trees contained 891 files totaling 91,228,550 bytes. Before removal, every file's Git blob identity matched the pinned archive. The old verify-migration implementation and command are removed, including its full-self-check invocation. Workspace acceptance preserves the archive as an ancestor, resolves archive-entry citations and reads an original, patch and report after an ordinary clone. Engineering-record link and paragraph checks replace checks against a retired report; result output belongs in packages/cli/.artifacts/workspace-acceptance.json.
 
-Historical references use the [archive entrance](../../../migration/README.md#archive), retaining the full revision, original path and original fragment. Designs and historical Markdown receive only necessary navigation repairs. files.json remains unchanged. The [retirement Note](../../../.agents/notes/implemented/process/2026-11-10-migration-evidence-retirement.md) records the policy change and partial supersession of three existing decisions; their independent rationale stays active. No sealed Note is altered or archived.
+Historical references use the [archive entrance](../source-import/README.md#archive), retaining the full revision, original path and original fragment. Designs and historical Markdown receive only necessary navigation repairs. files.json remains unchanged. The [retirement Note](../../../.agents/notes/implemented/process/2026-11-10-migration-evidence-retirement.md) records the policy change and partial supersession of three existing decisions; their independent rationale stays active. No sealed Note is altered or archived.
 
 ## Check
 

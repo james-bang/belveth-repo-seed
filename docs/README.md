@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Read the implemented architecture before changing BelVeth, and use product designs to understand proposed work and its acceptance boundaries. This directory describes BelVeth itself. Rules and templates for other projects are maintained in [CLI assets](../packages/cli/assets/).
+Read the implemented architecture before changing BelVeth, and use product designs to understand proposed work and its acceptance boundaries. This directory describes BelVeth itself. Rules and templates for other projects are maintained in [CLI assets](../packages/cli/assets).
 
 ## Table of Contents
 
@@ -21,7 +21,7 @@ Read the implemented architecture before changing BelVeth, and use product desig
 
 Start with the [CLI guide](../packages/cli/README.md) for installation and commands, then read [architecture](architecture.md) for responsibilities and file ownership. The [MVP design](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md) defines a product target; its accepted design status does not establish implementation or complete Wiki acceptance.
 
-Current rationale lives in [Agent Notes](../.agents/notes/README.md). [Migration materials](../migration/README.md) preserve source imports and version-specific evidence. The [repository README](../README.md) owns development commands.
+Current rationale lives in [Agent Notes](../.agents/notes/README.md). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [repository README](../README.md) owns development commands.
 
 Use [engineering acceptance records](records/README.md) for retained evidence about repository changes and their verification limits.
 
@@ -36,7 +36,7 @@ Use [engineering acceptance records](records/README.md) for retained evidence ab
 | Installed CLI usage and public commands | The CLI README |
 | Rules and templates delivered to other projects | packages/cli/assets |
 | Current decision rationale | Root Agent Notes |
-| Source snapshots and migration evidence | [Migration Git archive](../migration/README.md#archive) |
+| Source snapshots and migration evidence | [Migration Git archive](records/source-import/README.md#archive) |
 
 Project pages link to delivered rules when they apply. Editing project documentation does not change what seed delivers.
 

@@ -10,7 +10,7 @@ Status: implemented
 
 ## 决定
 
-[设计](../../../../migration/designs/completed/2026_09_22-02-Notes与i18n解耦设计.md)允许 Notes 只组合公共基础。单语 Notes 以英文为准，双语 Notes 保持两语同权。项目明确选择双语范围，缺文件不能触发语言模式切换。
+[设计](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_22-02-Notes%E4%B8%8Ei18n%E8%A7%A3%E8%80%A6%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_22-02-Notes与i18n解耦设计.md")允许 Notes 只组合公共基础。单语 Notes 以英文为准，双语 Notes 保持两语同权。项目明确选择双语范围，缺文件不能触发语言模式切换。
 
 退出双语维护前，同步并提交活动三件套。从 worktree 删除其中文及 sidecar，修复链接，再维护英文 Notes。已确认译文保存在可达的 Git 历史中。重新采用时从当前英文创建经审查的配对，再恢复两语同权。
 
@@ -26,7 +26,7 @@ Status: implemented
 
 ## 验证
 
-[核心测试](../../../../packages/cli/src/notes/archived-agent-notes.spec.ts)、[退出测试](../../../../packages/cli/tests/maintenance/capability-exit.spec.ts)及[独立宿主流程](../../../../packages/cli/tests/adoption/acceptance.ts)覆盖纯英文 Notes、双语完整性、退出与重新采用、混合归档及可信基线保护。[实施记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes-i18n-decoupling%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md")维护实际结果和覆盖边界；测试源码本身不能证明运行通过。
+[核心测试](../../../../packages/cli/src/notes/archived-agent-notes.spec.ts)、[退出测试](../../../../packages/cli/tests/maintenance/capability-exit.spec.ts)及[独立宿主流程](../../../../packages/cli/tests/adoption/acceptance.ts)覆盖纯英文 Notes、双语完整性、退出与重新采用、混合归档及可信基线保护。[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes-i18n-decoupling%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md")维护实际结果和覆盖边界；测试源码本身不能证明运行通过。
 
 ## 影响
 
@@ -34,4 +34,4 @@ Status: implemented
 
 ## 关联
 
-[Notes 生命周期决定](../../implemented/process/2026-09-15-notes-lifecycle.zh.md)、[能力决定](../../implemented/process/2026-09-17-pluggable-capabilities.zh.md)、[推广决定](../../implemented/process/2026-09-18-capability-rollout.zh.md)、[Markdown 组合决定](../../implemented/process/2026-09-22-markdown-module-composition.zh.md)及[跨语言采用决定](../../implemented/process/2026-09-15-cross-language-adoption.zh.md)继续拥有各自独立已实施职责的权威。本决定局部替代其中强制 Notes/i18n 组合及仅允许三件套的义务。它们独立的生命周期、历史、归属和采用理由仍然有效，因此全部保留活动状态，没有记录符合归档或合并条件。
+[Notes 生命周期决定](2026-09-15-notes-lifecycle.zh.md)、[能力决定](2026-09-17-pluggable-capabilities.zh.md)、[推广决定](2026-09-18-capability-rollout.zh.md)、[Markdown 组合决定](2026-09-22-markdown-module-composition.zh.md)及[跨语言采用决定](2026-09-15-cross-language-adoption.zh.md)继续拥有各自独立已实施职责的权威。本决定局部替代其中强制 Notes/i18n 组合及仅允许三件套的义务。它们独立的生命周期、历史、归属和采用理由仍然有效，因此全部保留活动状态，没有记录符合归档或合并条件。

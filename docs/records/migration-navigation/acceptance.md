@@ -10,7 +10,7 @@ Classify historical navigation without relocating retained evidence. Cover every
 
 ## Do
 
-The bilingual [migration entrance](../../../migration/README.md) groups its existing topics into documentation import, capability adoption, CLI delivery and repository organization. Design status distinguishes missing Markdown-module Agent acceptance from deferred general plugins. The design bodies, original evidence and historical paths retain their bytes.
+The bilingual [migration entrance](../source-import/README.md) groups its existing topics into documentation import, capability adoption, CLI delivery and repository organization. Design status distinguishes missing Markdown-module Agent acceptance from deferred general plugins. The design bodies, original evidence and historical paths retain their bytes.
 
 Root, migration and project instructions select the appropriate evidence owner. The existing [organization decision](../../../.agents/notes/implemented/process/2026-09-17-migration-material-organization.md) records the current placement and preservation rationale. This report uses the project engineering owner; no new topic is added to migration.
 

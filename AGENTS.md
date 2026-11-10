@@ -1,6 +1,6 @@
 # 迁移参考
 
-Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE](packages/cli/licenses/DSH-NOTICE.txt)。来源引入已经完成，当前实现由本仓库 Git、决定记录和测试维护。原文、补丁及验收记录保留在[迁移留档](migration/README.zh.md#archive)指定的 Git 提交中，当前工作区不维护这些副本或目标哈希。再次主动引入上游改动时，单独记录来源、许可、适配与实际验收。当前存储边界见[迁移证据退役决定](.agents/notes/implemented/process/2026-11-10-migration-evidence-retirement.zh.md)。
+Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE](packages/cli/licenses/DSH-NOTICE.txt)。来源引入已经完成，当前实现由本仓库 Git、决定记录和测试维护。原文、补丁及验收记录保留在[迁移留档](docs/records/source-import/README.zh.md#archive)指定的 Git 提交中，当前工作区不维护这些副本或目标哈希。再次主动引入上游改动时，单独记录来源、许可、适配与实际验收。当前文档与留档归属见[来源历史归属决定](.agents/notes/implemented/process/2026-11-10-source-import-documentation-home.zh.md)。
 
 # 项目入口
 
@@ -24,7 +24,7 @@ Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE]
 
 - 检查范围由 [Markdown 清单](.belveth/docs/markdown-scope.manifest.json)和[双语清单](.belveth/i18n/translation-pairing.manifest.json)声明；宿主业务事实与命令由目标项目自己的入口绑定。
 - 日常双语更新按 [i18n 规则](packages/cli/assets/docs/i18n/README.md) 执行；扩展翻译 skill 仅在用户显式调用时使用。
-- 设计、实施或审查 seed 自身的迁移时，先读[迁移规则](migration/AGENTS.md)。来源迁移设计写入 `migration/designs/`；本项目当前说明、产品设计与正式工程验收归 [docs/](docs/README.zh.md)，对外交付规则归 `packages/cli/assets/`。
+- 本项目当前说明、产品设计与正式工程验收归 [docs/](docs/README.zh.md)，遵循[项目文档规则](docs/AGENTS.md)。来源历史从[来源引入记录](docs/records/source-import/README.zh.md)查阅；新的来源引入单独记录版本、许可、适配及实际验收。对外交付规则归 `packages/cli/assets/`。
 - 文档改动运行 `pnpm run test:docs`；工具改动还运行 `pnpm run lint` 和 `pnpm run test:tools`。第一批外层验收使用 `pnpm run test:acceptance:workspace`，Notes 生命周期验收使用 `pnpm run test:acceptance:notes`。
 
-- 首次接入的配置说明见[接入说明](README.zh.md#adopt-modules)；开发方法见 [精简分析](packages/cli/assets/.agents/skills/dsh-find-simplifications/SKILL.md)、[验证选择](packages/cli/assets/.agents/skills/dsh-pre-push-checks/SKILL.md)及[代码审查](packages/cli/assets/.agents/skills/dsh-code-review/SKILL.md)。历史材料按[迁移留档入口](migration/README.zh.md#archive)读取，seed 完整自检使用 `pnpm run test:all`；业务检查由宿主项目定义。
+- 首次接入的配置说明见[接入说明](README.zh.md#adopt-modules)；开发方法见 [精简分析](packages/cli/assets/.agents/skills/dsh-find-simplifications/SKILL.md)、[验证选择](packages/cli/assets/.agents/skills/dsh-pre-push-checks/SKILL.md)及[代码审查](packages/cli/assets/.agents/skills/dsh-code-review/SKILL.md)。历史材料按[迁移留档入口](docs/records/source-import/README.zh.md#archive)读取，seed 完整自检使用 `pnpm run test:all`；业务检查由宿主项目定义。

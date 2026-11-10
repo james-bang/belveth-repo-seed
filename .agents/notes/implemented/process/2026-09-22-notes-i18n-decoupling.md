@@ -10,7 +10,7 @@ Coupling every Note to continued translation prevents hosts from maintaining Eng
 
 ## Decision
 
-The [design](../../../../migration/designs/completed/2026_09_22-02-Notes与i18n解耦设计.md) permits Notes with the public foundation alone. English is authoritative for monolingual Notes; bilingual Notes retain equal authority. The project explicitly selects bilingual scope, and missing files do not trigger a language-mode change.
+The [design](../../../../docs/records/source-import/README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_22-02-Notes%E4%B8%8Ei18n%E8%A7%A3%E8%80%A6%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_22-02-Notes与i18n解耦设计.md") permits Notes with the public foundation alone. English is authoritative for monolingual Notes; bilingual Notes retain equal authority. The project explicitly selects bilingual scope, and missing files do not trigger a language-mode change.
 
 Before leaving bilingual maintenance, synchronize and commit the active triplets. Remove their Chinese files and sidecars from the worktree, repair links, and maintain the English Notes. Preserve the confirmed translations in reachable Git history. Readoption creates reviewed pairs from current English content before restoring equal authority.
 
@@ -26,7 +26,7 @@ Archives accept an English file or a complete bilingual triplet, using the exist
 
 ## Verification
 
-The [core tests](../../../../packages/cli/src/notes/archived-agent-notes.spec.ts), [exit tests](../../../../packages/cli/tests/maintenance/capability-exit.spec.ts) and [independent host workflows](../../../../packages/cli/tests/adoption/acceptance.ts) cover English-only Notes, bilingual completeness, exit and readoption, mixed archives and trusted-baseline protection. The [implementation record](../../../../migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes-i18n-decoupling%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md") owns executed results and coverage limits; test source alone does not establish a passing run.
+The [core tests](../../../../packages/cli/src/notes/archived-agent-notes.spec.ts), [exit tests](../../../../packages/cli/tests/maintenance/capability-exit.spec.ts) and [independent host workflows](../../../../packages/cli/tests/adoption/acceptance.ts) cover English-only Notes, bilingual completeness, exit and readoption, mixed archives and trusted-baseline protection. The [implementation record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes-i18n-decoupling%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md") owns executed results and coverage limits; test source alone does not establish a passing run.
 
 ## Consequences
 
@@ -34,4 +34,4 @@ After exit, old active translations are available through Git history rather tha
 
 ## Related
 
-The [Notes lifecycle decision](../../implemented/process/2026-09-15-notes-lifecycle.md), [capability decision](../../implemented/process/2026-09-17-pluggable-capabilities.md), [rollout decision](../../implemented/process/2026-09-18-capability-rollout.md), [Markdown composition decision](../../implemented/process/2026-09-22-markdown-module-composition.md) and [cross-language adoption decision](../../implemented/process/2026-09-15-cross-language-adoption.md) retain authority for their independent implemented responsibilities. This decision partially supersedes their mandatory Notes/i18n composition and triplet-only obligations. Their independent lifecycle, history, ownership and adoption rationale remains relevant, so all remain active; none qualifies for archival or consolidation.
+The [Notes lifecycle decision](2026-09-15-notes-lifecycle.md), [capability decision](2026-09-17-pluggable-capabilities.md), [rollout decision](2026-09-18-capability-rollout.md), [Markdown composition decision](2026-09-22-markdown-module-composition.md) and [cross-language adoption decision](2026-09-15-cross-language-adoption.md) retain authority for their independent implemented responsibilities. This decision partially supersedes their mandatory Notes/i18n composition and triplet-only obligations. Their independent lifecycle, history, ownership and adoption rationale remains relevant, so all remain active; none qualifies for archival or consolidation.

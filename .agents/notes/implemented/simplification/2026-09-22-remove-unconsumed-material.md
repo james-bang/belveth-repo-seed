@@ -12,9 +12,9 @@ Imported helpers can survive through their own tests or provenance entries after
 
 Follow active AGENTS and skill references, command bindings, code imports, subprocesses, and fixture reads. A migration entry records origin, not current use. Tests retain value when they protect used behavior or support a real workflow.
 
-Remove the unreferenced Guide recipe navigation, unused scanner and pairing APIs, unread result fields, and redundant exports. Pairing consumers use the shared GFM parser directly; briefs use the canonical pairing-record parser, including duplicate-key and unexpected-key rejection. The [audit record](../../../../migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fentropy-reduction%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/entropy-reduction/acceptance.md") lists the complete deletion scope.
+Remove the unreferenced Guide recipe navigation, unused scanner and pairing APIs, unread result fields, and redundant exports. Pairing consumers use the shared GFM parser directly; briefs use the canonical pairing-record parser, including duplicate-key and unexpected-key rejection. The [audit record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fentropy-reduction%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/entropy-reduction/acceptance.md") lists the complete deletion scope.
 
-Acceptance retains real commands and assertions. Fixed replacement-review verdicts remain in their [historical semantic review](../../../../migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-lifecycle%2Fsemantic-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-lifecycle/semantic-review.md"), without being emitted as new observations on every run.
+Acceptance retains real commands and assertions. Fixed replacement-review verdicts remain in their [historical semantic review](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-lifecycle%2Fsemantic-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-lifecycle/semantic-review.md"), without being emitted as new observations on every run.
 
 ## Alternatives considered
 
@@ -28,4 +28,4 @@ Removed internal APIs have no compatibility wrappers. Malformed pairing records 
 
 ## Verification
 
-The [audit record](../../../../migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fentropy-reduction%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/entropy-reduction/acceptance.md") distinguishes reachability, executed checks, and untested environments. Consumer suites cover retained parsing and workflows; real brief requests exercise malformed-record rejection.
+The [audit record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fentropy-reduction%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/entropy-reduction/acceptance.md") distinguishes reachability, executed checks, and untested environments. Consumer suites cover retained parsing and workflows; real brief requests exercise malformed-record rejection.

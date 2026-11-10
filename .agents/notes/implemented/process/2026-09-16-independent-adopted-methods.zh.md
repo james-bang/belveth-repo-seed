@@ -10,7 +10,7 @@ Status: implemented
 
 ## 决定
 
-采用的规则和 skills 包含完整的可复用方法及必要理由。项目命令、分支、hooks 和事实来自目标项目的真实归属。seed 在 migration 中保留完整上游原文和逐条适配；目标项目保留许可材料，无需携带该来源语料。
+采用的规则和 skills 包含完整的可复用方法及必要理由。项目命令、分支、hooks 和事实来自目标项目的真实归属。seed 在固定[来源留档](../../../../docs/records/source-import/README.zh.md#archive)保留完整上游原文和逐条适配，采用者保留许可，但不以该来源材料作为阅读或运行依赖。
 
 语言切换使用相对对侧链接。配对检查没有上游仓库地址或生成页文件名例外；来源发现不假定所有 lib 目录都是生成物。Notes 检查自己的目录和当前格式，不禁止项目独立的 RFC 目录，也不继承另一仓库的历史截止日期。已有历史记录可以留在原系统中，不为转换格式编造缺失的替代方案。
 
@@ -30,4 +30,4 @@ Status: implemented
 
 ## 验证
 
-[已验收设计](../../../../migration/designs/completed/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)维护范围。[逐项蒸馏](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdecoupling%2Fdecoupling-distillation.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/decoupling/decoupling-distillation.md")记录原要求、保留方法和能力变化。[验收记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdecoupling%2Fdecoupling-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/decoupling/decoupling-acceptance.md")区分实际检查、新建与已有项目演练、语义审查和未覆盖环境。
+[已验收设计](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_16-02-DSH%E4%B8%9A%E5%8A%A1%E5%8E%BB%E8%80%A6%E4%B8%8E%E9%80%9A%E7%94%A8%E6%96%B9%E6%B3%95%E6%89%93%E7%A3%A8%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md")维护范围。[逐项蒸馏](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdecoupling%2Fdecoupling-distillation.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/decoupling/decoupling-distillation.md")记录原要求、保留方法和能力变化。[验收记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdecoupling%2Fdecoupling-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/decoupling/decoupling-acceptance.md")区分实际检查、新建与已有项目演练、语义审查和未覆盖环境。

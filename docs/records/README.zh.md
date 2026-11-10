@@ -8,7 +8,7 @@ description: "查找长期保留的工程验收证据，了解其范围与保存
 
 ## 摘要
 
-查找 BelVeth 选定工程改动需要长期保留的命令、结果和验证边界。当前说明归[项目文档](../README.zh.md)，决定理由归 [Agent Notes](../../.agents/notes/README.zh.md)，来源引入证据归[迁移材料](../../migration/README.zh.md)。
+查找 BelVeth 选定工程改动需要长期保留的命令、结果和验证边界。当前说明归[项目文档](../README.zh.md)，决定理由归 [Agent Notes](../../.agents/notes/README.zh.md)，来源引入历史从[来源引入入口](source-import/README.zh.md)查阅。
 
 ## 目录
 
@@ -25,6 +25,7 @@ description: "查找长期保留的工程验收证据，了解其范围与保存
 |---|---|
 | 迁移导航与工程证据归属 | [验收](migration-navigation/acceptance.zh.md) |
 | 工作区迁移证据退役 | [验收](migration-retirement/acceptance.zh.md) |
+| 来源引入文档归属 | [验收](source-import/acceptance.zh.md) |
 
 <a id="format"></a>
 
@@ -34,7 +35,7 @@ description: "查找长期保留的工程验收证据，了解其范围与保存
 
 每份报告说明日期、精确来源基线、改动范围和可观察的成功标准。PDCA 记录实际改动、命令与退出结果、独立审查发现及其处理。区分通过、失败和未测项目，说明覆盖缺口与既有工作的影响。保真结论明确比较对象和结果，判断结论需要原始证据时提供链接。
 
-报告和导航遵循仓库双语范围；原始 JSON、日志和快照保留机器格式。文档通过[仓库检查](../../README.zh.md#checks-and-scope)验证。migration 中已有证据通过[固定 Git 留档](../../migration/README.zh.md#archive)读取，保留原路径和版本身份。
+报告和导航遵循仓库双语范围；原始 JSON、日志和快照保留机器格式。文档通过[仓库检查](../../README.zh.md#checks-and-scope)验证。migration 中已有证据通过[固定 Git 留档](source-import/README.zh.md#archive)读取，保留原路径和版本身份。
 
 ## 开发备注
 

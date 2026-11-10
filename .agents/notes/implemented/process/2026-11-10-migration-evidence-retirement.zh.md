@@ -10,11 +10,11 @@ Status: implemented
 
 ## 决定
 
-在提交 511e68abda0a203c1a57ac2e425d5220eb2a220f 中保留三棵目录，从当前工作区移除 migration/upstream、migration/patches 和 migration/records。[迁移入口](../../../../migration/README.zh.md#archive)维护本地读取、临时导出及历史链接元数据。每条历史引用保留固定提交、原仓库路径和已有的原锚点，不改写 Git 历史。
+在提交 511e68abda0a203c1a57ac2e425d5220eb2a220f 中保留三棵目录，从当前工作区移除 migration/upstream、migration/patches 和 migration/records。[迁移入口](../../../../docs/records/source-import/README.zh.md#archive)维护本地读取、临时导出及历史链接元数据。每条历史引用保留固定提交、原仓库路径和已有的原锚点，不改写 Git 历史。
 
 原 verify-migration 命令、实现及工作区篡改验收一同退役。当前源码开发无需引入哈希或刷新补丁，来源许可、NOTICE、署名、交付资源及当前 CLI 行为保持不变。[整仓验收](../../../../packages/cli/tests/workspace-acceptance.ts)将留档提交保留为真实祖先，并在普通 clone 后检查历史引用，读取原文、补丁和报告；其本地输出归 CLI 测试产物目录。
 
-Notes 保留独立的现行封存清单、可信基线验证和生命周期验收，不改动、移动或删除任何封存 Note。来源设计继续留在 migration，保留日期、状态和覆盖边界，仅修必要导航。历史元数据继续描述当时观察，files.json 保持不变。新工程证据归[项目记录](../../../../docs/records/README.zh.md)。
+Notes 保留独立的现行封存清单、可信基线验证和生命周期验收，不改动、移动或删除任何封存 Note。[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护 docs/records/source-import 下的入口与两份保留设计，以及账本和已完成设计在 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23 的 Git 留档归属。日期、状态、历史字节与覆盖边界保留原有含义。原三棵目录继续固定在 511e68abda0a203c1a57ac2e425d5220eb2a220f。新工程证据归[项目记录](../../../../docs/records/README.zh.md)。
 
 本决定部分替代[来源引入收束](2026-11-09-source-import-closure.zh.md)、[材料整理](2026-09-17-migration-material-organization.zh.md)和[项目文档归属](2026-11-09-project-documentation-ownership.zh.md)中的工作区证据存储与检查条款。它们的来源截止、署名、主题归集、验收边界及项目与交付归属理由仍有价值，三份 Note 均保持活动并互相链接，没有 Note 满足归档或合并条件。
 

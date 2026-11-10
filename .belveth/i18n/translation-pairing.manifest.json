@@ -25,9 +25,6 @@
   ],
   "excluded": [
     "docs/AGENTS.md",
-    "migration/designs/completed/2026_09_11-01-belveth-repo-seed-设计与移植打磨指南.md",
-    "migration/designs/completed/2026_09_15-01-第一批迁移内容与验收设计.md",
-    "migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md",
     ".agents/notes/AGENTS.md",
     ".agents/notes/implemented/AGENTS.md",
     "packages/cli/assets/docs/i18n/style-samples.md",
@@ -35,7 +32,9 @@
     "packages/cli/assets/docs/i18n/translation-prompt.md",
     "packages/cli/assets/.agents/notes/AGENTS.md",
     "packages/cli/assets/.agents/notes/implemented/AGENTS.md",
-    "docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md"
+    "docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md",
+    "docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md",
+    "docs/records/source-import/designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md"
   ],
   "terminology": "packages/cli/assets/docs/i18n/terminology.md"
 }

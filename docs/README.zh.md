@@ -8,7 +8,7 @@ description: "理解 BelVeth 已实现的架构，并查找产品设计。"
 
 ## 摘要
 
-修改 BelVeth 前先了解已实现的架构，再通过产品设计理解拟议工作及其验收边界。本目录描述 BelVeth 自身。供其他项目采用的规则与模板在 [CLI（命令行界面）资源](../packages/cli/assets/)维护。
+修改 BelVeth 前先了解已实现的架构，再通过产品设计理解拟议工作及其验收边界。本目录描述 BelVeth 自身。供其他项目采用的规则与模板在 [CLI（命令行界面）资源](../packages/cli/assets)维护。
 
 ## 目录
 
@@ -21,7 +21,7 @@ description: "理解 BelVeth 已实现的架构，并查找产品设计。"
 
 先通过 [CLI 指南](../packages/cli/README.zh.md)了解安装与命令，再读[架构](architecture.zh.md)理解职责与文件归属。[MVP 设计](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)定义产品目标，其设计已验收状态不代表实施或完整 Wiki 验收已经完成。
 
-当前理由归入 [Agent Notes](../.agents/notes/README.zh.md)。[迁移材料](../migration/README.zh.md)保留来源引入和分版本证据。[仓库 README](../README.zh.md)维护开发命令。
+当前理由归入 [Agent Notes](../.agents/notes/README.zh.md)。[来源引入历史](records/source-import/README.zh.md)保留来源引入和分版本证据。[仓库 README](../README.zh.md)维护开发命令。
 
 通过[工程验收记录](records/README.zh.md)查找仓库改动需要长期保留的证据及其验证边界。
 
@@ -36,7 +36,7 @@ description: "理解 BelVeth 已实现的架构，并查找产品设计。"
 | 安装后的 CLI 用法与公开命令 | CLI README |
 | 交付给其他项目的规则与模板 | packages/cli/assets |
 | 当前决定理由 | 根 Agent Notes |
-| 来源快照与迁移证据 | [迁移 Git 留档](../migration/README.zh.md#archive) |
+| 来源快照与迁移证据 | [迁移 Git 留档](records/source-import/README.zh.md#archive) |
 
 项目页面在适用处链接交付规则。编辑项目文档不会改变 seed 的交付内容。
 

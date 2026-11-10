@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/implemented/simplification/2026-09-22-remove-unconsumed-material.md
-2026-09-22-remove-unconsumed-material.md: 1817276ceaa638cf3e876743aaf715d0a454fb80
-2026-09-22-remove-unconsumed-material.zh.md: c34f316bc8b7a5a67390f75cfc9caaff97829121
+2026-09-22-remove-unconsumed-material.md: ce8a09ee3dea7d761445086c96cc139f513586dd
+2026-09-22-remove-unconsumed-material.zh.md: 5bdca1e0c280cb4430f69261dfbe4bb0648b4d13

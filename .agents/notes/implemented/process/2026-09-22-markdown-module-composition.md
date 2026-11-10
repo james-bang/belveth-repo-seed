@@ -12,7 +12,7 @@ File inventories and parallel document categories made capability selection hard
 
 ## Decision
 
-The [accepted design](../../../../migration/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md) uses public documentation rules and all supplied skills as foundation, with six optional modules: Reference, Guide, Testing, Notes, Postmortem and i18n. Each has a directory and entry Markdown. Project AGENTS requires only the entries it uses; entries route the agent to task-specific rules and templates. Background links do not adopt a capability. No parser, runtime loader, installer or checkbox registry is added.
+The [accepted design](../../../../docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md) uses public documentation rules and all supplied skills as foundation, with six optional modules: Reference, Guide, Testing, Notes, Postmortem and i18n. Each has a directory and entry Markdown. Project AGENTS requires only the entries it uses; entries route the agent to task-specific rules and templates. Background links do not adopt a capability. No parser, runtime loader, installer or checkbox registry is added.
 
 Reference owns architecture, local contracts and behavior lookup. Guide owns tutorials, recipes and contributor operations, preserving retry, cleanup, recovery and data protection. Testing owns accepted evidence and policy; shared skills select checks for a change. Notes owns decisions and lifecycle, Postmortem owns incident evidence, and i18n owns bilingual maintenance. Existing facts and decision history keep their owners; templates never replace verified content.
 
@@ -38,4 +38,4 @@ The [earlier capability decision](2026-09-17-pluggable-capabilities.md), [writin
 
 ## Verification
 
-The [implementation record](../../../../migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fmarkdown-modules%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/markdown-modules/acceptance.md") owns current commands, results, content mapping and unverified behavior. Earlier acceptance remains evidence of its recorded revision only. Design approval and passing static links do not prove a real agent followed the intended journey.
+The [implementation record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fmarkdown-modules%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/markdown-modules/acceptance.md") owns current commands, results, content mapping and unverified behavior. Earlier acceptance remains evidence of its recorded revision only. Design approval and passing static links do not prove a real agent followed the intended journey.

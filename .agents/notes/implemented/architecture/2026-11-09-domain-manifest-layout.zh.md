@@ -10,7 +10,7 @@ Status: implemented
 
 ## 决定
 
-Markdown 扫描范围与文档预算归 .belveth/docs，双语范围归 .belveth/i18n；文件名与内容保持不变。根实例配置本仓库，[CLI（命令行界面）资源](../../../../packages/cli/assets/)继续作为宿主模板的唯一可编辑源。初始化、检查、简报、暂存检查与配对合并读取各自领域路径。
+Markdown 扫描范围与文档预算归 .belveth/docs，双语范围归 .belveth/i18n；文件名与内容保持不变。根实例配置本仓库，[CLI（命令行界面）资源](../../../../packages/cli/assets)继续作为宿主模板的唯一可编辑源。初始化、检查、简报、暂存检查与配对合并读取各自领域路径。
 
 [宿主流程](../../../../packages/cli/README.zh.md#configuration-layout)要求已有接入者移动实际清单，审查目标冲突并修复已采用链接。初始化共享材料时，三份旧清单任一存在就会在写入前被拒绝，包括 dry-run 和新旧并存布局；新位置的已有文件继续保留。读取方使用新位置，不回退旧路径。仅选择 Wiki 的初始化继续不交付共享文档材料。
 
@@ -28,4 +28,4 @@ Markdown 扫描范围与文档预算归 .belveth/docs，双语范围归 .belveth
 
 ## 后果
 
-当前路径直接说明职责。已有接入者需先移动配置并更新引用，再启用新的共享材料流程；seed 不负责该迁移。目标冲突需要显式合并。仅移动路径不授权确认翻译、修改归档或注册 Git driver。[执行记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdomain-manifest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/domain-manifest-layout/acceptance.md")维护 PDCA、独立审查与实际验证边界。
+当前路径直接说明职责。已有接入者需先移动配置并更新引用，再启用新的共享材料流程；seed 不负责该迁移。目标冲突需要显式合并。仅移动路径不授权确认翻译、修改归档或注册 Git driver。[执行记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdomain-manifest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/domain-manifest-layout/acceptance.md")维护 PDCA、独立审查与实际验证边界。

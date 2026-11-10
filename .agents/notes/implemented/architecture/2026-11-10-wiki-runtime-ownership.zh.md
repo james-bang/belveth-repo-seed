@@ -28,4 +28,4 @@ npm 包在构建产物旁交付归位后的对应源码，源码清单与实际 
 
 ## 后果
 
-维护者在单一目录查找 Wiki 运行时行为。内部源码路径消费方需要同步，公开命令和宿主文件无需迁移。[执行记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fwiki-runtime-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/wiki-runtime-layout/acceptance.md")维护 PDCA、行为对照、安装源码证据与独立审查。既有无关工作单独保留，包括搬迁检查文件中的修改。冻结历史保持不变。
+维护者在单一目录查找 Wiki 运行时行为。内部源码路径消费方需要同步，公开命令和宿主文件无需迁移。[执行记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fwiki-runtime-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/wiki-runtime-layout/acceptance.md")维护 PDCA、行为对照、安装源码证据与独立审查。既有无关工作单独保留，包括搬迁检查文件中的修改。冻结历史保持不变。

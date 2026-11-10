@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/implemented/process/2026-09-18-capability-rollout.md
-2026-09-18-capability-rollout.md: a9ddc6aab4441182e7cd76b9094a4ed84100444b
-2026-09-18-capability-rollout.zh.md: f57f3bebc57788b0a568e0c0ac632d547033de2b
+2026-09-18-capability-rollout.md: 11f68553da4d2756211a3abfe54f9d4d093c38dc
+2026-09-18-capability-rollout.zh.md: 82dfafae796fa433ec85f85bef0fc4d9753dea9f

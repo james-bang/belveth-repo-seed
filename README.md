@@ -75,7 +75,7 @@ Commit language files with their sidecar so ordinary clones can recover confirme
 
 ## Source and limits
 
-[Migration materials](migration/README.md) retain provenance and versioned evidence. [Legacy integration](migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md") records the migration and old-version support boundary. The CLI retains OpenKnowledge GPL-3.0-or-later and DSH MIT notices. No publication, remote CI run or untested platform support is implied. Full Wiki content and its maintenance index remain separate MVP work.
+[Migration materials](docs/records/source-import/README.md) retain provenance and versioned evidence. [Legacy integration](docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md") records the migration and old-version support boundary. The CLI retains OpenKnowledge GPL-3.0-or-later and DSH MIT notices. No publication, remote CI run or untested platform support is implied. Full Wiki content and its maintenance index remain separate MVP work.
 
 ## Dev Note
 

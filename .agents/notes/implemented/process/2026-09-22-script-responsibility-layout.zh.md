@@ -18,9 +18,9 @@ scripts/maintenance 维护模块交付检查与只读退出预检，单元测试
 
 Markdown 解析与条件链接规则归 packages/cli/src/markdown，仓库文件发现及其测试归 packages/cli/src/repository，i18n 测试清理工具归 packages/cli/src/i18n。Markdown 与仓库工具随 foundation 交付，清理工具跟随 i18n 消费者交付。调用方按职责直接跨目录导入。条件链接规则继续提供给宿主 Markdown 检查，无需交付 seed 模块清单。
 
-公开命令名、参数、验收结果位置与行为保持不变。源码使用职责目录，不提供旧路径转发包装。受管理范围与类型检查覆盖接入验收目录，验收仍单独执行。文档、双语配对、生命周期移除、干净克隆样例和来源追溯采用相同的文件归属。[完整设计](../../../../migration/designs/completed/2026_09_22-04-脚本职责归位设计.md)维护迁移映射与执行要求。
+公开命令名、参数、验收结果位置与行为保持不变。源码使用职责目录，不提供旧路径转发包装。受管理范围与类型检查覆盖接入验收目录，验收仍单独执行。文档、双语配对、生命周期移除、干净克隆样例和来源追溯采用相同的文件归属。[完整设计](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_22-04-%E8%84%9A%E6%9C%AC%E8%81%8C%E8%B4%A3%E5%BD%92%E4%BD%8D%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_22-04-脚本职责归位设计.md")维护迁移映射与执行要求。
 
-本决定仅部分替代[能力维护材料归属](../../implemented/process/2026-09-21-capability-maintenance-ownership.zh.md)中操作检查与验收共址的安排。根目录清单归属、seed 专用材料不交付、追溯与历史保护义务继续有效。原记录保留独立理由，不满足归档或合并条件。其他活动 Notes 保留原决定并引用当前路径；冻结记录与无关工作保持不变。
+本决定仅部分替代[能力维护材料归属](2026-09-21-capability-maintenance-ownership.zh.md)中操作检查与验收共址的安排。根目录清单归属、seed 专用材料不交付、追溯与历史保护义务继续有效。原记录保留独立理由，不满足归档或合并条件。其他活动 Notes 保留原决定并引用当前路径；冻结记录与无关工作保持不变。
 
 ## 考虑过的替代方案
 
@@ -42,4 +42,4 @@ Markdown 解析与条件链接规则归 packages/cli/src/markdown，仓库文件
 
 活动导入、命令和配置采用当前路径。迁移文件继续受到类型、归属、文档或相关测试检查。隔离宿主验收检查工具交付完整且不依赖 seed 专用材料，退出流程验证内容、业务行为、归属声明与历史保留。
 
-两个 seed 专用目录的直接依赖和符号链接依赖均有负例覆盖，原错误注入、只读预检、冻结历史保护和恢复用例持续约束实现。文档、类型与工具检查、迁移验收、Notes 验收及完整接入和生命周期验收的实际结果与限制由[实施记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fscript-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/script-layout/acceptance.md")维护，过滤后的运行不能替代完整验收证据。
+两个 seed 专用目录的直接依赖和符号链接依赖均有负例覆盖，原错误注入、只读预检、冻结历史保护和恢复用例持续约束实现。文档、类型与工具检查、迁移验收、Notes 验收及完整接入和生命周期验收的实际结果与限制由[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fscript-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/script-layout/acceptance.md")维护，过滤后的运行不能替代完整验收证据。

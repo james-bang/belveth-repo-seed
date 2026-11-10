@@ -10,7 +10,7 @@ A retired package name still owns the apparent location of current documentation
 
 ## Decision
 
-Markdown scan scope and document budgets live under .belveth/docs; bilingual scope lives under .belveth/i18n. Their filenames and content remain unchanged. Root instances configure this repository; [CLI assets](../../../../packages/cli/assets/) remain the single editable source of host templates. Seed, verification, briefs, cached checks and pairing merge read the corresponding domain path.
+Markdown scan scope and document budgets live under .belveth/docs; bilingual scope lives under .belveth/i18n. Their filenames and content remain unchanged. Root instances configure this repository; [CLI assets](../../../../packages/cli/assets) remain the single editable source of host templates. Seed, verification, briefs, cached checks and pairing merge read the corresponding domain path.
 
 The [host procedure](../../../../packages/cli/README.md#configuration-layout) requires existing adopters to move their actual manifests, review any destination conflict and repair adopted links. Seed rejects any of the three old manifests before writing shared materials, including in dry-run and mixed layouts. It preserves existing new-path files. Readers use the new locations without old-path fallback. Wiki-only initialization continues without shared documentation materials.
 
@@ -28,4 +28,4 @@ This partially supersedes path-retention clauses in the [unified CLI](2026-11-09
 
 ## Consequences
 
-Current paths describe their responsibilities. Existing adopters must move configuration and update references before enabling the new shared-material workflow; seed does not perform that migration. A destination conflict requires a deliberate merge. A path move alone does not authorize translation confirmation, archive edits or Git driver registration. [The execution record](../../../../migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdomain-manifest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/domain-manifest-layout/acceptance.md") owns PDCA, independent review and actual validation limits.
+Current paths describe their responsibilities. Existing adopters must move configuration and update references before enabling the new shared-material workflow; seed does not perform that migration. A destination conflict requires a deliberate merge. A path move alone does not authorize translation confirmation, archive edits or Git driver registration. [The execution record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdomain-manifest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/domain-manifest-layout/acceptance.md") owns PDCA, independent review and actual validation limits.

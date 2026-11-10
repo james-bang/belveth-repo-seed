@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Find the commands, outcomes and verification limits retained for selected BelVeth engineering changes. Current explanations belong in [project documentation](../README.md), decision rationale in [Agent Notes](../../.agents/notes/README.md), and source-import evidence in [migration](../../migration/README.md).
+Find the commands, outcomes and verification limits retained for selected BelVeth engineering changes. Current explanations belong in [project documentation](../README.md), decision rationale in [Agent Notes](../../.agents/notes/README.md), and source-import history is read through the [source-import entrance](source-import/README.md).
 
 ## Table of Contents
 
@@ -25,6 +25,7 @@ Each topic keeps its report beside the evidence needed to assess that report.
 |---|---|
 | Migration navigation and engineering evidence ownership | [Acceptance](migration-navigation/acceptance.md) |
 | Working-tree migration evidence retirement | [Acceptance](migration-retirement/acceptance.md) |
+| Source-import documentation ownership | [Acceptance](source-import/acceptance.md) |
 
 <a id="format"></a>
 
@@ -34,7 +35,7 @@ Retain formal evidence under `records/<topic>/` when a milestone needs a lasting
 
 Each report states the date, exact source baseline, change scope and observable success criteria. Its PDCA account records the actual changes, commands and exit results, independent review findings and their resolution. Distinguish passed, failed and untested checks; name coverage gaps and the effect of preexisting work. Preservation claims identify what was compared and the comparison result. Link raw evidence when readers need it to assess a conclusion.
 
-Reports and navigation follow the repository's bilingual scope; raw JSON, logs and snapshots retain their machine format. Validate documents through the [repository checks](../../README.md#checks-and-scope). Existing migration evidence is read through its [pinned Git archive](../../migration/README.md#archive), preserving original paths and revision identity.
+Reports and navigation follow the repository's bilingual scope; raw JSON, logs and snapshots retain their machine format. Validate documents through the [repository checks](../../README.md#checks-and-scope). Existing migration evidence is read through its [pinned Git archive](source-import/README.md#archive), preserving original paths and revision identity.
 
 ## Dev Note
 

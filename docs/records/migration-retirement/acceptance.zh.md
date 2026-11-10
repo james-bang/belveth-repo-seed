@@ -12,7 +12,7 @@
 
 三棵目录共 891 个文件、91,228,550 字节，删除前每份文件的 Git blob 身份均与固定留档一致。原 verify-migration 实现和命令已移除，包括完整自检中的调用。整仓验收保留留档祖先，在普通 clone 后验证留档入口引用，读取原文、补丁和报告。工程记录的链接与段落检查接替已退役报告的检查，结果输出归 packages/cli/.artifacts/workspace-acceptance.json。
 
-历史引用使用[留档入口](../../../migration/README.zh.md#archive)，保留完整版本、原路径及原锚点。设计和历史 Markdown 仅修必要导航，files.json 保持不变。[退役 Note](../../../.agents/notes/implemented/process/2026-11-10-migration-evidence-retirement.zh.md)记录政策变化及对三份既有决定的部分替代，其独立理由继续保持活动，没有改动或封存任何已封存 Note。
+历史引用使用[留档入口](../source-import/README.zh.md#archive)，保留完整版本、原路径及原锚点。设计和历史 Markdown 仅修必要导航，files.json 保持不变。[退役 Note](../../../.agents/notes/implemented/process/2026-11-10-migration-evidence-retirement.zh.md)记录政策变化及对三份既有决定的部分替代，其独立理由继续保持活动，没有改动或封存任何已封存 Note。
 
 ## Check
 

@@ -75,7 +75,7 @@ pnpm run test:docs
 
 ## 来源与边界
 
-[迁移材料](migration/README.zh.md)保留来源与分版本证据。[Legacy 整合记录](migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md")记录迁移和旧版支持边界。CLI 保留 OpenKnowledge GPL-3.0-or-later 与 DSH MIT 声明。不据此声称已发布、已运行远程 CI 或支持未经验证的平台。完整 Wiki 正文及维护索引仍是独立 MVP 工作。
+[迁移材料](docs/records/source-import/README.zh.md)保留来源与分版本证据。[Legacy 整合记录](docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md")记录迁移和旧版支持边界。CLI 保留 OpenKnowledge GPL-3.0-or-later 与 DSH MIT 声明。不据此声称已发布、已运行远程 CI 或支持未经验证的平台。完整 Wiki 正文及维护索引仍是独立 MVP 工作。
 
 ## 开发备注
 

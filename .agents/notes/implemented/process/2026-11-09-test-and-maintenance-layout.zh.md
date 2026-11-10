@@ -10,7 +10,7 @@ CLI 同时使用 test 和 tests 目录，两份 package-acceptance 入口覆盖�
 
 ## 决定
 
-[CLI 测试](../../../../packages/cli/tests/)维护可执行测试、安装检查、接入场景与整仓恢复验收。领域单元测试继续紧邻 src 内的实现。[维护工具](../../../../scripts/maintenance/README.zh.md)维护资源验证和只读宿主退出预检，其单元测试归入 CLI 测试树。维护工具与验收样例仅供本仓库使用。其 [TypeScript 配置](../../../../scripts/maintenance/tsconfig.json)随维护工具归属，根 lint 命令显式选择该配置，并通过 CLI 包配置检查 CLI。类型检查归属与代码保持一致，避免根配置暗示其覆盖整个工作区。
+[CLI 测试](../../../../packages/cli/tests)维护可执行测试、安装检查、接入场景与整仓恢复验收。领域单元测试继续紧邻 src 内的实现。[维护工具](../../../../scripts/maintenance/README.zh.md)维护资源验证和只读宿主退出预检，其单元测试归入 CLI 测试树。维护工具与验收样例仅供本仓库使用。其 [TypeScript 配置](../../../../scripts/maintenance/tsconfig.json)随维护工具归属，根 lint 命令显式选择该配置，并通过 CLI 包配置检查 CLI。类型检查归属与代码保持一致，避免根配置暗示其覆盖整个工作区。
 
 工作区与包使用相同验收命名：test:acceptance:wiki-package 检查安装后的 Wiki 契约及文件保护；test:acceptance:host-package 检查安装后的聚合行为与宿主边界；test:acceptance:workspace 检查独立仓库及新 clone 恢复。Notes 和接入验收保留原名。旧的歧义验收名称不保留转发别名。结果路径、退出语义与权限覆盖报告保持不变。
 
@@ -28,4 +28,4 @@ CLI 同时使用 test 和 tests 目录，两份 package-acceptance 入口覆盖�
 
 ## 后果
 
-维护者使用单一测试树与明确的验收名称。直接使用源码路径的调用方需要更新。运行时行为、安装资源、宿主配置与保留历史保持不变。双语导航、TypeScript 输入和测试发现跟随移动文件。来源署名与冻结迁移证据遵循[收束决定](2026-11-09-source-import-closure.zh.md)。[实施记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Ftest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/test-layout/acceptance.md")维护实际验证与剩余边界。
+维护者使用单一测试树与明确的验收名称。直接使用源码路径的调用方需要更新。运行时行为、安装资源、宿主配置与保留历史保持不变。双语导航、TypeScript 输入和测试发现跟随移动文件。来源署名与冻结迁移证据遵循[收束决定](2026-11-09-source-import-closure.zh.md)。[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Ftest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/test-layout/acceptance.md")维护实际验证与剩余边界。
