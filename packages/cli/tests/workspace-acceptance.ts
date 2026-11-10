@@ -46,7 +46,7 @@ let baselineRevision = ''
 try {
   mkdirSync(root)
   for (const name of ['.belveth', 'docs', '.agents', '.github', 'migration', 'packages', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
-  for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', '.gitignore']) cpSync(join(seed, name), join(root, name))
+  for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.gitignore']) cpSync(join(seed, name), join(root, name))
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('build independent CLI', 'build:cli')
   run('initialize independent Git database', 'git', ['init', '--quiet', '--initial-branch=main'])
@@ -74,6 +74,8 @@ try {
   assert.ok(!lstatSync(join(root, 'docs')).isSymbolicLink())
   assert.ok(existsSync(join(root, 'scripts/maintenance/verify-capabilities.ts')))
   assert.ok(existsSync(join(root, 'scripts/maintenance/verify-migration.ts')))
+  assert.ok(existsSync(join(root, 'scripts/maintenance/tsconfig.json')))
+  assert.ok(!existsSync(join(root, 'tsconfig.json')))
   assert.ok(!existsSync(join(root, 'migration/scripts/verify-migration.ts')))
   assert.ok(!existsSync(join(root, 'packages/cli/test')))
   assert.ok(existsSync(join(root, 'packages/cli/src/wiki/lint.ts')))
@@ -82,6 +84,14 @@ try {
   assert.equal(run('clone does not inherit private snapshot refs', 'git', ['for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots']).trim(), '')
   run('install cloned workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('build CLI in fresh clone', 'build:cli')
+  pnpm('fresh clone maintenance and CLI types pass', 'lint')
+  write('scripts/maintenance/typecheck-acceptance.ts', 'const maintenanceTypecheckProbe: never = "typecheck must reject this";\n')
+  try {
+    pnpm('maintenance type error rejected by root lint', 'lint', [], 2, 'scripts/maintenance/typecheck-acceptance.ts')
+  } finally {
+    rmSync(join(root, 'scripts/maintenance/typecheck-acceptance.ts'))
+  }
+  pnpm('restored maintenance and CLI types pass', 'lint')
   run('set clone author', 'git', ['config', 'user.name', 'Seed acceptance'])
   run('set clone email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
   pnpm('fresh clone source pair is recoverable', 'verify-translation-pairing', ['--cached', 'docs/acceptance/workflow.md'])

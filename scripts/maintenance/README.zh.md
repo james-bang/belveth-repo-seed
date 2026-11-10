@@ -23,6 +23,8 @@ description: "检查交付资源、冻结引入证据及指定宿主的退出前
 
 从仓库根目录运行 `pnpm run verify-resources`。
 
+从仓库根目录运行 `pnpm run lint`，先使用本目录的 [TypeScript 配置](tsconfig.json)检查维护工具，再使用 CLI 包的配置检查 CLI。
+
 [verify-resources.ts](verify-resources.ts) 从唯一的 [assets](../../packages/cli/assets) 源树生成临时宿主，校验全部交付链接和双语结构。安装验收另外对比 tarball 资源字节并运行真实 CLI。资源树本身描述交付文件，不维护第二套模块归属或依赖图。运行时与静态资源必须完整，历史退出保护由 [capability-exit.ts](capability-exit.ts) 独立维护。
 
 <a id="history"></a>

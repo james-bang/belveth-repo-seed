@@ -23,6 +23,8 @@ Check delivered resource completeness and run read-only exit preflight against a
 
 Run `pnpm run verify-resources` from the repository root.
 
+Run `pnpm run lint` from the repository root to type-check maintenance tools with this directory's [TypeScript configuration](tsconfig.json), then the CLI with its package configuration.
+
 [verify-resources.ts](verify-resources.ts) creates a temporary host from the single [assets](../../packages/cli/assets) source tree and checks all delivered links and bilingual structure. Installed acceptance also compares tarball resource bytes and runs the real CLI. The resource tree describes delivered files without a second ownership registry or dependency graph. Runtime and static resources must be complete; [capability-exit.ts](capability-exit.ts) independently preserves historical exit protection.
 
 <a id="history"></a>

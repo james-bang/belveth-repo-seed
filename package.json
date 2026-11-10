@@ -10,7 +10,7 @@
   "scripts": {
     "build:cli": "pnpm --filter @belveth/cli build",
     "test:docs": "node packages/cli/dist/cli.js lint && node packages/cli/dist/cli.js --project packages/cli/assets i18n check-prompt && pnpm run verify-resources",
-    "lint": "tsc --noEmit && pnpm --filter @belveth/cli lint",
+    "lint": "tsc --noEmit --project scripts/maintenance/tsconfig.json && pnpm --filter @belveth/cli lint",
     "test:tools": "pnpm --filter @belveth/cli test",
     "verify-migration": "tsx scripts/maintenance/verify-migration.ts",
     "verify-resources": "tsx scripts/maintenance/verify-resources.ts",
