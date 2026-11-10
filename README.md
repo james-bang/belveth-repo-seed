@@ -22,7 +22,7 @@ English | [中文](README.zh.md)
 
 ## Adopt the CLI
 
-Build a local tarball and follow the [package instructions](packages/cli/README.md#adopt-modules). New projects use the fixed composition; existing projects select built-in checks and manually merge rules. Reference, Guide, Testing and Postmortem remain optional resources. Installing tools does not configure Git or merge root instructions.
+Start with the [host-local quick start](packages/cli/README.md): install the CLI, select documentation checks, seed shared Skills and connect the host instructions. Wiki, Notes and bilingual maintenance can be added deliberately. Installing tools does not configure Git or merge root instructions.
 
 <a id="start"></a>
 

@@ -3,29 +3,73 @@
 English | [中文](README.zh.md)
 
 Use `bv` to initialize a Wiki, check documents, and maintain Notes and bilingual pairs. Requires Node.js 24 or newer. Tools perform deterministic checks and mechanical writes; people or Agents own authoring, translation review and archival judgment.
-## Use
-
-Install the local tarball with `npm install --prefix <tools-dir> <tarball>`, then use `<tools-dir>/node_modules/.bin/bv`. From the source workspace, run `pnpm --filter @belveth/cli build` and `node packages/cli/dist/cli.js`.
-
-```sh
-bv seed --project /path/to/project --pack codebase-wiki --dry-run
-bv seed --project /path/to/project --pack codebase-wiki
-bv lint --project /path/to/project --json
-```
-
-Seed installs the shared OKF contract at project `.agents/config/SCHEMA.md`, and the Pack tree under `content.dir`: OVERVIEW, log, contracts, procedures, directory descriptions and templates. Existing files are preserved. A failed write reports partial progress; repair the cause and rerun. Seed does not generate knowledge or update existing methods.
-
-### Connect the knowledge entry
-
-After seeding, keep task methods and actual check commands in root AGENTS.md. Follow the selected Pack's entrance snippet and manually merge its entry into the host root AGENTS.md. For codebase-wiki, use [entrance-snippet.md](assets/packs/codebase-wiki/.belveth/entrance-snippet.md), delivered at `<content.dir>/.belveth/entrance-snippet.md`. Follow the snippet's path-adjustment instructions and verify the merged links. Seed does not edit root AGENTS.md.
 
 <a id="adopt-modules"></a>
 
-### Adopt into an existing project
+## Start with existing documents
 
-Install the tarball in the host with `npm install --save-dev <tarball>` and invoke it with `npx bv`. Review dry-run before seeding. New configuration enables `docs`, `wiki`, `notes` and `i18n`, delivering public documentation methods, shared Skills, Notes and i18n rules. Optional formats remain in the installed `assets/docs/` tree for deliberate adoption. Old configuration without `checks` stays Wiki-only. A public-documents host can use `checks: [docs]` without content or pack.
+Install the tool in the host project so the delivered Skills and source links resolve together. The following path adds documentation checks without requiring a Wiki, bilingual business documents or Git history. It is for a host that has not adopted BelVeth; preserve and review any existing configuration instead of replacing it.
 
-Explicitly merge selected rules and commands into host AGENTS.md; seed does not merge it. After adopting Notes, establish a trusted commit baseline at the host Git root before checking archives. Existing configuration and terminology are preserved; review whether new scope is needed. Repeated seed does not establish a completed merge. Tool source links address host `node_modules/@belveth/cli`; installation in a separate tools directory requires explicit link adjustment. Remove old Wiki/OKF Skills by an explicit inventory after migrating custom methods and valid references. Seed neither deletes them nor registers Git settings.
+In this source workspace, after installing its dependencies, build the local package:
+
+```sh
+mkdir -p /tmp/belveth-package
+pnpm --filter @belveth/cli pack --pack-destination /tmp/belveth-package
+```
+
+In the host project root, install that package and create the configuration directory:
+
+```sh
+npm install --save-dev /tmp/belveth-package/belveth-cli-0.1.0.tgz
+mkdir -p .agents/config
+```
+
+Create `.agents/config/config.yml` with this selection:
+
+```yaml
+checks: [docs]
+```
+
+Preview and create the missing rules and shared Skills:
+
+```sh
+npx --no-install bv seed --dry-run
+npx --no-install bv seed
+```
+
+Keep task methods, factual owners and actual check commands in root AGENTS.md.
+
+Merge the following paragraphs into host AGENTS.md, creating it when absent and retaining existing instructions. This is the explicit connection between installed methods and the Agent's work:
+
+```markdown
+Follow [documentation rules](docs/AGENTS.md) when editing project documentation. Use the installed `dsh-doc` skill for document maintenance.
+
+Run `npx --no-install bv lint` after documentation changes.
+```
+
+Then run the first check:
+
+```sh
+npx --no-install bv lint
+```
+
+A successful check reports `passed`; findings name the project-relative file and problem. Fix the reported content, then repeat the command. Existing Markdown may need link or paragraph corrections to meet the adopted rules. Ask the Agent to inspect the changed source and maintain affected documents using `dsh-doc`; CLI checks do not establish factual accuracy. Review the adopted files before committing them, and exclude `node_modules/` from the host's version control.
+
+### Add Wiki, Notes and bilingual maintenance
+
+For a new host adopting the complete combination, ensure a trusted Git commit exists before checking Notes. In a new Git repository, establish an initial baseline before adopting resources; an existing project can use its existing trusted history. `git init` alone does not create `HEAD`.
+
+With no BelVeth configuration, `npx --no-install bv seed --pack codebase-wiki` selects `docs`, `wiki`, `notes` and `i18n`. To extend an existing selection, review and merge the [configuration](#configure-checks), preview with `seed --dry-run`, then seed the missing resources. Existing files and configuration remain unchanged.
+
+Follow the selected Pack's [entrance snippet](assets/packs/codebase-wiki/.belveth/entrance-snippet.md), delivered at `<content.dir>/.belveth/entrance-snippet.md`, to merge the Wiki and other selected rules into root AGENTS.md. The CLI does not merge root instructions or generate Wiki content.
+
+The default bilingual scope includes README files and `docs/`. Preserve the host's language policy: deliberately leave unadopted monolingual documents outside the new scope, or translate, review and confirm named pairs. Changing scope does not discard existing confirmation or frozen-history obligations. Run `npx --no-install bv lint` and, when adopting translation prompts, `npx --no-install bv i18n check-prompt` before committing the adopted resources.
+
+### Installation and migration boundaries
+
+Optional Reference, Guide, Testing and Postmortem resources remain in the installed `assets/docs/` tree. Existing configuration without `checks` stays Wiki-only. Review additions to scope and terminology explicitly; repeated seed does not merge them.
+
+A separate tools-directory installation can execute the CLI with `--project`, but delivered source links address host `node_modules/@belveth/cli`. That layout requires explicit link adaptation and a host link check; use host-local installation for the complete quick start. Installation, seed and lint do not register Git drivers or delete existing Skills.
 
 Old `bv-legacy verify-*` checks are covered by aggregate `bv lint`; pairing writes become `bv i18n confirm`, briefs become `bv i18n brief`, and archive writes become `bv notes seal --base <commit>`. Sidecars, recovery history and archive formats remain. Existing hosts move their manifests through the [configuration procedure](#configuration-layout). Hosts with a registered Git driver update and verify it through the [merge-driver procedure](src/i18n/merge-setup.md); changing a script path alone does not establish completed migration.
 

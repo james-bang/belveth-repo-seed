@@ -18,6 +18,8 @@ Status: implemented
 
 Markdown 链接与段落检查共用一份宿主清单。所有 i18n 消费者使用既有配对清单的显式 include 与 ignore 范围。排除活动扫描的历史可以保留三件套及独立保护；不配对例外仍禁止译文与 sidecar。通用文件发现不拥有 Notes 归档政策，seed 配置与 Notes 生命周期验证继续保留该保护。
 
+[宿主本地快速接入](../../../../packages/cli/README.zh.md#adopt-modules)在目标项目安装 CLI，选择 checks: [docs]，交付共享方法，并通过宿主 AGENTS.md 接通文档规则和实际检查。该选择不要求已有单语文档建立 Wiki、Notes、双语业务正文或 Git 基线。增加其他能力需要显式配置并满足各自前提。
+
 ## Alternatives considered
 
 **接入时改写缺失链接与指令：**会隐藏缺失能力，并让不同宿主的升级材料分化。稳定材料的逐字节比较可以发现这些改写。
@@ -35,3 +37,5 @@ Markdown 链接与段落检查共用一份宿主清单。所有 i18n 消费者�
 ## Verification
 
 [接入流程](../../../../packages/cli/tests/adoption/acceptance.ts)包含首批六个隔离宿主的稳定文件比较、执行文档中的业务任务、保留已有命令与历史，并核对负例的预期诊断。范围测试覆盖所有仍存在的配对文件及各消费者；Notes 生命周期测试提供归档保护证据。机械检查不能证明文字忠实或前提完整；[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fminimal-capabilities%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/minimal-capabilities/acceptance.md")单独记录语义审查、实际命令与剩余边界。
+
+安装包验收在没有 Git 的宿主中执行快速接入的原始指令块、dry-run、seed、首次 lint、断链修复与重复 seed。宿主 README 和根指令保持不变；确定性检查不证明 Agent 实际采用方法或事实准确。

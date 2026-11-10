@@ -3,29 +3,73 @@
 [English](README.md) | 中文
 
 通过 `bv` 初始化 Wiki、检查文档、维护 Notes 和双语配对。需要 Node.js 24 或更新版本。工具执行可确定的检查与机械写入；内容生成、翻译审查和归档判断由人或 Agent 负责。
-## 使用
-
-通过 `npm install --prefix <tools-dir> <tarball>` 安装本地包，再调用 `<tools-dir>/node_modules/.bin/bv`。源码工作区内运行 `pnpm --filter @belveth/cli build`，然后使用 `node packages/cli/dist/cli.js`。
-
-```sh
-bv seed --project /path/to/project --pack codebase-wiki --dry-run
-bv seed --project /path/to/project --pack codebase-wiki
-bv lint --project /path/to/project --json
-```
-
-seed 将公共 OKF 契约安装到项目 `.agents/config/SCHEMA.md`，将 Pack 文件树安装到 `content.dir`：首页、日志、契约、流程、目录说明和模板。已有文件保留。写入失败会报告已完成部分；修正原因后重跑。seed 不生成知识，也不更新已有方法。
-
-### 接通知识入口
-
-运行 seed 后，将任务方法与实际检查命令保留在根 AGENTS.md。按所选 Pack 的入口片段，将其入口手动合入宿主根 AGENTS.md。codebase-wiki 使用 [entrance-snippet.md](assets/packs/codebase-wiki/.belveth/entrance-snippet.md)，交付位置为 `<content.dir>/.belveth/entrance-snippet.md`。按片段说明调整路径，并核对合入后的链接。seed 不修改根 AGENTS.md。
 
 <a id="adopt-modules"></a>
 
-### 接入已有项目
+## 先维护现有文档
 
-在宿主项目安装 tarball：`npm install --save-dev <tarball>`，通过 `npx bv` 调用。先用 dry-run 审查将创建的材料，再执行 seed。新配置启用 `docs`、`wiki`、`notes`、`i18n`，并交付公共文档方法、共享 Skills、Notes 与 i18n 规则；可选格式资源位于安装包 `assets/docs/`，按需采用。旧配置未声明 `checks` 时保持 Wiki-only。只采用公共文档时可使用 `checks: [docs]`，无须 content 或 pack。
+把工具安装到宿主项目，让交付的 Skills 和源码链接一起可用。以下路径增加文档检查，无须先建设 Wiki、翻译业务文档或建立 Git 历史。它适用于尚未接入 BelVeth 的宿主；已有配置应保留并审查，不要覆盖。
 
-把选中的规则与检查命令显式合入宿主 AGENTS.md；seed 不自动合并该文件。采用 Notes 后，先在宿主 Git 根建立可信提交基线，再检查归档。已有配置和术语会被保留，需人工审查是否补充新增范围，重复 seed 不表示已完成合并。工具源码引用指向宿主 `node_modules/@belveth/cli`；若在独立 tools 目录安装，需显式调整这些引用。Wiki/OKF 的旧 Skills 可在自定义方法及有效引用迁移后按清单删除；seed 不负责删除或注册 Git。
+在本源码工作区安装依赖后，构建本地安装包：
+
+```sh
+mkdir -p /tmp/belveth-package
+pnpm --filter @belveth/cli pack --pack-destination /tmp/belveth-package
+```
+
+在宿主项目根目录安装该包，并创建配置目录：
+
+```sh
+npm install --save-dev /tmp/belveth-package/belveth-cli-0.1.0.tgz
+mkdir -p .agents/config
+```
+
+创建 `.agents/config/config.yml`，选择文档检查：
+
+```yaml
+checks: [docs]
+```
+
+预览并创建缺失的规则和共享 Skills：
+
+```sh
+npx --no-install bv seed --dry-run
+npx --no-install bv seed
+```
+
+任务方法、事实归属与实际检查命令统一保留在根 AGENTS.md。
+
+将以下段落合入宿主 AGENTS.md；不存在时创建，已有指令保留。这一步把安装的方法接入 Agent 的实际工作：
+
+```markdown
+Follow [documentation rules](docs/AGENTS.md) when editing project documentation. Use the installed `dsh-doc` skill for document maintenance.
+
+Run `npx --no-install bv lint` after documentation changes.
+```
+
+然后运行首次检查：
+
+```sh
+npx --no-install bv lint
+```
+
+通过时输出 `passed`；发现问题时报告相对项目根的文件路径和问题。修正报告中的内容后重跑。已有 Markdown 可能需要修正链接或段落，才能符合采用的规则。让 Agent 使用 `dsh-doc`，对照变更的源码维护受影响文档；CLI 检查不证明事实准确。审查采用的文件后再提交，并将 `node_modules/` 排除在宿主版本控制之外。
+
+### 增加 Wiki、Notes 和双语维护
+
+新宿主采用完整组合时，检查 Notes 前必须已有可信 Git 提交。全新 Git 仓库先建立初始基线，再接入资源；已有项目可以使用现有可信历史。仅运行 `git init` 不会创建 `HEAD`。
+
+尚无 BelVeth 配置时，`npx --no-install bv seed --pack codebase-wiki` 选择 `docs`、`wiki`、`notes` 和 `i18n`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `seed --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
+
+按所选 Pack 的[入口片段](assets/packs/codebase-wiki/.belveth/entrance-snippet.md)，将 Wiki 和其他已选规则合入根 AGENTS.md。片段交付在 `<content.dir>/.belveth/entrance-snippet.md`；CLI 不合并根指令，也不生成 Wiki 正文。
+
+默认双语范围包含 README 文件和 `docs/`。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `npx --no-install bv lint`，采用翻译提示词时另运行 `npx --no-install bv i18n check-prompt`。
+
+### 安装与迁移边界
+
+Reference、Guide、Testing 和 Postmortem 可选资源保留在安装包 `assets/docs/` 中。未声明 `checks` 的已有配置保持 Wiki-only。范围与术语的补充需要显式审查，重复 seed 不会合并它们。
+
+独立工具目录安装可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 `node_modules/@belveth/cli`。这种布局需要显式适配链接并检查宿主链接；完整快速接入使用宿主本地安装。安装、seed 和 lint 不注册 Git driver，也不删除已有 Skills。
 
 旧 `bv-legacy verify-*` 检查由 `bv lint` 聚合承接；配对写入改为 `bv i18n confirm`，简报改为 `bv i18n brief`，归档写入改为 `bv notes seal --base <commit>`。sidecar、恢复历史和归档格式保留。已有宿主按[配置流程](#configuration-layout)移动清单。Git driver 已注册的宿主按[合并驱动说明](src/i18n/merge-setup.zh.md)更新路径并验证；不能把修改脚本路径当成自动完成迁移。
 

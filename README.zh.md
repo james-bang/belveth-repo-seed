@@ -22,7 +22,7 @@ description: "开发统一的 BelVeth CLI，建设项目知识并维护文档。
 
 ## 接入 CLI
 
-构建本地 tarball，并按[包内说明](packages/cli/README.zh.md#adopt-modules)接入。新项目采用固定组合；已有项目选择内置检查并手动合并规则。Reference、Guide、Testing 和 Postmortem 仍是可选资源。安装工具不会配置 Git 或合并根指令。
+先按[宿主本地快速接入](packages/cli/README.zh.md)安装 CLI，选择文档检查，交付共享 Skills 并接通宿主指令。Wiki、Notes 和双语维护按需增加。安装工具不会配置 Git 或合并根指令。
 
 <a id="start"></a>
 
