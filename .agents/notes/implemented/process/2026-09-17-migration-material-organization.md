@@ -14,7 +14,9 @@ Migration evidence accumulates beside adoption entry points. Filename prefixes a
 
 ## Decision
 
-The migration root keeps shared entry points and cross-batch ledgers. Topic-specific reports, adaptations, exercises and raw results live together under records; designs, source originals and frozen per-file patches retain separate historical owners. [Maintenance tools](../../../../scripts/maintenance/README.md) have their own current code directory. [Migration rules](../../../../migration/AGENTS.md) define placement and preservation; the [accepted design](../../../../migration/designs/completed/2026_09_17-01-迁移材料归纳整理设计.md) defines this reorganization's scope.
+The migration root keeps shared entry points and cross-batch ledgers. Source-import reports, adaptations, exercises and raw results live together under records; designs, source originals and frozen per-file patches retain separate historical owners. [Maintenance tools](../../../../scripts/maintenance/README.md) have their own current code directory. [Migration rules](../../../../migration/AGENTS.md) define placement and preservation; the [accepted design](../../../../migration/designs/completed/2026_09_17-01-迁移材料归纳整理设计.md) defines this reorganization's scope.
+
+Formal evidence for ordinary repository development belongs in [project engineering records](../../../../docs/records/README.md). Existing engineering topics under migration retain their paths and raw outputs. The migration entrance groups historical topics for retrieval and explains remaining design obligations from recorded evidence; current product direction follows project documentation. This keeps ordinary development from extending the source-import archive without rewriting the evidence already retained there.
 
 Designs with completed implementation and required acceptance live in migration/designs/completed; unfinished designs remain in migration/designs. Completion follows the implementation evidence, while each design retains its historical wording and coverage limits.
 
@@ -36,4 +38,4 @@ The [adoption decision](2026-09-15-cross-language-adoption.md), [Notes lifecycle
 
 ## Verification
 
-The [acceptance workflow](../../../../packages/cli/tests/workspace-acceptance.ts) rejects broken links and hard-wrapped paragraphs in records through the public documentation aggregate. The [organization report](../../../../migration/records/material-organization/acceptance.md) owns executed results and preservation checks.
+The [acceptance workflow](../../../../packages/cli/tests/workspace-acceptance.ts) rejects broken links and hard-wrapped paragraphs in records through the public documentation aggregate. The [organization report](../../../../migration/records/material-organization/acceptance.md) owns its executed results and preservation checks. The [navigation and engineering-evidence report](../../../../docs/records/migration-navigation/acceptance.md) records topic coverage, current routing and local cleanup verification.

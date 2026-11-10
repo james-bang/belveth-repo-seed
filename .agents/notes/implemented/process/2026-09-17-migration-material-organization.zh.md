@@ -14,7 +14,9 @@ Status: implemented
 
 ## 决定
 
-迁移根目录保留公共入口与跨批次总账。专题报告、适配、演练和原始结果相邻存放在 records 中；设计、来源原文与冻结逐文件补丁各有独立历史归属，[维护工具](../../../../scripts/maintenance/README.zh.md)具有自身当前代码目录。[迁移规则](../../../../migration/AGENTS.md)定义放置与保真要求，[已验收设计](../../../../migration/designs/completed/2026_09_17-01-迁移材料归纳整理设计.md)定义本次整理范围。
+迁移根目录保留公共入口与跨批次总账。来源引入报告、适配、演练和原始结果相邻存放在 records 中；设计、来源原文与冻结逐文件补丁各有独立历史归属，[维护工具](../../../../scripts/maintenance/README.zh.md)具有自身当前代码目录。[迁移规则](../../../../migration/AGENTS.md)定义放置与保真要求，[已验收设计](../../../../migration/designs/completed/2026_09_17-01-迁移材料归纳整理设计.md)定义本次整理范围。
+
+普通仓库开发的正式证据归[项目工程记录](../../../../docs/records/README.zh.md)。migration 中既有工程主题保留原路径和原始输出。迁移入口按历史主题提供查找路径，并依据记录证据说明设计遗留义务；当前产品方向遵循项目文档。普通开发具有独立于来源引入档案的落点，已经保留的证据也无需改写。
 
 实施及必需验收完成的设计放在 migration/designs/completed，未完成设计留在 migration/designs。完成状态依据实施证据判断，各设计保留原有历史表述与覆盖边界。
 
@@ -36,4 +38,4 @@ Status: implemented
 
 ## 验证
 
-[验收流程](../../../../packages/cli/tests/workspace-acceptance.ts)通过公开文档聚合命令拒绝 records 中的断链与硬换行。[整理报告](../../../../migration/records/material-organization/acceptance.md)维护实际运行结果与保真核查。
+[验收流程](../../../../packages/cli/tests/workspace-acceptance.ts)通过公开文档聚合命令拒绝 records 中的断链与硬换行。[整理报告](../../../../migration/records/material-organization/acceptance.md)维护其实际运行结果与保真核查。[导航与工程证据报告](../../../../docs/records/migration-navigation/acceptance.zh.md)记录主题覆盖、当前归属和本地清理验证。

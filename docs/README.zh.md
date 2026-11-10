@@ -23,6 +23,8 @@ description: "理解 BelVeth 已实现的架构，并查找产品设计。"
 
 当前理由归入 [Agent Notes](../.agents/notes/README.zh.md)。[迁移材料](../migration/README.zh.md)保留来源引入和分版本证据。[仓库 README](../README.zh.md)维护开发命令。
 
+通过[工程验收记录](records/README.zh.md)查找仓库改动需要长期保留的证据及其验证边界。
+
 <a id="ownership"></a>
 
 ## 文档归属
@@ -30,6 +32,7 @@ description: "理解 BelVeth 已实现的架构，并查找产品设计。"
 | 内容 | 归属 |
 |---|---|
 | BelVeth 当前架构与产品设计 | 本目录 |
+| 选定的工程验收记录 | [records](records/README.zh.md) |
 | 安装后的 CLI 用法与公开命令 | CLI README |
 | 交付给其他项目的规则与模板 | packages/cli/assets |
 | 当前决定理由 | 根 Agent Notes |

@@ -23,6 +23,8 @@ Start with the [CLI guide](../packages/cli/README.md) for installation and comma
 
 Current rationale lives in [Agent Notes](../.agents/notes/README.md). [Migration materials](../migration/README.md) preserve source imports and version-specific evidence. The [repository README](../README.md) owns development commands.
 
+Use [engineering acceptance records](records/README.md) for retained evidence about repository changes and their verification limits.
+
 <a id="ownership"></a>
 
 ## Document ownership
@@ -30,6 +32,7 @@ Current rationale lives in [Agent Notes](../.agents/notes/README.md). [Migration
 | Content | Owner |
 |---|---|
 | BelVeth's current architecture and product designs | This directory |
+| Selected engineering acceptance records | [records](records/README.md) |
 | Installed CLI usage and public commands | The CLI README |
 | Rules and templates delivered to other projects | packages/cli/assets |
 | Current decision rationale | Root Agent Notes |

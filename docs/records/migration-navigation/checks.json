@@ -1,0 +1,255 @@
+{
+  "base": "fd9170b2068eacf65d7923bf5d21ba4a060adf71",
+  "environment": {
+    "node": "v24.15.0",
+    "pnpm": "11.7.0",
+    "registryScope": "validation processes only"
+  },
+  "scope": [
+    "AGENTS.md",
+    "migration/AGENTS.md",
+    "migration/README.md",
+    "migration/README.zh.md",
+    "migration/README.i18n.yaml",
+    "docs/AGENTS.md",
+    "docs/README.md",
+    "docs/README.zh.md",
+    "docs/README.i18n.yaml",
+    "docs/records/README.md",
+    "docs/records/README.zh.md",
+    "docs/records/README.i18n.yaml",
+    "docs/records/migration-navigation/acceptance.md",
+    "docs/records/migration-navigation/acceptance.zh.md",
+    "docs/records/migration-navigation/acceptance.i18n.yaml",
+    "docs/records/migration-navigation/checks.json",
+    ".agents/notes/implemented/process/2026-09-17-migration-material-organization.md",
+    ".agents/notes/implemented/process/2026-09-17-migration-material-organization.zh.md",
+    ".agents/notes/implemented/process/2026-09-17-migration-material-organization.i18n.yaml"
+  ],
+  "topicCoverage": {
+    "migration/README.md": {
+      "topics": 26,
+      "covered": [
+        "batch-one",
+        "capability-lifecycle",
+        "capability-ownership",
+        "capability-rollout",
+        "decoupling",
+        "design-routing",
+        "documentation-ownership",
+        "domain-manifest-layout",
+        "entropy-reduction",
+        "first-release",
+        "legacy-cli-integration",
+        "legacy-package",
+        "maintenance-config-layout",
+        "markdown-modules",
+        "material-organization",
+        "minimal-capabilities",
+        "notes",
+        "notes-i18n-decoupling",
+        "open-knowledge",
+        "schema",
+        "script-layout",
+        "scripts-readme",
+        "source-import-closure",
+        "static-contracts",
+        "test-layout",
+        "wiki-runtime-layout"
+      ]
+    },
+    "migration/README.zh.md": {
+      "topics": 26,
+      "covered": [
+        "batch-one",
+        "capability-lifecycle",
+        "capability-ownership",
+        "capability-rollout",
+        "decoupling",
+        "design-routing",
+        "documentation-ownership",
+        "domain-manifest-layout",
+        "entropy-reduction",
+        "first-release",
+        "legacy-cli-integration",
+        "legacy-package",
+        "maintenance-config-layout",
+        "markdown-modules",
+        "material-organization",
+        "minimal-capabilities",
+        "notes",
+        "notes-i18n-decoupling",
+        "open-knowledge",
+        "schema",
+        "script-layout",
+        "scripts-readme",
+        "source-import-closure",
+        "static-contracts",
+        "test-layout",
+        "wiki-runtime-layout"
+      ]
+    }
+  },
+  "cleanup": {
+    "cacheFilesRemoved": 11,
+    "cacheBytesRemoved": 416512,
+    "emptyDirectoriesRemoved": [
+      "migration/scripts/fixtures/python-host",
+      "migration/scripts/fixtures",
+      "migration/scripts"
+    ],
+    "cacheRootRemoved": true,
+    "backupOutsideCheckout": true
+  },
+  "preservation": {
+    "originalWorkFiles": 10,
+    "originalWorkSha256": {
+      "README.md": "ba4d993fb8ef04df0de08f9f56841631ef37379b0e7097e4d617697f7637092d",
+      "README.zh.md": "9f291c33ab8260d13c0605ff77f80ce203212dcdadf1fcac0ffbec8e7ff9d163",
+      "packages/cli/README.md": "537d4aa69b628a459764d0f3b04af138f9b4d6c5871b72fd09269b8a57e616c7",
+      "packages/cli/README.zh.md": "ae1d1a523dfa86d9a399ec95c6d2c1e71986a74510d1f971d9ba0c167b5415e3",
+      "packages/cli/src/wiki/lint.ts": "de9315e54672d1c6713570f02d0b0e14945df225f436481b938a17a34255e214",
+      "packages/cli/tests/cli.test.ts": "776a9a59a2299a1dc39e24a6629e6756038ccd88696256f880d251182c78c897",
+      "packages/cli/tests/diagnostics.test.ts": "cbdf4622882ca4910996f2a755a4814c8d84f5f45122dd165cb0df480d0a1c1f",
+      "packages/cli/tests/host-package-acceptance.ts": "4729f7b92246de98010eaa914ef9f47d8ab5a77f085e730930478b6452a98f4d",
+      "packages/cli/tests/integration.test.ts": "ebd17e08d97d76e550bc7b87a0766d0df536c5f76f810405b9f158168f79d4de",
+      "packages/cli/tests/wiki-package-acceptance.mjs": "0196feeb2872b67265ba59b308f306d71492a407babf3350d24c65bc7f3e3bb1"
+    },
+    "protectedFiles": 1042,
+    "protectedMigrationFiles": 916,
+    "protectedInventorySha256": "5373392e7f1cac59b4a821436fcdd3b5d6d41ccf6a5e55ebdf37810fc222c8e5",
+    "allComparedBytesEqual": true
+  },
+  "scopedChecks": [
+    {
+      "name": "install isolated dependencies",
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "seconds": 1.38,
+      "output": "Scope: all 2 workspace projects\n✓ Lockfile passes supply-chain policies (verified 17h ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +165\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 165, reused 165, downloaded 0, added 165, done\n[WARN] Failed to create bin at /tmp/repo-seed-run-b3ac21638d/review-tree/node_modules/.bin/bv. ENOENT: no such file or directory, open '/tmp/repo-seed-run-b3ac21638d/review-tree/packages/cli/dist/cli.js'\n\ndevDependencies:\n+ @belveth/cli 0.1.0 <- packages/cli\n+ @types/node 22.20.2\n+ tsx 4.23.13\n+ typescript 6.0.3\n\n[WARN] Failed to create bin at /tmp/repo-seed-run-b3ac21638d/review-tree/node_modules/.bin/bv. ENOENT: no such file or directory, open '/tmp/repo-seed-run-b3ac21638d/review-tree/node_modules/@belveth/cli/dist/cli.js'\nDone in 732ms using pnpm v11.7.0\n"
+    },
+    {
+      "name": "build isolated CLI",
+      "command": [
+        "pnpm",
+        "run",
+        "build:cli"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "seconds": 0.81,
+      "output": "$ pnpm --filter @belveth/cli build\n$ node build.mjs\n"
+    },
+    {
+      "name": "documentation baseline",
+      "command": [
+        "pnpm",
+        "run",
+        "test:docs"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "seconds": 4.6,
+      "output": "$ node packages/cli/dist/cli.js lint && node packages/cli/dist/cli.js --project packages/cli/assets i18n check-prompt && pnpm run verify-resources\nverify-translation-pairing: 60 pair(s) checked across all in-scope documentation, all consistent.\npassed: 305 files checked\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\npassed: 2 files checked\n$ tsx scripts/maintenance/verify-resources.ts\nResource links and bilingual delivery are complete.\n"
+    },
+    {
+      "name": "preserved source evidence",
+      "command": [
+        "pnpm",
+        "run",
+        "verify-migration"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "seconds": 1.1,
+      "output": "$ tsx scripts/maintenance/verify-migration.ts\nverify-migration: preserved source imports and historical evidence match the frozen ledger.\n"
+    },
+    {
+      "name": "new engineering record broken link rejected",
+      "command": [
+        "pnpm",
+        "run",
+        "test:docs"
+      ],
+      "expectedExit": 1,
+      "actualExit": 1,
+      "seconds": 2.75,
+      "output": "$ node packages/cli/dist/cli.js lint && node packages/cli/dist/cli.js --project packages/cli/assets i18n check-prompt && pnpm run verify-resources\ndocs/records/migration-navigation/acceptance.md:27:1 md-links/target: missing-migration-navigation-proof.md: target does not exist\n.:1:1 translation-pairing/invalid: verify-translation-pairing: configured bilingual pairing rules violated:\n.:1:1 translation-pairing/invalid:   docs/records/migration-navigation/acceptance.md: out of sync — content no longer matches the pair's last confirmed-consistent state in docs/records/migration-navigation/acceptance.i18n.yaml (bring the other side along, then re-record with --write)\nfindings: 305 files checked\n[ELIFECYCLE] Command failed with exit code 1.\n"
+    },
+    {
+      "name": "new engineering record pairing drift rejected",
+      "command": [
+        "pnpm",
+        "run",
+        "test:docs"
+      ],
+      "expectedExit": 1,
+      "actualExit": 1,
+      "seconds": 3.37,
+      "output": "$ node packages/cli/dist/cli.js lint && node packages/cli/dist/cli.js --project packages/cli/assets i18n check-prompt && pnpm run verify-resources\n.:1:1 translation-pairing/invalid: verify-translation-pairing: configured bilingual pairing rules violated:\n.:1:1 translation-pairing/invalid:   docs/records/migration-navigation/acceptance.md: out of sync — content no longer matches the pair's last confirmed-consistent state in docs/records/migration-navigation/acceptance.i18n.yaml (bring the other side along, then re-record with --write)\nfindings: 305 files checked\n[ELIFECYCLE] Command failed with exit code 1.\n"
+    },
+    {
+      "name": "restored engineering records accepted",
+      "command": [
+        "pnpm",
+        "run",
+        "test:docs"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "seconds": 4.96,
+      "output": "$ node packages/cli/dist/cli.js lint && node packages/cli/dist/cli.js --project packages/cli/assets i18n check-prompt && pnpm run verify-resources\nverify-translation-pairing: 60 pair(s) checked across all in-scope documentation, all consistent.\npassed: 305 files checked\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\npassed: 2 files checked\n$ tsx scripts/maintenance/verify-resources.ts\nResource links and bilingual delivery are complete.\n"
+    }
+  ],
+  "mixedWorktreeChecks": [
+    {
+      "name": "current mixed-worktree documentation",
+      "command": [
+        "pnpm",
+        "run",
+        "test:docs"
+      ],
+      "expectedExit": 1,
+      "actualExit": 1,
+      "seconds": 3.43,
+      "output": "$ node packages/cli/dist/cli.js lint && node packages/cli/dist/cli.js --project packages/cli/assets i18n check-prompt && pnpm run verify-resources\n.:1:1 translation-pairing/invalid: verify-translation-pairing: configured bilingual pairing rules violated:\n.:1:1 translation-pairing/invalid:   README.md: out of sync — content no longer matches the pair's last confirmed-consistent state in README.i18n.yaml (bring the other side along, then re-record with --write)\n.:1:1 translation-pairing/invalid:   README.zh.md: out of sync — content no longer matches the pair's last confirmed-consistent state in README.i18n.yaml (bring the other side along, then re-record with --write)\n.:1:1 translation-pairing/invalid:   packages/cli/README.md: out of sync — content no longer matches the pair's last confirmed-consistent state in packages/cli/README.i18n.yaml (bring the other side along, then re-record with --write)\n.:1:1 translation-pairing/invalid:   packages/cli/README.zh.md: out of sync — content no longer matches the pair's last confirmed-consistent state in packages/cli/README.i18n.yaml (bring the other side along, then re-record with --write)\nfindings: 305 files checked\n[ELIFECYCLE] Command failed with exit code 1.\n"
+    },
+    {
+      "name": "current preserved source evidence",
+      "command": [
+        "pnpm",
+        "run",
+        "verify-migration"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "seconds": 0.68,
+      "output": "$ tsx scripts/maintenance/verify-migration.ts\nverify-migration: preserved source imports and historical evidence match the frozen ledger.\n"
+    }
+  ],
+  "freshReview": {
+    "independent": true,
+    "blockingFindings": 0,
+    "evidenceAndBilingualReviewComplete": true,
+    "preservationIndependentlyVerified": true
+  },
+  "limits": [
+    "No complete test:all, tool regression suite, workspace/Notes/adoption/package acceptance, remote CI or other-platform checks were run.",
+    "Historical Agent acceptance gaps remain unchanged."
+  ],
+  "finalDocumentationCheck": {
+    "command": [
+      "pnpm",
+      "run",
+      "test:docs"
+    ],
+    "actualExit": 0,
+    "afterFreshReview": true,
+    "output": "$ node packages/cli/dist/cli.js lint && node packages/cli/dist/cli.js --project packages/cli/assets i18n check-prompt && pnpm run verify-resources\nverify-translation-pairing: 60 pair(s) checked across all in-scope documentation, all consistent.\npassed: 305 files checked\nverify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.\npassed: 2 files checked\n$ tsx scripts/maintenance/verify-resources.ts\nResource links and bilingual delivery are complete.\n"
+  }
+}
