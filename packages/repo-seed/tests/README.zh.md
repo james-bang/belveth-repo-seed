@@ -33,6 +33,8 @@ description: "从源码检出运行 CLI 回归、领域测试与独立安装验�
 | [maintenance](maintenance/) | 仓库专用退出预检测试 |
 | [adoption](adoption/README.zh.md) | 独立宿主、内容、生命周期及历史 |
 
+原生配置案例调用 Wiki lint 实际使用的解析入口。输入相同的案例共用一份样例，保留各项结果与诊断断言。旧根目录拒绝检查选取配置、契约与 legacy 清单代表，覆盖仅旧位置、新旧并存及三种命令模式。
+
 [i18n 清理辅助脚本](i18n/test-fixture-cleanup.ts)服务两个测试调用方，在移除临时树前先解除符号链接或 Windows junction；它没有独立命令，也不是运行时依赖。
 
 <a id="checks"></a>

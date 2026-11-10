@@ -12,7 +12,6 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  discoverMarkdownlintConfig,
   resolveNativeMarkdownlintConfig,
 } from '../../src/wiki/markdown-config.ts';
 
@@ -31,9 +30,9 @@ afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-describe('discoverMarkdownlintConfig', () => {
+describe('native configuration parsing', () => {
   test('returns null when no native file exists', () => {
-    assert.equal(discoverMarkdownlintConfig(dir), null);
+    assert.equal(resolveNativeMarkdownlintConfig(dir, dir), null);
   });
 
   test('reads a .markdownlint.json file', () => {
@@ -41,7 +40,7 @@ describe('discoverMarkdownlintConfig', () => {
       '.markdownlint.json',
       JSON.stringify({ MD013: false, MD033: { allowed_elements: ['br'] } }),
     );
-    assert.deepEqual(discoverMarkdownlintConfig(dir), {
+    assert.deepEqual(resolveNativeMarkdownlintConfig(dir, dir), {
       rules: { MD013: false, MD033: { allowed_elements: ['br'] } },
       file: '.markdownlint.json',
       problems: [],
@@ -50,12 +49,12 @@ describe('discoverMarkdownlintConfig', () => {
 
   test('reads a .markdownlint.yaml file', () => {
     write('.markdownlint.yaml', 'MD013: false\nMD007:\n  indent: 4\n');
-    assert.deepEqual(discoverMarkdownlintConfig(dir)?.rules, { MD013: false, MD007: { indent: 4 } });
+    assert.deepEqual(resolveNativeMarkdownlintConfig(dir, dir)?.rules, { MD013: false, MD007: { indent: 4 } });
   });
 
   test('strips comments from a .markdownlint.jsonc file', () => {
     write('.markdownlint.jsonc', '{\n  // line height\n  "MD013": false /* off */\n}\n');
-    assert.deepEqual(discoverMarkdownlintConfig(dir)?.rules, { MD013: false });
+    assert.deepEqual(resolveNativeMarkdownlintConfig(dir, dir)?.rules, { MD013: false });
   });
 
   test('strips the `$schema` meta key (never reaches the rules object)', () => {
@@ -67,7 +66,7 @@ describe('discoverMarkdownlintConfig', () => {
         MD013: false,
       }),
     );
-    const found = discoverMarkdownlintConfig(dir);
+    const found = resolveNativeMarkdownlintConfig(dir, dir);
     assert.deepEqual(found?.rules, { MD013: false });
     assert.deepEqual(found?.problems, []);
   });
@@ -75,43 +74,38 @@ describe('discoverMarkdownlintConfig', () => {
   test('jsonc wins over json when both exist (precedence)', () => {
     write('.markdownlint.json', JSON.stringify({ MD013: true }));
     write('.markdownlint.jsonc', '{ "MD013": false }');
-    const found = discoverMarkdownlintConfig(dir);
+    const found = resolveNativeMarkdownlintConfig(dir, dir);
     assert.equal(found?.file, '.markdownlint.jsonc');
     assert.deepEqual(found?.rules, { MD013: false });
   });
 
   test('a malformed file yields rules null + a loud problem, not silence', () => {
     write('.markdownlint.json', '{ not valid json');
-    const found = discoverMarkdownlintConfig(dir);
+    const found = resolveNativeMarkdownlintConfig(dir, dir);
     assert.equal(found?.rules, null);
     assert.equal(found?.problems?.length, 1);
     assert.ok(found?.problems?.[0]?.includes('malformed markdownlint config'));
-  });
-
-  test('a malformed-file problem carries the parser detail, not just the verdict', () => {
-    write('.markdownlint.json', '{ not valid json');
-    const found = discoverMarkdownlintConfig(dir);
     assert.match(found?.problems[0]!, /malformed markdownlint config: .+ \(.+at offset \d+\)/);
   });
 
   test('tolerates trailing commas in .markdownlint.jsonc (full JSONC)', () => {
     write('.markdownlint.jsonc', '{\n  "MD013": false,\n  "MD041": false,\n}\n');
-    assert.deepEqual(discoverMarkdownlintConfig(dir)?.rules, { MD013: false, MD041: false });
+    assert.deepEqual(resolveNativeMarkdownlintConfig(dir, dir)?.rules, { MD013: false, MD041: false });
   });
 
   test('tolerates a leading BOM (jsonc-parser flags it as an error but parses fine)', () => {
     write('.markdownlint.json', '\uFEFF{ "MD013": false }');
-    assert.deepEqual(discoverMarkdownlintConfig(dir)?.rules, { MD013: false });
+    assert.deepEqual(resolveNativeMarkdownlintConfig(dir, dir)?.rules, { MD013: false });
   });
 
   test('rejects a half-parseable file rather than linting with a partial config', () => {
     write('.markdownlint.jsonc', '{ "MD013": false, "MD041" }');
-    assert.equal(discoverMarkdownlintConfig(dir)?.rules, null);
+    assert.equal(resolveNativeMarkdownlintConfig(dir, dir)?.rules, null);
   });
 
   test('an executable config is detected, declined, and loudly reported', () => {
     write('.markdownlint.cjs', 'module.exports = { MD013: false };');
-    const found = discoverMarkdownlintConfig(dir);
+    const found = resolveNativeMarkdownlintConfig(dir, dir);
     assert.equal(found?.rules, null);
     assert.equal(found?.problems?.length, 1);
     assert.ok(found?.problems?.[0]?.includes('executable markdownlint config detected but not executed'));
@@ -122,7 +116,7 @@ describe('extends resolution', () => {
   test('flattens a relative-path extends chain, child keys winning', () => {
     write('base.json', JSON.stringify({ MD013: true, MD041: false }));
     write('.markdownlint.json', JSON.stringify({ extends: './base.json', MD013: false }));
-    const found = discoverMarkdownlintConfig(dir);
+    const found = resolveNativeMarkdownlintConfig(dir, dir);
     assert.deepEqual(found?.rules, { MD013: false, MD041: false });
     assert.deepEqual(found?.problems, []);
   });
@@ -131,7 +125,7 @@ describe('extends resolution', () => {
     write('shared/root.json', JSON.stringify({ MD041: false }));
     write('shared/mid.json', JSON.stringify({ extends: './root.json', MD013: true }));
     write('.markdownlint.json', JSON.stringify({ extends: './shared/mid.json', MD010: false }));
-    assert.deepEqual(discoverMarkdownlintConfig(dir)?.rules, {
+    assert.deepEqual(resolveNativeMarkdownlintConfig(dir, dir)?.rules, {
       MD041: false,
       MD013: true,
       MD010: false,
@@ -143,7 +137,7 @@ describe('extends resolution', () => {
       '.markdownlint.json',
       JSON.stringify({ extends: 'markdownlint/style/relaxed', MD013: false }),
     );
-    const found = discoverMarkdownlintConfig(dir);
+    const found = resolveNativeMarkdownlintConfig(dir, dir);
     assert.deepEqual(found?.rules, { MD013: false });
     assert.equal(found?.problems?.length, 1);
     assert.ok(found?.problems?.[0]?.includes('package extends is not supported'));
@@ -151,7 +145,7 @@ describe('extends resolution', () => {
 
   test('refuses an extends target that escapes the project root', () => {
     write('.markdownlint.json', JSON.stringify({ extends: '../outside.json', MD013: false }));
-    const found = discoverMarkdownlintConfig(dir);
+    const found = resolveNativeMarkdownlintConfig(dir, dir);
     assert.deepEqual(found?.rules, { MD013: false });
     assert.equal(found?.problems?.length, 1);
     assert.ok(found?.problems?.[0]?.includes('refusing extends target outside the project'));
@@ -161,7 +155,7 @@ describe('extends resolution', () => {
     write('a.json', JSON.stringify({ extends: './b.json', MD013: false }));
     write('b.json', JSON.stringify({ extends: './a.json', MD041: false }));
     write('.markdownlint.json', JSON.stringify({ extends: './a.json' }));
-    const found = discoverMarkdownlintConfig(dir);
+    const found = resolveNativeMarkdownlintConfig(dir, dir);
     assert.deepEqual(found?.rules, { MD013: false, MD041: false });
     assert.equal(found?.problems?.length, 1);
     assert.ok(found?.problems?.[0]?.includes('extends cycle'));
@@ -173,7 +167,7 @@ describe('extends resolution', () => {
       writeFileSync(join(outside, 'evil.json'), JSON.stringify({ MD041: false }), 'utf-8');
       symlinkSync(join(outside, 'evil.json'), join(dir, 'linked.json'));
       write('.markdownlint.json', JSON.stringify({ extends: './linked.json', MD013: false }));
-      const found = discoverMarkdownlintConfig(dir);
+      const found = resolveNativeMarkdownlintConfig(dir, dir);
       assert.deepEqual(found?.rules, { MD013: false });
       assert.equal(found?.problems?.length, 1);
     assert.ok(found?.problems?.[0]?.includes('refusing extends target outside the project'));
@@ -184,21 +178,16 @@ describe('extends resolution', () => {
 
   test('a missing extends target is a problem, own keys survive', () => {
     write('.markdownlint.json', JSON.stringify({ extends: './nope.json', MD013: false }));
-    const found = discoverMarkdownlintConfig(dir);
+    const found = resolveNativeMarkdownlintConfig(dir, dir);
     assert.deepEqual(found?.rules, { MD013: false });
     assert.equal(found?.problems?.length, 1);
     assert.ok(found?.problems?.[0]?.includes('cannot read'));
-  });
-
-  test('a cannot-read problem carries the underlying errno detail', () => {
-    write('.markdownlint.json', JSON.stringify({ extends: './nope.json', MD013: false }));
-    const found = discoverMarkdownlintConfig(dir);
     assert.match(found?.problems[0]!, /cannot read .*nope\.json: .*ENOENT/);
   });
 
   test('extends: null means no inheritance (markdownlint semantics), not a problem', () => {
     write('.markdownlint.json', JSON.stringify({ extends: null, MD013: false }));
-    const found = discoverMarkdownlintConfig(dir);
+    const found = resolveNativeMarkdownlintConfig(dir, dir);
     assert.deepEqual(found?.rules, { MD013: false });
     assert.deepEqual(found?.problems, []);
   });

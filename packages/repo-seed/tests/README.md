@@ -33,6 +33,8 @@ Command tests, including [CLI tests](cli.test.ts), use Node's test runner, which
 | [maintenance](maintenance/) | Repository-only exit-preflight tests |
 | [adoption](adoption/README.md) | Independent hosts, content, lifecycle and history |
 
+Native-configuration cases call the same resolver as Wiki lint. Cases with identical inputs share one fixture while retaining distinct result and diagnostic assertions. Old-root rejection uses representative configuration, contract and legacy-manifest files across old-only and mixed layouts and all three command modes.
+
 The [i18n cleanup helper](i18n/test-fixture-cleanup.ts) serves its two test consumers. It unlinks symlinks or Windows junctions before removing temporary trees; it has no independent command and is not a runtime dependency.
 
 <a id="checks"></a>

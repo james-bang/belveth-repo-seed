@@ -31,12 +31,6 @@ export interface DiscoveredMarkdownlintConfig {
   problems: string[];
 }
 
-export function discoverMarkdownlintConfig(dir: string): DiscoveredMarkdownlintConfig | null {
-  const found = findNativeMarkdownlintFile(dir);
-  if (!found) return null;
-  return loadNativeConfigFile(found.path, found.name, dir);
-}
-
 export function resolveNativeMarkdownlintConfig(
   docDir: string,
   rootDir: string,

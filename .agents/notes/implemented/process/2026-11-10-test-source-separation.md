@@ -28,6 +28,8 @@ This partially supersedes the source-colocated domain-test clause in [test and m
 
 ## Consequences
 
-Development tests retain their cases and assertions while imports, the launcher lookup and the golden path follow the new location. Source checkouts provide the test runner and golden output; installed CLI users receive the runtime examples. Package and workspace acceptance cover delivery and fresh-clone boundaries, while domain tests cover behavior. Permission skips and untested platforms remain explicit coverage gaps.
+Development tests retain their distinct behavioral assertions while imports, the launcher lookup and the golden path follow the new location. Source checkouts provide the test runner and golden output; installed CLI users receive the runtime examples. Package and workspace acceptance cover delivery and fresh-clone boundaries, while domain tests cover behavior. Permission skips and untested platforms remain explicit coverage gaps.
+
+The [test-maintenance decision](../testing/2026-11-10-test-maintenance-scope.md) owns representative shared controls and merging equivalent test inputs. This record retains source/test placement, runtime-example delivery and historical-preservation rationale.
 
 The [execution record](../../../../docs/records/test-source-layout/acceptance.md) owns the PDCA results, tarball inventories, import equivalence, protected bytes and independent review. Unrelated functional work is excluded from the commit.

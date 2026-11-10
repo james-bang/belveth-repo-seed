@@ -46,8 +46,8 @@ test('fresh seed delivers domain-owned manifests and preserves custom configurat
   assert.deepEqual(locations.map(([name, directory]) => readFileSync(join(root, `.agents/config/${directory}/${name}`))), before);
 });
 
-test('old root configuration and contracts reject lint, dry-run and seed before writes', t => {
-  for (const old of ['.belveth/config.yml', '.belveth/SCHEMA.md', ...locations.flatMap(([name, directory]) => [`.belveth/${directory}/${name}`, `.belveth/legacy/${name}`])]) {
+test('old root configuration and contracts reject lint, dry-run and init before writes', t => {
+  for (const old of ['.belveth/config.yml', '.belveth/SCHEMA.md', '.belveth/legacy/translation-pairing.manifest.json']) {
     const { write, run, snapshot } = host(t);
     write(old, 'preserve host settings\n');
     for (const mixed of [false, true]) {

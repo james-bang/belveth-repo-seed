@@ -556,36 +556,38 @@ try {
         }
 
       }
-      if (bilingual) {
-        const path = selected.has('guide') ? 'docs/guide/report.md' : 'engineering/methods.md'
+      if (name === 'full') {
+        const path = 'docs/guide/report.md'
         const before = readFileSync(join(root, path), 'utf8')
         write(root, path, before + '\nUnconfirmed change.\n')
         const checker = 'node_modules/@belveth/repo-seed/src/i18n/verify-translation-pairing.ts'
         run(root, 'pairing checker rejects actual one-sided drift', ['pnpm', 'run', 'verify-translation-pairing', path], 1, 'out of sync')
         const checkerSource = readFileSync(join(root, checker), 'utf8')
-        write(root, checker, checker.includes('pairing') ? 'export function checkPairing(){process.exit(0)}\n' : 'export function checkLinks(){process.exit(0)}\n')
+        write(root, checker, 'export function checkPairing(){process.exit(0)}\n')
         assert.throws(() => run(root, 'disabled pairing checker negative control', ['pnpm', 'run', 'verify-translation-pairing', path], 1, 'out of sync'), /disabled pairing checker negative control/)
         results.at(-1)!.negativeControlCaught = true
         write(root, checker, checkerSource)
         write(root, path, before)
       }
-      const currentReadme = readFileSync(join(root, 'README.md'), 'utf8')
-      write(root, 'README.md', currentReadme + '\n[Broken](missing-adoption-target.md)\n')
-      check(root, 'public broken link rejected', 1, 'missing-adoption-target.md')
-      const checker = 'node_modules/@belveth/repo-seed/src/markdown/verify-md-links.ts'
-      const checkerSource = readFileSync(join(root, checker), 'utf8')
-      write(root, checker, checker.includes('pairing') ? 'export function checkPairing(){process.exit(0)}\n' : 'export function checkLinks(){process.exit(0)}\n')
-      assert.throws(() => run(root, 'stable disabled link checker negative control', ['pnpm', 'run', 'verify-md-links'], 1, 'missing-adoption-target.md'), /stable disabled link checker negative control/)
-      results.at(-1)!.negativeControlCaught = true
-      write(root, checker, checkerSource)
-      write(root, 'README.md', currentReadme + '\nA paragraph\nsplit across lines.\n')
-      check(root, 'public hard wrap rejected', 1, 'hard-wrapped')
-      write(root, 'README.md', currentReadme)
-      const currentAgents = readFileSync(join(root, 'AGENTS.md'), 'utf8')
-      write(root, 'AGENTS.md', currentAgents + '\n' + 'overflow '.repeat(2000) + '\n')
-      check(root, 'public budget overflow rejected', 1, 'AGENTS.md:')
-      assert.ok(results.at(-1)!.output.includes('exceeds the 1950-word ceiling'))
-      write(root, 'AGENTS.md', currentAgents)
+      if (name === 'public' || name === 'full') {
+        const currentReadme = readFileSync(join(root, 'README.md'), 'utf8')
+        write(root, 'README.md', currentReadme + '\n[Broken](missing-adoption-target.md)\n')
+        check(root, 'public broken link rejected', 1, 'missing-adoption-target.md')
+        const checker = 'node_modules/@belveth/repo-seed/src/markdown/verify-md-links.ts'
+        const checkerSource = readFileSync(join(root, checker), 'utf8')
+        write(root, checker, 'export function checkLinks(){process.exit(0)}\n')
+        assert.throws(() => run(root, 'stable disabled link checker negative control', ['pnpm', 'run', 'verify-md-links'], 1, 'missing-adoption-target.md'), /stable disabled link checker negative control/)
+        results.at(-1)!.negativeControlCaught = true
+        write(root, checker, checkerSource)
+        write(root, 'README.md', currentReadme + '\nA paragraph\nsplit across lines.\n')
+        check(root, 'public hard wrap rejected', 1, 'hard-wrapped')
+        write(root, 'README.md', currentReadme)
+        const currentAgents = readFileSync(join(root, 'AGENTS.md'), 'utf8')
+        write(root, 'AGENTS.md', currentAgents + '\n' + 'overflow '.repeat(2000) + '\n')
+        check(root, 'public budget overflow rejected', 1, 'AGENTS.md:')
+        assert.ok(results.at(-1)!.output.includes('exceeds the 1950-word ceiling'))
+        write(root, 'AGENTS.md', currentAgents)
+      }
       check(root, `${name} restored aggregate`)
       for (const [path, content] of stableFiles) {
         assert.ok(readFileSync(join(root, path)).equals(content), `${adoptionPath}-${name} rewrote stable delivery ${path}`)
