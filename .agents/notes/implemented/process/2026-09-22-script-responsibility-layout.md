@@ -14,7 +14,7 @@ Grouping real-repository checks with independent host acceptance obscures which 
 
 ## Decision
 
-scripts/maintenance owns module delivery checks and read-only exit preflight, with their unit tests in packages/repo-seed/tests/maintenance. packages/repo-seed/tests/adoption owns isolated adoption and lifecycle acceptance, fixtures and host helpers. Both directories remain seed-only and explicitly excluded from delivery; delivered materials must not depend on them, including through canonical symlink targets.
+scripts/maintenance owns module delivery checks and read-only exit preflight, with their unit tests in packages/repo-seed/tests/maintenance. packages/repo-seed/tests/acceptance/adoption owns isolated adoption and lifecycle acceptance, fixtures and host helpers. Both directories remain seed-only and explicitly excluded from delivery; delivered materials must not depend on them, including through canonical symlink targets.
 
 packages/repo-seed/src/markdown owns Markdown parsing and conditional-link rules; packages/repo-seed/src/repository owns repository file discovery. Pure domain tests and the i18n cleanup helper belong to packages/repo-seed/tests under the [test-source separation decision](2026-11-10-test-source-separation.md). Markdown and repository runtime utilities remain delivered; pure test support remains repository-only. Callers import directly across responsibility directories. Conditional-link rules remain available to host Markdown checks without delivering the seed module inventory.
 

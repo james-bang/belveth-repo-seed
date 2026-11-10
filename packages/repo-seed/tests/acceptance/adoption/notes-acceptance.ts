@@ -6,9 +6,9 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, r
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { packCli, materialFixture } from './package-install.ts'
-import { gitBlobHash } from '../../src/notes/archived-agent-notes.ts'
+import { gitBlobHash } from '../../../src/notes/archived-agent-notes.ts'
 
-const seed = resolve(import.meta.dirname, '../..')
+const seed = resolve(import.meta.dirname, '../../..')
 const tarball = packCli()
 const materials = materialFixture()
 const toolPackage = { name: 'legacy-notes-host', private: true, type: 'module', devDependencies: { '@belveth/repo-seed': `file:${tarball}` }, scripts: {} as Record<string, string> }

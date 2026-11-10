@@ -4,6 +4,8 @@ Status: implemented
 
 English | [中文](2026-11-09-test-and-maintenance-layout.zh.md)
 
+The [test-maintenance decision](../testing/2026-11-10-test-maintenance-scope.md) partially supersedes the separate package-installation entrances and split total-check orchestration below. `test:acceptance:package` shares one installation while retaining both host and Wiki scenarios; root and package `test:all` share the repository runner. Maintenance ownership, distinct scenario coverage, clone recovery and permission-gap reporting remain active.
+
 ## Problem
 
 The CLI has both test and tests directories, and two package-acceptance entry points cover different installed behavior. Workspace command names route to differently named package commands. Repository maintenance tools also sit under a test directory, obscuring which programs inspect real hosts and which construct disposable scenarios.

@@ -14,7 +14,7 @@ Status: implemented
 
 ## Decision
 
-可复用规则和模板由 [CLI 资源源树](../../../../packages/repo-seed/assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../packages/repo-seed/tests/adoption/README.zh.md)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
+可复用规则和模板由 [CLI 资源源树](../../../../packages/repo-seed/assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../packages/repo-seed/tests/acceptance/adoption/README.zh.md)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
 
 每个可选模块都依赖公共基础。普通内容模块、base-docs 和开发方法没有其他必需能力；Notes 依赖 i18n，并保留双语三件套约定。开发方法绑定真实项目事实及命令，不要求 seed 模板位置。[能力检查](../../../../scripts/maintenance/verify-capabilities.ts)检查唯一归属、已声明依赖闭包、可识别的 TypeScript 与 Markdown 引用及检查交付。foundation 不能依赖上层模块，采用的稳定材料不能依赖迁移记录或未声明的 seed 维护材料。
 
@@ -58,6 +58,6 @@ Status: implemented
 
 ## Verification
 
-[架构测试](../../../../scripts/maintenance/verify-resources.ts)和[退出测试](../../../../packages/repo-seed/tests/maintenance/capability-exit.spec.ts)演练真实 CLI（命令行界面）诊断、非法依赖与归属、历史保留及宿主无写入。[接入流程](../../../../packages/repo-seed/tests/adoption/acceptance.ts)包含内容替换、i18n 退出／重新采用及 Notes 持续保护分支，覆盖实际任务、负对照、恢复和干净 clone 检查。
+[架构测试](../../../../scripts/maintenance/verify-resources.ts)和[退出测试](../../../../packages/repo-seed/tests/maintenance/capability-exit.spec.ts)演练真实 CLI（命令行界面）诊断、非法依赖与归属、历史保留及宿主无写入。[接入流程](../../../../packages/repo-seed/tests/acceptance/adoption/acceptance.ts)包含内容替换、i18n 退出／重新采用及 Notes 持续保护分支，覆盖实际任务、负对照、恢复和干净 clone 检查。
 
 [生命周期验收记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-lifecycle%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-lifecycle/acceptance.md")拥有已执行命令、最终快照身份、专项与聚合结果、来源重放及剩余验证缺口。[语义审查](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-lifecycle%2Fsemantic-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-lifecycle/semantic-review.md")记录内容及替换判断和七份决定的保留理由。implemented 状态记录已交付源码和规则，不将设计验收、测试源码或旧批结果视为最终聚合、远端 CI、提交或推送已完成的证据。

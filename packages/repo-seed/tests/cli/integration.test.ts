@@ -4,11 +4,11 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { gitBlobHash } from '../src/i18n/translation-pairing-git.ts';
-import { readMaterials } from '../src/resources.ts';
-import { parseMarkdown, visitMarkdown } from '../src/markdown/markdown.ts';
+import { gitBlobHash } from '../../src/i18n/translation-pairing-git.ts';
+import { readMaterials } from '../../src/resources.ts';
+import { parseMarkdown, visitMarkdown } from '../../src/markdown/markdown.ts';
 
-const cli = resolve(import.meta.dirname, '../dist/cli.js');
+const cli = resolve(import.meta.dirname, '../../dist/cli.js');
 
 test('resource adaptation preserves every literal code example', () => {
   const literals = (body: string) => {
@@ -20,7 +20,7 @@ test('resource adaptation preserves every literal code example', () => {
   };
   for (const [path, bytes] of readMaterials()) {
     if (!path.endsWith('.md')) continue;
-    const source = readFileSync(resolve(import.meta.dirname, '../assets', path), 'utf8');
+    const source = readFileSync(resolve(import.meta.dirname, '../../assets', path), 'utf8');
     assert.deepEqual(literals(bytes.toString()), literals(source), path);
   }
 });

@@ -14,7 +14,7 @@ Status: implemented
 
 ## 决定
 
-scripts/maintenance 维护模块交付检查与只读退出预检，单元测试位于 packages/repo-seed/tests/maintenance。packages/repo-seed/tests/adoption 维护隔离接入和生命周期验收、样例与宿主辅助代码。两者均属于 seed 专用材料，明确不交付；交付材料不能依赖它们，包括符号链接解析后的真实目标。
+scripts/maintenance 维护模块交付检查与只读退出预检，单元测试位于 packages/repo-seed/tests/maintenance。packages/repo-seed/tests/acceptance/adoption 维护隔离接入和生命周期验收、样例与宿主辅助代码。两者均属于 seed 专用材料，明确不交付；交付材料不能依赖它们，包括符号链接解析后的真实目标。
 
 Markdown 解析与条件链接规则归 packages/repo-seed/src/markdown，仓库文件发现归 packages/repo-seed/src/repository。纯领域测试与 i18n 清理辅助脚本按[测试源码分离决定](2026-11-10-test-source-separation.zh.md)归 packages/repo-seed/tests。Markdown 与仓库运行工具继续随包交付，纯测试辅助材料仅留仓库。调用方按职责直接跨目录导入。条件链接规则继续提供给宿主 Markdown 检查，无需交付 seed 模块清单。
 

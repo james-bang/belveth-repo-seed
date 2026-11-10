@@ -4,6 +4,8 @@ Status: implemented
 
 [English](2026-11-09-test-and-maintenance-layout.md) | 中文
 
+[测试维护决定](../testing/2026-11-10-test-maintenance-scope.zh.md)部分替代下述独立包安装入口和分开的总检查编排。`test:acceptance:package` 共用一次安装并保留宿主与 Wiki 两类场景；根目录与包内 `test:all` 共用仓库总入口。维护工具归属、不同场景覆盖、clone 恢复及权限缺口报告继续有效。
+
 ## 问题
 
 CLI 同时使用 test 和 tests 目录，两份 package-acceptance 入口覆盖不同的安装后行为。工作区命令转调名称不同的包命令。仓库维护工具也放在测试目录下，难以区分检查真实宿主的程序与构造临时场景的程序。

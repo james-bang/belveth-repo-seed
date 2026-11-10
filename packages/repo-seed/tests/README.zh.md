@@ -20,10 +20,12 @@ description: "从源码检出运行 CLI 回归、领域测试与独立安装验�
 
 ## 测试归属
 
-命令测试（包括 [CLI 测试](cli.test.ts)）使用 Node 测试运行器，递归发现本树中的 `*.test.ts`。Wiki 规则与原生配置测试归 [wiki](wiki/)，术语资源回归归 [i18n](i18n/resources.test.ts)，跨领域命令测试保留在根层。领域 `*.spec.ts` 使用 Vitest，直接从 src 导入实现。[Vitest 配置](../vitest.config.ts)仅在本测试树发现 spec，[TypeScript 配置](../tsconfig.json)同时检查源码和测试输入。
+命令测试（包括 [CLI 测试](cli/cli.test.ts)）使用 Node 测试运行器，递归发现本树中的 `*.test.ts`。Wiki 规则与原生配置测试归 [wiki](wiki/)，术语资源回归归 [i18n](i18n/resources.test.ts)，跨领域命令测试及其权限辅助文件归 [cli](cli/)。领域 `*.spec.ts` 使用 Vitest，直接从 src 导入实现。[Vitest 配置](../vitest.config.ts)仅在本测试树发现 spec，[TypeScript 配置](../tsconfig.json)同时检查源码和测试输入。
 
 | 目录 | 职责 |
 |---|---|
+| [cli](cli/) | 公开命令、配置、诊断及组合行为 |
+| [acceptance](acceptance/) | 包安装、整仓恢复、接入与总检查 |
 | [wiki](wiki/) | Wiki 规则与原生 Markdownlint 配置 |
 | [i18n](i18n/) | 配对、恢复、合并、链接及提示词渲染 |
 | [markdown](markdown/) | Markdown 范围、目标与锚点 |
@@ -31,7 +33,6 @@ description: "从源码检出运行 CLI 回归、领域测试与独立安装验�
 | [repository](repository/) | 文件发现及 glob 行为 |
 | [skills](skills/) | 调用元数据 |
 | [maintenance](maintenance/) | 仓库专用退出预检测试 |
-| [adoption](adoption/README.zh.md) | 独立宿主、内容、生命周期及历史 |
 
 原生配置案例调用 Wiki lint 实际使用的解析入口。输入相同的案例共用一份样例，保留各项结果与诊断断言。旧根目录拒绝检查选取配置、契约与 legacy 清单代表，覆盖仅旧位置、新旧并存及三种命令模式。
 
@@ -48,15 +49,16 @@ pnpm run lint
 pnpm run test:tools
 ```
 
-工具测试命令构建 CLI，运行整棵测试树中的 Node 测试，再运行领域 spec。[宿主安装验收](host-package-acceptance.ts)真实打包并安装，核对交付源码与资源字节，拒绝纯测试材料，并演练安装后的提示词检查。[Wiki 安装验收](wiki-package-acceptance.mjs)验证 Pack 契约及文件保留，[整仓验收](workspace-acceptance.ts)验证 clone 恢复与维护路径。
+工具测试命令构建 CLI，运行整棵测试树中的 Node 测试，再运行领域 spec。[包安装验收](acceptance/package.ts)让宿主与 Wiki 场景共用一次打包和安装，核对交付源码与资源字节，拒绝纯测试材料，演练安装后的提示词检查，并验证 Pack 契约及文件保留。[整仓验收](acceptance/workspace.ts)验证 clone 恢复与维护路径。
 
 ```sh
-pnpm run test:acceptance:host-package
-pnpm run test:acceptance:wiki-package
+pnpm run test:acceptance:package
 pnpm run test:acceptance:workspace
 ```
 
-文档改动后运行文档聚合检查；生命周期或冻结历史变化时运行 [Notes 验收](adoption/notes-acceptance.ts)。权限跳过仍属未覆盖，脚本化测试不能证明 Agent 读取行为、翻译质量、远端 CI 或未测平台。
+根目录与包内的 `pnpm run test:all` 使用同一个[总检查入口](acceptance/all.mjs)，包含仓库文档和整仓恢复。日志与总报告归 .artifacts；权限案例跳过或缺少测试汇总时报告 `uncovered` 并退出 2。[入口契约测试](acceptance/runner.test.ts)隔离验证退出和跳过语义，完整运行提供真实执行证据。
+
+文档改动后运行文档聚合检查；生命周期或冻结历史变化时运行 [Notes 验收](acceptance/adoption/notes-acceptance.ts)。权限跳过仍属未覆盖，脚本化测试不能证明 Agent 读取行为、翻译质量、远端 CI 或未测平台。
 
 <a id="snapshots"></a>
 

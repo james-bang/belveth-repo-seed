@@ -145,9 +145,9 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 退出 `0` 表示完成且无问题，`1` 表示文档问题，`2` 表示配置或执行失败；init 不使用 `1`。lint 只读。`--json` 输出单个对象，包含状态、诊断、失败和实际执行范围；诊断行列从一开始。部分完成不能通过。
 
-运行 `pnpm --filter @belveth/repo-seed lint` 做类型检查，运行 `pnpm --filter @belveth/repo-seed test` 做规则与 CLI 测试；test 先构建当前源码。`pnpm --filter @belveth/repo-seed test:acceptance:wiki-package` 在临时目录打包并安装真实 tarball，再验证安装资源字节与 Markdown 链接、默认和嵌套内容根、文件保护、init 和 lint，不链接工作区依赖。这些检查不证明 Agent 阅读行为或事实质量；它们需要观察实际阅读与维护演练。它需要访问 npm registry 或已有 npm 缓存；安装失败仍报告失败。`pnpm --filter @belveth/repo-seed pack --pack-destination <dir>` 生成可分发安装包。
+运行 `pnpm --filter @belveth/repo-seed lint` 做类型检查，运行 `pnpm --filter @belveth/repo-seed test` 做规则与 CLI 测试；test 先构建当前源码。`pnpm --filter @belveth/repo-seed test:acceptance:package` 在临时目录打包并安装真实 tarball，再验证安装资源字节与 Markdown 链接、默认和嵌套内容根、文件保护、init 和 lint，不链接工作区依赖。这些检查不证明 Agent 阅读行为或事实质量；它们需要观察实际阅读与维护演练。它需要访问 npm registry 或已有 npm 缓存；安装失败仍报告失败。`pnpm --filter @belveth/repo-seed pack --pack-destination <dir>` 生成可分发安装包。
 
-`pnpm --filter @belveth/repo-seed test:all` 串联类型检查、工具回归和全部包级安装、Notes 与接入验收，将日志和 JSON 结果写入 `packages/repo-seed/.artifacts/`。权限测试要求非 root Linux，其他环境显式跳过相关用例。完整入口区分 `passed`、`failed` 和 `uncovered`，分别退出 0、1、2；权限用例跳过不算完整验收通过。
+`pnpm --filter @belveth/repo-seed test:all` 转到仓库总入口，串联构建、文档、类型检查、工具回归、整仓恢复、包安装、Notes 与接入验收，将日志和 JSON 结果写入 `packages/repo-seed/.artifacts/`。权限测试要求非 root Linux，其他环境显式跳过相关用例。完整入口区分 `passed`、`failed` 和 `uncovered`，分别退出 0、1、2；权限用例跳过不算完整验收通过。
 
 ## 来源与许可
 

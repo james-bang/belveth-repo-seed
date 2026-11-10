@@ -4,10 +4,10 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, symlinkSync, chmodSync, cpSync, readlinkSync, existsSync } from 'node:fs';
-import { readPack } from '../src/pack.ts';
+import { readPack } from '../../src/pack.ts';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { defineOkfRule, runOkfRules } from '../src/wiki/okf-runner.ts';
+import { defineOkfRule, runOkfRules } from '../../src/wiki/okf-runner.ts';
 const roots: string[] = [];
 after(() => { for (const root of roots) rmSync(root, { recursive: true, force: true }); });
 function host() { const root = mkdtempSync(join(tmpdir(), 'bv-test-')); roots.push(root); return root; }

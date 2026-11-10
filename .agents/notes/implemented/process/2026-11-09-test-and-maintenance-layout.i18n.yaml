@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-11-09-test-and-maintenance-layout.md
-2026-11-09-test-and-maintenance-layout.md: a01a39090851464760ad5f98523ae97d25517eff
-2026-11-09-test-and-maintenance-layout.zh.md: 3216398fe59f7256d49abc887e1457dd2e8ff022
+2026-11-09-test-and-maintenance-layout.md: 4e9a31583ed5ba52df3224ad12c5d4c51c754289
+2026-11-09-test-and-maintenance-layout.zh.md: a510dbcbcb39a89007386a4b30f56c9d522f1558

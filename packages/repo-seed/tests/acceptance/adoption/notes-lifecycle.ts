@@ -16,8 +16,8 @@ const scopeInventory = `
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { relative } from 'node:path';
-import { markdownFiles } from '${new URL('../../src/markdown/markdown-scope.ts', import.meta.url).href}';
-import { isTranslationScopeFile, isTranslationPairingManifestExcluded, pairAnchorOfArgument, parseTranslationPairingManifest } from '${new URL('../../src/i18n/translation-pairing.ts', import.meta.url).href}';
+import { markdownFiles } from '${new URL('../../../src/markdown/markdown-scope.ts', import.meta.url).href}';
+import { isTranslationScopeFile, isTranslationPairingManifestExcluded, pairAnchorOfArgument, parseTranslationPairingManifest } from '${new URL('../../../src/i18n/translation-pairing.ts', import.meta.url).href}';
 const manifest = parseTranslationPairingManifest(readFileSync('.agents/config/i18n/translation-pairing.manifest.json', 'utf8'));
 const markdown = new Set(markdownFiles(process.cwd()).map(file => relative(process.cwd(), file.abs)));
 const records = ['proposed', 'implemented', 'rejected'].flatMap(lifecycle => globSync('.agents/notes/' + lifecycle + '/**/*').filter(path => /\\.(?:md|i18n\\.yaml)$/.test(path) && !/\\/(?:AGENTS|CLAUDE)\\.md$/.test(path)));
@@ -436,7 +436,7 @@ export function verifyEmptyNotesExit(adopted: LifecycleHost): void {
     const retain = keepI18n ? ['foundation', 'i18n'] : ['foundation']
     preflight(host, retain, baseline)
     const preserved = new Map(['report.py', 'test_report.py', 'LICENSE', 'NOTICE', 'engineering/decisions.md', ...(existsSync(join(host.root, 'docs/rfc/integer-input.md')) ? ['docs/rfc/integer-input.md'] : [])].map(path => [path, read(host, path)]))
-    const config = JSON.parse(readFileSync(join(host.seed, 'tests/adoption/fixtures/materials.json'), 'utf8'))
+    const config = JSON.parse(readFileSync(join(host.seed, 'tests/acceptance/adoption/fixtures/materials.json'), 'utf8'))
     const removedModules = keepI18n ? ['notes'] : ['notes', 'i18n']
     const removedDeclarations: string[] = removedModules.flatMap(name => config.modules[name].files)
     const removal = [...host.stableFiles.keys(), manifestPath, '.agents/config/i18n/translation-pairing.manifest.json'].filter(path => removedDeclarations.some(prefix => path === prefix || path.startsWith(prefix + '/')))

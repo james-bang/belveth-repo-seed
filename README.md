@@ -65,8 +65,7 @@ Commit language files with their sidecar so ordinary clones can recover confirme
 | `pnpm run test:acceptance:workspace` | Independent repository and ordinary clone recovery |
 | `pnpm run test:acceptance:notes` | English-only and bilingual Notes lifecycles |
 | `pnpm run test:acceptance:adoption` | Independent host adoption, business tasks and safe withdrawal |
-| `pnpm run test:acceptance:host-package` | Installed aggregate, host boundaries and specialized operations |
-| `pnpm run test:acceptance:wiki-package` | Installed Wiki contracts, schemas, paths and file protection |
+| `pnpm run test:acceptance:package` | One installed package: host boundaries, specialized operations and Wiki contracts |
 | `pnpm run test:all` | All required local checks |
 
 [Configuration](.agents/config/config.yml) selects `docs`, `notes` and `i18n` here. [Markdown scope](.agents/config/docs/markdown-scope.manifest.json) and [pairing scope](.agents/config/i18n/translation-pairing.manifest.json) are owned by `.agents/config/docs/` and `.agents/config/i18n/`; see [existing-host migration](packages/repo-seed/README.md#configuration-layout). CI supplies a trusted pre-change `DSH_ARCHIVE_BASE_REF`; `repo-seed lint --base <commit>` overrides it. [Exit preflight](scripts/maintenance/README.md#exit) protects retained content and history when checks are withdrawn. Business validation belongs to the host.

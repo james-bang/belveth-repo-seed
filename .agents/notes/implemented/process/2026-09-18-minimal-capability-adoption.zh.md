@@ -12,7 +12,7 @@ Status: implemented
 
 ## Decision
 
-可复用规则和模板由 [CLI 资源源树](../../../../packages/repo-seed/assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../packages/repo-seed/tests/adoption/README.zh.md)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
+可复用规则和模板由 [CLI 资源源树](../../../../packages/repo-seed/assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../packages/repo-seed/tests/acceptance/adoption/README.zh.md)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
 
 稳定规则、skills、工具及配套说明原样复制。宿主修改自己的入口与显式范围配置，并从模板编写新文档。Guide README 说明模块材料；宿主 README 拥有项目指南目录。保留随附的双语参考文件，不因此给单语宿主增加翻译义务。
 
@@ -36,6 +36,6 @@ Markdown 链接与段落检查共用一份宿主清单。所有 i18n 消费者�
 
 ## Verification
 
-[接入流程](../../../../packages/repo-seed/tests/adoption/acceptance.ts)包含首批六个隔离宿主的稳定文件比较、执行文档中的业务任务、保留已有命令与历史，并核对负例的预期诊断。范围测试覆盖所有仍存在的配对文件及各消费者；Notes 生命周期测试提供归档保护证据。机械检查不能证明文字忠实或前提完整；[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fminimal-capabilities%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/minimal-capabilities/acceptance.md")单独记录语义审查、实际命令与剩余边界。
+[接入流程](../../../../packages/repo-seed/tests/acceptance/adoption/acceptance.ts)包含首批六个隔离宿主的稳定文件比较、执行文档中的业务任务、保留已有命令与历史，并核对负例的预期诊断。范围测试覆盖所有仍存在的配对文件及各消费者；Notes 生命周期测试提供归档保护证据。机械检查不能证明文字忠实或前提完整；[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fminimal-capabilities%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/minimal-capabilities/acceptance.md")单独记录语义审查、实际命令与剩余边界。
 
 安装包验收在没有 Git 的宿主中执行快速接入的原始指令块、dry-run、seed、首次 lint、断链修复与重复 seed。宿主 README 和根指令保持不变；确定性检查不证明 Agent 实际采用方法或事实准确。

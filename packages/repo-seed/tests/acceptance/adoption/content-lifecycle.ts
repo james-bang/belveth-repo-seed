@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { businessTask, checkpoint, forkHost, hostState, preflight, recordLifecycle, type LifecycleHost } from './lifecycle-host.ts'
 
 export function verifyContentLifecycle(source: LifecycleHost): void {
-  const plan = JSON.parse(readFileSync(join(source.seed, 'tests/adoption/fixtures/materials.json'), 'utf8'))
+  const plan = JSON.parse(readFileSync(join(source.seed, 'tests/acceptance/adoption/fixtures/materials.json'), 'utf8'))
   const modules: string[] = source.selected.length ? ['guide', 'reference', 'testing', 'postmortem'] : ['foundation']
   for (const module of modules) {
     const host = forkHost(source, `exit-${module}`)

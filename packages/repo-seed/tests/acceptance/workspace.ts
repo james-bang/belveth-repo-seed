@@ -4,10 +4,10 @@ import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { markdownFiles } from '../src/markdown/markdown-scope.ts'
-import { parseMarkdown, visitMarkdown } from '../src/markdown/markdown.ts'
+import { markdownFiles } from '../../src/markdown/markdown-scope.ts'
+import { parseMarkdown, visitMarkdown } from '../../src/markdown/markdown.ts'
 
-const seed = resolve(import.meta.dirname, '../../..')
+const seed = resolve(import.meta.dirname, '../../../..')
 const evidenceRevision = '511e68abda0a203c1a57ac2e425d5220eb2a220f'
 const archiveRevision = '7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23'
 const archiveRevisions = [evidenceRevision, archiveRevision]

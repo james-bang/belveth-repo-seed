@@ -4,9 +4,9 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
-import { checkNoteFormat } from '../src/notes/verify-agent-note-format.ts';
-import { checkPairing } from '../src/i18n/verify-translation-pairing.ts';
-import { gitBlobHash } from '../src/i18n/translation-pairing-git.ts';
+import { checkNoteFormat } from '../../src/notes/verify-agent-note-format.ts';
+import { checkPairing } from '../../src/i18n/verify-translation-pairing.ts';
+import { gitBlobHash } from '../../src/i18n/translation-pairing-git.ts';
 
 function host(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'bv-diagnostics-'));
@@ -103,7 +103,7 @@ test('aggregate and direct CLI pairing checks preserve locations in JSON and tex
   pair('docs/guide', english, chinese);
   const record = readFileSync(join(root, 'docs/guide.i18n.yaml'));
   write('docs/guide.zh.md', chinese + '\n更新。\n');
-  const cli = resolve(import.meta.dirname, '../dist/cli.js');
+  const cli = resolve(import.meta.dirname, '../../dist/cli.js');
   for (const command of [['lint'], ['i18n', 'check', 'docs/guide.md']]) {
     const json = spawnSync(process.execPath, [cli, '--project', root, '--json', ...command], { encoding: 'utf8' });
     assert.ifError(json.error);

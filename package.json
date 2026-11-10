@@ -16,10 +16,9 @@
     "check:exit": "tsx scripts/maintenance/verify-capabilities.ts",
     "test:acceptance:notes": "pnpm --filter @belveth/repo-seed test:acceptance:notes",
     "test:acceptance:adoption": "pnpm --filter @belveth/repo-seed test:acceptance:adoption",
-    "test:all": "pnpm run build:cli && pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance:workspace && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption && pnpm run test:acceptance:host-package && pnpm run test:acceptance:wiki-package",
+    "test:all": "node packages/repo-seed/tests/acceptance/all.mjs",
     "test:acceptance:workspace": "pnpm --filter @belveth/repo-seed test:acceptance:workspace",
-    "test:acceptance:wiki-package": "pnpm --filter @belveth/repo-seed test:acceptance:wiki-package",
-    "test:acceptance:host-package": "pnpm --filter @belveth/repo-seed test:acceptance:host-package"
+    "test:acceptance:package": "pnpm --filter @belveth/repo-seed test:acceptance:package"
   },
   "devDependencies": {
     "@types/node": "^22.20.0",

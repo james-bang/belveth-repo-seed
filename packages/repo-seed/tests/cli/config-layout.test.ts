@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
 
-const cli = resolve(import.meta.dirname, '../dist/cli.js');
+const cli = resolve(import.meta.dirname, '../../dist/cli.js');
 const locations = [
   ['markdown-scope.manifest.json', 'docs'],
   ['doc-budgets.manifest.json', 'docs'],

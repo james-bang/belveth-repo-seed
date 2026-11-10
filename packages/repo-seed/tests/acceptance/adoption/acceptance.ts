@@ -14,12 +14,12 @@ import { verifyI18nLifecycle } from './i18n-lifecycle.ts'
 import { disableRule, lifecycleResults, type LifecycleHost } from './lifecycle-host.ts'
 import { verifyEmptyNotesExit, verifyMonolingualNotes, verifyNotesLifecycle } from './notes-lifecycle.ts'
 
-const seed = resolve(import.meta.dirname, '../..')
+const seed = resolve(import.meta.dirname, '../../..')
 const temporary = mkdtempSync(join(tmpdir(), 'seed-adoption-'))
 const results: { label: string; command: string[]; cwd: string; expected: number; status: number | null; output: string; stdout: string; stderr: string; input?: string; negativeControlCaught?: boolean }[] = []
 const generatedDocuments: { host: string; template: string; output: string; facts: string[] }[] = []
 const stableDeliveries: { host: string; files: number; projectConfiguration: string[]; identities: Record<string, string> }[] = []
-const plan = JSON.parse(readFileSync(join(seed, 'tests/adoption/fixtures/materials.json'), 'utf8')) as {
+const plan = JSON.parse(readFileSync(join(seed, 'tests/acceptance/adoption/fixtures/materials.json'), 'utf8')) as {
   foundation: { files: string[] }
   modules: Record<string, {  files: string[] }>
 }
@@ -70,7 +70,7 @@ try {
       const root = join(temporary, `${adoptionPath}-${name}`)
       mkdirSync(root)
       console.log(`Stable adoption: ${adoptionPath}-${name}`)
-      cpSync(join(seed, 'tests/adoption/fixtures/python-host'), root, { recursive: true })
+      cpSync(join(seed, 'tests/acceptance/adoption/fixtures/python-host'), root, { recursive: true })
       const selected = new Set<string>(modules)
       const bilingual = selected.has('i18n')
       const history = new Map<string, Buffer>()
@@ -181,7 +181,7 @@ try {
       assert.ok(!scripts['verify-migration'])
       assert.ok(!existsSync(join(root, 'migration')))
       assert.ok(!existsSync(join(root, 'scripts')), 'manual adoption must not create host scripts')
-      assert.ok(!existsSync(join(root, 'tests/adoption')))
+      for (const path of ['tests/adoption', 'tests/acceptance']) assert.ok(!existsSync(join(root, path)), `seed-only tests delivered: ${path}`)
       assert.ok(!existsSync(join(root, 'modules.json')))
       for (const [module, entry] of Object.entries(plan.modules)) {
         if (selected.has(module)) continue
@@ -607,7 +607,7 @@ try {
   complete = true
 } finally {
   mkdirSync(join(seed, '.artifacts'), { recursive: true })
-  writeFileSync(join(seed, '.artifacts/adoption-acceptance.json'), JSON.stringify({ complete, node: process.version, requestedCases: requestedCases ?? null, exercisedCases, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'tests/adoption/fixtures/materials.json'))).digest('hex'), temporary, stableDeliveries, generatedDocuments, lifecycleResults, results }, null, 2) + '\n')
+  writeFileSync(join(seed, '.artifacts/adoption-acceptance.json'), JSON.stringify({ complete, node: process.version, requestedCases: requestedCases ?? null, exercisedCases, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'tests/acceptance/adoption/fixtures/materials.json'))).digest('hex'), temporary, stableDeliveries, generatedDocuments, lifecycleResults, results }, null, 2) + '\n')
   if (complete) rmSync(temporary, { recursive: true, force: true })
   else console.error(`Adoption fixture retained: ${temporary}`)
 }
