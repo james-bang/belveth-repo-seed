@@ -10,7 +10,7 @@ Wiki 与 Legacy 分包重复维护安装、路由和交付状态。固定组合�
 
 ## 决定
 
-`@belveth/cli` 提供 `bv seed`、聚合 `bv lint`、配对确认和归档封存，以及专项 i18n 与预算操作。每项规则只有一份实现，并接收明确宿主根目录。有限的 `checks` 字段选择内置领域，领域清单遵循[领域布局决定](2026-11-09-domain-manifest-layout.zh.md)，归 `.belveth/docs/` 与 `.belveth/i18n/`。未声明 `checks` 的旧配置保持 Wiki-only。Notes 仍可独立于 i18n 使用。
+`@belveth/cli` 提供 `bv seed`、聚合 `bv lint`、配对确认和归档封存，以及专项 i18n 与预算操作。每项规则只有一份实现，并接收明确宿主根目录。有限的 `checks` 字段选择内置领域，领域清单遵循[领域布局决定](2026-11-09-domain-manifest-layout.zh.md)，归 `.agents/config/docs/` 与 `.agents/config/i18n/`。未声明 `checks` 的旧配置保持 Wiki-only。Notes 仍可独立于 i18n 使用。
 
 资源在 [assets](../../../../packages/cli/assets) 保留唯一可编辑源。seed 创建缺失文件、适配真实资源链接，并保留已有宿主文件。根指令显式合并；安装和检查不注册 Git 设置。仓库专用资源验证检查实际交付，退出预检保留历史保护，无须通用依赖遍历。
 

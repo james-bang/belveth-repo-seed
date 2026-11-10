@@ -41,7 +41,7 @@ Write durable discoveries back to the relevant concept and authored enumerations
 
 ## Checks
 
-Run `bv lint --project <project>` after edits, replacing `<project>` with the project root. Built-in OKF rules are the baseline for managed knowledge; project JSON Schemas add domain field constraints through the project's `.belveth/config.yml`. Built-in field definitions ship with the CLI; no service-generated schema directory is required.
+Run `bv lint --project <project>` after edits, replacing `<project>` with the project root. Built-in OKF rules are the baseline for managed knowledge; project JSON Schemas add domain field constraints through the project's `.agents/config/config.yml`. Built-in field definitions ship with the CLI; no service-generated schema directory is required.
 
 | Exit | Meaning | Required response |
 |---|---|---|

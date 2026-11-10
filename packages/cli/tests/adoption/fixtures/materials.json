@@ -3,12 +3,15 @@
     "files": [
       "LICENSE",
       "NOTICE",
+      ".agents/README.md",
+      ".agents/README.zh.md",
+      ".agents/README.i18n.yaml",
       "docs/AGENTS.md",
       "docs/AGENTS.zh.md",
       "docs/AGENTS.i18n.yaml",
       ".agents/skills",
-      ".belveth/docs/markdown-scope.manifest.json",
-      ".belveth/docs/doc-budgets.manifest.json"
+      ".agents/config/docs/markdown-scope.manifest.json",
+      ".agents/config/docs/doc-budgets.manifest.json"
     ],
     "checks": [
       "verify-md-links",
@@ -21,7 +24,7 @@
     "i18n": {
       "files": [
         "docs/i18n",
-        ".belveth/i18n/translation-pairing.manifest.json"
+        ".agents/config/i18n/translation-pairing.manifest.json"
       ],
       "checks": [
         "verify-translation-pairing",

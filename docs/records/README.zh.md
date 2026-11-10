@@ -27,6 +27,7 @@ description: "查找长期保留的工程验收证据，了解其范围与保存
 | 工作区迁移证据退役 | [验收](migration-retirement/acceptance.zh.md) |
 | 来源引入文档归属 | [验收](source-import/acceptance.zh.md) |
 | CLI 测试源码与交付边界 | [验收](test-source-layout/acceptance.zh.md) |
+| 协作入口与配置归属 | [验收](agent-config-layout/acceptance.zh.md) |
 
 <a id="format"></a>
 

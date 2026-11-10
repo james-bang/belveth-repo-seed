@@ -59,7 +59,7 @@ export function lint(root: string, requested?: string, base?: string): Result {
           collect(() => checkArchive(root, false, base));
         } else if (check === 'i18n') {
           if (!target) { applicable = true; return checkPairing(root); }
-          const manifest = parseTranslationPairingManifest(readFileSync(projectPath(root, '.belveth/i18n/translation-pairing.manifest.json'), 'utf8'));
+          const manifest = parseTranslationPairingManifest(readFileSync(projectPath(root, '.agents/config/i18n/translation-pairing.manifest.json'), 'utf8'));
           const anchors = [...new Set(translationScopeFiles(root, manifest).filter(selected).map(pairAnchorOfArgument))].filter(path => isTranslationScopeFile(path, manifest) && !isTranslationPairingManifestExcluded(path, manifest));
           if (anchors.length) { applicable = true; return checkPairing(root, anchors); }
         }

@@ -13,29 +13,23 @@ export function seed(root: string, options: { pack?: string; dryRun?: boolean })
   try {
     const { config } = loadConfig(root, options.pack);
     const resources = new Map<string, string | Buffer>();
-    resources.set('.belveth/config.yml', stringify({ checks: config.checks, ...(config.content ? { content: config.content } : {}), ...(config.pack ? { pack: config.pack } : {}) }));
+    resources.set('.agents/config/config.yml', stringify({ checks: config.checks, ...(config.content ? { content: config.content } : {}), ...(config.pack ? { pack: config.pack } : {}) }));
+    const materials = readMaterials();
+    for (const path of ['.agents/README.md', '.agents/README.zh.md', '.agents/README.i18n.yaml']) resources.set(path, materials.get(path)!);
     if (config.checks.includes('wiki')) {
-      resources.set('.belveth/SCHEMA.md', readFileSync(new URL('../assets/common/SCHEMA.md', import.meta.url)));
+      resources.set('.agents/config/SCHEMA.md', readFileSync(new URL('../assets/common/SCHEMA.md', import.meta.url)));
       const packRoot = fileURLToPath(new URL(`../assets/packs/${config.pack}/`, import.meta.url));
       for (const [path, body] of readPack(packRoot)) resources.set(join(config.content!.dir, path), body);
     }
     if (config.checks.some(check => check !== 'wiki')) {
-      for (const [name, directory] of [
-        ['markdown-scope.manifest.json', 'docs'],
-        ['doc-budgets.manifest.json', 'docs'],
-        ['translation-pairing.manifest.json', 'i18n'],
-      ]) {
-        const legacy = `.belveth/legacy/${name}`;
-        if (present(projectPath(root, legacy))) throw new Error(`${legacy}: move the existing manifest to .belveth/${directory}/${name} before running seed; preserve its configuration`);
-      }
-      for (const [path, body] of readMaterials()) {
+      for (const [path, body] of materials) {
         if (path.startsWith('.agents/notes/') && !config.checks.includes('notes')) continue;
         if ((path.startsWith('docs/i18n/') || path.endsWith('translation-pairing.manifest.json')) && !config.checks.includes('i18n')) continue;
         if (/^docs\/(reference|guide|testing|postmortem)\//.test(path)) continue;
         resources.set(path, body);
       }
       if (config.content) {
-        const path = '.belveth/docs/markdown-scope.manifest.json';
+        const path = '.agents/config/docs/markdown-scope.manifest.json';
         const manifest = JSON.parse(resources.get(path)!.toString());
         manifest.include.push(`${config.content.dir}/**/*.md`);
         resources.set(path, JSON.stringify(manifest, null, 2) + '\n');

@@ -34,44 +34,41 @@ function host(t: TestContext) {
 test('fresh seed delivers domain-owned manifests and preserves custom configuration on repeat', t => {
   const { root, run, write } = host(t);
   assert.equal(run('seed', '--pack', 'codebase-wiki').code, 0);
-  assert.equal(existsSync(join(root, '.belveth/legacy')), false);
+  assert.equal(existsSync(join(root, '.belveth')), false);
   for (const [name, directory] of locations) {
-    const path = `.belveth/${directory}/${name}`;
+    const path = `.agents/config/${directory}/${name}`;
     assert.ok(existsSync(join(root, path)), path);
     const custom = name === 'doc-budgets.manifest.json' ? { 'README.md': 271 } : { include: ['handbook/**/*.md'], ignore: [], ...(directory === 'i18n' ? { excluded: [] } : {}) };
     write(path, JSON.stringify(custom));
   }
-  const before = locations.map(([name, directory]) => readFileSync(join(root, `.belveth/${directory}/${name}`)));
+  const before = locations.map(([name, directory]) => readFileSync(join(root, `.agents/config/${directory}/${name}`)));
   assert.equal(run('seed').code, 0);
-  assert.deepEqual(locations.map(([name, directory]) => readFileSync(join(root, `.belveth/${directory}/${name}`))), before);
+  assert.deepEqual(locations.map(([name, directory]) => readFileSync(join(root, `.agents/config/${directory}/${name}`))), before);
 });
 
-test('old or mixed manifest locations reject dry-run and seed before any writes', t => {
-  for (const [name, directory] of locations) {
-    const { root, write, run, snapshot } = host(t);
-    write('.belveth/config.yml', 'checks: [docs, i18n]\n');
-    const old = `.belveth/legacy/${name}`;
-    write(old, '{"host":"preserve reviewed settings"}\n');
+test('old root configuration and contracts reject lint, dry-run and seed before writes', t => {
+  for (const old of ['.belveth/config.yml', '.belveth/SCHEMA.md', ...locations.flatMap(([name, directory]) => [`.belveth/${directory}/${name}`, `.belveth/legacy/${name}`])]) {
+    const { write, run, snapshot } = host(t);
+    write(old, 'preserve host settings\n');
     for (const mixed of [false, true]) {
-      if (mixed) write(`.belveth/${directory}/${name}`, '{}\n');
-      for (const args of [['seed', '--dry-run'], ['seed']]) {
+      if (mixed) write('.agents/config/config.yml', 'checks: [docs]\n');
+      for (const args of [['lint'], ['seed', '--pack', 'codebase-wiki', '--dry-run'], ['seed', '--pack', 'codebase-wiki']]) {
         const before = snapshot(); const failed = run(...args);
         assert.equal(failed.code, 2);
-        assert.match(failed.result.failures[0].message, /move the existing manifest/);
-        assert.ok(failed.result.failures[0].message.includes(`.belveth/${directory}/${name}`));
+        assert.match(failed.result.failures[0].message, /Root \.belveth\/ is retired/);
+        assert.match(failed.result.failures[0].message, /\.agents\/config\//);
         assert.deepEqual(snapshot(), before);
       }
     }
-    assert.ok(existsSync(join(root, old)));
   }
 });
 
 test('manual moves preserve scope, confirmation history, cached input and ordinary-clone recovery', t => {
   const { root, write, run, invoke, git } = host(t);
-  write('.belveth/config.yml', 'checks: [docs, i18n]\n');
-  write('.belveth/docs/markdown-scope.manifest.json', JSON.stringify({ include: ['docs/guide*.md'], ignore: [] }));
-  write('.belveth/docs/doc-budgets.manifest.json', '{"docs/guide.md":300}\n');
-  write('.belveth/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['docs/guide.md'], ignore: [], excluded: [], terminology: 'rules/terms.md' }));
+  write('.agents/config/config.yml', 'checks: [docs, i18n]\n');
+  write('.agents/config/docs/markdown-scope.manifest.json', JSON.stringify({ include: ['docs/guide*.md'], ignore: [] }));
+  write('.agents/config/docs/doc-budgets.manifest.json', '{"docs/guide.md":300}\n');
+  write('.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['docs/guide.md'], ignore: [], excluded: [], terminology: 'rules/terms.md' }));
   write('rules/terms.md', '| English | 中文 |\n|---|---|\n| Original | 原始术语标记 |\n');
   write('docs/guide.md', '# Guide\n\nEnglish | [中文](guide.zh.md)\n\nOriginal wording.\n');
   write('docs/guide.zh.md', '# 指南\n\n[English](guide.md) | 中文\n\n原始正文。\n');
@@ -79,24 +76,23 @@ test('manual moves preserve scope, confirmation history, cached input and ordina
   git('config', 'user.name', 'Configuration acceptance'); git('config', 'user.email', 'configuration@example.invalid');
   assert.equal(run('i18n', 'confirm', 'docs/guide.md').code, 0);
   const sidecar = readFileSync(join(root, 'docs/guide.i18n.yaml'));
-  const configs = locations.map(([name, directory]) => readFileSync(join(root, `.belveth/${directory}/${name}`)));
-  for (const [name, directory] of locations) {
-    mkdirSync(join(root, '.belveth/legacy'), { recursive: true });
-    renameSync(join(root, `.belveth/${directory}/${name}`), join(root, `.belveth/legacy/${name}`));
-  }
-  git('add', '.'); git('commit', '--quiet', '-m', 'Host configuration and recoverable pair in old locations');
+  const configs = locations.map(([name, directory]) => readFileSync(join(root, `.agents/config/${directory}/${name}`)));
+  const config = readFileSync(join(root, '.agents/config/config.yml'));
+  renameSync(join(root, '.agents/config'), join(root, '.belveth'));
+  git('add', '.'); git('commit', '--quiet', '-m', 'Host configuration and recoverable pair in old root');
   assert.equal(run('lint').code, 2);
   assert.equal(run('i18n', 'check', 'docs/guide.md').code, 2);
-  for (const [name, directory] of locations) renameSync(join(root, `.belveth/legacy/${name}`), join(root, `.belveth/${directory}/${name}`));
+  renameSync(join(root, '.belveth'), join(root, '.agents/config'));
+  assert.deepEqual(readFileSync(join(root, '.agents/config/config.yml')), config);
   assert.deepEqual(readFileSync(join(root, 'docs/guide.i18n.yaml')), sidecar);
   assert.equal(run('lint').code, 0);
   assert.equal(run('seed').code, 0);
-  assert.deepEqual(locations.map(([name, directory]) => readFileSync(join(root, `.belveth/${directory}/${name}`))), configs);
+  assert.deepEqual(locations.map(([name, directory]) => readFileSync(join(root, `.agents/config/${directory}/${name}`))), configs);
   git('add', '.');
-  write('.belveth/i18n/translation-pairing.manifest.json', 'invalid JSON');
+  write('.agents/config/i18n/translation-pairing.manifest.json', 'invalid JSON');
   assert.equal(run('i18n', 'check', '--cached', 'docs/guide.md').code, 0);
   assert.equal(run('i18n', 'check', 'docs/guide.md').code, 2);
-  write('.belveth/i18n/translation-pairing.manifest.json', configs[2].toString());
+  write('.agents/config/i18n/translation-pairing.manifest.json', configs[2].toString());
   git('commit', '--quiet', '-m', 'Move host manifests without changing confirmation history');
   const clone = join(root, 'clone');
   git('clone', '--quiet', '--no-local', root, clone);
@@ -108,4 +104,23 @@ test('manual moves preserve scope, confirmation history, cached input and ordina
   assert.equal(brief.code, 0);
   assert.match(JSON.stringify(brief.result), /原始术语标记/);
   assert.deepEqual(readFileSync(join(clone, 'docs/guide.i18n.yaml')), sidecar);
+});
+
+
+test('docs-only seed delivers task navigation and preserves host instructions and custom entry', t => {
+  const { root, write, run, snapshot } = host(t);
+  write('.agents/config/config.yml', 'checks: [docs]\n');
+  write('AGENTS.md', '# Host instructions\n\nKeep the project policy.\n');
+  const before = snapshot();
+  assert.equal(run('seed', '--dry-run').code, 0);
+  assert.deepEqual(snapshot(), before);
+  assert.equal(run('seed').code, 0);
+  for (const file of ['README.md', 'README.zh.md', 'README.i18n.yaml']) assert.ok(existsSync(join(root, '.agents', file)));
+  assert.ok(existsSync(join(root, '.agents/config/docs/markdown-scope.manifest.json')));
+  for (const path of ['.belveth', '.agents/notes', '.agents/config/i18n', 'docs/i18n', 'wiki']) assert.equal(existsSync(join(root, path)), false, path);
+  assert.match(readFileSync(join(root, 'AGENTS.md'), 'utf8'), /Keep the project policy/);
+  write('.agents/README.md', '# Host collaboration\n');
+  const adopted = snapshot();
+  assert.equal(run('seed').code, 0);
+  assert.deepEqual(snapshot(), adopted);
 });

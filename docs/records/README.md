@@ -27,6 +27,7 @@ Each topic keeps its report beside the evidence needed to assess that report.
 | Working-tree migration evidence retirement | [Acceptance](migration-retirement/acceptance.md) |
 | Source-import documentation ownership | [Acceptance](source-import/acceptance.md) |
 | CLI test-source and delivery boundaries | [Acceptance](test-source-layout/acceptance.md) |
+| Collaboration entry and configuration ownership | [Acceptance](agent-config-layout/acceptance.md) |
 
 <a id="format"></a>
 

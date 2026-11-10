@@ -11,9 +11,9 @@ function fixture(t: TestContext) {
   const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' };
   const git = spawnSync('git', ['init', '--quiet'], { cwd: root, env, encoding: 'utf8' });
   assert.equal(git.status, 0, git.stderr);
-  for (const dir of ['.belveth/i18n', 'docs', 'rules']) mkdirSync(join(root, dir), { recursive: true });
+  for (const dir of ['.agents/config/i18n', 'docs', 'rules']) mkdirSync(join(root, dir), { recursive: true });
   const manifest = { include: ['docs/*.md'], ignore: [], excluded: [], terminology: 'rules/terms.md' };
-  const configure = (terminology: string) => writeFileSync(join(root, '.belveth/i18n/translation-pairing.manifest.json'), JSON.stringify({ ...manifest, terminology }));
+  const configure = (terminology: string) => writeFileSync(join(root, '.agents/config/i18n/translation-pairing.manifest.json'), JSON.stringify({ ...manifest, terminology }));
   configure(manifest.terminology);
   writeFileSync(join(root, 'rules/terms.md'), '| English | 中文 |\n|---|---|\n| UniqueDirectory | 唯一术语标记 |\n');
   writeFileSync(join(root, 'docs/guide.md'), '# Guide\n\nEnglish | [中文](guide.zh.md)\n\nUniqueDirectory has an owner.\n');

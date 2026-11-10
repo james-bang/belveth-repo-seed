@@ -36,7 +36,7 @@ pnpm run build:cli
 pnpm run test:docs
 ```
 
-[AGENTS.md](AGENTS.md) 维护仓库规则。依赖安装只启用 esbuild 的原生转换器构建脚本。
+[AGENTS.md](AGENTS.md) 维护仓库规则。[协作入口](.agents/README.zh.md)按任务连接方法、决定与设置。依赖安装只启用 esbuild 的原生转换器构建脚本。
 
 <a id="maintain-documents"></a>
 
@@ -69,7 +69,7 @@ pnpm run test:docs
 | `pnpm run test:acceptance:wiki-package` | 安装后 Wiki 契约、Schema、路径与文件保护 |
 | `pnpm run test:all` | 全部必需的本地检查 |
 
-本仓库[配置](.belveth/config.yml)选择 `docs`、`notes` 和 `i18n`。[Markdown 范围](.belveth/docs/markdown-scope.manifest.json)和[配对范围](.belveth/i18n/translation-pairing.manifest.json)分别归 `.belveth/docs/` 与 `.belveth/i18n/`；已有宿主见[配置迁移](packages/cli/README.zh.md#configuration-layout)。CI 提供可信的变更前 `DSH_ARCHIVE_BASE_REF`；`bv lint --base <commit>` 可覆盖它。撤销检查时，[退出预检](scripts/maintenance/README.zh.md#exit)保护保留内容和历史。业务验收由宿主负责。
+本仓库[配置](.agents/config/config.yml)选择 `docs`、`notes` 和 `i18n`。[Markdown 范围](.agents/config/docs/markdown-scope.manifest.json)和[配对范围](.agents/config/i18n/translation-pairing.manifest.json)分别归 `.agents/config/docs/` 与 `.agents/config/i18n/`；已有宿主见[配置迁移](packages/cli/README.zh.md#configuration-layout)。CI 提供可信的变更前 `DSH_ARCHIVE_BASE_REF`；`bv lint --base <commit>` 可覆盖它。撤销检查时，[退出预检](scripts/maintenance/README.zh.md#exit)保护保留内容和历史。业务验收由宿主负责。
 
 <a id="source-and-limits"></a>
 

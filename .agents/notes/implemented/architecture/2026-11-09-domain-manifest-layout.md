@@ -10,9 +10,9 @@ A retired package name still owns the apparent location of current documentation
 
 ## Decision
 
-Markdown scan scope and document budgets live under .belveth/docs; bilingual scope lives under .belveth/i18n. Their filenames and content remain unchanged. Root instances configure this repository; [CLI assets](../../../../packages/cli/assets) remain the single editable source of host templates. Seed, verification, briefs, cached checks and pairing merge read the corresponding domain path.
+Markdown scan scope and document budgets live under .agents/config/docs; bilingual scope lives under .agents/config/i18n. Their filenames and independent schemas remain unchanged. Root instances configure this repository; [CLI assets](../../../../packages/cli/assets) remain the single editable source of host templates. Seed, verification, briefs, cached checks and pairing merge read the corresponding domain path.
 
-The [host procedure](../../../../packages/cli/README.md#configuration-layout) requires existing adopters to move their actual manifests, review any destination conflict and repair adopted links. Seed rejects any of the three old manifests before writing shared materials, including in dry-run and mixed layouts. It preserves existing new-path files. Readers use the new locations without old-path fallback. Wiki-only initialization continues without shared documentation materials.
+The [host procedure](../../../../packages/cli/README.md#configuration-layout) requires existing adopters to move their actual manifests, review any destination conflict and repair adopted links. Seed and lint reject any remaining root .belveth directory, including dry-run, mixed layouts and Wiki-only projects, before initialization writes. It preserves existing new-path files. Readers use the new locations without old-path fallback. Wiki-only initialization receives collaboration navigation without shared documentation materials.
 
 Configuration relocation does not change project-relative content paths, document sidecars, Git confirmation objects, snapshot refs, archive formats or frozen Notes. Ordinary clones recover committed confirmation text using the same history. The [source-import closure](../process/2026-11-09-source-import-closure.md) keeps migration ledgers, originals, patches and registered evidence frozen; historical paths remain observations of their recorded versions. Non-frozen historical Markdown receives only necessary navigation repairs. The accepted MVP design retains its historical layout and implementation limits.
 
@@ -25,6 +25,8 @@ This partially supersedes path-retention clauses in the [unified CLI](2026-11-09
 **Read both locations or automatically seed new defaults beside old files:** creates precedence ambiguity and can conceal a host's custom scope. Require an explicit move and reject old inputs before writes.
 
 **Merge every manifest into config.yml:** expands the top-level schema and couples independently maintained domain semantics. The directory move needs no new configuration abstraction.
+
+The [collaboration configuration decision](2026-11-10-agent-collaboration-config.md) supersedes only this record's root-home choice. Domain separation, independent manifest schemas, explicit migration and history preservation remain active.
 
 ## Consequences
 

@@ -47,7 +47,10 @@ export function yamlData(text: string): unknown {
   return document.toJS();
 }
 export function loadConfig(root: string, pack?: string): { config: Config; fresh: boolean } {
-  const file = projectPath(root, '.belveth/config.yml');
+  if (present(projectPath(root, '.belveth'))) {
+    throw new Error('Root .belveth/ is retired; move its project configuration and shared contract to .agents/config/ before running bv; preserve existing settings and review destination conflicts. Wiki-local .belveth/ resources stay with their content.');
+  }
+  const file = projectPath(root, '.agents/config/config.yml');
   const fresh = !present(file);
   if (fresh && pack !== 'codebase-wiki') throw new Error('No configuration; initialize with bv seed --pack codebase-wiki');
   const config: Config = fresh ? { checks: ['docs', 'wiki', 'notes', 'i18n'], content: { dir: 'wiki' }, pack: 'codebase-wiki', schemas: [] } : schema.parse(yamlData(readFileSync(file, 'utf8')));
@@ -58,7 +61,7 @@ export function loadConfig(root: string, pack?: string): { config: Config; fresh
   }
   const content = projectPath(root, config.content.dir);
   if (content === root) {
-    throw new Error('content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .belveth/config.yml');
+    throw new Error('content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .agents/config/config.yml');
   }
   if (relative(root, content).split(sep).some(part => part.startsWith('.') || part === 'node_modules')) {
     throw new Error(`content.dir is inside an excluded resource directory: ${config.content.dir}; choose a visible content directory outside node_modules`);

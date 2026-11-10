@@ -19,7 +19,7 @@ function run(root: string, ...args: string[]) {
 }
 function init(root: string) { config(root); assert.equal(run(root, 'seed', '--pack', 'codebase-wiki').code, 0); }
 const good = '---\ntype: Module\n---\n\n# Module\n\nA useful module.\n';
-function config(root: string, schemas = '') { put(root, '.belveth/config.yml', `content:\n  dir: wiki\npack: codebase-wiki\n${schemas}`); }
+function config(root: string, schemas = '') { put(root, '.agents/config/config.yml', `content:\n  dir: wiki\npack: codebase-wiki\n${schemas}`); }
 function snapshot(root: string) {
   return readdirSync(root, { recursive: true, withFileTypes: true }).map(entry => [join(entry.parentPath, entry.name).slice(root.length), entry.isSymbolicLink() ? readlinkSync(join(entry.parentPath, entry.name)) : entry.isDirectory() ? null : readFileSync(join(entry.parentPath, entry.name), 'utf8')]);
 }
@@ -28,9 +28,11 @@ test('dry-run checks resources without creating paths; seed preserves edited con
   assert.equal(run(root, 'seed', '--pack', 'codebase-wiki', '--dry-run').code, 0);
   assert.deepEqual(snapshot(root), before); init(root);
   assert.equal(run(root, 'lint').code, 0);
-  assert.equal(existsSync(join(root, '.agents')), false);
+  assert.equal(existsSync(join(root, '.belveth')), false);
+  assert.equal(existsSync(join(root, '.agents/skills')), false);
+  assert.equal(existsSync(join(root, '.agents/notes')), false);
   put(root, 'wiki/OVERVIEW.md', 'hand-written\n');
-  put(root, '.belveth/SCHEMA.md', 'custom public rules\n');
+  put(root, '.agents/config/SCHEMA.md', 'custom public rules\n');
   put(root, 'wiki/.belveth/SCHEMA.md', 'custom Pack rules\n');
   put(root, 'wiki/.belveth/refresh.md', 'custom refresh method\n');
   put(root, '.agents/skills/codebase-wiki/SKILL.md', 'custom method\n');
@@ -45,25 +47,25 @@ test('configuration selection, invalid data and unsupported arguments fail with 
   assert.equal(removedOption.code, 2); assert.match(removedOption.result.failures[0].message, /unknown option.*--skills-dir/);
   assert.deepEqual(snapshot(root), before);
   assert.equal(run(root, 'lint', '--fix').code, 2);
-  put(root, '.belveth/config.yml', 'content: [\n'); assert.equal(run(root, 'lint').code, 2);
+  put(root, '.agents/config/config.yml', 'content: [\n'); assert.equal(run(root, 'lint').code, 2);
 });
 test('seed validates all target conflicts before writing', () => {
   const root = host(); put(root, 'wiki/modules', 'file blocks directory'); const before = snapshot(root);
   assert.equal(run(root, 'seed', '--pack', 'codebase-wiki').code, 2); assert.deepEqual(snapshot(root), before);
 });
 test('public contract target conflicts fail before writing project files', () => {
-  const root = host(); mkdirSync(join(root, '.belveth/SCHEMA.md'), { recursive: true });
+  const root = host(); mkdirSync(join(root, '.agents/config/SCHEMA.md'), { recursive: true });
   const before = snapshot(root);
   const out = run(root, 'seed', '--pack', 'codebase-wiki');
-  assert.equal(out.code, 2); assert.match(out.result.failures[0].message, /Expected file: .belveth\/SCHEMA.md/);
+  assert.equal(out.code, 2); assert.match(out.result.failures[0].message, /Expected file: .agents\/config\/SCHEMA.md/);
   assert.deepEqual(snapshot(root), before);
 });
 test('project escape and dangling symlinks are rejected without outside writes', () => {
   const root = host(); const outside = host();
-  symlinkSync(join(outside, 'missing'), join(root, '.belveth'));
+  symlinkSync(join(outside, 'missing'), join(root, '.agents'));
   assert.equal(run(root, 'seed', '--pack', 'codebase-wiki').code, 2); assert.deepEqual(snapshot(outside), []);
-  rmSync(join(root, '.belveth')); init(root);
-  put(root, '.belveth/config.yml', 'content:\n  dir: ../outside\npack: codebase-wiki\n');
+  rmSync(join(root, '.agents')); init(root);
+  put(root, '.agents/config/config.yml', 'content:\n  dir: ../outside\npack: codebase-wiki\n');
   assert.equal(run(root, 'lint').code, 2);
 });
 test('OKF metadata, reserved files and real locations; lint is read-only', () => {
@@ -84,18 +86,18 @@ test('malformed, duplicate, non-map and unclosed YAML yield document findings', 
 });
 test('project Schema matches extensionless paths, combines constraints and fails for missing or invalid resources', () => {
   const root = host(); put(root, 'wiki/modules/a.md', good); put(root, 'wiki/guides/b.md', good);
-  config(root, 'schemas:\n  - appliesTo: modules/**\n    file: .belveth/schemas/module.json\n');
+  config(root, 'schemas:\n  - appliesTo: modules/**\n    file: .agents/config/schemas/module.json\n');
   assert.equal(run(root, 'lint').code, 2);
-  put(root, '.belveth/schemas/module.json', JSON.stringify({ type: 'object', required: ['owner'], properties: { owner: { type: 'string', minLength: 1 } } }));
+  put(root, '.agents/config/schemas/module.json', JSON.stringify({ type: 'object', required: ['owner'], properties: { owner: { type: 'string', minLength: 1 } } }));
   assert.equal(run(root, 'lint').code, 1); assert.equal(run(root, 'lint', 'wiki/guides').code, 0);
   put(root, 'wiki/modules/a.md', good.replace('type: Module', 'type: Module\nowner: maintainer')); assert.equal(run(root, 'lint').code, 0);
-  put(root, '.belveth/schemas/module.json', JSON.stringify({ $ref: 'missing.json' })); assert.equal(run(root, 'lint').code, 2);
+  put(root, '.agents/config/schemas/module.json', JSON.stringify({ $ref: 'missing.json' })); assert.equal(run(root, 'lint').code, 2);
 });
 test('invalid globs and zero-match mappings are execution failures', () => {
-  const root = host(); config(root, 'schemas:\n  - appliesTo: "modules/["\n    file: .belveth/schemas/a.json\n');
-  put(root, '.belveth/schemas/a.json', '{}'); put(root, 'wiki/a.md', good);
+  const root = host(); config(root, 'schemas:\n  - appliesTo: "modules/["\n    file: .agents/config/schemas/a.json\n');
+  put(root, '.agents/config/schemas/a.json', '{}'); put(root, 'wiki/a.md', good);
   assert.equal(run(root, 'lint').code, 2);
-  config(root, 'schemas:\n  - appliesTo: missing/**\n    file: .belveth/schemas/a.json\n'); assert.equal(run(root, 'lint').code, 2);
+  config(root, 'schemas:\n  - appliesTo: missing/**\n    file: .agents/config/schemas/a.json\n'); assert.equal(run(root, 'lint').code, 2);
 });
 test('ignore rules apply equally to explicit targets, resources are excluded, MDX is reported', () => {
   const root = host(); config(root); put(root, 'wiki/good.md', good); put(root, 'wiki/skip.md', '# Bad\n');
@@ -137,8 +139,8 @@ test('nested ignores can reinclude files; custom Skill resources are not knowled
   assert.equal(run(root, 'lint').code, 0);
 });
 test('two matching schemas both constrain a document', () => {
-  const root = host(); config(root, 'schemas:\n  - appliesTo: "**"\n    file: .belveth/a.json\n  - appliesTo: "**"\n    file: .belveth/b.json\n');
-  put(root, 'wiki/a.md', good); put(root, '.belveth/a.json', '{"required":["owner"]}'); put(root, '.belveth/b.json', '{"required":["team"]}');
+  const root = host(); config(root, 'schemas:\n  - appliesTo: "**"\n    file: .agents/config/a.json\n  - appliesTo: "**"\n    file: .agents/config/b.json\n');
+  put(root, 'wiki/a.md', good); put(root, '.agents/config/a.json', '{"required":["owner"]}'); put(root, '.agents/config/b.json', '{"required":["team"]}');
   const out = run(root, 'lint'); assert.equal(out.code, 1);
   for (const field of ['owner', 'team']) assert(out.result.diagnostics.some((d: any) => d.message.includes(field)));
 });
@@ -169,7 +171,7 @@ test('Pack reader preserves hidden paths and exact bytes and rejects missing, un
 test('editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective', async (t) => {
   const isolated = host(); cpSync(resolve('dist'), join(isolated, 'dist'), { recursive: true }); cpSync(resolve('assets'), join(isolated, 'assets'), { recursive: true });
   put(isolated, 'package.json', '{"type":"module"}'); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
-  const root = host(); put(root, '.belveth/config.yml', 'content:\n  dir: knowledge\npack: codebase-wiki\n');
+  const root = host(); put(root, '.agents/config/config.yml', 'content:\n  dir: knowledge\npack: codebase-wiki\n');
   const pack = join(isolated, 'assets/packs/codebase-wiki'); const edited = '---\ntype: Overview\n---\n\n# Custom initial page\n';
   const common = join(isolated, 'assets/common/SCHEMA.md'); const publicContract = '# Custom public contract\r\n';
   writeFileSync(common, publicContract);
@@ -177,7 +179,7 @@ test('editing packaged assets changes new seed output without rebuilding; conten
   const cli = join(isolated, 'dist/cli.js');
   const execution = spawnSync('node', [cli, 'seed', '--project', root, '--json'], { cwd: tmpdir(), encoding: 'utf8' });
   assert.equal(execution.status, 0, execution.stdout + execution.stderr);
-  assert.equal(readFileSync(join(root, '.belveth/SCHEMA.md'), 'utf8'), publicContract);
+  assert.equal(readFileSync(join(root, '.agents/config/SCHEMA.md'), 'utf8'), publicContract);
   assert.equal(readFileSync(join(root, 'knowledge/OVERVIEW.md'), 'utf8'), edited);
   assert.equal(readFileSync(join(root, 'knowledge/new-section/.belveth/templates/new-page.md'), 'utf8'), 'new template\n');
   await t.test('unreadable assets fail preflight without writes', { skip: permissionSkip }, () => {
@@ -341,15 +343,17 @@ test('hidden explicit files remain excluded and Markdownlint cascade reaches the
 });
 
 test('seed plans independent public and Pack resources, preserves config and restores a missing contract', () => {
-  const root = host(); config(root); const original = readFileSync(join(root, '.belveth/config.yml'));
+  const root = host(); config(root); const original = readFileSync(join(root, '.agents/config/config.yml'));
   const plan = run(root, 'seed', '--dry-run'); assert.equal(plan.code, 0);
   const resources = [...readPack(resolve('assets/packs/codebase-wiki')).keys()].map(path => join('wiki', path));
   assert.ok(plan.result.entries.every((e: any) => e.kind === 'file'));
-  assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.belveth/config.yml', '.belveth/SCHEMA.md', ...resources].sort());
-  assert.equal(run(root, 'seed').code, 0); assert.deepEqual(readFileSync(join(root, '.belveth/config.yml')), original);
-  rmSync(join(root, '.belveth/SCHEMA.md')); assert.equal(run(root, 'seed').code, 0);
-  assert.deepEqual(readFileSync(join(root, '.belveth/SCHEMA.md')), readFileSync(resolve('assets/common/SCHEMA.md')));
-  assert.equal(existsSync(join(root, '.agents')), false);
+  assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/config/config.yml', '.agents/config/SCHEMA.md', '.agents/README.md', '.agents/README.zh.md', '.agents/README.i18n.yaml', ...resources].sort());
+  assert.equal(run(root, 'seed').code, 0); assert.deepEqual(readFileSync(join(root, '.agents/config/config.yml')), original);
+  rmSync(join(root, '.agents/config/SCHEMA.md')); assert.equal(run(root, 'seed').code, 0);
+  assert.deepEqual(readFileSync(join(root, '.agents/config/SCHEMA.md')), readFileSync(resolve('assets/common/SCHEMA.md')));
+  assert.equal(existsSync(join(root, '.belveth')), false);
+  assert.equal(existsSync(join(root, '.agents/skills')), false);
+  assert.equal(existsSync(join(root, '.agents/notes')), false);
   const repeated = run(root, 'seed', '--dry-run'); assert.equal(repeated.code, 0); assert.equal(repeated.result.dryRun, true);
   assert.ok(repeated.result.entries.every((e: any) => e.action === 'preserve'));
 });
@@ -357,22 +361,22 @@ test('seed plans independent public and Pack resources, preserves config and res
 test('seed path constraints preserve existing content and reject external, null and symlink targets', () => {
   const outside = host();
   for (const content of ['../escape', outside, 'bad\0path']) {
-    const root = host(); put(root, '.belveth/config.yml', `content:\n  dir: ${JSON.stringify(content)}\npack: codebase-wiki\n`);
+    const root = host(); put(root, '.agents/config/config.yml', `content:\n  dir: ${JSON.stringify(content)}\npack: codebase-wiki\n`);
     const before = snapshot(root); assert.equal(run(root, 'seed').code, 2); assert.deepEqual(snapshot(root), before);
   }
   const root = host(); symlinkSync(outside, join(root, 'linked'));
-  put(root, '.belveth/config.yml', 'content:\n  dir: linked/sub\npack: codebase-wiki\n');
+  put(root, '.agents/config/config.yml', 'content:\n  dir: linked/sub\npack: codebase-wiki\n');
   assert.equal(run(root, 'seed').code, 2); assert.deepEqual(snapshot(outside), []);
-  const skillsHost = host(); symlinkSync(outside, join(skillsHost, '.agents'));
+  const skillsHost = host(); mkdirSync(join(skillsHost, '.agents')); symlinkSync(outside, join(skillsHost, '.agents/skills'));
   const skillsBefore = snapshot(skillsHost);
   assert.equal(run(skillsHost, 'seed', '--pack', 'codebase-wiki').code, 2);
   assert.deepEqual(snapshot(skillsHost), skillsBefore);
   config(skillsHost);
   assert.equal(run(skillsHost, 'seed', '--pack', 'codebase-wiki').code, 0);
-  assert.equal(readlinkSync(join(skillsHost, '.agents')), outside); assert.deepEqual(snapshot(outside), []);
+  assert.equal(readlinkSync(join(skillsHost, '.agents/skills')), outside); assert.deepEqual(snapshot(outside), []);
   const local = host();
   for (const content of ['knowledge', 'docs/knowledge', 'second']) {
-    put(local, '.belveth/config.yml', `content:\n  dir: ${content}\npack: codebase-wiki\n`);
+    put(local, '.agents/config/config.yml', `content:\n  dir: ${content}\npack: codebase-wiki\n`);
     put(local, join(content, '.keep'), 'preserved');
     assert.equal(run(local, 'seed').code, 0); assert.equal(readFileSync(join(local, content, '.keep'), 'utf8'), 'preserved');
     assert.equal(run(local, 'seed').code, 0);
@@ -384,7 +388,7 @@ test('seed path constraints preserve existing content and reject external, null 
 test('resolved project-root content is rejected with migration guidance by seed and lint', () => {
   const root = host(); put(root, 'OVERVIEW.md', good);
   for (const content of ['.', './', 'wiki/..', 'docs/wiki/../..', root]) {
-    put(root, '.belveth/config.yml', `content:\n  dir: ${JSON.stringify(content)}\npack: codebase-wiki\n`);
+    put(root, '.agents/config/config.yml', `content:\n  dir: ${JSON.stringify(content)}\npack: codebase-wiki\n`);
     const before = snapshot(root);
     for (const args of [['seed'], ['seed', '--dry-run'], ['lint']]) {
       const out = run(root, ...args); assert.equal(out.code, 2);
@@ -397,7 +401,7 @@ test('resolved project-root content is rejected with migration guidance by seed 
 
 test('content roots cannot enter directories excluded from knowledge lint', () => {
   for (const content of ['.belveth', '.agents/skills', 'wiki/.belveth', 'docs/../.hidden/wiki', 'node_modules/wiki', 'docs/node_modules/wiki']) {
-    const root = host(); put(root, '.belveth/config.yml', `content:\n  dir: ${content}\npack: codebase-wiki\n`);
+    const root = host(); put(root, '.agents/config/config.yml', `content:\n  dir: ${content}\npack: codebase-wiki\n`);
     const before = snapshot(root);
     for (const command of ['seed', 'lint']) {
       const out = run(root, command); assert.equal(out.code, 2);
@@ -407,7 +411,7 @@ test('content roots cannot enter directories excluded from knowledge lint', () =
   }
   for (const skill of ['SKILL.md', 'methods/SKILL.md', 'methods/wiki/SKILL.md']) {
     const root = host(); put(root, skill, '# Existing method\n');
-    put(root, '.belveth/config.yml', 'content:\n  dir: methods/wiki\npack: codebase-wiki\n');
+    put(root, '.agents/config/config.yml', 'content:\n  dir: methods/wiki\npack: codebase-wiki\n');
     const before = snapshot(root);
     for (const command of ['seed', 'lint']) {
       const out = run(root, command); assert.equal(out.code, 2);
@@ -427,7 +431,7 @@ test('a public contract write failure reports its path and the next seed retries
   await build({ entryPoints: [resolve('src/cli.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
     name: 'test-public-contract-write-failure', setup(builder) {
       builder.onLoad({ filter: /\/seed\.ts$/ }, args => ({
-        contents: readFileSync(args.path, 'utf8').replace("try { writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }", "try { if (entry.path === '.belveth/SCHEMA.md') throw new Error('injected write failure'); writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }"),
+        contents: readFileSync(args.path, 'utf8').replace("try { writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }", "try { if (entry.path === '.agents/config/SCHEMA.md') throw new Error('injected write failure'); writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }"),
         loader: 'ts', resolveDir: dirname(args.path),
       }));
     },
@@ -435,11 +439,11 @@ test('a public contract write failure reports its path and the next seed retries
   const root = host();
   const out = spawnSync(process.execPath, [cli, '--project', root, '--json', 'seed', '--pack', 'codebase-wiki'], { encoding: 'utf8' });
   assert.equal(out.status, 2); const result = JSON.parse(out.stdout);
-  assert.deepEqual(result.failures, [{ message: 'injected write failure', path: '.belveth/SCHEMA.md', base: 'project' }]);
+  assert.deepEqual(result.failures, [{ message: 'injected write failure', path: '.agents/config/SCHEMA.md', base: 'project' }]);
   assert.ok(result.entries.some((e: any) => e.action === 'created'));
-  assert.ok(result.entries.some((e: any) => e.path === '.belveth/SCHEMA.md' && e.action === 'create'));
-  assert.equal(existsSync(join(root, '.belveth/SCHEMA.md')), false);
+  assert.ok(result.entries.some((e: any) => e.path === '.agents/config/SCHEMA.md' && e.action === 'create'));
+  assert.equal(existsSync(join(root, '.agents/config/SCHEMA.md')), false);
   assert.equal(existsSync(join(root, 'wiki')), false);
   assert.equal(run(root, 'seed').code, 0);
-  assert.deepEqual(readFileSync(join(root, '.belveth/SCHEMA.md')), readFileSync(resolve('assets/common/SCHEMA.md')));
+  assert.deepEqual(readFileSync(join(root, '.agents/config/SCHEMA.md')), readFileSync(resolve('assets/common/SCHEMA.md')));
 });

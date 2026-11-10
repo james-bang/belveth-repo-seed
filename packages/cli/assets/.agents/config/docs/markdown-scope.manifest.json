@@ -3,6 +3,7 @@
     "README*.md",
     "AGENTS.md",
     "docs/**/*.md",
+    ".agents/README*.md",
     ".agents/skills/**/*.md",
     ".agents/notes/**/*.md"
   ],

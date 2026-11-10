@@ -4,6 +4,7 @@
     "README.zh.md",
     "AGENTS.md",
     "docs/**/*.md",
+    ".agents/README*.md",
     ".agents/skills/**/*.md",
     ".agents/notes/**/*.md",
     "packages/cli/README*.md",

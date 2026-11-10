@@ -1,6 +1,6 @@
 import type { OkfRuleId } from '../okf-rule-meta.ts';
 
-export const OKF_SCHEMA_DIR = '.belveth/okf';
+export const OKF_SCHEMA_DIR = '.agents/config/okf';
 
 export function fileNameFor(ruleId: OkfRuleId): string {
   return `${ruleId.replace(/^frontmatter-/, '')}.schema.json`;

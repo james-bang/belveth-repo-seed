@@ -13,11 +13,11 @@ bv seed --project /path/to/project --pack codebase-wiki
 bv lint --project /path/to/project --json
 ```
 
-Seed installs the shared OKF contract at project `.belveth/SCHEMA.md` and the Pack tree under `content.dir`: OVERVIEW, log, contracts, procedures, directory descriptions and templates. Existing files are preserved. A failed write reports partial progress; repair the cause and rerun. Seed does not generate knowledge or update existing methods.
+Seed installs a task-oriented collaboration entry at .agents/README.md, the shared OKF contract at project `.agents/config/SCHEMA.md`, and the Pack tree under `content.dir`: OVERVIEW, log, contracts, procedures, directory descriptions and templates. Existing files are preserved. A failed write reports partial progress; repair the cause and rerun. Seed does not generate knowledge or update existing methods.
 
 ### Connect the knowledge entry
 
-After seeding, follow the selected Pack's entrance snippet and manually merge its entry into the host root AGENTS.md. For codebase-wiki, use [entrance-snippet.md](assets/packs/codebase-wiki/.belveth/entrance-snippet.md), delivered at `<content.dir>/.belveth/entrance-snippet.md`. Follow the snippet's path-adjustment instructions and verify the merged links. Seed does not edit root AGENTS.md.
+After seeding, link .agents/README.md from root AGENTS.md as the collaboration navigation; retain the host's global rules and actual check commands there. Then follow the selected Pack's entrance snippet and manually merge its entry into the host root AGENTS.md. For codebase-wiki, use [entrance-snippet.md](assets/packs/codebase-wiki/.belveth/entrance-snippet.md), delivered at `<content.dir>/.belveth/entrance-snippet.md`. Follow the snippet's path-adjustment instructions and verify the merged links. Seed does not edit root AGENTS.md.
 
 <a id="adopt-modules"></a>
 
@@ -46,10 +46,10 @@ content:
 pack: codebase-wiki
 schemas:
   - appliesTo: "modules/**"
-    file: ".belveth/schemas/module.schema.json"
+    file: ".agents/config/schemas/module.schema.json"
 ```
 
-Save this as `.belveth/config.yml`. Omit `schemas` when no domain constraint is needed. Patterns match content-relative paths without extensions; Schema files are project-relative. Multiple matching schemas apply together. Schema references within one file work; network and cross-file references are not loaded.
+Save this as `.agents/config/config.yml`. Omit `schemas` when no domain constraint is needed. Patterns match content-relative paths without extensions; Schema files are project-relative. Multiple matching schemas apply together. Schema references within one file work; network and cross-file references are not loaded.
 
 The project defaults to the invocation directory, without upward discovery. Other paths are project-relative. `content.dir` must resolve to a non-root subdirectory inside the project, outside tool resources. A value resolving to the project root, including `.` or `docs/..`, fails with exit 2. For an existing root configuration, move knowledge to a chosen subdirectory and update the configuration and links explicitly; seed does not relocate it. Seed requires `--pack codebase-wiki` for a new project; a conflicting Pack is an error. Lint requires configuration and accepts an optional project-relative file or directory. Only declared checks run; unknown checks, an empty selection or missing required configuration fail. Local pairing checks expand the whole pair; archive integrity remains global. Unselected Wiki checks require neither content nor pack.
 
@@ -65,15 +65,17 @@ The selected domains read these project-relative files. Their content paths rema
 
 | File | Responsibility |
 |---|---|
-| [.belveth/docs/markdown-scope.manifest.json](assets/.belveth/docs/markdown-scope.manifest.json) | Markdown scan includes and exclusions |
-| [.belveth/docs/doc-budgets.manifest.json](assets/.belveth/docs/doc-budgets.manifest.json) | Word ceilings for listed documents |
-| [.belveth/i18n/translation-pairing.manifest.json](assets/.belveth/i18n/translation-pairing.manifest.json) | Bilingual scope, exceptions and optional brief terminology |
+| [.agents/config/docs/markdown-scope.manifest.json](assets/.agents/config/docs/markdown-scope.manifest.json) | Markdown scan includes and exclusions |
+| [.agents/config/docs/doc-budgets.manifest.json](assets/.agents/config/docs/doc-budgets.manifest.json) | Word ceilings for listed documents |
+| [.agents/config/i18n/translation-pairing.manifest.json](assets/.agents/config/i18n/translation-pairing.manifest.json) | Bilingual scope, exceptions and optional brief terminology |
 
-For an existing host, move each adopted file from `.belveth/legacy/` to the corresponding location above. Preserve custom includes, ignores, exclusions, budgets and terminology. If a destination already exists, review and merge the settings before removing the old copy; do not overwrite either configuration with a template. Update references in adopted documents, Skills and root instructions. Seed preserves existing files and does not repair their old links.
+Move the existing root `.belveth/` configuration into `.agents/config/`: keep config.yml, the shared SCHEMA.md and any project schemas; place docs and i18n manifests at the locations above. Manifests still under `.belveth/legacy/` move directly to their corresponding domain. Preserve custom includes, ignores, exclusions, budgets, terminology and Schema mappings. Configuration values remain project-relative; update any mapping that names a moved Schema file. Review and merge each destination conflict before removing the old copy; templates must not overwrite host settings. Remove the old root only after its contents have been accounted for. Wiki-local `.belveth/` contracts and templates and root `.belvethignore` keep their paths.
 
-Keep document sidecars, Git history, confirmation objects and frozen Notes. Moving only the manifest does not require reconfirming pairs. Review any edited bilingual documents before confirming them. Stage the configuration move with reviewed link updates; `bv i18n check --cached <pair>` reads the new manifest from the index. Ordinary clones recover committed confirmation text through the existing history.
+Update adopted documents, Skills, root instructions and the collaboration entry. Seed preserves existing files and does not repair their old links or merge root instructions. Only a missing .agents/README is delivered; review any existing host navigation before updating it. The CLI interprets these settings; their location is not a universal Agent configuration standard.
 
-Run `bv lint` and, when i18n is selected, `bv i18n check <pair>`. Review `bv seed --dry-run` before seeding. Seed rejects any of these three old manifests before writing non-Wiki materials, including when both locations exist. Verification reads the new locations; it does not fall back to old files. A Wiki-only host creates no shared documentation materials.
+Keep document sidecars, Git history, confirmation objects and frozen Notes. Moving configuration alone does not require reconfirming pairs. Review any edited bilingual documents before confirming them. Stage the configuration move with reviewed link updates; `bv i18n check --cached <pair>` reads the new manifest from the index. Ordinary clones recover committed confirmation text through existing history. Git driver registration remains explicit; update adopted path references and verify the driver through the [merge-driver procedure](src/i18n/merge-setup.md).
+
+Run `bv lint` and, when i18n is selected, `bv i18n check <pair>`. Review `bv seed --dry-run` before seeding. Seed and lint reject a remaining root `.belveth/`, including mixed layouts and Wiki-only projects, before initialization writes. Readers use the new locations without old-path fallback. A Wiki-only host receives the collaboration entry and its configuration, plus the shared contract and Pack; it receives no Skills, Notes or shared documentation rules.
 
 ## Specialized operations
 

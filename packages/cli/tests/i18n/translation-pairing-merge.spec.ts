@@ -90,10 +90,10 @@ function installFixtureRuntime(root: string): void {
   cpSync(join(workspaceRoot, 'dist'), join(root, 'dist'), { recursive: true })
   cpSync(join(workspaceRoot, 'src/i18n'), join(root, 'src/i18n'), { recursive: true })
   cpSync(join(workspaceRoot, 'src/markdown'), join(root, 'src/markdown'), { recursive: true })
-  cpSync(join(workspaceRoot, 'assets/.belveth'), join(root, '.belveth'), { recursive: true })
+  cpSync(join(workspaceRoot, 'assets/.agents/config'), join(root, '.agents/config'), { recursive: true })
   cpSync(join(workspaceRoot, 'src/repository'), join(root, 'src/repository'), { recursive: true })
   write(root, 'package.json', '{"type":"module"}\n')
-  write(root, '.belveth/i18n/translation-pairing.manifest.json', JSON.stringify({
+  write(root, '.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({
     include: ['docs/**/*.md'], ignore: [], excluded: [],
   }))
 }
@@ -277,7 +277,7 @@ describe('translation pairing merge composition', { timeout: 90_000 }, () => {
   it('merges custom project paths using the same manifest and preserves ignored history', () => {
     const fixture = createFixture(false)
     const manifest = { include: ['handbook/**'], ignore: ['handbook/frozen/**'], excluded: [] }
-    write(fixture.root, '.belveth/i18n/translation-pairing.manifest.json', JSON.stringify(manifest))
+    write(fixture.root, '.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify(manifest))
     const ancestor = record(fixture.root, 'handbook/guide.md', baseSource, baseZh)
     const current = record(fixture.root, 'handbook/guide.md', currentSource, currentZh)
     const other = record(fixture.root, 'handbook/guide.md', otherSource, otherZh)

@@ -122,5 +122,5 @@ export function disableRule(bundle: string, checker: string): string {
 }
 
 export function selectChecks(host: LifecycleHost, checks: string[]): void {
-  host.write(host.root, '.belveth/config.yml', JSON.stringify({ checks }) + '\n')
+  host.write(host.root, '.agents/config/config.yml', JSON.stringify({ checks }) + '\n')
 }

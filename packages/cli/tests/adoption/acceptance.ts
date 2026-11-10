@@ -115,8 +115,8 @@ try {
       }
 
       const projectConfiguration = new Set([
-        '.belveth/docs/markdown-scope.manifest.json',
-        ...(bilingual ? ['.belveth/i18n/translation-pairing.manifest.json'] : []),
+        '.agents/config/docs/markdown-scope.manifest.json',
+        ...(bilingual ? ['.agents/config/i18n/translation-pairing.manifest.json'] : []),
         ...(selected.has('notes') ? ['.agents/notes/archived/manifest.json'] : []),
       ])
       const stableFiles = new Map<string, Buffer>()
@@ -150,17 +150,17 @@ try {
         for (const command of ['gen-translation-brief', 'resolve-translation-pairing-conflicts']) scripts[command] = installedCommand(command)
       }
       scripts['test:docs'] = 'bv lint' + (bilingual ? ' && bv i18n check-prompt' : '')
-      write(root, '.belveth/config.yml', JSON.stringify({ checks: ['docs', ...(selected.has('notes') ? ['notes'] : []), ...(bilingual ? ['i18n'] : [])] }) + '\n')
+      write(root, '.agents/config/config.yml', JSON.stringify({ checks: ['docs', ...(selected.has('notes') ? ['notes'] : []), ...(bilingual ? ['i18n'] : [])] }) + '\n')
       write(root, 'package.json', JSON.stringify({ ...hostPackage, type: 'module', devDependencies: { '@belveth/cli': `file:${tarball}` }, scripts }, null, 2) + '\n')
-      write(root, '.belveth/docs/markdown-scope.manifest.json', JSON.stringify({
+      write(root, '.agents/config/docs/markdown-scope.manifest.json', JSON.stringify({
         include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'handbook/**/*.md', 'engineering/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'],
         ignore: selected.has('notes') ? ['.agents/notes/archived/**/*.md'] : [],
       }, null, 2) + '\n')
-      if (bilingual) write(root, '.belveth/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['docs/AGENTS.md', ...['guide', 'reference', 'testing', 'postmortem'].filter(module => selected.has(module)).map(module => `docs/${module}/**/*.md`), 'handbook/**/*.md', ...(selected.has('notes') ? ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'] : []), 'engineering/methods.md'], ignore: selected.has('notes') ? ['.agents/notes/archived/**/*.md'] : [], excluded: selected.has('notes') ? ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] : [] }, null, 2) + '\n')
+      if (bilingual) write(root, '.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['docs/AGENTS.md', ...['guide', 'reference', 'testing', 'postmortem'].filter(module => selected.has(module)).map(module => `docs/${module}/**/*.md`), 'handbook/**/*.md', ...(selected.has('notes') ? ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'] : []), 'engineering/methods.md'], ignore: selected.has('notes') ? ['.agents/notes/archived/**/*.md'] : [], excluded: selected.has('notes') ? ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] : [] }, null, 2) + '\n')
 
-      let routing = '\nUse [public documentation rules](docs/AGENTS.md). [Source](report.py) and [business tests](test_report.py) own behavior. Run `pnpm run test:docs` for documentation, `pnpm run docs:lint` for installed link checks; these commands are declared in [package.json](package.json). [Markdown scope](.belveth/docs/markdown-scope.manifest.json) covers adopted reference materials and project documents.\n'
+      let routing = '\nUse [public documentation rules](docs/AGENTS.md). [Source](report.py) and [business tests](test_report.py) own behavior. Run `pnpm run test:docs` for documentation, `pnpm run docs:lint` for installed link checks; these commands are declared in [package.json](package.json). [Markdown scope](.agents/config/docs/markdown-scope.manifest.json) covers adopted reference materials and project documents.\n'
       if (selected.has('guide')) routing += '\nGuide is adopted. Read its [module entry](docs/guide/README.md) before writing or reviewing a guide, then execute the documented Python commands. Project guide navigation belongs in the root README.\n'
-      if (bilingual) routing += '\ni18n is adopted for [the configured content scope](.belveth/i18n/translation-pairing.manifest.json). Follow [bilingual maintenance](docs/i18n/README.md) for that scope. The root README and existing RFC remain monolingual.\n'
+      if (bilingual) routing += '\ni18n is adopted for [the configured content scope](.agents/config/i18n/translation-pairing.manifest.json). Follow [bilingual maintenance](docs/i18n/README.md) for that scope. The root README and existing RFC remain monolingual.\n'
       else routing += '\nProject documents use English. The adopted reference materials retain their supplied language versions; project documents do not require translation or pairing records.\n'
       routing += '\nActual facts: [architecture](engineering/system.md), [contributor setup](engineering/CONTRIBUTING.md), [tests and compatibility](engineering/quality.md). Missing facts or commands must be reported before use; templates are not facts.\n'
       for (const module of ['reference', 'testing', 'postmortem']) if (selected.has(module)) routing += `\n${module} is adopted. Use its [module entry](docs/${module}/README.md); the root README owns project page navigation.\n`

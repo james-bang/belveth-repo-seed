@@ -79,9 +79,9 @@ function repositoryFileExists(file: string): boolean {
   return indexMode ? indexFiles?.has(file) === true : readRepositoryFile(file) !== undefined
 }
 
-const manifestContent = readRepositoryFile('.belveth/i18n/translation-pairing.manifest.json')
+const manifestContent = readRepositoryFile('.agents/config/i18n/translation-pairing.manifest.json')
 if (manifestContent === undefined) {
-  throw new Error('.belveth/i18n/translation-pairing.manifest.json is missing from the selected content plane')
+  throw new Error('.agents/config/i18n/translation-pairing.manifest.json is missing from the selected content plane')
 }
 const manifest = parseTranslationPairingManifest(manifestContent.toString('utf8'))
 const isTranslationPairSource = translationPairSourcePredicate(manifest)

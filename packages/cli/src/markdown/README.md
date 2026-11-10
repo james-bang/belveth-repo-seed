@@ -26,9 +26,9 @@ bv lint
 bv docs budgets
 ```
 
-Link and paragraph checks share [markdown-scope.manifest.json](../../assets/.belveth/docs/markdown-scope.manifest.json). The host lists repository-relative globs in `include` and scan exclusions in `ignore`; both arrays are required and `include` must be nonempty. Ignored documents remain valid inbound-link targets, including anchor validation. Configure the complete adopted materials and host content; historical protection belongs to the owning capability. The host registers its command aliases and aggregate in its project entry. Link checks require local targets and Markdown anchors to exist; external URLs are not fetched. Paragraph checks reject prose split across physical lines while preserving structural Markdown such as tables and code fences.
+Link and paragraph checks share [markdown-scope.manifest.json](../../assets/.agents/config/docs/markdown-scope.manifest.json). The host lists repository-relative globs in `include` and scan exclusions in `ignore`; both arrays are required and `include` must be nonempty. Ignored documents remain valid inbound-link targets, including anchor validation. Configure the complete adopted materials and host content; historical protection belongs to the owning capability. The host registers its command aliases and aggregate in its project entry. Link checks require local targets and Markdown anchors to exist; external URLs are not fetched. Paragraph checks reject prose split across physical lines while preserving structural Markdown such as tables and code fences.
 
-Budget checks use only [doc-budgets.manifest.json](../../assets/.belveth/docs/doc-budgets.manifest.json), not the whole corpus. A missing file, invalid ceiling, or exceeded budget fails the check. All three commands report violations and return a nonzero status on failure. Fix the reported source or its authoritative configuration, then rerun the check.
+Budget checks use only [doc-budgets.manifest.json](../../assets/.agents/config/docs/doc-budgets.manifest.json), not the whole corpus. A missing file, invalid ceiling, or exceeded budget fails the check. All three commands report violations and return a nonzero status on failure. Fix the reported source or its authoritative configuration, then rerun the check.
 
 <a id="internals"></a>
 

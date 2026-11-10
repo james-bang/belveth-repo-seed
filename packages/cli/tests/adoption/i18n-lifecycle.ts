@@ -9,7 +9,7 @@ import { disableRule, selectChecks } from './lifecycle-host.ts'
 const guide = 'docs/guide/report.md'
 const guideZh = 'docs/guide/report.zh.md'
 const guideMeta = 'docs/guide/report.i18n.yaml'
-const scope = '.belveth/i18n/translation-pairing.manifest.json'
+const scope = '.agents/config/i18n/translation-pairing.manifest.json'
 const driverKey = 'merge.dsh-translation-pairing.driver'
 const nameKey = 'merge.dsh-translation-pairing.name'
 const driver = 'sh node_modules/@belveth/cli/src/i18n/merge-translation-pairing-driver.sh %O %A %B %P'
@@ -71,7 +71,7 @@ function scopedLifecycle(original: LifecycleHost): void {
   rejected(host, 'contracted active scope still rejects one-sided edits', ['pnpm', 'run', 'verify-translation-pairing', guide], 1, 'out of sync')
   const checker = 'node_modules/@belveth/cli/dist/cli.js'
   const checkerSource = read(host, checker)
-  const originalConfig = read(host, '.belveth/config.yml')
+  const originalConfig = read(host, '.agents/config/config.yml')
   for (const disabling of ['implementation', 'aggregate']) {
     if (disabling === 'implementation') host.write(host.root, checker, disableRule(checkerSource, 'verify-translation-pairing'))
     else {
@@ -82,7 +82,7 @@ function scopedLifecycle(original: LifecycleHost): void {
     host.markNegativeControl()
     assert.equal(hostState(host), before)
     host.write(host.root, checker, checkerSource)
-    host.write(host.root, '.belveth/config.yml', originalConfig)
+    host.write(host.root, '.agents/config/config.yml', originalConfig)
   }
   rejected(host, 'restored contracted aggregate rejects the same active drift', ['pnpm', 'run', 'test:docs'], 1, 'out of sync')
   host.run(host.root, 'contracted scope brief recovers its confirmed baseline', ['pnpm', 'run', 'gen-translation-brief', guide], 0, 'For report CLI users:')
@@ -151,7 +151,7 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   const retainedPaths = ['LICENSE', 'NOTICE', 'report.py', 'test_report.py', '.host-hooks/pre-commit', 'host-policy.host', 'engineering/system.md', 'engineering/decisions.md', ...(host.name.startsWith('existing-') ? ['docs/rfc/integer-input.md'] : [])]
   const retained = new Map(retainedPaths.map(path => [path, read(host, path)]))
   const packageBefore = read(host, 'package.json')
-  const configBefore = read(host, '.belveth/config.yml')
+  const configBefore = read(host, '.agents/config/config.yml')
   const routingBefore = read(host, 'AGENTS.md')
   const roots = ['docs/i18n/']
   const removed = [...host.stableFiles.keys()].filter(path => roots.some(root => path.startsWith(root)))
@@ -227,7 +227,7 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   preflight(host, ['foundation', 'guide', 'i18n'], baseline)
   host.run(host.root, 'restore exact reviewed i18n materials from adopted checkpoint', ['git', 'restore', '--source', baseline, '--staged', '--worktree', '--', ...removed])
   host.write(host.root, 'package.json', packageBefore)
-  host.write(host.root, '.belveth/config.yml', configBefore)
+  host.write(host.root, '.agents/config/config.yml', configBefore)
   host.write(host.root, 'AGENTS.md', routingBefore)
   for (const path of removed) if (host.stableFiles.has(path)) assert.ok(readFileSync(join(host.root, path)).equals(host.stableFiles.get(path)!))
   rejected(host, 'readoption detects retained one-sided changes before confirmation', ['pnpm', 'run', 'verify-translation-pairing', guide], 1, 'out of sync')

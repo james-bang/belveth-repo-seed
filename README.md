@@ -36,7 +36,7 @@ pnpm run build:cli
 pnpm run test:docs
 ```
 
-[AGENTS.md](AGENTS.md) owns repository rules. Only esbuild's native-transformer build script is enabled during dependency installation.
+[AGENTS.md](AGENTS.md) owns repository rules. The [collaboration entry](.agents/README.md) routes tasks to methods, decisions and settings. Only esbuild's native-transformer build script is enabled during dependency installation.
 
 <a id="maintain-documents"></a>
 
@@ -69,7 +69,7 @@ Commit language files with their sidecar so ordinary clones can recover confirme
 | `pnpm run test:acceptance:wiki-package` | Installed Wiki contracts, schemas, paths and file protection |
 | `pnpm run test:all` | All required local checks |
 
-[Configuration](.belveth/config.yml) selects `docs`, `notes` and `i18n` here. [Markdown scope](.belveth/docs/markdown-scope.manifest.json) and [pairing scope](.belveth/i18n/translation-pairing.manifest.json) are owned by `.belveth/docs/` and `.belveth/i18n/`; see [existing-host migration](packages/cli/README.md#configuration-layout). CI supplies a trusted pre-change `DSH_ARCHIVE_BASE_REF`; `bv lint --base <commit>` overrides it. [Exit preflight](scripts/maintenance/README.md#exit) protects retained content and history when checks are withdrawn. Business validation belongs to the host.
+[Configuration](.agents/config/config.yml) selects `docs`, `notes` and `i18n` here. [Markdown scope](.agents/config/docs/markdown-scope.manifest.json) and [pairing scope](.agents/config/i18n/translation-pairing.manifest.json) are owned by `.agents/config/docs/` and `.agents/config/i18n/`; see [existing-host migration](packages/cli/README.md#configuration-layout). CI supplies a trusted pre-change `DSH_ARCHIVE_BASE_REF`; `bv lint --base <commit>` overrides it. [Exit preflight](scripts/maintenance/README.md#exit) protects retained content and history when checks are withdrawn. Business validation belongs to the host.
 
 <a id="source-and-limits"></a>
 

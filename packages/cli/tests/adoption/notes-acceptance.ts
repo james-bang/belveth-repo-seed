@@ -61,7 +61,7 @@ let complete = false
 let baselineRevision = ''
 try {
   mkdirSync(root)
-  for (const name of ['.belveth/docs/markdown-scope.manifest.json', '.belveth/docs/doc-budgets.manifest.json', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', ...(bilingual ? ['.belveth/i18n/translation-pairing.manifest.json', 'docs/i18n', '.agents/skills/dsh-translate-docs'] : [])]) {
+  for (const name of ['.agents/config/docs/markdown-scope.manifest.json', '.agents/config/docs/doc-budgets.manifest.json', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', ...(bilingual ? ['.agents/config/i18n/translation-pairing.manifest.json', 'docs/i18n', '.agents/skills/dsh-translate-docs'] : [])]) {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(materials, name), join(root, name), { recursive: true })
   }
@@ -73,12 +73,12 @@ try {
   write('README.md', '# Notes fixture\n\nUse [project rules](AGENTS.md). This is isolated lifecycle evidence.\n')
   write('.gitignore', 'node_modules/\n.artifacts/\n')
   write(archiveManifest, '{"version":1,"files":{}}\n')
-  write('.belveth/docs/markdown-scope.manifest.json', JSON.stringify({ include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'] }) + '\n')
-  if (bilingual) write('.belveth/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'], excluded: ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] }) + '\n')
+  write('.agents/config/docs/markdown-scope.manifest.json', JSON.stringify({ include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'] }) + '\n')
+  if (bilingual) write('.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'], excluded: ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] }) + '\n')
   const checks = ['verify-md-links', 'verify-md-wrap', 'verify-doc-budgets', 'verify-skill-invocation-metadata', ...(bilingual ? ['verify-translation-pairing', 'verify-translation-prompt'] : []), 'verify-agent-note-classification', 'verify-agent-note-format', 'verify-archived-agent-notes']
   toolPackage.scripts = Object.fromEntries([...checks, ...(bilingual ? ['gen-translation-brief'] : [])].map(name => [name, installedCommand(name)]))
   toolPackage.scripts['test:docs'] = 'bv lint' + (bilingual ? ' && bv i18n check-prompt' : '')
-  write('.belveth/config.yml', JSON.stringify({ checks: ['docs', 'notes', ...(bilingual ? ['i18n'] : [])] }) + '\n')
+  write('.agents/config/config.yml', JSON.stringify({ checks: ['docs', 'notes', ...(bilingual ? ['i18n'] : [])] }) + '\n')
   write('package.json', JSON.stringify(toolPackage, null, 2) + '\n')
   run('install packed legacy', 'pnpm', ['install', '--offline'])
   run('initialize own Git database', 'git', ['init', '--quiet', '--initial-branch=main'])

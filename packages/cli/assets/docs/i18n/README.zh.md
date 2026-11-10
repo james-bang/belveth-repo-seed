@@ -45,7 +45,7 @@
 
 ## 范围与排除
 
-**范围**：[translation-pairing.manifest.json](../../.belveth/i18n/translation-pairing.manifest.json) 以仓库相对 glob 声明 `include` 与 `ignore`，以带理由的精确路径或目录例外声明 `excluded`。`include` 匹配英文基准路径，译文与 sidecar 共用该范围。例如 `docs/guide/**/*.md` 仅要求该目录树配对，根 README 可以保持单语。需要不区分文件名大小写地纳入全部 README 时，使用 `**/[Rr][Ee][Aa][Dd][Mm][Ee].md`。检查、确认、简报、链接 locale 判定与合并使用同一活动范围。
+**范围**：[translation-pairing.manifest.json](../../.agents/config/i18n/translation-pairing.manifest.json) 以仓库相对 glob 声明 `include` 与 `ignore`，以带理由的精确路径或目录例外声明 `excluded`。`include` 匹配英文基准路径，译文与 sidecar 共用该范围。例如 `docs/guide/**/*.md` 仅要求该目录树配对，根 README 可以保持单语。需要不区分文件名大小写地纳入全部 README 时，使用 `**/[Rr][Ee][Aa][Dd][Mm][Ee].md`。检查、确认、简报、链接 locale 判定与合并使用同一活动范围。
 
 目标项目生成配对文档时，应修改其所属源文件后重新生成，并分别检查生成内容的新鲜度和双语一致性。生成的一侧发生变化后，配对会保持失去同步状态，直至对侧经评审并重新记录。如果生成器负责两侧，就必须输出符合各自语言的文档链接和必需的相对语言切换行。经评审的译文中，自指的生成或维护说明必须符合该译文文件的实际维护方式；技术内容仍须忠实于源文。配对工具不提供业务文档生成器，也不执行代码示例。
 

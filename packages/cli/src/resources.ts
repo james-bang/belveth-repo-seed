@@ -8,7 +8,7 @@ import { gitBlobHash } from './i18n/translation-pairing-git.ts';
 export function readMaterials(): Map<string, Buffer> {
   const files = new Map<string, Buffer>();
   const assets = packagePath('assets');
-  for (const directory of ['docs', '.agents', '.belveth']) {
+  for (const directory of ['docs', '.agents']) {
     for (const [path, bytes] of readPack(join(assets, directory))) files.set(join(directory, path), bytes);
   }
   for (const [path, bytes] of files) {

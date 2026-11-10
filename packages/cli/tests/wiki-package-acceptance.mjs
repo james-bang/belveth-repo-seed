@@ -73,8 +73,8 @@ function checkResourceLinks(root, resources) {
       const local = relative(root, target);
       assert.ok(local !== '..' && !local.startsWith('../'), `${location}: target escapes the project`);
       assert.ok(existsSync(target), `${location}: missing target`);
-      if (file !== join(root, '.belveth/SCHEMA.md')) {
-        assert.notEqual(target, join(root, '.belveth/SCHEMA.md'), `${location}: locate the public contract from the project root, not a fixed relative path`);
+      if (file !== join(root, '.agents/config/SCHEMA.md')) {
+        assert.notEqual(target, join(root, '.agents/config/SCHEMA.md'), `${location}: locate the public contract from the project root, not a fixed relative path`);
       }
       const hash = url.indexOf('#');
       if (hash !== -1 && target.endsWith('.md')) {
@@ -133,21 +133,32 @@ try {
   for (const contentDir of ['wiki', 'knowledge', 'docs/knowledge']) {
     const root = contentDir === 'wiki' ? host : join(temp, contentDir.replaceAll('/', '-'));
     mkdirSync(root, { recursive: true });
-    put(root, '.belveth/config.yml', `content:\n  dir: ${contentDir}\npack: codebase-wiki\n`);
+    put(root, '.agents/config/config.yml', `content:\n  dir: ${contentDir}\npack: codebase-wiki\n`);
     const initial = snapshot(root);
     const preview = run(root, 'seed', '--pack', 'codebase-wiki', '--dry-run');
     assert.equal(preview.code, 0); assert.deepEqual(snapshot(root), initial);
     const seeded = run(root, 'seed', '--pack', 'codebase-wiki'); assert.equal(seeded.code, 0);
-    const resources = ['.belveth/SCHEMA.md', ...packFiles.map(file => join(contentDir, file))];
-    const expected = ['.belveth/config.yml', ...resources].sort();
+    const resources = ['.agents/config/SCHEMA.md', ...packFiles.map(file => join(contentDir, file))];
+    const entryFiles = ['.agents/README.md', '.agents/README.zh.md', '.agents/README.i18n.yaml'];
+    const expected = ['.agents/config/config.yml', ...entryFiles, ...resources].sort();
     assert.deepEqual(files(root), expected);
     assert.deepEqual(seeded.result.entries.map(e => e.path).sort(), expected);
-    assert.ok(seeded.result.entries.every(e => e.kind === 'file' && e.action === (e.path === '.belveth/config.yml' ? 'preserve' : 'created')));
-    assert.equal(existsSync(join(root, '.agents')), false);
+    assert.ok(seeded.result.entries.every(e => e.kind === 'file' && e.action === (e.path === '.agents/config/config.yml' ? 'preserve' : 'created')));
+    assert.equal(existsSync(join(root, '.belveth')), false);
+    assert.equal(existsSync(join(root, '.agents/skills')), false);
+    assert.equal(existsSync(join(root, '.agents/notes')), false);
+    for (const file of entryFiles.filter(file => file.endsWith('.md'))) assert.deepEqual(readFileSync(join(root, file)), readFileSync(join(installed, 'assets', file)));
+    const entryRecord = readFileSync(join(root, '.agents/README.i18n.yaml'), 'utf8');
+    assert.ok(entryRecord.includes('#   bv i18n confirm .agents/README.md'));
+    for (const name of ['README.md', 'README.zh.md']) {
+      const body = readFileSync(join(root, '.agents', name));
+      const hash = createHash('sha1').update(`blob ${body.length}\0`).update(body).digest('hex');
+      assert.ok(entryRecord.includes(`${name}: ${hash}`));
+    }
     assert.equal(existsSync(join(root, 'AGENTS.md')), false);
-    assert.deepEqual(readFileSync(join(root, '.belveth/SCHEMA.md')), readFileSync(join(installed, 'assets/common/SCHEMA.md')));
+    assert.deepEqual(readFileSync(join(root, '.agents/config/SCHEMA.md')), readFileSync(join(installed, 'assets/common/SCHEMA.md')));
     for (const file of packFiles) assert.deepEqual(readFileSync(join(root, contentDir, file)), readFileSync(join(pack, file)), file);
-    const links = checkResourceLinks(root, resources);
+    const links = checkResourceLinks(root, [...resources, ...entryFiles]);
     const clean = run(root, 'lint'); assert.equal(clean.code, 0); assert.equal(clean.result.fileCount, 2);
     report.checks.push(`${contentDir}: exact common and Pack paths/bytes, no Skills or root instructions, dry-run unchanged, ${links} local resource links/anchors resolve, hidden rules excluded from lint`);
     const hostRules = '# Host instructions\n\nKeep project-specific rules.\n';
@@ -158,14 +169,14 @@ try {
       destinations.push(node.url);
       assert.ok(existsSync(resolve(root, node.url)), `Merged entrance target missing: ${node.url}`);
     });
-    assert.deepEqual(destinations, [`${contentDir}/OVERVIEW.md`, `${contentDir}/.belveth/SCHEMA.md`]);
+    assert.deepEqual(destinations, ['.agents/README.md', `${contentDir}/OVERVIEW.md`, `${contentDir}/.belveth/SCHEMA.md`]);
     assert.equal(run(root, 'seed').code, 0);
     assert.equal(readFileSync(join(root, 'AGENTS.md'), 'utf8'), merged);
     report.checks.push(`${contentDir}: README routes to installed entrance; manually rebased lookup and maintenance links resolve; reseed preserves merged host instructions`);
   }
   for (const [file, body] of [
     ['wiki/OVERVIEW.md', '# User edited\n'],
-    ['.belveth/SCHEMA.md', '# User public contract\n'],
+    ['.agents/config/SCHEMA.md', '# User public contract\n'],
     ['wiki/.belveth/SCHEMA.md', '# User Pack contract\n'],
     ['wiki/.belveth/entrance-snippet.md', '# User entrance instructions\n'],
     ['wiki/.belveth/generate.md', '# User generation method\n'],
@@ -189,12 +200,12 @@ try {
   const bad = run(host, 'lint'); assert.equal(bad.code, 1);
   assert.equal(bad.result.fileCount, 2);
   assert.ok(bad.result.diagnostics.some(d => d.code === 'frontmatter-required' && d.file === 'OVERVIEW.md'));
-  writeFileSync(join(host, '.belveth/config.yml'), 'content: [\n');
+  writeFileSync(join(host, '.agents/config/config.yml'), 'content: [\n');
   const failed = run(host, 'lint'); assert.equal(failed.code, 2); assert.equal(failed.result.status, 'failed'); assert.ok(failed.result.failures.length);
   report.checks.push('lint positive, negative and configuration failure exit 0/1/2');
   const invalid = join(temp, 'invalid'); mkdirSync(invalid);
   for (const contentDir of ['.', './', 'wiki/..', 'docs/knowledge/../..', invalid]) {
-    put(invalid, '.belveth/config.yml', `content:\n  dir: ${JSON.stringify(contentDir)}\npack: codebase-wiki\n`);
+    put(invalid, '.agents/config/config.yml', `content:\n  dir: ${JSON.stringify(contentDir)}\npack: codebase-wiki\n`);
     const before = snapshot(invalid);
     for (const args of [['seed', '--dry-run'], ['seed'], ['lint']]) {
       const rejected = run(invalid, ...args);

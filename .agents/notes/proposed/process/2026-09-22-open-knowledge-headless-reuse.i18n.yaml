@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md
-2026-09-22-open-knowledge-headless-reuse.md: f88202b71dc14c6f16a83d12bf7fbc50471ffa10
-2026-09-22-open-knowledge-headless-reuse.zh.md: 0d7fbcae21d99589632320c6087dfb27f2155c73
+2026-09-22-open-knowledge-headless-reuse.md: 47a7f196e48a8c517b5add728a6c3eb5a2697670
+2026-09-22-open-knowledge-headless-reuse.zh.md: b7ffd36554d95eb2aae90208ffba751995018fe1

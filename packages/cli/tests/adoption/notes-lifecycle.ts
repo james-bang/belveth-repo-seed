@@ -18,7 +18,7 @@ import { globSync, readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { markdownFiles } from '${new URL('../../src/markdown/markdown-scope.ts', import.meta.url).href}';
 import { isTranslationScopeFile, isTranslationPairingManifestExcluded, pairAnchorOfArgument, parseTranslationPairingManifest } from '${new URL('../../src/i18n/translation-pairing.ts', import.meta.url).href}';
-const manifest = parseTranslationPairingManifest(readFileSync('.belveth/i18n/translation-pairing.manifest.json', 'utf8'));
+const manifest = parseTranslationPairingManifest(readFileSync('.agents/config/i18n/translation-pairing.manifest.json', 'utf8'));
 const markdown = new Set(markdownFiles(process.cwd()).map(file => relative(process.cwd(), file.abs)));
 const records = ['proposed', 'implemented', 'rejected'].flatMap(lifecycle => globSync('.agents/notes/' + lifecycle + '/**/*').filter(path => /\\.(?:md|i18n\\.yaml)$/.test(path) && !/\\/(?:AGENTS|CLAUDE)\\.md$/.test(path)));
 for (const path of records) {
@@ -59,7 +59,7 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string): v
   const command = ['pnpm', 'run', 'test:docs']
   rejectWithoutWrites(host, `${checker}: aggregate rejects isolated violation`, command, diagnostic)
   const packageBytes = read(host, 'package.json')
-  const configBytes = read(host, '.belveth/config.yml')
+  const configBytes = read(host, '.agents/config/config.yml')
   const checks = JSON.parse(configBytes).checks as string[]
   const sourcePath = 'node_modules/@belveth/cli/dist/cli.js'
   const source = read(host, sourcePath)
@@ -83,7 +83,7 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string): v
     rejectWithoutWrites(host, `${checker}: direct checker identifies omitted protection`, ['pnpm', 'run', checker], diagnostic)
   } finally {
     host.write(host.root, sourcePath, source)
-    host.write(host.root, '.belveth/config.yml', configBytes)
+    host.write(host.root, '.agents/config/config.yml', configBytes)
     host.write(host.root, 'package.json', packageBytes)
   }
 }
@@ -118,7 +118,7 @@ export function verifyMonolingualNotes(host: LifecycleHost): void {
 /** The reviewed conversion removes only active Note translations; ordinary documents keep their exit contract. */
 function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
   const host = forkHost(adopted, active ? 'notes-i18n-exit' : 'history-i18n-exit')
-  const scope = '.belveth/i18n/translation-pairing.manifest.json'
+  const scope = '.agents/config/i18n/translation-pairing.manifest.json'
   const stems = ['proposed', 'implemented', 'rejected'].flatMap(lifecycle => globSync(`.agents/notes/${lifecycle}/**/*.md`, { cwd: host.root }))
     .filter(path => !path.endsWith('.zh.md') && !path.endsWith('/AGENTS.md')).map(path => path.slice(0, -3))
   assert.equal(stems.length > 0, active)
@@ -144,7 +144,7 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
   host.run(host.root, 'register owned Notes pairing driver', ['git', 'config', '--local', driverKey, 'sh node_modules/@belveth/cli/src/i18n/merge-translation-pairing-driver.sh %O %A %B %P'])
   const baseline = checkpoint(host, 'reviewed confirmed Notes committed before i18n exit')
   const packageBefore = read(host, 'package.json')
-  const configBefore = read(host, '.belveth/config.yml')
+  const configBefore = read(host, '.agents/config/config.yml')
   const routingBefore = read(host, 'AGENTS.md')
   const originalNotes = new Map(stems.flatMap(stem => suffixes.map(suffix => [stem + suffix, read(host, stem + suffix)] as const)))
   if (active) {
@@ -170,7 +170,7 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
     checkpoint(host, 'Notes-only bilingual scope exit with other consumers retained')
     recordLifecycle(host, 'Notes-only scope exit retains other bilingual consumers', ['foundation', 'notes', 'i18n'], baseline)
   }
-  const removed = [...host.stableFiles.keys(), scope].filter(path => path.startsWith('docs/i18n/') || path === '.belveth/i18n/translation-pairing.manifest.json')
+  const removed = [...host.stableFiles.keys(), scope].filter(path => path.startsWith('docs/i18n/') || path === '.agents/config/i18n/translation-pairing.manifest.json')
   const commands = ['verify-translation-pairing', 'verify-translation-prompt', 'gen-translation-brief', 'resolve-translation-pairing-conflicts']
   const pkg = JSON.parse(packageBefore)
   for (const command of commands) delete pkg.scripts[command]
@@ -212,7 +212,7 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
   if (!active) return
   host.run(host.root, 'restore adopted i18n files for explicit readoption', ['git', 'restore', '--source', baseline, '--staged', '--worktree', '--', ...removed])
   host.write(host.root, 'package.json', packageBefore)
-  host.write(host.root, '.belveth/config.yml', configBefore)
+  host.write(host.root, '.agents/config/config.yml', configBefore)
   host.write(host.root, 'AGENTS.md', routingBefore)
   rejectWithoutWrites(host, 'readoption requires missing Notes translations', ['pnpm', 'run', 'verify-translation-pairing', partial + '.md'], 'in-scope documentation must merge bilingual')
   for (const stem of stems) {
@@ -264,7 +264,7 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
   const maintained = checkpoint(host, 'stop new Notes and maintain surviving guarantees')
   const retainedRecordBytes = new Map([partial, rejected, archived].flatMap(stem => suffixes.map(suffix => [stem + suffix, read(host, stem + suffix)] as const)))
 
-  for (const path of ['.belveth/i18n/translation-pairing.manifest.json', '.belveth/docs/markdown-scope.manifest.json']) {
+  for (const path of ['.agents/config/i18n/translation-pairing.manifest.json', '.agents/config/docs/markdown-scope.manifest.json']) {
     const original = read(host, path)
     for (const hide of ['ignore', 'include']) {
       const config = JSON.parse(original)
@@ -434,7 +434,7 @@ export function verifyEmptyNotesExit(adopted: LifecycleHost): void {
     const config = JSON.parse(readFileSync(join(host.seed, 'tests/adoption/fixtures/materials.json'), 'utf8'))
     const removedModules = keepI18n ? ['notes'] : ['notes', 'i18n']
     const removedDeclarations: string[] = removedModules.flatMap(name => config.modules[name].files)
-    const removal = [...host.stableFiles.keys(), manifestPath, '.belveth/i18n/translation-pairing.manifest.json'].filter(path => removedDeclarations.some(prefix => path === prefix || path.startsWith(prefix + '/')))
+    const removal = [...host.stableFiles.keys(), manifestPath, '.agents/config/i18n/translation-pairing.manifest.json'].filter(path => removedDeclarations.some(prefix => path === prefix || path.startsWith(prefix + '/')))
     for (const path of new Set(removal)) rmSync(join(host.root, path))
     for (const path of removal) assert.ok(!existsSync(join(host.root, path)), `empty Notes exit retained withdrawn material ${path}`)
     const packageData = JSON.parse(read(host, 'package.json'))
@@ -446,12 +446,12 @@ export function verifyEmptyNotesExit(adopted: LifecycleHost): void {
     host.write(host.root, 'package.json', JSON.stringify(packageData, null, 2) + '\n')
     host.write(host.root, 'AGENTS.md', read(host, 'AGENTS.md').split('\n').filter(line => !line.startsWith('Notes is adopted') && (keepI18n || !line.startsWith('i18n is adopted'))).join('\n')
       + '\nNew decisions belong to [engineering decisions](engineering/decisions.md). The engineering maintainer owns retained project documents and verifies source, commands and links with the remaining documentation and business checks.\n')
-    const markdownPath = '.belveth/docs/markdown-scope.manifest.json'
+    const markdownPath = '.agents/config/docs/markdown-scope.manifest.json'
     const markdown = JSON.parse(read(host, markdownPath))
     markdown.ignore = markdown.ignore.filter((pattern: string) => !pattern.startsWith('.agents/notes/'))
     host.write(host.root, markdownPath, JSON.stringify(markdown, null, 2) + '\n')
     if (keepI18n) {
-      host.write(host.root, '.belveth/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['engineering/reference.md'], ignore: [], excluded: [] }, null, 2) + '\n')
+      host.write(host.root, '.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['engineering/reference.md'], ignore: [], excluded: [] }, null, 2) + '\n')
       host.write(host.root, 'engineering/reference.md', '# Report maintenance\n\nEnglish | [中文](reference.zh.md)\n\nRun python3 -m unittest -v from the root to verify integer validation and count/total output.\n')
       host.write(host.root, 'engineering/reference.zh.md', '# 报告维护\n\n[English](reference.md) | 中文\n\n从根目录运行 python3 -m unittest -v，验证整数校验与 count/total 输出。\n')
       confirm(host, 'engineering/reference')

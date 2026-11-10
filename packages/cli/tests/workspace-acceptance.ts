@@ -48,9 +48,11 @@ const mutate = (path: string, body: () => void): void => {
 let complete = false
 let baselineRevision = ''
 try {
+  assert.ok(!existsSync(join(seed, '.belveth')), 'root tool configuration must live in .agents/config')
+  for (const path of ['.agents/README.md', '.agents/README.zh.md', '.agents/config/config.yml']) assert.ok(existsSync(join(seed, path)), path)
   assert.ok(!existsSync(join(seed, 'migration')), 'source checkout must retire the root migration directory')
   mkdirSync(root)
-  for (const name of ['.belveth', 'docs', '.agents', '.github', 'packages', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
+  for (const name of ['docs', '.agents', '.github', 'packages', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
   for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.gitignore']) cpSync(join(seed, name), join(root, name))
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('build independent CLI', 'build:cli')
@@ -198,8 +200,8 @@ try {
     write('docs/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')
     pnpm('structural mismatch rejected', 'verify-translation-pairing', ['docs/acceptance/workflow.md'], 1, 'workflow')
   })
-  mutate('.belveth/docs/doc-budgets.manifest.json', () => {
-    write('.belveth/docs/doc-budgets.manifest.json', JSON.stringify({ 'AGENTS.md': 1 }))
+  mutate('.agents/config/docs/doc-budgets.manifest.json', () => {
+    write('.agents/config/docs/doc-budgets.manifest.json', JSON.stringify({ 'AGENTS.md': 1 }))
     pnpm('budget overflow rejected by aggregate', 'test:docs', [], 1, 'exceeds')
   })
   mutate('.agents/skills/dsh-translate-docs/agents/openai.yaml', () => {

@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   bv i18n confirm .agents/notes/implemented/architecture/2026-11-10-agent-collaboration-config.md
+2026-11-10-agent-collaboration-config.md: e15c11c3b1b35ff18340b279ce897e96f492aeb2
+2026-11-10-agent-collaboration-config.zh.md: f7064793958f7afdf4d0eb4d3245b1f91c56f51f

@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm docs/architecture.md
-architecture.md: 7162e512cba6614cec6e7af68051e7ca6e71f041
-architecture.zh.md: 4a6511bce0dd6cd9e4846f02908431328d7db58d
+architecture.md: 22e481a6728917f8addafbe04f66a05ea8d015f3
+architecture.zh.md: e45024ab00a776a71a8264c391c60621c61aedbf

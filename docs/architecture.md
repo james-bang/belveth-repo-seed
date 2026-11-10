@@ -47,6 +47,8 @@ Root docs describes this project; package assets defines what other projects can
 
 The [unified CLI decision](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.md) owns the implementation boundary. The [MVP proposal](../.agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.md) retains substantive Wiki content and the maintenance index as separate acceptance work.
 
+The [collaboration entry](../.agents/README.md) routes tasks to methods, decisions and settings. Root AGENTS.md owns global instructions; .agents/config/config.yml selects checks, with separate documentation and bilingual manifests under the same config directory. The CLI reads these project-relative settings. Wiki-local contracts remain with their content; project explanations and engineering evidence remain in docs.
+
 ## Dev Note
 
 None.

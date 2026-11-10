@@ -26,9 +26,9 @@ bv lint
 bv docs budgets
 ```
 
-链接和段落检查共用 [markdown-scope.manifest.json](../../assets/.belveth/docs/markdown-scope.manifest.json)。宿主在 `include` 中声明仓库相对 glob，在 `ignore` 中声明扫描排除；两个数组均必填，`include` 必须非空。被排除的文档仍是有效的入站链接目标，锚点也继续检查。配置应覆盖全部采用材料和宿主正文；历史保护由所属能力负责。宿主在项目入口登记命令别名和聚合检查。链接检查要求本地目标和 Markdown 锚点存在，不请求外部网址。段落检查拒绝跨物理行的正文段落，保留表格、代码围栏等 Markdown 结构。
+链接和段落检查共用 [markdown-scope.manifest.json](../../assets/.agents/config/docs/markdown-scope.manifest.json)。宿主在 `include` 中声明仓库相对 glob，在 `ignore` 中声明扫描排除；两个数组均必填，`include` 必须非空。被排除的文档仍是有效的入站链接目标，锚点也继续检查。配置应覆盖全部采用材料和宿主正文；历史保护由所属能力负责。宿主在项目入口登记命令别名和聚合检查。链接检查要求本地目标和 Markdown 锚点存在，不请求外部网址。段落检查拒绝跨物理行的正文段落，保留表格、代码围栏等 Markdown 结构。
 
-预算检查只读取 [doc-budgets.manifest.json](../../assets/.belveth/docs/doc-budgets.manifest.json)，不覆盖全部文档。文件缺失、预算值无效或超出预算都会失败。三个命令均报告违规，失败时返回非零状态。修正报告指出的源文件或权威配置后，重新检查。
+预算检查只读取 [doc-budgets.manifest.json](../../assets/.agents/config/docs/doc-budgets.manifest.json)，不覆盖全部文档。文件缺失、预算值无效或超出预算都会失败。三个命令均报告违规，失败时返回非零状态。修正报告指出的源文件或权威配置后，重新检查。
 
 <a id="internals"></a>
 

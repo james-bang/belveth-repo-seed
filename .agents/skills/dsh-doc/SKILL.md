@@ -88,7 +88,7 @@ After the structural pass, hunt the slop checklist with the cheapest probes firs
 
 ## Wordcount budgets
 
-Run `bv docs budgets` to compare standing documents against ceilings in [.belveth/docs/doc-budgets.manifest.json](../../../.belveth/docs/doc-budgets.manifest.json); a red gate follows the ordered relocate-condense-raise policy in [docs/AGENTS.md](../../../packages/cli/assets/docs/AGENTS.md#wordcount-budgets). Ceilings are guardrails, not reduction targets: at or below target, retain at least 5% headroom; raise a ceiling only when the words need the space, and justify the manifest diff in the PR.
+Run `bv docs budgets` to compare standing documents against ceilings in [.agents/config/docs/doc-budgets.manifest.json](../../../.agents/config/docs/doc-budgets.manifest.json); a red gate follows the ordered relocate-condense-raise policy in [docs/AGENTS.md](../../../packages/cli/assets/docs/AGENTS.md#wordcount-budgets). Ceilings are guardrails, not reduction targets: at or below target, retain at least 5% headroom; raise a ceiling only when the words need the space, and justify the manifest diff in the PR.
 
 ## Website publication
 
