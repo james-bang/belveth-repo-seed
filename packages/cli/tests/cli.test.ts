@@ -347,7 +347,7 @@ test('seed plans independent public and Pack resources, preserves config and res
   const plan = run(root, 'seed', '--dry-run'); assert.equal(plan.code, 0);
   const resources = [...readPack(resolve('assets/packs/codebase-wiki')).keys()].map(path => join('wiki', path));
   assert.ok(plan.result.entries.every((e: any) => e.kind === 'file'));
-  assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/config/config.yml', '.agents/config/SCHEMA.md', '.agents/README.md', '.agents/README.zh.md', '.agents/README.i18n.yaml', ...resources].sort());
+  assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/config/config.yml', '.agents/config/SCHEMA.md', ...resources].sort());
   assert.equal(run(root, 'seed').code, 0); assert.deepEqual(readFileSync(join(root, '.agents/config/config.yml')), original);
   rmSync(join(root, '.agents/config/SCHEMA.md')); assert.equal(run(root, 'seed').code, 0);
   assert.deepEqual(readFileSync(join(root, '.agents/config/SCHEMA.md')), readFileSync(resolve('assets/common/SCHEMA.md')));

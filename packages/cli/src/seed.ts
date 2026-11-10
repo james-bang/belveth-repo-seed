@@ -14,15 +14,13 @@ export function seed(root: string, options: { pack?: string; dryRun?: boolean })
     const { config } = loadConfig(root, options.pack);
     const resources = new Map<string, string | Buffer>();
     resources.set('.agents/config/config.yml', stringify({ checks: config.checks, ...(config.content ? { content: config.content } : {}), ...(config.pack ? { pack: config.pack } : {}) }));
-    const materials = readMaterials();
-    for (const path of ['.agents/README.md', '.agents/README.zh.md', '.agents/README.i18n.yaml']) resources.set(path, materials.get(path)!);
     if (config.checks.includes('wiki')) {
       resources.set('.agents/config/SCHEMA.md', readFileSync(new URL('../assets/common/SCHEMA.md', import.meta.url)));
       const packRoot = fileURLToPath(new URL(`../assets/packs/${config.pack}/`, import.meta.url));
       for (const [path, body] of readPack(packRoot)) resources.set(join(config.content!.dir, path), body);
     }
     if (config.checks.some(check => check !== 'wiki')) {
-      for (const [path, body] of materials) {
+      for (const [path, body] of readMaterials()) {
         if (path.startsWith('.agents/notes/') && !config.checks.includes('notes')) continue;
         if ((path.startsWith('docs/i18n/') || path.endsWith('translation-pairing.manifest.json')) && !config.checks.includes('i18n')) continue;
         if (/^docs\/(reference|guide|testing|postmortem)\//.test(path)) continue;

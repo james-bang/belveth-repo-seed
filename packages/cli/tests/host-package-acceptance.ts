@@ -116,13 +116,13 @@ try {
   assert.ok(aggregate.ran.includes('note-archive'))
   assert.ok(aggregate.ran.includes('translation-pairing'))
   assert.ok(aggregate.fileCount > 10)
-  const collaborationEntry = readFileSync(join(full, '.agents/README.md'))
+  const fullInstructions = readFileSync(join(full, 'AGENTS.md'))
   try {
-    writeFileSync(join(full, '.agents/README.md'), collaborationEntry.toString() + '\n[Broken collaboration route](missing-collaboration-target.md)\n')
-    const brokenEntry = JSON.parse(fullRun('collaboration entry is covered by installed document checks', ['lint', '--json'], 1))
-    assert.ok(brokenEntry.diagnostics.some((diagnostic: { file: string; message: string }) => diagnostic.file === '.agents/README.md' && diagnostic.message.includes('missing-collaboration-target.md')))
+    writeFileSync(join(full, 'AGENTS.md'), fullInstructions.toString() + '\n[Broken instruction route](missing-instruction-target.md)\n')
+    const brokenEntry = JSON.parse(fullRun('root instructions are covered by installed document checks', ['lint', '--json'], 1))
+    assert.ok(brokenEntry.diagnostics.some((diagnostic: { file: string; message: string }) => diagnostic.file === 'AGENTS.md' && diagnostic.message.includes('missing-instruction-target.md')))
   } finally {
-    writeFileSync(join(full, '.agents/README.md'), collaborationEntry)
+    writeFileSync(join(full, 'AGENTS.md'), fullInstructions)
   }
   fullRun('host translation prompt uses installed fixtures', ['i18n', 'check-prompt'])
   const promptSnapshot = fullRun('installed prompt snapshot uses packaged runtime examples', ['i18n', 'check-prompt', '--snapshot'])

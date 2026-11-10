@@ -49,7 +49,8 @@ let complete = false
 let baselineRevision = ''
 try {
   assert.ok(!existsSync(join(seed, '.belveth')), 'root tool configuration must live in .agents/config')
-  for (const path of ['.agents/README.md', '.agents/README.zh.md', '.agents/config/config.yml']) assert.ok(existsSync(join(seed, path)), path)
+  assert.ok(existsSync(join(seed, '.agents/config/config.yml')))
+  for (const name of ['README.md', 'README.zh.md', 'README.i18n.yaml']) assert.ok(!existsSync(join(seed, '.agents', name)), name)
   assert.ok(!existsSync(join(seed, 'migration')), 'source checkout must retire the root migration directory')
   mkdirSync(root)
   for (const name of ['docs', '.agents', '.github', 'packages', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })

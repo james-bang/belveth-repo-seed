@@ -13,11 +13,11 @@ bv seed --project /path/to/project --pack codebase-wiki
 bv lint --project /path/to/project --json
 ```
 
-seed 将按任务组织的协作入口安装到 .agents/README.md，将公共 OKF 契约安装到项目 `.agents/config/SCHEMA.md`，将 Pack 文件树安装到 `content.dir`：首页、日志、契约、流程、目录说明和模板。已有文件保留。写入失败会报告已完成部分；修正原因后重跑。seed 不生成知识，也不更新已有方法。
+seed 将公共 OKF 契约安装到项目 `.agents/config/SCHEMA.md`，将 Pack 文件树安装到 `content.dir`：首页、日志、契约、流程、目录说明和模板。已有文件保留。写入失败会报告已完成部分；修正原因后重跑。seed 不生成知识，也不更新已有方法。
 
 ### 接通知识入口
 
-运行 seed 后，从根 AGENTS.md 链接 .agents/README.md 作为协作导航，根指令继续维护宿主全局规则与实际检查命令。再按所选 Pack 的入口片段，将其入口手动合入宿主根 AGENTS.md。codebase-wiki 使用 [entrance-snippet.md](assets/packs/codebase-wiki/.belveth/entrance-snippet.md)，交付位置为 `<content.dir>/.belveth/entrance-snippet.md`。按片段说明调整路径，并核对合入后的链接。seed 不修改根 AGENTS.md。
+运行 seed 后，将任务方法与实际检查命令保留在根 AGENTS.md。按所选 Pack 的入口片段，将其入口手动合入宿主根 AGENTS.md。codebase-wiki 使用 [entrance-snippet.md](assets/packs/codebase-wiki/.belveth/entrance-snippet.md)，交付位置为 `<content.dir>/.belveth/entrance-snippet.md`。按片段说明调整路径，并核对合入后的链接。seed 不修改根 AGENTS.md。
 
 <a id="adopt-modules"></a>
 
@@ -71,11 +71,11 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 将已有根 `.belveth/` 配置迁入 `.agents/config/`：保留 config.yml、公共 SCHEMA.md 和项目自定义 schemas；docs、i18n 清单放到上表对应位置。仍在 `.belveth/legacy/` 的清单直接归入对应领域。保留自定义纳入、忽略、例外、预算、术语和 Schema 映射。配置值仍相对项目根目录；映射指向已移动 Schema 时，同步更新路径。先审查并合并每个目标冲突，再移除旧副本；不能用模板覆盖宿主设置。核对全部内容归属后再移除旧根目录。Wiki 内部的 `.belveth/` 契约与模板，以及根 `.belvethignore` 保留原路径。
 
-同步更新采用的文档、Skills、根指令与协作入口。seed 保留已有文件，不修复旧链接，也不合并根指令。只补齐缺失的 .agents/README；已有宿主导航须审查后更新。这些设置由 CLI 解释，放入该目录不代表所有 Agent 通用的配置标准。
+同步更新采用的文档、Skills 与根指令。根 AGENTS.md 统一维护任务方法、事实归属与实际检查命令。seed 保留已有文件，不修复旧链接，也不合并根指令；它不创建单独的 .agents/README。已采用该导航的宿主先迁移有效的自定义指引并修复入站链接，再整体移除英文、中文与配对记录。只移除其专属扫描与配对条目，保留其他范围、确认记录与冻结历史。这些设置由 CLI 解释，放入该目录不代表所有 Agent 通用的配置标准。
 
 保留文档 sidecar、Git 历史、确认对象与冻结 Notes。仅移动配置无需重新确认配对；编辑过的双语文档须审查后才确认。配置移动与已审查链接一起暂存，`bv i18n check --cached <pair>` 从索引读取新清单。普通 clone 通过既有历史恢复已提交的确认正文。Git driver 注册仍须显式执行；更新采用的路径引用，并按[合并驱动流程](src/i18n/merge-setup.zh.md)验证。
 
-运行 `bv lint`；选定 i18n 时再运行 `bv i18n check <pair>`。初始化前审查 `bv seed --dry-run`。seed 与 lint 拒绝仍存在根 `.belveth/` 的项目，包括新旧位置并存与仅选择 Wiki 的情况；初始化不会在此情况下写入。检查只读取新位置，不回退旧文件。仅选择 Wiki 的宿主会获得协作入口及其配置、公共契约与 Pack，不交付 Skills、Notes 或共享文档规则。
+运行 `bv lint`；选定 i18n 时再运行 `bv i18n check <pair>`。初始化前审查 `bv seed --dry-run`。seed 与 lint 拒绝仍存在根 `.belveth/` 的项目，包括新旧位置并存与仅选择 Wiki 的情况；初始化不会在此情况下写入。检查只读取新位置，不回退旧文件。仅选择 Wiki 的宿主会获得其配置、公共契约与 Pack，不交付 Skills、Notes 或共享文档规则。
 
 ## 专项操作
 

@@ -3,9 +3,6 @@
     "files": [
       "LICENSE",
       "NOTICE",
-      ".agents/README.md",
-      ".agents/README.zh.md",
-      ".agents/README.i18n.yaml",
       "docs/AGENTS.md",
       "docs/AGENTS.zh.md",
       "docs/AGENTS.i18n.yaml",

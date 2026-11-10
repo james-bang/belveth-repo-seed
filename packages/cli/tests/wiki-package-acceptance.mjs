@@ -140,25 +140,18 @@ try {
     const seeded = run(root, 'seed', '--pack', 'codebase-wiki'); assert.equal(seeded.code, 0);
     const resources = ['.agents/config/SCHEMA.md', ...packFiles.map(file => join(contentDir, file))];
     const entryFiles = ['.agents/README.md', '.agents/README.zh.md', '.agents/README.i18n.yaml'];
-    const expected = ['.agents/config/config.yml', ...entryFiles, ...resources].sort();
+    const expected = ['.agents/config/config.yml', ...resources].sort();
     assert.deepEqual(files(root), expected);
     assert.deepEqual(seeded.result.entries.map(e => e.path).sort(), expected);
     assert.ok(seeded.result.entries.every(e => e.kind === 'file' && e.action === (e.path === '.agents/config/config.yml' ? 'preserve' : 'created')));
     assert.equal(existsSync(join(root, '.belveth')), false);
     assert.equal(existsSync(join(root, '.agents/skills')), false);
     assert.equal(existsSync(join(root, '.agents/notes')), false);
-    for (const file of entryFiles.filter(file => file.endsWith('.md'))) assert.deepEqual(readFileSync(join(root, file)), readFileSync(join(installed, 'assets', file)));
-    const entryRecord = readFileSync(join(root, '.agents/README.i18n.yaml'), 'utf8');
-    assert.ok(entryRecord.includes('#   bv i18n confirm .agents/README.md'));
-    for (const name of ['README.md', 'README.zh.md']) {
-      const body = readFileSync(join(root, '.agents', name));
-      const hash = createHash('sha1').update(`blob ${body.length}\0`).update(body).digest('hex');
-      assert.ok(entryRecord.includes(`${name}: ${hash}`));
-    }
+    for (const file of entryFiles) assert.equal(existsSync(join(root, file)), false, file);
     assert.equal(existsSync(join(root, 'AGENTS.md')), false);
     assert.deepEqual(readFileSync(join(root, '.agents/config/SCHEMA.md')), readFileSync(join(installed, 'assets/common/SCHEMA.md')));
     for (const file of packFiles) assert.deepEqual(readFileSync(join(root, contentDir, file)), readFileSync(join(pack, file)), file);
-    const links = checkResourceLinks(root, [...resources, ...entryFiles]);
+    const links = checkResourceLinks(root, resources);
     const clean = run(root, 'lint'); assert.equal(clean.code, 0); assert.equal(clean.result.fileCount, 2);
     report.checks.push(`${contentDir}: exact common and Pack paths/bytes, no Skills or root instructions, dry-run unchanged, ${links} local resource links/anchors resolve, hidden rules excluded from lint`);
     const hostRules = '# Host instructions\n\nKeep project-specific rules.\n';
@@ -169,7 +162,7 @@ try {
       destinations.push(node.url);
       assert.ok(existsSync(resolve(root, node.url)), `Merged entrance target missing: ${node.url}`);
     });
-    assert.deepEqual(destinations, ['.agents/README.md', `${contentDir}/OVERVIEW.md`, `${contentDir}/.belveth/SCHEMA.md`]);
+    assert.deepEqual(destinations, [`${contentDir}/OVERVIEW.md`, `${contentDir}/.belveth/SCHEMA.md`]);
     assert.equal(run(root, 'seed').code, 0);
     assert.equal(readFileSync(join(root, 'AGENTS.md'), 'utf8'), merged);
     report.checks.push(`${contentDir}: README routes to installed entrance; manually rebased lookup and maintenance links resolve; reseed preserves merged host instructions`);

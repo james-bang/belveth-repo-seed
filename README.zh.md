@@ -36,7 +36,7 @@ pnpm run build:cli
 pnpm run test:docs
 ```
 
-[AGENTS.md](AGENTS.md) 维护仓库规则。[协作入口](.agents/README.zh.md)按任务连接方法、决定与设置。依赖安装只启用 esbuild 的原生转换器构建脚本。
+[AGENTS.md](AGENTS.md) 统一维护仓库规则、任务方法与检查要求。依赖安装只启用 esbuild 的原生转换器构建脚本。
 
 <a id="maintain-documents"></a>
 

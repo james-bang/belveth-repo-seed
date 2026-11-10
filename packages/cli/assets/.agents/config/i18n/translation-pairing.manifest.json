@@ -1,6 +1,5 @@
 {
   "include": [
-    ".agents/README.md",
     "**/[Rr][Ee][Aa][Dd][Mm][Ee].md",
     "[Bb][Rr][Aa][Nn][Dd]_[Gg][Uu][Ii][Dd][Ee][Ll][Ii][Nn][Ee][Ss].md",
     "[Cc][Oo][Nn][Tt][Rr][Ii][Bb][Uu][Tt][Ii][Nn][Gg].md",

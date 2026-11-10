@@ -36,7 +36,7 @@ pnpm run build:cli
 pnpm run test:docs
 ```
 
-[AGENTS.md](AGENTS.md) owns repository rules. The [collaboration entry](.agents/README.md) routes tasks to methods, decisions and settings. Only esbuild's native-transformer build script is enabled during dependency installation.
+[AGENTS.md](AGENTS.md) owns repository rules, task methods and required checks. Only esbuild's native-transformer build script is enabled during dependency installation.
 
 <a id="maintain-documents"></a>
 

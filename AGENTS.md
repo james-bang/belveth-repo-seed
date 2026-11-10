@@ -6,8 +6,9 @@ Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE]
 
 可执行工具由 `packages/cli/src` 维护，可复用规则由 `packages/cli/assets` 维护；根 `.agents/skills` 和 Notes 规则是本仓库手动接入的材料副本，更新时审查并同步源文件。实际 Notes 与冻结归档保留根目录归属。
 
-本仓库提供文档规则、共享写作方法和双语维护工具。先读 [README](README.md) 的运行命令，从[协作入口](.agents/README.zh.md)按任务选择方法，再读取适用的[文档规则](packages/cli/assets/docs/AGENTS.md)。
+本仓库提供文档规则、共享写作方法和双语维护工具。根 AGENTS.md 统一维护任务方法、事实归属与检查要求。先读 [README](README.md) 的运行命令，再读取适用的[文档规则](packages/cli/assets/docs/AGENTS.md)。
 
+- 修改工具与测试：先读 [CLI 源码](packages/cli/src/README.zh.md)、[测试入口](packages/cli/tests/README.zh.md)及受影响目录指令。
 - 文档组织与事实核对：[dsh-doc](packages/cli/assets/.agents/skills/dsh-doc/SKILL.md)。
 - 文字完整性与审查：[dsh-prose-standard](packages/cli/assets/.agents/skills/dsh-prose-standard/SKILL.md)。
 - 会话残留清理：[dsh-trim-cot-leakage](packages/cli/assets/.agents/skills/dsh-trim-cot-leakage/SKILL.md)。

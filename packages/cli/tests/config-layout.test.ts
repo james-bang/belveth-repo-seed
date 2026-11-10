@@ -107,7 +107,7 @@ test('manual moves preserve scope, confirmation history, cached input and ordina
 });
 
 
-test('docs-only seed delivers task navigation and preserves host instructions and custom entry', t => {
+test('docs-only seed keeps root instructions and existing host navigation without creating a new entry', t => {
   const { root, write, run, snapshot } = host(t);
   write('.agents/config/config.yml', 'checks: [docs]\n');
   write('AGENTS.md', '# Host instructions\n\nKeep the project policy.\n');
@@ -115,11 +115,11 @@ test('docs-only seed delivers task navigation and preserves host instructions an
   assert.equal(run('seed', '--dry-run').code, 0);
   assert.deepEqual(snapshot(), before);
   assert.equal(run('seed').code, 0);
-  for (const file of ['README.md', 'README.zh.md', 'README.i18n.yaml']) assert.ok(existsSync(join(root, '.agents', file)));
+  for (const file of ['README.md', 'README.zh.md', 'README.i18n.yaml']) assert.equal(existsSync(join(root, '.agents', file)), false);
   assert.ok(existsSync(join(root, '.agents/config/docs/markdown-scope.manifest.json')));
   for (const path of ['.belveth', '.agents/notes', '.agents/config/i18n', 'docs/i18n', 'wiki']) assert.equal(existsSync(join(root, path)), false, path);
   assert.match(readFileSync(join(root, 'AGENTS.md'), 'utf8'), /Keep the project policy/);
-  write('.agents/README.md', '# Host collaboration\n');
+  for (const file of ['README.md', 'README.zh.md', 'README.i18n.yaml']) write(`.agents/${file}`, `Host-owned ${file}\n`);
   const adopted = snapshot();
   assert.equal(run('seed').code, 0);
   assert.deepEqual(snapshot(), adopted);

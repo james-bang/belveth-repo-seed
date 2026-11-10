@@ -10,9 +10,9 @@ Status: implemented
 
 ## 决定
 
-根 AGENTS.md 维护项目全局指令，并链接按任务组织的 [.agents 入口](../../../README.zh.md)。Skills 保留在 .agents/skills，实际决定与冻结历史保留在 .agents/notes，项目说明与工程证据继续归 docs。配置归 .agents/config：config.yml 选择能力与 Wiki 内容，docs 保存 Markdown 范围与预算，i18n 保存双语范围。这些设置由 CLI 解释，不是所有 Agent 通用的配置格式。
+[根入口决定](2026-11-10-root-collaboration-entry.zh.md)替代本记录中单独设置 .agents/README 导航的选择。[根 AGENTS.md](../../../../AGENTS.md)统一维护全局指令、任务方法与检查要求。Skills 保留在 .agents/skills，实际决定与冻结历史保留在 .agents/notes，项目说明与工程证据继续归 docs。配置归 .agents/config：config.yml 选择能力与 Wiki 内容，docs 保存 Markdown 范围与预算，i18n 保存双语范围。这些设置由 CLI 解释，不是所有 Agent 通用的配置格式。
 
-根实例配置本仓库，[CLI assets](../../../../packages/cli/assets)维护交付模板。任意 seed 选择都会获得双语协作入口；可选 Notes、i18n 规则与共享方法继续按原有能力选择交付。仅选择 Wiki 时不交付 Skills、Notes 或共享文档规则。seed 保留已有导航与配置，不合并根指令。宿主按[接入流程](../../../../packages/cli/README.zh.md#configuration-layout)显式把导航及选定任务方法接入根指令。
+根实例配置本仓库，[CLI assets](../../../../packages/cli/assets)维护交付模板。可选 Notes、i18n 规则与共享方法继续按原有能力选择交付，seed 不生成单独的协作 README。仅选择 Wiki 时不交付 Skills、Notes 或共享文档规则。seed 保留已有导航与配置，不合并根指令。宿主按[接入流程](../../../../packages/cli/README.zh.md#configuration-layout)显式把导航及选定任务方法接入根指令。
 
 seed 与 lint 在创建初始化文件前拒绝仍存在根 .belveth 的项目，包括仅有旧位置、新旧并存和仅选择 Wiki 的布局。宿主显式移动实际配置、公共 SCHEMA.md 与项目 schemas，审查目标冲突，更新相对项目根的 Schema 引用，核对全部内容后移除旧根目录。更早的 legacy 清单直接归对应 docs、i18n 领域。读取方只使用新位置，不回退旧配置。Wiki 内部的 .belveth 契约与模板，以及根 .belvethignore 保留原路径。
 
@@ -32,4 +32,4 @@ seed 与 lint 在创建初始化文件前拒绝仍存在根 .belveth 的项目�
 
 ## 后果
 
-用户通过一个协作入口查找职责分明的方法、决定与设置。已有接入者需迁移配置并修复实际入口链接。目录归位不会激活方法、采用可选能力、注册 Git 设置、生成知识或证明事实准确。[验收记录](../../../../docs/records/agent-config-layout/acceptance.zh.md)维护 PDCA、实际检查、保留证据与验证边界。
+用户通过根指令查找方法、决定与设置。已有接入者需迁移配置并修复实际入口链接。目录归位不会激活方法、采用可选能力、注册 Git 设置、生成知识或证明事实准确。[验收记录](../../../../docs/records/agent-config-layout/acceptance.zh.md)维护 PDCA、实际检查、保留证据与验证边界。
