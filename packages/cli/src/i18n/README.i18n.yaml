@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm packages/cli/src/i18n/README.md
-README.md: 4b266a60559165e501ab8237ce5ab7a67ad037b1
-README.zh.md: bcef50de6a301e8e04032e1f1cede04574bedc08
+README.md: a218edafa60266e16a0c92d3770709016e90aa64
+README.zh.md: 2631668f578d63c2605296705d003cea182c9a73

@@ -14,11 +14,15 @@ Public Wiki Diagnostic.file values are relative to the selected project root for
 
 The [Wiki contract](../../../../packages/cli/src/wiki/README.md) owns current behavior. The Wiki-runtime ownership and unified-CLI records retain their structural, host-selection and failure-preservation rationale; no record is fully superseded, archived or deleted.
 
+Notes format and pairing checks create typed diagnostics where violations are detected. Notes retain original physical line numbers while excluding fenced examples; pairing identifies the source, counterpart or sidecar and the original locale-link line. Pair-wide comparisons use the source anchor at line 1. Runtime failures remain separate. Listing suppresses findings and staged checks preserve read-only index semantics. Public drift guidance uses bv i18n confirm.
+
 ## Alternatives considered
 
 **Keep mixed path bases:** makes findings ambiguous when checks are combined or the content root is nested.
 
 **Change every internal rule to project-relative names:** changes matching semantics that already use the content root. Convert public locations at the diagnostic boundary.
+
+**Recover locations by parsing English messages:** couples structured results to prose and loses paths containing punctuation. Carry known file, line and code directly from each check.
 
 ## Consequences
 
@@ -27,3 +31,5 @@ Consumers can open reported files relative to the selected host. Existing client
 ## Verification
 
 CLI and aggregate tests compare paths for default and nested content roots, YAML, Schema, Markdownlint and project rules. Real installed-host and Wiki-package acceptance verify the shipped executable. These checks do not establish content quality or behavior on untested systems.
+
+Diagnostic tests cover status and section positions after fenced examples, missing translations, malformed records, locale links, read-only drift/list/index modes and both direct and aggregate CLI output.

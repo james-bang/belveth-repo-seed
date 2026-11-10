@@ -1,4 +1,4 @@
-import { checkResult, type Result } from '../result.ts'
+import { checkResult, type Diagnostic, type Result } from '../result.ts'
 /**
  * Enforce complete English/Chinese pairs, matching structure, and recorded git
  * blob hashes for every document in the configured project scope. Ignored paths
@@ -46,8 +46,12 @@ import {
 export function checkPairing(root: string, args: string[] = []): Result {
 const output: string[] = []
 const problems: string[] = []
+const issues: Diagnostic[] = []
 let checked: string[] = []
-const finish = (code: number) => checkResult('translation-pairing', checked, problems, output, code)
+const finish = (code: number): Result => {
+  const result = checkResult('translation-pairing', checked, problems, output, code)
+  return code === 1 ? { ...result, diagnostics: issues } : result
+}
 let request: ReturnType<typeof parseTranslationPairingCliArgs>
 try {
   request = parseTranslationPairingCliArgs(args)
@@ -171,7 +175,9 @@ if (writeMode) {
   return finish(0)
 }
 
-const errors: string[] = []
+const report = (file: string, code: string, message: string, line = 1): void => {
+  issues.push({ file, line, column: 1, source: 'translation-pairing', code, severity: 'error', message })
+}
 const state = new Map<string, 'ok' | 'out-of-sync' | 'missing'>()
 
 // 1. Every discovered, non-excluded source merges bilingual.
@@ -179,7 +185,7 @@ for (const source of sources) {
   if (isExcluded(source)) continue
   const { zh } = translationPairPaths(source)
   if (!repositoryFileExists(zh)) {
-    errors.push(`${source}: in-scope documentation must merge bilingual; add the counterpart and record the pair`)
+    report(source, 'missing-translation', 'in-scope documentation must merge bilingual; add the counterpart and record the pair')
     state.set(source, 'missing')
   }
 }
@@ -201,13 +207,13 @@ for (const source of [...pairAnchors].sort()) {
   }
 
   if (isExcluded(source)) {
-    if (have.zh) errors.push(`${zh}: ${source} is excluded from pairing (generated or bilingual-by-construction); this translation must not exist`)
-    if (have.meta) errors.push(`${meta}: ${source} is excluded from pairing; this consistency record must not exist`)
+    if (have.zh) report(zh, 'forbidden-translation', `${source} is excluded from pairing (generated or bilingual-by-construction); this translation must not exist`)
+    if (have.meta) report(meta, 'forbidden-record', `${source} is excluded from pairing; this consistency record must not exist`)
     continue
   }
   const missing = Object.entries(have).filter(([, ok]) => !ok).map(([k]) => (k === 'source' ? source : k === 'zh' ? zh : meta))
   if (missing.length > 0) {
-    errors.push(`${source}: incomplete pair — missing ${missing.join(', ')} (pairs merge whole: both languages plus the .i18n.yaml record)`)
+    report(source, 'incomplete-pair', `incomplete pair — missing ${missing.join(', ')} (pairs merge whole: both languages plus the .i18n.yaml record)`)
     continue
   }
 
@@ -219,7 +225,7 @@ for (const source of [...pairAnchors].sort()) {
   }
   const record = parseTranslationPairingRecord(metaContent.toString('utf8'), paths)
   if (record === undefined) {
-    errors.push(`${meta}: malformed consistency record (expected exactly \`${basename(source)}: <40-hex>\` and \`${basename(zh)}: <40-hex>\`)`)
+    report(meta, 'invalid-record', `malformed consistency record (expected exactly \`${basename(source)}: <40-hex>\` and \`${basename(zh)}: <40-hex>\`)`)
     continue
   }
 
@@ -228,7 +234,7 @@ for (const source of [...pairAnchors].sort()) {
     const current = gitBlobHash(content)
     const recorded = file === source ? record.sourceHash : record.zhHash
     if (recorded !== current) {
-      errors.push(`${file}: out of sync — content no longer matches the pair's last confirmed-consistent state in ${meta} (bring the other side along, then re-record with --write)`)
+      report(file, 'out-of-sync', `out of sync — content no longer matches the pair's last confirmed-consistent state in ${meta} (bring the other side along, then run bv i18n confirm ${source})`)
       consistent = false
     }
   }
@@ -255,7 +261,7 @@ for (const source of [...pairAnchors].sort()) {
       repositoryFileExists,
     }, sourceSwitcherTargets),
   ]) {
-    errors.push(`${violation.sourcePath}:${violation.line}: link target ${JSON.stringify(violation.url)} uses the wrong locale; expected ${JSON.stringify(violation.expectedUrl)}`)
+    report(violation.sourcePath, 'wrong-locale', `link target ${JSON.stringify(violation.url)} uses the wrong locale; expected ${JSON.stringify(violation.expectedUrl)}`, violation.line)
     state.set(source, 'out-of-sync')
   }
 
@@ -269,7 +275,7 @@ for (const source of [...pairAnchors].sort()) {
     sourceRegions = partitionGeneratedRegions(sourceText)
     zhRegions = partitionGeneratedRegions(zhText)
   } catch (error) {
-    errors.push(`${source} ↔ ${zh}: ${error instanceof Error ? error.message : String(error)}`)
+    report(source, 'invalid-generated-region', `${source} ↔ ${zh}: ${error instanceof Error ? error.message : String(error)}`)
     state.set(source, 'out-of-sync')
     continue
   }
@@ -287,17 +293,17 @@ for (const source of [...pairAnchors].sort()) {
   }))
   if (normalizedSourceRegions.length !== normalizedZhRegions.length
     || normalizedSourceRegions.some((region, index) => region !== normalizedZhRegions[index])) {
-    errors.push(`${source} ↔ ${zh}: generated regions differ beyond paired-document locale paths — regenerate both sides`)
+    report(source, 'generated-region-mismatch', `${source} ↔ ${zh}: generated regions differ beyond paired-document locale paths — regenerate both sides`)
     state.set(source, 'out-of-sync')
   }
 
   const sourceTree = parseMarkdown(sourceText)
   const zhTree = parseMarkdown(zhText)
   if (!hasLanguageSwitcher(zhTree, zhText, sourceSwitcherTargets)) {
-    errors.push(`${zh}: missing language switcher — no link to ${basename(source)}`)
+    report(zh, 'missing-switcher', `missing language switcher — no link to ${basename(source)}`)
   }
   if (!hasLanguageSwitcher(sourceTree, sourceText, zhSwitcherTargets)) {
-    errors.push(`${source}: missing language switcher — no link back to ${basename(zh)}`)
+    report(source, 'missing-switcher', `missing language switcher — no link back to ${basename(zh)}`)
   }
   for (const divergence of translationStructureDiff(
     translationStructureSignature(sourceTree, zhSwitcherTargets, {
@@ -315,7 +321,7 @@ for (const source of [...pairAnchors].sort()) {
       markdown: zhText,
     }),
   )) {
-    errors.push(`${source} ↔ ${zh}: ${divergence}`)
+    report(source, 'structure-mismatch', `${source} ↔ ${zh}: ${divergence}`)
   }
   if (!state.has(source)) state.set(source, 'ok')
 }
@@ -337,14 +343,12 @@ if (listMode) {
   return finish(0)
 }
 
-if (errors.length === 0) {
+if (issues.length === 0) {
   output.push(request.scope === 'pairs'
     ? `verify-translation-pairing: ${pairAnchors.size} named ${indexMode ? 'staged ' : ''}pair(s) consistent; run verify-translation-pairing without paths for the corpus-wide check.`
     : `verify-translation-pairing: ${pairAnchors.size} pair(s) checked across all in-scope documentation, all consistent.`)
   return finish(0)
 }
 
-problems.push('verify-translation-pairing: configured bilingual pairing rules violated:')
-for (const message of errors) problems.push(`  ${message}`)
 return finish(1)
 }

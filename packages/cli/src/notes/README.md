@@ -32,6 +32,8 @@ After reviewing and moving an implemented Note, add its archive date. For a bili
 
 <a id="baseline"></a>
 
+Header, status and section findings identify the project-relative file and original physical line. Fenced examples do not shift reported positions; problem codes distinguish these violations.
+
 ## Archive baseline
 
 The verifier accepts `--base <commit>`, then DSH_ARCHIVE_BASE_REF, defaulting to committed HEAD only for local read-only checks. CI and sealing require an explicit trusted baseline. CI supplies the pull request base SHA or push-before SHA with full history. An empty, zero, or unreadable baseline fails; establish a valid pre-change commit rather than using the checked commit itself. A valid commit without a manifest is the empty initial baseline. Changes committed into HEAD require an earlier baseline to detect content and manifest tampering together.

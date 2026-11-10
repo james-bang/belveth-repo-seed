@@ -38,6 +38,8 @@ bv i18n confirm <pair>
 
 <a id="internals"></a>
 
+诊断标明受影响的源文、译文或一致性记录文件。链接语言违规保留原链接行号，整份文件的一致性与配对比较使用第 1 行。审查后的漂移通过 bv i18n confirm 确认。列表模式不输出问题，暂存检查读取索引中的字节，不修改文件或索引。
+
 ## 职责与配置
 
 [verify-translation-pairing.ts](verify-translation-pairing.ts)编排检查与确认。[translation-pairing.ts](translation-pairing.ts)负责范围和结构比较，[translation-pairing-record.ts](translation-pairing-record.ts)负责记录路径与解析，[translation-pairing-git.ts](translation-pairing-git.ts)负责 Git 内容读取与快照。

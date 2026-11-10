@@ -38,6 +38,8 @@ The brief command prints change context rather than translating prose. Explicit 
 
 <a id="internals"></a>
 
+Diagnostics name the affected source, translation or consistency-record file. Link-locale violations retain the original link line; file-wide consistency and pair comparisons use line 1. Reviewed drift is confirmed through bv i18n confirm. List mode emits no findings, and cached checks read staged bytes without changing files or the index.
+
 ## Responsibilities and configuration
 
 [verify-translation-pairing.ts](verify-translation-pairing.ts) coordinates checking and confirmation. [translation-pairing.ts](translation-pairing.ts) owns scope and structural comparison, [translation-pairing-record.ts](translation-pairing-record.ts) owns record paths and parsing, and [translation-pairing-git.ts](translation-pairing-git.ts) owns Git content access and snapshots.
