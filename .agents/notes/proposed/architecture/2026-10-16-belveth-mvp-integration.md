@@ -18,7 +18,7 @@ The [headless framework proposal](../process/2026-09-22-open-knowledge-headless-
 
 The [Notes/i18n independence decision](../../implemented/process/2026-09-22-notes-i18n-decoupling.md) remains applicable: selecting both for the MVP does not make every Note depend on active bilingual maintenance. Existing ownership and frozen-history rationale remains useful; no implemented Note is fully superseded or eligible for archival by this proposal.
 
-Tool integration is owned by the [unified CLI decision](../../implemented/architecture/2026-11-09-unified-knowledge-cli.md): one domain implementation, one resource source and finite `checks` selection are implemented, preserving persistent data and history formats. The [execution record](../../../../migration/records/legacy-cli-integration/acceptance.md) owns validation and old-version support boundaries. Current Legacy source is removed; this neither terminates every old-product support commitment nor accepts the complete MVP content.
+Tool integration is owned by the [unified CLI decision](../../implemented/architecture/2026-11-09-unified-knowledge-cli.md): one domain implementation, one resource source and finite `checks` selection are implemented, preserving persistent data and history formats. The [execution record](../../../../migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md") owns validation and old-version support boundaries. Current Legacy source is removed; this neither terminates every old-product support commitment nor accepts the complete MVP content.
 
 ## Alternatives considered
 

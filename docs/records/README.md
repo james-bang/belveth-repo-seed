@@ -24,6 +24,7 @@ Each topic keeps its report beside the evidence needed to assess that report.
 | Topic | Record |
 |---|---|
 | Migration navigation and engineering evidence ownership | [Acceptance](migration-navigation/acceptance.md) |
+| Working-tree migration evidence retirement | [Acceptance](migration-retirement/acceptance.md) |
 
 <a id="format"></a>
 
@@ -33,7 +34,7 @@ Retain formal evidence under `records/<topic>/` when a milestone needs a lasting
 
 Each report states the date, exact source baseline, change scope and observable success criteria. Its PDCA account records the actual changes, commands and exit results, independent review findings and their resolution. Distinguish passed, failed and untested checks; name coverage gaps and the effect of preexisting work. Preservation claims identify what was compared and the comparison result. Link raw evidence when readers need it to assess a conclusion.
 
-Reports and navigation follow the repository's bilingual scope; raw JSON, logs and snapshots retain their machine format. Validate documents through the [repository checks](../../README.md#checks-and-scope). Existing source-import and engineering records in migration retain their paths and preservation obligations.
+Reports and navigation follow the repository's bilingual scope; raw JSON, logs and snapshots retain their machine format. Validate documents through the [repository checks](../../README.md#checks-and-scope). Existing migration evidence is read through its [pinned Git archive](../../migration/README.md#archive), preserving original paths and revision identity.
 
 ## Dev Note
 

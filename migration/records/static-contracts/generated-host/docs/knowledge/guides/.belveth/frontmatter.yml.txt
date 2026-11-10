@@ -1,6 +1,0 @@
-title: Guides
-description: Task-oriented walkthroughs for changing and using the codebase.
-tags:
-  - wiki
-  - guide
-  - how-to

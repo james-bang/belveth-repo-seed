@@ -1,5 +1,0 @@
---- migration/records/open-knowledge/pack-tree-20260923/before/wiki/guides/.belveth/frontmatter.yml.txt
-+++ packages/cli/assets/packs/codebase-wiki/guides/.belveth/frontmatter.yml
-@@ -2 +2 @@
--description: "Task-oriented \"how / where do I change X\" walkthroughs. Uses the `guide-page` template: goal, steps, relevant code, gotchas. Populated at `depth: standard` and rich at `exhaustive`; thin or empty at `tour`. Link the modules and flows each guide touches."
-+description: Task-oriented walkthroughs for changing and using the codebase.

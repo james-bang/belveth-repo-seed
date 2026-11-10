@@ -50,7 +50,7 @@ pnpm exec bv i18n check README.md
 pnpm run test:docs
 ```
 
-Commit language files with their sidecar so ordinary clones can recover confirmed Git objects. Hash checks do not prove translation fidelity. Frozen records and raw historical evidence remain unchanged.
+Commit language files with their sidecar so ordinary clones can recover confirmed Git objects. Hash checks do not prove translation fidelity. Frozen Notes remain unchanged; source-import evidence is retained in the Git archive described below.
 
 <a id="checks-and-scope"></a>
 
@@ -67,7 +67,6 @@ Commit language files with their sidecar so ordinary clones can recover confirme
 | `pnpm run test:acceptance:adoption` | Independent host adoption, business tasks and safe withdrawal |
 | `pnpm run test:acceptance:host-package` | Installed aggregate, host boundaries and specialized operations |
 | `pnpm run test:acceptance:wiki-package` | Installed Wiki contracts, schemas, paths and file protection |
-| `pnpm run verify-migration` | Verify frozen source imports and historical evidence |
 | `pnpm run test:all` | All required local checks |
 
 [Configuration](.belveth/config.yml) selects `docs`, `notes` and `i18n` here. [Markdown scope](.belveth/docs/markdown-scope.manifest.json) and [pairing scope](.belveth/i18n/translation-pairing.manifest.json) are owned by `.belveth/docs/` and `.belveth/i18n/`; see [existing-host migration](packages/cli/README.md#configuration-layout). CI supplies a trusted pre-change `DSH_ARCHIVE_BASE_REF`; `bv lint --base <commit>` overrides it. [Exit preflight](scripts/maintenance/README.md#exit) protects retained content and history when checks are withdrawn. Business validation belongs to the host.
@@ -76,7 +75,7 @@ Commit language files with their sidecar so ordinary clones can recover confirme
 
 ## Source and limits
 
-[Migration materials](migration/README.md) retain provenance and versioned evidence. [Legacy integration](migration/records/legacy-cli-integration/acceptance.md) records the migration and old-version support boundary. The CLI retains OpenKnowledge GPL-3.0-or-later and DSH MIT notices. No publication, remote CI run or untested platform support is implied. Full Wiki content and its maintenance index remain separate MVP work.
+[Migration materials](migration/README.md) retain provenance and versioned evidence. [Legacy integration](migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md") records the migration and old-version support boundary. The CLI retains OpenKnowledge GPL-3.0-or-later and DSH MIT notices. No publication, remote CI run or untested platform support is implied. Full Wiki content and its maintenance index remain separate MVP work.
 
 ## Dev Note
 

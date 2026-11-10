@@ -26,4 +26,4 @@ Status: implemented
 
 ## 验证
 
-[接入验收](../../../../packages/cli/tests/adoption/acceptance.ts)覆盖所选组合、干净依赖安装、业务回归及检查绕过负例。[首版报告](../../../../migration/records/first-release/final-acceptance.md)维护实际证据与限制，[已验收设计](../../../../migration/designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md)维护范围。
+[接入验收](../../../../packages/cli/tests/adoption/acceptance.ts)覆盖所选组合、干净依赖安装、业务回归及检查绕过负例。[首版报告](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Ffirst-release%2Ffinal-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/first-release/final-acceptance.md")维护实际证据与限制，[已验收设计](../../../../migration/designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md)维护范围。

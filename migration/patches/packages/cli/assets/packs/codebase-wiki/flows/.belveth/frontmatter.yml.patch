@@ -1,5 +1,0 @@
---- migration/records/open-knowledge/pack-tree-20260923/before/wiki/flows/.belveth/frontmatter.yml.txt
-+++ packages/cli/assets/packs/codebase-wiki/flows/.belveth/frontmatter.yml
-@@ -2 +2 @@
--description: "Key end-to-end flows as `mermaid` sequence or flow diagrams plus narrative — how a request, job, or interaction moves through the system. Uses the `flow-page` template; record failure modes at `depth: exhaustive`. Link every module and concept the flow crosses."
-+description: End-to-end request, job and interaction sequences.

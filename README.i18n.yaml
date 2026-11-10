@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm README.md
-README.md: 2ae68b4873f8833ad15533c492b832b882557add
-README.zh.md: 4d24cbbe03190878f94a90a550c823c200c1a5d5
+README.md: db6f8863541def47d056154d2b124b1b1c6330cc
+README.zh.md: 2fbf83a95727abbd84ba6f28cb3c21996855ee2c

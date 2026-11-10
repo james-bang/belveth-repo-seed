@@ -1,9 +1,0 @@
---- migration/upstream/docs/i18n/translation-rules.i18n.yaml.txt
-+++ b/packages/legacy/docs/i18n/translation-rules.i18n.yaml
-@@ -4,3 +4,3 @@
--#   pnpm run verify-translation-pairing --write docs/i18n/translation-rules.md
--translation-rules.md: f268a09cf02e1a079065441271ffb304eb81d3ee
--translation-rules.zh.md: 7daa639ce390d109649f16edf6935d2d80edfbb4
-+#   bv-legacy verify-translation-pairing --write packages/legacy/docs/i18n/translation-rules.md
-+translation-rules.md: 484f6fa7046bafe81b9244046ef36cbde8fef9c8
-+translation-rules.zh.md: d44e46130235ae47b7463aeb18c76a833048927d

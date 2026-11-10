@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.md
-2026-10-16-belveth-mvp-integration.md: 869580aa8a5ba3eae3788b167c406caa6ec68384
-2026-10-16-belveth-mvp-integration.zh.md: 7dda7063626540481c1a0904c933feb5bfd32062
+2026-10-16-belveth-mvp-integration.md: 4be1b49969f4199733082df1d58b33f0c400cd2a
+2026-10-16-belveth-mvp-integration.zh.md: 2dfcc008ea63ca4b981cc5a71c68d30c57317f85

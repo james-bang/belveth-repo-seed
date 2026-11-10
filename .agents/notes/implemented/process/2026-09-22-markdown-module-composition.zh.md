@@ -38,4 +38,4 @@ Markdown 要求指导 Agent 工作，但不执行配置变更。Agent 按模块�
 
 ## 验证
 
-[实施记录](../../../../migration/records/markdown-modules/acceptance.md)维护当前命令、结果、内容映射与未验证行为。旧验收仅证明其记录版本。设计批准与静态链接通过不证明真实 Agent 遵循了预期旅程。
+[实施记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fmarkdown-modules%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/markdown-modules/acceptance.md")维护当前命令、结果、内容映射与未验证行为。旧验收仅证明其记录版本。设计批准与静态链接通过不证明真实 Agent 遵循了预期旅程。

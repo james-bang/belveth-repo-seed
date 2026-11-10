@@ -26,4 +26,4 @@ Adoption requires reviewed configuration merging and filling templates. Source s
 
 ## Verification
 
-The [adoption workflow](../../../../packages/cli/tests/adoption/acceptance.ts) covers selected combinations, clean dependency installation, business regression and checker bypass controls. The [release report](../../../../migration/records/first-release/final-acceptance.md) owns executed evidence and limits; the [accepted design](../../../../migration/designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md) owns scope.
+The [adoption workflow](../../../../packages/cli/tests/adoption/acceptance.ts) covers selected combinations, clean dependency installation, business regression and checker bypass controls. The [release report](../../../../migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Ffirst-release%2Ffinal-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/first-release/final-acceptance.md") owns executed evidence and limits; the [accepted design](../../../../migration/designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md) owns scope.

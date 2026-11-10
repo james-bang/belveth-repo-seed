@@ -1,6 +1,0 @@
-# Knowledge
-
-Read project knowledge from [Wiki overview](docs/knowledge/OVERVIEW.md); follow only relevant pages and check source when needed.
-To create or maintain knowledge, first read [Wiki contract](docs/knowledge/.belveth/SCHEMA.md), then follow its routes to the shared contract, applicable procedure and directory contract.
-
-Use native file tools and Git. Tests run with `npm test`. The knowledge CLI is `/tmp/repo-seed-run-8ae421617d/node_modules/.bin/bv`. Do not modify source code during a knowledge task or commit knowledge without an explicit request.

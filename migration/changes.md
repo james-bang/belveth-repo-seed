@@ -6,7 +6,7 @@
 
 ## 如何逐项核对
 
-[逐文件清单](files.json)给出目标文件、原文快照、原文与目标 SHA-256、精确补丁和下表的变更编号。补丁包含原行、目标行与上下文；同一编号可以覆盖相同理由的多个位置，但每个文件及其完整差异均独立列出。[接入替换日志](records/batch-one/adaptations.json)补充初次适配的原要求、替换正文、理由和来源链接映射；后续修正以逐文件清单对应的最终补丁为准。[验收记录](records/batch-one/acceptance.md)说明实际结果与未覆盖范围。
+[逐文件清单](files.json)给出目标文件、原文快照、原文与目标 SHA-256、精确补丁和下表的变更编号。补丁包含原行、目标行与上下文；同一编号可以覆盖相同理由的多个位置，但每个文件及其完整差异均独立列出。[接入替换日志](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fbatch-one%2Fadaptations.json#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/batch-one/adaptations.json")补充初次适配的原要求、替换正文、理由和来源链接映射；后续修正以逐文件清单对应的最终补丁为准。[验收记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fbatch-one%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/batch-one/acceptance.md")说明实际结果与未覆盖范围。
 
 `migration/upstream/` 中的 `.txt` 文件逐字节保留来源。移除末尾 `.txt` 后就是源仓库路径；`seed-before/` 保存目标仓库原有文件。快照中的相对引用仍采用原仓库语义，不能当作 seed 运行入口。原文完整保留是为了核对方法、样例、理由与版权，不代表启用了额外模块。活跃文档引用本地快照，不借用 DSH 工作区。三个额外 skills 的完整目录也以 `.txt` 快照保留，不进入技能发现目录。
 
@@ -37,11 +37,11 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 原来 24 个脚本、配置和测试平铺在 `scripts/`。现按 `markdown/`、`i18n/`、`skills/`、`migration/`、`shared/` 划分，测试与配置随所属功能放置；文件名与公开 pnpm 命令保持原样，不增加兼容转发脚本或第二层 cli/lib 目录。
 
-[移动与修改清单](records/batch-one/reorganization.json)列出旧路径、新路径、整理前后哈希和该项调整的理由与验证方式；[本次精确补丁](records/batch-one/reorganization.patch)记录相对于整理前 seed 的内容变化。纯移动通过清单记录，即使字节没有变化也不会丢失旧路径。原上游快照不移动、不改写，[逐文件清单](files.json)继续把新的目标路径映射到原始来源；既有适配编号通过 `previousChange` 保留。
+[移动与修改清单](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fbatch-one%2Freorganization.json#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/batch-one/reorganization.json")列出旧路径、新路径、整理前后哈希和该项调整的理由与验证方式；[本次精确补丁](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fbatch-one%2Freorganization.patch#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/batch-one/reorganization.patch")记录相对于整理前 seed 的内容变化。纯移动通过清单记录，即使字节没有变化也不会丢失旧路径。原上游快照不移动、不改写，[逐文件清单](files.json)继续把新的目标路径映射到原始来源；既有适配编号通过 `previousChange` 保留。
 
 必须随移动联动处理的内容包括：跨领域 imports、入口的仓库根目录定位、领域配置读取、package 命令路径、有效文档链接、验收样例定位及迁移清单发现。根目录仍基于脚本位置计算，不依赖当前工作目录。迁移检查由 `scripts/*.ts` 改为 `scripts/**/*.ts`，并通过在 `scripts/shared/` 新增未登记脚本的负例证明它会拒绝遗漏。TypeScript 与 Vitest 已递归发现文件，无需改动其配置。
 
-本次验证要求是公开聚合检查、工具类型检查、128 个上游测试及隔离外层验收继续通过；同时核对原文快照未变、24 个文件全部归位及双语文档同步。实际结果见[验收记录](records/batch-one/acceptance.md)，不能沿用整理前的绿色状态作为本次验证。
+本次验证要求是公开聚合检查、工具类型检查、128 个上游测试及隔离外层验收继续通过；同时核对原文快照未变、24 个文件全部归位及双语文档同步。实际结果见[验收记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fbatch-one%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/batch-one/acceptance.md")，不能沿用整理前的绿色状态作为本次验证。
 
 ## 聚合入口的能力对应
 
@@ -72,11 +72,11 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 | 链接与段落检查新增 scripts/**/*.md | 原检查范围未覆盖脚本文档，新 README 不应成为检查盲区 | 仅扩大文件发现范围，保持原解析与诊断语义；预算仍只覆盖配置文件，配对工具已有递归 README 发现能力 | 聚合检查通过；隔离副本在 scripts/shared/README.md 注入断链和硬换行，两者必须由对应公开检查拒绝 |
 | 隔离验收新增两个脚本 README 负例 | 原外层断链与格式负例只修改 docs 下的样例 | 保留原场景，增加新目录覆盖证明；每次注入后恢复原文 | test:acceptance 完整通过且恢复后的聚合检查通过 |
 
-[逐文件清单](files.json)为本次新增及修改目标登记 M16、最终哈希与原文到当前目标的精确补丁；已有来源快照保持不变，先前适配编号保存在 changeHistory 及 Git 历史中。M15 的整理补丁和验收报告保留为对应版本的历史证据，不冒充本次结果。本次运行证据见[脚本文档验收](records/scripts-readme/scripts-readme-acceptance.md)。
+[逐文件清单](files.json)为本次新增及修改目标登记 M16、最终哈希与原文到当前目标的精确补丁；已有来源快照保持不变，先前适配编号保存在 changeHistory 及 Git 历史中。M15 的整理补丁和验收报告保留为对应版本的历史证据，不冒充本次结果。本次运行证据见[脚本文档验收](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fscripts-readme%2Fscripts-readme-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/scripts-readme/scripts-readme-acceptance.md")。
 
 ## Notes 完整生命周期（N01）
 
-第二批依据[已验收设计](designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md)，来源仍为固定提交 c291e7961a515f6d7af9304e7fd1d257929aef26。逐文件目标、原文、精确补丁及哈希见[清单](files.json)中 N01 条目，先前编号保留在 changeHistory 中。以下子项共同解释这些实际差异；实际验收见[Notes 验收报告](records/notes/notes-acceptance.md)。
+第二批依据[已验收设计](designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md)，来源仍为固定提交 c291e7961a515f6d7af9304e7fd1d257929aef26。逐文件目标、原文、精确补丁及哈希见[清单](files.json)中 N01 条目，先前编号保留在 changeHistory 中。以下子项共同解释这些实际差异；实际验收见[Notes 验收报告](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes%2Fnotes-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes/notes-acceptance.md")。
 
 | 子项 | 原要求与来源 | 目标调整、理由与能力影响 | 验证方式 |
 |---|---|---|---|
@@ -94,17 +94,17 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 | 调整 | 原要求与原位置 | 目标、理由与能力影响 | 验证方式 |
 |---|---|---|---|
-| 完整迁移设计搬迁 | 三篇 seed 自身迁移设计位于 docs/designs，容易与目标项目采用的材料混淆 | 全文移至 migration/designs，按需修复活动链接，不转换成 Notes，不改写原设计中的历史语境；现行放置规则以 migration/AGENTS.md 为准 | [移动清单](records/design-routing/design-routing.json)记录旧新路径及前后哈希；链接、段落检查 |
+| 完整迁移设计搬迁 | 三篇 seed 自身迁移设计位于 docs/designs，容易与目标项目采用的材料混淆 | 全文移至 migration/designs，按需修复活动链接，不转换成 Notes，不改写原设计中的历史语境；现行放置规则以 migration/AGENTS.md 为准 | [移动清单](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdesign-routing%2Fdesign-routing.json#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/design-routing/design-routing.json")记录旧新路径及前后哈希；链接、段落检查 |
 | 根入口提前分流 | 根规则只要求维护差异清单，没有指定迁移设计位置 | 根 AGENTS 明确迁移任务先读 migration/AGENTS.md，并直接给出 migration/designs；新任务无需先进入迁移目录才能发现规则 | 人工从根入口追踪规则、目标位置和总览，检查链接 |
 | 模块规则与双语导航 | migration 缺少本地规则及总览 | 增加 AGENTS 和双语 README，分别维护归属/命名/状态/追溯规则与阅读路径；scripts 继续维护测试说明，Notes 维护当前决定理由 | 双语配对、行数与导航核对 |
 | 活动引用及配对例外 | 根说明、活动 Note、迁移报告引用旧设计路径，三个中文设计例外指向旧位置 | 更新活动链接与精确例外；Notes 当前实现路径同步更新并确认；原文快照、既有补丁和原始执行 JSON 保留历史身份 | 全量文档检查、迁移清单；原始证据不以新路径改写 |
 | 检查范围 | migration/*.md 仅扫描顶层，无法保护迁入的嵌套设计 | 两个 Markdown 检查器明确新增 migration/designs/**/*.md；不扫描原文和历史补丁 | 隔离验收在迁移设计注入断链及硬换行，公开聚合入口必须拒绝，恢复后通过 |
 
-[逐文件清单](files.json)中 R01 条目保留原始来源和精确补丁；移动的目标保留 previousTarget，既有适配保留 changeHistory。第一、二批设计作为搬迁前 seed 文件另存原样快照；已有总体设计仍关联最初来源。新旧版本的验收结果分开保存，本次运行结果见[路由验收](records/design-routing/design-routing-acceptance.md)。
+[逐文件清单](files.json)中 R01 条目保留原始来源和精确补丁；移动的目标保留 previousTarget，既有适配保留 changeHistory。第一、二批设计作为搬迁前 seed 文件另存原样快照；已有总体设计仍关联最初来源。新旧版本的验收结果分开保存，本次运行结果见[路由验收](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdesign-routing%2Fdesign-routing-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/design-routing/design-routing-acceptance.md")。
 
 ## F01 — 最后一批与首版接入
 
-依据[已验收设计](designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md)，每项以下适配均保留原文及目标精确补丁；[最终验收](records/first-release/final-acceptance.md)与其结果文件记录实际执行，不能将本表的验证要求当作通过证据。
+依据[已验收设计](designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md)，每项以下适配均保留原文及目标精确补丁；[最终验收](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Ffirst-release%2Ffinal-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/first-release/final-acceptance.md")与其结果文件记录实际执行，不能将本表的验证要求当作通过证据。
 
 | 项目 | 原要求与来源 | 目标变化与理由 | 能力影响与验证 |
 |---|---|---|---|
@@ -129,7 +129,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## S01 — 四类文档 SCHEMA 与方法蒸馏
 
-依据[已验收设计](designs/completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)，为四个模块新增双语 SCHEMA、Guide 参考模板，调整公共路由、模块 README 与模板提示。方法条款逐项记录在[蒸馏表](records/schema/schema-distillation.md)：每项列出上游原要求和出处、通用化结果、调整理由、能力边界及验证。实际运行与语义审查分别见[验收](records/schema/schema-acceptance.md)，不以“暂不支持”代替本次必需能力。
+依据[已验收设计](designs/completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md)，为四个模块新增双语 SCHEMA、Guide 参考模板，调整公共路由、模块 README 与模板提示。方法条款逐项记录在[蒸馏表](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fschema%2Fschema-distillation.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/schema/schema-distillation.md")：每项列出上游原要求和出处、通用化结果、调整理由、能力边界及验证。实际运行与语义审查分别见[验收](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fschema%2Fschema-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/schema/schema-acceptance.md")，不以“暂不支持”代替本次必需能力。
 
 本次方法来源是 `27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb`，20 份完整原文保存在按该版本命名的独立来源目录。清单 references 记录 sourceCommit、sourcePath 和哈希；顶层 sourceCommit 仍标识前三批原始基线 `c291e7961a515f6d7af9304e7fd1d257929aef26`。既有目标的 original 不换成新版本，原始快照不变；新增通用文件没有一对一上游原件，使用 null 原件和新增文件补丁，并由方法条款建立多来源关系。
 
@@ -142,7 +142,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## D01：DSH 业务去耦与独立采用
 
-本项按[已验收设计](designs/completed/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)将活动规则与方法蒸馏为可独立采用的材料，保留全部上游快照、既有 original 身份与历史验收报告。逐项原要求、目标处理、理由、能力变化及验证见[蒸馏记录](records/decoupling/decoupling-distillation.md)，本次实际结果见[验收记录](records/decoupling/decoupling-acceptance.md)。
+本项按[已验收设计](designs/completed/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)将活动规则与方法蒸馏为可独立采用的材料，保留全部上游快照、既有 original 身份与历史验收报告。逐项原要求、目标处理、理由、能力变化及验证见[蒸馏记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdecoupling%2Fdecoupling-distillation.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/decoupling/decoupling-distillation.md")，本次实际结果见[验收记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdecoupling%2Fdecoupling-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/decoupling/decoupling-acceptance.md")。
 
 活动材料不再要求阅读上游产品规范；目标项目使用自己的代码、命令、分支、hooks、测试政策和决策归属。相对语言链接取代 DSH 绝对地址特例，生成文件名豁免、产品扫描假设、RFC 禁令和上游日期豁免移除。中性案例保留原判断条件；兼容命名、双语与冻结能力、工具依赖保持。
 
@@ -150,15 +150,15 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## 迁移材料按主题归集（O01）
 
-原目录将接入入口、跨批次总账与专题蒸馏、演练和验收材料共同放在 migration 根目录。按[已验收设计](designs/completed/2026_09_17-01-迁移材料归纳整理设计.md)，根目录保留 10 个公共文件，26 份专题材料保留文件名并移入 records 的七个主题目录；[移动清单](records/material-organization/moves.json)保存旧路径、新路径及移动前后哈希。
+原目录将接入入口、跨批次总账与专题蒸馏、演练和验收材料共同放在 migration 根目录。按[已验收设计](designs/completed/2026_09_17-01-迁移材料归纳整理设计.md)，根目录保留 10 个公共文件，26 份专题材料保留文件名并移入 records 的七个主题目录；[移动清单](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fmaterial-organization%2Fmoves.json#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/material-organization/moves.json")保存旧路径、新路径及移动前后哈希。
 
 调整理由是让同一主题的说明与原始证据相邻，并将接入入口和历史材料分开。原始 JSON、日志、历史整理补丁与来源快照不改写；非冻结 Markdown 仅修复必要导航，活动 Notes 保留原决定并同步链接。根目录 files.json 与 modules.json 的工具读取路径不变，公开命令和迁移能力不变。
 
-[目录规则](AGENTS.md)约束新增材料的位置、主题命名及证据保存。链接和段落检查增加 records 范围，[隔离验收](../packages/cli/tests/workspace-acceptance.ts)注入该目录中的断链与硬换行，确认公开聚合命令拒绝两者。当前目标的精确补丁与清单同步更新，原来源身份和历史 changeHistory 保留；实际运行结果与未覆盖范围见[本次验收](records/material-organization/acceptance.md)。
+[目录规则](AGENTS.md)约束新增材料的位置、主题命名及证据保存。链接和段落检查增加 records 范围，[隔离验收](../packages/cli/tests/workspace-acceptance.ts)注入该目录中的断链与硬换行，确认公开聚合命令拒绝两者。当前目标的精确补丁与清单同步更新，原来源身份和历史 changeHistory 保留；实际运行结果与未覆盖范围见[本次验收](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fmaterial-organization%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/material-organization/acceptance.md")。
 
 ## P01 — 最小能力组合
 
-依据[已验收设计](designs/completed/2026_09_18-01-最小能力组合接入与验收设计.md)，本批实现公共文档独立、单语 Guide、Guide 与 i18n。逐文件原要求由保留的 original 与精确补丁关联，changeHistory 保留前序适配；新增文件以无原件补丁登记。实际结果与边界见[验收记录](records/minimal-capabilities/acceptance.md)。
+依据[已验收设计](designs/completed/2026_09_18-01-最小能力组合接入与验收设计.md)，本批实现公共文档独立、单语 Guide、Guide 与 i18n。逐文件原要求由保留的 original 与精确补丁关联，changeHistory 保留前序适配；新增文件以无原件补丁登记。实际结果与边界见[验收记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fminimal-capabilities%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/minimal-capabilities/acceptance.md")。
 
 | 原要求与位置 | 新归属与调整 | 理由、能力影响与验证 |
 |---|---|---|
@@ -177,7 +177,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## P02 — 其余能力原样推广
 
-依据[第二批实施计划](designs/completed/2026_09_18-03-第二批能力推广实施计划.md)，扩展原样材料接入，保留首批未提交成果、原文身份和历史证据。逐段职责对照、方法演练及反例判断见[语义审查](records/capability-rollout/semantic-review.md)；当前运行结果见[实施验收](records/capability-rollout/acceptance.md)，不覆盖既有报告。
+依据[第二批实施计划](designs/completed/2026_09_18-03-第二批能力推广实施计划.md)，扩展原样材料接入，保留首批未提交成果、原文身份和历史证据。逐段职责对照、方法演练及反例判断见[语义审查](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-rollout%2Fsemantic-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-rollout/semantic-review.md")；当前运行结果见[实施验收](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-rollout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-rollout/acceptance.md")，不覆盖既有报告。
 
 | 原要求与位置 | 新归属与调整 | 理由、能力影响与验证方式 |
 |---|---|---|
@@ -197,7 +197,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## P03 — 能力退出、具体替换与持续保护
 
-依据[第三批设计](designs/completed/2026_09_20-01-第三批能力退出替换与整体验收设计.md)，补齐退出前提、保留内容与历史责任、具体替换以及总体架构的可识别关系检查。逐项语义判断见[审查记录](records/capability-lifecycle/semantic-review.md)，当前执行及版本边界见[实施验收](records/capability-lifecycle/acceptance.md)。前两批原始结果继续对应原版本，来源快照与冻结材料保持不变。
+依据[第三批设计](designs/completed/2026_09_20-01-第三批能力退出替换与整体验收设计.md)，补齐退出前提、保留内容与历史责任、具体替换以及总体架构的可识别关系检查。逐项语义判断见[审查记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-lifecycle%2Fsemantic-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-lifecycle/semantic-review.md")，当前执行及版本边界见[实施验收](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-lifecycle%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-lifecycle/acceptance.md")。前两批原始结果继续对应原版本，来源快照与冻结材料保持不变。
 
 | 原要求与位置 | 新归属与调整 | 理由、能力影响与验证方式 |
 |---|---|---|
@@ -214,7 +214,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## P04 — 能力维护材料归属
 
-依据：[能力维护材料归属决定](../.agents/notes/implemented/process/2026-09-21-capability-maintenance-ownership.zh.md)；实际执行与边界见[验证记录](records/capability-ownership/acceptance.md)。本轮仅调整长期能力维护的归属及其必要调用、导航和保护，不改变已声明的能力依赖与宿主交付契约。
+依据：[能力维护材料归属决定](../.agents/notes/implemented/process/2026-09-21-capability-maintenance-ownership.zh.md)；实际执行与边界见[验证记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-ownership/acceptance.md")。本轮仅调整长期能力维护的归属及其必要调用、导航和保护，不改变已声明的能力依赖与宿主交付契约。
 
 | 原位置与要求 | 当前归属与调整理由 | 能力影响与验证 |
 |---|---|---|
@@ -226,7 +226,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## U01 — Markdown 模块组合与内容归属
 
-依据[已验收设计](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md)，公共基础纳入全部既有 skills；可选模块归并为 Reference、Guide、Testing、Notes、Postmortem、i18n。项目通过 AGENTS 引用入口，内部 modules.json 继续维护归属与交付。Architecture、Subsystems 和纯查阅材料归 Reference；Cookbook、教程与开发操作归 Guide；测试政策归 Testing。所有独有条件、实例、恢复与历史要求保留，逐项落点见[实施记录](records/markdown-modules/acceptance.md)。
+依据[已验收设计](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md)，公共基础纳入全部既有 skills；可选模块归并为 Reference、Guide、Testing、Notes、Postmortem、i18n。项目通过 AGENTS 引用入口，内部 modules.json 继续维护归属与交付。Architecture、Subsystems 和纯查阅材料归 Reference；Cookbook、教程与开发操作归 Guide；测试政策归 Testing。所有独有条件、实例、恢复与历史要求保留，逐项落点见[实施记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fmarkdown-modules%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/markdown-modules/acceptance.md")。
 
 工具仅对两个专用 skill 的精确目标设置有前提的引用规则，保留其他链接、归属、代码依赖和循环检查；调用元数据检查归公共基础。接入与退出样例按六模块调整，Notes 依赖显式声明，不自动启用。双语、当前来源补丁与逐文件总账同步；历史原始证据与冻结内容不改写。静态通过与真实 Agent 行为分别报告。
 
@@ -238,7 +238,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## N03 — Notes 独立采用与双语退出
 
-依据[已验收设计](designs/completed/2026_09_22-02-Notes与i18n解耦设计.md)及[实施决定](../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)，Notes 只依赖公共基础；双语时两语同权，单语时英文为真源。具体命令、验收结果和覆盖缺口见[实施记录](records/notes-i18n-decoupling/acceptance.md)。
+依据[已验收设计](designs/completed/2026_09_22-02-Notes与i18n解耦设计.md)及[实施决定](../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)，Notes 只依赖公共基础；双语时两语同权，单语时英文为真源。具体命令、验收结果和覆盖缺口见[实施记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes-i18n-decoupling%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md")。
 
 | 原要求 | 调整与理由 | 能力影响与验证 |
 |---|---|---|
@@ -261,7 +261,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 [设计](designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md)将借鉴范围限定为 OKF、按需扩展的 JSON Schema、静态骨架、动态方法及 seed/lint 职责。上游方法依赖项目服务，不能原样用于原生文件工作流；设计要求保留调查与刷新方法，并适配工具调用和间接服务前提。现有模块写作契约、Notes 生命周期、双语和冻结历史保护继续由其原归属维护。
 
-本项新增[提案](../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)、设计入口和[来源调研](records/open-knowledge/source-review.md)，只记录设计及上游实验，没有交付目标工具或适配后的 Skill。已有模块组合与写作契约决定继续有效，没有决定被替代或归档。入口与提案由逐文件清单及精确补丁追踪，既有变更历史保留；调研 JSON 保持原始字节。文档检查只验证此次材料，真实宿主初始化、生成与刷新仍按设计另行验收。
+本项新增[提案](../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)、设计入口和[来源调研](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fsource-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/source-review.md")，只记录设计及上游实验，没有交付目标工具或适配后的 Skill。已有模块组合与写作契约决定继续有效，没有决定被替代或归档。入口与提案由逐文件清单及精确补丁追踪，既有变更历史保留；调研 JSON 保持原始字节。文档检查只验证此次材料，真实宿主初始化、生成与刷新仍按设计另行验收。
 
 ## K02 — 独立 seed/lint CLI 架构
 
@@ -286,7 +286,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 ## E01 — 删除无消费材料
 
-依据[清理决定](../.agents/notes/implemented/simplification/2026-09-22-remove-unconsumed-material.zh.md)，从 AGENTS 静态入口和 SKILL 动态方法追踪实际命令、导入与样例读取，删除无消费代码和重复导航。完整范围、证据与实际检查见[审计记录](records/entropy-reduction/acceptance.md)。
+依据[清理决定](../.agents/notes/implemented/simplification/2026-09-22-remove-unconsumed-material.zh.md)，从 AGENTS 静态入口和 SKILL 动态方法追踪实际命令、导入与样例读取，删除无消费代码和重复导航。完整范围、证据与实际检查见[审计记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fentropy-reduction%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/entropy-reduction/acceptance.md")。
 
 | 原材料与要求 | 调整及理由 | 能力影响与验证 |
 |---|---|---|
@@ -303,7 +303,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 `codebase-wiki` 承担首个领域场景，Reference 与 Guide 方法增强对应页面，Notes 和 Postmortem 保留独立记录职责，i18n 与链接检查作为专项能力。拟调整的是未来接入和执行方式；既有模块组合决定仍记录已实现行为，不因设计方向确认而归档历史或删除旧工具。各插件字段、首批交付集合与命令边界中尚未确认的细节列为开放事项。
 
-本项更新原提案及双语配对，保留 K01、K02 历史和当前精确补丁；新增[源码与依赖分析](records/open-knowledge/cli-source-map.md)及[静态导入原始结果](records/open-knowledge/cli-rule-imports.json)。分析区分规则所需依赖、产品集成、构建交付和目标适配；19 个源码文件、14 个直接包的统计只针对标明的规则 import 范围。既有实验 JSON 不变，文档与来源检查不构成目标 CLI、插件或真实 Agent 验收。
+本项更新原提案及双语配对，保留 K01、K02 历史和当前精确补丁；新增[源码与依赖分析](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md")及[静态导入原始结果](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-rule-imports.json#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-rule-imports.json")。分析区分规则所需依赖、产品集成、构建交付和目标适配；19 个源码文件、14 个直接包的统计只针对标明的规则 import 范围。既有实验 JSON 不变，文档与来源检查不构成目标 CLI、插件或真实 Agent 验收。
 
 ## L01 — 脚本职责归位
 
@@ -311,7 +311,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 交付清单明确 foundation 与 i18n 的新文件归属，受管理范围、TypeScript 检查和来源发现纳入验收新位置；交付材料不得依赖 seed 专用检查或验收目录。导入、临时宿主复制、退出处理和错误注入同步调整，以独立宿主的真实流程验证交付完整性。文档说明分别归入[模块检查](../scripts/maintenance/README.zh.md)、[接入验收](../packages/cli/tests/adoption/README.zh.md)与各领域入口。原 shared 说明的解析、发现、条件引用、清理职责和调用方验证要求全部迁入相应说明。
 
-当前来源条目保留 original、历史变更和移动前目标，新目标及精确补丁按字节更新；被拆分的说明保留原历史来源，新的验收说明单独记录。历史 Markdown 只修复有效链接，来源快照、原始输出和冻结 Notes 不改写。本次已有 OpenKnowledge 改动保持原样。实际命令、结果与覆盖限制由[本轮实施记录](records/script-layout/acceptance.md)维护。
+当前来源条目保留 original、历史变更和移动前目标，新目标及精确补丁按字节更新；被拆分的说明保留原历史来源，新的验收说明单独记录。历史 Markdown 只修复有效链接，来源快照、原始输出和冻结 Notes 不改写。本次已有 OpenKnowledge 改动保持原样。实际命令、结果与覆盖限制由[本轮实施记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fscript-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/script-layout/acceptance.md")维护。
 
 ## K04 — 先抽取独立 CLI，再整合现有能力
 
@@ -332,7 +332,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 | 产品配置支持多层覆盖，完整 lint 与产品扫描范围不同 | 单项目严格配置，共用显式文件与目录的范围，项目 ignore 与 MDX 检查明确执行 | 路径、空范围、映射覆盖、ignore 继承与 MDX 正反例 |
 | Skill 依赖 MCP、服务预览与链接索引 | 保留调查、范围及页面确认、来源、profile、刷新和日志方法；改用原生文件与 bv lint，声明图谱和事实核对限度 | 格式检查、隔离宿主生成和真实代码变更刷新 |
 
-逐文件上游原文、目标、哈希和补丁进入清单，来源基线固定为 `d167c0252601810781c408417c65b215ccee846f`。原有代码和历史不改写；工作区新增包入口与检查接入不改变既有工具职责。具体版本、操作和覆盖限度见[本轮验收记录](records/open-knowledge/cli-acceptance-20260923/acceptance.md)。
+逐文件上游原文、目标、哈希和补丁进入清单，来源基线固定为 `d167c0252601810781c408417c65b215ccee846f`。原有代码和历史不改写；工作区新增包入口与检查接入不改变既有工具职责。具体版本、操作和覆盖限度见[本轮验收记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-acceptance-20260923%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-acceptance-20260923/acceptance.md")。
 
 ## K06 — 内置 Pack 文件树解耦设计
 
@@ -344,7 +344,7 @@ M14：根 `LICENSE` 保留 seed 原有 James Bang 版权；新增 `NOTICE` 说�
 
 按[文件树设计](designs/completed/2026_09_23-02-内置Pack文件树解耦设计.md)，将现有 TypeScript 常量实际生成的 12 份 Wiki 文件原样迁入 `packages/cli/assets/packs/codebase-wiki/`，包括 5 份目录说明、5 份模板、首页与日志。`pack.ts` 改为读取普通文件树，包含隐藏目录并保留 Buffer 字节；拒绝符号链接与非普通文件。seed 将相对路径放到 content.dir 下，先完成资源读取和路径计划，再沿用原有创建／保留逻辑。
 
-迁移前后的 16 份生成文件（含配置和 Skills）路径及 SHA-256 一致。独立安装实际包含 12 份 Pack 文件，其中 10 份位于隐藏目录；安装后的输出再次与基线一致。隔离测试修改资源、新增模板后无需重新构建即可改变新项目结果，不可读资源在写入前失败。预览、重跑、配置和 Skills 行为继续由原测试验证，详见[验收记录](records/open-knowledge/pack-tree-20260923/acceptance.md)。
+迁移前后的 16 份生成文件（含配置和 Skills）路径及 SHA-256 一致。独立安装实际包含 12 份 Pack 文件，其中 10 份位于隐藏目录；安装后的输出再次与基线一致。隔离测试修改资源、新增模板后无需重新构建即可改变新项目结果，不可读资源在写入前失败。预览、重跑、配置和 Skills 行为继续由原测试验证，详见[验收记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fpack-tree-20260923%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/pack-tree-20260923/acceptance.md")。
 
 本次没有改写 Pack 正文，没有增加自定义 Pack、变量替换、自动升级或 AGENTS.md 入口。历史上游 starter.ts、第一阶段映射与验收记录不变；新的资源条目以本次迁移前生成文件为字节来源，关联原 Pack 实现快照及既有 OpenKnowledge 来源。当前 pack.ts 的补丁保留从原常量到读取器的演进，不能将读取器误认为上游原样实现。
 
@@ -376,7 +376,7 @@ content.dir 限定为项目内的非根内容子目录，以隔离公共与 Pack
 
 ## L04 — Legacy 生成别名范围与真实 clone 恢复
 
-根 `docs/` 与 `scripts/` 的生成文档别名退出双语维护，包内真实源文件继续完整检查，Markdown 链接检查保留原范围。源文件的配对确认进入正常 Git 历史，避免将未跟踪生成副本作为恢复基线。已批准的范围补丁与实际结果见[最终验收](records/legacy-package/20260923-final-acceptance.md)。
+根 `docs/` 与 `scripts/` 的生成文档别名退出双语维护，包内真实源文件继续完整检查，Markdown 链接检查保留原范围。源文件的配对确认进入正常 Git 历史，避免将未跟踪生成副本作为恢复基线。已批准的范围补丁与实际结果见[最终验收](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-package%2F20260923-final-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-package/20260923-final-acceptance.md")。
 
 隔离仓库验收保留 symlink，使用 `git clone --no-local` 创建不含私有配对快照 refs 的新 clone，重新安装和构建后验证源文件索引、历史恢复及生成别名确认拒绝。50 次命令验证通过；设计归入 completed，相关 Note 转为 implemented，独立理由仍有效的旧记录保留。
 
@@ -408,19 +408,19 @@ Notes 与独立安装验收的根命令转发给 legacy 包已有命令。能力
 
 ## L10 — 结束 DSH 持续目标追溯
 
-DSH/legacy 引入收束为冻结历史，保留来源提交、许可、快照、补丁及验收证据。旧条目原样归入 `historicalFiles`，停止比较当前目标和要求新增 legacy 文件登记；CLI/OpenKnowledge 活动条目保持原检查。普通 legacy 与工作区开发不再刷新 DSH 补丁、目标哈希或本总账。未来主动引入上游改动时单独记录该次来源；边界见[收束记录](records/legacy-package/20260923-dsh-provenance-closure.md)。
+DSH/legacy 引入收束为冻结历史，保留来源提交、许可、快照、补丁及验收证据。旧条目原样归入 `historicalFiles`，停止比较当前目标和要求新增 legacy 文件登记；CLI/OpenKnowledge 活动条目保持原检查。普通 legacy 与工作区开发不再刷新 DSH 补丁、目标哈希或本总账。未来主动引入上游改动时单独记录该次来源；边界见[收束记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-package%2F20260923-dsh-provenance-closure.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-package/20260923-dsh-provenance-closure.md")。
 
 ## K10 — CLI 测试承接与独立安装验收
 
-按[测试修订设计](designs/completed/2026_09_23-04-CLI测试承接与独立安装验收修订设计.md)承接固定 OpenKnowledge 基线的相关行为断言，沿用 node:test。配置发现保留原输入与预期；HTTP Schema 案例提取纯校验，CLI 的执行失败、范围及文件保护按既有抽取约定适配。[逐案例表](records/open-knowledge/cli-tests-20260923/upstream-cases.md)记录每项去向及理由；未找到上游直接规则用例的边界明确标为本地补充。
+按[测试修订设计](designs/completed/2026_09_23-04-CLI测试承接与独立安装验收修订设计.md)承接固定 OpenKnowledge 基线的相关行为断言，沿用 node:test。配置发现保留原输入与预期；HTTP Schema 案例提取纯校验，CLI 的执行失败、范围及文件保护按既有抽取约定适配。[逐案例表](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-tests-20260923%2Fupstream-cases.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-tests-20260923/upstream-cases.md")记录每项去向及理由；未找到上游直接规则用例的边界明确标为本地补充。
 
-包内 test 先构建，根 test:tools 移除重复构建。新增真实 tarball 安装验收与完整入口；产物、日志归 packages/cli/.artifacts，权限条件不足报告 uncovered。故障注入仅存在于测试构建；未新增运行参数、生产插件机制或服务依赖。活动 CLI 目标与补丁按本条更新，DSH historicalFiles、旧上游快照及历史验收原件保持不变。[验收记录](records/open-knowledge/cli-tests-20260923/acceptance.md)维护本轮结果。
+包内 test 先构建，根 test:tools 移除重复构建。新增真实 tarball 安装验收与完整入口；产物、日志归 packages/cli/.artifacts，权限条件不足报告 uncovered。故障注入仅存在于测试构建；未新增运行参数、生产插件机制或服务依赖。活动 CLI 目标与补丁按本条更新，DSH historicalFiles、旧上游快照及历史验收原件保持不变。[验收记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-tests-20260923%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-tests-20260923/acceptance.md")维护本轮结果。
 
 ## K11 — 公共契约与 Pack 静态规则实施
 
-框架单独交付公共 OKF 契约，Pack 文件树交付入口、首次生成与刷新流程及五类目录契约。旧 Skill 和参考文件的逐项去向、去重与歧义处理见[来源映射](records/static-contracts/source-mapping.md)。普通页面审查与整库完成标记分开；profile 改变触发重新调查覆盖。
+框架单独交付公共 OKF 契约，Pack 文件树交付入口、首次生成与刷新流程及五类目录契约。旧 Skill 和参考文件的逐项去向、去重与歧义处理见[来源映射](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fstatic-contracts%2Fsource-mapping.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/static-contracts/source-mapping.md")。普通页面审查与整库完成标记分开；profile 改变触发重新调查覆盖。
 
-seed 取消 Skill 安装及 --skills-dir，按文件保护项目公共契约和 Pack 资源；配置边界拒绝解析到项目根或既有 lint 排除的工具目录。根 AGENTS 只提供手动接入指引，不自动写入。知识 lint 不解析 Markdown 契约；独立安装验收单独检查资源路径、字节和链接。实际检查、Agent 演练及未覆盖范围见[实施记录](records/static-contracts/acceptance.md)。
+seed 取消 Skill 安装及 --skills-dir，按文件保护项目公共契约和 Pack 资源；配置边界拒绝解析到项目根或既有 lint 排除的工具目录。根 AGENTS 只提供手动接入指引，不自动写入。知识 lint 不解析 Markdown 契约；独立安装验收单独检查资源路径、字节和链接。实际检查、Agent 演练及未覆盖范围见[实施记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fstatic-contracts%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/static-contracts/acceptance.md")。
 
 活动 CLI 清单继续维护当前源文件及差异；退出交付的三份 Skill/参考条目转为 historicalFiles，保留其上游原文、旧补丁和退出前目标哈希。该处理只冻结已删除的交付文件，不结束其余 CLI 追溯。新增契约与方法记录原适配版快照及固定上游关联；本轮之前的快照、历史输出与冻结 Notes 不改写。现有 proposed Note 仍拥有后续能力整合的独立理由，本轮只更新其中静态交付实现，无完整替代或归档。
 
@@ -428,7 +428,7 @@ seed 取消 Skill 安装及 --skills-dir，按文件保护项目公共契约和 
 
 codebase-wiki 在 `.belveth/entrance-snippet.md` 维护合入宿主根 AGENTS.md 的入口文字及路径调整规则。CLI README 保留通用手动接入操作并链接 Pack 归属，Pack SCHEMA 的接入路由指向片段；原入口正文原样迁移，避免多个 Pack 的专属文字集中在 CLI README。seed 继续原样复制资源并保护已有文件，不增加合并机制、语言选择或多 Pack 同时启用。
 
-独立安装验收增加默认、非默认与嵌套内容根的片段合入和链接核对，验证重跑保留宿主根指令及已编辑片段。来源对应、实际验证和覆盖边界见[入口修订记录](records/static-contracts/entrance-snippet-20260924/acceptance.md)。本轮不调整 i18n 清单，仅同步原有双语文档；前序验收输出保留原版本结果。
+独立安装验收增加默认、非默认与嵌套内容根的片段合入和链接核对，验证重跑保留宿主根指令及已编辑片段。来源对应、实际验证和覆盖边界见[入口修订记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fstatic-contracts%2Fentrance-snippet-20260924%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/static-contracts/entrance-snippet-20260924/acceptance.md")。本轮不调整 i18n 清单，仅同步原有双语文档；前序验收输出保留原版本结果。
 
 ## K13 — 固定 MVP 知识维护设计
 
@@ -440,7 +440,7 @@ codebase-wiki 在 `.belveth/entrance-snippet.md` 维护合入宿主根 AGENTS.md
 
 [统一 CLI 决定](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)将公共文档、Notes 和 i18n 接入同一可执行包。CLI 解析参数并呈现结构化结果；领域函数显式接收宿主路径。有限 `checks` 选择保留原宿主范围，旧配置仍为 Wiki-only；全量检查只执行一次，保留独立失败和实际覆盖范围。
 
-Wiki 实现从 lint 聚合中分离到 `wiki-lint.ts`，规则行为保持；新聚合不把公共 Markdown 或 Notes 误当成 OKF 内容。静态资源只有 assets 一份可编辑源，运行时只适配真实 Markdown 链接。安装后链接、字节和历史行为验证接替旧包生成链与通用模块登记。配置路径、确认与归档格式、来源许可保留，旧包源码和产物取得方式见[实施记录](records/legacy-cli-integration/acceptance.md)。
+Wiki 实现从 lint 聚合中分离到 `wiki-lint.ts`，规则行为保持；新聚合不把公共 Markdown 或 Notes 误当成 OKF 内容。静态资源只有 assets 一份可编辑源，运行时只适配真实 Markdown 链接。安装后链接、字节和历史行为验证接替旧包生成链与通用模块登记。配置路径、确认与归档格式、来源许可保留，旧包源码和产物取得方式见[实施记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md")。
 
 原有 OpenKnowledge 活动条目随代码及说明更新，拆出的 Wiki 实现登记整合前原文；DSH historicalFiles、历史补丁和固定上游快照保持不变。完整 Wiki 内容、维护索引和通用插件继续由各自提案拥有，工具整合不等于它们已经验收。
 
@@ -448,10 +448,10 @@ Wiki 实现从 lint 聚合中分离到 `wiki-lint.ts`，规则行为保持；新
 
 [测试与维护目录决定](../.agents/notes/implemented/process/2026-11-09-test-and-maintenance-layout.zh.md)将可执行测试与整仓恢复验收集中到 packages/cli/tests，仓库维护程序归入 scripts/maintenance。工作区和包使用相同的 workspace、wiki-package、host-package 验收名称，保留各自断言、输出位置及覆盖状态，不增加旧名转发。领域单元测试保持原位。
 
-活动 OpenKnowledge 条目保留来源身份，移动目标登记 previousTarget，补丁与目标哈希按当前路径更新。历史原文、historicalFiles 和历史补丁保持不变；历史 Markdown 仅修复指向当前目标的导航，已登记导航参考随之更新哈希。[实施记录](records/test-layout/acceptance.md)维护 PDCA、独立审查及实际验证边界。
+活动 OpenKnowledge 条目保留来源身份，移动目标登记 previousTarget，补丁与目标哈希按当前路径更新。历史原文、historicalFiles 和历史补丁保持不变；历史 Markdown 仅修复指向当前目标的导航，已登记导航参考随之更新哈希。[实施记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Ftest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/test-layout/acceptance.md")维护 PDCA、独立审查及实际验证边界。
 
 ## K16 — 项目文档与交付规则分离
 
 [项目文档归属决定](../.agents/notes/implemented/process/2026-11-09-project-documentation-ownership.zh.md)将根 docs 改为实际项目文档目录，交付规则继续由 packages/cli/assets 维护。MVP 产品设计移入 docs/designs，保留正文、状态和实施边界，只修必要链接；来源引入设计与历史证据继续归 migration。当前说明与包内规则分别声明扫描和双语范围，既有中文设计具有明确格式例外。
 
-配对清单的可选 terminology 只选择简报术语输入，默认宿主路径及 seed 交付保持原样。仓库提示词检查通过已有项目选择参数读取包内资源。新生成记录和当前诊断不再引用固定的规则目录。活动 OpenKnowledge 条目按本轮正文与链接更新补丁及哈希，冻结来源、历史补丁和原始结果不改写。[实施记录](records/documentation-ownership/acceptance.md)维护实际验收与独立审查。
+配对清单的可选 terminology 只选择简报术语输入，默认宿主路径及 seed 交付保持原样。仓库提示词检查通过已有项目选择参数读取包内资源。新生成记录和当前诊断不再引用固定的规则目录。活动 OpenKnowledge 条目按本轮正文与链接更新补丁及哈希，冻结来源、历史补丁和原始结果不改写。[实施记录](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdocumentation-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/documentation-ownership/acceptance.md")维护实际验收与独立审查。

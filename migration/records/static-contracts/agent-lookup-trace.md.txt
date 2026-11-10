@@ -1,8 +1,0 @@
-# Actual read trace
-
-1. `/tmp/repo-seed-run-b2befb6c10/AGENTS.md` — Read the host instructions and identify the knowledge lookup entrypoint.
-2. `/tmp/repo-seed-run-b2befb6c10/docs/knowledge/OVERVIEW.md` — Locate the catalog and checkout knowledge pages relevant to pricing and validation precedence.
-3. `/tmp/repo-seed-run-b2befb6c10/docs/knowledge/modules/catalog.md` — Read notebook and pen prices, product lookup failure, and the linked checkout behavior.
-4. `/tmp/repo-seed-run-b2befb6c10/docs/knowledge/modules/checkout.md` — Read the total formula and the stated ordering of quantity validation before product lookup.
-5. `/tmp/repo-seed-run-b2befb6c10/src/catalog.js` — Verify the current product prices and unknown-product error against source.
-6. `/tmp/repo-seed-run-b2befb6c10/src/checkout.js` — Verify the arithmetic and actual quantity-validation order against source.

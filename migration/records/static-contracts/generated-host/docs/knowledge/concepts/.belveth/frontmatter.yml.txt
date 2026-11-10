@@ -1,5 +1,0 @@
-title: Concepts
-description: Glossary of domain terms and core abstractions.
-tags:
-  - wiki
-  - concept

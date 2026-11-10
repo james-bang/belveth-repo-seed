@@ -1,9 +1,9 @@
 # OpenKnowledge 独立 CLI 抽取设计
 
 - 日期：2026-09-23。
-- 状态：已验收。设计验收时尚未实施；当前第一阶段已完成，实际范围与结果见[验收记录](../../records/open-knowledge/cli-acceptance-20260923/acceptance.md)。
+- 状态：已验收。设计验收时尚未实施；当前第一阶段已完成，实际范围与结果见[验收记录](../../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-acceptance-20260923%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-acceptance-20260923/acceptance.md")。
 - 来源：brainstorming 关于先抽取上游能力、后整合现有能力的设计讨论。
-- 关联：[总体设计](../2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md)、[对应提案](../../../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)、[源码与依赖分析](../../records/open-knowledge/cli-source-map.md)。
+- 关联：[总体设计](../2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md)、[对应提案](../../../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)、[源码与依赖分析](../../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md")。
 
 ## 1 目标与范围
 
@@ -70,7 +70,7 @@ flowchart TD
 | MDX 项目规则 | `packages/core/src/markdown/lint/okf-project/rules.ts` | 接入 `project-no-mdx`，上游 CLI 尚未调用此规则 |
 | Wiki 与 OKF 方法 | `packages/server/assets/skills/packs/codebase-wiki/`、`okf/` | 连同参考文件移除服务前提，采用原生文件工具和主动 lint |
 
-[源码与依赖分析](../../records/open-knowledge/cli-source-map.md)列出调用链、规则文件和直接第三方包；其中 19 个源码文件、14 个直接包只代表注明的规则静态 import 范围，不是完整 CLI 或安装依赖总数。外围还涉及参数、ignore 和 JSONC 处理；最终依赖以独立打包、安装和运行验证为准。
+[源码与依赖分析](../../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md")列出调用链、规则文件和直接第三方包；其中 19 个源码文件、14 个直接包只代表注明的规则静态 import 范围，不是完整 CLI 或安装依赖总数。外围还涉及参数、ignore 和 JSONC 处理；最终依赖以独立打包、安装和运行验证为准。
 
 MCP、HTTP、编辑器、CRDT、数据库、监听、遥测、安装上报及服务锁不进入运行链。不通过引入完整 server 包复用少量函数，也不凭 dependencies 列表或打包器裁剪推断交付物已独立。内置 Schema 是运行真源，不依赖服务导出的 `.ok/okf/` 副本。
 

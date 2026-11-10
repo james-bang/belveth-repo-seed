@@ -1,3 +1,0 @@
-$ tsc --noEmit && pnpm --filter @belveth/legacy lint && pnpm --filter @belveth/cli lint
-$ tsc --noEmit
-$ tsc --noEmit

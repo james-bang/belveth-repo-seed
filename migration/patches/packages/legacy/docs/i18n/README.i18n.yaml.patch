@@ -1,9 +1,0 @@
---- migration/upstream/docs/i18n/README.i18n.yaml.txt
-+++ b/packages/legacy/docs/i18n/README.i18n.yaml
-@@ -4,3 +4,3 @@
--#   pnpm run verify-translation-pairing --write docs/i18n/README.md
--README.md: 2ff8fc62f21d58a4d31b8aadd80c7a0c14556e6d
--README.zh.md: 2e0c183f6f9374c08d698fbd7109eb4e59f87c10
-+#   bv-legacy verify-translation-pairing --write packages/legacy/docs/i18n/README.md
-+README.md: 03bc75367154866b7389c078a41bf9e3a5b9db5f
-+README.zh.md: 46c4041f410d76787560e27d959d0246247ba8b2

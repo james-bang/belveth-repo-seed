@@ -4,6 +4,8 @@ Status: implemented
 
 [English](2026-11-09-project-documentation-ownership.md) | 中文
 
+[证据退役决定](2026-11-10-migration-evidence-retirement.zh.md)维护历史来源材料的当前 Git 存储，本决定继续维护项目与交付归属。
+
 ## 问题
 
 根 docs 是 CLI（命令行界面）规则资源的别名，表面上的项目文档目录实际编辑的是交付给其他项目的材料。MVP 产品设计也放在来源引入设计之中。简报固定的术语路径让仓库依赖该别名，尽管术语与项目页面具有不同归属。
@@ -28,4 +30,4 @@ Status: implemented
 
 ## 后果
 
-维护者可以编辑项目说明而不改变宿主模板。直接使用旧别名的消费方需要改用规范资源或实际项目页面。terminology 字段增加一个经过校验的宿主配置输入，默认宿主无须迁移。冻结来源、历史补丁、封存 Notes 和原始证据保持字节不变。[执行记录](../../../../migration/records/documentation-ownership/acceptance.md)维护 PDCA、独立审查及实际结果。
+维护者可以编辑项目说明而不改变宿主模板。直接使用旧别名的消费方需要改用规范资源或实际项目页面。terminology 字段增加一个经过校验的宿主配置输入，默认宿主无须迁移。冻结来源、历史补丁、封存 Notes 和原始证据保持字节不变。[执行记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdocumentation-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/documentation-ownership/acceptance.md")维护 PDCA、独立审查及实际结果。

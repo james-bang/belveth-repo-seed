@@ -1,12 +1,14 @@
 /** Exercise real public commands in a copied repository, including committed recovery and rejecting violations. */
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
+import { markdownFiles } from '../src/markdown/markdown-scope.ts'
+import { parseMarkdown, visitMarkdown } from '../src/markdown/markdown.ts'
 
 const seed = resolve(import.meta.dirname, '../../..')
+const archiveRevision = '511e68abda0a203c1a57ac2e425d5220eb2a220f'
 const workspace = mkdtempSync(join(tmpdir(), 'belveth-seed-acceptance-'))
 let root = join(workspace, 'origin')
 const results: { name: string; command: string; expectedExit: number; actualExit: number | null; output: string }[] = []
@@ -50,13 +52,14 @@ try {
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('build independent CLI', 'build:cli')
   run('initialize independent Git database', 'git', ['init', '--quiet', '--initial-branch=main'])
+  run('import retained migration archive', 'git', ['fetch', '--quiet', '--no-tags', seed, archiveRevision])
+  run('retain migration archive as an ancestor', 'git', ['reset', '--soft', archiveRevision])
   run('set fixture author', 'git', ['config', 'user.name', 'Seed acceptance'])
   run('set fixture email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
   run('stage independent seed', 'git', ['add', '.'])
   run('commit recovery baseline', 'git', ['commit', '--quiet', '-m', 'Independent seed baseline'])
   baselineRevision = run('identify independent baseline', 'git', ['rev-parse', 'HEAD']).trim()
   pnpm('baseline public aggregate', 'test:docs')
-  pnpm('baseline frozen evidence', 'verify-migration')
   pnpm('independent tool typecheck', 'lint')
   pnpm('independent CLI regression tests', 'test:tools')
 
@@ -73,7 +76,8 @@ try {
   assert.ok(lstatSync(join(root, 'docs')).isDirectory())
   assert.ok(!lstatSync(join(root, 'docs')).isSymbolicLink())
   assert.ok(existsSync(join(root, 'scripts/maintenance/verify-capabilities.ts')))
-  assert.ok(existsSync(join(root, 'scripts/maintenance/verify-migration.ts')))
+  assert.ok(!existsSync(join(root, 'scripts/maintenance/verify-migration.ts')))
+  for (const directory of ['migration/upstream', 'migration/patches', 'migration/records']) assert.ok(!existsSync(join(root, directory)))
   assert.ok(existsSync(join(root, 'scripts/maintenance/tsconfig.json')))
   assert.ok(!existsSync(join(root, 'tsconfig.json')))
   assert.ok(!existsSync(join(root, 'migration/scripts/verify-migration.ts')))
@@ -84,6 +88,26 @@ try {
   assert.equal(run('clone does not inherit private snapshot refs', 'git', ['for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots']).trim(), '')
   run('install cloned workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('build CLI in fresh clone', 'build:cli')
+  run('retained archive survives an ordinary clone', 'git', ['merge-base', '--is-ancestor', archiveRevision, 'HEAD'])
+  const historicalTargets = new Set<string>()
+  for (const file of markdownFiles(root)) {
+    visitMarkdown(parseMarkdown(readFileSync(file.abs, 'utf8')), node => {
+      if (node.type !== 'link' && node.type !== 'definition' && node.type !== 'image') return
+      const target = resolve(dirname(file.abs), node.url.split(/[?#]/)[0])
+      if (![join(root, 'migration/README.md'), join(root, 'migration/README.zh.md')].includes(target)) return
+      const query = new URL(node.url, 'https://archive.invalid/').searchParams
+      if (!query.has('ref') && !query.has('path')) return
+      assert.equal(query.get('ref'), archiveRevision)
+      const path = query.get('path')
+      assert.ok(path)
+      historicalTargets.add(path)
+    })
+  }
+  assert.ok(historicalTargets.size > 0)
+  for (const path of historicalTargets) run(`historical link resolves: ${path}`, 'git', ['cat-file', '-e', `${archiveRevision}:${path}`])
+  for (const path of ['migration/upstream/AGENTS.md.txt', 'migration/patches/packages/cli/src/config.ts.patch', 'migration/records/legacy-cli-integration/acceptance.md']) {
+    assert.ok(run(`read archived material: ${path}`, 'git', ['show', `${archiveRevision}:${path}`]).length > 0)
+  }
   pnpm('fresh clone maintenance and CLI types pass', 'lint')
   write('scripts/maintenance/typecheck-acceptance.ts', 'const maintenanceTypecheckProbe: never = "typecheck must reject this";\n')
   try {
@@ -143,14 +167,14 @@ try {
     write(migrationDesign, original(migrationDesign) + '\nA design paragraph\nsplit across lines.\n')
     pnpm('migration design paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
   })
-  const migrationRecord = 'migration/records/batch-one/acceptance.md'
-  mutate(migrationRecord, () => {
-    write(migrationRecord, original(migrationRecord) + '\n[Broken](missing-migration-record.md)\n')
-    pnpm('migration record links scanned', 'test:docs', [], 1, 'missing-migration-record.md')
+  const engineeringRecord = 'docs/records/migration-retirement/acceptance.md'
+  mutate(engineeringRecord, () => {
+    write(engineeringRecord, original(engineeringRecord) + '\n[Broken](missing-engineering-record.md)\n')
+    pnpm('engineering record links scanned', 'test:docs', [], 1, 'missing-engineering-record.md')
   })
-  mutate(migrationRecord, () => {
-    write(migrationRecord, original(migrationRecord) + '\nA record paragraph\nsplit across lines.\n')
-    pnpm('migration record paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
+  mutate(engineeringRecord, () => {
+    write(engineeringRecord, original(engineeringRecord) + '\nA record paragraph\nsplit across lines.\n')
+    pnpm('engineering record paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
   })
   mutate('docs/acceptance/workflow.zh.md', () => {
     write('docs/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')
@@ -164,54 +188,6 @@ try {
     write('.agents/skills/dsh-translate-docs/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: true\n')
     pnpm('manual-only mismatch rejected by aggregate', 'test:docs', [], 1, 'manual-only')
   })
-  mutate('packages/cli/src/markdown/markdown.ts', () => {
-    write('packages/cli/src/markdown/markdown.ts', original('packages/cli/src/markdown/markdown.ts') + '\n// Undocumented adaptation\n')
-    pnpm('legacy evolves without refreshing DSH hashes', 'verify-migration')
-  })
-  for (const unrecorded of ['packages/cli/src/markdown/unrecorded.ts', 'packages/cli/tests/adoption/unrecorded.ts', 'packages/cli/tests/adoption/fixtures/unrecorded.py']) {
-    write(unrecorded, '')
-    try {
-      pnpm(`new legacy file ${unrecorded} needs no DSH ledger entry`, 'verify-migration')
-    } finally {
-      rmSync(join(root, unrecorded))
-    }
-  }
-  mutate('packages/cli/src/config.ts', () => {
-    write('packages/cli/src/config.ts', original('packages/cli/src/config.ts') + '\n// Unrecorded OpenKnowledge adaptation\n')
-    pnpm('CLI evolves without refreshing import hashes', 'verify-migration')
-  })
-  const frozenLedger = original('migration/files.json')
-  const ledger = JSON.parse(frozenLedger) as {
-    files: { original: string | null; patch: string | null }[]
-    historicalFiles: { original: string | null; patch: string | null }[]
-    references: { path: string }[]
-  }
-  for (const [name, path] of [
-    ['CLI original', ledger.files.find(file => file.original !== null)!.original!],
-    ['CLI patch', ledger.files.find(file => file.patch !== null)!.patch!],
-    ['DSH original', ledger.historicalFiles.find(file => file.original !== null)!.original!],
-    ['DSH patch', ledger.historicalFiles.find(file => file.patch !== null)!.patch!],
-    ['recorded reference', ledger.references[0].path],
-  ]) {
-    mutate(path, () => {
-      write(path, original(path) + '\nAltered historical evidence.\n')
-      pnpm(`changed ${name} rejected`, 'verify-migration', [], 1, path)
-      if (name === 'CLI original') {
-        pnpm('daily documentation checks do not require import hash updates', 'test:docs')
-        pnpm('full self-check retains evidence protection', 'test:all', [], 1, 'preserved evidence changed')
-      }
-    })
-  }
-  const missingEvidence = ledger.files.find(file => file.original !== null)!.original!
-  const evidenceBytes = readFileSync(join(root, missingEvidence))
-  try {
-    rmSync(join(root, missingEvidence))
-    pnpm('missing frozen evidence rejected', 'verify-migration', [], 1, 'recorded file is missing')
-  } finally {
-    writeFileSync(join(root, missingEvidence), evidenceBytes)
-  }
-  assert.equal(original('migration/files.json'), frozenLedger)
-  pnpm('restored frozen evidence passes', 'verify-migration')
   mutate('docs/acceptance/workflow.i18n.yaml', () => {
     write('docs/acceptance/workflow.i18n.yaml', original('docs/acceptance/workflow.i18n.yaml').replace(/workflow.md: [a-f0-9]{40}/, `workflow.md: ${'1'.repeat(40)}`))
     pnpm('missing recovery object fails loudly', 'gen-translation-brief', ['docs/acceptance/workflow.md'], 2, 'git cat-file')
@@ -226,8 +202,8 @@ try {
   pnpm('restored aggregate passes', 'test:docs')
   complete = true
 } finally {
-  mkdirSync(join(seed, 'migration/.artifacts'), { recursive: true })
-  writeFileSync(join(seed, 'migration/.artifacts/acceptance.json'), JSON.stringify({ complete, baselineRevision, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'migration/files.json'))).digest('hex'), node: process.version, source: 'c291e7961a515f6d7af9304e7fd1d257929aef26', isolatedRoot: root, results }, null, 2) + '\n')
+  mkdirSync(join(seed, 'packages/cli/.artifacts'), { recursive: true })
+  writeFileSync(join(seed, 'packages/cli/.artifacts/workspace-acceptance.json'), JSON.stringify({ complete, baselineRevision, archiveRevision, node: process.version, isolatedRoot: root, results }, null, 2) + '\n')
   if (complete) rmSync(workspace, { recursive: true, force: true })
   else console.error(`Failed fixture retained for diagnosis: ${root}`)
 }

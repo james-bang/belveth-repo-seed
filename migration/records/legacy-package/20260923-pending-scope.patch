@@ -1,7 +1,0 @@
---- a/scripts/i18n/translation-pairing.manifest.json
-+++ b/scripts/i18n/translation-pairing.manifest.json
-@@ -26 +26,3 @@
--    "packages/legacy/.agents/notes/archived/**"
-+    "packages/legacy/.agents/notes/archived/**",
-+    "docs/**",
-+    "scripts/**"

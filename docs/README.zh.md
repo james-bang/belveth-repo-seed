@@ -36,7 +36,7 @@ description: "理解 BelVeth 已实现的架构，并查找产品设计。"
 | 安装后的 CLI 用法与公开命令 | CLI README |
 | 交付给其他项目的规则与模板 | packages/cli/assets |
 | 当前决定理由 | 根 Agent Notes |
-| 来源快照与迁移证据 | migration |
+| 来源快照与迁移证据 | [迁移 Git 留档](../migration/README.zh.md#archive) |
 
 项目页面在适用处链接交付规则。编辑项目文档不会改变 seed 的交付内容。
 

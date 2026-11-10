@@ -1,8 +1,0 @@
---- migration/upstream/scripts/verify-skill-invocation-metadata.ts.txt
-+++ b/packages/legacy/scripts/skills/verify-skill-invocation-metadata.ts
-@@ -3 +3 @@
-- * @module scripts/verify-skill-invocation-metadata
-+ * @module scripts/skills/verify-skill-invocation-metadata
-@@ -10 +10 @@
--const ROOT = resolve(import.meta.dirname, '..')
-+const ROOT = resolve(process.cwd())

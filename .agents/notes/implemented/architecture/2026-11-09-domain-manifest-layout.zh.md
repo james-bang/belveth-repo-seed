@@ -28,4 +28,4 @@ Markdown 扫描范围与文档预算归 .belveth/docs，双语范围归 .belveth
 
 ## 后果
 
-当前路径直接说明职责。已有接入者需先移动配置并更新引用，再启用新的共享材料流程；seed 不负责该迁移。目标冲突需要显式合并。仅移动路径不授权确认翻译、修改归档或注册 Git driver。[执行记录](../../../../migration/records/domain-manifest-layout/acceptance.md)维护 PDCA、独立审查与实际验证边界。
+当前路径直接说明职责。已有接入者需先移动配置并更新引用，再启用新的共享材料流程；seed 不负责该迁移。目标冲突需要显式合并。仅移动路径不授权确认翻译、修改归档或注册 Git driver。[执行记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdomain-manifest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/domain-manifest-layout/acceptance.md")维护 PDCA、独立审查与实际验证边界。

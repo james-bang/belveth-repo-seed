@@ -1,5 +1,5 @@
 ---
-description: "检查交付资源、冻结引入证据及指定宿主的退出前提。"
+description: "检查交付资源及指定宿主的退出前提。"
 ---
 
 # 资源交付与退出检查
@@ -31,9 +31,9 @@ description: "检查交付资源、冻结引入证据及指定宿主的退出前
 
 ## 历史证据
 
-从仓库根目录运行 `pnpm run verify-migration`。[verify-migration.ts](verify-migration.ts)校验[冻结账本](../../migration/files.json)中保留的原文、补丁和参考文件哈希。两份文件列表均描述已完成引入；历史目标路径与哈希不约束当前代码，也不要求登记新文件。证据缺失或变化时失败，不写文件。清单和输入被同时修改仍由 Git 审查保护。
+通过[迁移 Git 留档](../../migration/README.zh.md#archive)读取来源原文、适配补丁及分版本结果。原工作区证据检查随副本退役，普通源码修改无需更新迁移哈希或补丁。
 
-`pnpm run test:all` 包含此检查，仓库 CI 工作流也调用该完整自检。日常文档聚合检查当前文档和交付资源。[收束决定](../../.agents/notes/implemented/process/2026-11-09-source-import-closure.zh.md)记录截止版本与再次引入政策；[整仓验收](../../packages/cli/tests/workspace-acceptance.ts)在独立仓库和 clone 中演练源码演进及证据违规。
+[整仓验收](../../packages/cli/tests/workspace-acceptance.ts)将留档版本保留为真实祖先，并在普通 clone 中验证历史引用。[Notes](../../packages/cli/src/notes/README.zh.md)保留独立的封存校验和可信基线要求。
 
 <a id="exit"></a>
 

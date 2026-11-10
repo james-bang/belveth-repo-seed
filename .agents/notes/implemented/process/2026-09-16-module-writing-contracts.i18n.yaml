@@ -1,6 +1,6 @@
-# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv-legacy verify-translation-pairing --write .agents/notes/implemented/process/2026-09-16-module-writing-contracts.md
-2026-09-16-module-writing-contracts.md: 12af017be155b44b1b94f7decb4aa05a14be1737
-2026-09-16-module-writing-contracts.zh.md: 75a807cc3a6876a8265848109b29dff96d67e54b
+#   bv i18n confirm .agents/notes/implemented/process/2026-09-16-module-writing-contracts.md
+2026-09-16-module-writing-contracts.md: 7a087a0f589b2ec0f70efeba4a9cb56d321a034c
+2026-09-16-module-writing-contracts.zh.md: 0c6612f95566f8cda242c75cc2e9e89e270a605b

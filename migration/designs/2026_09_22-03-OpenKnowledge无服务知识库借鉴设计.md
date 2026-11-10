@@ -3,7 +3,7 @@
 - 日期：2026-09-22。
 - 状态：已验收。架构方向已经确认；基础 CLI 已完成第一阶段抽取，后续插件尚未实现，待定细节见[开放事项](#10-开放事项)。
 - 来源：brainstorming 设计讨论、OpenKnowledge 源码核对及无服务实验；版本与依据见[来源记录](#11-来源与依据)。
-- 关联：[对应提案](../../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)、[源码与依赖分析](../records/open-knowledge/cli-source-map.md)。
+- 关联：[对应提案](../../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)、[源码与依赖分析](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md")。
 
 ## 1 目标与核心选择
 
@@ -357,7 +357,7 @@ JSON Schema 校验沿用 Ajv，YAML 解析使用 `yaml`，OKF 正文沿用 `rema
 | 增强 codebase-wiki 的页面体系 | Reference、Guide 的方法进入同一内容组织，减少重复模板和事实 | 采用；Notes 等独立记录保持自己的职责 |
 | 保留 Reference、Guide 独立 Pack，让 Wiki 主要做导航 | 适合已有大量成熟文档的宿主，接入时需要处理多套导航 | 不作为新建知识体系的主组织方式；已有宿主仍优先链接原事实所有者 |
 
-具体源文件、直接第三方依赖、产品附带依赖及构建资源由[源码与依赖分析](../records/open-knowledge/cli-source-map.md)维护。它记录固定版本的源码事实，不是目标构建或安装结果。
+具体源文件、直接第三方依赖、产品附带依赖及构建资源由[源码与依赖分析](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md")维护。它记录固定版本的源码事实，不是目标构建或安装结果。
 
 ## 8 迁入与独立交付的约束
 
@@ -369,7 +369,7 @@ JSON Schema 校验沿用 Ajv，YAML 解析使用 `yaml`，OKF 正文沿用 `rema
 
 [模块组合决定](../../.agents/notes/implemented/process/2026-09-22-markdown-module-composition.zh.md)描述当前已实现的 Markdown 入口方式。本文拟调整未来的接入和执行机制，保留其事实归属、独立采用、方法与历史保护理由；插件实际接入前，不将既有决定标记为已被实施替代。
 
-[模块清单](../records/legacy-cli-integration/legacy-modules.json)记录当前交付归属，项目 `.belveth/config.yml` 选择未来运行时启用的能力，两者用途不同。
+[模块清单](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Flegacy-modules.json#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/legacy-modules.json")记录当前交付归属，项目 `.belveth/config.yml` 选择未来运行时启用的能力，两者用途不同。
 
 ### 8.2 上游材料的必要适配
 
@@ -441,9 +441,9 @@ MCP、HTTP、编辑器、CRDT、服务日志、遥测和安装上报不进入执
 | 初始调研的目标仓库基线 | `8e5572936bbc1d497c0ca1e7f6408f71140be2bc` |
 | 独立 CLI 架构的补充基线 | `755d822b3130867a3079be1aba9dff1798bbe2fc` |
 | 框架整编基线 | `dcf981ce0b95e14cd49c7d894f8e942ec55aec64` |
-| 项目规则 | [项目入口](../../AGENTS.md)、[迁移规则](../AGENTS.md)、[模块清单](../records/legacy-cli-integration/legacy-modules.json) |
+| 项目规则 | [项目入口](../../AGENTS.md)、[迁移规则](../AGENTS.md)、[模块清单](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Flegacy-modules.json#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/legacy-modules.json") |
 | 相关设计 | [Markdown 模块组合](2026_09_22-01-Markdown模块引入与渐进式披露设计.md)、[模块写作契约](completed/2026_09_16-01-四类文档SCHEMA与方法蒸馏设计.md) |
-| 调研与证据 | [上游实验记录](../records/open-knowledge/source-review.md)、[CLI 源码与依赖分析](../records/open-knowledge/cli-source-map.md) |
+| 调研与证据 | [上游实验记录](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fsource-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/source-review.md")、[CLI 源码与依赖分析](../README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md") |
 
 下表链接固定到已核对的主仓库版本。Skills 分发仓库不是实现的唯一来源，本地相邻 checkout 也不是交付后的运行依赖。
 

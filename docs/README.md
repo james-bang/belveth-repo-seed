@@ -36,7 +36,7 @@ Use [engineering acceptance records](records/README.md) for retained evidence ab
 | Installed CLI usage and public commands | The CLI README |
 | Rules and templates delivered to other projects | packages/cli/assets |
 | Current decision rationale | Root Agent Notes |
-| Source snapshots and migration evidence | migration |
+| Source snapshots and migration evidence | [Migration Git archive](../migration/README.md#archive) |
 
 Project pages link to delivered rules when they apply. Editing project documentation does not change what seed delivers.
 

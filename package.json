@@ -12,12 +12,11 @@
     "test:docs": "node packages/cli/dist/cli.js lint && node packages/cli/dist/cli.js --project packages/cli/assets i18n check-prompt && pnpm run verify-resources",
     "lint": "tsc --noEmit --project scripts/maintenance/tsconfig.json && pnpm --filter @belveth/cli lint",
     "test:tools": "pnpm --filter @belveth/cli test",
-    "verify-migration": "tsx scripts/maintenance/verify-migration.ts",
     "verify-resources": "tsx scripts/maintenance/verify-resources.ts",
     "check:exit": "tsx scripts/maintenance/verify-capabilities.ts",
     "test:acceptance:notes": "pnpm --filter @belveth/cli test:acceptance:notes",
     "test:acceptance:adoption": "pnpm --filter @belveth/cli test:acceptance:adoption",
-    "test:all": "pnpm run build:cli && pnpm run test:docs && pnpm run verify-migration && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance:workspace && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption && pnpm run test:acceptance:host-package && pnpm run test:acceptance:wiki-package",
+    "test:all": "pnpm run build:cli && pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance:workspace && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption && pnpm run test:acceptance:host-package && pnpm run test:acceptance:wiki-package",
     "test:acceptance:workspace": "pnpm --filter @belveth/cli test:acceptance:workspace",
     "test:acceptance:wiki-package": "pnpm --filter @belveth/cli test:acceptance:wiki-package",
     "test:acceptance:host-package": "pnpm --filter @belveth/cli test:acceptance:host-package"

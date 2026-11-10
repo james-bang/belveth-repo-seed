@@ -1,9 +1,0 @@
---- /dev/null
-+++ b/migration/scripts/README.i18n.yaml
-@@ -0,0 +1,6 @@
-+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
-+# side as of the last confirmed-consistent state. Both languages carry equal authority;
-+# after editing either side, bring the other along and re-record with:
-+#   bv-legacy verify-translation-pairing --write migration/scripts/README.md
-+README.md: eb63425c5f486881ef150e78d808bf2189e805c0
-+README.zh.md: 2c407e1c0c68d00b233ac4dd67f7b9e680f5141b

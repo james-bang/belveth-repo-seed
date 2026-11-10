@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/implemented/process/2026-09-15-cross-language-adoption.md
-2026-09-15-cross-language-adoption.md: bf78ebbe8d0ebf19e8a2bc039cda3f43fd5ab5a3
-2026-09-15-cross-language-adoption.zh.md: b53439ebd097dfd5e21b9060e804d24eff071b9e
+2026-09-15-cross-language-adoption.md: a6540b50cbd283c515fd9f854ba8b88b100e2935
+2026-09-15-cross-language-adoption.zh.md: 12142af349815f38c2c50effb5d8ecbaee4b2528

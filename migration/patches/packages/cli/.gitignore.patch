@@ -1,5 +1,0 @@
---- /dev/null
-+++ packages/cli/.gitignore
-@@ -0,0 +1,2 @@
-+dist/
-+*.tgz

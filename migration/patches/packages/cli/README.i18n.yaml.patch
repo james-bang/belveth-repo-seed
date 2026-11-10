@@ -1,9 +1,0 @@
---- /dev/null
-+++ packages/cli/README.i18n.yaml
-@@ -0,0 +1,6 @@
-+# Bilingual-pair consistency record: the git blob hash of each
-+# side as of the last confirmed-consistent state. Both languages carry equal authority;
-+# after editing either side, bring the other along and re-record with:
-+#   bv i18n confirm packages/cli/README.md
-+README.md: 9a20e83059a5ea6b25efd409a60307fbbae2b6d4
-+README.zh.md: 7f4f633ad3786ad815b8aa31e3be644aeaa2262a

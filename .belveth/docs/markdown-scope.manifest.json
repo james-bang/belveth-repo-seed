@@ -8,7 +8,6 @@
     ".agents/notes/**/*.md",
     "migration/*.md",
     "migration/designs/**/*.md",
-    "migration/records/**/*.md",
     "packages/cli/README*.md",
     "packages/cli/AGENTS.md",
     "packages/cli/assets/docs/**/*.md",
@@ -19,7 +18,6 @@
   ],
   "ignore": [
     ".agents/notes/archived/**",
-    "packages/cli/assets/.agents/notes/archived/**",
-    "migration/records/legacy-package/20260923-dsh-provenance-closure.md"
+    "packages/cli/assets/.agents/notes/archived/**"
   ]
 }

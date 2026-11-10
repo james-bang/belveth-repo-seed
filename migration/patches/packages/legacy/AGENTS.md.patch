@@ -1,6 +1,0 @@
---- /dev/null
-+++ b/packages/legacy/AGENTS.md
-@@ -0,0 +1,3 @@
-+# Legacy package
-+
-+Follow the [documentation rules](docs/AGENTS.md), [module inventory](modules.json) and [package entry](README.md). Runtime commands operate on the selected host; package maintenance checks operate on this directory.

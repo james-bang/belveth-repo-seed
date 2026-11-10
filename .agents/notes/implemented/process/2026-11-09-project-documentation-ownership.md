@@ -4,6 +4,8 @@ Status: implemented
 
 English | [中文](2026-11-09-project-documentation-ownership.zh.md)
 
+The [evidence retirement decision](2026-11-10-migration-evidence-retirement.md) owns current storage of historical source artifacts in Git; this decision retains project-versus-delivery ownership.
+
 ## Problem
 
 Root docs aliases CLI rule assets, so the apparent project documentation directory actually edits material delivered to other projects. The MVP product design also lives among source-import designs. Briefing's fixed terminology path requires that alias even though terminology and project pages have different owners.
@@ -28,4 +30,4 @@ This decision limits the [migration organization decision](2026-09-17-migration-
 
 ## Consequences
 
-Maintainers can edit project explanations without changing host templates. Direct consumers of the old alias must use canonical assets or real project pages. The terminology field adds one validated host configuration input; default hosts require no migration. Frozen sources, historical patches, sealed Notes and raw evidence keep their bytes. The [execution record](../../../../migration/records/documentation-ownership/acceptance.md) owns PDCA, independent review and executed results.
+Maintainers can edit project explanations without changing host templates. Direct consumers of the old alias must use canonical assets or real project pages. The terminology field adds one validated host configuration input; default hosts require no migration. Frozen sources, historical patches, sealed Notes and raw evidence keep their bytes. The [execution record](../../../../migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdocumentation-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/documentation-ownership/acceptance.md") owns PDCA, independent review and executed results.

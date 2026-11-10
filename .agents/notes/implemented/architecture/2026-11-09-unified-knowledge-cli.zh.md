@@ -16,7 +16,7 @@ Wiki 与 Legacy 分包重复维护安装、路由和交付状态。固定组合�
 
 本决定替代 [Legacy 包装](2026-09-23-legacy-package.zh.md)、[维护归属](../process/2026-09-21-capability-maintenance-ownership.zh.md)和[能力组合](../process/2026-09-17-pluggable-capabilities.zh.md)决定中有关独立路由、包构建、生成材料和通用登记表的条款。安装工具边界、来源声明、宿主归属和安全退出的理由仍有效。没有整篇记录被完全替代；冻结记录保持不变。
 
-[整合设计](../../../../migration/designs/completed/2026_11_09-01-Legacy向CLI整合与退役方案.md)和[实施记录](../../../../migration/records/legacy-cli-integration/acceptance.md)维护迁移范围与证据。当前源码维护 Node.js 24 CLI；旧 Node.js 22/MIT 包可从记录的源版本和留存的本地 tarball 复现。删除当前 Legacy 源码不表示早期分发版本没有用户，也不终止未知的支持承诺。本次不发布安装包。
+[整合设计](../../../../migration/designs/completed/2026_11_09-01-Legacy向CLI整合与退役方案.md)和[实施记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md")维护迁移范围与证据。当前源码维护 Node.js 24 CLI；旧 Node.js 22/MIT 包可从记录的源版本和留存的本地 tarball 复现。删除当前 Legacy 源码不表示早期分发版本没有用户，也不终止未知的支持承诺。本次不发布安装包。
 
 [固定 MVP 提案](../../proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)仍为 proposed：实质 Wiki 正文和维护提交索引属于后续独立工作。[Headless 提案](../../proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)保留其提取理由，本次不引入插件接口。
 

@@ -30,4 +30,4 @@ Status: implemented
 
 ## 验证
 
-[已验收设计](../../../../migration/designs/completed/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)维护范围。[逐项蒸馏](../../../../migration/records/decoupling/decoupling-distillation.md)记录原要求、保留方法和能力变化。[验收记录](../../../../migration/records/decoupling/decoupling-acceptance.md)区分实际检查、新建与已有项目演练、语义审查和未覆盖环境。
+[已验收设计](../../../../migration/designs/completed/2026_09_16-02-DSH业务去耦与通用方法打磨设计.md)维护范围。[逐项蒸馏](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdecoupling%2Fdecoupling-distillation.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/decoupling/decoupling-distillation.md")记录原要求、保留方法和能力变化。[验收记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdecoupling%2Fdecoupling-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/decoupling/decoupling-acceptance.md")区分实际检查、新建与已有项目演练、语义审查和未覆盖环境。

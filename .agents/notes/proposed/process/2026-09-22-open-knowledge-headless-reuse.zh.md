@@ -16,7 +16,7 @@ Agent 需要可复用的文档结构和可执行检查，以普通文件和 Git 
 
 按[设计](../../../../migration/designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md)从 OpenKnowledge 抽取统一框架，将现有 seed 能力选择性地适配为插件。源码调查、写作、刷新判断和证据审查继续由 Agent 工作流承担。使用原生文件工具和 Git，不依赖项目服务。
 
-在 `packages/cli/` 下使用一个可独立安装的 npm 包交付 `bv seed` 和 `bv lint`。可执行名称取自 BelVeth；项目继续命名为 `belveth-repo-seed`，npm 包名在发布时另行确定。保留选定的解析与校验库及固定来源基线；[源码与依赖分析](../../../../migration/records/open-knowledge/cli-source-map.md)记录核对过的上游实现。
+在 `packages/cli/` 下使用一个可独立安装的 npm 包交付 `bv seed` 和 `bv lint`。可执行名称取自 BelVeth；项目继续命名为 `belveth-repo-seed`，npm 包名在发布时另行确定。保留选定的解析与校验库及固定来源基线；[源码与依赖分析](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md")记录核对过的上游实现。
 
 插件随 CLI 交付，可以分别提供骨架、方法和检查。框架负责配置、内容范围、扫描、解析和诊断输出，插件负责领域要求。同时支持单文档和多文档检查。Pack 资源用于初始化，lint 消费适用检查，不从模板或 Skill 自然语言推导规则。不引入动态插件市场或另一套公共 JavaScript SDK。
 
@@ -28,15 +28,15 @@ seed 创建缺失资源，保留已有配置、文档、方法和旧 Skill 目�
 
 [模块组合决定](../../implemented/process/2026-09-22-markdown-module-composition.zh.md)仍描述当前已实现系统。本提案调整未来的启用与运行机制，保留事实归属、独立采用和历史保护。[写作契约决定](../../implemented/process/2026-09-16-module-writing-contracts.zh.md)继续提供明确写作方法的理由。此处不宣称后续整合已实施、已完成决定替代或归档。
 
-CLI 位于 `packages/cli/`，原始安装与生成/刷新证据见[首阶段报告](../../../../migration/records/open-knowledge/cli-acceptance-20260923/acceptance.md)。[统一 CLI 决定](../../implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)已用固定组合接入文档、Notes 和 i18n；本提案保留为通用插件模型的未来方向，不代表插件接口已交付。
+CLI 位于 `packages/cli/`，原始安装与生成/刷新证据见[首阶段报告](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-acceptance-20260923%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-acceptance-20260923/acceptance.md")。[统一 CLI 决定](../../implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)已用固定组合接入文档、Notes 和 i18n；本提案保留为通用插件模型的未来方向，不代表插件接口已交付。
 
-[内置 Pack 文件树设计](../../../../migration/designs/completed/2026_09_23-02-内置Pack文件树解耦设计.md)将代码中的目录说明、模板和根文档迁为普通 Markdown／YAML 文件，路径直接对应生成内容树。seed 将文件字节复制到 `content.dir` 下，保留已有文件的行为不变。该调整已实施，见[验收记录](../../../../migration/records/open-knowledge/pack-tree-20260923/acceptance.md)；本地自定义 Pack、升级、模板引擎与 AGENTS.md 入口不在范围内。
+[内置 Pack 文件树设计](../../../../migration/designs/completed/2026_09_23-02-内置Pack文件树解耦设计.md)将代码中的目录说明、模板和根文档迁为普通 Markdown／YAML 文件，路径直接对应生成内容树。seed 将文件字节复制到 `content.dir` 下，保留已有文件的行为不变。该调整已实施，见[验收记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fpack-tree-20260923%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/pack-tree-20260923/acceptance.md")；本地自定义 Pack、升级、模板引擎与 AGENTS.md 入口不在范围内。
 
-[CLI 测试修订设计](../../../../migration/designs/completed/2026_09_23-04-CLI测试承接与独立安装验收修订设计.md)已实施选择性上游案例承接、本地适配测试与可重复 tarball 安装验收。[案例表](../../../../migration/records/open-knowledge/cli-tests-20260923/upstream-cases.md)区分保留、适配、不适用与本地补充。包内测试先构建；测试专用故障注入贯通到 CLI 退出码，不增加产品开关。完整验收入口将权限用例跳过记为未覆盖，与通过和失败分别报告。见[执行记录](../../../../migration/records/open-knowledge/cli-tests-20260923/acceptance.md)。Agent 多 profile 内容质量演练和更广泛的插件提案不属于本次实施。
+[CLI 测试修订设计](../../../../migration/designs/completed/2026_09_23-04-CLI测试承接与独立安装验收修订设计.md)已实施选择性上游案例承接、本地适配测试与可重复 tarball 安装验收。[案例表](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-tests-20260923%2Fupstream-cases.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-tests-20260923/upstream-cases.md")区分保留、适配、不适用与本地补充。包内测试先构建；测试专用故障注入贯通到 CLI 退出码，不增加产品开关。完整验收入口将权限用例跳过记为未覆盖，与通过和失败分别报告。见[执行记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-tests-20260923%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-tests-20260923/acceptance.md")。Agent 多 profile 内容质量演练和更广泛的插件提案不属于本次实施。
 
-[静态契约设计](../../../../migration/designs/completed/2026_09_23-05-公共契约与Pack静态规则规范设计.md)以 Markdown 契约和按任务展开的流程取代 Wiki 与 OKF Skill 交付。框架维护项目 `.belveth/SCHEMA.md`，Pack 维护内容根的 `.belveth/SCHEMA.md` 以及需要的目录契约和关联流程。内容根限定为非根子目录，通过明确指引读取；取消 Skill 安装与 `--skills-dir`，接入时保留宿主已有文件。根 AGENTS 手动接入，seed 自动接入记为 TODO。Markdown 契约继续作为作者和审查者的指令，不是可执行 JSON Schema。[来源映射](../../../../migration/records/static-contracts/source-mapping.md)记录逐项迁移要求；[实施记录](../../../../migration/records/static-contracts/acceptance.md)记录当前验证和实际 Agent 演练。
+[静态契约设计](../../../../migration/designs/completed/2026_09_23-05-公共契约与Pack静态规则规范设计.md)以 Markdown 契约和按任务展开的流程取代 Wiki 与 OKF Skill 交付。框架维护项目 `.belveth/SCHEMA.md`，Pack 维护内容根的 `.belveth/SCHEMA.md` 以及需要的目录契约和关联流程。内容根限定为非根子目录，通过明确指引读取；取消 Skill 安装与 `--skills-dir`，接入时保留宿主已有文件。根 AGENTS 手动接入，seed 自动接入记为 TODO。Markdown 契约继续作为作者和审查者的指令，不是可执行 JSON Schema。[来源映射](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fstatic-contracts%2Fsource-mapping.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/static-contracts/source-mapping.md")记录逐项迁移要求；[实施记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fstatic-contracts%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/static-contracts/acceptance.md")记录当前验证和实际 Agent 演练。
 
-各 Pack 在 `.belveth/entrance-snippet.md` 中维护自己的根指令入口文字。CLI README 链接该归属，Pack 契约在首次接入时指向片段；将领域专属正文集中放在 CLI README 会混杂独立 Pack，并重复其入口契约。seed 按普通资源复制片段，由维护者按配置的内容目录调整链接，再手动合入宿主 AGENTS.md。[入口修订记录](../../../../migration/records/static-contracts/entrance-snippet-20260924/acceptance.md)记录交付和保护检查；自动合并与双语范围扩展不属于本次修订。
+各 Pack 在 `.belveth/entrance-snippet.md` 中维护自己的根指令入口文字。CLI README 链接该归属，Pack 契约在首次接入时指向片段；将领域专属正文集中放在 CLI README 会混杂独立 Pack，并重复其入口契约。seed 按普通资源复制片段，由维护者按配置的内容目录调整链接，再手动合入宿主 AGENTS.md。[入口修订记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fstatic-contracts%2Fentrance-snippet-20260924%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/static-contracts/entrance-snippet-20260924/acceptance.md")记录交付和保护检查；自动合并与双语范围扩展不属于本次修订。
 
 ## 考虑过的替代方案
 
@@ -52,7 +52,7 @@ CLI 位于 `packages/cli/`，原始安装与生成/刷新证据见[首阶段报�
 
 ## 验收标准
 
-第一阶段按抽取设计验证独立安装、命令行为和真实 Agent 生成／刷新。后续整合验收要求独立宿主在没有服务的情况下完成知识初始化、生成和刷新，保留已编辑文件，执行 OKF 与适用插件检查，并区分结构诊断和语义审查。验证插件范围及单文档、跨文档负例。完整要求由设计维护；[上游实验](../../../../migration/records/open-knowledge/source-review.md)不能证明目标实现成功。
+第一阶段按抽取设计验证独立安装、命令行为和真实 Agent 生成／刷新。后续整合验收要求独立宿主在没有服务的情况下完成知识初始化、生成和刷新，保留已编辑文件，执行 OKF 与适用插件检查，并区分结构诊断和语义审查。验证插件范围及单文档、跨文档负例。完整要求由设计维护；[上游实验](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fsource-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/source-review.md")不能证明目标实现成功。
 
 在源码工作区外安装构建产物，先验证资源、依赖、预览行为、配置失败与退出码，再测试 Agent 工作流。插件专属配置及交付集合属于后续整合；第一阶段包交付、许可与真实验收宿主已在验收记录中落实。工具整合由统一 CLI 决定单独记录；通用插件尚未实现。
 

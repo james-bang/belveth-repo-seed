@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/implemented/architecture/2026-09-23-legacy-package.md
-2026-09-23-legacy-package.md: 36e5efc555fb3f0227688caafef458159959fab1
-2026-09-23-legacy-package.zh.md: e174fda98561ee5e6fb72c31089379712be2d701
+2026-09-23-legacy-package.md: 3db840570fe5948b07b8e4b2fa9c590d45f0b3c2
+2026-09-23-legacy-package.zh.md: 0f3d1515758597cb7217a70028704f72ea926bd3

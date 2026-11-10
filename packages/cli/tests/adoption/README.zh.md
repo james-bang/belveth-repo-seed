@@ -27,7 +27,7 @@ description: "在独立宿主中验证模块接入、替换、退出与恢复。
 
 结果覆盖 .artifacts/adoption-acceptance.json，失败保留临时宿主。聚焦复跑时，在接入命令前设置 `SEED_ADOPTION_CASES=new-guide-i18n,existing-guide-i18n`。结果记录所选用例；过滤后的运行不能证明完整矩阵。默认运行全部采用与生命周期用例。
 
-[宿主源码](fixtures/python-host/report.py)、[业务测试](fixtures/python-host/test_report.py)和[内容样例](fixtures/capability-samples.ts)属于验收材料，不是目标项目模板。结果记录实际命令、流输出及生成文档来源。这些脚本化工具与内容演练不证明 Agent 读取入口的行为、任意包或配置合并、远端 CI、发布平台或翻译质量。语义审查另行判断保证、恢复、因果归属和持续决定义务；注明日期的报告归[迁移记录](../../../../migration/records)。
+[宿主源码](fixtures/python-host/report.py)、[业务测试](fixtures/python-host/test_report.py)和[内容样例](fixtures/capability-samples.ts)属于验收材料，不是目标项目模板。结果记录实际命令、流输出及生成文档来源。这些脚本化工具与内容演练不证明 Agent 读取入口的行为、任意包或配置合并、远端 CI、发布平台或翻译质量。语义审查另行判断保证、恢复、因果归属和持续决定义务；新正式报告遵循[工程记录规则](../../../../docs/records/README.zh.md)，[既有报告](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records")通过固定 Git 留档读取。
 
 <a id="host-validation"></a>
 

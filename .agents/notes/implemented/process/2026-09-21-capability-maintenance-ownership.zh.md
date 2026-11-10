@@ -36,4 +36,4 @@ Status: implemented
 
 ## 验证
 
-架构测试覆盖迁移后的 CLI、依赖边界，以及直接或通过符号链接引用 seed 能力工具。接入验收确认宿主不携带能力工具目录或 seed 模块清单。文档、类型与工具检查、迁移维护验收以及接入和生命周期验收覆盖协同迁移。[归属调整记录](../../../../migration/records/capability-ownership/acceptance.md)维护实际执行结果与未覆盖范围。
+架构测试覆盖迁移后的 CLI、依赖边界，以及直接或通过符号链接引用 seed 能力工具。接入验收确认宿主不携带能力工具目录或 seed 模块清单。文档、类型与工具检查、迁移维护验收以及接入和生命周期验收覆盖协同迁移。[归属调整记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-ownership/acceptance.md")维护实际执行结果与未覆盖范围。

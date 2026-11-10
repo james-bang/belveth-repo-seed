@@ -1,5 +1,5 @@
 ---
-description: "Check delivered resources, frozen import evidence and a selected host’s exit preconditions."
+description: "Check delivered resources and a selected host’s exit preconditions."
 ---
 
 # Resource delivery and exit checks
@@ -31,9 +31,9 @@ Run `pnpm run lint` from the repository root to type-check maintenance tools wit
 
 ## Historical evidence
 
-Run `pnpm run verify-migration` from the repository root. [verify-migration.ts](verify-migration.ts) checks the original, patch and reference hashes retained in the [frozen ledger](../../migration/files.json). Both file lists describe completed imports; historical target paths and hashes do not constrain current code or require new files to be registered. Missing or changed evidence fails without writing files. Jointly changing the ledger and its inputs remains a Git review responsibility.
+Read source originals, adaptation patches and version-specific results through the [migration Git archive](../../migration/README.md#archive). The former working-tree evidence checker is retired with those copies; ordinary source changes do not require migration hashes or patch updates.
 
-`pnpm run test:all` includes this check, including in the repository CI workflow. The ordinary documentation aggregate checks current documents and delivered resources. The [closure decision](../../.agents/notes/implemented/process/2026-11-09-source-import-closure.md) records the cutoff and future-import policy; [workspace acceptance](../../packages/cli/tests/workspace-acceptance.ts) exercises source evolution and evidence violations in an independent repository and clone.
+The [workspace acceptance](../../packages/cli/tests/workspace-acceptance.ts) preserves the archive revision as a real ancestor and exercises historical references in an ordinary clone. [Notes](../../packages/cli/src/notes/README.md) retain their separate seal verification and trusted-baseline requirements.
 
 <a id="exit"></a>
 

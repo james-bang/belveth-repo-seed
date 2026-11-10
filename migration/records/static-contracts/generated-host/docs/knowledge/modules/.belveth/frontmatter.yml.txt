@@ -1,5 +1,0 @@
-title: Modules
-description: Package and module responsibilities, interfaces and dependencies.
-tags:
-  - wiki
-  - module

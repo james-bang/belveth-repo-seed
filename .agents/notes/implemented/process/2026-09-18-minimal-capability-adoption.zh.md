@@ -28,10 +28,10 @@ Markdown 链接与段落检查共用一份宿主清单。所有 i18n 消费者�
 
 ## Consequences
 
-[首批设计](../../../../migration/designs/completed/2026_09_18-01-最小能力组合接入与验收设计.md)覆盖新建和已有宿主中的公共文档独立、单语 Guide、Guide 与 i18n。[总体能力决定](2026-09-17-pluggable-capabilities.zh.md)拥有已实现架构及生命周期；本批证据不证明其他能力边界、替换或退出。[能力推广决定](2026-09-18-capability-rollout.zh.md)将原样交付扩展至其余模块；退出、替换及持续保护结果由[生命周期记录](../../../../migration/records/capability-lifecycle/acceptance.md)单独维护。
+[首批设计](../../../../migration/designs/completed/2026_09_18-01-最小能力组合接入与验收设计.md)覆盖新建和已有宿主中的公共文档独立、单语 Guide、Guide 与 i18n。[总体能力决定](2026-09-17-pluggable-capabilities.zh.md)拥有已实现架构及生命周期；本批证据不证明其他能力边界、替换或退出。[能力推广决定](2026-09-18-capability-rollout.zh.md)将原样交付扩展至其余模块；退出、替换及持续保护结果由[生命周期记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-lifecycle%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-lifecycle/acceptance.md")单独维护。
 
 [接入决定](2026-09-15-cross-language-adoption.zh.md)仅在强制双语组合方面被部分替代。其宿主验证与归属声明约束、[独立方法决定](2026-09-16-independent-adopted-methods.zh.md)、写作约定及冻结历史决定继续有效。没有旧记录被完整替代或归档。
 
 ## Verification
 
-[接入流程](../../../../packages/cli/tests/adoption/acceptance.ts)包含首批六个隔离宿主的稳定文件比较、执行文档中的业务任务、保留已有命令与历史，并核对负例的预期诊断。范围测试覆盖所有仍存在的配对文件及各消费者；Notes 生命周期测试提供归档保护证据。机械检查不能证明文字忠实或前提完整；[实施记录](../../../../migration/records/minimal-capabilities/acceptance.md)单独记录语义审查、实际命令与剩余边界。
+[接入流程](../../../../packages/cli/tests/adoption/acceptance.ts)包含首批六个隔离宿主的稳定文件比较、执行文档中的业务任务、保留已有命令与历史，并核对负例的预期诊断。范围测试覆盖所有仍存在的配对文件及各消费者；Notes 生命周期测试提供归档保护证据。机械检查不能证明文字忠实或前提完整；[实施记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fminimal-capabilities%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/minimal-capabilities/acceptance.md")单独记录语义审查、实际命令与剩余边界。

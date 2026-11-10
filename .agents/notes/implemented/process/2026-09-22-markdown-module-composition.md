@@ -38,4 +38,4 @@ The [earlier capability decision](2026-09-17-pluggable-capabilities.md), [writin
 
 ## Verification
 
-The [implementation record](../../../../migration/records/markdown-modules/acceptance.md) owns current commands, results, content mapping and unverified behavior. Earlier acceptance remains evidence of its recorded revision only. Design approval and passing static links do not prove a real agent followed the intended journey.
+The [implementation record](../../../../migration/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fmarkdown-modules%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/markdown-modules/acceptance.md") owns current commands, results, content mapping and unverified behavior. Earlier acceptance remains evidence of its recorded revision only. Design approval and passing static links do not prove a real agent followed the intended journey.

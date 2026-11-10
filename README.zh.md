@@ -50,7 +50,7 @@ pnpm exec bv i18n check README.md
 pnpm run test:docs
 ```
 
-语言文件与 sidecar 一起提交，使普通 clone 可以恢复已确认的 Git 对象。哈希检查不证明译文忠实。冻结记录和原始历史证据保持不变。
+语言文件与 sidecar 一起提交，使普通 clone 可以恢复已确认的 Git 对象。哈希检查不证明译文忠实。冻结 Notes 保持不变；来源引入证据保留在下述 Git 留档中。
 
 <a id="checks-and-scope"></a>
 
@@ -67,7 +67,6 @@ pnpm run test:docs
 | `pnpm run test:acceptance:adoption` | 独立宿主接入、业务任务和安全退出 |
 | `pnpm run test:acceptance:host-package` | 安装后聚合、宿主边界及专项操作 |
 | `pnpm run test:acceptance:wiki-package` | 安装后 Wiki 契约、Schema、路径与文件保护 |
-| `pnpm run verify-migration` | 校验冻结来源引入与历史证据 |
 | `pnpm run test:all` | 全部必需的本地检查 |
 
 本仓库[配置](.belveth/config.yml)选择 `docs`、`notes` 和 `i18n`。[Markdown 范围](.belveth/docs/markdown-scope.manifest.json)和[配对范围](.belveth/i18n/translation-pairing.manifest.json)分别归 `.belveth/docs/` 与 `.belveth/i18n/`；已有宿主见[配置迁移](packages/cli/README.zh.md#configuration-layout)。CI 提供可信的变更前 `DSH_ARCHIVE_BASE_REF`；`bv lint --base <commit>` 可覆盖它。撤销检查时，[退出预检](scripts/maintenance/README.zh.md#exit)保护保留内容和历史。业务验收由宿主负责。
@@ -76,7 +75,7 @@ pnpm run test:docs
 
 ## 来源与边界
 
-[迁移材料](migration/README.zh.md)保留来源与分版本证据。[Legacy 整合记录](migration/records/legacy-cli-integration/acceptance.md)记录迁移和旧版支持边界。CLI 保留 OpenKnowledge GPL-3.0-or-later 与 DSH MIT 声明。不据此声称已发布、已运行远程 CI 或支持未经验证的平台。完整 Wiki 正文及维护索引仍是独立 MVP 工作。
+[迁移材料](migration/README.zh.md)保留来源与分版本证据。[Legacy 整合记录](migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md")记录迁移和旧版支持边界。CLI 保留 OpenKnowledge GPL-3.0-or-later 与 DSH MIT 声明。不据此声称已发布、已运行远程 CI 或支持未经验证的平台。完整 Wiki 正文及维护索引仍是独立 MVP 工作。
 
 ## 开发备注
 

@@ -42,4 +42,4 @@ Markdown 解析与条件链接规则归 packages/cli/src/markdown，仓库文件
 
 活动导入、命令和配置采用当前路径。迁移文件继续受到类型、归属、文档或相关测试检查。隔离宿主验收检查工具交付完整且不依赖 seed 专用材料，退出流程验证内容、业务行为、归属声明与历史保留。
 
-两个 seed 专用目录的直接依赖和符号链接依赖均有负例覆盖，原错误注入、只读预检、冻结历史保护和恢复用例持续约束实现。文档、类型与工具检查、迁移验收、Notes 验收及完整接入和生命周期验收的实际结果与限制由[实施记录](../../../../migration/records/script-layout/acceptance.md)维护，过滤后的运行不能替代完整验收证据。
+两个 seed 专用目录的直接依赖和符号链接依赖均有负例覆盖，原错误注入、只读预检、冻结历史保护和恢复用例持续约束实现。文档、类型与工具检查、迁移验收、Notes 验收及完整接入和生命周期验收的实际结果与限制由[实施记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fscript-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/script-layout/acceptance.md")维护，过滤后的运行不能替代完整验收证据。

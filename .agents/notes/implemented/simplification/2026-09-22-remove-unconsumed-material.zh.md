@@ -12,9 +12,9 @@ Status: implemented
 
 追踪活动 AGENTS 与 skill 引用、命令绑定、代码导入、子进程和样例读取。迁移清单记录来源，不证明当前使用。测试的保留价值在于保护实际使用的行为或支撑真实流程。
 
-删除没有入站引用的 Guide 配方导航、闲置扫描与配对 API、无人读取的结果字段及多余导出。配对调用方直接使用公共 GFM 解析器；简报采用标准配对记录解析器，同样拒绝重复键和意外键。[审计记录](../../../../migration/records/entropy-reduction/acceptance.md)列出完整删除范围。
+删除没有入站引用的 Guide 配方导航、闲置扫描与配对 API、无人读取的结果字段及多余导出。配对调用方直接使用公共 GFM 解析器；简报采用标准配对记录解析器，同样拒绝重复键和意外键。[审计记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fentropy-reduction%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/entropy-reduction/acceptance.md")列出完整删除范围。
 
-验收保留真实命令与断言。固定替代评审判词保留在[历史语义审查](../../../../migration/records/capability-lifecycle/semantic-review.md)，不在每次运行时作为新观察输出。
+验收保留真实命令与断言。固定替代评审判词保留在[历史语义审查](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-lifecycle%2Fsemantic-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-lifecycle/semantic-review.md")，不在每次运行时作为新观察输出。
 
 ## 曾考虑的替代方案
 
@@ -28,4 +28,4 @@ Status: implemented
 
 ## 验证
 
-[审计记录](../../../../migration/records/entropy-reduction/acceptance.md)区分可达性、实际检查与未测环境。消费方套件验证保留的解析和流程；真实简报请求验证畸形记录拒绝。
+[审计记录](../../../../migration/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fentropy-reduction%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/entropy-reduction/acceptance.md")区分可达性、实际检查与未测环境。消费方套件验证保留的解析和流程；真实简报请求验证畸形记录拒绝。
