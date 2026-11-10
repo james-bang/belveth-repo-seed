@@ -11,3 +11,6 @@ __pycache__/
 
 # Built executable
 packages/cli/dist/
+
+# Local upstream reference repositories
+/externals/

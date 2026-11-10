@@ -21,7 +21,8 @@
     "**/.pytest_cache/**",
     "**/.artifacts/**",
     "**/vendor/**",
-    "packages/cli/assets/.agents/notes/archived/**"
+    "packages/cli/assets/.agents/notes/archived/**",
+    "externals/**"
   ],
   "excluded": [
     "docs/AGENTS.md",

@@ -18,6 +18,8 @@ DSH 与 CLI/OpenKnowledge 的来源引入维护截止于仓库提交 `75d41bdd9e
 
 日常文档聚合检查当前文档和交付资源。完整自检保留资源和 Notes 检查，历史证据通过 Git 留档读取。维护代码归 scripts/maintenance。[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护 docs/records/source-import 文档入口及账本、已完成设计的 Git 留档归属。当前项目文档与产品设计继续归 docs。
 
+本地上游参考检出归根 externals，由父仓库 Git 忽略，并排除在本项目双语范围之外。各检出保留自己的 Git 历史与来源声明。这些工作参考不改变已采用实现，也不替代固定的引入证据。
+
 再次主动引入上游改动时，在独立标识的主题记录来源版本、许可、适配范围与实际验收，不重新打开或改写冻结账本。本政策结束常规登记，不限制未来引入改动，也不免除署名义务。
 
 本决定部分替代 [Legacy 包](../architecture/2026-09-23-legacy-package.zh.md)、[维护归属](2026-09-21-capability-maintenance-ownership.zh.md)、[迁移整理](2026-09-17-migration-material-organization.zh.md)、[脚本职责](2026-09-22-script-responsibility-layout.zh.md)及[测试归位](2026-11-09-test-and-maintenance-layout.zh.md)中的追溯维护条款。其独立安装、宿主归属、安全退出、主题归集、直接导入与历史保留理由仍指导后续修改，继续保持活动；没有 Note 满足归档或删除条件。[项目文档决定](2026-11-09-project-documentation-ownership.zh.md)继续维护独立的归属与输入选择理由。
