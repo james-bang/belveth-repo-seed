@@ -17,8 +17,6 @@ const MARKDOWNLINT_CANDIDATE_FILES = [
   '.markdownlintrc',
 ] as const;
 
-export const DEFAULT_MARKDOWNLINT_FILENAME = '.markdownlint.json';
-
 export function findNativeMarkdownlintFile(dir: string): { name: string; path: string } | null {
   for (const name of MARKDOWNLINT_CANDIDATE_FILES) {
     const path = join(dir, name);
@@ -61,20 +59,6 @@ export function resolveNativeMarkdownlintConfig(
     if (parent === dir) return null;
     dir = parent;
   }
-}
-
-export function readOwnNativeRules(
-  dir: string,
-): { rules: Record<string, unknown>; name: string; path: string; raw: string } | null {
-  const found = findNativeMarkdownlintFile(dir);
-  if (!found) return null;
-  if (/\.(cjs|mjs|js)$/.test(found.path)) return null;
-  const raw = readFileSync(found.path, 'utf-8');
-  const parsed = parseNativeConfig(raw, found.name);
-  if ('error' in parsed) return null;
-  const { value } = parsed;
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
-  return { rules: value as Record<string, unknown>, name: found.name, path: found.path, raw };
 }
 
 const MAX_EXTENDS_DEPTH = 10;

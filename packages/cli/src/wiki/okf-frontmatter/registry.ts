@@ -2,11 +2,10 @@ import { compileAppliesTo } from '../applies-to.ts';
 import { validateFrontmatterSource } from '../frontmatter-validate.ts';
 import {
   isOkfRuleEnabled,
-  OKF_RULE_IDS,
   type OkfRuleId,
   type OkfRuleToggles,
 } from '../okf-rule-meta.ts';
-import type { FrontmatterSchemaMapping, LintDiagnostic } from '../types.ts';
+import type { LintDiagnostic } from '../types.ts';
 import { okfSchemaPathFor } from './paths.ts';
 import {
   OKF_ATTESTED_COMPUTATION_SCHEMA,
@@ -62,12 +61,6 @@ export const OKF_FRONTMATTER_REGISTRY: readonly OkfFrontmatterEntry[] = [
   },
 ];
 
-export const OKF_FRONTMATTER_ONLY_TOGGLES: Partial<Record<OkfRuleId, boolean>> = Object.fromEntries(
-  OKF_RULE_IDS.filter((id) => !OKF_FRONTMATTER_REGISTRY.some((entry) => entry.id === id)).map(
-    (id) => [id, false] as const,
-  ),
-);
-
 export function selectOkfFrontmatterSchemas(
   rules: OkfRuleToggles,
   docName: string | undefined,
@@ -76,15 +69,6 @@ export function selectOkfFrontmatterSchemas(
   return OKF_FRONTMATTER_REGISTRY.filter(
     (entry) =>
       isOkfRuleEnabled(rules, entry.id) && compileAppliesTo([...entry.appliesTo]).matches(docName),
-  );
-}
-
-export function okfAdvertisedSchemaMappings(rules: OkfRuleToggles): FrontmatterSchemaMapping[] {
-  return OKF_FRONTMATTER_REGISTRY.filter((entry) => isOkfRuleEnabled(rules, entry.id)).map(
-    (entry) => ({
-      appliesTo: [...entry.appliesTo],
-      file: okfSchemaPathFor(entry.id),
-    }),
   );
 }
 

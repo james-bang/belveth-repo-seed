@@ -3,7 +3,7 @@ import { packagePath } from '../package-path.ts'
 /** Verify that the committed translation prompt renders and parses as documented. */
 
 import { readFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { join } from 'node:path'
 import {
   consumeTranslationResponse,
   documentedTranslationPromptPlaceholders,
@@ -18,31 +18,27 @@ import {
 export function checkTranslationPrompt(root: string, snapshot = false): Result {
 const output: string[] = []
 
-function read(path: string): string {
-  return readFileSync(path.startsWith('scripts/i18n/fixtures/') ? packagePath(path.replace(/^scripts\//, 'src/')) : join(root, path), 'utf8')
-}
-
 try {
 
-  const document = read('docs/i18n/translation-prompt.md')
-  const terminology = read('docs/i18n/terminology.md')
+  const document = readFileSync(join(root, 'docs/i18n/translation-prompt.md'), 'utf8')
+  const terminology = readFileSync(join(root, 'docs/i18n/terminology.md'), 'utf8')
   // Synthetic reviewed examples, not live documents: editing a paired document must not
   // churn the prompt snapshot. Each pair mirrors the other side's structure and uses
   // terminology-table forms.
   const examplePaths = [
-    ['scripts/i18n/fixtures/translation-prompt/examples/product.md', 'scripts/i18n/fixtures/translation-prompt/examples/product.zh.md'],
-    ['scripts/i18n/fixtures/translation-prompt/examples/rules.md', 'scripts/i18n/fixtures/translation-prompt/examples/rules.zh.md'],
+    ['src/i18n/fixtures/translation-prompt/examples/product.md', 'src/i18n/fixtures/translation-prompt/examples/product.zh.md'],
+    ['src/i18n/fixtures/translation-prompt/examples/rules.md', 'src/i18n/fixtures/translation-prompt/examples/rules.zh.md'],
     [
-      'scripts/i18n/fixtures/translation-prompt/examples/agent-note.md',
-      'scripts/i18n/fixtures/translation-prompt/examples/agent-note.zh.md',
+      'src/i18n/fixtures/translation-prompt/examples/agent-note.md',
+      'src/i18n/fixtures/translation-prompt/examples/agent-note.zh.md',
     ],
   ] as const
   const examples: TranslationExample[] = examplePaths.map(([english, chinese]) => ({
-    english: read(english),
-    chinese: read(chinese),
+    english: readFileSync(packagePath(english), 'utf8'),
+    chinese: readFileSync(packagePath(chinese), 'utf8'),
   }))
-  const sourceDocument = read('scripts/i18n/fixtures/translation-prompt/snapshot-note.md')
-  const recordedResponse = read('scripts/i18n/fixtures/translation-prompt/response.txt')
+  const sourceDocument = readFileSync(packagePath('src/i18n/fixtures/translation-prompt/snapshot-note.md'), 'utf8')
+  const recordedResponse = readFileSync(packagePath('src/i18n/fixtures/translation-prompt/response.txt'), 'utf8')
   const documented = documentedTranslationPromptPlaceholders(document)
   if (documented.join('\n') !== TRANSLATION_PROMPT_PLACEHOLDERS.join('\n')) {
     throw new Error(`placeholder table must list exactly: ${TRANSLATION_PROMPT_PLACEHOLDERS.join(', ')}`)

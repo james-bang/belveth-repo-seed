@@ -31,7 +31,7 @@ checks 包含 wiki 时执行 Wiki 领域。正文位于配置的 content.dir 下
 
 [聚合检查](../lint.ts)选择本领域。本目录维护 Wiki 的文件发现、配置、Frontmatter 校验与 OKF 规则管线。元数据、项目级与正文规则保留内部职责分组。共享链接、段落、预算检查和通用文档解析归 [Markdown](../markdown/README.zh.md)，Notes 与 i18n 维护各自语义。
 
-[规则测试](../../tests/rules.test.ts)、[原生配置测试](../../tests/markdown-config.test.ts)与 [CLI 测试](../../tests/cli.test.ts)覆盖规则行为、位置与失败处理。在仓库根运行 `pnpm run lint` 和 `pnpm run test:tools`；[安装验收](../../tests/host-package-acceptance.ts)对比交付源码字节并执行安装后的 CLI，[Wiki 包验收](../../tests/wiki-package-acceptance.mjs)验证资源与宿主路径行为。
+[规则测试](../../tests/wiki/rules.test.ts)、[原生配置测试](../../tests/wiki/markdown-config.test.ts)与 [CLI 测试](../../tests/cli.test.ts)覆盖规则行为、位置与失败处理。在仓库根运行 `pnpm run lint` 和 `pnpm run test:tools`；[安装验收](../../tests/host-package-acceptance.ts)对比交付源码字节并执行安装后的 CLI，[Wiki 包验收](../../tests/wiki-package-acceptance.mjs)验证资源与宿主路径行为。
 
 包内 [NOTICE](../../NOTICE) 与 [LICENSE](../../LICENSE)保留来源署名。历史引入记录按仓库[收束政策](../../../../.agents/notes/implemented/process/2026-11-09-source-import-closure.zh.md)保留其记录路径与哈希，当前源码归属遵循本目录。
 

@@ -26,7 +26,7 @@
   "scripts": {
     "build": "node build.mjs",
     "lint": "tsc --noEmit",
-    "test": "pnpm run build && node --import tsx --test --test-reporter=tap tests/*.test.ts && pnpm run test:domains",
+    "test": "pnpm run build && node --import tsx --test --test-reporter=tap \"tests/**/*.test.ts\" && pnpm run test:domains",
     "prepack": "pnpm run build",
     "test:all": "node tests/acceptance.mjs",
     "test:domains": "vitest run",

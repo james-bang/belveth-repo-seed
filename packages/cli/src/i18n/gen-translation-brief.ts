@@ -8,7 +8,7 @@ import { checkResult, type Result } from '../result.ts'
  * the narrowest safe granularity — code-fence-only splice, changed
  * Markdown units, heading sections, whole document — and `--apply` writes
  * the computed counterpart for pairs whose change is code-fence-only.
- * The briefing rules live in `scripts/i18n/translation-brief.ts`; the
+ * The briefing rules live in `src/i18n/translation-brief.ts`; the
  * consuming workflow is `.agents/skills/dsh-translate-docs/SKILL.md`.
  */
 

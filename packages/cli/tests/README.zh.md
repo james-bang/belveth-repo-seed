@@ -20,10 +20,11 @@ description: "从源码检出运行 CLI 回归、领域测试与独立安装验�
 
 ## 测试归属
 
-根层命令测试（包括 [CLI 测试](cli.test.ts)）使用 Node 测试运行器。领域 spec 使用 Vitest，直接从 src 导入实现。[Vitest 配置](../vitest.config.ts)仅在本测试树发现 spec，[TypeScript 配置](../tsconfig.json)同时检查源码和测试输入。
+命令测试（包括 [CLI 测试](cli.test.ts)）使用 Node 测试运行器，递归发现本树中的 `*.test.ts`。Wiki 规则与原生配置测试归 [wiki](wiki/)，术语资源回归归 [i18n](i18n/resources.test.ts)，跨领域命令测试保留在根层。领域 `*.spec.ts` 使用 Vitest，直接从 src 导入实现。[Vitest 配置](../vitest.config.ts)仅在本测试树发现 spec，[TypeScript 配置](../tsconfig.json)同时检查源码和测试输入。
 
 | 目录 | 职责 |
 |---|---|
+| [wiki](wiki/) | Wiki 规则与原生 Markdownlint 配置 |
 | [i18n](i18n/) | 配对、恢复、合并、链接及提示词渲染 |
 | [markdown](markdown/) | Markdown 范围、目标与锚点 |
 | [notes](notes/) | Note 树发现与冻结历史验证 |
@@ -45,7 +46,7 @@ pnpm run lint
 pnpm run test:tools
 ```
 
-工具测试命令构建 CLI，运行根层 Node 测试，再运行领域 spec。[宿主安装验收](host-package-acceptance.ts)真实打包并安装，核对交付源码与资源字节，拒绝纯测试材料，并演练安装后的提示词检查。[Wiki 安装验收](wiki-package-acceptance.mjs)验证 Pack 契约及文件保留，[整仓验收](workspace-acceptance.ts)验证 clone 恢复与维护路径。
+工具测试命令构建 CLI，运行整棵测试树中的 Node 测试，再运行领域 spec。[宿主安装验收](host-package-acceptance.ts)真实打包并安装，核对交付源码与资源字节，拒绝纯测试材料，并演练安装后的提示词检查。[Wiki 安装验收](wiki-package-acceptance.mjs)验证 Pack 契约及文件保留，[整仓验收](workspace-acceptance.ts)验证 clone 恢复与维护路径。
 
 ```sh
 pnpm run test:acceptance:host-package

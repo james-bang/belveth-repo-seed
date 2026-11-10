@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   bv i18n confirm .agents/notes/implemented/process/2026-11-10-test-source-separation.md
-2026-11-10-test-source-separation.md: 35e905a706482da22bfeb94a99ebc4fe2b0a8019
-2026-11-10-test-source-separation.zh.md: f920a78ec73784f905742fc4e720f537f2622fd0
+2026-11-10-test-source-separation.md: 70f7e58416b0c2455ac0285dc585684f319cfec0
+2026-11-10-test-source-separation.zh.md: 943e10b91e4bbe5bd44b0f7586a57b7d1b29077b
