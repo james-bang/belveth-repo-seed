@@ -34,7 +34,7 @@ function read(host: LifecycleHost, path: string): string {
 }
 
 function confirm(host: LifecycleHost, stem: string): void {
-  host.run(host.root, 'confirm reviewed active Notes pair', ['pnpm', 'run', 'verify-translation-pairing', '--write', stem + '.md'])
+  host.run(host.root, 'confirm reviewed active Notes pair', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', stem + '.md'])
 }
 
 function coverage(host: LifecycleHost, expected = 0, diagnostic?: string): void {
@@ -54,8 +54,8 @@ function rejectWithoutWrites(host: LifecycleHost, label: string, command: string
   assert.equal(hostState(host), before, `${label} wrote the rejected host`)
 }
 
-/** A checker must reject through the real aggregate; neither bypass may erase its diagnostic. */
-function protection(host: LifecycleHost, checker: string, diagnostic: string): void {
+/** Prove aggregate wiring with both bypasses, then require the restored public diagnostic. */
+function protection(host: LifecycleHost, checker: string, diagnostic: string, rule: string): void {
   const command = ['pnpm', 'run', 'test:docs']
   rejectWithoutWrites(host, `${checker}: aggregate rejects isolated violation`, command, diagnostic)
   const packageBytes = read(host, 'package.json')
@@ -80,7 +80,14 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string): v
     const removedOutput = host.run(host.root, `${checker}: removed aggregate check negative control`, command, 0)
     assert.throws(() => assert.ok(removedOutput.includes(diagnostic), `${checker}: removed aggregate check negative control erased the required diagnostic`), /negative control/)
     host.markNegativeControl()
-    rejectWithoutWrites(host, `${checker}: direct checker identifies omitted protection`, ['pnpm', 'run', checker], diagnostic)
+    host.write(host.root, '.agents/config/config.yml', configBytes)
+    host.write(host.root, 'package.json', packageBytes)
+    const entry = checker === 'verify-translation-prompt' ? ['i18n', 'check-prompt'] : ['lint']
+    const restored = ['pnpm', 'exec', 'repo-seed', ...entry, '--json']
+    const before = hostState(host)
+    const result = JSON.parse(host.run(host.root, `${checker}: restored public selection identifies violation`, restored, 1))
+    assert.ok(result.diagnostics.some((item: { source: string; code: string }) => `${item.source}/${item.code}` === rule), `${checker}: restored public entry omitted ${rule}`)
+    assert.equal(hostState(host), before, `${checker}: restored check wrote host state`)
   } finally {
     host.write(host.root, sourcePath, source)
     host.write(host.root, '.agents/config/config.yml', configBytes)
@@ -88,7 +95,7 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string): v
   }
 }
 
-/** Exercise the English-only maintenance contract without any installed i18n tools. */
+/** Exercise the English-only maintenance contract without adopting i18n. */
 export function verifyMonolingualNotes(host: LifecycleHost): void {
   assert.ok(!existsSync(join(host.root, 'docs/i18n')))
   assert.ok(!existsSync(join(host.root, 'scripts/i18n')))
@@ -97,9 +104,9 @@ export function verifyMonolingualNotes(host: LifecycleHost): void {
   host.check(host.root, 'English-only active decision maintenance')
   const maintained = read(host, partial + '.md')
   host.write(host.root, partial + '.md', maintained.replace('## Alternatives considered', '## Other choices'))
-  protection(host, 'verify-agent-note-format', 'missing `## Alternatives considered`')
+  protection(host, 'verify-agent-note-format', 'missing `## Alternatives considered`', 'note-format/missing-section')
   host.write(host.root, partial + '.md', maintained.replace('Status: implemented', 'Status: proposed'))
-  rejectWithoutWrites(host, 'English-only status mismatch rejected', ['pnpm', 'run', 'verify-agent-note-format'], 'status grammar')
+  rejectWithoutWrites(host, 'English-only status mismatch rejected', ['pnpm', 'exec', 'repo-seed', 'lint'], 'status grammar')
   host.write(host.root, partial + '.md', maintained + '\n[Missing evidence](missing.md)\n')
   rejectWithoutWrites(host, 'English-only active links still checked', ['pnpm', 'run', 'test:docs'], 'missing.md')
   host.write(host.root, partial + '.md', maintained)
@@ -133,7 +140,7 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
     const original = new Map(suffixes.map(suffix => [suffix, read(host, partial + suffix)]))
     for (const absent of [['.zh.md'], ['.i18n.yaml'], ['.zh.md', '.i18n.yaml']]) {
       for (const suffix of absent) rmSync(join(host.root, partial + suffix))
-      rejectWithoutWrites(host, 'selected bilingual Notes cannot downgrade by deleting artifacts', ['pnpm', 'run', 'verify-translation-pairing', partial + '.md'], absent.length === 2 ? 'in-scope documentation must merge bilingual' : 'incomplete pair — missing')
+      rejectWithoutWrites(host, 'selected bilingual Notes cannot downgrade by deleting artifacts', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', partial + '.md'], absent.length === 2 ? 'in-scope documentation must merge bilingual' : 'incomplete pair — missing')
       for (const suffix of absent) host.write(host.root, partial + suffix, original.get(suffix)!)
     }
   }
@@ -171,9 +178,7 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
     recordLifecycle(host, 'Notes-only scope exit retains other bilingual consumers', ['foundation', 'notes', 'i18n'], baseline)
   }
   const removed = [...host.stableFiles.keys(), scope].filter(path => path.startsWith('docs/i18n/') || path === '.agents/config/i18n/translation-pairing.manifest.json')
-  const commands = ['verify-translation-pairing', 'verify-translation-prompt', 'gen-translation-brief', 'resolve-translation-pairing-conflicts']
   const pkg = JSON.parse(packageBefore)
-  for (const command of commands) delete pkg.scripts[command]
   pkg.scripts['test:docs'] = 'repo-seed lint'
   selectChecks(host, ['docs', 'notes'])
   host.write(host.root, 'package.json', JSON.stringify(pkg, null, 2) + '\n')
@@ -196,7 +201,7 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
   }
   const frozenPath = [...frozen.keys()].find(path => path.endsWith('.md') && !path.endsWith('/AGENTS.md'))!
   host.write(host.root, frozenPath, read(host, frozenPath) + '\nUnauthorized history edit.\n')
-  protection(host, 'verify-archived-agent-notes', 'sealed content hash changed')
+  protection(host, 'verify-archived-agent-notes', 'sealed content hash changed', 'note-archive/invalid')
   host.write(host.root, frozenPath, frozen.get(frozenPath)!)
   checkpoint(host, 'complete Notes i18n withdrawal')
   host.selected = ['notes']
@@ -214,13 +219,13 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
   host.write(host.root, 'package.json', packageBefore)
   host.write(host.root, '.agents/config/config.yml', configBefore)
   host.write(host.root, 'AGENTS.md', routingBefore)
-  rejectWithoutWrites(host, 'readoption requires missing Notes translations', ['pnpm', 'run', 'verify-translation-pairing', partial + '.md'], 'in-scope documentation must merge bilingual')
+  rejectWithoutWrites(host, 'readoption requires missing Notes translations', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', partial + '.md'], 'in-scope documentation must merge bilingual')
   for (const stem of stems) {
     host.write(host.root, stem + '.md', read(host, stem + '.md').replace(/Status: [^\n]+\n/, `$&\nEnglish | [中文](${basename(stem)}.zh.md)\n`))
     for (const suffix of ['.zh.md', '.i18n.yaml']) host.write(host.root, stem + suffix, originalNotes.get(stem + suffix)!)
   }
-  rejectWithoutWrites(host, 'old confirmation cannot certify English maintenance', ['pnpm', 'run', 'verify-translation-pairing', partial + '.md'], 'out of sync')
-  host.run(host.root, 'readoption recovers confirmed English for comparison', ['pnpm', 'run', 'gen-translation-brief', partial + '.md'], 0, 'Reject booleans and preserve count/total output.')
+  rejectWithoutWrites(host, 'old confirmation cannot certify English maintenance', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', partial + '.md'], 'out of sync')
+  host.run(host.root, 'readoption recovers confirmed English for comparison', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', partial + '.md'], 0, 'Reject booleans and preserve count/total output.')
   host.write(host.root, partial + '.zh.md', read(host, partial + '.zh.md').replace('拒绝布尔值并保留 count/total 输出。', '拒绝布尔值、保留 count/total 输出并验证空输入。'))
   for (const stem of stems) confirm(host, stem)
   coverage(host)
@@ -287,18 +292,18 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
   }
 
   const cases = [
-    { checker: 'verify-md-links', path: 'README.md', append: '\n[Historical evidence](.agents/notes/archived/process/2026-09-16-local-checks.md#missing-frozen-anchor)\n', diagnostic: 'missing-frozen-anchor' },
-    { checker: 'verify-md-wrap', path: 'README.md', append: '\nAn active paragraph\nthat is hard-wrapped.\n', diagnostic: 'hard-wrapped' },
-    { checker: 'verify-doc-budgets', path: 'AGENTS.md', append: '\n' + 'overflow '.repeat(2000) + '\n', diagnostic: 'exceeds the 1950-word ceiling' },
-    { checker: 'verify-skill-invocation-metadata', path: '.agents/skills/dsh-translate-docs/agents/openai.yaml', replace: ['allow_implicit_invocation: false', 'allow_implicit_invocation: true'], diagnostic: 'Claude Code manual-only=true but Codex manual-only=false' },
-    { checker: 'verify-translation-pairing', path: partial + '.md', append: '\nUnconfirmed unilateral maintenance.\n', diagnostic: 'out of sync' },
-    { checker: 'verify-translation-prompt', path: 'node_modules/@belveth/repo-seed/src/i18n/fixtures/translation-prompt/response.txt', replace: ['<final>', '<unexpected>'], diagnostic: 'verify-translation-prompt: translation response: missing or unterminated <final> section' },
+    { checker: 'verify-md-links', rule: 'md-links/anchor', path: 'README.md', append: '\n[Historical evidence](.agents/notes/archived/process/2026-09-16-local-checks.md#missing-frozen-anchor)\n', diagnostic: 'missing-frozen-anchor' },
+    { checker: 'verify-md-wrap', rule: 'md-wrap/hard-wrap', path: 'README.md', append: '\nAn active paragraph\nthat is hard-wrapped.\n', diagnostic: 'hard-wrapped' },
+    { checker: 'verify-doc-budgets', rule: 'doc-budgets/invalid', path: 'AGENTS.md', append: '\n' + 'overflow '.repeat(2000) + '\n', diagnostic: 'exceeds the 1950-word ceiling' },
+    { checker: 'verify-skill-invocation-metadata', rule: 'skill-metadata/invalid', path: '.agents/skills/dsh-translate-docs/agents/openai.yaml', replace: ['allow_implicit_invocation: false', 'allow_implicit_invocation: true'], diagnostic: 'Claude Code manual-only=true but Codex manual-only=false' },
+    { checker: 'verify-translation-pairing', rule: 'translation-pairing/out-of-sync', path: partial + '.md', append: '\nUnconfirmed unilateral maintenance.\n', diagnostic: 'out of sync' },
+    { checker: 'verify-translation-prompt', rule: 'translation-prompt/invalid', path: 'node_modules/@belveth/repo-seed/src/i18n/fixtures/translation-prompt/response.txt', replace: ['<final>', '<unexpected>'], diagnostic: 'verify-translation-prompt: translation response: missing or unterminated <final> section' },
   ]
   for (const item of cases) {
     const original = read(host, item.path)
     host.write(host.root, item.path, item.replace ? original.replace(item.replace[0], item.replace[1]) : original + item.append)
     assert.notEqual(read(host, item.path), original, `${item.checker} negative fixture must change bytes`)
-    protection(host, item.checker, item.diagnostic)
+    protection(host, item.checker, item.diagnostic, item.rule)
     host.write(host.root, item.path, original)
     host.check(host.root, `${item.checker}: restored aggregate`)
   }
@@ -306,20 +311,20 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
   host.write(host.root, partial + '.md', pairBeforeFormat[0].replace('## Alternatives considered', '## Other choices'))
   host.write(host.root, partial + '.zh.md', pairBeforeFormat[1].replace('## 曾考虑的替代方案', '## 其他选择'))
   confirm(host, partial)
-  protection(host, 'verify-agent-note-format', 'missing `## Alternatives considered`')
+  protection(host, 'verify-agent-note-format', 'missing `## Alternatives considered`', 'note-format/missing-section')
   suffixes.forEach((suffix, index) => host.write(host.root, partial + suffix, pairBeforeFormat[index]))
   host.check(host.root, 'format protection restored without a pairing failure')
 
   const invalidClass = '.agents/notes/unknown'
   host.write(host.root, invalidClass + '/marker.txt', 'classification-only tree marker\n')
   // Format also walks the tree; its later failure cannot substitute for the classification CLI's own diagnostic.
-  protection(host, 'verify-agent-note-classification', 'note-classification/invalid: structure: unknown/ — unknown lifecycle folder')
+  protection(host, 'verify-agent-note-classification', 'note-classification/invalid: structure: unknown/ — unknown lifecycle folder', 'note-classification/invalid')
   rmSync(join(host.root, invalidClass), { recursive: true })
   host.check(host.root, 'classification protection restored')
 
   const frozenBody = read(host, archived + '.md')
   host.write(host.root, archived + '.md', frozenBody + '\nUnauthorized frozen edit.\n')
-  protection(host, 'verify-archived-agent-notes', 'sealed content hash changed')
+  protection(host, 'verify-archived-agent-notes', 'sealed content hash changed', 'note-archive/invalid')
   host.write(host.root, archived + '.md', frozenBody)
   host.check(host.root, 'all retained Notes protections restored')
   for (const [path, bytes] of retainedRecordBytes) assert.equal(read(host, path), bytes)
@@ -360,7 +365,7 @@ function verifyHistoryOnly(adopted: LifecycleHost): void {
     assert.equal(read(host, frozen + suffix).replace('Archived: 2026-09-20\n', ''), beforeArchive.get(suffix))
   }
   recordPair(host, frozen)
-  host.run(host.root, 'seal eligible completed exercise', ['pnpm', 'run', 'verify-archived-agent-notes', '--write'])
+  host.run(host.root, 'seal eligible completed exercise', ['pnpm', 'exec', 'repo-seed', 'notes', 'seal', '--base', "HEAD"])
   host.write(host.root, 'AGENTS.md', read(host, 'AGENTS.md').replace(/^Notes is adopted.*$/m,
     'New Notes are disabled. [Engineering decisions](engineering/decisions.md) own new decisions. Only frozen Notes history remains; preserve all Notes materials, historical ignores, inbound links, seals and the trusted pre-change baseline. Run every declared documentation check.'))
   renameSync(join(host.root, 'engineering/historical-target.md'), join(host.root, 'engineering/completed-setup.md'))
@@ -374,7 +379,7 @@ function verifyHistoryOnly(adopted: LifecycleHost): void {
   const manifest = read(host, manifestPath)
 
   host.write(host.root, frozen + '.md', sealedBytes.get('.md') + '\nTampering.\n')
-  protection(host, 'verify-archived-agent-notes', 'sealed content hash changed')
+  protection(host, 'verify-archived-agent-notes', 'sealed content hash changed', 'note-archive/invalid')
   host.write(host.root, frozen + '.md', sealedBytes.get('.md')!)
   rmSync(join(host.root, frozen + '.zh.md'))
   rejectWithoutWrites(host, 'history-only missing frozen fragment rejected', ['pnpm', 'run', 'test:docs'], 'sealed artifact is missing')
@@ -382,12 +387,12 @@ function verifyHistoryOnly(adopted: LifecycleHost): void {
   const moved = frozen.replace('/process/', '/testing/')
   mkdirSync(dirname(join(host.root, moved)), { recursive: true })
   for (const suffix of suffixes) renameSync(join(host.root, frozen + suffix), join(host.root, moved + suffix))
-  rejectWithoutWrites(host, 'history-only frozen move rejected by seal checker', ['pnpm', 'run', 'verify-archived-agent-notes'], 'sealed artifact is missing')
+  rejectWithoutWrites(host, 'history-only frozen move rejected by seal checker', ['pnpm', 'exec', 'repo-seed', 'lint'], 'sealed artifact is missing')
   for (const suffix of suffixes) renameSync(join(host.root, moved + suffix), join(host.root, frozen + suffix))
   host.check(host.root, 'history-only frozen fragments and paths restored')
   const readme = read(host, 'README.md')
   host.write(host.root, 'README.md', readme.replace('#decision)', '#missing-historical-anchor)'))
-  protection(host, 'verify-md-links', 'missing-historical-anchor')
+  protection(host, 'verify-md-links', 'missing-historical-anchor', 'md-links/anchor')
   host.write(host.root, 'README.md', readme)
 
   const forged = forkHost(host, 'committed-forgery')
@@ -438,9 +443,6 @@ export function verifyEmptyNotesExit(adopted: LifecycleHost): void {
     for (const path of new Set(removal)) rmSync(join(host.root, path))
     for (const path of removal) assert.ok(!existsSync(join(host.root, path)), `empty Notes exit retained withdrawn material ${path}`)
     const packageData = JSON.parse(read(host, 'package.json'))
-    const removedChecks: string[] = removedModules.flatMap(name => config.modules[name].checks ?? [])
-    for (const name of removedChecks) delete packageData.scripts[name]
-    if (!keepI18n) for (const name of ['gen-translation-brief', 'resolve-translation-pairing-conflicts']) delete packageData.scripts[name]
     packageData.scripts['test:docs'] = 'repo-seed lint' + (keepI18n ? ' && repo-seed i18n check-prompt' : '')
     selectChecks(host, ['docs', ...(keepI18n ? ['i18n'] : [])])
     host.write(host.root, 'package.json', JSON.stringify(packageData, null, 2) + '\n')

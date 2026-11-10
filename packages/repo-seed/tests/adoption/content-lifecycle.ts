@@ -33,7 +33,7 @@ export function verifyContentLifecycle(source: LifecycleHost): void {
       write(root, 'AGENTS.md', agents.split('\n').filter(line => !line.startsWith(route)).join('\n') + `\nThe ${module} capability is retired. Project maintainers own its retained documents under [host content maintenance](engineering/content-policy.md#${module}); remaining capabilities and bilingual checks still apply.\n`)
       const projectPages = Object.keys(before).filter(path => path.startsWith(`docs/${module}/`) && path.endsWith('.md') && !source.stableFiles.has(path))
       for (const path of projectPages) write(root, path, readFileSync(join(root, path), 'utf8').replace(/\(SCHEMA(?:\.zh)?\.md\)/g, `(../../engineering/content-policy.md#${module})`))
-      if (host.selected.includes('i18n')) for (const path of projectPages.filter(path => !path.endsWith('.zh.md'))) run(root, 'confirm reviewed host ownership links', ['pnpm', 'run', 'verify-translation-pairing', '--write', path])
+      if (host.selected.includes('i18n')) for (const path of projectPages.filter(path => !path.endsWith('.zh.md'))) run(root, 'confirm reviewed host ownership links', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', path])
     }
     for (const path of removed) {
       assert.ok(readFileSync(join(root, path)).equals(source.stableFiles.get(path)!), `review modified material before removal: ${path}`)

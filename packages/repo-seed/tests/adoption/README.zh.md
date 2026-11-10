@@ -25,6 +25,8 @@ description: "在独立宿主中验证模块接入、替换、退出与恢复。
 
 每种接入组合保留交付、未选资源、宿主保护和正常聚合检查。公共断链、硬换行、预算及禁用链接检查器负例归新旧 public/full 宿主；公共配对漂移与禁用配对检查器负例归新旧 full 宿主。各模块继续维护自身范围与内容检查，生命周期场景保留原有宿主组合。
 
+验收调用实际安装的 `repo-seed` 公开命令。样例不注册逐项检查的 npm 脚本，也不导入安装包中的 TypeScript 入口文件。禁用检查器负例修改并恢复安装后的 bundle，恢复后按诊断来源与编号断言。Note 日期与历史标记等窄范围案例归[格式单测](../notes/format.spec.ts)，独立于配对和文档链接。
+
 生命周期分支复用已采用的 Git 检查点，记录保留能力、文件身份、命令绑定、可信基线及本地 Git 配置。[内容演练](content-lifecycle.ts)、[i18n 演练](i18n-lifecycle.ts)和 [Notes 演练](notes-lifecycle.ts)分别在新旧宿主验证退出、替换、拒绝、保护与恢复。普通分支共享已安装依赖；代表性最终状态使用 `git clone --no-local` 和重新按锁文件安装。完全退出的 Python 宿主运行自有业务检查，不虚构 Node 安装步骤。
 
 结果覆盖 .artifacts/adoption-acceptance.json，失败保留临时宿主。聚焦复跑时，在接入命令前设置 `SEED_ADOPTION_CASES=new-guide-i18n,existing-guide-i18n`。结果记录所选用例；过滤后的运行不能证明完整矩阵。默认运行全部采用与生命周期用例。

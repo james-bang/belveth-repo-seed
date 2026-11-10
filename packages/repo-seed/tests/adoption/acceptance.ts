@@ -6,12 +6,12 @@ import { cpSync, existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, ren
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 
-import { packCli, installedCommand, materialFixture } from './package-install.ts'
+import { packCli, materialFixture } from './package-install.ts'
 
 import { capabilitySamples } from './fixtures/capability-samples.ts'
 import { verifyContentLifecycle } from './content-lifecycle.ts'
 import { verifyI18nLifecycle } from './i18n-lifecycle.ts'
-import { lifecycleResults, type LifecycleHost } from './lifecycle-host.ts'
+import { disableRule, lifecycleResults, type LifecycleHost } from './lifecycle-host.ts'
 import { verifyEmptyNotesExit, verifyMonolingualNotes, verifyNotesLifecycle } from './notes-lifecycle.ts'
 
 const seed = resolve(import.meta.dirname, '../..')
@@ -20,8 +20,8 @@ const results: { label: string; command: string[]; cwd: string; expected: number
 const generatedDocuments: { host: string; template: string; output: string; facts: string[] }[] = []
 const stableDeliveries: { host: string; files: number; projectConfiguration: string[]; identities: Record<string, string> }[] = []
 const plan = JSON.parse(readFileSync(join(seed, 'tests/adoption/fixtures/materials.json'), 'utf8')) as {
-  foundation: { files: string[]; checks: string[] }
-  modules: Record<string, {  files: string[]; checks?: string[] }>
+  foundation: { files: string[] }
+  modules: Record<string, {  files: string[] }>
 }
 const tarball = packCli()
 const materials = materialFixture()
@@ -143,12 +143,7 @@ try {
       const retainedLicenses = readFileSync(join(root, 'LICENSE'), 'utf8') + readFileSync(join(root, 'NOTICE'), 'utf8')
       assert.ok(retainedLicenses.includes(readFileSync(join(seed, 'LICENSE'), 'utf8')))
       assert.ok(retainedLicenses.includes(readFileSync(join(seed, 'NOTICE'), 'utf8')))
-      const checks = [...plan.foundation.checks, ...[...selected].flatMap(module => plan.modules[module].checks ?? [])]
       const scripts: Record<string, string> = { ...hostPackage.scripts, 'docs:lint': 'repo-seed lint' }
-      for (const command of checks) scripts[command] = installedCommand(command)
-      if (bilingual) {
-        for (const command of ['gen-translation-brief', 'resolve-translation-pairing-conflicts']) scripts[command] = installedCommand(command)
-      }
       scripts['test:docs'] = 'repo-seed lint' + (bilingual ? ' && repo-seed i18n check-prompt' : '')
       write(root, '.agents/config/config.yml', JSON.stringify({ checks: ['docs', ...(selected.has('notes') ? ['notes'] : []), ...(bilingual ? ['i18n'] : [])] }) + '\n')
       write(root, 'package.json', JSON.stringify({ ...hostPackage, type: 'module', devDependencies: { '@belveth/repo-seed': `file:${tarball}` }, scripts }, null, 2) + '\n')
@@ -191,7 +186,6 @@ try {
       for (const [module, entry] of Object.entries(plan.modules)) {
         if (selected.has(module)) continue
         for (const path of entry.files) assert.ok(!existsSync(join(root, path)), `unselected ${module} delivered ${path}`)
-        for (const command of entry.checks ?? []) assert.ok(!scripts[command], `unselected ${module} check ${command}`)
       }
       for (const [path, bytes] of history) assert.ok(readFileSync(join(root, path)).equals(bytes), `adoption overwrote history ${path}`)
       for (const [path, body] of Object.entries(factPages)) assert.equal(readFileSync(join(root, path), 'utf8'), body)
@@ -220,7 +214,7 @@ try {
         run(root, 'guide documented command', ['sh', '-c', readFileSync(join(root, guide), 'utf8').match(/```sh\n([\s\S]*?)\n```/)![1]], 0, '"total": 4')
         run(root, 'guide invalid-input diagnostic', ['python3', 'report.py'], 2, 'expected a JSON list of integers', '[true]')
         run(root, 'guide recovery command', ['python3', 'report.py'], 0, '"count": 0', '[]')
-        if (bilingual) run(root, 'confirm new in-scope guide', ['pnpm', 'run', 'verify-translation-pairing', '--write', guide])
+        if (bilingual) run(root, 'confirm new in-scope guide', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', guide])
         check(root, `${name} new guide aggregate`)
         run(root, 'stage project guide', ['git', 'add', '.'])
         run(root, 'commit recoverable guide', ['git', 'commit', '-m', 'document the Python report command'])
@@ -231,9 +225,9 @@ try {
           const beforeZh = readFileSync(join(root, guideZh), 'utf8')
           const beforeRecord = readFileSync(join(root, guideMeta), 'utf8')
           check(root, 'in-scope one-sided edit rejected', 1, 'out of sync')
-          run(root, 'brief uses scoped recoverable baseline', ['pnpm', 'run', 'gen-translation-brief', guide], 0, 'total 4.')
+          run(root, 'brief uses scoped recoverable baseline', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', guide], 0, 'total 4.')
           write(root, guideZh, beforeZh.replace('[2, -1, 3]', '[2, -1, 4]').replace('总和为 4。', '总和为 5。'))
-          run(root, 'confirm maintained in-scope guide', ['pnpm', 'run', 'verify-translation-pairing', '--write', guide])
+          run(root, 'confirm maintained in-scope guide', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', guide])
           check(root, 'maintained scoped bilingual aggregate')
           const oldEnglish = beforeRecord.match(/^report\.md: ([a-f0-9]+)$/m)![1]
           const oldChinese = beforeRecord.match(/^report\.zh\.md: ([a-f0-9]+)$/m)![1]
@@ -241,31 +235,31 @@ try {
           write(root, guideZh, run(root, 'recover scoped Chinese blob', ['git', 'cat-file', 'blob', oldChinese]))
           assert.equal(readFileSync(join(root, guide), 'utf8'), before)
           assert.equal(readFileSync(join(root, guideZh), 'utf8'), beforeZh)
-          run(root, 'confirm restored scoped guide', ['pnpm', 'run', 'verify-translation-pairing', '--write', guide])
+          run(root, 'confirm restored scoped guide', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', guide])
           assert.equal(readFileSync(join(root, guideMeta), 'utf8'), beforeRecord)
 
           rmSync(join(root, guideZh))
-          run(root, 'scoped missing counterpart rejected', ['pnpm', 'run', 'verify-translation-pairing', guide], 1, 'incomplete pair')
+          run(root, 'scoped missing counterpart rejected', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide], 1, 'incomplete pair')
           write(root, guideZh, beforeZh)
           write(root, guideMeta, beforeRecord.replace(/^report\.md: [a-f0-9]+$/m, `report.md: ${'1'.repeat(40)}`))
-          run(root, 'scoped unavailable baseline rejected', ['pnpm', 'run', 'gen-translation-brief', guide], 2, 'git cat-file')
+          run(root, 'scoped unavailable baseline rejected', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', guide], 2, 'git cat-file')
           write(root, guideMeta, beforeRecord)
-          run(root, 'scope excludes root confirmation', ['pnpm', 'run', 'verify-translation-pairing', '--write', 'README.md'], 2, 'not an in-scope pair')
-          run(root, 'scope excludes root briefing', ['pnpm', 'run', 'gen-translation-brief', 'README.md'], 2, 'not an in-scope documentation pair')
+          run(root, 'scope excludes root confirmation', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', 'README.md'], 2, 'not an in-scope pair')
+          run(root, 'scope excludes root briefing', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', 'README.md'], 2, 'not an in-scope documentation pair')
           write(root, guideZh, beforeZh.replace('(SCHEMA.zh.md)', '(SCHEMA.md)'))
-          run(root, 'record wrong-locale negative fixture', ['pnpm', 'run', 'verify-translation-pairing', '--write', guide])
-          run(root, 'scoped wrong-locale link rejected', ['pnpm', 'run', 'verify-translation-pairing', guide], 1, 'wrong locale')
+          run(root, 'record wrong-locale negative fixture', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', guide])
+          run(root, 'scoped wrong-locale link rejected', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide], 1, 'wrong locale')
           write(root, guideZh, beforeZh)
           write(root, guideMeta, beforeRecord)
 
           write(root, '.artifacts/merge/ancestor', beforeRecord)
           write(root, guide, before.replace('For CLI users:', 'For report CLI users:'))
           write(root, guideZh, beforeZh.replace('面向 CLI 用户：', '面向报表 CLI 用户：'))
-          run(root, 'confirm current merge input', ['pnpm', 'run', 'verify-translation-pairing', '--write', guide])
+          run(root, 'confirm current merge input', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', guide])
           write(root, '.artifacts/merge/current', readFileSync(join(root, guideMeta), 'utf8'))
           write(root, guide, before.replace('Recheck this guide after CLI changes.', 'Recheck this guide after CLI or validation changes.'))
           write(root, guideZh, beforeZh.replace('CLI 变化后重新核对本指南。', 'CLI 或校验规则变化后重新核对本指南。'))
-          run(root, 'confirm other merge input', ['pnpm', 'run', 'verify-translation-pairing', '--write', guide])
+          run(root, 'confirm other merge input', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', guide])
           write(root, '.artifacts/merge/other', readFileSync(join(root, guideMeta), 'utf8'))
           const mergeCommand = [process.execPath, 'node_modules/@belveth/repo-seed/dist/cli.js', 'i18n', 'merge', '.artifacts/merge/ancestor', '.artifacts/merge/current', '.artifacts/merge/other']
           run(root, 'merge accepts configured Guide scope', [...mergeCommand, guideMeta])
@@ -273,7 +267,7 @@ try {
           write(root, guide, before.replace('For CLI users:', 'For report CLI users:').replace('Recheck this guide after CLI changes.', 'Recheck this guide after CLI or validation changes.'))
           write(root, guideZh, beforeZh.replace('面向 CLI 用户：', '面向报表 CLI 用户：').replace('CLI 变化后重新核对本指南。', 'CLI 或校验规则变化后重新核对本指南。'))
           write(root, guideMeta, mergedRecord)
-          run(root, 'composed scoped merge record validates', ['pnpm', 'run', 'verify-translation-pairing', guide])
+          run(root, 'composed scoped merge record validates', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide])
           run(root, 'merge rejects out-of-scope root record', [...mergeCommand, 'README.i18n.yaml'], 1, 'active bilingual documentation corpus')
         } else {
           assert.ok(!existsSync(join(root, guideZh)))
@@ -294,7 +288,6 @@ try {
       if (!bilingual) {
         assert.ok(!existsSync(join(root, 'docs/i18n')))
         assert.ok(!existsSync(join(root, 'scripts/i18n')))
-        assert.ok(!scripts['verify-translation-pairing'])
       }
       assert.ok(!existsSync(join(root, 'README.zh.md')))
       assert.ok(!existsSync(join(root, 'README.i18n.yaml')))
@@ -306,7 +299,7 @@ try {
         if (bilingual) pair(root, path, sample.en, sample.zh)
         else write(root, path, sample.en)
         write(root, 'README.md', readFileSync(join(root, 'README.md'), 'utf8') + `\nRead [${module} example](${path}).\n`)
-        if (bilingual) run(root, `confirm ${module} example`, ['pnpm', 'run', 'verify-translation-pairing', '--write', path])
+        if (bilingual) run(root, `confirm ${module} example`, ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', path])
         check(root, `${module} complete sample`)
         const before = readFileSync(join(root, path), 'utf8')
         write(root, path, before + '\n[Broken](missing-content-target.md)\n')
@@ -320,10 +313,10 @@ try {
           const zhPath = path.replace('.md', '.zh.md')
           const beforeZh = readFileSync(join(root, zhPath), 'utf8')
           write(root, zhPath, beforeZh + '\nCLI 变化后重新核查。\n')
-          run(root, `confirm ${module} maintenance`, ['pnpm', 'run', 'verify-translation-pairing', '--write', path])
+          run(root, `confirm ${module} maintenance`, ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', path])
           const currentZh = readFileSync(join(root, zhPath), 'utf8')
           rmSync(join(root, zhPath))
-          run(root, `${module} incomplete pair rejected`, ['pnpm', 'run', 'verify-translation-pairing', path], 1, 'incomplete pair')
+          run(root, `${module} incomplete pair rejected`, ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', path], 1, 'incomplete pair')
           write(root, zhPath, currentZh)
         } else {
           assert.ok(!existsSync(join(root, path.replace('.md', '.zh.md'))))
@@ -343,7 +336,7 @@ try {
           const path = 'docs/reference/report' + suffix
           write(root, path, readFileSync(join(root, path), 'utf8').replace('<a id="evidence"></a>', `${text}\n\n<a id="evidence"></a>`))
         }
-        if (bilingual) run(root, 'confirm new subsystem behavior reference', ['pnpm', 'run', 'verify-translation-pairing', '--write', 'docs/reference/report.md'])
+        if (bilingual) run(root, 'confirm new subsystem behavior reference', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', 'docs/reference/report.md'])
         check(root, 'new public API reference maintained')
       }
       if (selected.has('guide')) {
@@ -418,7 +411,7 @@ try {
             write(root, output, body)
             generatedDocuments.push({ host: `${adoptionPath}-${name}`, template, output, facts: ['report.py', 'test_report.py', ...Object.keys(factPages)] })
           }
-          if (bilingual) run(root, `confirm generated ${topic} facts`, ['pnpm', 'run', 'verify-translation-pairing', '--write', `handbook/${topic}.md`])
+          if (bilingual) run(root, `confirm generated ${topic} facts`, ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', `handbook/${topic}.md`])
           else assert.ok(!existsSync(join(root, `handbook/${topic}.i18n.yaml`)))
           write(root, 'README.md', readFileSync(join(root, 'README.md'), 'utf8') + `\nRead [${topic} facts](handbook/${topic}.md).\n`)
         }
@@ -431,7 +424,7 @@ try {
           check(root, 'generated fact one-sided maintenance rejected', 1, 'out of sync')
           const zhPath = 'handbook/testing.zh.md'
           write(root, zhPath, readFileSync(join(root, zhPath), 'utf8').replace('当前证据覆盖', '已执行证据覆盖'))
-          run(root, 'confirm generated fact maintenance', ['pnpm', 'run', 'verify-translation-pairing', '--write', path])
+          run(root, 'confirm generated fact maintenance', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', path])
           check(root, 'generated fact maintenance restored')
         }
       }
@@ -445,7 +438,7 @@ try {
         const zh = '# 开发方法演练\n\n## 结论\n\n精简分析：注入的 unused_report_alias 在源码和测试中没有调用者，可以删除。保留 summarize、count/total 字段、精确整数校验和退出码 2 诊断，CLI 与测试依赖它们。外部受支持 API 不能仅凭本地无人调用就删除；本别名只存在于可丢弃演练。\n\n验证选择：python3 -m unittest test_report.ReportTests.test_reject_boolean 能发现候选 isinstance 回归，普通整数测试和语法编译在缺陷下通过。恢复后运行完整业务套件，正文另外执行文档检查。不假定已安装 hook 或远端 CI 结果。\n\n代码审查：report.py 将整数校验放宽到 bool，使 stdin [true] 错误地成功并产生 total 1。拒绝测试报 ValueError not raised，应恢复精确类型校验。源码差异、真实 CLI 与定向回归支持这个阻断结论。\n\n缺失架构、测试命令或决定归属绑定时无法支持结论，应报告缺口，不从模板补造事实。未采用 Notes 或 i18n 时不能要求其义务；选定维护规则来自[项目指令](../AGENTS.md)。演练没有发布 PR。\n'
         if (bilingual) {
           pair(root, 'engineering/methods.md', en, zh)
-          run(root, 'confirm method exercise record', ['pnpm', 'run', 'verify-translation-pairing', '--write', 'engineering/methods.md'])
+          run(root, 'confirm method exercise record', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', 'engineering/methods.md'])
         } else write(root, 'engineering/methods.md', en)
         check(root, 'method exercise documentation')
       }
@@ -463,13 +456,13 @@ try {
           const body = readFileSync(join(root, proposed + suffix), 'utf8')
           write(root, proposed + suffix, body.replace(/([^\n]+\n\n)(Status: proposed\n\n)/, '$2$1'))
         }
-        if (bilingual) run(root, 'confirm proposed note', ['pnpm', 'run', 'verify-translation-pairing', '--write', proposed + '.md'])
+        if (bilingual) run(root, 'confirm proposed note', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', proposed + '.md'])
         check(root, 'proposed note aggregate')
         if (bilingual) {
           write(root, proposed + '.zh.md', readFileSync(join(root, proposed + '.zh.md'), 'utf8').replace('样例需要可重复的检查。', '本地样例需要可重复的检查。'))
-          run(root, 'Chinese-first Note edit requires counterpart synchronization', ['pnpm', 'run', 'verify-translation-pairing', proposed + '.md'], 1, 'out of sync')
+          run(root, 'Chinese-first Note edit requires counterpart synchronization', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', proposed + '.md'], 1, 'out of sync')
           write(root, proposed + '.md', readFileSync(join(root, proposed + '.md'), 'utf8').replace('The fixture needs reproducible checks.', 'The local fixture needs reproducible checks.'))
-          run(root, 'confirm reviewed Chinese-first Note update', ['pnpm', 'run', 'verify-translation-pairing', '--write', proposed + '.md'])
+          run(root, 'confirm reviewed Chinese-first Note update', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', proposed + '.md'])
         }
         mkdirSync(dirname(join(root, implemented)), { recursive: true })
         for (const suffix of noteFiles) renameSync(join(root, proposed + suffix), join(root, implemented + suffix))
@@ -480,7 +473,7 @@ try {
             .replace('Run local business tests.', 'The fixture runs local business tests.').replace('运行本地业务测试。', '样例运行本地业务测试。')
             .replace('This is an exercise, not product history.', 'The isolated Python tests pass; no remote service is covered.').replace('这是演练，不是产品历史。', '隔离 Python 测试通过，未覆盖远端服务。'))
         }
-        if (bilingual) run(root, 'confirm implemented note', ['pnpm', 'run', 'verify-translation-pairing', '--write', implemented + '.md'])
+        if (bilingual) run(root, 'confirm implemented note', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', implemented + '.md'])
         check(root, 'implemented note aggregate')
         const partial = implemented.replace('local-checks', 'input-compatibility')
         for (const suffix of noteBodies) {
@@ -489,7 +482,7 @@ try {
             ? '\n## Surviving obligations\n\nThe setup exercise is complete, but callers still rely on boolean rejection and count/total output. Keep this decision active as a partial supersession; [current behavior](../../../../report.py) and [compatibility facts](../../../../engineering/quality.md) retain these obligations.\n'
             : '\n## 剩余义务\n\n初始化演练已完成，但调用者仍依赖布尔值拒绝及 count/total 输出。这是部分替代，应保留活动决定；[当前行为](../../../../report.py)与[兼容事实](../../../../engineering/quality.md)继续承担这些义务。\n'))
         }
-        if (bilingual) run(root, 'confirm partially superseded decision kept active', ['pnpm', 'run', 'verify-translation-pairing', '--write', partial + '.md'])
+        if (bilingual) run(root, 'confirm partially superseded decision kept active', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', partial + '.md'])
         const rejected = proposed.replace('/proposed/', '/rejected/').replace('local-checks', 'broader-integers')
         for (const suffix of noteBodies) {
           const body = readFileSync(join(root, implemented + suffix), 'utf8')
@@ -501,7 +494,7 @@ try {
             ? '\n## Retention judgment\n\nKeep this rejected proposal: accepting bool as int remains a tempting compatibility mistake, demonstrated by the boolean rejection test.\n'
             : '\n## 保留判断\n\n保留此拒绝提案：将 bool 当作 int 接受仍是容易重犯的兼容错误，布尔值拒绝测试证明它。\n'))
         }
-        if (bilingual) run(root, 'confirm rejected guardrail retained', ['pnpm', 'run', 'verify-translation-pairing', '--write', rejected + '.md'])
+        if (bilingual) run(root, 'confirm rejected guardrail retained', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', rejected + '.md'])
         const obsolete = rejected.replace('broader-integers', 'duplicate-local-checks')
         for (const suffix of noteBodies) write(root, obsolete + suffix, readFileSync(join(root, rejected + suffix), 'utf8')
           .replaceAll('2026-09-16-broader-integers', '2026-09-16-duplicate-local-checks')
@@ -510,7 +503,7 @@ try {
           .replace('使用 isinstance 校验整数。', '为本地测试命令建立第二份记录。')
           .replace('Keep this rejected proposal: accepting bool as int remains a tempting compatibility mistake, demonstrated by the boolean rejection test.', 'Delete this duplicate: the current local-check owner retains the complete reason and alternatives; this copy adds no independent guardrail.')
           .replace('保留此拒绝提案：将 bool 当作 int 接受仍是容易重犯的兼容错误，布尔值拒绝测试证明它。', '删除此重复记录：当前本地检查归属保留完整理由及备选方案，本副本没有独立防误价值。'))
-        if (bilingual) run(root, 'confirm obsolete duplicate rejection', ['pnpm', 'run', 'verify-translation-pairing', '--write', obsolete + '.md'])
+        if (bilingual) run(root, 'confirm obsolete duplicate rejection', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', obsolete + '.md'])
         for (const suffix of noteFiles) rmSync(join(root, obsolete + suffix))
         check(root, 'partial supersession and rejected retention/deletion')
         run(root, 'stage implemented note', ['git', 'add', '.'])
@@ -524,21 +517,25 @@ try {
           const hash = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
           return `${basename}${suffix}: ${hash}\n`
         }).join(''))
-        run(root, 'seal archived note', ['pnpm', 'run', 'verify-archived-agent-notes', '--write'])
+        run(root, 'seal archived note', ['pnpm', 'exec', 'repo-seed', 'notes', 'seal', '--base', "HEAD"])
         check(root, 'archived note aggregate')
         run(root, 'stage sealed archive', ['git', 'add', '.'])
         run(root, 'commit sealed archive', ['git', 'commit', '-m', 'archive completed fixture decision'])
         const frozen = readFileSync(join(root, archived + '.md'), 'utf8')
         write(root, archived + '.md', frozen + '\nUnauthorized change.\n')
-        run(root, 'frozen archive modification rejected', ['pnpm', 'run', 'verify-archived-agent-notes'], 1, 'sealed content hash changed')
-        const archiveChecker = 'node_modules/@belveth/repo-seed/src/notes/verify-archived-agent-notes.ts'
+        run(root, 'frozen archive modification rejected', ['pnpm', 'exec', 'repo-seed', 'lint'], 1, 'sealed content hash changed')
+        const archiveChecker = 'node_modules/@belveth/repo-seed/dist/cli.js'
         const archiveSource = readFileSync(join(root, archiveChecker), 'utf8')
-        write(root, archiveChecker, 'export function checkArchive(){process.exit(0)}\n')
-        assert.throws(() => run(root, 'disabled archive checker negative control', ['pnpm', 'run', 'verify-archived-agent-notes'], 1, 'sealed content hash changed'), /disabled archive checker negative control/)
-        results.at(-1)!.negativeControlCaught = true
-        write(root, archiveChecker, archiveSource)
+        try {
+          write(root, archiveChecker, disableRule(archiveSource, 'verify-archived-agent-notes'))
+          assert.throws(() => run(root, 'disabled archive checker negative control', ['pnpm', 'exec', 'repo-seed', 'lint'], 1, 'sealed content hash changed'), /disabled archive checker negative control/)
+          results.at(-1)!.negativeControlCaught = true
+        } finally {
+          write(root, archiveChecker, archiveSource)
+        }
+        run(root, 'frozen archive remains invalid after restoring its checker', ['pnpm', 'exec', 'repo-seed', 'lint'], 1, 'sealed content hash changed')
         write(root, archived + '.md', frozen)
-        run(root, 'restored frozen archive accepted', ['pnpm', 'run', 'verify-archived-agent-notes'])
+        run(root, 'restored frozen archive accepted', ['pnpm', 'exec', 'repo-seed', 'lint'])
         const preservedSeals = history.get('.agents/notes/archived/manifest.json')
         if (preservedSeals) {
           const before = JSON.parse(preservedSeals.toString()).files
@@ -546,39 +543,38 @@ try {
           for (const [path, hash] of Object.entries(before)) assert.equal(after[path], hash)
           for (const [path, bytes] of history) if (!path.endsWith('manifest.json')) assert.ok(readFileSync(join(root, path)).equals(bytes))
         }
-        if (bilingual) {
-          const dependencyPath = 'node_modules/@belveth/repo-seed/src/i18n/verify-translation-pairing.ts'
-          const dependencyBytes = readFileSync(join(root, dependencyPath))
-          rmSync(join(root, dependencyPath))
-          run(root, 'missing installed command fails', ['pnpm', 'run', 'verify-translation-pairing'], 1, 'MODULE_NOT_FOUND')
-          writeFileSync(join(root, dependencyPath), dependencyBytes)
-          run(root, 'restored installed command', ['pnpm', 'run', 'verify-translation-pairing'])
-        }
+
 
       }
       if (name === 'full') {
         const path = 'docs/guide/report.md'
         const before = readFileSync(join(root, path), 'utf8')
         write(root, path, before + '\nUnconfirmed change.\n')
-        const checker = 'node_modules/@belveth/repo-seed/src/i18n/verify-translation-pairing.ts'
-        run(root, 'pairing checker rejects actual one-sided drift', ['pnpm', 'run', 'verify-translation-pairing', path], 1, 'out of sync')
+        const checker = 'node_modules/@belveth/repo-seed/dist/cli.js'
+        run(root, 'pairing checker rejects actual one-sided drift', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', path], 1, 'out of sync')
         const checkerSource = readFileSync(join(root, checker), 'utf8')
-        write(root, checker, 'export function checkPairing(){process.exit(0)}\n')
-        assert.throws(() => run(root, 'disabled pairing checker negative control', ['pnpm', 'run', 'verify-translation-pairing', path], 1, 'out of sync'), /disabled pairing checker negative control/)
-        results.at(-1)!.negativeControlCaught = true
-        write(root, checker, checkerSource)
+        try {
+          write(root, checker, disableRule(checkerSource, 'verify-translation-pairing'))
+          assert.throws(() => run(root, 'disabled pairing checker negative control', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', path], 1, 'out of sync'), /disabled pairing checker negative control/)
+          results.at(-1)!.negativeControlCaught = true
+        } finally {
+          write(root, checker, checkerSource)
+        }
         write(root, path, before)
       }
       if (name === 'public' || name === 'full') {
         const currentReadme = readFileSync(join(root, 'README.md'), 'utf8')
         write(root, 'README.md', currentReadme + '\n[Broken](missing-adoption-target.md)\n')
         check(root, 'public broken link rejected', 1, 'missing-adoption-target.md')
-        const checker = 'node_modules/@belveth/repo-seed/src/markdown/verify-md-links.ts'
+        const checker = 'node_modules/@belveth/repo-seed/dist/cli.js'
         const checkerSource = readFileSync(join(root, checker), 'utf8')
-        write(root, checker, 'export function checkLinks(){process.exit(0)}\n')
-        assert.throws(() => run(root, 'stable disabled link checker negative control', ['pnpm', 'run', 'verify-md-links'], 1, 'missing-adoption-target.md'), /stable disabled link checker negative control/)
-        results.at(-1)!.negativeControlCaught = true
-        write(root, checker, checkerSource)
+        try {
+          write(root, checker, disableRule(checkerSource, 'verify-md-links'))
+          assert.throws(() => run(root, 'stable disabled link checker negative control', ['pnpm', 'exec', 'repo-seed', 'lint'], 1, 'missing-adoption-target.md'), /stable disabled link checker negative control/)
+          results.at(-1)!.negativeControlCaught = true
+        } finally {
+          write(root, checker, checkerSource)
+        }
         write(root, 'README.md', currentReadme + '\nA paragraph\nsplit across lines.\n')
         check(root, 'public hard wrap rejected', 1, 'hard-wrapped')
         write(root, 'README.md', currentReadme)

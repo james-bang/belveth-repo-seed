@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
-import { packCli, installedCommand, materialFixture } from './package-install.ts'
+import { packCli, materialFixture } from './package-install.ts'
 import { gitBlobHash } from '../../src/notes/archived-agent-notes.ts'
 
 const seed = resolve(import.meta.dirname, '../..')
@@ -28,6 +28,7 @@ function run(name: string, exe: string, args: string[], expectedExit = 0, contai
   return output
 }
 const command = (name: string, cmd: string, args: string[] = [], code = 0, contains?: string): string => run(name, 'pnpm', ['run', cmd, ...args], code, contains)
+const cli = (name: string, args: string[], code = 0, contains?: string): string => run(name, 'pnpm', ['exec', 'repo-seed', ...args], code, contains)
 const read = (path: string): string => readFileSync(join(root, path), 'utf8')
 function write(path: string, body: string): void {
   mkdirSync(dirname(join(root, path)), { recursive: true })
@@ -75,8 +76,6 @@ try {
   write(archiveManifest, '{"version":1,"files":{}}\n')
   write('.agents/config/docs/markdown-scope.manifest.json', JSON.stringify({ include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'] }) + '\n')
   if (bilingual) write('.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'], excluded: ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] }) + '\n')
-  const checks = ['verify-md-links', 'verify-md-wrap', 'verify-doc-budgets', 'verify-skill-invocation-metadata', ...(bilingual ? ['verify-translation-pairing', 'verify-translation-prompt'] : []), 'verify-agent-note-classification', 'verify-agent-note-format', 'verify-archived-agent-notes']
-  toolPackage.scripts = Object.fromEntries([...checks, ...(bilingual ? ['gen-translation-brief'] : [])].map(name => [name, installedCommand(name)]))
   toolPackage.scripts['test:docs'] = 'repo-seed lint' + (bilingual ? ' && repo-seed i18n check-prompt' : '')
   write('.agents/config/config.yml', JSON.stringify({ checks: ['docs', 'notes', ...(bilingual ? ['i18n'] : [])] }) + '\n')
   write('package.json', JSON.stringify(toolPackage, null, 2) + '\n')
@@ -97,17 +96,17 @@ try {
     assert.ok(!existsSync(join(root, 'docs/i18n')))
   }
   command('fresh clone aggregate', 'test:docs')
-  command('empty archive append is valid', 'verify-archived-agent-notes', ['--write'])
+  cli('empty archive append is valid', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF])
   rmSync(join(root, archiveManifest))
   const noManifest = commit('before archive adoption')
   write(archiveManifest, '{"version":1,"files":{}}\n')
   env.DSH_ARCHIVE_BASE_REF = noManifest
-  command('valid baseline without manifest', 'verify-archived-agent-notes')
+  cli('valid baseline without manifest', ['lint'])
   commit('adopt empty archive')
   env.DSH_ARCHIVE_BASE_REF = 'HEAD'
   for (const ref of ['', '0'.repeat(40), 'missing-baseline']) {
     env.DSH_ARCHIVE_BASE_REF = ref
-    command(`invalid baseline rejected ${JSON.stringify(ref)}`, 'verify-archived-agent-notes', [], 2, 'cannot read baseline')
+    cli(`invalid baseline rejected ${JSON.stringify(ref)}`, ['lint'], 2, 'cannot read baseline')
   }
   env.DSH_ARCHIVE_BASE_REF = 'HEAD'
   const proposed = '.agents/notes/proposed/process/2026-09-15-fixture'
@@ -115,41 +114,31 @@ try {
   const archived = proposed.replace('/proposed/', '/archived/')
   proposal(proposed)
   if (bilingual) {
-    command('new proposal missing record rejected', 'verify-translation-pairing', [proposed + '.md'], 1)
-    command('confirm proposal', 'verify-translation-pairing', ['--write', proposed + '.md'])
+    cli('new proposal missing record rejected', ['i18n', 'check', proposed + '.md'], 1)
+    cli('confirm proposal', ['i18n', 'confirm', proposed + '.md'])
   }
   command('proposal aggregate', 'test:docs')
   mutate(proposed + '.md', () => {
     write(proposed + '.md', read(proposed + '.md').replace('repeatable choice.', 'repeatable choice with review.'))
     if (bilingual) {
-      command('one-sided note drift rejected', 'verify-translation-pairing', [proposed + '.md'], 1)
-      command('recover confirmed note', 'gen-translation-brief', [proposed + '.md'], 0, 'repeatable choice.')
+      cli('one-sided note drift rejected', ['i18n', 'check', proposed + '.md'], 1)
+      cli('recover confirmed note', ['i18n', 'brief', proposed + '.md'], 0, 'repeatable choice.')
     } else command('English-only proposal maintenance accepted', 'test:docs')
   })
   mutate(proposed + '.md', () => {
     write(proposed + '.md', read(proposed + '.md').replace('Status: proposed', 'Status: implemented'))
-    command('status folder mismatch rejected', 'verify-agent-note-format', [], 1, 'status grammar')
+    const result = JSON.parse(cli('status folder mismatch rejected', ['lint', '--json'], 1))
+    assert.ok(result.diagnostics.some((item: { source: string; code: string }) => item.source === 'note-format' && item.code === 'invalid-status'))
   })
   mutate(proposed + '.md', () => {
     write(proposed + '.md', read(proposed + '.md').replace('## Alternatives considered', '## Other'))
-    command('missing alternatives rejected', 'verify-agent-note-format', [], 1, 'Alternatives considered')
+    const result = JSON.parse(cli('missing alternatives rejected', ['lint', '--json'], 1))
+    assert.ok(result.diagnostics.some((item: { source: string; code: string }) => item.source === 'note-format' && item.code === 'missing-section'))
   })
-  const oldProposal = proposed.replace('2026-09-15', '2020-01-01')
-  move(proposed, oldProposal)
-  command('old date with complete format accepted', 'verify-agent-note-format')
-  mutate(oldProposal + '.md', () => {
-    write(oldProposal + '.md', read(oldProposal + '.md').replace('## Alternatives considered', '<!-- agent-note-format: alternatives-not-recorded (pre-format Agent Note) -->'))
-    command('old date does not waive alternatives', 'verify-agent-note-format', [], 1, 'missing `## Alternatives considered`')
-  })
-  mutate(oldProposal + '.md', () => {
-    write(oldProposal + '.md', read(oldProposal + '.md') + '\nHistorical evidence quotes `XXX: legacy ADR/RFC body format`; this is not a format exemption.\n')
-    command('historical marker text does not change valid format', 'verify-agent-note-format')
-  })
-  move(oldProposal, proposed)
   for (const folder of ['docs/rfc', 'docs/rfcs']) write(folder + '/existing.md', '# Existing project decision\n')
-  command('project RFC directories coexist with Notes', 'verify-agent-note-classification')
+  cli('project RFC directories coexist with Notes', ['lint'])
   write('.agents/notes/proposed/unknown/2026-09-15-bad.md', '# Invalid\n')
-  command('unknown active class rejected', 'verify-agent-note-classification', [], 1, 'unknown class')
+  cli('unknown active class rejected', ['lint'], 1, 'unknown class')
   rmSync(join(root, '.agents/notes/proposed/unknown'), { recursive: true })
   for (const folder of ['docs/rfc', 'docs/rfcs']) rmSync(join(root, folder), { recursive: true })
   mutate(proposed + '.md', () => {
@@ -161,16 +150,16 @@ try {
     command('active note paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
   })
   move(proposed, archived)
-  command('proposal cannot be archived', 'verify-archived-agent-notes', ['--write'], 1, 'Status: implemented')
+  cli('proposal cannot be archived', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF], 1, 'Status: implemented')
   move(archived, proposed)
   const rejected = '.agents/notes/rejected/process/2026-09-15-rejected'
   const rejectionProposal = rejected.replace('/rejected/', '/proposed/')
   proposal(rejectionProposal)
-  if (bilingual) command('confirm second proposal', 'verify-translation-pairing', ['--write', rejectionProposal + '.md'])
+  if (bilingual) cli('confirm second proposal', ['i18n', 'confirm', rejectionProposal + '.md'])
   move(rejectionProposal, rejected)
   for (const suffix of bodies) write(rejected + suffix, read(rejected + suffix).replace('Status: proposed', 'Status: rejected — duplicate fixture'))
-  if (bilingual) command('confirm rejected proposal', 'verify-translation-pairing', ['--write', rejected + '.md'])
-  command('rejected proposal valid', 'verify-agent-note-format')
+  if (bilingual) cli('confirm rejected proposal', ['i18n', 'confirm', rejected + '.md'])
+  cli('rejected proposal valid', ['lint'])
   for (const suffix of suffixes) rmSync(join(root, rejected + suffix))
   command(bilingual ? 'obsolete rejected triplet removed' : 'obsolete rejected English note removed', 'test:docs')
   move(proposed, implemented)
@@ -181,7 +170,7 @@ try {
       .replace('Use a local fixture file.', 'The exercise uses a local fixture file.').replace('使用本地样例文件。', '演练使用本地样例文件。')
     write(implemented + suffix, body)
   }
-  if (bilingual) command('confirm implemented decision', 'verify-translation-pairing', ['--write', implemented + '.md'])
+  if (bilingual) cli('confirm implemented decision', ['i18n', 'confirm', implemented + '.md'])
   command('implemented aggregate', 'test:docs')
   commit('implemented fixture')
   // This link becomes historical; only archive metadata changes after this point.
@@ -193,53 +182,53 @@ try {
     assert.equal(read(archived + suffix).replace('Archived: 2026-09-15\n', ''), beforeArchive.get(suffix))
   }
   if (bilingual) mechanicalRecord(archived)
-  command('unsealed archive rejected', 'verify-archived-agent-notes', [], 1, 'not sealed')
-  command(bilingual ? 'seal complete triplet' : 'seal English-only lifecycle archive', 'verify-archived-agent-notes', ['--write'])
+  cli('unsealed archive rejected', ['lint'], 1, 'not sealed')
+  cli(bilingual ? 'seal complete triplet' : 'seal English-only lifecycle archive', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF])
   command('frozen outgoing links and wrap skipped', 'test:docs')
   const sealed = commit('sealed fixture')
   const guide = '.agents/notes/README.md'
   mutate(guide, () => {
     write(guide, read(guide) + '\n[History](../../' + archived + '.md)\n')
-    command('active link into archive resolves', 'verify-md-links')
+    cli('active link into archive resolves', ['lint'])
     write(guide, read(guide).replace(archived + '.md', archived + '.md#missing-anchor'))
-    command('invalid inbound archive anchor rejected', 'verify-md-links', [], 1, 'missing-anchor')
+    cli('invalid inbound archive anchor rejected', ['lint'], 1, 'missing-anchor')
   })
   mutate(archived + '.md', () => {
     write(archived + '.md', read(archived + '.md') + '\nChanged\n')
-    command('frozen body edit rejected', 'verify-archived-agent-notes', [], 1, 'sealed content hash changed')
-    command('write cannot repair changed seal', 'verify-archived-agent-notes', ['--write'], 1, 'sealed content hash changed')
+    cli('frozen body edit rejected', ['lint'], 1, 'sealed content hash changed')
+    cli('write cannot repair changed seal', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF], 1, 'sealed content hash changed')
   })
   const deletionPath = archived + (bilingual ? '.zh.md' : '.md')
   const side = read(deletionPath)
   rmSync(join(root, deletionPath))
-  command('frozen deletion rejected', 'verify-archived-agent-notes', [], 1, 'sealed artifact is missing')
+  cli('frozen deletion rejected', ['lint'], 1, 'sealed artifact is missing')
   write(deletionPath, side)
   move(archived, archived.replace('/process/', '/testing/'))
-  command('frozen move rejected', 'verify-archived-agent-notes', [], 1, 'sealed artifact is missing')
+  cli('frozen move rejected', ['lint'], 1, 'sealed artifact is missing')
   move(archived.replace('/process/', '/testing/'), archived)
   write('.agents/notes/archived/unknown/file.md', '# Invalid\n')
-  command('nonempty unknown archive class rejected', 'verify-archived-agent-notes', [], 1, 'unknown Agent Note kind')
+  cli('nonempty unknown archive class rejected', ['lint'], 1, 'unknown Agent Note kind')
   rmSync(join(root, '.agents/notes/archived/unknown'), { recursive: true })
   const monolingualArchive = archived.replace('fixture', 'english-only')
   write(monolingualArchive + '.md', read(archived + '.md').replace(`English | [中文](${basename(archived)}.zh.md)\n\n`, ''))
-  command(bilingual ? 'seal English-only archive beside frozen bilingual history' : 'append English-only archive', 'verify-archived-agent-notes', ['--write'])
+  cli(bilingual ? 'seal English-only archive beside frozen bilingual history' : 'append English-only archive', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF])
   command(bilingual ? 'mixed archive aggregate' : 'English-only archives aggregate', 'test:docs')
   const mixedManifest = read(archiveManifest)
   const incompleteArchive = archived.replace('fixture', 'incomplete')
   for (const parts of [['.md', '.zh.md'], ['.md', '.i18n.yaml'], ['.zh.md', '.i18n.yaml'], ['.zh.md'], ['.i18n.yaml']]) {
     for (const suffix of parts) write(incompleteArchive + suffix, (bilingual || suffix === '.md' ? read(archived + suffix) : '').replaceAll('2026-09-15-fixture', '2026-09-15-incomplete'))
-    command(`partial archive rejected ${parts.join(',')}`, 'verify-archived-agent-notes', ['--write'], 1, 'incomplete archived triplet')
+    cli(`partial archive rejected ${parts.join(',')}`, ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF], 1, 'incomplete archived triplet')
     assert.equal(read(archiveManifest), mixedManifest, 'rejected partial archive must not change the manifest')
     for (const suffix of parts) rmSync(join(root, incompleteArchive + suffix))
   }
   const secondArchive = archived.replace('fixture', 'second')
   for (const suffix of suffixes) write(secondArchive + suffix, read(archived + suffix).replaceAll('2026-09-15-fixture', '2026-09-15-second'))
   if (bilingual) mechanicalRecord(secondArchive)
-  command('append another archive', 'verify-archived-agent-notes', ['--write'])
+  cli('append another archive', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF])
   const appended = JSON.parse(read(archiveManifest)) as { files: Record<string, string> }
   const originalSeals = JSON.parse(run('read sealed manifest', 'git', ['show', `${sealed}:${archiveManifest}`])) as { files: Record<string, string> }
   for (const [path, hash] of Object.entries(originalSeals.files)) assert.equal(appended.files[path], hash)
-  command('valid second seal', 'verify-archived-agent-notes')
+  cli('valid second seal', ['lint'])
   const cleanManifest = read(archiveManifest)
   const cleanBody = read(archived + '.md')
   const cleanArtifacts = new Map(suffixes.map(suffix => [suffix, read(archived + suffix)]))
@@ -250,11 +239,11 @@ try {
       delete downgraded.files['process/' + basename(archived) + suffix]
     }
     write(archiveManifest, JSON.stringify(downgraded, null, 2) + '\n')
-    command('frozen bilingual downgrade rejected locally', 'verify-archived-agent-notes', [], 1, 'sealed manifest entry is missing')
-    command('write rejects frozen bilingual downgrade', 'verify-archived-agent-notes', ['--write'], 1, 'sealed manifest entry is missing')
+    cli('frozen bilingual downgrade rejected locally', ['lint'], 1, 'sealed manifest entry is missing')
+    cli('write rejects frozen bilingual downgrade', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF], 1, 'sealed manifest entry is missing')
     commit('deleted frozen translations for CI simulation')
     env.DSH_ARCHIVE_BASE_REF = sealed
-    command('trusted base catches committed bilingual downgrade', 'verify-archived-agent-notes', [], 1, 'sealed manifest entry is missing')
+    cli('trusted base catches committed bilingual downgrade', ['lint'], 1, 'sealed manifest entry is missing')
     for (const [suffix, content] of cleanArtifacts) write(archived + suffix, content)
     write(archiveManifest, cleanManifest)
     command('restored mixed archives against trusted baseline', 'test:docs')
@@ -266,14 +255,14 @@ try {
   const forged = JSON.parse(cleanManifest) as { files: Record<string, string> }
   for (const suffix of suffixes) forged.files['process/' + basename(archived) + suffix] = 'sha256:' + createHash('sha256').update(read(archived + suffix)).digest('hex')
   write(archiveManifest, JSON.stringify(forged, null, 2) + '\n')
-  command('body plus manifest forgery rejected locally', 'verify-archived-agent-notes', [], 1, 'sealed manifest hash changed')
-  command('write rejects forged manifest', 'verify-archived-agent-notes', ['--write'], 1, 'sealed manifest hash changed')
+  cli('body plus manifest forgery rejected locally', ['lint'], 1, 'sealed manifest hash changed')
+  cli('write rejects forged manifest', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF], 1, 'sealed manifest hash changed')
   commit('forged fixture for CI simulation')
   env.DSH_ARCHIVE_BASE_REF = sealed
-  command('PR base catches committed forgery', 'verify-archived-agent-notes', [], 1, 'sealed manifest hash changed')
+  cli('PR base catches committed forgery', ['lint'], 1, 'sealed manifest hash changed')
   write('event-marker.txt', 'second commit in push\n')
   commit('second push commit')
-  command('push-before catches multi-commit forgery', 'verify-archived-agent-notes', [], 1, 'sealed manifest hash changed')
+  cli('push-before catches multi-commit forgery', ['lint'], 1, 'sealed manifest hash changed')
   for (const [suffix, content] of cleanArtifacts) write(archived + suffix, content)
   write(archiveManifest, cleanManifest)
   command('restored aggregate against trusted baseline', 'test:docs')

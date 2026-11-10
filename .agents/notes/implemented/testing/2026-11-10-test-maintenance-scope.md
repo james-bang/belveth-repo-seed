@@ -6,7 +6,7 @@ English | [中文](2026-11-10-test-maintenance-scope.zh.md)
 
 ## Problem
 
-Repeated equivalent fixtures and shared negative controls increase maintenance and subprocess work without adding an independently varied input. Tests also keep a configuration wrapper alive even though runtime code uses another entry. Reducing this repetition must retain delivery combinations, diagnostic details and history-sensitive protections.
+Repeated equivalent fixtures and shared negative controls increase maintenance and subprocess work without adding an independently varied input. Tests also keep a configuration wrapper and a legacy command adapter alive even though users run different entries. Reducing this repetition must retain delivery combinations, diagnostic details and history-sensitive protections.
 
 ## Decision
 
@@ -16,6 +16,10 @@ Old-root rejection selects configuration, contract and nested legacy-manifest re
 
 [Adoption acceptance](../../../../packages/repo-seed/tests/adoption/acceptance.ts) keeps all 26 new/existing delivery combinations and their resource, scope, host-preservation and successful aggregate assertions. Common link, wrapping, budget and disabled-link-checker controls run in the new/existing public and full hosts. Common pairing-drift and disabled-pairing-checker controls run in the new/existing full hosts. Per-module scope negatives, archive controls and selected content, Notes and i18n lifecycle scenarios retain their own coverage.
 
+Acceptance uses the actual installed public CLI instead of registering old per-check npm scripts or importing installed TypeScript files. Read-only archive validation remains `lint`; sealing uses `notes seal` with an explicit trusted base. Negative controls disable the installed bundle or remove the relevant configured check, then restore the declaration and require its specific public JSON diagnostic. The delivered-source inventory still protects source delivery without testing whether the bundle imports TypeScript.
+
+Narrow date and historical-marker assertions use [Note format unit tests](../../../../packages/repo-seed/tests/notes/format.spec.ts). These isolate the format contract from pairing drift and links introduced by renamed fixtures; independent Notes acceptance retains real history, sealing, forgery and clone scenarios.
+
 The [source/test placement decision](../process/2026-11-10-test-source-separation.md) continues to own repository-only tests and delivered runtime examples. Its independent placement and preservation rationale remains active. No Note is fully superseded, archived or deleted.
 
 ## Alternatives considered
@@ -23,6 +27,8 @@ The [source/test placement decision](../process/2026-11-10-test-source-separatio
 **Retain every equivalent expansion:** keeps repeated execution while varying inputs that the production rule does not inspect.
 
 **Delete delivery combinations or history-sensitive tests:** removes independent selected-resource, host-history, recovery and seal coverage. Representative shared controls do not replace those assertions.
+
+**Map every old checker to global lint:** unrelated pairing or link failures can obscure narrow format assertions. Public acceptance and isolated domain assertions have separate owners instead.
 
 ## Consequences
 

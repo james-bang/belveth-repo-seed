@@ -26,16 +26,11 @@ const run = (name: string, executable: string, args: string[], expectedExit = 0,
   return output
 }
 const pnpm = (name: string, command: string, args: string[] = [], code = 0, contains?: string): string => {
-  const commands: Record<string, string[]> = {
-    'verify-translation-pairing': ['i18n', args.includes('--write') ? 'confirm' : 'check'],
-    'gen-translation-brief': ['i18n', 'brief'],
-    'verify-translation-prompt': ['i18n', 'check-prompt'],
-    'verify-md-links': ['lint'], 'verify-md-wrap': ['lint'],
-    'verify-doc-budgets': ['docs', 'budgets'],
-  }
-  return commands[command] ? run(name, process.execPath, ['packages/repo-seed/dist/cli.js', ...commands[command], ...args.filter(arg => arg !== '--write')], code, contains)
-    : run(name, 'pnpm', ['run', command, ...args], code, contains)
+  return run(name, 'pnpm', ['run', command, ...args], code, contains)
 }
+const cli = (name: string, args: string[], code = 0, contains?: string): string =>
+  run(name, process.execPath, ['packages/repo-seed/dist/cli.js', ...args], code, contains)
+
 const write = (path: string, text: string): void => {
   mkdirSync(dirname(join(root, path)), { recursive: true })
   writeFileSync(join(root, path), text)
@@ -72,9 +67,9 @@ try {
   const en = '# Recovery example\n\nEnglish | [中文](workflow.zh.md)\n\n## Behavior\n\nEither language can lead an update.\n'
   const zh = '# 恢复示例\n\n[English](workflow.md) | 中文\n\n## 行为\n\n任一语言都可以先修改。\n'
   write('docs/acceptance/workflow.md', en)
-  pnpm('missing counterpart rejected in a new directory', 'verify-translation-pairing', ['docs/acceptance/workflow.md'], 1, 'workflow')
+  cli('missing counterpart rejected in a new directory', ['i18n', 'check', 'docs/acceptance/workflow.md'], 1, 'workflow')
   write('docs/acceptance/workflow.zh.md', zh)
-  pnpm('confirm reviewed bilingual pair', 'verify-translation-pairing', ['--write', 'docs/acceptance/workflow.md'])
+  cli('confirm reviewed bilingual pair', ['i18n', 'confirm', 'docs/acceptance/workflow.md'])
   run('stage reviewed pair', 'git', ['add', 'docs/acceptance'])
   run('commit reviewed pair', 'git', ['commit', '--quiet', '-m', 'Confirm bilingual example'])
   run('clone committed source without local snapshot refs', 'git', ['clone', '--no-local', root, join(workspace, 'clone')])
@@ -142,29 +137,29 @@ try {
   pnpm('restored maintenance and CLI types pass', 'lint')
   run('set clone author', 'git', ['config', 'user.name', 'Seed acceptance'])
   run('set clone email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
-  pnpm('fresh clone source pair is recoverable', 'verify-translation-pairing', ['--cached', 'docs/acceptance/workflow.md'])
+  cli('fresh clone source pair is recoverable', ['i18n', 'check', '--cached', 'docs/acceptance/workflow.md'])
   assert.ok(!existsSync(join(root, 'docs/i18n')), 'project documents must not alias delivered rules')
   assert.ok(existsSync(join(root, 'packages/repo-seed/assets/docs/i18n/terminology.md')))
   const en2 = en.replace('Either language can lead an update.', 'Either language can lead an update; review the counterpart before confirmation.')
   const zh2 = zh.replace('任一语言都可以先修改。', '任一语言都可以先修改；确认前需要审查另一侧。')
   write('docs/acceptance/workflow.md', en2)
   pnpm('English-only drift rejected by aggregate', 'test:docs', [], 1, 'workflow')
-  const brief = pnpm('recover committed English baseline', 'gen-translation-brief', ['docs/acceptance/workflow.md'])
+  const brief = cli('recover committed English baseline', ['i18n', 'brief', 'docs/acceptance/workflow.md'])
   assert.ok(brief.includes('Either language can lead an update.'))
   assert.ok(brief.includes('review the counterpart'))
   write('docs/acceptance/workflow.zh.md', zh2)
-  pnpm('confirm English-led update', 'verify-translation-pairing', ['--write', 'docs/acceptance/workflow.md'])
-  pnpm('English-led pair accepted', 'verify-translation-pairing', ['docs/acceptance/workflow.md'])
+  cli('confirm English-led update', ['i18n', 'confirm', 'docs/acceptance/workflow.md'])
+  cli('English-led pair accepted', ['i18n', 'check', 'docs/acceptance/workflow.md'])
 
   const zh3 = zh2.replace('确认前需要审查另一侧。', '确认前需要审查另一侧，并保留未修改的正文。')
   const en3 = en2.replace('before confirmation.', 'before confirmation and preserve untouched prose.')
   write('docs/acceptance/workflow.zh.md', zh3)
-  pnpm('Chinese-only drift rejected', 'verify-translation-pairing', ['docs/acceptance/workflow.zh.md'], 1, 'workflow')
-  const zhBrief = pnpm('recover uncommitted Chinese confirmation', 'gen-translation-brief', ['docs/acceptance/workflow.zh.md'])
+  cli('Chinese-only drift rejected', ['i18n', 'check', 'docs/acceptance/workflow.zh.md'], 1, 'workflow')
+  const zhBrief = cli('recover uncommitted Chinese confirmation', ['i18n', 'brief', 'docs/acceptance/workflow.zh.md'])
   assert.ok(zhBrief.includes('确认前需要审查另一侧'))
   assert.ok(zhBrief.includes('保留未修改'))
   write('docs/acceptance/workflow.md', en3)
-  pnpm('confirm Chinese-led update', 'verify-translation-pairing', ['--write', 'docs/acceptance/workflow.zh.md'])
+  cli('confirm Chinese-led update', ['i18n', 'confirm', 'docs/acceptance/workflow.zh.md'])
 
   mutate('docs/acceptance/workflow.md', () => {
     write('docs/acceptance/workflow.md', en3 + '\n[Broken](missing.md)\n')
@@ -202,7 +197,7 @@ try {
   })
   mutate('docs/acceptance/workflow.zh.md', () => {
     write('docs/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')
-    pnpm('structural mismatch rejected', 'verify-translation-pairing', ['docs/acceptance/workflow.md'], 1, 'workflow')
+    cli('structural mismatch rejected', ['i18n', 'check', 'docs/acceptance/workflow.md'], 1, 'workflow')
   })
   mutate('.agents/config/docs/doc-budgets.manifest.json', () => {
     write('.agents/config/docs/doc-budgets.manifest.json', JSON.stringify({ 'AGENTS.md': 1 }))
@@ -214,15 +209,15 @@ try {
   })
   mutate('docs/acceptance/workflow.i18n.yaml', () => {
     write('docs/acceptance/workflow.i18n.yaml', original('docs/acceptance/workflow.i18n.yaml').replace(/workflow.md: [a-f0-9]{40}/, `workflow.md: ${'1'.repeat(40)}`))
-    pnpm('missing recovery object fails loudly', 'gen-translation-brief', ['docs/acceptance/workflow.md'], 2, 'git cat-file')
+    cli('missing recovery object fails loudly', ['i18n', 'brief', 'docs/acceptance/workflow.md'], 2, 'git cat-file')
   })
   write('docs/acceptance/workflow.md', en3 + '\n```sh\nprintf one\n```\n')
   write('docs/acceptance/workflow.zh.md', zh3 + '\n```sh\nprintf one\n```\n')
-  pnpm('confirm shared code example', 'verify-translation-pairing', ['--write', 'docs/acceptance/workflow.md'])
+  cli('confirm shared code example', ['i18n', 'confirm', 'docs/acceptance/workflow.md'])
   write('docs/acceptance/workflow.md', original('docs/acceptance/workflow.md').replace('printf one', 'printf two'))
-  pnpm('apply code-fence-only update', 'gen-translation-brief', ['--apply', 'docs/acceptance/workflow.md'])
+  cli('apply code-fence-only update', ['i18n', 'brief', '--apply', 'docs/acceptance/workflow.md'])
   assert.ok(original('docs/acceptance/workflow.zh.md').includes('printf two'))
-  pnpm('confirm mechanical update', 'verify-translation-pairing', ['--write', 'docs/acceptance/workflow.md'])
+  cli('confirm mechanical update', ['i18n', 'confirm', 'docs/acceptance/workflow.md'])
   pnpm('restored aggregate passes', 'test:docs')
   complete = true
 } finally {

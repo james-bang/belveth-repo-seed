@@ -22,24 +22,3 @@ export function materialFixture(): string {
   for (const name of ['LICENSE', 'NOTICE']) writeFileSync(join(directory, name), readFileSync(resolve(import.meta.dirname, '../..', name)))
   return directory
 }
-
-/** Narrow old cases exercise the installed functions; aggregate cases use the real repo-seed CLI. */
-export function installedCommand(name: string): string {
-  const calls: Record<string, [string, string]> = {
-    'verify-md-links': ['markdown/verify-md-links', 'checkLinks(root)'],
-    'verify-md-wrap': ['markdown/verify-md-wrap', 'checkWrap(root)'],
-    'verify-doc-budgets': ['markdown/verify-doc-budgets', "checkBudgets(root, args.includes('--list'))"],
-    'verify-skill-invocation-metadata': ['skills/verify-skill-invocation-metadata', 'checkSkillMetadata(root)'],
-    'verify-agent-note-classification': ['notes/verify-agent-note-classification', 'checkNoteTree(root)'],
-    'verify-agent-note-format': ['notes/verify-agent-note-format', 'checkNoteFormat(root)'],
-    'verify-archived-agent-notes': ['notes/verify-archived-agent-notes', "checkArchive(root, args.includes('--write'), process.env.DSH_ARCHIVE_BASE_REF)"],
-    'verify-translation-pairing': ['i18n/verify-translation-pairing', 'checkPairing(root, args)'],
-    'gen-translation-brief': ['i18n/gen-translation-brief', 'translationBrief(root, args)'],
-    'verify-translation-prompt': ['i18n/verify-translation-prompt', "checkTranslationPrompt(root, args.includes('--snapshot'))"],
-  }
-  if (name === 'resolve-translation-pairing-conflicts') return 'repo-seed i18n merge --resolve'
-  const [module, call] = calls[name]!
-  const fn = call.slice(0, call.indexOf('('))
-  const script = `import {${fn}} from './node_modules/@belveth/repo-seed/src/${module}.ts'; const root=process.cwd(), args=process.argv.slice(1); try { const r=${call}; for(const m of r.output??[]) console.log(m); for(const d of r.diagnostics??[]) console.error(d.file+':'+d.line+' '+d.source+'/'+d.code+': '+d.message); for(const f of r.failures) console.error(f.message); process.exitCode=r.status==='failed'?2:r.status==='findings'?1:0; } catch(e) {console.error(e.message); process.exitCode=2;}`
-  return `node --import ${import.meta.resolve('tsx')} --input-type=module -e '${script.replaceAll("'", "'\\''")}' --`
-}

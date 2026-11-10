@@ -9,12 +9,6 @@
       ".agents/skills",
       ".agents/config/docs/markdown-scope.manifest.json",
       ".agents/config/docs/doc-budgets.manifest.json"
-    ],
-    "checks": [
-      "verify-md-links",
-      "verify-md-wrap",
-      "verify-doc-budgets",
-      "verify-skill-invocation-metadata"
     ]
   },
   "modules": {
@@ -22,10 +16,6 @@
       "files": [
         "docs/i18n",
         ".agents/config/i18n/translation-pairing.manifest.json"
-      ],
-      "checks": [
-        "verify-translation-pairing",
-        "verify-translation-prompt"
       ]
     },
     "guide": {
@@ -47,11 +37,6 @@
         ".agents/notes/implemented/AGENTS.md",
         ".agents/notes/archived/AGENTS.md",
         ".agents/notes/archived/manifest.json"
-      ],
-      "checks": [
-        "verify-agent-note-classification",
-        "verify-agent-note-format",
-        "verify-archived-agent-notes"
       ]
     },
     "reference": {
