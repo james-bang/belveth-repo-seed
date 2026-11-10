@@ -19,7 +19,7 @@ English | [中文](README.zh.md)
 
 ## Domains
 
-[Markdown](markdown/README.md) owns public document rules, [Notes](notes/README.md) owns lifecycle and archive checks, and [i18n](i18n/README.md) owns pairing and recovery. [Skills](skills/README.md) checks invocation metadata. Wiki checking uses [wiki-lint.ts](wiki-lint.ts); [lint.ts](lint.ts) aggregates only declared checks. [Resources](resources.ts) adapts package-owned links while preserving literal examples; [seed.ts](seed.ts) creates missing host files.
+[Markdown](markdown/README.md) owns public document rules, [Notes](notes/README.md) owns lifecycle and archive checks, and [i18n](i18n/README.md) owns pairing and recovery. [Skills](skills/README.md) checks invocation metadata. [Wiki](wiki/README.md) owns knowledge-document validation; [lint.ts](lint.ts) aggregates only declared checks. [Resources](resources.ts) adapts package-owned links while preserving literal examples; [seed.ts](seed.ts) creates missing host files.
 
 <a id="validation"></a>
 

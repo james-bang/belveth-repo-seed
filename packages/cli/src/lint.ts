@@ -1,7 +1,7 @@
 import { lstatSync, readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { loadConfig, projectPath, inside } from './config.ts';
-import { lintWiki } from './wiki-lint.ts';
+import { lintWiki } from './wiki/lint.ts';
 import { markdownFiles } from './markdown/markdown-scope.ts';
 import { checkLinks } from './markdown/verify-md-links.ts';
 import { checkWrap } from './markdown/verify-md-wrap.ts';

@@ -1,0 +1,1013 @@
+{
+  "base": "676ff83f23625bc6ada746277c867843c8c02dcb",
+  "cases": [
+    {
+      "name": "valid module",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 0,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "e33d4d85b9493ea1917e31658d441bf7af2e8ad34a35830200d49699564edd69",
+      "result": {
+        "status": "passed",
+        "failures": [],
+        "diagnostics": [],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "valid module explicit",
+      "args": [
+        "lint",
+        "wiki/page.md"
+      ],
+      "exitCode": 0,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "e33d4d85b9493ea1917e31658d441bf7af2e8ad34a35830200d49699564edd69",
+      "result": {
+        "status": "passed",
+        "failures": [],
+        "diagnostics": [],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "missing metadata",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "eb402b499b10df0e2a56bfb8e8d23328ff499d940547a33198271f1caab29891",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 1,
+            "column": 1,
+            "source": "okf",
+            "code": "frontmatter-required",
+            "severity": "warning",
+            "message": "Frontmatter property \"type\" is required"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "missing metadata explicit",
+      "args": [
+        "lint",
+        "wiki/page.md"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "eb402b499b10df0e2a56bfb8e8d23328ff499d940547a33198271f1caab29891",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 1,
+            "column": 1,
+            "source": "okf",
+            "code": "frontmatter-required",
+            "severity": "warning",
+            "message": "Frontmatter property \"type\" is required"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "invalid type",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "4d3ed1f6c9b3320bc2db76f72abe26bebcbde5bd75188ca464d0142954c89116",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 2,
+            "column": 1,
+            "source": "okf",
+            "code": "frontmatter-required",
+            "severity": "warning",
+            "message": "Frontmatter property \"type\" must be string"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "invalid type explicit",
+      "args": [
+        "lint",
+        "wiki/page.md"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "4d3ed1f6c9b3320bc2db76f72abe26bebcbde5bd75188ca464d0142954c89116",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 2,
+            "column": 1,
+            "source": "okf",
+            "code": "frontmatter-required",
+            "severity": "warning",
+            "message": "Frontmatter property \"type\" must be string"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "malformed YAML",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "040918aaa52bb6bf732ec6851339895e8b3a54d95704e250118724c66e994de2",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 3,
+            "column": 1,
+            "message": "Flow sequence in block collection must be sufficiently indented and end with a ] at line 2, column 1:\n\ntype: [\n\n^\n",
+            "source": "frontmatter",
+            "code": "yaml-syntax",
+            "severity": "error"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "malformed YAML explicit",
+      "args": [
+        "lint",
+        "wiki/page.md"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "040918aaa52bb6bf732ec6851339895e8b3a54d95704e250118724c66e994de2",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 3,
+            "column": 1,
+            "message": "Flow sequence in block collection must be sufficiently indented and end with a ] at line 2, column 1:\n\ntype: [\n\n^\n",
+            "source": "frontmatter",
+            "code": "yaml-syntax",
+            "severity": "error"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "duplicate YAML",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "4812c9f3bc575a3cb2b242f57678eb1eb977a8bab689815e78b7e07951cfc09e",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 3,
+            "column": 1,
+            "message": "Map keys must be unique at line 2, column 1:\n\ntype: Module\ntype: Concept\n^\n",
+            "source": "frontmatter",
+            "code": "yaml-syntax",
+            "severity": "error"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "duplicate YAML explicit",
+      "args": [
+        "lint",
+        "wiki/page.md"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "4812c9f3bc575a3cb2b242f57678eb1eb977a8bab689815e78b7e07951cfc09e",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 3,
+            "column": 1,
+            "message": "Map keys must be unique at line 2, column 1:\n\ntype: Module\ntype: Concept\n^\n",
+            "source": "frontmatter",
+            "code": "yaml-syntax",
+            "severity": "error"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "unclosed YAML",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "cb3f6aa1fe4b6eb0e68ad54b6eca2ac6cb6dc43868b5d273e7ee7749c08bd8d4",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 1,
+            "column": 1,
+            "message": "Unclosed YAML frontmatter",
+            "source": "frontmatter",
+            "code": "yaml-syntax",
+            "severity": "error"
+          },
+          {
+            "file": "page.md",
+            "line": 1,
+            "column": 1,
+            "source": "markdownlint",
+            "code": "MD041",
+            "severity": "warning",
+            "message": "First line in a file should be a top-level heading"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "unclosed YAML explicit",
+      "args": [
+        "lint",
+        "wiki/page.md"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "cb3f6aa1fe4b6eb0e68ad54b6eca2ac6cb6dc43868b5d273e7ee7749c08bd8d4",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 1,
+            "column": 1,
+            "message": "Unclosed YAML frontmatter",
+            "source": "frontmatter",
+            "code": "yaml-syntax",
+            "severity": "error"
+          },
+          {
+            "file": "page.md",
+            "line": 1,
+            "column": 1,
+            "source": "markdownlint",
+            "code": "MD041",
+            "severity": "warning",
+            "message": "First line in a file should be a top-level heading"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "Wiki link",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "e2209d2518c14da14908ff595612ee368368e06ec46cb92fc7acfcada797088d",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 7,
+            "column": 1,
+            "source": "okf",
+            "code": "no-wiki-links",
+            "severity": "warning",
+            "message": "Wiki-link [[Other]] won't resolve for an external Open Knowledge Format consumer — it renders as literal text and its graph edge is lost."
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "Wiki link explicit",
+      "args": [
+        "lint",
+        "wiki/page.md"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "e2209d2518c14da14908ff595612ee368368e06ec46cb92fc7acfcada797088d",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 7,
+            "column": 1,
+            "source": "okf",
+            "code": "no-wiki-links",
+            "severity": "warning",
+            "message": "Wiki-link [[Other]] won't resolve for an external Open Knowledge Format consumer — it renders as literal text and its graph edge is lost."
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "native Markdown formatting",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "9f063b130ec0469d0808fecf0d788166e3f00049ab07f7bd410c1a5d44fb5358",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 5,
+            "column": 1,
+            "source": "markdownlint",
+            "code": "MD041",
+            "severity": "warning",
+            "message": "First line in a file should be a top-level heading"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "native Markdown formatting explicit",
+      "args": [
+        "lint",
+        "wiki/page.md"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "9f063b130ec0469d0808fecf0d788166e3f00049ab07f7bd410c1a5d44fb5358",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 5,
+            "column": 1,
+            "source": "markdownlint",
+            "code": "MD041",
+            "severity": "warning",
+            "message": "First line in a file should be a top-level heading"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "ignored malformed document",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 0,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "e33d4d85b9493ea1917e31658d441bf7af2e8ad34a35830200d49699564edd69",
+      "result": {
+        "status": "passed",
+        "failures": [],
+        "diagnostics": [],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "ignored explicit target",
+      "args": [
+        "lint",
+        "wiki/ignored.md"
+      ],
+      "exitCode": 2,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "26ae44a22cba31dae80792f6879cdb546ea5098765a6633152952a37f6c92070",
+      "result": {
+        "status": "failed",
+        "failures": [
+          {
+            "message": "No files in the requested lint scope"
+          }
+        ],
+        "diagnostics": [],
+        "ran": [],
+        "files": [],
+        "output": [],
+        "fileCount": 0
+      }
+    },
+    {
+      "name": "schema finding",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 1,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "83d23023bc4688f04047ebad339b21234bd99014520ff8faca6df8d1824fef71",
+      "result": {
+        "status": "findings",
+        "failures": [],
+        "diagnostics": [
+          {
+            "file": "page.md",
+            "line": 1,
+            "column": 1,
+            "source": "frontmatter",
+            "code": "required",
+            "severity": "warning",
+            "message": "Frontmatter property \"owner\" is required"
+          }
+        ],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "frontmatter-schema",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "schema execution failure",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 2,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "a8aedf27392cbe2100e4d729c227934b052bfae303815c56420c9006d1295bc4",
+      "result": {
+        "status": "failed",
+        "failures": [
+          {
+            "message": "Unexpected token 'i', \"invalid\" is not valid JSON"
+          }
+        ],
+        "diagnostics": [],
+        "ran": [],
+        "files": [],
+        "output": [],
+        "fileCount": 0
+      }
+    },
+    {
+      "name": "native configuration override",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 0,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "e33d4d85b9493ea1917e31658d441bf7af2e8ad34a35830200d49699564edd69",
+      "result": {
+        "status": "passed",
+        "failures": [],
+        "diagnostics": [],
+        "ran": [
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "aggregate docs and Wiki",
+      "args": [
+        "lint"
+      ],
+      "exitCode": 0,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "6721b477183a787b5d5f791385e244467b85a4e8a5aced092b45b6e4d53ec846",
+      "result": {
+        "status": "passed",
+        "failures": [],
+        "diagnostics": [],
+        "ran": [
+          "md-links",
+          "md-wrap",
+          "doc-budgets",
+          "skill-metadata",
+          "okf-project",
+          "frontmatter-syntax",
+          "okf",
+          "markdownlint"
+        ],
+        "files": [
+          "wiki/page.md"
+        ],
+        "output": [],
+        "fileCount": 1
+      }
+    },
+    {
+      "name": "seed dry-run plan",
+      "args": [
+        "seed",
+        "--dry-run"
+      ],
+      "exitCode": 0,
+      "identical": true,
+      "hostUnchanged": true,
+      "resultSha256": "9f0800212e6c729386a0d61f140436fa24f4c246523582f1cfff6c97994db02c",
+      "result": {
+        "status": "passed",
+        "dryRun": true,
+        "entries": [
+          {
+            "path": ".belveth/config.yml",
+            "kind": "file",
+            "action": "preserve"
+          },
+          {
+            "path": ".belveth/SCHEMA.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/.belveth/entrance-snippet.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/.belveth/generate.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/.belveth/refresh.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/.belveth/SCHEMA.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/architecture/.belveth/frontmatter.yml",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/architecture/.belveth/SCHEMA.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/architecture/.belveth/templates/architecture-page.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/concepts/.belveth/frontmatter.yml",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/concepts/.belveth/SCHEMA.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/concepts/.belveth/templates/concept-page.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/flows/.belveth/frontmatter.yml",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/flows/.belveth/SCHEMA.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/flows/.belveth/templates/flow-page.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/guides/.belveth/frontmatter.yml",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/guides/.belveth/SCHEMA.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/guides/.belveth/templates/guide-page.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/log.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/modules/.belveth/frontmatter.yml",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/modules/.belveth/SCHEMA.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/modules/.belveth/templates/module-page.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "wiki/OVERVIEW.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "docs/AGENTS.i18n.yaml",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "docs/AGENTS.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": "docs/AGENTS.zh.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-archive-agent-notes/SKILL.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-code-review/SKILL.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-doc/references/metadata-links-i18n.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-doc/references/review.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-doc/references/structure-hierarchy.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-doc/references/style.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-doc/references/website-sync.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-doc/SKILL.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-doc/templates/package-bundle.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-doc/templates/package-group.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-doc/templates/package-library.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-doc/templates/package-reference.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-find-simplifications/SKILL.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-pre-push-checks/SKILL.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-prose-standard/references/examples.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-prose-standard/SKILL.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-translate-docs/agents/openai.yaml",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-translate-docs/SKILL.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-trim-cot-leakage/references/examples.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-trim-cot-leakage/references/recall-batteries.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".agents/skills/dsh-trim-cot-leakage/SKILL.md",
+            "kind": "file",
+            "action": "create"
+          },
+          {
+            "path": ".belveth/docs/doc-budgets.manifest.json",
+            "kind": "file",
+            "action": "preserve"
+          },
+          {
+            "path": ".belveth/docs/markdown-scope.manifest.json",
+            "kind": "file",
+            "action": "preserve"
+          }
+        ],
+        "failures": []
+      }
+    }
+  ],
+  "allIdentical": true,
+  "allHostReadOnly": true,
+  "baselineBinarySha256": "0c24fab3814c486b3dfc2a71a1d0f9fc8d15217ecdab18a8c0e7521ace2322f7"
+}

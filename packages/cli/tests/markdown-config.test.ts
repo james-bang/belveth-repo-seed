@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 import {
   discoverMarkdownlintConfig,
   resolveNativeMarkdownlintConfig,
-} from '../src/markdown-config.ts';
+} from '../src/wiki/markdown-config.ts';
 
 let dir: string;
 

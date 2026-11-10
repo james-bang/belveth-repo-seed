@@ -1,5 +1,5 @@
 import picomatch from 'picomatch';
-import { SUPPORTED_DOC_EXTENSIONS } from '../../constants/doc-extensions.ts';
+import { SUPPORTED_DOC_EXTENSIONS } from './doc-extensions.ts';
 
 type PathMatcher = (path: string) => boolean;
 

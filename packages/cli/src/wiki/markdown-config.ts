@@ -1,9 +1,9 @@
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
-import type { MarkdownlintRuleSetting } from './upstream/markdown/lint/types.ts';
+import type { MarkdownlintRuleSetting } from './types.ts';
 import { type ParseError, parse as parseJsonc, printParseErrorCode } from 'jsonc-parser';
 import { parse as parseYaml } from 'yaml';
-import { inside } from './config.ts';
+import { inside } from '../config.ts';
 const isInside = (path: string, root: string) => inside(root, path);
 
 const MARKDOWNLINT_CANDIDATE_FILES = [

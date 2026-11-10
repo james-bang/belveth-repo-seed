@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-10",
+  "base": "676ff83f23625bc6ada746277c867843c8c02dcb",
+  "environment": {
+    "node": "v24.15.0",
+    "pnpm": "11.7.0",
+    "platform": "Linux, non-root",
+    "packageInstallRegistry": "https://registry.npmjs.org",
+    "registryOverrideScope": "test processes only"
+  },
+  "cleanChange": {
+    "commands": {
+      "pnpm run build:cli": 0,
+      "pnpm run lint": 0,
+      "pnpm run test:docs": 0,
+      "pnpm run verify-migration": 0,
+      "pnpm run test:tools": 0,
+      "pnpm run test:acceptance:workspace": 0,
+      "pnpm run test:acceptance:host-package": 0,
+      "pnpm run test:acceptance:wiki-package": 0
+    },
+    "nodeTests": 118,
+    "vitestTests": 270,
+    "skipped": 0,
+    "workspaceCommands": 60,
+    "workspaceComplete": true,
+    "hostPackageCommands": 37,
+    "hostPackageComplete": true,
+    "installedSourceInventoryMatches": true,
+    "wikiPackageStatus": "passed",
+    "tarballSha256": "faeda9187ab21cb55635c19ceb614c71677d9573ce033431c3d3cf01ad228bef"
+  },
+  "behaviorComparison": {
+    "cases": 23,
+    "exactJsonEquality": true,
+    "exitCodesEqual": true,
+    "allHostReadOnly": true,
+    "baselineBinarySha256": "0c24fab3814c486b3dfc2a71a1d0f9fc8d15217ecdab18a8c0e7521ace2322f7",
+    "evidence": "behavior-comparison.json"
+  },
+  "sourceRelocation": {
+    "modules": 21,
+    "implementationChanges": "relative import specifiers only",
+    "oldRuntimeTreeRemoved": true,
+    "hostConfigurationAndStaticAssetsChanged": false,
+    "moves": {
+      "packages/cli/src/wiki-lint.ts": "packages/cli/src/wiki/lint.ts",
+      "packages/cli/src/markdown-config.ts": "packages/cli/src/wiki/markdown-config.ts",
+      "packages/cli/src/upstream/constants/doc-extensions.ts": "packages/cli/src/wiki/doc-extensions.ts",
+      "packages/cli/src/upstream/constants/reserved-docs.ts": "packages/cli/src/wiki/reserved-docs.ts",
+      "packages/cli/src/upstream/extensions/frontmatter.ts": "packages/cli/src/wiki/frontmatter.ts",
+      "packages/cli/src/upstream/markdown/lint/applies-to.ts": "packages/cli/src/wiki/applies-to.ts",
+      "packages/cli/src/upstream/markdown/lint/default-config.ts": "packages/cli/src/wiki/default-config.ts",
+      "packages/cli/src/upstream/markdown/lint/frontmatter-validate.ts": "packages/cli/src/wiki/frontmatter-validate.ts",
+      "packages/cli/src/upstream/markdown/lint/markdownlint-runner.ts": "packages/cli/src/wiki/markdownlint-runner.ts",
+      "packages/cli/src/upstream/markdown/lint/okf-frontmatter/paths.ts": "packages/cli/src/wiki/okf-frontmatter/paths.ts",
+      "packages/cli/src/upstream/markdown/lint/okf-frontmatter/registry.ts": "packages/cli/src/wiki/okf-frontmatter/registry.ts",
+      "packages/cli/src/upstream/markdown/lint/okf-frontmatter/schemas.ts": "packages/cli/src/wiki/okf-frontmatter/schemas.ts",
+      "packages/cli/src/upstream/markdown/lint/okf-project/rules.ts": "packages/cli/src/wiki/okf-project/rules.ts",
+      "packages/cli/src/upstream/markdown/lint/okf-rule-meta.ts": "packages/cli/src/wiki/okf-rule-meta.ts",
+      "packages/cli/src/upstream/markdown/lint/okf-rules.ts": "packages/cli/src/wiki/okf-rules.ts",
+      "packages/cli/src/upstream/markdown/lint/okf-runner.ts": "packages/cli/src/wiki/okf-runner.ts",
+      "packages/cli/src/upstream/markdown/lint/rules/index-shape.ts": "packages/cli/src/wiki/rules/index-shape.ts",
+      "packages/cli/src/upstream/markdown/lint/rules/log-shape.ts": "packages/cli/src/wiki/rules/log-shape.ts",
+      "packages/cli/src/upstream/markdown/lint/rules/no-wiki-links.ts": "packages/cli/src/wiki/rules/no-wiki-links.ts",
+      "packages/cli/src/upstream/markdown/lint/rules/reserved-casing.ts": "packages/cli/src/wiki/rules/reserved-casing.ts",
+      "packages/cli/src/upstream/markdown/lint/types.ts": "packages/cli/src/wiki/types.ts"
+    }
+  },
+  "preexistingWork": {
+    "preservedFiles": 10,
+    "byteIdenticalFiles": 7,
+    "filesWithOnlyImportSubstitutions": 1,
+    "filesWithOriginalUserDeltaPreserved": 2,
+    "userFilesMoved": 1,
+    "movedUserFile": "packages/cli/src/wiki/lint.ts",
+    "combinedBuildAndTypecheckExitCode": 0,
+    "combinedNodeTests": {
+      "passed": 119,
+      "failed": 4,
+      "skipped": 0
+    },
+    "baselineDiagnosticsFailures": [
+      "Notes format diagnostics retain the actual file and physical lines outside code fences",
+      "pairing diagnostics identify the source and malformed record without parsing messages",
+      "pairing locale diagnostics retain the offending language file and link line",
+      "pairing drift diagnostics retain read-only list and staged-input semantics"
+    ],
+    "baselineEvidence": "../domain-manifest-layout/validation.json",
+    "combinedHistoryExitCode": 0,
+    "combinedDocsExitCode": 1,
+    "outOfSyncPairs": [
+      "README.md",
+      "packages/cli/README.md"
+    ],
+    "originalFunctionalModificationsIncludedInCommit": false
+  },
+  "protectedHistory": {
+    "protectedFilesByteIdentical": 976,
+    "frozenFiles": 67,
+    "frozenHistoricalFiles": 263,
+    "registeredReferences": 218,
+    "historicalMarkdownOnlyLinkTargetsChanged": true,
+    "assetsLicensesAndHostConfigurationByteIdentical": true
+  },
+  "freshReview": {
+    "independent": true,
+    "resolvedFindings": 1,
+    "remainingBlockingFindings": 0,
+    "resolvedIssue": "New Wiki prose incorrectly depended on the uncommitted project-relative diagnostic-file fix; prose now states only baseline one-based positions. Runtime behavior was not changed.",
+    "newImplementedNotes": 1,
+    "olderNotesRetainedForIndependentRationale": 3,
+    "archivedNotes": 0,
+    "deletedNotes": 0
+  },
+  "checksLogSha256": "40e8c1d88f90146333db4402a7aa9f8933807975573f6a5aa7b3de7a7885ec4d",
+  "behaviorComparisonSha256": "2f524af8213e99e72f662f164c39b649f984b436907d098f4a36d295ca99ad51",
+  "limits": [
+    "Selected local Linux checks only; the complete test:all sequence, dedicated Notes lifecycle suites and 26-case adoption matrix were not rerun.",
+    "Remote CI and other platforms were not run.",
+    "The mixed worktree retains four existing diagnostic-test failures and two unconfirmed README pairs.",
+    "The Wiki prose correction landed after the initial document check; the final document check covers it. Runtime modules and acceptance logic were unchanged."
+  ]
+}

@@ -58,7 +58,7 @@ try {
   pnpm('baseline public aggregate', 'test:docs')
   pnpm('baseline frozen evidence', 'verify-migration')
   pnpm('independent tool typecheck', 'lint')
-  pnpm('independent upstream tests', 'test:tools')
+  pnpm('independent CLI regression tests', 'test:tools')
 
   const en = '# Recovery example\n\nEnglish | [中文](workflow.zh.md)\n\n## Behavior\n\nEither language can lead an update.\n'
   const zh = '# 恢复示例\n\n[English](workflow.md) | 中文\n\n## 行为\n\n任一语言都可以先修改。\n'
@@ -76,6 +76,9 @@ try {
   assert.ok(existsSync(join(root, 'scripts/maintenance/verify-migration.ts')))
   assert.ok(!existsSync(join(root, 'migration/scripts/verify-migration.ts')))
   assert.ok(!existsSync(join(root, 'packages/cli/test')))
+  assert.ok(existsSync(join(root, 'packages/cli/src/wiki/lint.ts')))
+  assert.ok(!existsSync(join(root, 'packages/cli/src/wiki-lint.ts')))
+  assert.ok(!existsSync(join(root, 'packages/cli/src/upstream/markdown/lint/okf-runner.ts')))
   assert.equal(run('clone does not inherit private snapshot refs', 'git', ['for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots']).trim(), '')
   run('install cloned workspace', 'pnpm', ['install', '--frozen-lockfile'])
   pnpm('build CLI in fresh clone', 'build:cli')

@@ -1,0 +1,31 @@
+# Agent Note: Wiki runtime ownership
+
+Status: implemented
+
+English | [中文](2026-11-10-wiki-runtime-ownership.zh.md)
+
+## Problem
+
+Wiki orchestration and native Markdownlint configuration live beside top-level CLI operations, while the rules they consume sit beneath a source-origin directory. Finding the maintained behavior requires following an import history instead of one domain owner. Source attribution and the host's existing diagnostics and configuration still require continuity.
+
+## Decision
+
+[Wiki](../../../../packages/cli/src/wiki/README.md) owns the lint implementation, native configuration and the 19 rule, metadata and support modules that its runtime consumes. Existing frontmatter, project-rule and body-rule groups remain within that domain. The aggregate imports wiki/lint directly; test consumers import the owning modules. Source code has no compatibility forwarding tree.
+
+This relocation changes relative imports and current navigation only. Rule implementations, exported contracts, diagnostic conversion, error handling and host configuration retain their behavior. General Markdown parsing stays with its actual Markdown and i18n consumers. No generic plugin, rule-registration or shared-base abstraction is introduced.
+
+The npm package includes the relocated corresponding source beside its built executable. Its source inventory is compared against the actual tarball installation. Source identity remains in NOTICE, licensing and [frozen import evidence](../process/2026-11-09-source-import-closure.md); current development does not regenerate import patches or rewrite recorded hashes.
+
+The [unified CLI](2026-11-09-unified-knowledge-cli.md) continues to own finite check selection and host boundaries. The [source closure](../process/2026-11-09-source-import-closure.md) owns evidence preservation, and [unconsumed-material removal](../simplification/2026-09-22-remove-unconsumed-material.md) retains its consumer-based deletion rationale. This decision implements domain placement without superseding those independent reasons. No Note is archived or deleted.
+
+## Alternatives considered
+
+**Keep maintained rules grouped by upstream origin:** preserves their import layout but makes provenance the apparent owner of current behavior after source-import maintenance is closed.
+
+**Fold all Wiki rules into general Markdown helpers:** gives independent document-maintenance consumers a domain-specific dependency. Their current responsibilities justify separate owners.
+
+**Rewrite parsers or remove rule exports during the move:** combines behavior changes with placement and expands verification beyond the directory problem. Preserve the implementation and prove output equivalence instead.
+
+## Consequences
+
+Maintainers find Wiki runtime behavior in one directory. Internal source-path consumers must update; public commands and host files need no migration. The [execution record](../../../../migration/records/wiki-runtime-layout/acceptance.md) owns PDCA, behavior comparison, installed-source evidence and independent review. Existing unrelated work is preserved separately, including changes within the moved lint file. Frozen history remains unchanged.
