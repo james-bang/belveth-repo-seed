@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/implemented/process/2026-09-17-migration-material-organization.md
-2026-09-17-migration-material-organization.md: 29e20c88d650d17744d5cd712537c290f286e8b4
-2026-09-17-migration-material-organization.zh.md: d11baffb5ac13d6a2ba294f1258e6283c6901c17
+#   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-17-migration-material-organization.md
+2026-09-17-migration-material-organization.md: 79924e45ccacce1ddd62c5210b9b2d83997a85da
+2026-09-17-migration-material-organization.zh.md: bf6013700730049898f75f11a00e048064281552

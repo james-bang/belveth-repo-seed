@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md
-2026-09-22-open-knowledge-headless-reuse.md: 47a7f196e48a8c517b5add728a6c3eb5a2697670
-2026-09-22-open-knowledge-headless-reuse.zh.md: b7ffd36554d95eb2aae90208ffba751995018fe1
+#   repo-seed i18n confirm .agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md
+2026-09-22-open-knowledge-headless-reuse.md: cf6572d6aee2323d1d6d6b75dd8e8fa5c3af3ac7
+2026-09-22-open-knowledge-headless-reuse.zh.md: ebd7a858b79288be48f17da833f774462de61b78

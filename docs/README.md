@@ -1,14 +1,14 @@
 ---
-description: "Understand BelVeth's implemented architecture and find its product designs."
+description: "Understand Repo Seed's implemented architecture and find its product designs."
 ---
 
-# BelVeth project documentation
+# Repo Seed project documentation
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Read the implemented architecture before changing BelVeth, and use product designs to understand proposed work and its acceptance boundaries. This directory describes BelVeth itself. Rules and templates for other projects are maintained in [CLI assets](../packages/cli/assets).
+Read the implemented architecture before changing Repo Seed, and use product designs to understand proposed work and its acceptance boundaries. This directory describes Repo Seed itself. Rules and templates for other projects are maintained in [CLI assets](../packages/repo-seed/assets).
 
 ## Table of Contents
 
@@ -19,7 +19,7 @@ Read the implemented architecture before changing BelVeth, and use product desig
 
 ## Reading path
 
-Start with the [CLI guide](../packages/cli/README.md) for installation and commands, then read [architecture](architecture.md) for responsibilities and file ownership. The [MVP design](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md) defines a product target; its accepted design status does not establish implementation or complete Wiki acceptance.
+Start with the [CLI guide](../packages/repo-seed/README.md) for installation and commands, then read [architecture](architecture.md) for responsibilities and file ownership. The [MVP design](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md) defines a product target; its accepted design status does not establish implementation or complete Wiki acceptance.
 
 Current rationale lives in [Agent Notes](../.agents/notes/README.md). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [repository README](../README.md) owns development commands.
 
@@ -31,14 +31,14 @@ Use [engineering acceptance records](records/README.md) for retained evidence ab
 
 | Content | Owner |
 |---|---|
-| BelVeth's current architecture and product designs | This directory |
+| Repo Seed's current architecture and product designs | This directory |
 | Selected engineering acceptance records | [records](records/README.md) |
 | Installed CLI usage and public commands | The CLI README |
-| Rules and templates delivered to other projects | packages/cli/assets |
+| Rules and templates delivered to other projects | packages/repo-seed/assets |
 | Current decision rationale | Root Agent Notes |
 | Source snapshots and migration evidence | [Migration Git archive](records/source-import/README.md#archive) |
 
-Project pages link to delivered rules when they apply. Editing project documentation does not change what seed delivers.
+Project pages link to delivered rules when they apply. Editing project documentation does not change what init delivers.
 
 ## Dev Note
 

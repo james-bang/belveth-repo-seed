@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.md
-2026-10-16-belveth-mvp-integration.md: 68c5a08ecdcf847d625965fbb1d6e8ddadaab374
-2026-10-16-belveth-mvp-integration.zh.md: 472516d515124b5ab93945626271a4475d9c584d
+#   repo-seed i18n confirm .agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.md
+2026-10-16-belveth-mvp-integration.md: cdce620b33baea95411b45ea8124d0cf2b14328d
+2026-10-16-belveth-mvp-integration.zh.md: 90c46e448a5a428e1bc5a4684be974ef46160e15

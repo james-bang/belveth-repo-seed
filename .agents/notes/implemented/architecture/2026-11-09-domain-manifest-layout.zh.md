@@ -10,9 +10,9 @@ Status: implemented
 
 ## 决定
 
-Markdown 扫描范围与文档预算归 .agents/config/docs，双语范围归 .agents/config/i18n；文件名与独立格式保持不变。根实例配置本仓库，[CLI（命令行界面）资源](../../../../packages/cli/assets)继续作为宿主模板的唯一可编辑源。初始化、检查、简报、暂存检查与配对合并读取各自领域路径。
+Markdown 扫描范围与文档预算归 .agents/config/docs，双语范围归 .agents/config/i18n；文件名与独立格式保持不变。根实例配置本仓库，[CLI（命令行界面）资源](../../../../packages/repo-seed/assets)继续作为宿主模板的唯一可编辑源。初始化、检查、简报、暂存检查与配对合并读取各自领域路径。
 
-[宿主流程](../../../../packages/cli/README.zh.md#configuration-layout)要求已有接入者移动实际清单，审查目标冲突并修复已采用链接。seed 与 lint 拒绝仍存在根 .belveth 目录的项目，包括 dry-run、新旧并存与仅选择 Wiki 的情况；初始化不会在此情况下写入，新位置的已有文件继续保留。读取方使用新位置，不回退旧路径。仅选择 Wiki 的初始化交付配置、公共契约与 Pack，不交付共享文档材料。
+[宿主流程](../../../../packages/repo-seed/README.zh.md#configuration-layout)要求已有接入者移动实际清单，审查目标冲突并修复已采用链接。seed 与 lint 拒绝仍存在根 .belveth 目录的项目，包括 dry-run、新旧并存与仅选择 Wiki 的情况；初始化不会在此情况下写入，新位置的已有文件继续保留。读取方使用新位置，不回退旧路径。仅选择 Wiki 的初始化交付配置、公共契约与 Pack，不交付共享文档材料。
 
 配置归位不改变内容路径相对项目根的语义、文档 sidecar、Git 确认对象、快照 refs、归档格式或冻结 Notes。普通 clone 通过相同历史恢复已提交的确认正文。[来源引入收束](../process/2026-11-09-source-import-closure.zh.md)继续冻结迁移账本、原文、补丁与登记证据；历史路径保留为对应版本的观察。非冻结历史 Markdown 只修复必要导航，已验收 MVP 设计保留历史布局和实施边界。
 

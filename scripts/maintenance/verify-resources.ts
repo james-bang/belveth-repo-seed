@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { readMaterials } from '../../packages/cli/src/resources.ts'
-import { checkLinks } from '../../packages/cli/src/markdown/verify-md-links.ts'
-import { checkPairing } from '../../packages/cli/src/i18n/verify-translation-pairing.ts'
+import { readMaterials } from '../../packages/repo-seed/src/resources.ts'
+import { checkLinks } from '../../packages/repo-seed/src/markdown/verify-md-links.ts'
+import { checkPairing } from '../../packages/repo-seed/src/i18n/verify-translation-pairing.ts'
 
 const root = mkdtempSync(join(tmpdir(), 'bv-resource-check-'))
 try {
@@ -14,7 +14,7 @@ try {
     writeFileSync(join(root, path), bytes)
   }
   mkdirSync(join(root, 'node_modules/@belveth'), { recursive: true })
-  symlinkSync(resolve(import.meta.dirname, '../../packages/cli'), join(root, 'node_modules/@belveth/cli'), 'dir')
+  symlinkSync(resolve(import.meta.dirname, '../../packages/repo-seed'), join(root, 'node_modules/@belveth/repo-seed'), 'dir')
   writeFileSync(join(root, 'AGENTS.md'), '# Host entry\n\nUse the adopted documentation rules.\n')
   for (const result of [checkLinks(root), checkPairing(root)]) {
     assert.equal(result.status, 'passed', JSON.stringify(result.diagnostics))

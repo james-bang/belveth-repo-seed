@@ -8,23 +8,23 @@
   },
   "packageManager": "pnpm@11.7.0",
   "scripts": {
-    "build:cli": "pnpm --filter @belveth/cli build",
-    "test:docs": "node packages/cli/dist/cli.js lint && node packages/cli/dist/cli.js --project packages/cli/assets i18n check-prompt && pnpm run verify-resources",
-    "lint": "tsc --noEmit --project scripts/maintenance/tsconfig.json && pnpm --filter @belveth/cli lint",
-    "test:tools": "pnpm --filter @belveth/cli test",
+    "build:cli": "pnpm --filter @belveth/repo-seed build",
+    "test:docs": "node packages/repo-seed/dist/cli.js lint && node packages/repo-seed/dist/cli.js --project packages/repo-seed/assets i18n check-prompt && pnpm run verify-resources",
+    "lint": "tsc --noEmit --project scripts/maintenance/tsconfig.json && pnpm --filter @belveth/repo-seed lint",
+    "test:tools": "pnpm --filter @belveth/repo-seed test",
     "verify-resources": "tsx scripts/maintenance/verify-resources.ts",
     "check:exit": "tsx scripts/maintenance/verify-capabilities.ts",
-    "test:acceptance:notes": "pnpm --filter @belveth/cli test:acceptance:notes",
-    "test:acceptance:adoption": "pnpm --filter @belveth/cli test:acceptance:adoption",
+    "test:acceptance:notes": "pnpm --filter @belveth/repo-seed test:acceptance:notes",
+    "test:acceptance:adoption": "pnpm --filter @belveth/repo-seed test:acceptance:adoption",
     "test:all": "pnpm run build:cli && pnpm run test:docs && pnpm run lint && pnpm run test:tools && pnpm run test:acceptance:workspace && pnpm run test:acceptance:notes && pnpm run test:acceptance:adoption && pnpm run test:acceptance:host-package && pnpm run test:acceptance:wiki-package",
-    "test:acceptance:workspace": "pnpm --filter @belveth/cli test:acceptance:workspace",
-    "test:acceptance:wiki-package": "pnpm --filter @belveth/cli test:acceptance:wiki-package",
-    "test:acceptance:host-package": "pnpm --filter @belveth/cli test:acceptance:host-package"
+    "test:acceptance:workspace": "pnpm --filter @belveth/repo-seed test:acceptance:workspace",
+    "test:acceptance:wiki-package": "pnpm --filter @belveth/repo-seed test:acceptance:wiki-package",
+    "test:acceptance:host-package": "pnpm --filter @belveth/repo-seed test:acceptance:host-package"
   },
   "devDependencies": {
     "@types/node": "^22.20.0",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
-    "@belveth/cli": "workspace:*"
+    "@belveth/repo-seed": "workspace:*"
   }
 }

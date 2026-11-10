@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/implemented/process/2026-09-16-independent-adopted-methods.md
+#   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-16-independent-adopted-methods.md
 2026-09-16-independent-adopted-methods.md: 116ed6f815a527c4ad687a5061be252e165e9219
 2026-09-16-independent-adopted-methods.zh.md: 2ac89f44b4034c43ac3999b98e500a2e42b9062e

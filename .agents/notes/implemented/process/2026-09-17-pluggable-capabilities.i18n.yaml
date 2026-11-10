@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/implemented/process/2026-09-17-pluggable-capabilities.md
-2026-09-17-pluggable-capabilities.md: f021f754eaa8d349e255dda2e75f8cb856d16c30
-2026-09-17-pluggable-capabilities.zh.md: 505247a40205b725649d7b873d581cdf7d8728a8
+#   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-17-pluggable-capabilities.md
+2026-09-17-pluggable-capabilities.md: a1c1cc4da17f35e30bbfaa170b8d268018c6fbb2
+2026-09-17-pluggable-capabilities.zh.md: 81dff7cbd27e073d7ff6c3c3c1de5d53f1122677

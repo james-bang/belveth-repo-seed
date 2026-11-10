@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/implemented/process/2026-11-10-migration-evidence-retirement.md
-2026-11-10-migration-evidence-retirement.md: 728ef06061c93b7d24eae4e5378d079a591446ce
-2026-11-10-migration-evidence-retirement.zh.md: 75511778e1c8e3c4f84a1f9da6a5bf5c08798c20
+#   repo-seed i18n confirm .agents/notes/implemented/process/2026-11-10-migration-evidence-retirement.md
+2026-11-10-migration-evidence-retirement.md: b6a3063993ed182db194dd10d51a8a72e09e01a0
+2026-11-10-migration-evidence-retirement.zh.md: 0aad71450329878ebf8a28d1dbbf79f75d53a0a5

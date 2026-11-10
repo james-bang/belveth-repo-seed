@@ -1,14 +1,14 @@
 ---
-description: "开发统一的 BelVeth CLI，建设项目知识并维护文档。"
+description: "开发 BelVeth Repo Seed，为仓库接入协作规则并维护项目知识。"
 ---
 
-# belveth-repo-seed
+# BelVeth Repo Seed
 
 [English](README.md) | 中文
 
 ## 摘要
 
-[BelVeth CLI](packages/cli/README.zh.md) 通过 `bv` 提供 Wiki 初始化、文档检查、Notes 和双语维护。宿主拥有正文、配置和 Git 历史。其他语言的项目可以独立安装工具包，无须采用整个工作区。
+Repo Seed 是 BelVeth 品牌下的仓库协作产品，通过 [repo-seed 命令](packages/repo-seed/README.zh.md)提供 Wiki 初始化、文档检查、Notes 和双语维护。宿主拥有正文、配置和 Git 历史。其他语言的项目可以独立安装工具包，无须采用整个工作区。
 
 ## 目录
 
@@ -22,7 +22,7 @@ description: "开发统一的 BelVeth CLI，建设项目知识并维护文档。
 
 ## 接入 CLI
 
-先按[宿主本地快速接入](packages/cli/README.zh.md)安装 CLI，选择文档检查，交付共享 Skills 并接通宿主指令。Wiki、Notes 和双语维护按需增加。安装工具不会配置 Git 或合并根指令。
+先按[宿主本地快速接入](packages/repo-seed/README.zh.md)安装 CLI，选择文档检查，交付共享 Skills 并接通宿主指令。Wiki、Notes 和双语维护按需增加。安装工具不会配置 Git 或合并根指令。
 
 <a id="start"></a>
 
@@ -42,11 +42,11 @@ pnpm run test:docs
 
 ## 维护文档
 
-规则在 `packages/cli/assets` 编辑，工具在 `packages/cli/src` 编辑。根指令直接链接包内资源。项目当前架构和产品设计见[项目文档](docs/README.zh.md)。`docs/` 项目正文与 `packages/cli/assets/` 交付规则分别维护。配对清单显式指定包内术语，提示词检查显式选择包内资源。根 Skills 和 Notes 规则是采用副本，源文件变化后手动审查并同步。实际 Notes 与冻结归档保留根目录归属。遵循 [i18n](packages/cli/assets/docs/i18n/README.zh.md)，只确认已审查配对：
+规则在 `packages/repo-seed/assets` 编辑，工具在 `packages/repo-seed/src` 编辑。根指令直接链接包内资源。项目当前架构和产品设计见[项目文档](docs/README.zh.md)。`docs/` 项目正文与 `packages/repo-seed/assets/` 交付规则分别维护。配对清单显式指定包内术语，提示词检查显式选择包内资源。根 Skills 和 Notes 规则是采用副本，源文件变化后手动审查并同步。实际 Notes 与冻结归档保留根目录归属。遵循 [i18n](packages/repo-seed/assets/docs/i18n/README.zh.md)，只确认已审查配对：
 
 ```sh
-pnpm exec bv i18n confirm README.md
-pnpm exec bv i18n check README.md
+pnpm exec repo-seed i18n confirm README.md
+pnpm exec repo-seed i18n check README.md
 pnpm run test:docs
 ```
 
@@ -69,7 +69,7 @@ pnpm run test:docs
 | `pnpm run test:acceptance:wiki-package` | 安装后 Wiki 契约、Schema、路径与文件保护 |
 | `pnpm run test:all` | 全部必需的本地检查 |
 
-本仓库[配置](.agents/config/config.yml)选择 `docs`、`notes` 和 `i18n`。[Markdown 范围](.agents/config/docs/markdown-scope.manifest.json)和[配对范围](.agents/config/i18n/translation-pairing.manifest.json)分别归 `.agents/config/docs/` 与 `.agents/config/i18n/`；已有宿主见[配置迁移](packages/cli/README.zh.md#configuration-layout)。CI 提供可信的变更前 `DSH_ARCHIVE_BASE_REF`；`bv lint --base <commit>` 可覆盖它。撤销检查时，[退出预检](scripts/maintenance/README.zh.md#exit)保护保留内容和历史。业务验收由宿主负责。
+本仓库[配置](.agents/config/config.yml)选择 `docs`、`notes` 和 `i18n`。[Markdown 范围](.agents/config/docs/markdown-scope.manifest.json)和[配对范围](.agents/config/i18n/translation-pairing.manifest.json)分别归 `.agents/config/docs/` 与 `.agents/config/i18n/`；已有宿主见[配置迁移](packages/repo-seed/README.zh.md#configuration-layout)。CI 提供可信的变更前 `DSH_ARCHIVE_BASE_REF`；`repo-seed lint --base <commit>` 可覆盖它。撤销检查时，[退出预检](scripts/maintenance/README.zh.md#exit)保护保留内容和历史。业务验收由宿主负责。
 
 <a id="source-and-limits"></a>
 

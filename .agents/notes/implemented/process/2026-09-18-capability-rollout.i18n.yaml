@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/implemented/process/2026-09-18-capability-rollout.md
-2026-09-18-capability-rollout.md: 11f68553da4d2756211a3abfe54f9d4d093c38dc
-2026-09-18-capability-rollout.zh.md: 82dfafae796fa433ec85f85bef0fc4d9753dea9f
+#   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-18-capability-rollout.md
+2026-09-18-capability-rollout.md: 5edc121a6d2f4f55a0dd91a02396e1cb7a9fa6ac
+2026-09-18-capability-rollout.zh.md: 48b1cab5686c008b3048b08bea2c848202435635

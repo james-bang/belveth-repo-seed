@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.md
-2026-09-22-notes-i18n-decoupling.md: fce3ee4bf8baae93abcf83b78fc07ac456cc7d76
-2026-09-22-notes-i18n-decoupling.zh.md: 53b76ce6e9e47ed849b36aec8da859bfb27be3d6
+#   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.md
+2026-09-22-notes-i18n-decoupling.md: aec42e111836bfc9f35dd29f2f236e9889324149
+2026-09-22-notes-i18n-decoupling.zh.md: 766e65b638fb9c1718e0effa6eecc0a1e2057994

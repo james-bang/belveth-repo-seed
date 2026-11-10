@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/implemented/architecture/2026-11-10-root-collaboration-entry.md
-2026-11-10-root-collaboration-entry.md: 7326e6e50dafbc8023f73317120c4c3c2a5cc9d0
-2026-11-10-root-collaboration-entry.zh.md: 2456ea08878fd76a35d7ff90d5f38cdfb5b029c1
+#   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-10-root-collaboration-entry.md
+2026-11-10-root-collaboration-entry.md: 0e45881148323297d24d528fdb0e6db6acb65153
+2026-11-10-root-collaboration-entry.zh.md: 23c953d8eabc0e58d0e2ed47c86979e2dd7313e4

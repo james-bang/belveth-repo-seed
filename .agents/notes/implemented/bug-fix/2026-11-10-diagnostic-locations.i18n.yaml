@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/implemented/bug-fix/2026-11-10-diagnostic-locations.md
-2026-11-10-diagnostic-locations.md: dc260814b0b77ef63e67cef9a3e064e3598d4acc
-2026-11-10-diagnostic-locations.zh.md: b47672daa7c65e8cf334b4c6048117e054208309
+#   repo-seed i18n confirm .agents/notes/implemented/bug-fix/2026-11-10-diagnostic-locations.md
+2026-11-10-diagnostic-locations.md: 9becdd1bc84127789f8278b2a2a64e544f61612b
+2026-11-10-diagnostic-locations.zh.md: 3c980add66c4a1714cbde53309172ba340bcce57

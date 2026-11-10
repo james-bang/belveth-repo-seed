@@ -36,4 +36,4 @@ Notes 历史及归档清单属于宿主。新项目从空状态开始，已有�
 
 ## Verification
 
-[接入流程](../../../../packages/cli/tests/adoption/acceptance.ts)在新建和已有 Python 宿主中比较最小及完整组合的稳定文件，记录真实操作、生成页来源、预期失败和检查器禁用负对照。[语义审查](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-rollout%2Fsemantic-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-rollout/semantic-review.md")覆盖要求保留、方法、反例及保留价值判断。机械检查不能证明语义完整或任意宿主兼容；实际结果与限制由注明日期的能力推广报告维护。
+[接入流程](../../../../packages/repo-seed/tests/adoption/acceptance.ts)在新建和已有 Python 宿主中比较最小及完整组合的稳定文件，记录真实操作、生成页来源、预期失败和检查器禁用负对照。[语义审查](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-rollout%2Fsemantic-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-rollout/semantic-review.md")覆盖要求保留、方法、反例及保留价值判断。机械检查不能证明语义完整或任意宿主兼容；实际结果与限制由注明日期的能力推广报告维护。

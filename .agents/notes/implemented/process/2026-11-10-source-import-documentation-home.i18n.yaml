@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/implemented/process/2026-11-10-source-import-documentation-home.md
+#   repo-seed i18n confirm .agents/notes/implemented/process/2026-11-10-source-import-documentation-home.md
 2026-11-10-source-import-documentation-home.md: 525191cd14a5088890a901ccaec7456c600b43ae
 2026-11-10-source-import-documentation-home.zh.md: dd0214a6659cf71dd4bc23157a29a119021d896a

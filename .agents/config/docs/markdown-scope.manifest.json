@@ -6,16 +6,16 @@
     "docs/**/*.md",
     ".agents/skills/**/*.md",
     ".agents/notes/**/*.md",
-    "packages/cli/README*.md",
-    "packages/cli/AGENTS.md",
-    "packages/cli/assets/docs/**/*.md",
-    "packages/cli/assets/.agents/**/*.md",
-    "packages/cli/src/**/*.md",
+    "packages/repo-seed/README*.md",
+    "packages/repo-seed/AGENTS.md",
+    "packages/repo-seed/assets/docs/**/*.md",
+    "packages/repo-seed/assets/.agents/**/*.md",
+    "packages/repo-seed/src/**/*.md",
     "scripts/maintenance/**/*.md",
-    "packages/cli/tests/**/*.md"
+    "packages/repo-seed/tests/**/*.md"
   ],
   "ignore": [
     ".agents/notes/archived/**",
-    "packages/cli/assets/.agents/notes/archived/**"
+    "packages/repo-seed/assets/.agents/notes/archived/**"
   ]
 }

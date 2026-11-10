@@ -12,7 +12,7 @@ Status: implemented
 
 安装工具拥有可执行代码与依赖；宿主拥有采用的指令、正文、配置和 Git 历史。[统一 CLI 决定](2026-11-09-unified-knowledge-cli.zh.md)维护当前包路由与交付，其单包替代独立 Legacy 可执行入口与生成材料；留存的 Node.js 22/MIT 源版本和 tarball 保证旧版可复现。[原设计](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_23-03-Legacy%E7%8B%AC%E7%AB%8B%E5%8C%85%E4%B8%8E%E6%89%8B%E5%8A%A8%E6%8E%A5%E5%85%A5%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md")描述先前发布边界。
 
-资源在 `packages/cli/assets` 维护，代码在 `packages/cli/src` 维护。根指令链接包内源文件；Skills 和 Notes 规则仍是手动采用副本。实际 Notes 与冻结归档保留根目录归属。宿主清单仍相对项目根，按[领域布局决定](2026-11-09-domain-manifest-layout.zh.md)归 `.agents/config/docs/` 与 `.agents/config/i18n/`，不要求宿主 scripts 目录。工作区依赖 `@belveth/cli` 和自身维护工具。仓库退出检查保留调用者工作目录。
+资源在 `packages/repo-seed/assets` 维护，代码在 `packages/repo-seed/src` 维护。根指令链接包内源文件；Skills 和 Notes 规则仍是手动采用副本。实际 Notes 与冻结归档保留根目录归属。宿主清单仍相对项目根，按[领域布局决定](2026-11-09-domain-manifest-layout.zh.md)归 `.agents/config/docs/` 与 `.agents/config/i18n/`，不要求宿主 scripts 目录。工作区依赖 `@belveth/repo-seed` 和自身维护工具。仓库退出检查保留调用者工作目录。
 
 DSH 仍是已完成的来源引入：许可与 NOTICE 保留身份和采用提交，历史清单条目与来源补丁冻结。Git、决定和测试维护当前行为。再次主动引入 DSH 改动时单独记录来源。[来源引入收束决定](../process/2026-11-09-source-import-closure.zh.md)结束 CLI/OpenKnowledge 目标及补丁的持续维护，同时保留其证据与署名。
 

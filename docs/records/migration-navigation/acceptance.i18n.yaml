@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm docs/records/migration-navigation/acceptance.md
+#   repo-seed i18n confirm docs/records/migration-navigation/acceptance.md
 acceptance.md: 8e54b110ffcf5482cb3a164dfc0c12b4a31dda09
 acceptance.zh.md: 509320c073a9a436124cacb39d06d6a7b1a4207d

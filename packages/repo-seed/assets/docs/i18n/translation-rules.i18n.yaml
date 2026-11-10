@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm packages/repo-seed/assets/docs/i18n/translation-rules.md
+translation-rules.md: b3ca889d9e6bd507ec093d38a1151de29d7b1861
+translation-rules.zh.md: 623a44d00d7eceb2347694b26d6bb4f65f93b6a3

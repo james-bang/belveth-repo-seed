@@ -10,7 +10,7 @@ Wiki orchestration and native Markdownlint configuration live beside top-level C
 
 ## Decision
 
-[Wiki](../../../../packages/cli/src/wiki/README.md) owns the lint implementation, native configuration and the 19 rule, metadata and support modules that its runtime consumes. Existing frontmatter, project-rule and body-rule groups remain within that domain. The aggregate imports wiki/lint directly; test consumers import the owning modules. Source code has no compatibility forwarding tree.
+[Wiki](../../../../packages/repo-seed/src/wiki/README.md) owns the lint implementation, native configuration and the 19 rule, metadata and support modules that its runtime consumes. Existing frontmatter, project-rule and body-rule groups remain within that domain. The aggregate imports wiki/lint directly; test consumers import the owning modules. Source code has no compatibility forwarding tree.
 
 The domain relocation changed relative imports and navigation only, preserving rule implementations, exports, diagnostics, error handling and host configuration at that stage. General Markdown parsing stays with its actual Markdown and i18n consumers. No generic plugin, rule-registration or shared-base abstraction is introduced.
 

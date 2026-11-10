@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/implemented/process/2026-09-15-notes-lifecycle.md
-2026-09-15-notes-lifecycle.md: 133afa177094d9cac18936a768a47447652e5cf4
-2026-09-15-notes-lifecycle.zh.md: 4a081d0e2e5a0fac4901d9de701e83ba6d4bd386
+#   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-15-notes-lifecycle.md
+2026-09-15-notes-lifecycle.md: a760a9d1572631d18608a9a1b61251c634481b7e
+2026-09-15-notes-lifecycle.zh.md: 13aff067a04890d03b97cf9d6e81ecc77c7cad6a

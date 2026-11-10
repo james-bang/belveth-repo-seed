@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm .agents/notes/implemented/process/2026-11-09-test-and-maintenance-layout.md
-2026-11-09-test-and-maintenance-layout.md: 78c92ebd8faced14fece9fd08c2921cc07c97895
-2026-11-09-test-and-maintenance-layout.zh.md: ab72d4e4a2d76310c06ddf8ec6d50b37242bd633
+#   repo-seed i18n confirm .agents/notes/implemented/process/2026-11-09-test-and-maintenance-layout.md
+2026-11-09-test-and-maintenance-layout.md: a01a39090851464760ad5f98523ae97d25517eff
+2026-11-09-test-and-maintenance-layout.zh.md: 3216398fe59f7256d49abc887e1457dd2e8ff022

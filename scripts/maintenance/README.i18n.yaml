@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   bv i18n confirm scripts/maintenance/README.md
-README.md: 13e65112e3feeddffb0fc5f2eb8ad25e8f12db1e
-README.zh.md: 3e1c325dcb6aab04ef9b4b1f16c7f058efcb2143
+#   repo-seed i18n confirm scripts/maintenance/README.md
+README.md: 782ec24f7c41b9a050d58f93d4604443d41232d6
+README.zh.md: 969ba2e23c620fb8de7c50c1088444fed63815af

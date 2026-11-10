@@ -8,7 +8,7 @@ description: "按记录版本查阅来源引入证据，并查找仍有效的决
 
 ## 摘要
 
-通过本入口查阅 BelVeth 已完成来源引入的原文、适配与验收证据。当前开发从[项目文档](../../README.zh.md)与 [CLI 契约](../../../packages/cli/README.zh.md)开始。[收束决定](../../../.agents/notes/implemented/process/2026-11-09-source-import-closure.zh.md)记录来源截止；[文档归属决定](../../../.agents/notes/implemented/process/2026-11-10-source-import-documentation-home.zh.md)维护当前存储。
+通过本入口查阅 BelVeth 已完成来源引入的原文、适配与验收证据。当前开发从[项目文档](../../README.zh.md)与 [CLI 契约](../../../packages/repo-seed/README.zh.md)开始。[收束决定](../../../.agents/notes/implemented/process/2026-11-09-source-import-closure.zh.md)记录来源截止；[文档归属决定](../../../.agents/notes/implemented/process/2026-11-10-source-import-documentation-home.zh.md)维护当前存储。
 
 ## 目录
 
@@ -66,13 +66,13 @@ tar -xf "$archive_dir/source-import.tar" -C "$archive_dir"
 
 ## 文档归属
 
-本目录维护历史入口、两份保留设计及本次退役证据。[历史账本](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json")、[适配总账](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md")和[已完成设计](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed")在 Git 保留原始字节。项目说明与产品设计归 [docs](../../README.zh.md)，交付规则和模板归 [CLI 资源](../../../packages/cli/assets/)。
+本目录维护历史入口、两份保留设计及本次退役证据。[历史账本](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json")、[适配总账](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md")和[已完成设计](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed")在 Git 保留原始字节。项目说明与产品设计归 [docs](../../README.zh.md)，交付规则和模板归 [CLI 资源](../../../packages/repo-seed/assets/)。
 
 <a id="ownership"></a>
 
 ## 保留与再次引入
 
-来源许可、NOTICE 与署名继续随交付保留。当前 Node.js 24 CLI 与旧 Node.js 22/MIT 包的可复现性分别具有支持边界，删除历史文件不代表终止未知的支持承诺。[Notes 封存校验](../../../packages/cli/src/notes/README.zh.md)继续保留可信基线及永久冻结保护。
+来源许可、NOTICE 与署名继续随交付保留。当前 Node.js 24 CLI 与旧 Node.js 22/MIT 包的可复现性分别具有支持边界，删除历史文件不代表终止未知的支持承诺。[Notes 封存校验](../../../packages/repo-seed/src/notes/README.zh.md)继续保留可信基线及永久冻结保护。
 
 新正式证据遵循[工程记录规则](../README.zh.md)，日常输出留在忽略的 .artifacts 目录。再次主动引入上游改动时，单独记录来源版本、许可、适配及实际验收，不刷新旧账本或重建根目录 migration。
 

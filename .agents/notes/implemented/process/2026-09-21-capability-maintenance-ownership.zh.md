@@ -14,7 +14,7 @@ Status: implemented
 
 ## 决定
 
-可复用规则和模板由 [CLI 资源源树](../../../../packages/cli/assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../packages/cli/tests/adoption/README.zh.md)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
+可复用规则和模板由 [CLI 资源源树](../../../../packages/repo-seed/assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../packages/repo-seed/tests/adoption/README.zh.md)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
 
 这些属于 seed 维护材料，不是新的可选模块或宿主注册表。受管理范围内的每份能力工具文件都有明确的不交付例外。架构检查拒绝交付材料引用这两个目录，也检查符号链接解析后的真实目标。宿主继续通过自身入口与配置声明能力选择、事实及检查。
 

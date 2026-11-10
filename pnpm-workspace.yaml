@@ -1,5 +1,5 @@
 packages:
-  - 'packages/cli'
+  - 'packages/repo-seed'
 # Only the native transformer used by tsx/Vitest needs its install script.
 allowBuilds:
   esbuild: true
