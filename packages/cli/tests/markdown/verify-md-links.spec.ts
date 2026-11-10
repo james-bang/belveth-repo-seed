@@ -9,7 +9,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { anchorCache, documentAnchors, findViolations, githubSlug } from './verify-md-links.ts'
+import { anchorCache, documentAnchors, findViolations, githubSlug } from '../../src/markdown/verify-md-links.ts'
 
 it('limits absent optional links to exact specialist references and checks adopted targets', () => {
   const root = mkdtempSync(join(tmpdir(), 'conditional-links-'))

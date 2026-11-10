@@ -33,7 +33,7 @@ bv lint
 
 ## 实现与验证
 
-[verify-skill-invocation-metadata.ts](verify-skill-invocation-metadata.ts)使用 js-yaml 解析元数据并收集策略违规。[对应测试](verify-skill-invocation-metadata.spec.ts)通过宿主定义的工具测试命令覆盖仅手动调用策略不一致的情况。采用带调用元数据的 skill 时，将此检查器登记到宿主文档聚合检查。同步修正所属元数据文件后，重新检查。
+[verify-skill-invocation-metadata.ts](verify-skill-invocation-metadata.ts)使用 js-yaml 解析元数据并收集策略违规。[开发验证](../../README.zh.md#validation)通过宿主定义的工具测试命令覆盖仅手动调用策略不一致的情况。采用带调用元数据的 skill 时，将此检查器登记到宿主文档聚合检查。同步修正所属元数据文件后，重新检查。
 
 <a id="dev-note"></a>
 

@@ -1,0 +1,68 @@
+---
+description: "从源码检出运行 CLI 回归、领域测试与独立安装验收。"
+---
+
+# CLI 测试
+
+[English](README.md) | 中文
+
+## 摘要
+
+从源码检出运行规则回归、公开命令测试及独立安装与接入验收。测试及其辅助文件仅留仓库。安装后的命令保留[包契约](../README.zh.md#validation)说明的运行源码、资源和样例。
+
+## 目录
+
+- [测试归属](#ownership)
+- [运行检查](#checks)
+- [快照与运行样例](#snapshots)
+
+<a id="ownership"></a>
+
+## 测试归属
+
+根层命令测试（包括 [CLI 测试](cli.test.ts)）使用 Node 测试运行器。领域 spec 使用 Vitest，直接从 src 导入实现。[Vitest 配置](../vitest.config.ts)仅在本测试树发现 spec，[TypeScript 配置](../tsconfig.json)同时检查源码和测试输入。
+
+| 目录 | 职责 |
+|---|---|
+| [i18n](i18n/) | 配对、恢复、合并、链接及提示词渲染 |
+| [markdown](markdown/) | Markdown 范围、目标与锚点 |
+| [notes](notes/) | Note 树发现与冻结历史验证 |
+| [repository](repository/) | 文件发现及 glob 行为 |
+| [skills](skills/) | 调用元数据 |
+| [maintenance](maintenance/) | 仓库专用退出预检测试 |
+| [adoption](adoption/README.zh.md) | 独立宿主、内容、生命周期及历史 |
+
+[i18n 清理辅助脚本](i18n/test-fixture-cleanup.ts)服务两个测试调用方，在移除临时树前先解除符号链接或 Windows junction；它没有独立命令，也不是运行时依赖。
+
+<a id="checks"></a>
+
+## 运行检查
+
+从仓库根运行：
+
+```sh
+pnpm run lint
+pnpm run test:tools
+```
+
+工具测试命令构建 CLI，运行根层 Node 测试，再运行领域 spec。[宿主安装验收](host-package-acceptance.ts)真实打包并安装，核对交付源码与资源字节，拒绝纯测试材料，并演练安装后的提示词检查。[Wiki 安装验收](wiki-package-acceptance.mjs)验证 Pack 契约及文件保留，[整仓验收](workspace-acceptance.ts)验证 clone 恢复与维护路径。
+
+```sh
+pnpm run test:acceptance:host-package
+pnpm run test:acceptance:wiki-package
+pnpm run test:acceptance:workspace
+```
+
+文档改动后运行文档聚合检查；生命周期或冻结历史变化时运行 [Notes 验收](adoption/notes-acceptance.ts)。权限跳过仍属未覆盖，脚本化测试不能证明 Agent 读取行为、翻译质量、远端 CI 或未测平台。
+
+<a id="snapshots"></a>
+
+## 快照与运行样例
+
+[提示词快照测试](i18n/translation-prompt.expected.spec.ts)调用已构建的 CLI，将完整请求与响应输出同[预期 JSON](i18n/snapshots/translation-prompt-v4/request-response.expected.json)比较。预期输出归测试，不随包安装。
+
+八份[提示词样例](../src/i18n/fixtures/translation-prompt/)属于另一类输入：[正式检查器](../src/i18n/verify-translation-prompt.ts)从安装包读取它们。移动测试时保留这些文件的路径与字节。宿主验收将安装后命令的快照输出同仓库预期比较，无需把预期快照随包交付。
+
+## 开发备注
+
+无。

@@ -42,7 +42,7 @@ bv lint
 
 ## 实现与验证
 
-[agent-note-tree.ts](agent-note-tree.ts)维护封闭的生命周期与类别集合，分类和格式入口共用它。[archived-agent-notes.ts](archived-agent-notes.ts)维护单文件、三件套与清单验证；[verify-archived-agent-notes.ts](verify-archived-agent-notes.ts)读取文件与 Git 基线。测试放在工具旁边，公共 Markdown 与双语辅助能力留在既有模块。
+[agent-note-tree.ts](agent-note-tree.ts)维护封闭的生命周期与类别集合，分类和格式入口共用它。[archived-agent-notes.ts](archived-agent-notes.ts)维护单文件、三件套与清单验证；[verify-archived-agent-notes.ts](verify-archived-agent-notes.ts)读取文件与 Git 基线。纯测试归仓库测试树，公共 Markdown 与双语辅助能力留在既有模块。
 
 包维护者在源码工作区运行 `pnpm run test:acceptance:notes`。隔离流程安装 tarball，建立独立 Git 历史，检查新克隆并验证生命周期变化和归档违规。结果写入 CLI 包内 `.artifacts/notes-acceptance.json`；成功时删除临时样例，失败时保留。宿主运行选定的 Notes 检查。语义判断分别记录，并报告未验证的远端或平台行为。
 

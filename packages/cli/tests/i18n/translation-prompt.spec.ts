@@ -9,7 +9,7 @@ import {
   renderTranslationPrompt,
   renderTranslationRequest,
   renderTranslationResponse,
-} from './translation-prompt.ts'
+} from '../../src/i18n/translation-prompt.ts'
 
 const root = resolve(import.meta.dirname, '../..')
 const document = readFileSync(join(root, 'assets/docs/i18n/translation-prompt.md'), 'utf8')

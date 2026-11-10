@@ -12,7 +12,7 @@ import {
   sectionSpans,
   spansAligned,
   termOffsets,
-} from './translation-brief.ts'
+} from '../../src/i18n/translation-brief.ts'
 
 const DOC = [
   'Preamble line.',

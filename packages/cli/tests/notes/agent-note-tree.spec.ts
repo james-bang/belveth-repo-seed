@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { walkAgentNoteTree } from './agent-note-tree.ts'
+import { walkAgentNoteTree } from '../../src/notes/agent-note-tree.ts'
 
 const roots: string[] = []
 

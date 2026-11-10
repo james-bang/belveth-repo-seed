@@ -42,7 +42,7 @@ On adoption, preserve the host’s existing archive and manifest bytes; a new pr
 
 ## Implementation and validation
 
-[agent-note-tree.ts](agent-note-tree.ts) owns the closed lifecycle and class sets. The classification and format entry points share it. [archived-agent-notes.ts](archived-agent-notes.ts) owns single-file, triplet and manifest validation; [verify-archived-agent-notes.ts](verify-archived-agent-notes.ts) reads files and the Git baseline. Tests reside beside their tools; shared Markdown and bilingual helpers remain in their existing modules.
+[agent-note-tree.ts](agent-note-tree.ts) owns the closed lifecycle and class sets. The classification and format entry points share it. [archived-agent-notes.ts](archived-agent-notes.ts) owns single-file, triplet and manifest validation; [verify-archived-agent-notes.ts](verify-archived-agent-notes.ts) reads files and the Git baseline. Pure tests live in the repository test tree; public Markdown and bilingual helpers stay in their existing modules.
 
 Package maintainers run `pnpm run test:acceptance:notes` in the source workspace. The isolated workflow installs the tarball, creates independent Git history, checks a fresh clone and exercises lifecycle changes and archive violations. It writes `.artifacts/notes-acceptance.json` under the CLI package; success removes the temporary fixture and failure retains it. Hosts run their selected Notes checks. Record semantic judgments separately and report untested remote or platform behavior.
 

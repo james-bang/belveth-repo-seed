@@ -89,7 +89,11 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 日常检查用 `bv lint`；采用翻译提示词的项目额外运行 `bv i18n check-prompt`。归档检查可用 `bv lint --base <commit>` 或兼容的 `DSH_ARCHIVE_BASE_REF`，命令行优先；CI 必须提供可信基线。依赖 Git 的操作要求 `--project` 指向工作树根。撤销检查仍需遵循 Notes/i18n 退出规则，不意味着可以删除历史。
 
+<a id="validation"></a>
+
 ## 结果与验证
+
+包内保留运行源码、CLI 资源和来源声明。仓库测试、其清理辅助脚本与预期快照归开发检出，不随包交付。[翻译提示词样例](src/i18n/fixtures/translation-prompt/)是安装后提示词检查的输入，继续随包保留。以下开发命令从源码工作区运行。
 
 退出 `0` 表示完成且无问题，`1` 表示文档问题，`2` 表示配置或执行失败；seed 不使用 `1`。lint 只读。`--json` 输出单个对象，包含状态、诊断、失败和实际执行范围；诊断行列从一开始。部分完成不能通过。
 

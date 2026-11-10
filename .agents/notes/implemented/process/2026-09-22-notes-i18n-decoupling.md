@@ -26,7 +26,7 @@ Archives accept an English file or a complete bilingual triplet, using the exist
 
 ## Verification
 
-The [core tests](../../../../packages/cli/src/notes/archived-agent-notes.spec.ts), [exit tests](../../../../packages/cli/tests/maintenance/capability-exit.spec.ts) and [independent host workflows](../../../../packages/cli/tests/adoption/acceptance.ts) cover English-only Notes, bilingual completeness, exit and readoption, mixed archives and trusted-baseline protection. The [implementation record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes-i18n-decoupling%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md") owns executed results and coverage limits; test source alone does not establish a passing run.
+The [core tests](../../../../packages/cli/tests/notes/archived-agent-notes.spec.ts), [exit tests](../../../../packages/cli/tests/maintenance/capability-exit.spec.ts) and [independent host workflows](../../../../packages/cli/tests/adoption/acceptance.ts) cover English-only Notes, bilingual completeness, exit and readoption, mixed archives and trusted-baseline protection. The [implementation record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes-i18n-decoupling%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md") owns executed results and coverage limits; test source alone does not establish a passing run.
 
 ## Consequences
 

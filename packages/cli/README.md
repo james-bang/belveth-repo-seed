@@ -89,7 +89,11 @@ Run `bv lint` and, when i18n is selected, `bv i18n check <pair>`. Review `bv see
 
 Use `bv lint` for daily checks; hosts adopting translation prompts additionally run `bv i18n check-prompt`. Archive checks accept `bv lint --base <commit>` or compatible `DSH_ARCHIVE_BASE_REF`, with the command line taking precedence; CI requires a trusted baseline. Git-dependent operations require `--project` to name the worktree root. Withdrawing checks still follows Notes/i18n exit rules and does not permit deleting history.
 
+<a id="validation"></a>
+
 ## Results and validation
+
+The package includes runtime source, CLI resources and source notices. Repository tests, their cleanup helper and golden snapshots stay in the development checkout and are excluded from the package. The [translation-prompt examples](src/i18n/fixtures/translation-prompt/) are inputs to the installed prompt checker and remain included. Run the development commands below from the source workspace.
 
 Exit `0` means completed without findings; `1` means document findings; `2` means configuration or execution failure. Seed does not use `1`. Lint is read-only. `--json` emits one object with status, findings, failures and actual execution coverage; diagnostic line/column numbers start at one. A partial run cannot pass.
 

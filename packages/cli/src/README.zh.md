@@ -25,7 +25,7 @@ description: "维护 CLI 及其领域检查。"
 
 ## 验证
 
-在仓库根运行 `pnpm run lint` 和 `pnpm run test:tools`。[安装验收](../tests/host-package-acceptance.ts)检查宿主边界，[接入验收](../tests/adoption/README.zh.md)覆盖业务任务和历史。仓库专用的[资源与退出检查](../../../scripts/maintenance/README.zh.md)不是宿主运行时 API。
+在仓库根运行 `pnpm run lint` 和 `pnpm run test:tools`。[包验证契约](../README.zh.md#validation)定义开发及安装包检查。纯测试及辅助脚本归仓库测试树，安装后检查继续保留必需运行样例。
 
 ## 开发备注
 

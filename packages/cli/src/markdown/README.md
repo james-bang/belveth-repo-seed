@@ -38,7 +38,7 @@ Only the exact specialist links listed in [conditional references](conditional-l
 
 [verify-md-links.ts](verify-md-links.ts) resolves parsed destinations and anchors; [verify-md-wrap.ts](verify-md-wrap.ts) locates multiline prose; [verify-doc-budgets.ts](verify-doc-budgets.ts) counts whitespace-delimited words. Link and paragraph checks use the [Markdown parser](markdown.ts) and [repository file discovery](../repository/repo-files.ts). The parser supplies GFM parsing, traversal, link destinations and headings to Markdown checks and i18n tools; importing these internal modules does not run public checks. Inspect both consumer groups before changing parsing behavior because link checks and bilingual structural comparisons can both be affected.
 
-[Link tests](verify-md-links.spec.ts) exercise target and anchor semantics; [scope tests](markdown-scope.spec.ts) cover host paths, invalid configuration, and inbound links to ignored history. Run the host-defined tool tests and documentation aggregate after changing these tools. Follow [the documentation standard](../../assets/docs/AGENTS.md) when changing formatting rules or budgets.
+[Development validation](../../README.md#validation) covers target and anchor semantics, host paths, invalid configuration and inbound links to ignored history. Run the host-defined tool tests and documentation aggregate after changing these tools. Follow [the documentation standard](../../assets/docs/AGENTS.md) when changing formatting rules or budgets.
 
 <a id="dev-note"></a>
 

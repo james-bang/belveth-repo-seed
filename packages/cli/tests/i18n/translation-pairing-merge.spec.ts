@@ -15,20 +15,20 @@ import { tmpdir } from 'node:os'
 import { delimiter, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { gitBlobHash, storeGitBlob } from './translation-pairing-git.ts'
+import { gitBlobHash, storeGitBlob } from '../../src/i18n/translation-pairing-git.ts'
 import {
   mergeTranslationPairingRecords as mergeTranslationPairingRecordsWithScope,
   repositoryTranslationPairSource,
   resolveTranslationPairingConflicts as resolveTranslationPairingConflictsWithScope,
-} from './translation-pairing-merge.ts'
+} from '../../src/i18n/translation-pairing-merge.ts'
 import {
   renderTranslationPairingRecord,
   translationPairPaths,
-} from './translation-pairing-record.ts'
+} from '../../src/i18n/translation-pairing-record.ts'
 import { removeFixtureSafely } from './test-fixture-cleanup.ts'
 
 const driver = fileURLToPath(new URL('../../dist/cli.js', import.meta.url))
-const driverLauncher = fileURLToPath(new URL('./merge-translation-pairing-driver.sh', import.meta.url))
+const driverLauncher = fileURLToPath(new URL('../../src/i18n/merge-translation-pairing-driver.sh', import.meta.url))
 const workspaceRoot = fileURLToPath(new URL('../../', import.meta.url))
 const tsxLoader = import.meta.resolve('tsx/esm')
 const fixtures: string[] = []

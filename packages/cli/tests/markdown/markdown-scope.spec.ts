@@ -3,8 +3,8 @@ import { cpSync, mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } fr
 import { tmpdir } from 'node:os'
 import { dirname, join, relative } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { markdownFiles } from './markdown-scope.ts'
-import { anchorCache, findViolations } from './verify-md-links.ts'
+import { markdownFiles } from '../../src/markdown/markdown-scope.ts'
+import { anchorCache, findViolations } from '../../src/markdown/verify-md-links.ts'
 
 const roots: string[] = []
 afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true }) })

@@ -50,9 +50,7 @@ The pairing manifest may set terminology to a project-relative file for briefs; 
 
 ## Validation
 
-The colocated [pairing](translation-pairing.spec.ts), [brief](translation-brief.spec.ts), and [link](translation-links.spec.ts) tests run through the package’s development test command. They cover pairing and scope, committed and uncommitted recovery, one-sided drift, missing objects, and mechanical updates. Run the host documentation aggregate as well; its configured corpus must include every document that the host promises to maintain bilingually.
-
-[Fixture cleanup](test-fixture-cleanup.ts) serves this directory’s tests. It removes symlinks or Windows junctions before deleting temporary directories so cleanup does not delete linked external contents. This helper has no standalone command.
+[Development validation](../../README.md#validation) covers pairing and scope, committed and uncommitted recovery, one-sided drift, missing objects and mechanical updates. Run the host documentation aggregate as well; its configured corpus must include every document that the host promises to maintain bilingually.
 
 <a id="dev-note"></a>
 

@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   bv i18n confirm docs/records/test-source-layout/acceptance.md
+acceptance.md: 9e680c6be63dd4bdc63a3cb06cd42dd02e5f8233
+acceptance.zh.md: 214666bb8eccf4f46c8a845feac7de1c1f4d7e75

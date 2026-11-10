@@ -1,0 +1,318 @@
+{
+  "baseline": "9ac8b7a81b7e00d550e9c5eaa5209e2a0211f08f",
+  "testedSourceCheckpoint": "3ec52b428ae8714107f88b42c33d7ebc913404c0",
+  "testedSourceFiles": {
+    "packages/cli/tests/host-package-acceptance.ts": "5d2f73dd7db56022e6f0a45e7f6e197ea11c9d531ecd0b54fc171410c9ef0327",
+    "packages/cli/tests/workspace-acceptance.ts": "1688343596a6b25535324538c485add7f43e02aaf516a25b1af6c9f0c80c61be",
+    "packages/cli/vitest.config.ts": "b096a56b02756188ec370ca501bba3b06f92db8d72d44607a7c00145b9546067",
+    "packages/cli/package.json": "e7f0c6dd53b2b16129819b2bfabd13f6ed0e90c664d2cd64f7292d7d2989949a"
+  },
+  "scopePaths": 73,
+  "environment": {
+    "platform": "Linux",
+    "node": "v24.15.0",
+    "pnpm": "11.7.0"
+  },
+  "moves": {
+    "movedFiles": 14,
+    "specsWithOnlyResolvedImportLauncherAndGoldenPathChanges": 12,
+    "helperAndGoldenByteIdentical": 2,
+    "unchangedProductionTypeScriptAndShellFiles": 54,
+    "protectedFilesUnchanged": 132,
+    "runtimePromptExamples": 8,
+    "totalMovedBytes": 166790,
+    "moves": {
+      "packages/cli/src/i18n/snapshots/translation-prompt-v4/request-response.expected.json": {
+        "target": "packages/cli/tests/i18n/snapshots/translation-prompt-v4/request-response.expected.json",
+        "sha256": "be0e1bbf3a20f59d43436976ea362dc8043acc47e71b47ca8af664c3de0e99ea",
+        "bytes": 35633
+      },
+      "packages/cli/src/i18n/test-fixture-cleanup.ts": {
+        "target": "packages/cli/tests/i18n/test-fixture-cleanup.ts",
+        "sha256": "5cb65324e3a5bb33dfced34f1c29b6336dd3bd206511b01f14f83483ab263e6e",
+        "bytes": 1977
+      },
+      "packages/cli/src/i18n/translation-brief.spec.ts": {
+        "target": "packages/cli/tests/i18n/translation-brief.spec.ts",
+        "sha256": "5d013dacaf8a656458010d0c525163bde25a6429d334f8e84c01dbbeffbcd10a",
+        "bytes": 11193
+      },
+      "packages/cli/src/i18n/translation-links.spec.ts": {
+        "target": "packages/cli/tests/i18n/translation-links.spec.ts",
+        "sha256": "42f8978ba0e9f987258bbdd67a56601d890ebe8f6ec6fe369dbf98c82760c4ae",
+        "bytes": 8823
+      },
+      "packages/cli/src/i18n/translation-pairing-merge.spec.ts": {
+        "target": "packages/cli/tests/i18n/translation-pairing-merge.spec.ts",
+        "sha256": "9f4963c521a053a6e614c46c61a83e7d84676666e9a7eeb136ee3bc1e6dbc8f1",
+        "bytes": 28971
+      },
+      "packages/cli/src/i18n/translation-pairing.spec.ts": {
+        "target": "packages/cli/tests/i18n/translation-pairing.spec.ts",
+        "sha256": "956183b54e687d4fcc241e2c991fdf51c9875eb8d80caff946823d40b8a8717a",
+        "bytes": 33644
+      },
+      "packages/cli/src/i18n/translation-prompt.expected.spec.ts": {
+        "target": "packages/cli/tests/i18n/translation-prompt.expected.spec.ts",
+        "sha256": "4aedc2497ffb02a4e1b30c1adaad1c77ab7f75098f6ba382691082a3dd2b14dc",
+        "bytes": 1343
+      },
+      "packages/cli/src/i18n/translation-prompt.spec.ts": {
+        "target": "packages/cli/tests/i18n/translation-prompt.spec.ts",
+        "sha256": "f431bebaa7a61effbaaf42a73dbb1921f8d4936ff39166ca6235faa622072789",
+        "bytes": 11780
+      },
+      "packages/cli/src/markdown/markdown-scope.spec.ts": {
+        "target": "packages/cli/tests/markdown/markdown-scope.spec.ts",
+        "sha256": "7d7d9c607c7d12f5496b250042796ec6a9453dd6a230946df0e23e665c9ab4d8",
+        "bytes": 3776
+      },
+      "packages/cli/src/markdown/verify-md-links.spec.ts": {
+        "target": "packages/cli/tests/markdown/verify-md-links.spec.ts",
+        "sha256": "779d9466be8bc1fd1a9f152d172250497b19434ff010cee5703a8ce13246960c",
+        "bytes": 5578
+      },
+      "packages/cli/src/notes/agent-note-tree.spec.ts": {
+        "target": "packages/cli/tests/notes/agent-note-tree.spec.ts",
+        "sha256": "2fd966c0314262ac70ccd793d1dce7162915682aa5cb8f2a41dc5fb71f733196",
+        "bytes": 3763
+      },
+      "packages/cli/src/notes/archived-agent-notes.spec.ts": {
+        "target": "packages/cli/tests/notes/archived-agent-notes.spec.ts",
+        "sha256": "35ada650ada8cc067a134819fefd4eb825cea44c3b4b423ab5c8f8e8865c2091",
+        "bytes": 9319
+      },
+      "packages/cli/src/repository/repo-files.spec.ts": {
+        "target": "packages/cli/tests/repository/repo-files.spec.ts",
+        "sha256": "e7be0f12489a812fc5fe7ac0f257e11c81f5ce03835b3bf05ce68e283464a2d2",
+        "bytes": 8976
+      },
+      "packages/cli/src/skills/verify-skill-invocation-metadata.spec.ts": {
+        "target": "packages/cli/tests/skills/verify-skill-invocation-metadata.spec.ts",
+        "sha256": "82271fd2ab7fa3281879b4cb3a21574901b5ca18ae32bae481f7dfdc53ebf779",
+        "bytes": 2014
+      }
+    }
+  },
+  "delivery": {
+    "baselineFileCount": 225,
+    "finalFileCount": 211,
+    "removedPureTestFiles": [
+      "src/i18n/snapshots/translation-prompt-v4/request-response.expected.json",
+      "src/i18n/test-fixture-cleanup.ts",
+      "src/i18n/translation-brief.spec.ts",
+      "src/i18n/translation-links.spec.ts",
+      "src/i18n/translation-pairing-merge.spec.ts",
+      "src/i18n/translation-pairing.spec.ts",
+      "src/i18n/translation-prompt.expected.spec.ts",
+      "src/i18n/translation-prompt.spec.ts",
+      "src/markdown/markdown-scope.spec.ts",
+      "src/markdown/verify-md-links.spec.ts",
+      "src/notes/agent-note-tree.spec.ts",
+      "src/notes/archived-agent-notes.spec.ts",
+      "src/repository/repo-files.spec.ts",
+      "src/skills/verify-skill-invocation-metadata.spec.ts"
+    ],
+    "removedPureTestBytes": 166790,
+    "addedFiles": [],
+    "baselineUnpackedBytes": 1198585,
+    "finalUnpackedBytes": 1031667,
+    "runtimeBundleByteIdentical": true,
+    "runtimeBundleSha256": "3f59b54997a754175a7b05368fdfa673c6e6765c11c49683c1c79e6ca99966a6",
+    "assetsByteIdentical": 116,
+    "runtimeExamplesByteIdentical": 8,
+    "packageManifestUnchanged": true,
+    "tarballSha256": "b36b3ac0093c5bc0822a527d017391fe4afe6273452682a31e645e3ef97df169",
+    "changedFiles": [
+      "AGENTS.md",
+      "README.i18n.yaml",
+      "README.md",
+      "README.zh.md",
+      "src/README.i18n.yaml",
+      "src/README.md",
+      "src/README.zh.md",
+      "src/i18n/README.i18n.yaml",
+      "src/i18n/README.md",
+      "src/i18n/README.zh.md",
+      "src/markdown/README.i18n.yaml",
+      "src/markdown/README.md",
+      "src/markdown/README.zh.md",
+      "src/notes/README.i18n.yaml",
+      "src/notes/README.md",
+      "src/notes/README.zh.md",
+      "src/skills/README.i18n.yaml",
+      "src/skills/README.md",
+      "src/skills/README.zh.md"
+    ],
+    "extractedPackage": "/tmp/repo-seed-run-8b1e1a1c5c/extracted-package/package"
+  },
+  "shippedDocumentation": {
+    "changedShippedMarkdownFiles": 13,
+    "relativeLinksAndAnchors": 152,
+    "allTargetsInsideInstalledPackage": true
+  },
+  "preservation": {
+    "originalTrackedPatchAppliesUnchanged": true,
+    "originalWorkFiles": 10,
+    "byteIdenticalOriginalFiles": [
+      "README.md",
+      "README.zh.md",
+      "packages/cli/src/wiki/lint.ts",
+      "packages/cli/tests/cli.test.ts",
+      "packages/cli/tests/integration.test.ts",
+      "packages/cli/tests/wiki-package-acceptance.mjs",
+      "packages/cli/tests/diagnostics.test.ts"
+    ],
+    "overlappingFiles": [
+      "packages/cli/README.md",
+      "packages/cli/README.zh.md",
+      "packages/cli/tests/host-package-acceptance.ts"
+    ],
+    "protectedFilesUnchanged": 132,
+    "scopePaths": 73
+  },
+  "checks": {
+    "install": 0,
+    "build": 0,
+    "docs": {
+      "exit": 0,
+      "pairs": 67,
+      "reportedFilesChecked": 262
+    },
+    "runs": [
+      {
+        "name": "lint",
+        "command": "pnpm run lint",
+        "exit": 0,
+        "elapsedSeconds": 2.84,
+        "log": "lint.log"
+      },
+      {
+        "name": "tools",
+        "command": "pnpm run test:tools",
+        "exit": 0,
+        "elapsedSeconds": 35.33,
+        "log": "tools.log"
+      },
+      {
+        "name": "host",
+        "command": "pnpm run test:acceptance:host-package",
+        "exit": 0,
+        "elapsedSeconds": 8.58,
+        "log": "host.log"
+      },
+      {
+        "name": "wiki",
+        "command": "pnpm run test:acceptance:wiki-package",
+        "exit": 0,
+        "elapsedSeconds": 7.73,
+        "log": "wiki.log"
+      },
+      {
+        "name": "workspace",
+        "command": "pnpm run test:acceptance:workspace",
+        "exit": 0,
+        "elapsedSeconds": 89.08,
+        "log": "workspace.log"
+      },
+      {
+        "name": "notes",
+        "command": "pnpm run test:acceptance:notes",
+        "exit": 0,
+        "elapsedSeconds": 53.35,
+        "log": "notes.log"
+      }
+    ],
+    "tools": {
+      "nodePassed": 118,
+      "vitestPassed": 270,
+      "vitestFiles": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host": {
+      "complete": true,
+      "commands": 38,
+      "installedPromptSnapshotMatchesGolden": true
+    },
+    "wiki": {
+      "status": "passed",
+      "checks": 10
+    },
+    "workspace": {
+      "complete": true,
+      "commands": 116,
+      "allExpectedExitsMatched": true
+    },
+    "notes": {
+      "bilingualComplete": true,
+      "bilingualCommands": 91,
+      "englishComplete": true,
+      "englishCommands": 75,
+      "allExpectedExitsMatched": true
+    }
+  },
+  "negativeControl": {
+    "exit": 1,
+    "diagnostic": "package source contains test-only files",
+    "complete": false,
+    "installedCommands": 2
+  },
+  "mixedWorkspace": [
+    {
+      "name": "mixed-build",
+      "command": "pnpm run build:cli",
+      "exit": 0,
+      "elapsedSeconds": 1.94,
+      "log": "mixed-build.log"
+    },
+    {
+      "name": "mixed-lint",
+      "command": "pnpm run lint",
+      "exit": 0,
+      "elapsedSeconds": 10.94,
+      "log": "mixed-lint.log"
+    },
+    {
+      "name": "mixed-docs",
+      "command": "pnpm run test:docs",
+      "exit": 1,
+      "elapsedSeconds": 6.72,
+      "log": "mixed-docs.log"
+    }
+  ],
+  "mixedWorkspaceLimit": "Only the existing root/CLI README pairs remain unconfirmed; no unrelated functional prose is confirmed or committed.",
+  "notesLifecycle": {
+    "partiallySuperseded": [
+      "2026-11-09-test-and-maintenance-layout",
+      "2026-09-22-script-responsibility-layout"
+    ],
+    "archived": 0,
+    "deleted": 0,
+    "reason": "Both retain independent command naming, installation acceptance, direct-import, host-protection and history-preservation rationale."
+  },
+  "freshReview": {
+    "status": "passed; no remaining blockers",
+    "implementationScopeVerified": true
+  },
+  "unrun": [
+    "full test:all",
+    "full adoption matrix",
+    "remote CI",
+    "other operating systems",
+    "real Agent/model translation quality"
+  ],
+  "rawEvidence": {
+    "path": "checks.log.gz",
+    "bytes": 153349,
+    "sha256": "16b5ca1dd2e58ab7e58815c3b40289c0b5cb5c968cf72989fb157f4fdf4f3646"
+  },
+  "finalDocumentationCheck": {
+    "command": "pnpm run test:docs",
+    "exit": 0,
+    "pairs": 67,
+    "reportedFilesChecked": 262,
+    "log": "docs-after-review.log",
+    "afterFreshReview": true
+  }
+}

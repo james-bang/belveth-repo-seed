@@ -5,18 +5,18 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symli
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { parseMarkdown } from '../markdown/markdown.ts'
+import { parseMarkdown } from '../../src/markdown/markdown.ts'
 import {
   gitBlobHash,
   gitIndexPaths,
   readGitIndexBlob,
   storeGitBlob,
-} from './translation-pairing-git.ts'
+} from '../../src/i18n/translation-pairing-git.ts'
 import {
   parseTranslationPairingRecord,
   renderTranslationPairingRecord,
   translationPairPaths,
-} from './translation-pairing-record.ts'
+} from '../../src/i18n/translation-pairing-record.ts'
 import {
   isTranslationPairingManifestExcluded,
   isTranslationScopeFile,
@@ -29,7 +29,7 @@ import {
   translationScopeFiles,
   translationStructureDiff,
   translationStructureSignature,
-} from './translation-pairing.ts'
+} from '../../src/i18n/translation-pairing.ts'
 
 const fixturePairSource = (): boolean => true
 const scopeFixture = parseTranslationPairingManifest(JSON.stringify({

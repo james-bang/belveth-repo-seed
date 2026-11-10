@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { repoPathMatches } from '../repository/repo-files.ts'
+import { repoPathMatches } from '../../src/repository/repo-files.ts'
 import {
   extendArchiveManifest,
   gitBlobHash,
@@ -8,7 +8,7 @@ import {
   validateArchiveArtifacts,
   validateArchiveManifestExtension,
   type ArchiveManifest,
-} from './archived-agent-notes.ts'
+} from '../../src/notes/archived-agent-notes.ts'
 
 function fixture(): Map<string, Buffer> {
   const base = '2026-07-26-example'
