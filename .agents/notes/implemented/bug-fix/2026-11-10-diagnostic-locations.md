@@ -1,0 +1,29 @@
+# Agent Note: Actionable diagnostic file and line locations
+
+Status: implemented
+
+English | [中文](2026-11-10-diagnostic-locations.zh.md)
+
+## Problem
+
+Wiki findings report content-relative filenames while public Markdown findings use project-relative paths. A combined result can name one document in two ways, and a filename such as page.md does not locate a document under a nested knowledge root.
+
+## Decision
+
+Public Wiki Diagnostic.file values are relative to the selected project root for project rules, YAML syntax, Frontmatter, body rules and Markdownlint. Internal rule selection and Schema matching retain content-relative names. Failure.path and Failure.base preserve their separate execution-failure contract. Text and JSON consume the same diagnostics.
+
+The [Wiki contract](../../../../packages/cli/src/wiki/README.md) owns current behavior. The Wiki-runtime ownership and unified-CLI records retain their structural, host-selection and failure-preservation rationale; no record is fully superseded, archived or deleted.
+
+## Alternatives considered
+
+**Keep mixed path bases:** makes findings ambiguous when checks are combined or the content root is nested.
+
+**Change every internal rule to project-relative names:** changes matching semantics that already use the content root. Convert public locations at the diagnostic boundary.
+
+## Consequences
+
+Consumers can open reported files relative to the selected host. Existing clients expecting content-relative Wiki diagnostic names must use the documented project-relative contract. Schema patterns, checked-file scope, partial-failure behavior and host content remain unchanged.
+
+## Verification
+
+CLI and aggregate tests compare paths for default and nested content roots, YAML, Schema, Markdownlint and project rules. Real installed-host and Wiki-package acceptance verify the shipped executable. These checks do not establish content quality or behavior on untested systems.

@@ -23,7 +23,7 @@ The Wiki domain runs when checks includes wiki. Content lives below the configur
 
 Project rules examine the selected file set. Each Markdown document receives frontmatter syntax checks, [OKF rules](../../assets/common/SCHEMA.md) and applicable project schemas, followed by Markdownlint. Syntax findings prevent dependent metadata checks for that document; Markdownlint remains an independent check. The nearest native Markdownlint configuration governs through [markdown-config.ts](markdown-config.ts), with project-bounded inheritance and rejection of executable configuration.
 
-[lint.ts](lint.ts) returns findings, execution failures and actual coverage through the shared [result contract](../result.ts). CLI exits distinguish clean completion, findings and failed execution as 0, 1 and 2. Public diagnostics use one-based positions. Checks leave host content unchanged.
+[lint.ts](lint.ts) returns findings, execution failures and actual coverage through the shared [result contract](../result.ts). CLI exits distinguish clean completion, findings and failed execution as 0, 1 and 2. Public diagnostics use project-relative file paths and one-based positions. Rule matching still uses content-relative names; execution failures retain their declared path base. Checks leave host content unchanged.
 
 <a id="internals"></a>
 

@@ -192,7 +192,7 @@ try {
   report.checks.push('repeat seed and dry-run preserve edited knowledge, contracts, entrance snippet, workflows, templates, old Skills and root AGENTS; --skills-dir is rejected');
   const bad = run(host, 'lint'); assert.equal(bad.code, 1);
   assert.equal(bad.result.fileCount, 2);
-  assert.ok(bad.result.diagnostics.some(d => d.code === 'frontmatter-required' && d.file === 'OVERVIEW.md'));
+  assert.ok(bad.result.diagnostics.some(d => d.code === 'frontmatter-required' && d.file === 'wiki/OVERVIEW.md'));
   writeFileSync(join(host, '.agents/config/config.yml'), 'content: [\n');
   const failed = run(host, 'lint'); assert.equal(failed.code, 2); assert.equal(failed.result.status, 'failed'); assert.ok(failed.result.failures.length);
   report.checks.push('lint positive, negative and configuration failure exit 0/1/2');

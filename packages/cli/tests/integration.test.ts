@@ -75,6 +75,23 @@ test('public document checking needs no Wiki or Git and reports unique actual fi
   assert.ok(partial.result.diagnostics.some((item: {message: string}) => item.message.includes('missing.md')));
 });
 
+test('public and Wiki diagnostics use the same project-relative paths', t => {
+  for (const content of ['wiki', 'docs/knowledge']) {
+    const { write, run } = host(t);
+    const file = `${content}/page.md`;
+    write('.agents/config/config.yml', `checks: [docs, wiki]\ncontent:\n  dir: ${content}\npack: codebase-wiki\n`);
+    write('.agents/config/docs/markdown-scope.manifest.json', JSON.stringify({ include: [`${content}/**/*.md`], ignore: [] }));
+    write('.agents/config/docs/doc-budgets.manifest.json', '{}');
+    write(file, '# Page\n\n[Broken](missing.md)\n');
+    const checked = run('lint');
+    assert.equal(checked.code, 1);
+    assert.deepEqual(checked.result.files, [file]);
+    assert.ok(checked.result.diagnostics.some((item: {source: string}) => item.source === 'md-links'));
+    assert.ok(checked.result.diagnostics.some((item: {code: string}) => item.code === 'frontmatter-required'));
+    assert.ok(checked.result.diagnostics.every((item: {file: string}) => item.file === file), JSON.stringify(checked.result.diagnostics));
+  }
+});
+
 test('local pair lint expands counterpart and sidecar without scanning unrelated pairs or writing', t => {
   const { root, write, run } = host(t);
   write('.agents/config/config.yml', 'checks: [i18n]\n');

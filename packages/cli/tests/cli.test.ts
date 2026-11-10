@@ -81,7 +81,7 @@ test('malformed, duplicate, non-map and unclosed YAML yield document findings', 
   const root = host(); config(root);
   for (const front of ['---\ntype: [\n---\n', '---\ntype: A\ntype: B\n---\n', '---\n- list\n---\n', '---\ntype: A\n']) {
     put(root, 'wiki/bad.md', front + '\n# Bad\n'); const out = run(root, 'lint');
-    assert.equal(out.code, 1); assert(out.result.diagnostics.some((d: any) => d.code === 'yaml-syntax'));
+    assert.equal(out.code, 1); assert(out.result.diagnostics.some((d: any) => d.code === 'yaml-syntax' && d.file === 'wiki/bad.md'));
   }
 });
 test('project Schema matches extensionless paths, combines constraints and fails for missing or invalid resources', () => {
@@ -104,7 +104,7 @@ test('ignore rules apply equally to explicit targets, resources are excluded, MD
   put(root, '.gitignore', 'wiki/skip.md\n'); put(root, 'wiki/.belveth/templates/bad.md', '# Template\n');
   assert.equal(run(root, 'lint').code, 0); assert.equal(run(root, 'lint', 'wiki/skip.md').code, 2);
   put(root, 'wiki/page.mdx', '# MDX\n'); const out = run(root, 'lint'); assert.equal(out.code, 1);
-  assert(out.result.diagnostics.some((d: any) => d.code === 'project-no-mdx')); assert.equal(out.result.fileCount, 1);
+  assert(out.result.diagnostics.some((d: any) => d.code === 'project-no-mdx' && d.file === 'wiki/page.mdx')); assert.equal(out.result.fileCount, 1);
   assert.equal(run(root, 'lint', 'wiki/page.mdx').code, 1);
   put(root, '.belvethignore', 'wiki/page.mdx\n'); assert.equal(run(root, 'lint').code, 0);
 });
@@ -219,7 +219,7 @@ test('text and JSON agree on pass, findings, configuration failure and exact pos
     for (const f of json.result.failures) assert.ok(text.stdout.includes(`error: ${f.message}`));
     if (state === 'findings') {
       const d = json.result.diagnostics.find((d: any) => d.code === 'no-wiki-links');
-      assert.deepEqual([d.file, d.line, d.column], ['a.md', 9, 5]);
+      assert.deepEqual([d.file, d.line, d.column], ['wiki/a.md', 9, 5]);
     }
     if (state === 'failed') { assert.equal(json.result.fileCount, 0); assert.deepEqual(json.result.ran, []); }
   }
@@ -247,7 +247,7 @@ test('read failure retains prior diagnostics and counts only completed documents
     assert.equal(out.result.fileCount, 1); assert.deepEqual(out.result.ran, ['okf-project', 'frontmatter-syntax', 'okf', 'markdownlint']);
     assert.equal(out.result.failures[0].path, 'b.md'); assert.equal(out.result.failures[0].base, 'content');
     assert.match(out.result.failures[0].message, /EACCES/);
-    assert.ok(out.result.diagnostics.some((d: any) => d.file === 'a.md' && d.code === 'no-wiki-links'));
+    assert.ok(out.result.diagnostics.some((d: any) => d.file === 'wiki/a.md' && d.code === 'no-wiki-links'));
   } finally { chmodSync(join(root, 'wiki/b.md'), 0o644); }
 });
 
@@ -270,7 +270,7 @@ test('a throwing rule reaches CLI exit 2 with partial results and never becomes 
       const r = JSON.parse(out.stdout); assert.equal(r.status, 'failed'); assert.equal(r.fileCount, 1);
       assert.deepEqual(r.ran, ['okf-project', 'frontmatter-syntax', 'okf', 'markdownlint']);
       assert.deepEqual(r.failures, [{ message: 'OKF rule no-wiki-links failed: injected rule failure', path: 'b.md', base: 'content' }]);
-      assert.ok(r.diagnostics.some((d: any) => d.file === 'a.md' && d.code === 'no-wiki-links'));
+      assert.ok(r.diagnostics.some((d: any) => d.file === 'wiki/a.md' && d.code === 'no-wiki-links'));
       assert.ok(r.diagnostics.every((d: any) => !d.message.includes('injected')));
     } else { assert.match(out.stdout, /error: OKF rule no-wiki-links failed/); assert.match(out.stdout, /failed: 1 files checked/); }
   }
@@ -327,7 +327,7 @@ test('all schema dialects and negated mappings reach CLI diagnostics with one-ba
     assert.ok(out.result.ran.includes('frontmatter-schema'));
     const found = out.result.diagnostics.filter((d: any) => d.source === 'frontmatter');
     assert.deepEqual(found.map((d: any) => d.code).sort(), ['enum', 'required']);
-    assert.ok(found.every((d: any) => d.file === 'docs/guide.md'));
+    assert.ok(found.every((d: any) => d.file === 'wiki/docs/guide.md'));
     const enumeration = found.find((d: any) => d.code === 'enum'); assert.deepEqual([enumeration.line, enumeration.column], [3, 1]);
   }
 });
@@ -338,8 +338,8 @@ test('hidden explicit files remain excluded and Markdownlint cascade reaches the
   assert.equal(run(root, 'lint', 'wiki/.hidden/a.md').code, 2);
   put(root, '.markdownlint.json', '{"MD047":false}'); put(root, 'wiki/sub/.markdownlint.json', '{"MD010":false,"MD047":false}');
   const out = run(root, 'lint'); assert.equal(out.result.fileCount, 2);
-  assert.ok(out.result.diagnostics.some((d: any) => d.file === 'a.md' && d.code === 'MD010'));
-  assert.ok(out.result.diagnostics.every((d: any) => d.file !== 'sub/b.md'));
+  assert.ok(out.result.diagnostics.some((d: any) => d.file === 'wiki/a.md' && d.code === 'MD010'));
+  assert.ok(out.result.diagnostics.every((d: any) => d.file !== 'wiki/sub/b.md'));
 });
 
 test('seed plans independent public and Pack resources, preserves config and restores a missing contract', () => {

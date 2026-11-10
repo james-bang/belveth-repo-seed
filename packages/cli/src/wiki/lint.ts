@@ -94,30 +94,31 @@ export function lintWiki(root: string, requested?: string): Result {
     }));
     ran.add('okf-project');
     for (const finding of runOkfProjectRules(files.map(file => relative(content, file)), undefined)) {
-      result.diagnostics!.push({ file: finding.file, line: 1, column: 1, source: 'okf', code: finding.code, severity: 'warning', message: finding.message });
+      result.diagnostics!.push({ file: relative(root, join(content, finding.file)), line: 1, column: 1, source: 'okf', code: finding.code, severity: 'warning', message: finding.message });
     }
     for (const file of files) {
       if (!/\.md$/i.test(file)) continue;
       const name = relative(content, file);
+      const projectFile = relative(root, file);
       active = name;
       const text = readFileSync(file, 'utf8');
       ran.add('frontmatter-syntax');
-      const syntax = yamlFindings(text, name);
+      const syntax = yamlFindings(text, projectFile);
       result.diagnostics!.push(...syntax);
       if (!syntax.length) {
         ran.add('okf');
-        result.diagnostics!.push(...runOkfFrontmatterRules(text, undefined, name).map(item => diagnostic(name, item)));
-        result.diagnostics!.push(...runOkfRules(text, selectEnabledOkfRules(undefined), active).map(item => diagnostic(name, item)));
+        result.diagnostics!.push(...runOkfFrontmatterRules(text, undefined, name).map(item => diagnostic(projectFile, item)));
+        result.diagnostics!.push(...runOkfRules(text, selectEnabledOkfRules(undefined), active).map(item => diagnostic(projectFile, item)));
         const selected = mappings.filter(mapping => mapping.scope.matches(name));
         if (selected.length) {
           ran.add('frontmatter-schema');
-          result.diagnostics!.push(...validateFrontmatterSource(text, selected).map(item => diagnostic(name, item)));
+          result.diagnostics!.push(...validateFrontmatterSource(text, selected).map(item => diagnostic(projectFile, item)));
         }
       }
       ran.add('markdownlint');
-      result.diagnostics!.push(...runMarkdownlint(text, configs.get(file)!).map(item => diagnostic(name, item)));
+      result.diagnostics!.push(...runMarkdownlint(text, configs.get(file)!).map(item => diagnostic(projectFile, item)));
       result.fileCount!++;
-      (result.files ??= []).push(relative(root, file));
+      (result.files ??= []).push(projectFile);
     }
     if (result.diagnostics!.length) result.status = 'findings';
   } catch (error) {
