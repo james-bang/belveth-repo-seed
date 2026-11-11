@@ -52,7 +52,7 @@ test('pairing diagnostics identify the source and malformed record without parsi
   ]);
   pair('docs/guide', english, chinese);
   write('docs/guide.i18n.yaml', 'malformed\n');
-  const malformed = checkPairing(root, ['docs/guide.md']);
+  const malformed = checkPairing(root, {"input": "worktree", "mode": "check", "scope": "pairs", "anchors": ["docs/guide.md"]});
   assert.equal(malformed.status, 'findings');
   assert.deepEqual(malformed.diagnostics!.map(({ file, line, code }) => ({ file, line, code })), [
     { file: 'docs/guide.i18n.yaml', line: 1, code: 'invalid-record' },
@@ -64,7 +64,7 @@ test('pairing locale diagnostics retain the offending language file and link lin
   pair('docs/guide', english + '\n[Peer](peer.md)\n', chinese + '\n[同级](peer.md)\n');
   write('docs/peer.md', '# Peer\n');
   write('docs/peer.zh.md', '# 同级\n');
-  const checked = checkPairing(root, ['docs/guide.md']);
+  const checked = checkPairing(root, {"input": "worktree", "mode": "check", "scope": "pairs", "anchors": ["docs/guide.md"]});
   assert.equal(checked.status, 'findings');
   const wrongLocale = checked.diagnostics!.find(item => item.message.includes('uses the wrong locale'));
   assert.ok(wrongLocale);
@@ -79,18 +79,18 @@ test('pairing drift diagnostics retain read-only list and staged-input semantics
   const before = readFileSync(join(root, 'docs/guide.i18n.yaml'));
   const index = readFileSync(join(root, '.git/index'));
   write('docs/guide.zh.md', chinese + '\n更新。\n');
-  const drift = checkPairing(root, ['docs/guide.zh.md']);
+  const drift = checkPairing(root, {"input": "worktree", "mode": "check", "scope": "pairs", "anchors": ["docs/guide.md"]});
   assert.equal(drift.status, 'findings');
   assert.deepEqual(drift.diagnostics!.map(({ file, line, code }) => ({ file, line, code })), [
     { file: 'docs/guide.zh.md', line: 1, code: 'out-of-sync' },
   ]);
   assert.match(drift.diagnostics![0]!.message, /repo-seed i18n confirm docs\/guide\.md/);
   assert.ok(!drift.diagnostics![0]!.message.includes('--write'));
-  const listed = checkPairing(root, ['--list']);
+  const listed = checkPairing(root, {"input": "worktree", "mode": "list", "scope": "corpus", "anchors": []});
   assert.equal(listed.status, 'passed');
   assert.deepEqual(listed.diagnostics, []);
   assert.ok(listed.output!.some(line => line.startsWith('out-of-sync')));
-  const staged = checkPairing(root, ['--cached', 'docs/guide.md']);
+  const staged = checkPairing(root, {"input": "index", "mode": "check", "scope": "pairs", "anchors": ["docs/guide.md"]});
   assert.equal(staged.status, 'passed');
   assert.deepEqual(staged.diagnostics, []);
   assert.deepEqual(readFileSync(join(root, 'docs/guide.i18n.yaml')), before);
@@ -118,4 +118,37 @@ test('aggregate and direct CLI pairing checks preserve locations in JSON and tex
   assert.equal(text.status, 1);
   assert.match(text.stderr, /docs\/guide\.zh\.md:1:1 translation-pairing\/out-of-sync:/);
   assert.deepEqual(readFileSync(join(root, 'docs/guide.i18n.yaml')), record);
+});
+
+test('literal CLI pair arguments cannot turn read-only operations into writes', t => {
+  const { root, write, pair } = host(t);
+  const code = '\n```ts\nconst value = 1;\n```\n';
+  pair('docs/guide', english + code, chinese + code);
+  write('docs/i18n/terminology.md', '# Terminology\n');
+  execFileSync('git', ['init', '--quiet', root]);
+  const cli = resolve(import.meta.dirname, '../../dist/cli.js');
+  const invoke = (...args: string[]) => spawnSync(process.execPath, [cli, '--project', root, '--json', 'i18n', ...args], { encoding: 'utf8' });
+  const confirmed = invoke('confirm', 'docs/guide.md');
+  assert.equal(confirmed.status, 0, confirmed.stdout + confirmed.stderr);
+  execFileSync('git', ['-C', root, 'add', '.']);
+  write('docs/guide.zh.md', chinese.replace('正文。', '修改后的正文。') + code);
+  const record = readFileSync(join(root, 'docs/guide.i18n.yaml'));
+  const index = readFileSync(join(root, '.git/index'));
+  const refs = execFileSync('git', ['-C', root, 'for-each-ref', '--format=%(refname) %(objectname)']);
+  const checked = invoke('check', '--', '--write', 'docs/guide.md');
+  assert.equal(checked.status, 2, checked.stdout + checked.stderr);
+  assert.match(checked.stdout, /not an in-scope pair/);
+  assert.deepEqual(readFileSync(join(root, 'docs/guide.i18n.yaml')), record);
+  assert.deepEqual(readFileSync(join(root, '.git/index')), index);
+  assert.deepEqual(execFileSync('git', ['-C', root, 'for-each-ref', '--format=%(refname) %(objectname)']), refs);
+  write('docs/guide.zh.md', chinese + code);
+  write('docs/guide.md', english + code.replace('value = 1', 'value = 2'));
+  const counterpart = readFileSync(join(root, 'docs/guide.zh.md'));
+  const briefed = invoke('brief', '--', '--apply', 'docs/guide.md');
+  assert.equal(briefed.status, 2, briefed.stdout + briefed.stderr);
+  assert.match(briefed.stdout, /not an in-scope documentation pair/);
+  assert.deepEqual(readFileSync(join(root, 'docs/guide.zh.md')), counterpart);
+  assert.deepEqual(readFileSync(join(root, 'docs/guide.i18n.yaml')), record);
+  assert.deepEqual(readFileSync(join(root, '.git/index')), index);
+  assert.deepEqual(execFileSync('git', ['-C', root, 'for-each-ref', '--format=%(refname) %(objectname)']), refs);
 });

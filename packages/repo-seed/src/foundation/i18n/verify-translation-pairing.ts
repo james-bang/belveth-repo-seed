@@ -27,7 +27,7 @@ import {
 } from './translation-pairing-record.ts'
 import {
   languageSwitcherTargets,
-  parseTranslationPairingCliArgs,
+  type TranslationPairingRequest,
   parseTranslationPairingManifest,
   pairAnchorOfArgument,
   partitionGeneratedRegions,
@@ -44,7 +44,8 @@ import {
   translationLinkLocaleViolations,
 } from './translation-links.ts'
 
-export function checkPairing(root: string, args: string[] = []): Result {
+/** Check/list are read-only; explicit confirmation records sidecars and pins Git snapshots. */
+export function checkPairing(root: string, request: TranslationPairingRequest = { input: 'worktree', mode: 'check', scope: 'corpus', anchors: [] }): Result {
 const output: string[] = []
 const problems: string[] = []
 const issues: Diagnostic[] = []
@@ -53,15 +54,8 @@ const finish = (code: number): Result => {
   const result = checkResult('translation-pairing', checked, problems, output, code)
   return code === 1 ? { ...result, diagnostics: issues } : result
 }
-let request: ReturnType<typeof parseTranslationPairingCliArgs>
-try {
-  request = parseTranslationPairingCliArgs(args)
-} catch (error) {
-  problems.push(`verify-translation-pairing: ${error instanceof Error ? error.message : String(error)}`)
-  return finish(2)
-}
 const listMode = request.mode === 'list'
-const writeMode = request.mode === 'write'
+const writeMode = request.mode === 'confirm'
 const indexMode = request.input === 'index'
 const indexFiles = indexMode ? gitIndexPaths(root) : undefined
 
@@ -357,5 +351,5 @@ export function pairingChecks(root: string, target?: string) {
   const manifest = parseTranslationPairingManifest(requireConfiguration(root).i18n);
   const anchors = [...new Set(translationScopeFiles(root, manifest).filter(file => inside(target, resolve(root, file))).map(pairAnchorOfArgument))]
     .filter(path => isTranslationScopeFile(path, manifest) && !isTranslationPairingManifestExcluded(path, manifest));
-  return { applicable: anchors.length > 0, operations: anchors.length ? [() => checkPairing(root, anchors)] : [] };
+  return { applicable: anchors.length > 0, operations: anchors.length ? [() => checkPairing(root, { input: 'worktree', mode: 'check', scope: 'pairs', anchors })] : [] };
 }

@@ -144,6 +144,7 @@ src/
 │  ├─ wiki/
 │  └─ notes/
 ├─ cli.ts
+├─ cli-requests.ts
 └─ package-path.ts
 ```
 
@@ -178,7 +179,7 @@ i18n owns bilingual sidecar updates mixed into [material adaptation](../../packa
 
 storeGitBlob in the [pairing Git helpers](../../packages/repo-seed/src/foundation/i18n/translation-pairing-git.ts) both writes objects and pins snapshot refs, so it cannot move wholesale into workspace. Workspace can provide object IDs and general index/object access; i18n retains snapshot naming, pinning and confirmation timing. The merge workflow still chooses its specific inputs.
 
-Parse command-line arguments once. The CLI converts options into explicit requests, and domain operations no longer accept reconstructed flag arrays. Add no operations forwarding layer. Update known static/type imports, dynamic paths, file URLs, documentation links, shell paths and fault-injection strings in the same batch.
+Parse command-line arguments once. Literal arguments after `--` remain paths: a read-only check must not reinterpret `--write` as confirmation. The baseline duplicated flag parsing and could write a sidecar and refs through that input; explicit requests close this violation of the read-only contract. The CLI converts options into explicit requests, and domain operations no longer accept reconstructed flag arrays. Add no operations forwarding layer. Update known static/type imports, dynamic paths, file URLs, documentation links, shell paths and fault-injection strings in the same batch.
 
 <a id="contracts"></a>
 

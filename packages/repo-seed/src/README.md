@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-[cli.ts](cli.ts) owns arguments, presentation and exit codes. Operations receive an explicit host path and return structured results. [Package usage](../README.md) owns installation and public commands.
+[cli.ts](cli.ts) owns presentation, exit codes and fixed composition; [CLI requests](cli-requests.ts) select operations from parsed options. Operations receive an explicit host path and return structured results. [Package usage](../README.md) owns installation and public commands.
 
 ## Table of Contents
 

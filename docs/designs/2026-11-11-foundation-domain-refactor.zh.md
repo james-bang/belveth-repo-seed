@@ -144,6 +144,7 @@ src/
 │  ├─ wiki/
 │  └─ notes/
 ├─ cli.ts
+├─ cli-requests.ts
 └─ package-path.ts
 ```
 
@@ -178,7 +179,7 @@ adoption 区分包材料读取、安装路径适配、计划组合和宿主写�
 
 [Git 配对工具](../../packages/repo-seed/src/foundation/i18n/translation-pairing-git.ts)中的 storeGitBlob 同时写对象和固定快照引用，不能整体搬入 workspace。对象标识与通用索引/对象访问可由 workspace 提供，快照引用的命名、固定和确认时机仍归 i18n，合并专属输入选择仍由合并流程决定。
 
-命令行参数只解析一次。CLI 将选项转换为明确请求，领域操作不再接收拼回的标志数组；不新增 operations 转发层。已知静态导入、类型导入、动态路径、file URL、文档链接、shell 路径及故障注入字符串均纳入同批更新。
+命令行参数只解析一次。`--` 后的字面参数保持为路径，只读检查不能把 `--write` 再解释为确认；基线的二次标志解析会通过该输入写入 sidecar 和 refs，明确请求修复这一只读契约缺口。CLI 将选项转换为明确请求，领域操作不再接收拼回的标志数组；不新增 operations 转发层。已知静态导入、类型导入、动态路径、file URL、文档链接、shell 路径及故障注入字符串均纳入同批更新。
 
 <a id="contracts"></a>
 

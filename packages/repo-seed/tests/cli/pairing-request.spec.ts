@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import { pairingRequest } from '../../src/cli-requests.ts';
+const cli = resolve(import.meta.dirname, '../../dist/cli.js');
+
+describe('pair CLI arguments', () => {
+  it('scopes a check to named pairs and dedupes the three spellings', () => {
+    expect(pairingRequest('check', ["docs/foo.zh.md", "docs/foo.i18n.yaml", "docs/bar.md"])).toEqual({
+      input: 'worktree',
+      mode: 'check',
+      scope: 'pairs',
+      anchors: ['docs/bar.md', 'docs/foo.md'],
+    })
+    expect(pairingRequest('check', [])).toEqual({
+      input: 'worktree',
+      mode: 'check',
+      scope: 'corpus',
+      anchors: [],
+    })
+  })
+
+  it('requires --write to name confirmed pairs or opt into --all', () => {
+    expect(() => pairingRequest('confirm', [])).toThrow('requires the pair(s) you confirmed')
+    expect(pairingRequest('confirm', ["docs/foo.md"])).toEqual({
+      input: 'worktree',
+      mode: 'confirm',
+      scope: 'pairs',
+      anchors: ['docs/foo.md'],
+    })
+    expect(pairingRequest('confirm', [], {"all": true})).toEqual({
+      input: 'worktree',
+      mode: 'confirm',
+      scope: 'corpus',
+      anchors: [],
+    })
+    expect(() => pairingRequest('confirm', ["docs/foo.md"], {"all": true})).toThrow('not both')
+  })
+
+  it('keeps --list corpus-only and rejects unknown flags', () => {
+    expect(pairingRequest('check', [], {"list": true})).toEqual({
+      input: 'worktree',
+      mode: 'list',
+      scope: 'corpus',
+      anchors: [],
+    })
+    expect(() => pairingRequest('check', ["docs/foo.md"], {"list": true})).toThrow('takes no other flags or paths')
+    expect(() => pairingRequest('check', [], {"all": true})).toThrow('--all only applies to --write')
+    const unknown = spawnSync(process.execPath, [cli, '--json', 'i18n', 'check', '--frobnicate'], { encoding: 'utf8' });
+    expect(unknown.status).toBe(2);
+    expect(JSON.parse(unknown.stdout).failures[0].message).toContain("unknown option '--frobnicate'");
+  })
+
+  it('makes cached verification a named, read-only index check', () => {
+    expect(pairingRequest('check', ["docs/foo.i18n.yaml"], {"cached": true})).toEqual({
+      input: 'index',
+      mode: 'check',
+      scope: 'pairs',
+      anchors: ['docs/foo.md'],
+    })
+    expect(() => pairingRequest('check', [], {"cached": true})).toThrow('requires the staged pair paths')
+    expect(() => pairingRequest('confirm', ["docs/foo.md"], {"cached": true})).toThrow('read-only')
+  })
+})

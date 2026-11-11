@@ -24,6 +24,10 @@ Workspace owns shared host paths, discovery, configuration reading and Git objec
 
 Project checks own Markdownlint configuration/execution, document policies and Skills metadata under one entry. The nested document-policy reference retains its own contracts and historical inbound citations; the parent entry links to it without duplicating rules. The runner remains neutral; Wiki keeps its default rules and selection, and existing checker behavior and test assertions remain unchanged.
 
+i18n accepts explicit pairing, brief and merge requests. CLI request selection is colocated with the entry so boundary combinations can be tested without importing a process entry; it does not forward domain operations. Domain checks remain read-only unless confirmation, apply or merge is explicitly selected.
+
+Explicit requests also close a reproduced read-only violation: the baseline interpreted a literal `--write` after the CLI option separator as confirmation, changing a sidecar and snapshot refs through check. Literal pair arguments remain paths; only the explicit confirm command selects confirmation. A real-Git regression preserves sidecar, index and refs.
+
 ## Alternatives considered
 
 **Flatten shared path, discovery and hash files:** removes a directory but hides their shared responsibility for accessing selected host content. Workspace provides that owner without creating a general repository framework.

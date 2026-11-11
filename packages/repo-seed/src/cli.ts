@@ -1,3 +1,4 @@
+import { pairingRequest, type PairingOptions } from './cli-requests.ts';
 import { wikiConfigSchema, DEFAULT_WIKI_CONFIG, validateWikiPaths } from './modules/wiki/config.ts';
 import { z } from 'zod';
 import { CONFIG_PATH, readConfiguration } from './foundation/workspace/config.ts';
@@ -18,11 +19,11 @@ import { lstatSync, realpathSync } from 'node:fs';
 import { projectRoot, projectPath, present } from './foundation/workspace/paths.ts';
 import { checkPairing, pairingChecks } from './foundation/i18n/verify-translation-pairing.ts';
 import { translationBrief } from './foundation/i18n/gen-translation-brief.ts';
-import { mergePairing } from './foundation/i18n/merge-translation-pairing.ts';
+import { mergePairing, type PairingMergeRequest } from './foundation/i18n/merge-translation-pairing.ts';
 import { checkTranslationPrompt } from './foundation/i18n/verify-translation-prompt.ts';
 import { checkArchive } from './modules/notes/verify-archived-agent-notes.ts';
 import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
-import { message, type Result } from './foundation/result.ts';
+import { checkResult, message, type Result } from './foundation/result.ts';
 
 const schema = z.object({
   checks: z.array(z.enum(['docs', 'wiki', 'notes', 'i18n'])).min(1).default(['wiki']),
@@ -89,6 +90,13 @@ function lint(root: string, requested?: string, base?: string): Result {
   }]);
 }
 
+function pairing(root: string, mode: 'check' | 'confirm', pairs: string[], options: PairingOptions): Result {
+  let request: ReturnType<typeof pairingRequest>;
+  try { request = pairingRequest(mode, pairs, options); }
+  catch (error) { return checkResult('translation-pairing', [], [`verify-translation-pairing: ${message(error)}`], [], 2); }
+  return checkPairing(root, request);
+}
+
 let json = process.argv.includes('--json');
 function output(result: Result, errorsToStderr = false) {
   if (json) console.log(JSON.stringify(result));
@@ -123,11 +131,11 @@ program.command('lint').argument('[path]', 'Project-relative file or directory')
   .action((path, options, command) => output(lint(rootOf(command), path, options.base)));
 const i18n = program.command('i18n').description('Maintain reviewed bilingual pairs');
 i18n.command('check').argument('[pairs...]', 'Pair files').option('--cached', 'Check exact staged bytes').option('--list', 'List corpus state without failing for drift')
-  .action((pairs, options, command) => output(checkPairing(rootOf(command, options.cached), [...(options.cached ? ['--cached'] : []), ...(options.list ? ['--list'] : []), ...pairs]), true));
+  .action((pairs, options, command) => output(pairing(rootOf(command, options.cached), 'check', pairs, options), true));
 i18n.command('confirm').argument('[pairs...]', 'Reviewed pair files').option('--all', 'Confirm all complete pairs')
-  .action((pairs, options, command) => output(checkPairing(rootOf(command, true), ['--write', ...(options.all ? ['--all'] : []), ...pairs]), true));
+  .action((pairs, options, command) => output(pairing(rootOf(command, true), 'confirm', pairs, options), true));
 i18n.command('brief').argument('[pairs...]', 'Pair files').option('--apply', 'Apply eligible shared code-fence changes')
-  .action((pairs, options, command) => output(translationBrief(rootOf(command, true), [...(options.apply ? ['--apply'] : []), ...pairs]), true));
+  .action((pairs, options, command) => output(translationBrief(rootOf(command, true), { pairs, apply: options.apply }), true));
 i18n.command('check-prompt').option('--snapshot', 'Print the rendered request and recorded response')
   .action((options, command) => {
     const result = checkTranslationPrompt(rootOf(command), packagePath(''), options.snapshot);
@@ -140,7 +148,15 @@ i18n.command('merge').argument('[files...]', 'Git driver: ancestor current other
       if (command.optsWithGlobals().json) throw new Error('Git merge protocol does not accept --json');
       if ((options.resolve || options.probe) && files.length || options.resolve && options.probe) throw new Error('Use one merge mode');
       const root = rootOf(command, !options.probe);
-      const paths = mergePairing(root, options.probe ? ['--probe'] : options.resolve ? ['--resolve'] : files);
+      let request: PairingMergeRequest;
+      if (options.probe) request = { mode: 'probe' };
+      else if (options.resolve) request = { mode: 'resolve' };
+      else {
+        if (files.length !== 4) throw new Error('merge-driver mode requires <ancestor> <current> <other> <repository-path>');
+        const [ancestor, current, other, path] = files as [string, string, string, string];
+        request = { mode: 'driver', ancestor, current, other, path };
+      }
+      const paths = mergePairing(root, request);
       if (options.resolve) for (const path of paths) console.log(`merge-translation-pairing: resolved ${path}`);
     } catch (error) {
       console.error(`merge-translation-pairing: ${message(error)}`);

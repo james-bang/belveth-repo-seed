@@ -45,7 +45,7 @@ import {
   type MarkdownSpan,
 } from './translation-brief.ts'
 
-export function translationBrief(root: string, argv: string[] = []): Result {
+export function translationBrief(root: string, options: { pairs?: readonly string[]; apply?: boolean } = {}): Result {
 const output: string[] = []
 const failures: string[] = []
 let checked: string[] = []
@@ -263,14 +263,8 @@ function briefDirection(pair: PairState, direction: BriefDirection, apply: boole
 }
 
 
-const flags = argv.filter(argument => argument.startsWith('--'))
-const unknownFlags = flags.filter(flag => flag !== '--apply')
-if (unknownFlags.length > 0) {
-  failures.push(`gen-translation-brief: unknown flag(s): ${unknownFlags.join(', ')} (only --apply is supported)`)
-  return finish(2)
-}
-const applyMode = flags.includes('--apply')
-const requested = argv.filter(argument => !argument.startsWith('--')).map(pairAnchorOfArgument)
+const applyMode = options.apply === true
+const requested = (options.pairs ?? []).map(pairAnchorOfArgument)
 
 let anchors: string[]
 if (requested.length > 0) {
