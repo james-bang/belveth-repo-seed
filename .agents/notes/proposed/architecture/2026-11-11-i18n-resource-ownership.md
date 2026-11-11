@@ -18,6 +18,10 @@ Agents and tools use identical host-selected inputs. Without an override they re
 
 Selectively adopt generic English UI sentence case and same-change upgrade instructions from upstream fcc0ad46. Preserve existing Notes policy and defer section-hash migration and implemented-mechanical-Note deletion; do not import DSH persistence/release requirements. Source attribution is recorded with actual adoption. Migration preserves host customizations and unrelated content/configuration, fixes active links and adapted sidecars, and removes only accounted-for old delivery files. Shared references survive i18n exit.
 
+The generic UI casing and same-change migration methods are implemented, adapted from upstream fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159, specifically dsh-prose-standard and dsh-create-upgrade-guide. The adaptation omits DSH UI APIs, verification commands, fixed guide kinds and version directories. Input selection and material relocation remain pending.
+
+The existing [MIT source notice](../../../../packages/repo-seed/licenses/DSH-NOTICE.txt) is retained. Validation: pnpm run test:docs passed with 63 pairs and 250 files, including prompt conformance and delivered-resource checks; scoped diff checks passed.
+
 ## Alternatives considered
 
 **Keep docs/i18n:** smallest move but keeps framework material mixed into business docs. **Place shared references under dsh-doc or dsh-translate-docs:** ties ownership to one consumer or adds a manual-only loading ambiguity. **Keep template/terms only in src or a package-only asset directory:** adds package-path discovery and potential version differences for existing Agent readers. **Duplicate runtime and Agent copies:** creates competing defaults. A single delivered shared directory matches the actual consumers.

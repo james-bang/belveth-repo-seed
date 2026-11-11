@@ -35,6 +35,8 @@ Follow this sequence for each requested scope. Keep the common reader path brief
 6. Verify every claim against code, tests, generators, package metadata, or a current decision owner — and run the operations the page instructs, per the fact-check procedure below. Update the owner before any derivative artifact.
 7. Run focused checks, then the project documentation aggregate and `git diff --check`; for tool changes also run the project type/lint and tool tests; re-read the complete diff for correctness and then for brevity and repository fit.
 
+When a change breaks a host-visible command, configuration, data format or package entry, update the target project’s migration instructions in the same change. Name affected users, old and new behavior, ordered actions and observable verification. Follow the host’s actual document owner and release policy rather than creating a new guide tree or metadata kind.
+
 ## Fact-check procedure: test, do not assume
 
 Documentation states how the product behaves today, and the only admissible evidence for an operation claim is having run it. This procedure is mandatory for every new document and every new paragraph that claims an operation, command, default, error, or platform difference.

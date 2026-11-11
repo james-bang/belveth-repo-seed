@@ -18,6 +18,10 @@ Agent 与工具使用相同宿主输入：没有覆盖时读取交付的 .agents
 
 选择性吸收上游 fcc0ad46 的通用英文 UI sentence case 及同批升级说明方法；保留 Notes 政策，暂缓章节哈希与已实施机械 Note 删除，不引入 DSH 持久化/发布要求，实际采用时记录来源。迁移保留宿主定制、无关正文/配置，修复活动链接及适配 sidecar，仅删除已承接的旧交付文件；退出 i18n 保留共享参考。
 
+通用 UI 大小写及同批迁移说明方法已实施，来源为上游 fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159 的 dsh-prose-standard 与 dsh-create-upgrade-guide。适配不引入 DSH UI 接口、检查命令、固定指南 kind 或版本目录；输入选择及材料归位尚未实施。
+
+保留既有 [MIT 来源声明](../../../../packages/repo-seed/licenses/DSH-NOTICE.txt)。验证：pnpm run test:docs 通过，共 63 组配对、250 个文件，包含提示词契约及交付资源检查；范围差异检查通过。
+
 ## 考虑过的替代方案
 
 **保留 docs/i18n：**迁移最少，但框架材料继续混入业务文档。**归 dsh-doc 或 dsh-translate-docs：**将归属绑定某个消费方或引入显式加载歧义。**模板/术语仅放 src 或包内资产目录：**增加既有 Agent 读者的包路径发现及版本差异。**运行时与 Agent 各留副本：**产生竞争默认值。统一交付的共享目录符合实际消费关系。
