@@ -45,7 +45,7 @@ i18n confirmation writes the pair's sidecar and stores reviewed text in the host
 
 ## This repository's documents
 
-Root docs describes this project; package assets defines what other projects can adopt. The repository pairing manifest explicitly selects [package terminology](../packages/repo-seed/assets/.agents/references/i18n/terminology.md), and prompt validation selects the assets directory as its project input. These bindings let this repository maintain its own documentation without a directory alias to delivered rules.
+Root docs describes this project; package assets defines what other projects can adopt. The unified configuration explicitly selects the adopted [terminology](../.agents/references/i18n/terminology.md) and [template](../.agents/references/i18n/translation-prompt.md) for both Agents and tools. The separate delivered-resource prompt check selects the assets directory as its project input. These bindings let this repository maintain its own documentation without a directory alias to delivered rules.
 
 The [foundation domain decision](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.md) defines six-group ownership and import direction. The [unified CLI decision](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.md) owns command composition. The [MVP proposal](../.agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.md) retains substantive Wiki content and the maintenance index as separate acceptance work.
 

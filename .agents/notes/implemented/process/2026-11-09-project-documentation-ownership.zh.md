@@ -14,7 +14,7 @@ Status: implemented
 
 [根 docs](../../../../docs/README.zh.md)是实际目录，维护 BelVeth 已实现的架构与产品设计。[CLI 资源](../../../../packages/repo-seed/assets)继续作为交付规则与模板的可编辑源。[来源引入入口](../../../../docs/records/source-import/README.zh.md)链接两份保留的历史设计与分版本 Git 证据；[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护该存储边界。[MVP 设计](../../../../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)保留原文、设计已验收状态及实施边界，导航跟随新位置。既有中文单语格式具有明确配对例外。[MVP 提案](../../proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)仍为 proposed。
 
-仓库配对清单通过可选 terminology 字段显式选择包内术语。简报读取该项目相对文件，未配置时沿用 docs/i18n/terminology.md。显式指定的缺失、外部或符号链接路径失败，不改读默认文件。该字段只选择简报输入，不改变 seed 目标或提示词资源。仓库提示词检查通过已有项目选择参数检查包内资源。普通宿主交付与默认路径保持不变。
+统一配置通过 i18n.terminology 和 i18n.prompt 显式选择采用副本的术语及模板输入；未覆盖时，Agent 与工具读取 .agents/references/i18n/terminology.md 和 .agents/references/i18n/translation-prompt.md。简报只读选定术语，提示词检查读取二者。显式指定的缺失、外部或符号链接路径失败，不改读其他文件；输入选择不改变 seed 目标。仓库独立的交付检查选择包内资源作为项目。[共享 i18n 资源决定](../architecture/2026-11-11-i18n-resource-ownership.zh.md)维护这些输入/默认路径条款及迁移，本决定继续维护项目与交付归属。
 
 项目页面与交付源分别声明 Markdown 和双语范围。根项目规则与保留的中文设计具有明确格式例外。clone 恢复检查实际项目文档及其确认历史，不再依赖目录别名。
 
@@ -26,8 +26,8 @@ Status: implemented
 
 **保留目录别名，把项目页面放到其他位置：**约定俗成的文档入口仍把模板呈现为本项目说明。
 
-**引入通用资源重定位配置：**增加超出当前两处输入绑定所需的交付和链接改写策略。现有项目选择参数与一个简报字段已覆盖实际消费方。
+**引入通用资源重定位配置：**增加超出选定术语/模板输入所需的交付和链接改写策略。精确输入字段与现有项目选择参数覆盖这些消费方。
 
 ## 后果
 
-维护者可以编辑项目说明而不改变宿主模板。直接使用旧别名的消费方需要改用规范资源或实际项目页面。terminology 字段增加一个经过校验的宿主配置输入，默认宿主无须迁移。冻结来源、历史补丁、封存 Notes 和原始证据保持字节不变。[执行记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdocumentation-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/documentation-ownership/acceptance.md")维护 PDCA、独立审查及实际结果。
+维护者可以编辑项目说明而不改变宿主模板。直接使用旧别名的消费方需要改用规范资源或实际项目页面。采用旧 i18n 默认值的宿主须按 [CLI 迁移说明](../../../../packages/repo-seed/README.zh.md#i18n-materials)操作，显式字段可继续选择旧定制输入。冻结来源、历史补丁、封存 Notes 和原始证据保持字节不变。[执行记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdocumentation-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/documentation-ownership/acceptance.md")维护 PDCA、独立审查及实际结果。

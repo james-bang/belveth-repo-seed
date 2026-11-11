@@ -20,6 +20,8 @@ Status: implemented
 
 已实施的 [Foundation 领域边界](2026-11-11-foundation-domain-boundaries.zh.md)细化内部归属与依赖。本决定继续拥有已交付的配置、解析、宿主保护与交付保证。
 
+[共享 i18n 资源决定](2026-11-11-i18n-resource-ownership.zh.md)细化材料位置及配置选定的术语/模板，不替代本决定的基础保证。
+
 ## 考虑过的替代方案
 
 **继续按当前直接消费者归属：**减少路径变化，但让可复用格式从属于 Wiki，机制与维护政策继续混杂。

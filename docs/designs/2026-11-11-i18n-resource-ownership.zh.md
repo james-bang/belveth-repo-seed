@@ -11,10 +11,10 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 将现有九个 i18n 材料文件统一归入 assets/.agents/references/i18n，包含术语及 translation-prompt.md；宿主接入后位于 .agents/references/i18n。Agent 与工具通过同一配置选择同一份宿主文件，各 Skill 明确何时读哪些材料。模板兼有共享参考与可执行渲染契约用途，不迁入 src。
 
 - 日期：2026-11-11。
-- 状态：accepted，已批准实施；0～5 批按 PDCA、独立 Fresh Review 及范围提交执行，本设计提交尚不包含材料搬迁。
+- 状态：implemented。0～5 批按 PDCA、独立 Fresh Review 及范围提交执行，未过滤完整验收八项全部通过。
 - Git 基线：`c4826e74ed0762c4bb8a3f0d870b3e596ff49d30`。
-- 工作树基线：已有 111 个变更路径，含未提交的可选文档套件退役及既有提案。本次只修订本设计、对应 proposed Note 与 docs 导航的三个双语三件套，其余 102 个路径及暂存区保留。
-- 决定归属：[i18n 资源归属提案](../../.agents/notes/proposed/architecture/2026-11-11-i18n-resource-ownership.zh.md)。
+- 工作树基线：设计开始时已有 111 个变更路径，含可选文档套件退役及提案；范围暂存将其余 102 个路径保留为未提交工作。
+- 决定归属：[i18n 资源归属决定](../../.agents/notes/implemented/architecture/2026-11-11-i18n-resource-ownership.zh.md)。
 
 ## 目录
 
@@ -38,7 +38,7 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 
 新用户沿项目入口即可找到共享 i18n 材料，无需定位安装包源码或隐式启用仅显式调用的流程。单语项目可保留共享方法而不承担翻译义务；双语项目只维护配置选定的内容范围；定制项目保留自己选定的术语及模板，Agent 与工具使用同一份实际字节。
 
-本提案整理现有材料并明确消费方，保留当前 foundation 领域、Wiki/Notes 模块、命令名称、整文件配对记录、快照及合并协议。不新增日常 i18n Skill、自动模型服务、模块重复开关或单独 assets/i18n 目录，不恢复已退役的可选文档套件。
+本设计整理现有材料并明确消费方，保留当前 foundation 领域、Wiki/Notes 模块、命令名称、整文件配对记录、快照及合并协议。不新增日常 i18n Skill、自动模型服务、模块重复开关或单独 assets/i18n 目录，不恢复已退役的可选文档套件。
 
 <a id="current"></a>
 
@@ -51,7 +51,7 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 | 上游扩展翻译 Skill | 整篇翻译要求先读列出的来源，包含[模板](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/skills/dsh-translate-docs/SKILL.md)，同时注明 Agent 不渲染它 | 同时保留明确的 Agent 阅读入口与程序消费入口 |
 | 上游说明及历史决定 | [配对约定](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/docs/i18n/README.md)链接模板，[冻结的协议决定](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/notes/archived/process/2026-07-23-translation-prompt-v4-contract.md)解释校准及兼容 | 共享参考归属需要覆盖多个读者 |
 | 上游检查器及测试 | [检查器](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/scripts/verify-translation-prompt.ts)读取文件，doc-sync 执行它，测试覆盖渲染及预录响应 | 模板是持续受检查的输入，不是无人引用文件 |
-| Repo Seed 工具 | [brief](../../packages/repo-seed/src/foundation/i18n/gen-translation-brief.ts)选择术语，[check-prompt](../../packages/repo-seed/src/foundation/i18n/verify-translation-prompt.ts)固定读取 docs/i18n，[解析器](../../packages/repo-seed/src/foundation/i18n/translation-pairing.ts)支持 terminology、拒绝 prompt | 统一输入选择，路径迁移与全部调用方一起修改 |
+| Repo Seed 工具 | [brief](../../packages/repo-seed/src/foundation/i18n/gen-translation-brief.ts)选择术语，[check-prompt](../../packages/repo-seed/src/foundation/i18n/verify-translation-prompt.ts)读取选定术语及模板，[解析器](../../packages/repo-seed/src/foundation/i18n/translation-pairing.ts)支持 terminology 和可选 prompt | Agent 与工具共用配置中的精确宿主路径 |
 | Repo Seed Agent 流程 | [已采用 Skill 源文件](../../packages/repo-seed/assets/.agents/skills/dsh-translate-docs/SKILL.md)同样将模板列入整篇翻译来源 | 修复该阅读入口，保留显式调用边界 |
 
 上游历史提交记录六篇 cookbook（[3d0ad3db3e](https://github.com/deepseek-ai/deepseek-harness/commit/3d0ad3db3e4002c565f7d592a152429e306843f7)）、五篇核心文档（[ec47f2e40f](https://github.com/deepseek-ai/deepseek-harness/commit/ec47f2e40fdfbff3809ad1db874f9d5df9db33c4)）及 146 组 RFC 配对（[2565133af3](https://github.com/deepseek-ai/deepseek-harness/commit/2565133af3840bfe6dae4b7284eb796718d02171)）由进仓流水线产出。当前检查到的仓库保留渲染/检查/测试消费方，未发现持续维护的模型调用翻译入口。这些事实应分别表述，都不能据此说模板未被使用。
@@ -84,13 +84,13 @@ packages/repo-seed/
 
 原 i18n README 三件套改名为 maintenance，避免被宿主全局 README 配对规则意外选中。两个三件套加三个单文件，完整承接现有九个文件；更新消费方后撤下旧 assets/docs/i18n。模板与术语 Markdown 均不迁入 src，也不建立仅供包内使用的默认值目录。
 
-宿主安装后在 .agents/references/i18n 获得九个文件。项目专有文件可保留在任意合法的配置路径，.agents/i18n 只是建议位置。正文 sidecar 继续随实际文档；现有源码 README、合并说明及正式检查依赖的样例保留当前用途，本提案不搬迁它们。
+宿主安装后在 .agents/references/i18n 获得九个文件。项目专有文件可保留在任意合法的配置路径，.agents/i18n 只是建议位置。正文 sidecar 继续随实际文档；现有源码 README、合并说明及正式检查依赖的样例保留当前用途，本设计不搬迁它们。
 
 <a id="skills"></a>
 
 ## 各 Skill 如何读取
 
-下表是目标读取契约，尚未实施。先确定项目范围与实际输入；maintenance 和 translation-rules 读取适用语言版本，术语与模板始终指后文定义的精确选定文件；style-samples 是共享双语校准材料。
+下表读取契约已落实到源与采用 Skill。先确定项目范围与实际输入；maintenance 和 translation-rules 读取适用语言版本，术语与模板始终指后文定义的精确选定文件；style-samples 是共享双语校准材料。
 
 | 入口或 Skill | 何时触发 | 读取什么 | 不隐含什么 |
 |---|---|---|---|
@@ -134,7 +134,7 @@ i18n:
   excluded: []
 ```
 
-可选覆盖写入同一分区。terminology 当前已存在，prompt 是唯一拟议新增可选字段，当前会被拒绝：
+可选 terminology 与 prompt 覆盖写入同一分区：
 
 ```yaml
   terminology: .agents/i18n/terminology.md
@@ -208,7 +208,7 @@ check-prompt 仍可独立校验契约，执行它不代表采用 i18n。没有 i
 | 已实施机械 Notes 直接删除 | 暂缓政策吸收 | 保留现有保留/归档、单语支持及冻结保护 |
 | 按章节记录配对哈希 | 暂缓协议迁移 | 保留整文件 Git blob SHA-1、快照及当前简报/恢复/合并行为 |
 
-实际吸收选定方法时记录精确上游版本、采用段落、适配和真实检查，保留既有署名及许可；本轮纯设计不宣称完成来源引入。资产源文件继续作为维护源，根采用副本保留有意链接适配。
+已实施决定记录精确上游版本、选定 UI 大小写/迁移方法、适配和真实检查；既有署名及许可保持原样。资产源文件继续作为维护源，根采用副本保留有意链接适配。
 
 <a id="batches"></a>
 
@@ -224,6 +224,8 @@ check-prompt 仍可独立校验契约，执行它不代表采用 i18n。没有 i
 | 3：共享材料归位 | 九文件搬迁与默认路径同批切换，同步 Skill/入口链接、采用副本、init、范围/豁免、诊断及 CLI 迁移说明 | 源码/bundle/tarball 链接、适配 sidecar、声明的读取矩阵与元数据；无旧活动默认或新增宿主翻译义务 |
 | 4：迁移与生命周期 | 旧默认/定制/未知输入、宿主入口、中断合并、退出/再接入及恢复 | 保留全部基线场景身份、正文/配置、Git 注册/refs 及封存历史，退出保留共享参考 |
 | 5：完整验收 | 当前说明与真实决定状态收尾，撤下空旧资产目录和失效分支 | 未过滤 test:all、真实安装包、许可/封存/refs 及明确剩余限制 |
+
+设计提交为 aab73a0，第 1～4 批依次为 859e411、8b64b7e、318a761、802af7d；第 0 批保留忽略态基线证据，不制造空提交。第 5 批未过滤完整验收通过，保留全部 12 个接入及 66 个生命周期身份；已实施决定记录安装包哈希与验证限制。
 
 受影响的现有案例及说明在所属批次修复，不留下破损中间提交等待第 4 批收拾。文档变更运行 test:docs 及差异检查；工具批次增加 lint、test:tools 及适用 package/workspace/adoption/Notes 验收，最终运行未过滤聚合。保留当前 12 个接入身份与 66 个生命周期身份，实施前刷新实际基线，不按新目录删除覆盖。
 
@@ -241,7 +243,7 @@ check-prompt 仍可独立校验契约，执行它不代表采用 i18n。没有 i
 | 交付/范围 | 九文件、适配 sidecar/链接通过真实打包及嵌套根验证，单语项目不增加内容配对义务 |
 | 历史/生命周期 | 整文件记录、快照及合并失败保留覆盖，冻结正文/出站链接、署名、无关工作及暂存区保留 |
 
-静态链接及调用元数据证明声明路径与政策，不证明真实模型已经阅读或遵守；机械检查不证明翻译忠实度。真实 Agent 执行、在线模型请求、远端 CI、发布及未测平台需要独立证据。本轮纯设计验证当前源码事实及文档一致性，不证明拟议迁移已经完成。
+静态链接及调用元数据证明声明路径与政策，不证明真实模型已经阅读或遵守；机械检查不证明翻译忠实度。实际检查、安装包迁移证据及完整验收状态记录在已实施决定中；真实 Agent 执行、在线模型请求、远端 CI、发布及未测平台不在这些证据之内。
 
 <a id="review"></a>
 
@@ -249,9 +251,9 @@ check-prompt 仍可独立校验契约，执行它不代表采用 i18n。没有 i
 
 共享交付为 Agent 提供可直接发现的路径，并让工具读取相同宿主输入，代价是九个交付参考文件及更新审查。文件格式或机器消费方本身不构成单独运行目录的理由；将模板放在 src 或仅包内默认目录，会给既有 Agent 阅读入口增加包路径发现；双处复制则产生竞争版本。
 
-本次提案为：九文件统一共享参考归属；按任务规定 Skill 读取而不新增 Skill；宿主相对默认输入加显式 terminology/拟议 prompt 覆盖；保留模板/渲染检查及协议；只吸收上游通用 UI 大小写/迁移方法。实施及范围提交按 0～5 批执行，本次迁移不要求真实 Agent/模型服务执行。
+已实施决定为：九文件统一共享参考归属；按任务规定 Skill 读取而不新增 Skill；宿主相对默认输入加显式 terminology/prompt 覆盖；保留模板/渲染检查及协议；只吸收上游通用 UI 大小写/迁移方法。实施及范围提交按 0～5 批执行，本次迁移不要求真实 Agent/模型服务执行。
 
-本次更新同一个 proposed 归属记录。[Foundation 边界决定](../../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.zh.md)、另行保留且尚未提交的可选文档退役及[Notes/i18n 独立性](../../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)保留独立理由，实际实施后再判断部分替代，本提案不归档或改写已实施/冻结记录。
+归属记录已转为 implemented；本决定在 [Foundation 边界](../../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.zh.md)内细化材料位置及输入选择。另行保留的可选文档退役及[Notes/i18n 独立性](../../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)保留各自范围和理由；没有完全替代或归档旧 Note，冻结记录保持原样。
 
 ## 开发备注
 

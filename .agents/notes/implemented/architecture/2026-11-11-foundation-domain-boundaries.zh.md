@@ -24,6 +24,8 @@ CLI 只解析一次标志，传入明确的配对、简报和合并请求。`--`
 
 本决定细化[已实施基础决定](2026-11-11-document-foundation-refactor.zh.md)的内部归属；其配置、解析、持久格式、宿主保护及交付义务继续有效。[统一 CLI 组合](2026-11-09-unified-knowledge-cli.zh.md)、[诊断位置](../bug-fix/2026-11-10-diagnostic-locations.zh.md)、[测试归属](../testing/2026-11-10-test-maintenance-scope.zh.md)及 [Notes/i18n 独立性](../process/2026-09-22-notes-i18n-decoupling.zh.md)继续拥有各自规则。没有完全替代、归档、删除或拒绝任何已实施 Note。实质 Wiki 正文、维护索引及完整 MVP 验收继续作为独立工作。
 
+[共享 i18n 资源决定](2026-11-11-i18n-resource-ownership.zh.md)细化材料位置及配置选定的术语/模板，不替代本决定的基础保证。
+
 ## 考虑过的替代方案
 
 **平铺路径、发现和哈希文件：**减少一个目录，却隐藏了访问选定宿主内容的共同责任。workspace 提供明确归属，无须建立通用仓库框架。

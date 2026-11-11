@@ -45,7 +45,7 @@ i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象�
 
 ## 本仓库文档
 
-根 docs 描述本项目，包内 assets 定义其他项目可以采用的内容。仓库配对清单显式选择[包内术语](../packages/repo-seed/assets/.agents/references/i18n/terminology.md)，提示词检查以 assets 目录作为项目输入。这些绑定使本仓库可以维护自身文档，无须建立指向交付规则的目录别名。
+根 docs 描述本项目，包内 assets 定义其他项目可以采用的内容。统一配置为 Agent 与工具显式选择采用副本的[术语](../.agents/references/i18n/terminology.md)及[模板](../.agents/references/i18n/translation-prompt.md)；独立的交付资源提示词检查以 assets 目录作为项目输入。这些绑定使本仓库可以维护自身文档，无须建立指向交付规则的目录别名。
 
 [Foundation 领域决定](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.zh.md)定义六组归属与依赖方向。[统一 CLI 决定](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)拥有命令组合。[MVP 提案](../.agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)继续将实质 Wiki 正文与维护索引作为独立验收工作。
 

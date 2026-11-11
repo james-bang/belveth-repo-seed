@@ -20,6 +20,8 @@ This decision partially replaces placement clauses in [Wiki runtime ownership](2
 
 The implemented [foundation domain boundaries](2026-11-11-foundation-domain-boundaries.md) refine internal ownership and dependencies. This decision continues to own the shipped configuration, parser, host-preservation and delivery guarantees.
 
+The [shared i18n resource decision](2026-11-11-i18n-resource-ownership.md) refines material placement and configured terminology/template selection without replacing these foundation guarantees.
+
 ## Alternatives considered
 
 **Keep everything under its current direct consumer:** minimizes path changes but leaves a reusable format subordinate to Wiki and keeps mechanisms mixed with maintenance policy.

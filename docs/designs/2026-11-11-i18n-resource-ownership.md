@@ -11,10 +11,10 @@ English | [中文](2026-11-11-i18n-resource-ownership.zh.md)
 Put all nine existing i18n material files in assets/.agents/references/i18n, including terminology and translation-prompt.md. Adopted hosts receive them at .agents/references/i18n. Agents and tools select the same host files through one configuration; each Skill states when to read which material. The template remains shared reference material with an executable rendering contract and is not moved into src.
 
 - Date: 2026-11-11.
-- Status: accepted for implementation. Batches 0–5 are authorized under PDCA, independent Fresh Review and scoped commits; this design commit does not implement material moves.
+- Status: implemented. Batches 0–5 follow PDCA, independent Fresh Review and scoped commits. Unfiltered complete acceptance passed all eight checks.
 - Git basis: `c4826e74ed0762c4bb8a3f0d870b3e596ff49d30`.
-- Working-tree basis: 111 changed paths, including uncommitted optional-document retirement and the existing proposal. This revision touches only this design, its proposed Note and docs navigation, each as a bilingual triplet; the other 102 paths and the index are preserved.
-- Decision owner: [i18n resource ownership proposal](../../.agents/notes/proposed/architecture/2026-11-11-i18n-resource-ownership.md).
+- Working-tree basis: the design began with 111 changed paths, including optional-document retirement and the proposal. Scoped staging preserves the other 102 paths as uncommitted work.
+- Decision owner: [i18n resource ownership decision](../../.agents/notes/implemented/architecture/2026-11-11-i18n-resource-ownership.md).
 
 ## Table of Contents
 
@@ -38,7 +38,7 @@ Put all nine existing i18n material files in assets/.agents/references/i18n, inc
 
 A newcomer follows the project entry to shared i18n materials without locating package source files or implicitly activating a manual-only workflow. A monolingual project can keep the methods without translation duties. A bilingual project maintains only its configured content scope. A customized project keeps its selected terminology and prompt, and both its Agents and tools use those same bytes.
 
-This proposal reorganizes existing materials and makes their consumers explicit. It preserves current foundation domains, Wiki/Notes modules, command names, full-file pairing records, snapshots and merge protocol. It adds no daily i18n Skill, automatic model service, duplicate module switch or separate assets/i18n directory. It does not restore retired optional documentation bundles.
+This design reorganizes existing materials and makes their consumers explicit. It preserves current foundation domains, Wiki/Notes modules, command names, full-file pairing records, snapshots and merge protocol. It adds no daily i18n Skill, automatic model service, duplicate module switch or separate assets/i18n directory. It does not restore retired optional documentation bundles.
 
 <a id="current"></a>
 
@@ -51,7 +51,7 @@ The upstream basis is `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`. Its current tr
 | Upstream extended translation Skill | The whole-document path reads listed sources, including the [template](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/skills/dsh-translate-docs/SKILL.md); it says Agents do not render it | Preserve an explicit Agent reading path as well as programmatic consumption |
 | Upstream documentation and historical decisions | The [pairing contract](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/docs/i18n/README.md) links the template; [the archived protocol decision](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/notes/archived/process/2026-07-23-translation-prompt-v4-contract.md) explains calibration and compatibility | Shared reference ownership covers multiple readers |
 | Upstream checker and tests | [The checker](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/scripts/verify-translation-prompt.ts) reads the file; doc-sync runs it; tests exercise rendering and recorded responses | The template is an actively checked input, not an unreferenced file |
-| Repo Seed tools | [brief](../../packages/repo-seed/src/foundation/i18n/gen-translation-brief.ts) selects terminology; [check-prompt](../../packages/repo-seed/src/foundation/i18n/verify-translation-prompt.ts) reads fixed docs/i18n inputs; [the parser](../../packages/repo-seed/src/foundation/i18n/translation-pairing.ts) supports terminology but rejects prompt | Unify selection and relocate paths with all callers |
+| Repo Seed tools | [brief](../../packages/repo-seed/src/foundation/i18n/gen-translation-brief.ts) selects terminology; [check-prompt](../../packages/repo-seed/src/foundation/i18n/verify-translation-prompt.ts) reads selected terminology and template; [the parser](../../packages/repo-seed/src/foundation/i18n/translation-pairing.ts) accepts terminology and optional prompt | Agent and tool inputs share exact configured host paths |
 | Repo Seed Agent workflow | [The adopted Skill source](../../packages/repo-seed/assets/.agents/skills/dsh-translate-docs/SKILL.md) also lists the template in its whole-document sources | Update that reference; keep the manual invocation boundary |
 
 Historical upstream commits record six cookbook translations ([3d0ad3db3e](https://github.com/deepseek-ai/deepseek-harness/commit/3d0ad3db3e4002c565f7d592a152429e306843f7)), five core documents ([ec47f2e40f](https://github.com/deepseek-ai/deepseek-harness/commit/ec47f2e40fdfbff3809ad1db874f9d5df9db33c4)) and 146 RFC pairs ([2565133af3](https://github.com/deepseek-ai/deepseek-harness/commit/2565133af3840bfe6dae4b7284eb796718d02171)) produced through the committed pipeline. The current inspected repositories retain renderer/checker/test consumers; no maintained model-calling translation entry was found. These are different claims and neither makes the template unused.
@@ -90,7 +90,7 @@ Installed hosts receive the nine files under .agents/references/i18n. Optional p
 
 ## How each Skill reads materials
 
-The following is the target reading contract, not current implementation. Project scope and selected inputs are resolved first. maintenance and translation-rules use the appropriate language companion; terminology and prompt always mean the exact selected files defined below. style-samples is shared bilingual calibration material.
+The following reading contract is implemented in the source and adopted Skills. Project scope and selected inputs are resolved first. maintenance and translation-rules use the appropriate language companion; terminology and prompt always mean the exact selected files defined below. style-samples is shared bilingual calibration material.
 
 | Entry or Skill | Trigger | Read | Do not infer |
 |---|---|---|---|
@@ -134,7 +134,7 @@ i18n:
   excluded: []
 ```
 
-Optional overrides go inside that same section. terminology exists today; prompt is the only proposed new optional field and is currently rejected:
+Optional terminology and prompt overrides go inside that same section:
 
 ```yaml
   terminology: .agents/i18n/terminology.md
@@ -208,13 +208,13 @@ i18n exit removes only its selected checks/scope and adoption-owned Git registra
 | Delete implemented mechanical Notes | Defer policy adoption | Keep current keep/archive, monolingual support and frozen protection |
 | Per-section pairing hashes | Defer protocol migration | Keep full-file Git blob SHA-1, snapshots, current brief/recovery/merge behavior |
 
-Record the exact upstream revision and adopted passages, adaptations and actual checks when implementing the selected methods. Preserve existing attribution and notices; a design-only revision does not claim a completed source import. The source assets remain authoritative and adopted root copies retain intentional link adaptations.
+The implemented decision records the exact upstream revision, selected UI casing/migration methods, adaptations and actual checks. Existing attribution and notices are unchanged. Source assets remain authoritative; adopted root copies retain intentional link adaptations.
 
 <a id="batches"></a>
 
 ## Implementation batches
 
-Batches 0–5 and their scoped commits are authorized. Keep the existing optional-document retirement and the proposed design independently reviewable; do not bundle all current dirty paths into resource commits. Each batch defines its scope, behavior and meaningful positive/negative cases under PDCA, then uses independent Fresh Review of the final diff/callers, corrects and rechecks findings, and commits only the named scope.
+Batches 0–5 and their scoped commits are authorized. Keep the existing optional-document retirement and this design independently reviewable; do not bundle all current dirty paths into resource commits. Each batch defines its scope, behavior and meaningful positive/negative cases under PDCA, then uses independent Fresh Review of the final diff/callers, corrects and rechecks findings, and commits only the named scope.
 
 | Batch | Scope | Required evidence |
 |---|---|---|
@@ -224,6 +224,8 @@ Batches 0–5 and their scoped commits are authorized. Keep the existing optiona
 | 3: shared relocation | Move all nine files and switch defaults atomically; update Skill/entry links, adopted copies, init, scopes/exceptions, diagnostics and CLI migration instructions | Source/bundle/tarball links, adapted sidecars, declared reading matrix and metadata; no old active default or new host translation duty |
 | 4: migration/lifecycle | Old defaults/custom/unknown inputs, host entry update, interrupted merge, exit/rejoin and recovery | Preserve all baseline scenario identities, content/configuration, Git registration/refs and sealed history; shared references survive exit |
 | 5: complete acceptance | Current explanations and actual decision status, remove empty old asset directories and obsolete branches | Unfiltered test:all, real installed package, attribution/seals/refs and explicit remaining limits |
+
+The design was committed as aab73a0; batches 1–4 as 859e411, 8b64b7e, 318a761 and 802af7d. Batch 0 retains ignored baseline evidence without an empty commit. Batch 5 passed unfiltered complete acceptance, retaining all 12 adoption and 66 lifecycle identities; the implemented decision records package hashes and verification limits.
 
 Repair affected existing cases and docs in the owning batch; do not leave broken intermediate commits for batch 4. Documentation changes run test:docs and diff checks. Tool batches additionally run lint, test:tools and applicable package/workspace/adoption/Notes acceptance; finish with the unfiltered aggregate. Keep the current 12 adoption identities and 66 lifecycle identities, refreshing their basis before implementation rather than dropping coverage to match the new tree.
 
@@ -241,7 +243,7 @@ Repair affected existing cases and docs in the owning batch; do not leave broken
 | Delivery/scope | Nine files and adapted sidecars/links survive real packaging and nested roots; monolingual projects acquire no content pairing obligation |
 | History/lifecycle | Full-file records, snapshots and merge failures retain coverage; frozen bodies/outbound links, attribution, unrelated work and index are preserved |
 
-Static links and invocation metadata prove declared paths and policies, not actual model reading or obedience. Mechanical checks do not establish faithful translation. Real-Agent execution, live provider requests, remote CI, publication and untested platforms remain separate evidence. This design-only revision checks current-source facts and documentation consistency, not the proposed migration’s completion.
+Static links and invocation metadata prove declared paths and policies, not actual model reading or obedience. Mechanical checks do not establish faithful translation. Actual checks, installed-package migration evidence and complete-acceptance status are recorded in the implemented decision. Real-Agent execution, live provider requests, remote CI, publication and untested platforms remain outside this evidence.
 
 <a id="review"></a>
 
@@ -249,9 +251,9 @@ Static links and invocation metadata prove declared paths and policies, not actu
 
 Shared delivery gives Agents a directly discoverable path and lets tools read the same host inputs, at the cost of nine supplied reference files and deliberate update review. A file format or machine consumer does not alone justify a separate runtime directory. Putting the template in src or a package-only default directory would add package-path discovery for its existing Agent reader. Duplicating it into both trees would create competing versions.
 
-The proposed decisions are: one nine-file shared reference home; task-specific Skill reading without a new Skill; host-relative default inputs plus explicit terminology/proposed prompt overrides; existing template/rendering checks and protocols retained; only generic UI casing/migration methods adopted from upstream. Implementation and scoped commits follow batches 0–5; real-Agent/provider execution is not required by this migration.
+The implemented decisions are: one nine-file shared reference home; task-specific Skill reading without a new Skill; host-relative default inputs plus explicit terminology/prompt overrides; existing template/rendering checks and protocols retained; only generic UI casing/migration methods adopted from upstream. Implementation and scoped commits follow batches 0–5; real-Agent/provider execution is not required by this migration.
 
-This updates the same proposed owner. The [foundation boundary decision](../../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.md), the separately retained, uncommitted optional-document retirement and [Notes/i18n independence](../../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.md) retain their independent rationale. Determine any partial supersession only after actual implementation; do not archive or rewrite implemented or frozen records during this proposal.
+The owner is now implemented. This decision refines material placement and input selection within the [foundation boundaries](../../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.md). The separately preserved optional-document retirement and [Notes/i18n independence](../../.agents/notes/implemented/process/2026-09-22-notes-i18n-decoupling.md) retain their distinct scope and rationale. No older Note is fully superseded or archived, and frozen records remain unchanged.
 
 ## Dev Note
 

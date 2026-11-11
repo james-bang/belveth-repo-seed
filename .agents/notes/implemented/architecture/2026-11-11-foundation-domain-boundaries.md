@@ -24,6 +24,8 @@ The CLI parses flags once and supplies explicit pairing, briefing and merge requ
 
 This decision refines the internal placement of the [implemented foundation decision](2026-11-11-document-foundation-refactor.md); its configuration, parsing, durable-format, host-preservation and delivery obligations remain active. [Unified CLI composition](2026-11-09-unified-knowledge-cli.md), [diagnostic positions](../bug-fix/2026-11-10-diagnostic-locations.md), [test ownership](../testing/2026-11-10-test-maintenance-scope.md) and [Notes/i18n independence](../process/2026-09-22-notes-i18n-decoupling.md) retain their own rules. No implemented Note is fully superseded, archived, deleted or rejected. Substantive Wiki content, the maintenance index and complete MVP acceptance remain separate work.
 
+The [shared i18n resource decision](2026-11-11-i18n-resource-ownership.md) refines material placement and configured terminology/template selection without replacing these foundation guarantees.
+
 ## Alternatives considered
 
 **Flatten paths, discovery and hashing:** removes one directory but hides their common responsibility for accessing selected host content. Workspace gives that responsibility an owner without a generic repository framework.
