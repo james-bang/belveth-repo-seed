@@ -71,8 +71,10 @@ export interface TranslationPairingManifest {
   ignore: string[]
   /** Exact sources or directory prefixes that must not have counterparts or sidecars. */
   excluded: string[]
-  /** Project-relative terminology file for briefs; defaults to docs/i18n/terminology.md. */
+  /** Project-relative terminology for Agents, briefs and prompt checks. */
   terminology?: string
+  /** Project-relative template for whole-document reference and prompt checks. */
+  prompt?: string
 }
 
 /** Whether one Markdown or sidecar path belongs to the configured active corpus. */
@@ -111,7 +113,7 @@ export function parseTranslationPairingManifest(value: unknown): TranslationPair
     throw new Error(`${CONFIG_PATH}: i18n must be an object`)
   }
   const record = value as Record<string, unknown>
-  const unsupported = Object.keys(record).filter(field => !['include', 'ignore', 'excluded', 'terminology'].includes(field))
+  const unsupported = Object.keys(record).filter(field => !['include', 'ignore', 'excluded', 'terminology', 'prompt'].includes(field))
   if (unsupported.length > 0) {
     throw new Error(`${CONFIG_PATH}: i18n unsupported field(s): ${unsupported.join(', ')}; every in-scope document is required`)
   }
@@ -120,11 +122,13 @@ export function parseTranslationPairingManifest(value: unknown): TranslationPair
     ignore: manifestStrings(record, 'ignore'),
     excluded: manifestStrings(record, 'excluded'),
   }
-  if (record.terminology !== undefined) {
-    if (typeof record.terminology !== 'string' || !record.terminology.trim() || isAbsolute(record.terminology)) {
-      throw new Error(`${CONFIG_PATH}: i18n.terminology must be a nonempty project-relative file path`)
+  for (const field of ['terminology', 'prompt'] as const) {
+    const path = record[field]
+    if (path === undefined) continue
+    if (typeof path !== 'string' || !path.trim() || isAbsolute(path)) {
+      throw new Error(`${CONFIG_PATH}: i18n.${field} must be a nonempty project-relative file path`)
     }
-    manifest.terminology = record.terminology
+    manifest[field] = path
   }
   for (const pattern of [...manifest.include, ...manifest.ignore]) repoPathMatches('scope-probe.md', pattern)
   return manifest

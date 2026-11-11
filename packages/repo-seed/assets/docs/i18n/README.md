@@ -41,7 +41,7 @@ The practical rule this gate creates: **when a PR edits either side of a paired 
 
 The gate's limit, stated plainly: **a green gate means the pair was confirmed consistent at these exact contents, not that the confirmation was sound.** It checks hashes and Markdown structure; it cannot judge whether the two sides say the same thing, or whether the wording is accurate, well-termed, and natural — that is the reviewer's half of the contract, per [translation-rules.md](translation-rules.md). A re-recorded pair with a sloppy counterpart passes the gate; it must not pass review.
 
-Briefs read the optional terminology file from `i18n.terminology`, relative to the project root; omitted configuration keeps docs/i18n/terminology.md. The file must be inside the project without symlinks. Missing explicit input fails. This setting does not change seed destinations or prompt validation inputs; the project entry selects the terminology used for routine translation.
+Resolve terminology from i18n.terminology and the template from i18n.prompt in the unified configuration, relative to the project root. When omitted, use docs/i18n/terminology.md and docs/i18n/translation-prompt.md. Agents, briefs and prompt checks use the same selected inputs; default links below are navigation only when an override exists. Explicit files replace defaults and fail if missing, outside the project or reached through symlinks. Briefs do not read template bodies. Input selection does not change seed destinations.
 
 ## Scope and exclusions
 

@@ -13,6 +13,8 @@ This skill is available in the public foundation, but its module links and tools
 
 Run this extended workflow only when the user explicitly invokes `dsh-translate-docs` by name. Never select or load it for ordinary documentation work, from another skill, or from an inferred translation need; routine translation follows the one-shot, one-pass rule in [docs/i18n/README.md](../../../docs/i18n/README.md).
 
+Resolve terminology and template inputs through the project’s unified i18n configuration before following default reference links. Explicit i18n.terminology and i18n.prompt paths select the files used by Agents and tools; when omitted, use docs/i18n/terminology.md and docs/i18n/translation-prompt.md. Missing selected files are errors, not a reason to choose another copy.
+
 ## What this skill is
 
 Runtime requirement: this extended workflow requires an agent runtime with subagent delegation. Keep that requirement; if unavailable, report the extended branch as unverified rather than silently replacing it. Routine bilingual maintenance is owned by the pairing contract. Use the host project entry for the configured scope, command aliases, and documentation aggregate; the commands below use stable tool paths. Pairing merges use `repo-seed i18n merge`; prompt rendering is provided by the installed package. This skill does not automatically invoke either.

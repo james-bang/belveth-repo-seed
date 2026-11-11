@@ -1,4 +1,5 @@
 import { requireConfiguration } from '../workspace/config.ts'
+import { readTranslationInput } from './inputs.ts'
 import { checkResult, type Result } from '../result.ts'
 /**
  * Print the minimal-update briefing for out-of-sync translation pairs:
@@ -17,7 +18,6 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
-import { projectPath } from '../workspace/paths.ts'
 import { parseMarkdown } from '../formats/markdown.ts'
 import { parseTranslationPairingRecord, translationPairPaths } from './translation-pairing-record.ts'
 import {
@@ -52,9 +52,7 @@ let checked: string[] = []
 const finish = (code: number) => checkResult('translation-brief', checked, failures, output, code)
 const manifest = parseTranslationPairingManifest(requireConfiguration(root).i18n)
 const isTranslationPairSource = translationPairSourcePredicate(manifest)
-const terminology = readFileSync(manifest.terminology === undefined
-  ? join(root, 'docs/i18n/terminology.md')
-  : projectPath(root, manifest.terminology), 'utf8')
+const terminology = readTranslationInput(root, manifest, 'terminology').text
 
 function isExcluded(file: string): boolean {
   return isTranslationPairingManifestExcluded(file, manifest)

@@ -81,7 +81,7 @@ Reference、Guide、Testing 和 Postmortem 可选资源保留在安装包 `asset
 
 旧 `bv-legacy verify-*` 检查由 `repo-seed lint` 聚合承接；配对写入改为 `repo-seed i18n confirm`，简报改为 `repo-seed i18n brief`，归档写入改为 `repo-seed notes seal --base <commit>`。sidecar、恢复历史和归档格式保留。已有宿主按[配置流程](#configuration-layout)移动清单。Git driver 已注册的宿主按[合并驱动说明](src/foundation/i18n/merge-setup.zh.md)更新路径并验证；不能把修改脚本路径当成自动完成迁移。
 
-简报术语可以在配对清单中选择，见 [i18n 配置](src/foundation/i18n/README.zh.md#internals)。
+Agent 与工具通过统一配置的 i18n.terminology 选择术语，通过可选 i18n.prompt 选择模板；路径缺省时使用交付默认值，显式文件替换默认值且不回退。调整已有输入前先读 [i18n 配置](src/foundation/i18n/README.zh.md#internals)。
 
 ### 维护包内资源
 

@@ -81,7 +81,7 @@ A separate tools-directory installation can execute the CLI with `--project`, bu
 
 Old `bv-legacy verify-*` checks are covered by aggregate `repo-seed lint`; pairing writes become `repo-seed i18n confirm`, briefs become `repo-seed i18n brief`, and archive writes become `repo-seed notes seal --base <commit>`. Sidecars, recovery history and archive formats remain. Existing hosts move their manifests through the [configuration procedure](#configuration-layout). Hosts with a registered Git driver update and verify it through the [merge-driver procedure](src/foundation/i18n/merge-setup.md); changing a script path alone does not establish completed migration.
 
-Briefing terminology can be selected in the pairing manifest; see [i18n configuration](src/foundation/i18n/README.md#internals).
+Agents and tools select terminology through i18n.terminology and the template through optional i18n.prompt in the unified configuration; omitted paths keep the delivered defaults. Explicit files replace defaults without fallback. See [i18n configuration](src/foundation/i18n/README.md#internals) before changing existing inputs.
 
 ### Maintain packaged resources
 

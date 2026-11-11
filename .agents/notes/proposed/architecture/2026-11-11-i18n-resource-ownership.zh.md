@@ -14,11 +14,11 @@ Status: proposed
 
 各 Skill 按任务明确读取契约：日常双语文档读取维护约定/规则及选定术语，按需读取语体样例；显式整篇翻译还读取选定模板作为参考；简报更新优先使用内联工作集；文字、残留清理、审查、精简、Notes 及提交前方法只读适用材料。保留显式调用开关及本地 OpenAI 保护，不新增 Skill 或模型服务。
 
-Agent 与工具使用相同宿主输入：没有覆盖时读取交付的 .agents/references/i18n 文件，已有 terminology 与拟议可选 prompt 字段选择精确宿主文件。无效/缺失输入失败，不隐藏回退包或旧路径。brief 只读术语，check-prompt 读二者，纯渲染 API 继续接收调用方文本。保留默认 golden 字节、既有固定检查样例、整文件 Git blob SHA-1 记录、快照、恢复及合并行为。
+Agent 与工具使用相同宿主输入：没有覆盖时读取交付的 .agents/references/i18n 文件，已有 terminology 与可选 prompt 字段选择精确宿主文件。无效/缺失输入失败，不隐藏回退包或旧路径。brief 只读术语，check-prompt 读二者，纯渲染 API 继续接收调用方文本。保留默认 golden 字节、既有固定检查样例、整文件 Git blob SHA-1 记录、快照、恢复及合并行为。
 
 选择性吸收上游 fcc0ad46 的通用英文 UI sentence case 及同批升级说明方法；保留 Notes 政策，暂缓章节哈希与已实施机械 Note 删除，不引入 DSH 持久化/发布要求，实际采用时记录来源。迁移保留宿主定制、无关正文/配置，修复活动链接及适配 sidecar，仅删除已承接的旧交付文件；退出 i18n 保留共享参考。
 
-通用 UI 大小写及同批迁移说明方法已实施，来源为上游 fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159 的 dsh-prose-standard 与 dsh-create-upgrade-guide。适配不引入 DSH UI 接口、检查命令、固定指南 kind 或版本目录；输入选择及材料归位尚未实施。
+通用 UI 大小写及同批迁移说明方法已实施，来源为上游 fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159 的 dsh-prose-standard 与 dsh-create-upgrade-guide。适配不引入 DSH UI 接口、检查命令、固定指南 kind 或版本目录；输入选择已实施：Agent 与工具共用配置选定的术语/模板路径，配置错误在命令边界失败，brief 不读取模板正文；共享材料归位尚未实施。
 
 保留既有 [MIT 来源声明](../../../../packages/repo-seed/licenses/DSH-NOTICE.txt)。验证：pnpm run test:docs 通过，共 63 组配对、250 个文件，包含提示词契约及交付资源检查；范围差异检查通过。
 

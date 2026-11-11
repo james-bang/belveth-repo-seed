@@ -60,3 +60,4 @@ i18n:
     - docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md
     - docs/records/source-import/designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md
   terminology: packages/repo-seed/assets/docs/i18n/terminology.md
+  prompt: packages/repo-seed/assets/docs/i18n/translation-prompt.md

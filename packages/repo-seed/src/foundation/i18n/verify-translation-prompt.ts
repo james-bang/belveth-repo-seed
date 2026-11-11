@@ -3,6 +3,9 @@ import { checkResult, type Result } from '../result.ts'
 
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { readConfiguration } from '../workspace/config.ts'
+import { parseTranslationPairingManifest } from './translation-pairing.ts'
+import { readTranslationInput } from './inputs.ts'
 import {
   consumeTranslationResponse,
   documentedTranslationPromptPlaceholders,
@@ -16,11 +19,16 @@ import {
 
 export function checkTranslationPrompt(root: string, packageRoot: string, snapshot = false): Result {
 const output: string[] = []
+const checked: string[] = []
+const config = readConfiguration(root)
+const inputs = config?.i18n === undefined ? {} : parseTranslationPairingManifest(config.i18n)
+const prompt = readTranslationInput(root, inputs, 'prompt')
+const terms = readTranslationInput(root, inputs, 'terminology')
+checked.push(prompt.path, terms.path)
+const document = prompt.text
+const terminology = terms.text
 
 try {
-
-  const document = readFileSync(join(root, 'docs/i18n/translation-prompt.md'), 'utf8')
-  const terminology = readFileSync(join(root, 'docs/i18n/terminology.md'), 'utf8')
   // Synthetic reviewed examples, not live documents: editing a paired document must not
   // churn the prompt snapshot. Each pair mirrors the other side's structure and uses
   // terminology-table forms.
@@ -91,7 +99,9 @@ try {
 } catch (error) {
   if ((error as NodeJS.ErrnoException).code) throw error
   const message = error instanceof Error ? error.message : String(error)
-  return checkResult('translation-prompt', ['docs/i18n/translation-prompt.md', 'docs/i18n/terminology.md'], [`verify-translation-prompt: ${message}`])
+  const result = checkResult('translation-prompt', checked, [`verify-translation-prompt: ${message}`])
+  for (const diagnostic of result.diagnostics!) diagnostic.file = prompt.path
+  return result
 }
-return checkResult('translation-prompt', ['docs/i18n/translation-prompt.md', 'docs/i18n/terminology.md'], [], output)
+return checkResult('translation-prompt', checked, [], output)
 }
