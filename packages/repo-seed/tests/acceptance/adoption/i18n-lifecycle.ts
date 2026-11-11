@@ -8,9 +8,9 @@ import { join } from 'node:path'
 import { businessTask, checkpoint, forkHost, hostState, preflight, recordLifecycle, type LifecycleHost } from './lifecycle-host.ts'
 import { disableRule, selectChecks } from './lifecycle-host.ts'
 
-const guide = 'docs/guide/report.md'
-const guideZh = 'docs/guide/report.zh.md'
-const guideMeta = 'docs/guide/report.i18n.yaml'
+const guide = 'docs/examples/report.md'
+const guideZh = 'docs/examples/report.zh.md'
+const guideMeta = 'docs/examples/report.i18n.yaml'
 const scope = '.agents/repo-seed-config.yml'
 const driverKey = 'merge.dsh-translation-pairing.driver'
 const nameKey = 'merge.dsh-translation-pairing.name'
@@ -32,15 +32,15 @@ function rejected(host: LifecycleHost, label: string, command: string[], expecte
 }
 
 function documentTask(host: LifecycleHost, label: string): void {
-  host.run(host.root, `${label}: retained Guide command`, ['sh', '-c', read(host, guide).match(/```sh\n([\s\S]*?)\n```/)![1]], 0, '"count": 3')
+  host.run(host.root, `${label}: retained document command`, ['sh', '-c', read(host, guide).match(/```sh\n([\s\S]*?)\n```/)![1]], 0, '"count": 3')
   businessTask(host, label)
 }
 
 function scopedLifecycle(original: LifecycleHost): void {
   const host = forkHost(original, 'i18n-scope')
-  const reference = 'docs/guide/reference.md'
-  const referenceZh = 'docs/guide/reference.zh.md'
-  const referenceMeta = 'docs/guide/reference.i18n.yaml'
+  const reference = 'docs/examples/reference.md'
+  const referenceZh = 'docs/examples/reference.zh.md'
+  const referenceMeta = 'docs/examples/reference.i18n.yaml'
   host.write(host.root, reference, '# Report reference\n\nEnglish | [中文](reference.zh.md)\n\n<a id="overview"></a>\n\n## Summary\n\nPython 3 reads a JSON integer list from stdin. [Source](../../report.py) owns the count, total and exit-2 behavior; [tests](../../test_report.py) verify it. The report maintainers update this reference after CLI changes.\n')
   host.write(host.root, referenceZh, '# 报表参考\n\n[English](reference.md) | 中文\n\n<a id="overview"></a>\n\n## 摘要\n\nPython 3 从 stdin 读取 JSON 整数列表。[源码](../../report.py)维护数量、总和与退出码 2 的行为；[测试](../../test_report.py)验证该行为。报表维护者在 CLI 变化后更新本文。\n')
   confirm(host, reference, 'confirm reference before withdrawing it from bilingual scope')
@@ -49,14 +49,14 @@ function scopedLifecycle(original: LifecycleHost): void {
   confirm(host, guide, 'confirm active incoming locale links')
   host.check(host.root, 'active reference locale links are equivalent')
   const baseline = checkpoint(host, 'valid bilingual reference checkpoint')
-  preflight(host, ['foundation', 'guide', 'i18n'], baseline)
+  preflight(host, ['foundation', 'i18n'], baseline)
   const retainedReference = new Map([reference, referenceZh, referenceMeta].map(path => [path, read(host, path)]))
   const manifest = readHostConfig(host.root).i18n
   manifest.ignore.push(reference, referenceZh)
   writeHostConfig(host.root, { i18n: manifest })
   rejected(host, 'scope contraction exposes non-equivalent language targets', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide], 1, 'link target')
   host.write(host.root, guideZh, read(host, guideZh).replace('reference.zh.md?view=cli#overview', 'reference.md?view=cli#overview'))
-  host.write(host.root, 'AGENTS.md', read(host, 'AGENTS.md') + '\nReport maintainers own both retained reference language resources. The English [reference](docs/guide/reference.md?view=cli#overview) is authoritative. Its sidecar preserves the last bilingual confirmation and does not attest to later independent edits. Active Guide pairs keep following the configured i18n scope.\n')
+  host.write(host.root, 'AGENTS.md', read(host, 'AGENTS.md') + '\nReport maintainers own both retained reference language resources. The English [reference](docs/examples/reference.md?view=cli#overview) is authoritative. Its sidecar preserves the last bilingual confirmation and does not attest to later independent edits. Active document pairs keep following the configured i18n scope.\n')
   confirm(host, guide, 'confirm shared authoritative target with query and fragment preserved')
   for (const path of [guide, guideZh]) assert.ok(read(host, path).includes('reference.md?view=cli#overview'))
   host.check(host.root, 'contracted scope retains public and active bilingual checks')
@@ -89,7 +89,7 @@ function scopedLifecycle(original: LifecycleHost): void {
   rejected(host, 'restored contracted aggregate rejects the same active drift', ['pnpm', 'run', 'test:docs'], 1, 'out of sync')
   host.run(host.root, 'contracted scope brief recovers its confirmed baseline', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', guide], 0, 'For report CLI users:')
   host.write(host.root, guide, activeEnglish)
-  host.write(host.root, '.gitattributes', '*.py text eol=lf\ndocs/guide/*.i18n.yaml merge=dsh-translation-pairing\ndocs/guide/reference.i18n.yaml merge=union\n')
+  host.write(host.root, '.gitattributes', '*.py text eol=lf\ndocs/examples/*.i18n.yaml merge=dsh-translation-pairing\ndocs/examples/reference.i18n.yaml merge=union\n')
   host.run(host.root, 'register explicitly scoped pairing driver', ['git', 'config', '--local', driverKey, driver])
   host.run(host.root, 'inside scope uses pairing merge policy', ['git', 'check-attr', 'merge', '--', guideMeta], 0, `${guideMeta}: merge: dsh-translation-pairing`)
   host.run(host.root, 'outside scope uses host union policy', ['git', 'check-attr', 'merge', '--', referenceMeta], 0, `${referenceMeta}: merge: union`)
@@ -116,8 +116,8 @@ function scopedLifecycle(original: LifecycleHost): void {
   assert.ok(read(host, referenceMeta).includes('# host review: right'))
   for (const line of retainedReference.get(referenceMeta)!.trim().split('\n')) assert.ok(read(host, referenceMeta).includes(line))
   host.check(host.root, 'merged contracted scope aggregate')
-  documentTask(host, 'retained Guide after scope contraction')
-  recordLifecycle(host, 'i18n-partial-scope-and-actual-merge', ['foundation', 'guide', 'i18n'], baseline)
+  documentTask(host, 'retained document after scope contraction')
+  recordLifecycle(host, 'i18n-partial-scope-and-actual-merge', ['foundation', 'i18n'], baseline)
 }
 
 function completeLifecycle(original: LifecycleHost, registration: 'unregistered' | 'registered' | 'previous-values'): void {
@@ -137,7 +137,7 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   }
   const priorConfig = host.run(host.root, 'record configuration before optional registration', ['git', 'config', '--local', '--list'])
   if (registration !== 'unregistered') {
-    host.write(host.root, '.gitattributes', attributes + 'docs/guide/*.i18n.yaml merge=dsh-translation-pairing\n')
+    host.write(host.root, '.gitattributes', attributes + 'docs/examples/*.i18n.yaml merge=dsh-translation-pairing\n')
     host.run(host.root, 'explicit pairing driver registration', ['git', 'config', '--local', driverKey, driver])
     host.run(host.root, 'explicit pairing name registration', ['git', 'config', '--local', nameKey, 'Bilingual pairing records'])
   }
@@ -145,7 +145,7 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   const snapshots = host.run(host.root, 'inventory snapshot recovery refs before exit', ['git', 'for-each-ref', '--format=%(refname) %(objectname)', snapshotPrefix])
   assert.notEqual(snapshots, '')
   const baseline = checkpoint(host, `valid ${registration} i18n exit checkpoint`)
-  preflight(host, ['foundation', 'guide'], baseline)
+  preflight(host, ['foundation'], baseline)
   const record = read(host, guideMeta)
   const confirmedEnglish = read(host, guide)
   const confirmedChinese = read(host, guideZh)
@@ -172,7 +172,7 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   }
   assert.equal(host.run(host.root, 'verify original config values restored exactly', ['git', 'config', '--local', '--list']), priorConfig)
   assert.equal(read(host, '.gitattributes'), attributes)
-  host.run(host.root, 'withdrawn Guide sidecars have no pairing merge attribute', ['git', 'check-attr', 'merge', '--', guideMeta], 0, 'merge: unspecified')
+  host.run(host.root, 'withdrawn document sidecars have no pairing merge attribute', ['git', 'check-attr', 'merge', '--', guideMeta], 0, 'merge: unspecified')
   const pkg = JSON.parse(packageBefore)
   pkg.scripts['test:docs'] = 'repo-seed lint'
   selectChecks(host, ['docs'])
@@ -182,7 +182,7 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   assert.ok(existsSync(join(host.root, scope)))
   assert.equal(readHostConfig(host.root).i18n, undefined)
   host.write(host.root, 'package.json', JSON.stringify(pkg, null, 2) + '\n')
-  host.write(host.root, 'AGENTS.md', routingBefore.replace(/^i18n is adopted.*\n/m, '') + '\nReport maintainers maintain the English Guide under its existing content contract and public checks. Retained Chinese documents are independent reading resources; their sidecars record the last bilingual confirmation. The English report guide owns the current commands and recovery behavior.\n')
+  host.write(host.root, 'AGENTS.md', routingBefore.replace(/^i18n is adopted.*\n/m, '') + '\nReport maintainers maintain the English document under its existing content contract and public checks. Retained Chinese documents are independent reading resources; their sidecars record the last bilingual confirmation. The English report guide owns the current commands and recovery behavior.\n')
   host.run(host.root, 'shared i18n references survive withdrawal', ['git', 'diff', '--exit-code', '--', ...shared])
   for (const path of shared) assert.ok(existsSync(join(host.root, path)))
   for (const [path, bytes] of host.stableFiles) assert.ok(readFileSync(join(host.root, path)).equals(bytes), `i18n exit changed retained stable material ${path}`)
@@ -190,15 +190,15 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   assert.notEqual(read(host, guide), confirmedEnglish)
   assert.equal(read(host, guideZh), confirmedChinese)
   assert.equal(read(host, guideMeta), record)
-  host.check(host.root, 'monolingual Guide maintenance after complete i18n exit')
+  host.check(host.root, 'monolingual document maintenance after complete i18n exit')
   host.run(host.root, 'remaining public tools run after i18n exit', ['pnpm', 'run', 'docs:lint'])
   documentTask(host, 'complete i18n exit')
   for (const [path, text] of retained) assert.equal(read(host, path), text)
   assert.equal(host.run(host.root, 'snapshot recovery refs survive complete exit', ['git', 'for-each-ref', '--format=%(refname) %(objectname)', snapshotPrefix]), snapshots)
   assert.equal(host.run(host.root, 'confirmed English content remains recoverable after exit', ['git', 'cat-file', 'blob', oldBlob]), confirmedEnglish)
   checkpoint(host, `complete ${registration} i18n exit`)
-  recordLifecycle(host, `i18n-complete-exit-${registration}`, ['foundation', 'guide'], baseline)
-  host.selected = ['guide']
+  recordLifecycle(host, `i18n-complete-exit-${registration}`, ['foundation'], baseline)
+  host.selected = []
 
   if (registration === 'registered') {
     host.run(host.root, 'create post-exit left merge branch', ['git', 'switch', '-c', 'exit-merge-left'])
@@ -225,10 +225,10 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
     clean.run(clean.root, 'clean exit clone retains trustworthy pre-exit commit', ['git', 'cat-file', '-e', `${baseline}^{commit}`])
     clean.check(clean.root, 'clean exit clone runs remaining checks')
     documentTask(clean, 'clean clone after complete i18n exit')
-    recordLifecycle(clean, 'i18n-exit-clean-clone', ['foundation', 'guide'], baseline)
+    recordLifecycle(clean, 'i18n-exit-clean-clone', ['foundation'], baseline)
   }
 
-  preflight(host, ['foundation', 'guide', 'i18n'], baseline)
+  preflight(host, ['foundation', 'i18n'], baseline)
   host.run(host.root, 'readoption keeps exact shared i18n materials', ['git', 'diff', '--exit-code', '--', ...shared])
   host.write(host.root, 'package.json', packageBefore)
   const originalConfiguration = parseYaml(configBefore)
@@ -243,12 +243,12 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   host.write(host.root, guideZh, confirmedChinese.replace('面向报表 CLI 用户：', '面向本地报表 CLI 用户：'))
   confirm(host, guide, 'confirm reviewed and synchronized readopted pair')
   host.check(host.root, 'readopted i18n aggregate')
-  documentTask(host, 'readopted bilingual Guide')
+  documentTask(host, 'readopted bilingual document')
   assert.equal(host.run(host.root, 'readoption preserves other driver and original configuration', ['git', 'config', '--local', '--list']), priorConfig)
   host.run(host.root, 'original snapshot ref remains addressable after readoption', ['git', 'cat-file', '-e', `${snapshotPrefix}${oldBlob}^{blob}`])
   checkpoint(host, `readopt i18n after ${registration} exit`)
-  recordLifecycle(host, `i18n-readopt-${registration}`, ['foundation', 'guide', 'i18n'], baseline)
-  host.selected = ['guide', 'i18n']
+  recordLifecycle(host, `i18n-readopt-${registration}`, ['foundation', 'i18n'], baseline)
+  host.selected = ['i18n']
   if (registration === 'registered') {
     const clean = forkHost(host, 'clean-readoption', true)
     assert.equal(clean.run(clean.root, 'readoption clone starts without local snapshot refs', ['git', 'for-each-ref', '--format=%(refname)', snapshotPrefix]), '')
@@ -256,18 +256,18 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
     assert.equal(clean.run(clean.root, 'readoption clone recovers pre-exit confirmed content', ['git', 'cat-file', 'blob', oldBlob]), confirmedEnglish)
     clean.check(clean.root, 'clean readoption clone runs bilingual checks')
     documentTask(clean, 'clean clone after i18n readoption')
-    recordLifecycle(clean, 'i18n-readoption-clean-clone', ['foundation', 'guide', 'i18n'], baseline)
+    recordLifecycle(clean, 'i18n-readoption-clean-clone', ['foundation', 'i18n'], baseline)
   }
 }
 
 function interruptedLifecycle(original: LifecycleHost): void {
   const host = forkHost(original, 'i18n-interruption')
-  host.write(host.root, '.gitattributes', '*.py text\ndocs/guide/*.i18n.yaml merge=dsh-translation-pairing\n')
+  host.write(host.root, '.gitattributes', '*.py text\ndocs/examples/*.i18n.yaml merge=dsh-translation-pairing\n')
   host.run(host.root, 'register pairing driver for interrupted exit', ['git', 'config', '--local', driverKey, driver])
   host.run(host.root, 'record inherited first driver label', ['git', 'config', '--local', '--add', nameKey, 'Bilingual pairing records'])
   host.run(host.root, 'record conflicting additional driver label', ['git', 'config', '--local', '--add', nameKey, 'Host override'])
   const baseline = checkpoint(host, 'registered host before interrupted exit')
-  preflight(host, ['foundation', 'guide'], baseline)
+  preflight(host, ['foundation'], baseline)
   host.write(host.root, 'report.py', read(host, 'report.py') + '\n# Unrelated host work must survive exit recovery.\n')
   host.write(host.root, 'host-work.txt', 'Unrelated untracked work.\n')
   const originalState = hostState(host)
@@ -309,10 +309,10 @@ function interruptedLifecycle(original: LifecycleHost): void {
   assert.equal(host.run(host.root, 'driver remains registered after merge interruption', ['git', 'config', '--local', '--get', driverKey]).trim(), driver)
   host.check(host.root, 'restored original combination after merge abort')
   documentTask(host, 'unresolved merge recovery')
-  recordLifecycle(host, 'i18n-interrupted-exit-and-scoped-recovery', ['foundation', 'guide', 'i18n'], baseline)
+  recordLifecycle(host, 'i18n-interrupted-exit-and-scoped-recovery', ['foundation', 'i18n'], baseline)
 }
 
-/** Each scenario starts from the caller's clean, maintained Guide+i18n Git checkpoint. */
+/** Each scenario starts from the caller's clean, maintained document+i18n Git checkpoint. */
 export function verifyI18nLifecycle(host: LifecycleHost): void {
   scopedLifecycle(host)
   for (const registration of ['unregistered', 'registered', 'previous-values'] as const) completeLifecycle(host, registration)

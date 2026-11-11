@@ -9,7 +9,6 @@ import { dirname, join, resolve } from 'node:path'
 
 import { packCli, materialFixture } from './package-install.ts'
 
-import { capabilitySamples } from './fixtures/capability-samples.ts'
 import { verifyContentLifecycle } from './content-lifecycle.ts'
 import { verifyI18nLifecycle } from './i18n-lifecycle.ts'
 import { disableRule, lifecycleResults, type LifecycleHost } from './lifecycle-host.ts'
@@ -18,7 +17,6 @@ import { verifyEmptyNotesExit, verifyMonolingualNotes, verifyNotesLifecycle } fr
 const seed = resolve(import.meta.dirname, '../../..')
 const temporary = mkdtempSync(join(tmpdir(), 'seed-adoption-'))
 const results: { label: string; command: string[]; cwd: string; expected: number; status: number | null; output: string; stdout: string; stderr: string; input?: string; negativeControlCaught?: boolean }[] = []
-const generatedDocuments: { host: string; template: string; output: string; facts: string[] }[] = []
 const stableDeliveries: { host: string; files: number; projectConfiguration: string[]; identities: Record<string, string> }[] = []
 const plan = JSON.parse(readFileSync(join(seed, 'tests/acceptance/adoption/fixtures/materials.json'), 'utf8')) as {
   foundation: { files: string[] }
@@ -56,11 +54,7 @@ function check(root: string, label: string, expected = 0, diagnostic?: string) {
 try {
   for (const [name, modules] of [
     ['public', []],
-    ['guide-mono', ['guide']],
-    ['guide-i18n', ['guide', 'i18n']],
-    ['reference-mono', ['reference']], ['reference-i18n', ['reference', 'i18n']],
-    ['testing-mono', ['testing']], ['testing-i18n', ['testing', 'i18n']],
-    ['postmortem-mono', ['postmortem']], ['postmortem-i18n', ['postmortem', 'i18n']],
+    ['i18n', ['i18n']],
     ['notes-mono', ['notes']], ['notes', ['notes', 'i18n']],
     ['full', Object.keys(plan.modules)],
     ['notes-empty', ['notes', 'i18n']],
@@ -152,14 +146,12 @@ try {
         include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'handbook/**/*.md', 'engineering/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'],
         ignore: selected.has('notes') ? ['.agents/notes/archived/**/*.md'] : [],
       })
-      if (bilingual) writeHostConfig(root, { i18n: { include: ['docs/AGENTS.md', ...['guide', 'reference', 'testing', 'postmortem'].filter(module => selected.has(module)).map(module => `docs/${module}/**/*.md`), 'handbook/**/*.md', ...(selected.has('notes') ? ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'] : []), 'engineering/methods.md'], ignore: selected.has('notes') ? ['.agents/notes/archived/**/*.md'] : [], excluded: selected.has('notes') ? ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] : [] } })
+      if (bilingual) writeHostConfig(root, { i18n: { include: ['docs/AGENTS.md', 'docs/examples/**/*.md', 'handbook/**/*.md', ...(selected.has('notes') ? ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'] : []), 'engineering/methods.md'], ignore: selected.has('notes') ? ['.agents/notes/archived/**/*.md'] : [], excluded: selected.has('notes') ? ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] : [] } })
 
       let routing = '\nUse [public documentation rules](docs/AGENTS.md). [Source](report.py) and [business tests](test_report.py) own behavior. Run `pnpm run test:docs` for documentation, `pnpm run docs:lint` for installed link checks; these commands are declared in [package.json](package.json). [Markdown scope](.agents/repo-seed-config.yml) covers adopted reference materials and project documents.\n'
-      if (selected.has('guide')) routing += '\nGuide is adopted. Read its [module entry](docs/guide/README.md) before writing or reviewing a guide, then execute the documented Python commands. Project guide navigation belongs in the root README.\n'
       if (bilingual) routing += '\ni18n is adopted for [the configured content scope](.agents/repo-seed-config.yml). Follow [bilingual maintenance](.agents/references/i18n/maintenance.md) for that scope. The root README and existing RFC remain monolingual.\n'
       else routing += '\nProject documents use English. The adopted reference materials retain their supplied language versions; project documents do not require translation or pairing records.\n'
       routing += '\nActual facts: [architecture](engineering/system.md), [contributor setup](engineering/CONTRIBUTING.md), [tests and compatibility](engineering/quality.md). Missing facts or commands must be reported before use; templates are not facts.\n'
-      for (const module of ['reference', 'testing', 'postmortem']) if (selected.has(module)) routing += `\n${module} is adopted. Use its [module entry](docs/${module}/README.md); the root README owns project page navigation.\n`
       routing += '\nUse [simplification](.agents/skills/dsh-find-simplifications/SKILL.md), [validation selection](.agents/skills/dsh-pre-push-checks/SKILL.md) and [code review](.agents/skills/dsh-code-review/SKILL.md) with the actual engineering facts above.\n'
       if (selected.has('notes')) routing += '\nNotes is adopted for non-trivial changes. Read [Notes rules](.agents/notes/README.md) and the [archive workflow](.agents/skills/dsh-archive-agent-notes/SKILL.md); preserve existing history and run its three declared checks in test:docs. Active Notes follow the project language scope; archives use historical ignore and retain inbound-link checks.\n'
       if (adoptionPath === 'existing') routing += '\nUse the existing [decision owner](docs/rfc/integer-input.md) for the integer-input contract.\n'
@@ -203,15 +195,15 @@ try {
         continue
       }
 
-      const guide = 'docs/guide/report.md'
-      const guideZh = 'docs/guide/report.zh.md'
-      const guideMeta = 'docs/guide/report.i18n.yaml'
-      const english = "# Generate a report\n\n## Summary\n\nGenerate a count and total from a JSON integer list with the Python CLI.\n\n## Table of Contents\n\n- [Prerequisites](#start)\n- [Run](#run)\n- [Invalid input](#invalid)\n- [Maintenance](#maintenance)\n\n<a id=\"start\"></a>\n\n## Prerequisites\n\nFor CLI users: install Python 3 and work from the repository root.\n\n<a id=\"run\"></a>\n\n## Run\n\n```sh\nprintf '[2, -1, 3]\\n' | python3 report.py\n```\n\nExpect count 3 and total 4.\n\n<a id=\"invalid\"></a>\n\n## Invalid input\n\nRun the CLI with `[true]` on stdin. It exits 2 with the integer-list diagnostic and no JSON result. Retry with `[]`; expect count 0 and total 0. These commands do not write files.\n\n<a id=\"maintenance\"></a>\n\n## Maintenance\n\n[Source](../../report.py) and [tests](../../test_report.py) own the behavior. Recheck this guide after CLI changes. Follow the [Guide contract](SCHEMA.md); the [project entry](../../README.md) owns navigation.\n\n## Dev Note\n\nNone.\n"
-      const chinese = "# 生成报表\n\n## 摘要\n\n使用 Python CLI 计算 JSON 整数列表的数量与总和。\n\n## 目录\n\n- [前提](#start)\n- [运行](#run)\n- [非法输入](#invalid)\n- [维护](#maintenance)\n\n<a id=\"start\"></a>\n\n## 前提\n\n面向 CLI 用户：安装 Python 3，并在仓库根目录操作。\n\n<a id=\"run\"></a>\n\n## 运行\n\n```sh\nprintf '[2, -1, 3]\\n' | python3 report.py\n```\n\n预期数量为 3、总和为 4。\n\n<a id=\"invalid\"></a>\n\n## 非法输入\n\n运行 CLI，以 `[true]` 为 stdin。它返回 2 和整数列表诊断，不产生 JSON 结果。改用 `[]` 重试，预期数量与总和均为 0。这些命令不写文件。\n\n<a id=\"maintenance\"></a>\n\n## 维护\n\n[源码](../../report.py)和[测试](../../test_report.py)维护行为。CLI 变化后重新核对本指南。遵循 [Guide 契约](SCHEMA.zh.md)；[项目入口](../../README.md)负责导航。\n\n## 开发备注\n\n无。\n"
-      if (selected.has('guide')) {
+      const guide = 'docs/examples/report.md'
+      const guideZh = 'docs/examples/report.zh.md'
+      const guideMeta = 'docs/examples/report.i18n.yaml'
+      const english = "# Generate a report\n\n## Summary\n\nGenerate a count and total from a JSON integer list with the Python CLI.\n\n## Table of Contents\n\n- [Prerequisites](#start)\n- [Run](#run)\n- [Invalid input](#invalid)\n- [Maintenance](#maintenance)\n\n<a id=\"start\"></a>\n\n## Prerequisites\n\nFor CLI users: install Python 3 and work from the repository root.\n\n<a id=\"run\"></a>\n\n## Run\n\n```sh\nprintf '[2, -1, 3]\\n' | python3 report.py\n```\n\nExpect count 3 and total 4.\n\n<a id=\"invalid\"></a>\n\n## Invalid input\n\nRun the CLI with `[true]` on stdin. It exits 2 with the integer-list diagnostic and no JSON result. Retry with `[]`; expect count 0 and total 0. These commands do not write files.\n\n<a id=\"maintenance\"></a>\n\n## Maintenance\n\n[Source](../../report.py) and [tests](../../test_report.py) own the behavior. Recheck this guide after CLI changes. Follow the [documentation rules](../AGENTS.md); the [project entry](../../README.md) owns navigation.\n\n## Dev Note\n\nNone.\n"
+      const chinese = "# 生成报表\n\n## 摘要\n\n使用 Python CLI 计算 JSON 整数列表的数量与总和。\n\n## 目录\n\n- [前提](#start)\n- [运行](#run)\n- [非法输入](#invalid)\n- [维护](#maintenance)\n\n<a id=\"start\"></a>\n\n## 前提\n\n面向 CLI 用户：安装 Python 3，并在仓库根目录操作。\n\n<a id=\"run\"></a>\n\n## 运行\n\n```sh\nprintf '[2, -1, 3]\\n' | python3 report.py\n```\n\n预期数量为 3、总和为 4。\n\n<a id=\"invalid\"></a>\n\n## 非法输入\n\n运行 CLI，以 `[true]` 为 stdin。它返回 2 和整数列表诊断，不产生 JSON 结果。改用 `[]` 重试，预期数量与总和均为 0。这些命令不写文件。\n\n<a id=\"maintenance\"></a>\n\n## 维护\n\n[源码](../../report.py)和[测试](../../test_report.py)维护行为。CLI 变化后重新核对本指南。遵循 [文档规则](../AGENTS.zh.md)；[项目入口](../../README.md)负责导航。\n\n## 开发备注\n\n无。\n"
+      if (name === 'i18n' || name === 'full') {
         if (bilingual) pair(root, guide, english, chinese)
         else write(root, guide, english)
-        write(root, 'README.md', readFileSync(join(root, 'README.md'), 'utf8') + '\nRead [Generate a report](docs/guide/report.md) for prerequisites, commands and recovery.\n')
+        write(root, 'README.md', readFileSync(join(root, 'README.md'), 'utf8') + '\nRead [Generate a report](docs/examples/report.md) for prerequisites, commands and recovery.\n')
         run(root, 'guide documented command', ['sh', '-c', readFileSync(join(root, guide), 'utf8').match(/```sh\n([\s\S]*?)\n```/)![1]], 0, '"total": 4')
         run(root, 'guide invalid-input diagnostic', ['python3', 'report.py'], 2, 'expected a JSON list of integers', '[true]')
         run(root, 'guide recovery command', ['python3', 'report.py'], 0, '"count": 0', '[]')
@@ -247,7 +239,7 @@ try {
           write(root, guideMeta, beforeRecord)
           run(root, 'scope excludes root confirmation', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', 'README.md'], 2, 'not an in-scope pair')
           run(root, 'scope excludes root briefing', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', 'README.md'], 2, 'not an in-scope documentation pair')
-          write(root, guideZh, beforeZh.replace('(SCHEMA.zh.md)', '(SCHEMA.md)'))
+          write(root, guideZh, beforeZh.replace('(../AGENTS.zh.md)', '(../AGENTS.md)'))
           run(root, 'record wrong-locale negative fixture', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', guide])
           run(root, 'scoped wrong-locale link rejected', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide], 1, 'wrong locale')
           write(root, guideZh, beforeZh)
@@ -284,7 +276,7 @@ try {
       } else {
         write(root, 'README.md', readFileSync(join(root, 'README.md'), 'utf8') + '\nThe CLI rejects booleans and leaves its input unchanged.\n')
         check(root, 'public README update without optional capabilities')
-        assert.ok(!existsSync(join(root, 'docs/guide')))
+        assert.ok(!existsSync(join(root, 'docs/examples')))
       }
       if (!bilingual) {
         assert.ok(!existsSync(join(root, 'docs/i18n')))
@@ -294,64 +286,6 @@ try {
       assert.ok(!existsSync(join(root, 'README.i18n.yaml')))
       if (adoptionPath === 'existing') assert.equal(readFileSync(join(root, 'docs/rfc/integer-input.md'), 'utf8'), originalDecision)
 
-      for (const [module, sample] of Object.entries(capabilitySamples)) {
-        if (!selected.has(module)) continue
-        const path = `docs/${module}/${sample.name}.md`
-        if (bilingual) pair(root, path, sample.en, sample.zh)
-        else write(root, path, sample.en)
-        write(root, 'README.md', readFileSync(join(root, 'README.md'), 'utf8') + `\nRead [${module} example](${path}).\n`)
-        if (bilingual) run(root, `confirm ${module} example`, ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', path])
-        check(root, `${module} complete sample`)
-        const before = readFileSync(join(root, path), 'utf8')
-        write(root, path, before + '\n[Broken](missing-content-target.md)\n')
-        check(root, `${module} broken link rejected`, 1, 'missing-content-target.md')
-        write(root, path, before + '\nHard wrapped\nparagraph.\n')
-        check(root, `${module} formatting rejected`, 1, 'hard-wrapped')
-        write(root, path, before)
-        if (bilingual) {
-          write(root, path, before + '\nRecheck after CLI changes.\n')
-          check(root, `${module} one-sided change rejected`, 1, 'out of sync')
-          const zhPath = path.replace('.md', '.zh.md')
-          const beforeZh = readFileSync(join(root, zhPath), 'utf8')
-          write(root, zhPath, beforeZh + '\nCLI 变化后重新核查。\n')
-          run(root, `confirm ${module} maintenance`, ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', path])
-          const currentZh = readFileSync(join(root, zhPath), 'utf8')
-          rmSync(join(root, zhPath))
-          run(root, `${module} incomplete pair rejected`, ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', path], 1, 'incomplete pair')
-          write(root, zhPath, currentZh)
-        } else {
-          assert.ok(!existsSync(join(root, path.replace('.md', '.zh.md'))))
-          assert.ok(!existsSync(join(root, path.replace('.md', '.i18n.yaml'))))
-        }
-        check(root, `${module} restored sample`)
-      }
-      if (selected.has('reference')) {
-        const source = readFileSync(join(root, 'report.py'), 'utf8')
-        run(root, 'subsystem ownership and failure guarantees', ['python3', '-c', 'from report import summarize; values=[2,-1,3]; result=summarize(values); assert values == [2,-1,3]; result["count"]=99; assert summarize(values)["count"] == 3; print("input retained; result independently owned")'], 0, 'input retained')
-        write(root, 'report.py', source + '\n\ndef summarize_nonempty(values):\n    """Summarize an integer list; reject empty input with ValueError."""\n    result = summarize(values)\n    if result["count"] == 0:\n        raise ValueError("expected a nonempty integer list")\n    return result\n')
-        run(root, 'new subsystem API is observable', ['python3', '-c', 'from report import summarize_nonempty; assert summarize_nonempty([2]) == {"count":1,"total":2}; print("new public behavior")'], 0, 'new public behavior')
-        run(root, 'new subsystem API empty rejection', ['python3', '-c', 'from report import summarize_nonempty; summarize_nonempty([])'], 1, 'ValueError: expected a nonempty integer list')
-        run(root, 'old tests alone miss new API documentation obligation', ['pnpm', 'test'], 0, 'OK')
-        for (const [suffix, text] of [['.md', 'summarize_nonempty(values) delegates integer validation to summarize and additionally raises ValueError: expected a nonempty integer list for empty input. It returns the same count/total fields for nonempty lists; ownership and no-file-effect guarantees are unchanged.'], ['.zh.md', 'summarize_nonempty(values) 委托 summarize 校验整数，空输入额外触发 ValueError：expected a nonempty integer list。非空列表返回相同的 count/total 字段；数据归属与不写文件保证相同。']]) {
-          if (suffix === '.zh.md' && !bilingual) continue
-          const path = 'docs/reference/report' + suffix
-          write(root, path, readFileSync(join(root, path), 'utf8').replace('<a id="evidence"></a>', `${text}\n\n<a id="evidence"></a>`))
-        }
-        if (bilingual) run(root, 'confirm new subsystem behavior reference', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', 'docs/reference/report.md'])
-        check(root, 'new public API reference maintained')
-      }
-      if (selected.has('guide')) {
-        const before = run(root, 'cookbook initial file state', ['git', 'status', '--short', '--untracked-files=all'])
-        const commands = [...readFileSync(join(root, 'docs/guide/check-input.md'), 'utf8').matchAll(/```sh\n([\s\S]*?)\n```/g)].map(match => match[1]!)
-        assert.equal(commands.length, 3)
-        run(root, 'cookbook documented rejection', ['sh', '-c', commands[0]!], 2, 'expected a JSON list of integers')
-        assert.equal(results.at(-1)!.stdout, '')
-        run(root, 'cookbook documented recovery', ['sh', '-c', commands[1]!], 0, '"count": 0')
-        assert.equal(results.at(-1)!.stderr, '')
-        assert.equal(run(root, 'cookbook CLI has no file effects', ['git', 'status', '--short', '--untracked-files=all']), before)
-        run(root, 'cookbook repeated recovery', ['sh', '-c', commands[1]!], 0, '"total": 0')
-        run(root, 'cookbook final independent tests', ['sh', '-c', commands[2]!], 0, 'OK')
-      }
       {
         const original = readFileSync(join(root, 'report.py'), 'utf8')
         const injected = original.replace('type(value) is not int', 'not isinstance(value, int)')
@@ -367,67 +301,6 @@ try {
         run(root, 'restored business suite', ['pnpm', 'test'], 0, 'OK')
         run(root, 'restored CLI rejection', ['python3', 'report.py'], 2, 'expected a JSON list of integers', '[true]')
         assert.equal(results.at(-1)!.stdout, '')
-      }
-      if (['reference', 'guide', 'testing'].some(module => selected.has(module))) {
-        const facts = {
-          architecture: {
-            en: ['Python callers and stdin CLI users summarize integer lists locally. No network service or persistent store exists. [Source](../report.py) owns the public entry.', 'The CLI parses stdin JSON, calls summarize, then prints JSON. summarize returns count and total without changing the input. Invalid JSON or invalid values exit 2 with stderr and no result.', 'The actual [architecture owner](../engineering/system.md), [source](../report.py), [tests](../test_report.py) and [project decision owner](../engineering/decisions.md) maintain contracts and rationale. No extension registry is provided. Recheck this overview when composition changes.'],
-            zh: ['Python 调用者与 stdin CLI 用户在本地汇总整数列表。没有网络服务或持久存储。[源码](../report.py)维护公开入口。', 'CLI 解析 stdin JSON，调用 summarize 并输出 JSON。summarize 返回 count 与 total，不修改输入。非法 JSON 或非法值以退出码 2 结束，输出 stderr 而无结果。', '实际[架构归属](../engineering/system.md)、[源码](../report.py)、[测试](../test_report.py)和[项目决定归属](../engineering/decisions.md)维护契约及理由。不提供扩展注册表。组成变化时重新核对本概述。'],
-          },
-          development: {
-            en: ['Use Python 3 from the repository root. No third-party business package or startup service is required. Run python3 report.py with stdin [2,-1,3]; expect count 3 and total 4. A missing Python executable blocks execution.', 'Use [contributor instructions](../engineering/CONTRIBUTING.md), [testing instructions](../engineering/quality.md) and [project rules](../AGENTS.md) for commands, maintenance scope and decision lifecycle. Verify the current branch and comparison base before reviewing changes.', 'Run python3 -m unittest -v and python3 -m py_compile report.py from the root. Restore valid input after exit 2 and rerun. Documentation checks are separate. No installed hook, remote CI or nonlocal platform result is claimed.'],
-            zh: ['使用 Python 3，从仓库根目录执行。无需第三方业务包或启动服务。运行 python3 report.py，以 [2,-1,3] 为 stdin，预期 count 3 和 total 4。Python 程序缺失会阻塞执行。', '使用[贡献说明](../engineering/CONTRIBUTING.md)、[测试说明](../engineering/quality.md)与[项目规则](../AGENTS.md)查询命令、维护范围及决定生命周期。审查变更前核实当前分支与比较基线。', '从根目录运行 python3 -m unittest -v 和 python3 -m py_compile report.py。退出码为 2 时修正输入后复跑。文档检查独立执行。不声称存在已安装 hook、远端 CI 或其他平台结果。'],
-          },
-          testing: {
-            en: ['Run python3 -m unittest -v from the root. [Tests](../test_report.py) cover ordinary and empty lists plus boolean/non-list rejection; failure exits nonzero. The boolean regression detects the broader isinstance predicate. Documentation and tool type checks do not prove Python behavior.', 'The CLI uses stdin/stdout/stderr and writes no project files. Tests may create ignored bytecode caches. The acceptance fixture owns source restoration after defect injection. No port, credentials or external service is needed.', 'Current evidence covers this local Python runtime. [Quality instructions](../engineering/quality.md) own test scope. Semantic review checks missing guarantees and new interfaces; no coverage percentage, remote CI or untested platform support is inferred.'],
-            zh: ['从根目录运行 python3 -m unittest -v。[测试](../test_report.py)覆盖普通、空列表及布尔值、非列表拒绝；失败返回非零状态。布尔值回归能够发现更宽泛的 isinstance 谓词。文档与工具类型检查不证明 Python 行为。', 'CLI 使用 stdin/stdout/stderr，不写项目文件。测试可能创建已忽略的字节码缓存。验收样例负责缺陷注入后的源码恢复。无需端口、凭据或外部服务。', '当前证据覆盖本地 Python 运行时。[质量说明](../engineering/quality.md)维护测试范围。语义审查检查遗漏保证与新增接口，不推断覆盖率、远端 CI 或未测试平台支持。'],
-          },
-        }
-        const topicModules: Record<string, string> = { architecture: 'reference', development: 'guide', testing: 'testing' }
-        for (const [topic, content] of Object.entries(facts)) {
-          if (!selected.has(topicModules[topic]!)) continue
-          for (const [locale, paragraphs] of Object.entries(content)) {
-            if (locale === 'zh' && !bilingual) continue
-            const suffix = locale === 'en' ? '.md' : '.zh.md'
-            const template = `docs/${topicModules[topic]}/${topic}${suffix}`
-            const output = `handbook/${topic}${suffix}`
-            let body = readFileSync(join(root, template), 'utf8').replaceAll('../../AGENTS.md', '../AGENTS.md')
-            const summaries: Record<string, { en: string; zh: string }> = {
-              architecture: { en: 'The Python CLI validates stdin integer lists and returns count and total without persistent state.', zh: 'Python CLI 校验 stdin 整数列表，返回 count 与 total，不保留持久状态。' },
-              development: { en: 'Contributors run the local Python CLI and business checks from the repository root.', zh: '贡献者从仓库根目录运行本地 Python CLI 与业务检查。' },
-              testing: { en: 'Python tests check counts, totals and invalid-input rejection; documentation checks run separately.', zh: 'Python 测试检查数量、总和及非法输入拒绝，文档检查独立执行。' },
-            }
-            const summary = summaries[topic]![locale as 'en' | 'zh']
-            body = body.replace(/^description: .*$/m, `description: "${summary}"`)
-            body = body.replace(/(## (?:Summary|摘要)\n\n)[\s\S]*?(?=\n## (?:Table of Contents|目录))/, `$1${summary}\n`)
-            body = body.replace(locale === 'en' ? /# Project (\w+) template/ : /# 项目(.+)模板/, locale === 'en' ? '# Project $1 facts' : '# 项目$1事实')
-            body = body.replace(/(## (?:Template status|模板状态)\n\n)[\s\S]*?(?=\n<a id="section-2">)/, `$1${locale === 'en' ? 'Filled from verified Python host facts; the source template remains unchanged.' : '已依据核实的 Python 宿主事实填写；原模板保持不变。'}\n`)
-            for (let index = 0; index < 3; index++) {
-              const section = index + 2
-              const next = section === 4 ? '## (?:Dev Note|开发备注)' : `<a id="section-${section + 1}">`
-              body = body.replace(new RegExp(`(<a id="section-${section}"></a>\\n\\n## [^\\n]+\\n\\n)[\\s\\S]*?(?=\\n${next})`), `$1${paragraphs[index]}\n`)
-            }
-            if (!bilingual) body = body.replace(/^English \| \[中文\].*\n\n/m, '')
-            assert.ok(!/Fill in |Template —|填写与|模板——|Trace one real input/.test(body), `unfilled template prompts in ${output}`)
-            write(root, output, body)
-            generatedDocuments.push({ host: `${adoptionPath}-${name}`, template, output, facts: ['report.py', 'test_report.py', ...Object.keys(factPages)] })
-          }
-          if (bilingual) run(root, `confirm generated ${topic} facts`, ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', `handbook/${topic}.md`])
-          else assert.ok(!existsSync(join(root, `handbook/${topic}.i18n.yaml`)))
-          write(root, 'README.md', readFileSync(join(root, 'README.md'), 'utf8') + `\nRead [${topic} facts](handbook/${topic}.md).\n`)
-        }
-        run(root, 'generated facts documented CLI', ['python3', 'report.py'], 0, '"total": 4', '[2,-1,3]')
-        check(root, 'generated base facts aggregate')
-        if (bilingual && selected.has('testing')) {
-          const path = 'handbook/testing.md'
-          const before = readFileSync(join(root, path), 'utf8')
-          write(root, path, before.replace('Current evidence covers', 'Executed evidence covers'))
-          check(root, 'generated fact one-sided maintenance rejected', 1, 'out of sync')
-          const zhPath = 'handbook/testing.zh.md'
-          write(root, zhPath, readFileSync(join(root, zhPath), 'utf8').replace('当前证据覆盖', '已执行证据覆盖'))
-          run(root, 'confirm generated fact maintenance', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', path])
-          check(root, 'generated fact maintenance restored')
-        }
       }
       { // Shared methods are available in every foundation host.
         const original = readFileSync(join(root, 'report.py'), 'utf8')
@@ -548,7 +421,7 @@ try {
 
       }
       if (name === 'full') {
-        const path = 'docs/guide/report.md'
+        const path = 'docs/examples/report.md'
         const before = readFileSync(join(root, path), 'utf8')
         write(root, path, before + '\nUnconfirmed change.\n')
         const checker = 'node_modules/@belveth/repo-seed/dist/cli.js'
@@ -597,7 +470,7 @@ try {
       run(root, 'clean stable host after exercises', ['git', 'diff', '--exit-code'])
       assert.equal(run(root, 'no untracked or staged host residue', ['git', 'status', '--porcelain']), '')
       if (name === 'public' || name === 'full') verifyContentLifecycle(lifecycleHost)
-      if (name === 'guide-i18n') verifyI18nLifecycle(lifecycleHost)
+      if (name === 'i18n') verifyI18nLifecycle(lifecycleHost)
       if (name === 'notes') verifyNotesLifecycle(lifecycleHost)
       if (name === 'notes-mono') verifyMonolingualNotes(lifecycleHost)
     }
@@ -608,7 +481,7 @@ try {
   complete = true
 } finally {
   mkdirSync(join(seed, '.artifacts'), { recursive: true })
-  writeFileSync(join(seed, '.artifacts/adoption-acceptance.json'), JSON.stringify({ complete, node: process.version, requestedCases: requestedCases ?? null, exercisedCases, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'tests/acceptance/adoption/fixtures/materials.json'))).digest('hex'), temporary, stableDeliveries, generatedDocuments, lifecycleResults, results }, null, 2) + '\n')
+  writeFileSync(join(seed, '.artifacts/adoption-acceptance.json'), JSON.stringify({ complete, node: process.version, requestedCases: requestedCases ?? null, exercisedCases, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'tests/acceptance/adoption/fixtures/materials.json'))).digest('hex'), temporary, stableDeliveries, lifecycleResults, results }, null, 2) + '\n')
   if (complete) rmSync(temporary, { recursive: true, force: true })
   else console.error(`Adoption fixture retained: ${temporary}`)
 }
