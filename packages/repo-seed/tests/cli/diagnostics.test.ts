@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
-import { checkNoteFormat } from '../../src/notes/verify-agent-note-format.ts';
+import { checkNoteFormat } from '../../src/modules/notes/verify-agent-note-format.ts';
 import { checkPairing } from '../../src/foundation/i18n/verify-translation-pairing.ts';
 import { gitBlobHash } from '../../src/foundation/repository/git-blob.ts';
 

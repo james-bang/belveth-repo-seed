@@ -72,7 +72,7 @@ tar -xf "$archive_dir/source-import.tar" -C "$archive_dir"
 
 ## 保留与再次引入
 
-来源许可、NOTICE 与署名继续随交付保留。当前 Node.js 24 CLI 与旧 Node.js 22/MIT 包的可复现性分别具有支持边界，删除历史文件不代表终止未知的支持承诺。[Notes 封存校验](../../../packages/repo-seed/src/notes/README.zh.md)继续保留可信基线及永久冻结保护。
+来源许可、NOTICE 与署名继续随交付保留。当前 Node.js 24 CLI 与旧 Node.js 22/MIT 包的可复现性分别具有支持边界，删除历史文件不代表终止未知的支持承诺。[Notes 封存校验](../../../packages/repo-seed/src/modules/notes/README.zh.md)继续保留可信基线及永久冻结保护。
 
 新正式证据遵循[工程记录规则](../README.zh.md)，日常输出留在忽略的 .artifacts 目录。再次主动引入上游改动时，单独记录来源版本、许可、适配及实际验收，不刷新旧账本或重建根目录 migration。
 

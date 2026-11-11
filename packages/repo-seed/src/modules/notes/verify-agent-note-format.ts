@@ -1,5 +1,5 @@
-import type { Diagnostic } from '../foundation/diagnostics/types.ts';
-import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
+import type { Diagnostic } from '../../foundation/diagnostics/types.ts';
+import { checkResult, type Result } from '../../foundation/diagnostics/result.ts'
 /**
  * Enforce Agent Note headers, lifecycle-specific sections, and alternatives. Classification and filenames belong to the sibling tree gate;
  * translation structure belongs to the pairing gate. Exact format and

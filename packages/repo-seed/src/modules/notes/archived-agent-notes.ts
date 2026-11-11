@@ -2,7 +2,7 @@
 
 import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
-import { gitBlobHash } from '../foundation/repository/git-blob.ts'
+import { gitBlobHash } from '../../foundation/repository/git-blob.ts'
 import { AGENT_NOTE_CLASSES } from './agent-note-tree.ts'
 
 /** Versioned fields in the frozen-content manifest. */

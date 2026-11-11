@@ -53,3 +53,5 @@ Status: proposed
 第 3 批将 Schema 方言校验、原生 Markdownlint、文档 ID 匹配及 OKF 规则归入 foundation；Wiki 在 modules/wiki 保留范围、默认政策和顺序。内部诊断及 Schema 类型随实际消费者归位，移除无调用的目录展示类型。
 
 第 4 批将双语协议、说明、运行样例及可执行合并入口归入 foundation/i18n。CLI 为提示词检查提供包根。既有 Git 登记须显式迁移路径，配置仍使用原有清单协议。
+
+第 5 批将 Note 生命周期、归档实现、模块说明和测试归入 modules/notes。实际 Notes、可信归档数据、封存清单、快照及其既有位置保持不变。

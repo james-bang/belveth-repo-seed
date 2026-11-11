@@ -33,7 +33,7 @@ description: "检查交付资源及指定宿主的退出前提。"
 
 通过[迁移 Git 留档](../../docs/records/source-import/README.zh.md#archive)读取来源原文、适配补丁及分版本结果。原工作区证据检查随副本退役，普通源码修改无需更新迁移哈希或补丁。
 
-[整仓验收](../../packages/repo-seed/tests/acceptance/workspace.ts)将留档版本保留为真实祖先，并在普通 clone 中验证历史引用。[Notes](../../packages/repo-seed/src/notes/README.zh.md)保留独立的封存校验和可信基线要求。
+[整仓验收](../../packages/repo-seed/tests/acceptance/workspace.ts)将留档版本保留为真实祖先，并在普通 clone 中验证历史引用。[Notes](../../packages/repo-seed/src/modules/notes/README.zh.md)保留独立的封存校验和可信基线要求。
 
 <a id="exit"></a>
 

@@ -39,7 +39,7 @@ The active lifecycle tree is the working inventory: browse its lifecycle/class f
 
 ## Classification
 
-Each Agent Note belongs to one path-encoded class from the closed set in [`agent-note-tree.ts`](../../node_modules/@belveth/repo-seed/src/notes/agent-note-tree.ts); the classification gate rejects other folders. Adding a class requires updating the canonical set and this section.
+Each Agent Note belongs to one path-encoded class from the closed set in [`agent-note-tree.ts`](../../node_modules/@belveth/repo-seed/src/modules/notes/agent-note-tree.ts); the classification gate rejects other folders. Adding a class requires updating the canonical set and this section.
 
 | Class | What it covers |
 |---|---|
@@ -58,7 +58,7 @@ Archive an implemented Agent Note when the shipped decision is complete and its 
 
 The archive is path-encoded as `archived/{class}/yyyy-mm-dd-topic-title.md`; `implemented` is deliberately absent because only implemented notes can enter it. Move the English file, or the complete bilingual triplet, retain `Status: implemented`, and insert `Archived: YYYY-MM-DD` immediately below that status. For bilingual notes, use the same date in both files and mechanically re-record the sidecar. Repair or delete active inbound links. These are the only permitted content changes during archival; first complete any explicit language transition while the note is active.
 
-Once sealed, every archived file is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../node_modules/@belveth/repo-seed/src/notes/verify-archived-agent-notes.ts) enforces the closed class tree, English single files or complete triplets, archive metadata, applicable sidecar hashes, and the append-only frozen-content manifest. Frozen history preserves evidence without the factual, translation, and link maintenance cost of active guidance. Continuing ordinary checks or allowing factual refreshes would recreate that burden and blur historical truth; deleting every completed note would erase useful evidence. Search the archive explicitly when investigating history rather than treating it as the active decision inventory.
+Once sealed, every archived file is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../node_modules/@belveth/repo-seed/src/modules/notes/verify-archived-agent-notes.ts) enforces the closed class tree, English single files or complete triplets, archive metadata, applicable sidecar hashes, and the append-only frozen-content manifest. Frozen history preserves evidence without the factual, translation, and link maintenance cost of active guidance. Continuing ordinary checks or allowing factual refreshes would recreate that burden and blur historical truth; deleting every completed note would erase useful evidence. Search the archive explicitly when investigating history rather than treating it as the active decision inventory.
 
 <a id="when-to-write-one"></a>
 
@@ -88,7 +88,7 @@ Full Notes exit requires no active records, no current archived artifacts, no cu
 
 ## The file format
 
-Every active Agent Note follows one in-file format, enforced by `repo-seed lint` ([`verify-agent-note-format`](../../node_modules/@belveth/repo-seed/src/notes/verify-agent-note-format.ts), part of `test:docs`). Canonical headers and lifecycle sections prevent copied templates and lifecycle moves from leaving mixed formats; header-only normalization would leave body ambiguity, while a rigid complete template would erase necessary technical sections. Folder-checked status and the title prefix keep files self-describing outside the tree; filename dates and Git history carry chronology. A single README keeps the contract discoverable, and mechanical checks enforce what conventions alone can miss. Archived notes retain the format they had when sealed plus the archive-date line above.
+Every active Agent Note follows one in-file format, enforced by `repo-seed lint` ([`verify-agent-note-format`](../../node_modules/@belveth/repo-seed/src/modules/notes/verify-agent-note-format.ts), part of `test:docs`). Canonical headers and lifecycle sections prevent copied templates and lifecycle moves from leaving mixed formats; header-only normalization would leave body ambiguity, while a rigid complete template would erase necessary technical sections. Folder-checked status and the title prefix keep files self-describing outside the tree; filename dates and Git history carry chronology. A single README keeps the contract discoverable, and mechanical checks enforce what conventions alone can miss. Archived notes retain the format they had when sealed plus the archive-date line above.
 
 ### The header block
 

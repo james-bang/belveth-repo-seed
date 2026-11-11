@@ -18,7 +18,7 @@ Status: implemented
 
 验收使用实际安装的公开 CLI，不注册逐项检查的旧 npm 脚本，也不导入安装包中的 TypeScript 文件。归档只读验证仍用 `lint`；封存使用 `notes seal` 并显式指定可信基线。负对照禁用安装后的 bundle 或移除对应检查声明，随后恢复声明并要求公开 JSON 结果包含该项诊断。交付源码清单继续保护源码交付，不再测试 bundle 是否导入 TypeScript。
 
-日期与历史标记等窄范围断言归 [Note 格式单测](../../../../packages/repo-seed/tests/notes/format.spec.ts)，将格式契约与改名样例产生的配对漂移和链接问题分开。独立 Notes 验收继续维护真实历史、封存、伪造与 clone 场景。
+日期与历史标记等窄范围断言归 [Note 格式单测](../../../../packages/repo-seed/tests/modules/notes/format.spec.ts)，将格式契约与改名样例产生的配对漂移和链接问题分开。独立 Notes 验收继续维护真实历史、封存、伪造与 clone 场景。
 
 [命令测试](../../../../packages/repo-seed/tests/cli/)维护 CLI 配置、诊断及跨领域行为。[验收目录](../../../../packages/repo-seed/tests/acceptance/)维护包安装、整仓恢复及接入子树。两类包验收场景共用 tarball、依赖安装和交付字节比较；宿主内快速接入安装仍是独立场景。交付源码、宿主边界、提示词输出、Wiki 专用契约、三种内容根与文件保留继续维护各自断言。统一包报告记录两类场景，失败时保留样例。
 

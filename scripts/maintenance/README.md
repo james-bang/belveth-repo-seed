@@ -33,7 +33,7 @@ Run `pnpm run lint` from the repository root to type-check maintenance tools wit
 
 Read source originals, adaptation patches and version-specific results through the [migration Git archive](../../docs/records/source-import/README.md#archive). The former working-tree evidence checker is retired with those copies; ordinary source changes do not require migration hashes or patch updates.
 
-The [workspace acceptance](../../packages/repo-seed/tests/acceptance/workspace.ts) preserves the archive revision as a real ancestor and exercises historical references in an ordinary clone. [Notes](../../packages/repo-seed/src/notes/README.md) retain their separate seal verification and trusted-baseline requirements.
+The [workspace acceptance](../../packages/repo-seed/tests/acceptance/workspace.ts) preserves the archive revision as a real ancestor and exercises historical references in an ordinary clone. [Notes](../../packages/repo-seed/src/modules/notes/README.md) retain their separate seal verification and trusted-baseline requirements.
 
 <a id="exit"></a>
 

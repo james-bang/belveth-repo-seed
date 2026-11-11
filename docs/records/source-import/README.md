@@ -72,7 +72,7 @@ This directory owns the history entrance, two retained designs and the retiremen
 
 ## Preservation and new imports
 
-Source licenses, NOTICE and attribution remain delivered obligations. The current Node.js 24 CLI and reproducibility of old Node.js 22/MIT packages have separate support boundaries; removing historical files does not terminate an unknown support commitment. [Notes archive verification](../../../packages/repo-seed/src/notes/README.md) retains its trusted baseline and permanent frozen-history protection.
+Source licenses, NOTICE and attribution remain delivered obligations. The current Node.js 24 CLI and reproducibility of old Node.js 22/MIT packages have separate support boundaries; removing historical files does not terminate an unknown support commitment. [Notes archive verification](../../../packages/repo-seed/src/modules/notes/README.md) retains its trusted baseline and permanent frozen-history protection.
 
 New formal evidence follows [engineering record rules](../README.md); routine output stays in ignored .artifacts directories. A deliberate new upstream import records source version, license, adaptation and actual acceptance separately, without refreshing old ledgers or recreating the root migration directory.
 

@@ -2,14 +2,14 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { AGENT_NOTE_CLASSES } from '../../packages/repo-seed/src/notes/agent-note-tree.ts'
+import { AGENT_NOTE_CLASSES } from '../../packages/repo-seed/src/modules/notes/agent-note-tree.ts'
 import {
   extendArchiveManifest,
   parseArchiveManifest,
   validateArchiveArtifacts,
   validateArchiveManifestExtension,
   type ArchiveManifest,
-} from '../../packages/repo-seed/src/notes/archived-agent-notes.ts'
+} from '../../packages/repo-seed/src/modules/notes/archived-agent-notes.ts'
 
 const archivePath = '.agents/notes/archived'
 const manifestPath = `${archivePath}/manifest.json`

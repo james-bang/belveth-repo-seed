@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Validate proposal and decision records, append new archive seals, and detect changes to frozen history. The [Notes rules](../../assets/.agents/notes/README.md) own lifecycle policy and semantic review.
+Validate proposal and decision records, append new archive seals, and detect changes to frozen history. The [Notes rules](../../../assets/.agents/notes/README.md) own lifecycle policy and semantic review.
 
 ## Table of Contents
 
@@ -20,7 +20,7 @@ Validate proposal and decision records, append new archive seals, and detect cha
 
 ## Commands
 
-The [project entry](../../AGENTS.md) binds setup, aggregate checks, type checks and tool tests while preserving business commands. From the repository root, use these stable Notes entry points:
+The [project entry](../../../AGENTS.md) binds setup, aggregate checks, type checks and tool tests while preserving business commands. From the repository root, use these stable Notes entry points:
 
 ```sh
 repo-seed lint
@@ -28,7 +28,7 @@ repo-seed lint
 
 Include these checks in the host’s documentation aggregate. Classification validates lifecycle/class paths and complete file sets; format checks English headers and sections. Optional i18n checks selected pairs. Archive verification accepts an English file or a complete bilingual triplet and checks metadata and seals. Checks report violations and exit nonzero; they do not repair records.
 
-After reviewing and moving an implemented Note, add its archive date. For a bilingual Note, use the same date in both files and mechanically record the two blob hashes. `repo-seed notes seal --base <commit>` validates all existing seals before appending new ones to [manifest.json](../../assets/.agents/notes/archived/manifest.json). It never overwrites a changed seal. Missing classes need no placeholder directories; files in present classes still undergo full validation. Ordinary pairing confirmation excludes archives; follow the [archive workflow](../../assets/.agents/skills/dsh-archive-agent-notes/SKILL.md) and never change a sealed artifact.
+After reviewing and moving an implemented Note, add its archive date. For a bilingual Note, use the same date in both files and mechanically record the two blob hashes. `repo-seed notes seal --base <commit>` validates all existing seals before appending new ones to [manifest.json](../../../assets/.agents/notes/archived/manifest.json). It never overwrites a changed seal. Missing classes need no placeholder directories; files in present classes still undergo full validation. Ordinary pairing confirmation excludes archives; follow the [archive workflow](../../../assets/.agents/skills/dsh-archive-agent-notes/SKILL.md) and never change a sealed artifact.
 
 <a id="baseline"></a>
 

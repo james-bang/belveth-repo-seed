@@ -139,6 +139,8 @@ try {
   assert.ok(existsSync(join(pkg, 'src/foundation/okf/run.ts')))
   assert.ok(!existsSync(join(pkg, 'src/wiki')))
   assert.ok(!existsSync(join(pkg, 'src/i18n')))
+  assert.ok(!existsSync(join(pkg, 'src/notes')))
+  assert.ok(existsSync(join(pkg, 'src/modules/notes/verify-archived-agent-notes.ts')))
   assert.ok(existsSync(join(pkg, 'src/foundation/i18n/merge-translation-pairing-driver.sh')))
   assert.ok(!existsSync(join(pkg, 'src/upstream')))
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
