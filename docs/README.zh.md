@@ -25,6 +25,8 @@ description: "理解 Repo Seed 已实现的架构，并查找产品设计。"
 
 已实施的 [Foundation 领域重构](designs/2026-11-11-foundation-domain-refactor.zh.md)按六组职责组织内部实现，解释 Frontmatter Schema，并定义依赖约束、文件归属和可独立验收的批次；六组实现已通过完整验收。
 
+已批准的[共享 i18n 材料方案](designs/2026-11-11-i18n-resource-ownership.zh.md)将规则、术语与模板统一归位，明确各 Skill 和工具如何读取选定输入，以及迁移和验收方式；0～5 批已授权，材料搬迁尚未实施。
+
 当前理由归入 [Agent Notes](../.agents/notes/README.zh.md)。[来源引入历史](records/source-import/README.zh.md)保留来源引入和分版本证据。[仓库 README](../README.zh.md)维护开发命令。
 
 通过[工程验收记录](records/README.zh.md)查找仓库改动需要长期保留的证据及其验证边界。

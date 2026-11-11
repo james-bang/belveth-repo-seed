@@ -25,6 +25,8 @@ The [document-foundation refactor design](designs/2026-11-11-document-foundation
 
 The implemented [foundation domain refactor](designs/2026-11-11-foundation-domain-refactor.md) groups the internals by six responsibilities, explains Frontmatter Schema, and defines dependency constraints, file ownership and independently verifiable batches. Its six-group implementation has passed complete acceptance.
 
+The accepted [shared i18n material design](designs/2026-11-11-i18n-resource-ownership.md) places rules, terminology and the template together, defines how each Skill and tool reads selected inputs, and specifies migration and acceptance. Batches 0–5 are authorized; material relocation remains pending.
+
 Current rationale lives in [Agent Notes](../.agents/notes/README.md). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [repository README](../README.md) owns development commands.
 
 Use [engineering acceptance records](records/README.md) for retained evidence about repository changes and their verification limits.
