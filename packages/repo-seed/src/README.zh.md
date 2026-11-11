@@ -19,13 +19,13 @@ description: "维护 CLI 及其领域检查。"
 
 ## 领域
 
-Foundation 负责共享的 [Markdown 语法](foundation/markdown/parse.ts)、[YAML](foundation/yaml/parse.ts)、[Schema](foundation/schema/validate.ts)、[OKF](foundation/okf/run.ts)、[i18n](foundation/i18n/README.zh.md)、配置化[文档检查](foundation/checks/docs/README.zh.md)与 [Skills 元数据](foundation/skills/README.zh.md)。[Wiki](modules/wiki/README.zh.md) 和 [Notes](modules/notes/README.zh.md) 各自维护模块政策与资源选择。
+Foundation 负责共享的 [Markdown 语法](foundation/formats/markdown.ts)、[YAML](foundation/formats/yaml.ts)、[Schema](foundation/formats/frontmatter-schema.ts)、[OKF](foundation/okf/run.ts)、[i18n](foundation/i18n/README.zh.md)、配置化[文档检查](foundation/checks/docs/README.zh.md)与 [Skills 元数据](foundation/skills/README.zh.md)。[Wiki](modules/wiki/README.zh.md) 和 [Notes](modules/notes/README.zh.md) 各自维护模块政策与资源选择。
 
 [CLI 接线](cli.ts)选择普通函数调用，[共享执行器](foundation/checks/run.ts)聚合结果且不导入模块。[资源适配](foundation/resources/materials.ts)接收明确包根并保留字面样例，[初始化](foundation/resources/init.ts)应用选定资源计划并创建宿主缺失文件。不设置 operations 转发层或模块注册表。
 
 <a id="validation"></a>
 
-共享路径、文件发现和 Git blob ID 归 foundation/repository；配置加载归 foundation/config，结构化结果归 foundation/diagnostics。运行设置归宿主 .agents/repo-seed-config.yml，各消费能力校验自己的分区。
+共享路径、文件发现和 Git blob ID 归 foundation/repository；配置加载归 foundation/config，结构化结果归 foundation/result.ts。运行设置归宿主 .agents/repo-seed-config.yml，各消费能力校验自己的分区。
 
 ## 验证
 

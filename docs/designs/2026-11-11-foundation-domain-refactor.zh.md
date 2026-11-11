@@ -11,7 +11,7 @@ description: "按六组职责收敛 foundation，解释 Frontmatter Schema，并
 维护者通过本方案将 foundation 收敛为文档表达、知识格式、双语一致性、项目检查、宿主访问和接入交付六组职责。先确定规则与数据由谁维护，再安排内部文件；普通函数和单向导入即可完成组合。公开 CLI、宿主配置、持久记录与冻结历史保持既有语义。
 
 - 日期：2026-11-11。
-- 状态：proposed；六组职责已确认，源码迁移尚未实施。
+- 状态：proposed；六组职责已确认，源码迁移按批实施中，尚未完成。
 - 源码基线：`c95cf075f04ab4cf1af353a8c3cb73a10d1c7184`。
 - 决定归属：[Foundation 领域边界提案](../../.agents/notes/proposed/architecture/2026-11-11-foundation-domain-boundaries.zh.md)。
 - 当前实现：[架构说明](../architecture.zh.md)及[已实施的文档基础设计](2026-11-11-document-foundation-refactor.zh.md)。
@@ -73,7 +73,7 @@ adoption 调用 i18n 的纯记录适配能力。i18n 访问 workspace，workspac
 
 ## Schema 是什么
 
-本项目中的 Schema 能力是 Markdown Frontmatter 的结构校验器：调用方提供 JSON Schema，校验器检查文档顶部 YAML 数据的必填字段、类型、枚举等约束，并返回原文位置。它由现有 [Schema 实现](../../packages/repo-seed/src/foundation/schema/validate.ts)和[字段定位](../../packages/repo-seed/src/foundation/yaml/positions.ts)承接，使用 Ajv 执行 JSON Schema 校验。
+本项目中的 Schema 能力是 Markdown Frontmatter 的结构校验器：调用方提供 JSON Schema，校验器检查文档顶部 YAML 数据的必填字段、类型、枚举等约束，并返回原文位置。它由现有 [Schema 实现](../../packages/repo-seed/src/foundation/formats/frontmatter-schema.ts)和[字段定位](../../packages/repo-seed/src/foundation/formats/frontmatter.ts)承接，使用 Ajv 执行 JSON Schema 校验。
 
 例如，下面的 Markdown 含有合法 YAML：
 

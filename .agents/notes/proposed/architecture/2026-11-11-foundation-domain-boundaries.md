@@ -18,6 +18,8 @@ Allowed dependencies are formats to common results; workspace and OKF to formats
 
 The six responsibilities are agreed; the source layout and migration remain proposed. This refines internal placement in the [implemented foundation decision](../../implemented/architecture/2026-11-11-document-foundation-refactor.md), whose configuration, parser, persistence, host-preservation and delivery obligations remain current. [Unified CLI composition](../../implemented/architecture/2026-11-09-unified-knowledge-cli.md), [diagnostic locations](../../implemented/bug-fix/2026-11-10-diagnostic-locations.md), [test ownership](../../implemented/testing/2026-11-10-test-maintenance-scope.md) and [Notes/i18n independence](../../implemented/process/2026-09-22-notes-i18n-decoupling.md) retain their independent rules. No implemented Note is fully superseded, and none is archived, deleted or rejected.
 
+Formats and shared results use the target owners. Frontmatter boundaries/positions and Schema execution are colocated; format-native diagnostics retain their separate coordinates. Remaining host-access, check, bilingual and adoption migrations follow the planned batches.
+
 ## Alternatives considered
 
 **Flatten shared path, discovery and hash files:** removes a directory but hides their shared responsibility for accessing selected host content. Workspace provides that owner without creating a general repository framework.

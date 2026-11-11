@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Root } from 'mdast';
-import { parseMarkdown } from '../../../src/foundation/markdown/parse.ts';
+import { parseMarkdown } from '../../../src/foundation/formats/markdown.ts';
 import { defineOkfRule, runOkfRules } from '../../../src/foundation/okf/run.ts';
 
 test('general GFM and OKF retain distinct frontmatter semantics and physical positions', () => {

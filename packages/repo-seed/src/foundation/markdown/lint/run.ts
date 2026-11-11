@@ -1,6 +1,6 @@
 import { applyFixes, type Configuration, type FixInfo, type LintError } from 'markdownlint';
 import { lint } from 'markdownlint/sync';
-import type { LintDiagnostic, LintTextEdit } from '../../diagnostics/types.ts';
+import type { LintDiagnostic, LintTextEdit } from '../../formats/diagnostics.ts';
 
 const STRING_ID = 'doc';
 

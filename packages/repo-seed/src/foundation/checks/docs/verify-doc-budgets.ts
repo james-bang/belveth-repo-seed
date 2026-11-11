@@ -1,5 +1,5 @@
 import { CONFIG_PATH, requireConfiguration } from '../../config/read.ts'
-import { checkResult, type Result } from '../../diagnostics/result.ts'
+import { checkResult, type Result } from '../../result.ts'
 /**
  * Enforce `wc -w`-style ceilings from `.agents/repo-seed-config.yml docs.budgets`.
  * Missing files and invalid ceilings fail; `--list` reports current usage.

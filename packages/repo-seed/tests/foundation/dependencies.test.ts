@@ -21,16 +21,21 @@ test('foundation and modules retain inward imports and an acyclic dependency gra
       if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) specifier = node.moduleSpecifier;
       if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) specifier = node.arguments[0];
       if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument)) specifier = node.argument.literal;
+      if (specifier && ts.isStringLiteral(specifier) && owner.startsWith('foundation/formats/')) {
+        assert.ok(!/^(?:node:)?(?:fs(?:\/promises)?|child_process)$/.test(specifier.text), `${owner} imports host access: ${specifier.text}`);
+      }
       if (specifier && ts.isStringLiteral(specifier) && specifier.text.startsWith('.')) {
         const target = relative(source, resolve(dirname(file), specifier.text)).replaceAll('\\', '/');
         targets.push(target);
         if (owner.startsWith('foundation/')) {
           assert.ok(target.startsWith('foundation/'), `${owner} imports outside foundation: ${target}`);
-          if (/^foundation\/(repository|diagnostics)\//.test(owner)) {
-            assert.match(target, /^foundation\/(repository|diagnostics)\//, `${owner} imports a higher capability: ${target}`);
+          if (/^foundation\/repository\//.test(owner)) {
+            assert.match(target, /^foundation\/repository\//, `${owner} imports a higher capability: ${target}`);
           }
-          if (owner === 'foundation/checks/run.ts') assert.match(target, /^foundation\/diagnostics\//, `${owner} imports selected policy: ${target}`);
-          if (owner.startsWith('foundation/config/')) assert.match(target, /^foundation\/(config|yaml|repository|diagnostics)\//, `${owner} imports a section consumer: ${target}`);
+          if (owner === 'foundation/checks/run.ts') assert.equal(target, 'foundation/result.ts', `${owner} imports selected policy: ${target}`);
+          if (owner === 'foundation/result.ts') assert.fail(`${owner} imports another source file: ${target}`);
+          if (owner.startsWith('foundation/formats/')) assert.ok(target.startsWith('foundation/formats/') || target === 'foundation/result.ts', `${owner} imports host or policy: ${target}`);
+          if (owner.startsWith('foundation/config/')) assert.match(target, /^foundation\/(config|formats|repository)\//, `${owner} imports a section consumer: ${target}`);
           if (owner.startsWith('foundation/okf/')) assert.ok(!target.startsWith('foundation/i18n/'), `${owner} imports i18n`);
           if (owner.startsWith('foundation/i18n/')) assert.ok(!target.startsWith('foundation/okf/'), `${owner} imports OKF`);
         }

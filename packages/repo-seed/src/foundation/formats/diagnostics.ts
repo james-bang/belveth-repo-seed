@@ -1,13 +1,3 @@
-export interface Diagnostic {
-  file: string;
-  line: number;
-  column: number;
-  source: string;
-  code: string;
-  severity: string;
-  message: string;
-}
-
 export const LINT_PLUGIN_IDS = ['markdownlint', 'frontmatter', 'okf'] as const;
 export type LintPluginId = (typeof LINT_PLUGIN_IDS)[number];
 

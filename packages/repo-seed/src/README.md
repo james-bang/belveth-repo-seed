@@ -19,13 +19,13 @@ English | [中文](README.zh.md)
 
 ## Domains
 
-Foundation owns shared [Markdown syntax](foundation/markdown/parse.ts), [YAML](foundation/yaml/parse.ts), [Schema](foundation/schema/validate.ts), [OKF](foundation/okf/run.ts), [i18n](foundation/i18n/README.md), configured [document checks](foundation/checks/docs/README.md) and [Skills metadata](foundation/skills/README.md). [Wiki](modules/wiki/README.md) and [Notes](modules/notes/README.md) own their module policies and resource choices.
+Foundation owns shared [Markdown syntax](foundation/formats/markdown.ts), [YAML](foundation/formats/yaml.ts), [Schema](foundation/formats/frontmatter-schema.ts), [OKF](foundation/okf/run.ts), [i18n](foundation/i18n/README.md), configured [document checks](foundation/checks/docs/README.md) and [Skills metadata](foundation/skills/README.md). [Wiki](modules/wiki/README.md) and [Notes](modules/notes/README.md) own their module policies and resource choices.
 
 [CLI wiring](cli.ts) selects ordinary operations; the [shared runner](foundation/checks/run.ts) aggregates results without importing modules. [Resource adaptation](foundation/resources/materials.ts) receives the explicit package root and preserves literal examples. [Initialization](foundation/resources/init.ts) applies the selected resource plan and creates missing host files. No operations facade or module registry is required.
 
 <a id="validation"></a>
 
-Shared paths, file discovery and Git blob IDs belong to foundation/repository; configuration loading belongs to foundation/config and structured results to foundation/diagnostics. Runtime settings belong to the host .agents/repo-seed-config.yml; each consumer validates its own section.
+Shared paths, file discovery and Git blob IDs belong to foundation/repository; configuration loading belongs to foundation/config and structured results to foundation/result.ts. Runtime settings belong to the host .agents/repo-seed-config.yml; each consumer validates its own section.
 
 ## Validation
 

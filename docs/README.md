@@ -23,7 +23,7 @@ Start with the [CLI guide](../packages/repo-seed/README.md) for installation and
 
 The [document-foundation refactor design](designs/2026-11-11-document-foundation-refactor.md) defines foundation for formats, bilingual maintenance, configured checks and delivery, with Wiki/Notes under modules, explicit host configuration, migration boundaries and implementation batches; the refactor is implemented, with verification and remaining product boundaries recorded in its decision.
 
-The proposed [foundation domain refactor](designs/2026-11-11-foundation-domain-refactor.md) groups the internals by six responsibilities, explains Frontmatter Schema, and defines dependency constraints, file ownership and independently verifiable batches. Its source migration is not implemented.
+The proposed [foundation domain refactor](designs/2026-11-11-foundation-domain-refactor.md) groups the internals by six responsibilities, explains Frontmatter Schema, and defines dependency constraints, file ownership and independently verifiable batches. Its source migration is in progress.
 
 Current rationale lives in [Agent Notes](../.agents/notes/README.md). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [repository README](../README.md) owns development commands.
 

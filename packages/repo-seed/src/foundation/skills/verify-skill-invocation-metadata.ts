@@ -1,4 +1,4 @@
-import { checkResult, type Result } from '../diagnostics/result.ts'
+import { checkResult, type Result } from '../result.ts'
 /**
  * Keep Claude Code and Codex invocation metadata aligned for repository skills.
  * @module scripts/skills/verify-skill-invocation-metadata

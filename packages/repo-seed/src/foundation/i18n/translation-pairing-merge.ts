@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path'
-import { parseMarkdown } from '../markdown/parse.ts'
+import { parseMarkdown } from '../formats/markdown.ts'
 import { GIT_COMMAND_MAX_BUFFER, gitMergeInputPaths, readGitIndexBlob, runGit, storeGitBlob } from './translation-pairing-git.ts'
 import { gitBlobHash } from '../repository/git-blob.ts'
 import {

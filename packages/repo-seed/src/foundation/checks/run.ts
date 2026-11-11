@@ -1,4 +1,4 @@
-import { message, type Result } from '../diagnostics/result.ts';
+import { message, type Result } from '../result.ts';
 
 /** Execute selected ordinary calls independently, retaining diagnostics and actual coverage. */
 export function runChecks(operations: Iterable<() => Result>): Result {

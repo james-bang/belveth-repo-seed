@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { runChecks } from '../../../src/foundation/checks/run.ts';
-import type { Result } from '../../../src/foundation/diagnostics/result.ts';
+import type { Result } from '../../../src/foundation/result.ts';
 
 test('selected callbacks continue after failure and nested aggregation retains coverage and findings', () => {
   const called: number[] = [];

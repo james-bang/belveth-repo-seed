@@ -1,5 +1,5 @@
 import type { Nodes } from 'mdast'
-import { markdownHeadingLines, parseMarkdown, visitMarkdown } from './parse.ts'
+import { markdownHeadingLines, parseMarkdown, visitMarkdown } from './markdown.ts'
 
 /**
  * True for targets this gate must NOT check: scheme-qualified URLs (`https:`,

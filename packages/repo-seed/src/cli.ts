@@ -21,7 +21,7 @@ import { mergePairing } from './foundation/i18n/merge-translation-pairing.ts';
 import { checkTranslationPrompt } from './foundation/i18n/verify-translation-prompt.ts';
 import { checkArchive } from './modules/notes/verify-archived-agent-notes.ts';
 import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
-import { message, type Result } from './foundation/diagnostics/result.ts';
+import { message, type Result } from './foundation/result.ts';
 
 function seed(root: string, options: { pack?: string; dryRun?: boolean }): Result {
   return applyResources(root, () => {

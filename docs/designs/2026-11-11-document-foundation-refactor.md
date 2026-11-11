@@ -174,13 +174,13 @@ packages/repo-seed/
 
 | Current owner | Target and treatment |
 |---|---|
-| [markdown/markdown.ts](../../packages/repo-seed/src/foundation/markdown/parse.ts) | Move to `foundation/markdown/parse.ts`, preserving parsing results and source offsets |
+| [markdown/markdown.ts](../../packages/repo-seed/src/foundation/formats/markdown.ts) | Move to `foundation/markdown/parse.ts`, preserving parsing results and source offsets |
 | [markdown/verify-md-links.ts](../../packages/repo-seed/src/foundation/checks/docs/verify-md-links.ts) | Keep configured checking in `foundation/checks/docs/`; extract existing pure anchors, slugs and link structure into `foundation/markdown/links.ts`, retaining source order and positions |
 | `markdown/markdown-scope.ts`, `conditional-links.ts`, `verify-md-wrap.ts`, `verify-doc-budgets.ts` | Move to `foundation/checks/docs/`; retain existing manifest semantics, exemptions, ceilings and per-check caches |
 | [repository/repo-files.ts](../../packages/repo-seed/src/foundation/repository/files.ts) | Move to `foundation/repository/files.ts` without replacing existing glob semantics |
 | The four current runtime configuration files | Consolidate into `.agents/repo-seed-config.yml` with `docs` and `i18n` sections in the dedicated format-migration batch; update all readers, templates, inventories, conditional links and active instructions |
 | Pure path functions and `yamlData` in [config.ts](../../packages/repo-seed/src/foundation/config/load.ts) | Move to `foundation/repository/paths.ts` and `foundation/yaml/parse.ts`; move configuration schema, compatible defaults and retired-root rejection into `foundation/config/` |
-| [result.ts](../../packages/repo-seed/src/foundation/diagnostics/result.ts) and generic diagnostic types | Move to `foundation/diagnostics/result.ts` and `types.ts`, updating all consumers while retaining public results and distinct internal/public positions |
+| [result.ts](../../packages/repo-seed/src/foundation/result.ts) and generic diagnostic types | Move to `foundation/diagnostics/result.ts` and `types.ts`, updating all consumers while retaining public results and distinct internal/public positions |
 | i18n/Notes `gitBlobHash` and resources' cross-domain hash import | Consolidate in `foundation/repository/git-blob.ts`; snapshot refs remain in the i18n protocol, while archive SHA-256 remains Notes-owned |
 | i18n pairing, record, links, units, terminology, brief, prompt, Git and merge implementations | Move reusable behavior into `foundation/i18n/`; retain strict sidecars, snapshot refs and explicit write semantics as part of this capability |
 | Host-manifest reads, terminology defaults and packaged prompt-example inputs inside existing i18n tools | Load the selected scope through foundation config/i18n using an explicit project root; the CLI parses options and supplies package paths. No separate operations file remains |
@@ -191,7 +191,7 @@ packages/repo-seed/
 | Wiki `frontmatter.ts`, `frontmatter-validate.ts`, `applies-to.ts`, `doc-extensions.ts` | Place boundaries in `markdown/frontmatter.ts`, validation in `schema/validate.ts`, document-ID matching in `markdown/document-id.ts`, and extensions in `markdown/extensions.ts`; put YAML syntax/field locations in `yaml/positions.ts`, preserving differing parser constraints |
 | Wiki `markdown-config.ts`, `markdownlint-runner.ts` | Move to `foundation/markdown/lint/config.ts` and `run.ts`; keep defaults in `modules/wiki/default-config.ts` |
 | Wiki `okf-*`, `okf-frontmatter/`, `okf-project/`, `rules/`, `reserved-docs.ts` | Move to `foundation/okf/`, retaining IDs, fixed arrays, scopes and execution failures |
-| [wiki/types.ts](../../packages/repo-seed/src/foundation/diagnostics/types.ts) | Split diagnostics, Markdownlint, Schema and OKF types by actual consumers; do not promote old presentation types into a public API |
+| [wiki/types.ts](../../packages/repo-seed/src/foundation/formats/diagnostics.ts) | Split diagnostics, Markdownlint, Schema and OKF types by actual consumers; do not promote old presentation types into a public API |
 | [wiki/lint.ts](../../packages/repo-seed/src/modules/wiki/lint.ts) and remaining Wiki-specific source/docs | Move to `modules/wiki/`; retain scope, defaults and orchestration while consuming foundation |
 | Existing Notes source and module docs | Move to `modules/notes/`; retain protocols and trusted-baseline checks. Actual Notes, archives and seal manifests do not move |
 | Tests | Shared and policy tests follow `tests/foundation/`; Wiki/Notes tests follow `tests/modules/wiki/` and `tests/modules/notes/`. Outer acceptance retains its existing responsibility |
@@ -206,7 +206,7 @@ Every move updates imports, direct consumers, embedded-script URLs, active docum
 
 ### Parsing compatibility
 
-[General Markdown parsing](../../packages/repo-seed/src/foundation/markdown/parse.ts) uses `fromMarkdown + GFM`; the [OKF runner](../../packages/repo-seed/src/foundation/okf/run.ts) uses `unified + GFM + YAML Frontmatter`. The same Frontmatter can produce different nodes, headings and links in those pipelines. Retain both semantic entries in this refactor; do not introduce a universal document object or switch every consumer to one parser.
+[General Markdown parsing](../../packages/repo-seed/src/foundation/formats/markdown.ts) uses `fromMarkdown + GFM`; the [OKF runner](../../packages/repo-seed/src/foundation/okf/run.ts) uses `unified + GFM + YAML Frontmatter`. The same Frontmatter can produce different nodes, headings and links in those pipelines. Retain both semantic entries in this refactor; do not introduce a universal document object or switch every consumer to one parser.
 
 Configuration YAML reading, Frontmatter syntax checks and field locations retain their error policies and options. In particular, [i18n sidecars](../../packages/repo-seed/src/foundation/i18n/translation-pairing-record.ts) retain the strict protocol of two Markdown filenames and two 40-character hashes; generic YAML parsing must not replace it. Notes status and sections keep their own text-format checks.
 

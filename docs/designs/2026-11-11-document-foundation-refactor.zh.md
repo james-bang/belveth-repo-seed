@@ -174,13 +174,13 @@ packages/repo-seed/
 
 | 当前归属 | 目标与处理 |
 |---|---|
-| [markdown/markdown.ts](../../packages/repo-seed/src/foundation/markdown/parse.ts) | 移至 `foundation/markdown/parse.ts`，先保留解析结果和所有原文 offsets |
+| [markdown/markdown.ts](../../packages/repo-seed/src/foundation/formats/markdown.ts) | 移至 `foundation/markdown/parse.ts`，先保留解析结果和所有原文 offsets |
 | [markdown/verify-md-links.ts](../../packages/repo-seed/src/foundation/checks/docs/verify-md-links.ts) | 配置化检查归 `foundation/checks/docs/`；现有纯锚点、slug 和链接结构能力提取到 `foundation/markdown/links.ts`，保留原文顺序与位置 |
 | `markdown/markdown-scope.ts`、`conditional-links.ts`、`verify-md-wrap.ts`、`verify-doc-budgets.ts` | 移至 `foundation/checks/docs/`；保留既有清单语义、豁免、限额及单次检查缓存 |
 | [repository/repo-files.ts](../../packages/repo-seed/src/foundation/repository/files.ts) | 移至 `foundation/repository/files.ts`，不替换现有 glob 语义 |
 | 当前四份运行配置 | 在独立格式迁移批次合入 `.agents/repo-seed-config.yml` 的根字段及 `docs`、`i18n` 分区，同步所有读取器、模板、接入清单、条件链接和活动指令 |
 | [config.ts](../../packages/repo-seed/src/foundation/config/load.ts) 的纯路径函数与 `yamlData` | 分别移至 `foundation/repository/paths.ts` 和 `foundation/yaml/parse.ts`；配置 schema、兼容默认选择及旧根迁移拒绝归 `foundation/config/` |
-| [result.ts](../../packages/repo-seed/src/foundation/diagnostics/result.ts) 及通用诊断类型 | 移至 `foundation/diagnostics/result.ts` 与 `types.ts`，同步全部调用者，保留公开结果及内部/外部位置的区别 |
+| [result.ts](../../packages/repo-seed/src/foundation/result.ts) 及通用诊断类型 | 移至 `foundation/diagnostics/result.ts` 与 `types.ts`，同步全部调用者，保留公开结果及内部/外部位置的区别 |
 | i18n 与 Notes 的 `gitBlobHash`，及 resources 的跨域哈希导入 | 合为 `foundation/repository/git-blob.ts`；Git snapshot refs 仍归 i18n 协议，归档 SHA-256 仍归 Notes |
 | i18n 的配对、记录、链接、分块、术语、简报、提示词、Git 和合并实现 | 可复用行为移入 `foundation/i18n/`；严格 sidecar、快照 refs 和显式写入语义是这项能力的组成部分 |
 | 现有 i18n 工具内的宿主清单读取、术语默认路径及包内提示词样例输入 | 基于显式项目根，通过基础配置/i18n 加载选定范围；CLI 解析选项并提供包路径，不再单设 operations 文件 |
@@ -191,7 +191,7 @@ packages/repo-seed/
 | Wiki 的 `frontmatter.ts`、`frontmatter-validate.ts`、`applies-to.ts`、`doc-extensions.ts` | 边界切分归 `markdown/frontmatter.ts`，校验归 `schema/validate.ts`，文档 ID 匹配归 `markdown/document-id.ts`，扩展名归 `markdown/extensions.ts`；YAML 语法与字段定位归 `yaml/positions.ts`，保留不同解析约束 |
 | Wiki 的 `markdown-config.ts`、`markdownlint-runner.ts` | 移至 `foundation/markdown/lint/config.ts` 与 `run.ts`；`modules/wiki/default-config.ts` 保留默认政策 |
 | Wiki 的 `okf-*`、`okf-frontmatter/`、`okf-project/`、`rules/`、`reserved-docs.ts` | 移入 `foundation/okf/`，保持规则 ID、固定数组、作用范围和执行错误 |
-| [wiki/types.ts](../../packages/repo-seed/src/foundation/diagnostics/types.ts) | 按实际消费者拆分诊断、Markdownlint、Schema 和 OKF 类型；不把旧展示类型升级成公共 API |
+| [wiki/types.ts](../../packages/repo-seed/src/foundation/formats/diagnostics.ts) | 按实际消费者拆分诊断、Markdownlint、Schema 和 OKF 类型；不把旧展示类型升级成公共 API |
 | [wiki/lint.ts](../../packages/repo-seed/src/modules/wiki/lint.ts) 及剩余 Wiki 专有源码/说明 | 移至 `modules/wiki/`，保留范围、默认政策和编排，复用 foundation |
 | 现有 Notes 源码与模块说明 | 移至 `modules/notes/`，保留协议和可信基线检查；实际 Notes、归档及封存清单不移动 |
 | 测试 | 共享及政策测试归 `tests/foundation/`，Wiki/Notes 测试归 `tests/modules/wiki/` 和 `tests/modules/notes/`，外层验收保留原职责 |
@@ -206,7 +206,7 @@ packages/repo-seed/
 
 ### 解析兼容
 
-[通用 Markdown 解析](../../packages/repo-seed/src/foundation/markdown/parse.ts)使用 `fromMarkdown + GFM`；[OKF 执行器](../../packages/repo-seed/src/foundation/okf/run.ts)使用 `unified + GFM + YAML Frontmatter`。相同 Frontmatter 在两条管线中可以产生不同节点、标题和链接。此次保留两种语义入口，不建立全局文档对象，也不让所有调用方切换到其中一种解析方式。
+[通用 Markdown 解析](../../packages/repo-seed/src/foundation/formats/markdown.ts)使用 `fromMarkdown + GFM`；[OKF 执行器](../../packages/repo-seed/src/foundation/okf/run.ts)使用 `unified + GFM + YAML Frontmatter`。相同 Frontmatter 在两条管线中可以产生不同节点、标题和链接。此次保留两种语义入口，不建立全局文档对象，也不让所有调用方切换到其中一种解析方式。
 
 YAML 的配置读取、Frontmatter 语法检查和字段定位保持原有错误策略与选项。特别是 [i18n sidecar](../../packages/repo-seed/src/foundation/i18n/translation-pairing-record.ts)继续使用严格的两份 Markdown 文件名与两个 40 位哈希协议，不能替换为通用 YAML 解析。Notes 状态和章节继续按自身文本格式检查。
 

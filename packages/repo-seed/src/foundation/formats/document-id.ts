@@ -1,5 +1,11 @@
 import picomatch from 'picomatch';
-import { SUPPORTED_DOC_EXTENSIONS } from './extensions.ts';
+
+export const SUPPORTED_DOC_EXTENSIONS = ['.mdx', '.md'] as const;
+
+export type DocExtension = (typeof SUPPORTED_DOC_EXTENSIONS)[number];
+
+export const DEFAULT_DOC_EXTENSION: DocExtension = '.md';
+
 
 type PathMatcher = (path: string) => boolean;
 

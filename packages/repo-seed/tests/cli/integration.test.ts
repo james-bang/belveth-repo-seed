@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { gitBlobHash } from '../../src/foundation/repository/git-blob.ts';
 import { readMaterials } from '../../src/foundation/resources/materials.ts';
-import { parseMarkdown, visitMarkdown } from '../../src/foundation/markdown/parse.ts';
+import { parseMarkdown, visitMarkdown } from '../../src/foundation/formats/markdown.ts';
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
 

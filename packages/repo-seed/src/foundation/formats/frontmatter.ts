@@ -1,6 +1,26 @@
 import { isMap, isScalar, LineCounter, parseDocument } from 'yaml';
-import { stripFrontmatter, unwrapFrontmatterFences, FRONTMATTER_RE } from '../markdown/frontmatter.ts';
-import type { Diagnostic } from '../diagnostics/types.ts';
+import type { Diagnostic } from '../result.ts';
+
+export const FRONTMATTER_RE = /^---[ \t]*\r?\n([\s\S]*?\r?\n)?---[ \t]*(\r?\n|$)/;
+
+export function stripFrontmatter(markdown: string): { frontmatter: string; body: string } {
+  const match = markdown.match(FRONTMATTER_RE);
+  if (match) {
+    return {
+      frontmatter: match[0],
+      body: markdown.slice(match[0].length),
+    };
+  }
+  return { frontmatter: '', body: markdown };
+}
+
+export function unwrapFrontmatterFences(fenced: string): string {
+  if (fenced === '') return '';
+  const match = fenced.match(FRONTMATTER_RE);
+  if (!match) return fenced;
+  const body = match[1] ?? '';
+  return body.replace(/\r?\n$/, '');
+}
 
 export function yamlFindings(text: string, file: string): Diagnostic[] {
   if (!/^---[ \t]*\r?\n/.test(text)) return [];

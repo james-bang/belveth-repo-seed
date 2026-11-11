@@ -6,7 +6,7 @@ import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rm
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { markdownFiles } from '../../src/foundation/checks/docs/markdown-scope.ts'
-import { parseMarkdown, visitMarkdown } from '../../src/foundation/markdown/parse.ts'
+import { parseMarkdown, visitMarkdown } from '../../src/foundation/formats/markdown.ts'
 
 const seed = resolve(import.meta.dirname, '../../../..')
 const evidenceRevision = '511e68abda0a203c1a57ac2e425d5220eb2a220f'

@@ -1,5 +1,5 @@
-import { isExternal, pathPart, fragmentPart, documentAnchors } from '../../markdown/links.ts'
-import { checkResult, type Result } from '../../diagnostics/result.ts'
+import { isExternal, pathPart, fragmentPart, documentAnchors } from '../../formats/links.ts'
+import { checkResult, type Result } from '../../result.ts'
 /**
  * Verify that relative Markdown links, images, and definitions resolve — the
  * target file must exist AND a `#fragment` onto a Markdown target (including
@@ -12,7 +12,7 @@ import { checkResult, type Result } from '../../diagnostics/result.ts'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import type { Nodes } from 'mdast'
-import { parseMarkdown, visitMarkdown } from '../../markdown/parse.ts'
+import { parseMarkdown, visitMarkdown } from '../../formats/markdown.ts'
 import { markdownFiles } from './markdown-scope.ts'
 import { conditionalSkillLinks } from './conditional-links.ts'
 

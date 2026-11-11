@@ -1,4 +1,4 @@
-import { checkResult, type Result } from '../diagnostics/result.ts'
+import { checkResult, type Result } from '../result.ts'
 /** Verify that the committed translation prompt renders and parses as documented. */
 
 import { readFileSync } from 'node:fs'

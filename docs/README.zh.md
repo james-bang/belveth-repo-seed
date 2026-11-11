@@ -23,7 +23,7 @@ description: "理解 Repo Seed 已实现的架构，并查找产品设计。"
 
 [文档基础重构设计](designs/2026-11-11-document-foundation-refactor.zh.md)定义格式、双语、配置化检查与交付的 foundation，Wiki/Notes 归 modules，并明确宿主配置、迁移边界及实施批次；重构已实施，验证及剩余产品边界归其决定记录。
 
-拟议的 [Foundation 领域重构](designs/2026-11-11-foundation-domain-refactor.zh.md)按六组职责组织内部实现，解释 Frontmatter Schema，并定义依赖约束、文件归属和可独立验收的批次；其源码迁移尚未实施。
+拟议的 [Foundation 领域重构](designs/2026-11-11-foundation-domain-refactor.zh.md)按六组职责组织内部实现，解释 Frontmatter Schema，并定义依赖约束、文件归属和可独立验收的批次；其源码迁移按批实施中。
 
 当前理由归入 [Agent Notes](../.agents/notes/README.zh.md)。[来源引入历史](records/source-import/README.zh.md)保留来源引入和分版本证据。[仓库 README](../README.zh.md)维护开发命令。
 

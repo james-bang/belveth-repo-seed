@@ -7,8 +7,8 @@ import { lintRule } from 'unified-lint-rule';
 import type { Point, Position } from 'unist';
 import { VFile } from 'vfile';
 import type { VFileMessage } from 'vfile-message';
-import { compileAppliesTo } from '../markdown/document-id.ts';
-import type { LintDiagnostic, LintPosition, LintRange } from '../diagnostics/types.ts';
+import { compileAppliesTo } from '../formats/document-id.ts';
+import type { LintDiagnostic, LintPosition, LintRange } from '../formats/diagnostics.ts';
 
 declare module 'vfile' {
   interface VFileDataMap {

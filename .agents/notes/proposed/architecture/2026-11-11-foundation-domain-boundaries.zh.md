@@ -18,6 +18,8 @@ formats 提供通用语法与调用方传入的 Frontmatter Schema 校验，具�
 
 六组职责已经确认，源码布局和迁移仍为提案。本提案细化[已实施基础决定](../../implemented/architecture/2026-11-11-document-foundation-refactor.zh.md)的内部归属，其配置、解析、持久性、宿主保护及交付义务继续有效。[统一 CLI 组合](../../implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)、[诊断位置](../../implemented/bug-fix/2026-11-10-diagnostic-locations.zh.md)、[测试归属](../../implemented/testing/2026-11-10-test-maintenance-scope.zh.md)及 [Notes/i18n 独立性](../../implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)继续拥有各自规则。没有完全替代任何已实施 Note，也不归档、删除或拒绝任何记录。
 
+formats 与公共结果已采用目标归属。Frontmatter 边界/定位及 Schema 执行相邻，格式原生诊断保留自己的坐标；宿主访问、检查、双语与接入迁移继续按计划分批完成。
+
 ## 考虑过的替代方案
 
 **平铺路径、发现和哈希文件：**减少一个目录，却隐藏了访问选定宿主内容的共同责任。workspace 提供明确归属，无须建立通用仓库框架。

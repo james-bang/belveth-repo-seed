@@ -1,4 +1,4 @@
-import { SUPPORTED_DOC_EXTENSIONS } from '../../markdown/extensions.ts';
+import { SUPPORTED_DOC_EXTENSIONS } from '../../formats/document-id.ts';
 import { isOkfRuleEnabled, type OkfRuleId, type OkfRuleToggles } from '../rule-meta.ts';
 
 export interface OkfProjectFinding {

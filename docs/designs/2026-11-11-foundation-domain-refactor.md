@@ -11,7 +11,7 @@ English | [中文](2026-11-11-foundation-domain-refactor.zh.md)
 Maintainers can use this plan to organize foundation around document formats, knowledge format, bilingual consistency, project checks, host access and adoption. Establish ownership of rules and data before arranging files; ordinary functions and inward imports provide composition. Preserve existing public CLI, host configuration, persistent records and frozen-history semantics.
 
 - Date: 2026-11-11.
-- Status: proposed; the six responsibilities are agreed, and source migration is not implemented.
+- Status: proposed; the six responsibilities are agreed, and source migration is in progress and is not complete.
 - Source basis: `c95cf075f04ab4cf1af353a8c3cb73a10d1c7184`.
 - Decision owner: [Foundation domain boundaries proposal](../../.agents/notes/proposed/architecture/2026-11-11-foundation-domain-boundaries.md).
 - Current implementation: [architecture](../architecture.md) and the [implemented document-foundation design](2026-11-11-document-foundation-refactor.md).
@@ -73,7 +73,7 @@ Adoption calls pure record adaptation owned by i18n. i18n accesses workspace, wh
 
 ## What Schema means
 
-Schema here validates Markdown Frontmatter structure. A caller supplies JSON Schema; the validator checks required fields, types, enums and other constraints in the leading YAML data and returns source positions. The existing [Schema implementation](../../packages/repo-seed/src/foundation/schema/validate.ts) and [field positions](../../packages/repo-seed/src/foundation/yaml/positions.ts) provide this behavior, using Ajv for JSON Schema validation.
+Schema here validates Markdown Frontmatter structure. A caller supplies JSON Schema; the validator checks required fields, types, enums and other constraints in the leading YAML data and returns source positions. The existing [Schema implementation](../../packages/repo-seed/src/foundation/formats/frontmatter-schema.ts) and [field positions](../../packages/repo-seed/src/foundation/formats/frontmatter.ts) provide this behavior, using Ajv for JSON Schema validation.
 
 For example, this Markdown contains valid YAML:
 

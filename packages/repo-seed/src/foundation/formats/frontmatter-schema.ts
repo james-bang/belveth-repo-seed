@@ -1,12 +1,11 @@
-import { parseFrontmatterData } from '../yaml/positions.ts';
+import { parseFrontmatterData } from './frontmatter.ts';
 import Ajv, { type ValidateFunction } from 'ajv';
 import Ajv2019 from 'ajv/dist/2019.js';
 import Ajv2020 from 'ajv/dist/2020.js';
 import type AjvCore from 'ajv/dist/core.js';
 import addFormats from 'ajv-formats';
-import { compileAppliesTo } from '../markdown/document-id.ts';
-import type { FrontmatterScope, LintDiagnostic, LintPluginId } from '../diagnostics/types.ts';
-import type { ResolvedFrontmatterSchemaEntry } from './types.ts';
+import { compileAppliesTo } from './document-id.ts';
+import type { FrontmatterScope, LintDiagnostic, LintPluginId } from './diagnostics.ts';
 
 export interface LoadedFrontmatterSchema {
   file: string;
@@ -249,4 +248,15 @@ export function validateFrontmatterSource(
     }
   }
   return diagnostics;
+}
+
+export interface FrontmatterSchemaMapping {
+  appliesTo?: string | string[];
+  file: string;
+  enabled?: boolean;
+}
+
+export interface ResolvedFrontmatterSchemaEntry extends FrontmatterSchemaMapping {
+  key?: string;
+  schema?: Record<string, unknown>;
 }
