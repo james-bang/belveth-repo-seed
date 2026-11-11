@@ -26,7 +26,7 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 | [Foundation](../packages/repo-seed/src/README.md) | Share Markdown, YAML, Schema, OKF, i18n, configured checks, configuration, resources and repository mechanisms |
 | [Wiki](../packages/repo-seed/src/modules/wiki/README.md) and [Notes](../packages/repo-seed/src/modules/notes/README.md) | Own module policy, file scope and module-specific resources; consume foundation |
 | [Check runner](../packages/repo-seed/src/foundation/checks/run.ts) | Execute supplied functions independently, preserving findings and actual coverage |
-| [Resources](../packages/repo-seed/src/foundation/resources/materials.ts) and [initialization](../packages/repo-seed/src/foundation/resources/init.ts) | Adapt installed links and apply the selected plan while preserving existing host files |
+| [Resources](../packages/repo-seed/src/foundation/adoption/materials.ts) and [initialization](../packages/repo-seed/src/foundation/adoption/write.ts) | Adapt installed links and apply the selected plan while preserving existing host files |
 | Host files and Git | Retain authored content, reviewed pair snapshots and protected Notes history |
 
 The [assets tree](../packages/repo-seed/assets) is the editable source of delivered rules and templates. It contains no host's completed knowledge. Installation and ordinary checks do not register Git drivers; registration follows its explicit procedure.

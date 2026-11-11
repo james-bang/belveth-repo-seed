@@ -1,7 +1,7 @@
 import { dirname, join, relative, resolve, sep } from 'node:path';
-import { readPack } from './pack.ts';
+import { readPack } from './read-tree.ts';
 import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from '../formats/markdown.ts';
-import { gitBlobHash } from '../workspace/git.ts';
+import { adaptTranslationPairingRecord } from '../i18n/translation-pairing-record.ts';
 
 /** Adapt package-owned source links to installed code without maintaining a generated materials tree. */
 export function readMaterials(packageRoot: string): Map<string, Buffer> {
@@ -32,15 +32,7 @@ export function readMaterials(packageRoot: string): Map<string, Buffer> {
   }
   for (const [path, bytes] of files) {
     if (!path.endsWith('.i18n.yaml')) continue;
-    const stem = path.slice(0, -'.i18n.yaml'.length);
-    let record = bytes.toString('utf8').replace(/^#   .*$/m, `#   repo-seed i18n confirm ${stem}.md`);
-    for (const suffix of ['.md', '.zh.md']) {
-      const text = files.get(stem + suffix);
-      if (!text) continue;
-      const name = (stem + suffix).split(sep).at(-1)!;
-      record = record.split('\n').map(line => line.startsWith(name + ': ') ? `${name}: ${gitBlobHash(text)}` : line).join('\n');
-    }
-    files.set(path, Buffer.from(record));
+    files.set(path, Buffer.from(adaptTranslationPairingRecord(path, bytes.toString('utf8'), files)));
   }
   return files;
 }

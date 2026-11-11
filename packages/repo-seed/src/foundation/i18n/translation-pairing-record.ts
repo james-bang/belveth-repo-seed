@@ -1,6 +1,7 @@
 /** Canonical paths, parsing, and rendering for bilingual pairing records. */
 
-import { basename } from 'node:path'
+import { basename, sep } from 'node:path'
+import { gitBlobHash } from '../workspace/git.ts'
 
 /** The three repository-relative paths that form one bilingual pair. */
 export interface TranslationPairPaths {
@@ -96,4 +97,17 @@ export function renderTranslationPairingRecord(
     `${basename(paths.zh)}: ${record.zhHash}`,
     '',
   ].join('\n')
+}
+
+/** Adapt delivered hashes and recovery guidance while retaining record text layout. */
+export function adaptTranslationPairingRecord(path: string, content: string, files: ReadonlyMap<string, Buffer>): string {
+  const stem = path.slice(0, -'.i18n.yaml'.length);
+  let record = content.replace(/^#   .*$/m, `#   repo-seed i18n confirm ${stem}.md`);
+  for (const suffix of ['.md', '.zh.md']) {
+    const text = files.get(stem + suffix);
+    if (!text) continue;
+    const name = (stem + suffix).split(sep).at(-1)!;
+    record = record.split('\n').map(line => line.startsWith(name + ': ') ? `${name}: ${gitBlobHash(text)}` : line).join('\n');
+  }
+  return record;
 }

@@ -147,7 +147,7 @@ try {
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(pkg, 'src/markdown-config.ts')))
   for (const old of ['seed.ts', 'lint.ts', 'resources.ts', 'pack.ts', 'operations']) assert.ok(!existsSync(join(pkg, 'src', old)));
-  for (const current of ['foundation/resources/init.ts', 'foundation/resources/materials.ts', 'foundation/checks/run.ts', 'modules/wiki/resources.ts', 'modules/notes/resources.ts']) assert.ok(existsSync(join(pkg, 'src', current)));
+  for (const current of ['foundation/adoption/write.ts', 'foundation/adoption/materials.ts', 'foundation/checks/run.ts', 'modules/wiki/resources.ts', 'modules/notes/resources.ts']) assert.ok(existsSync(join(pkg, 'src', current)));
   assert.ok(existsSync(join(pkg, 'licenses/DSH-MIT.txt')))
   assert.ok(existsSync(join(pkg, 'assets/.agents/repo-seed-config.yml')))
   const before = inventory(pkg)

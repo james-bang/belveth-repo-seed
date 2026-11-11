@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { readPack } from '../../foundation/resources/pack.ts';
+import { readPack } from '../../foundation/adoption/read-tree.ts';
 
 export function wikiResources(packageRoot: string, content: string, pack: string) {
   const files = new Map<string, Buffer>();

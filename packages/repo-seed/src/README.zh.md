@@ -21,7 +21,7 @@ description: "维护 CLI 及其领域检查。"
 
 Foundation 负责共享的 [Markdown 语法](foundation/formats/markdown.ts)、[YAML](foundation/formats/yaml.ts)、[Schema](foundation/formats/frontmatter-schema.ts)、[OKF](foundation/okf/run.ts)、[i18n](foundation/i18n/README.zh.md)、配置化[文档检查](foundation/checks/README.zh.md)与 [Skills 元数据](foundation/checks/README.zh.md)。[Wiki](modules/wiki/README.zh.md) 和 [Notes](modules/notes/README.zh.md) 各自维护模块政策与资源选择。
 
-[CLI 接线](cli.ts)选择普通函数调用，[共享执行器](foundation/checks/run.ts)聚合结果且不导入模块。[资源适配](foundation/resources/materials.ts)接收明确包根并保留字面样例，[初始化](foundation/resources/init.ts)应用选定资源计划并创建宿主缺失文件。不设置 operations 转发层或模块注册表。
+[CLI 接线](cli.ts)选择普通函数调用，[共享执行器](foundation/checks/run.ts)聚合结果且不导入模块。[资源适配](foundation/adoption/materials.ts)接收明确包根并保留字面样例，[初始化](foundation/adoption/write.ts)应用选定资源计划并创建宿主缺失文件。不设置 operations 转发层或模块注册表。
 
 <a id="validation"></a>
 

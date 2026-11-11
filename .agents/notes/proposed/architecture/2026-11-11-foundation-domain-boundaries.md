@@ -28,6 +28,8 @@ i18n accepts explicit pairing, brief and merge requests. CLI request selection i
 
 Explicit requests also close a reproduced read-only violation: the baseline interpreted a literal `--write` after the CLI option separator as confirmation, changing a sidecar and snapshot refs through check. Literal pair arguments remain paths; only the explicit confirm command selects confirmation. A real-Git regression preserves sidecar, index and refs.
 
+Adoption owns packaged-tree reading, installed-link adaptation, shared configuration planning and missing-file writes. It delegates text-preserving pairing-record adaptation to i18n; module resource choices remain outside foundation, and initialization preserves existing host files and configuration.
+
 ## Alternatives considered
 
 **Flatten shared path, discovery and hash files:** removes a directory but hides their shared responsibility for accessing selected host content. Workspace provides that owner without creating a general repository framework.

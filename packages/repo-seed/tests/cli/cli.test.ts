@@ -4,7 +4,7 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, symlinkSync, chmodSync, cpSync, readlinkSync, existsSync } from 'node:fs';
-import { readPack } from '../../src/foundation/resources/pack.ts';
+import { readPack } from '../../src/foundation/adoption/read-tree.ts';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { defineOkfRule, runOkfRules } from '../../src/foundation/okf/run.ts';
@@ -442,7 +442,7 @@ test('a public contract write failure reports its path and the next seed retries
   const cli = join(isolated, 'dist/cli.mjs');
   await build({ entryPoints: [resolve('src/cli.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
     name: 'test-public-contract-write-failure', setup(builder) {
-      builder.onLoad({ filter: /\/init\.ts$/ }, args => ({
+      builder.onLoad({ filter: /\/write\.ts$/ }, args => ({
         contents: readFileSync(args.path, 'utf8').replace("try { writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }", "try { if (entry.path === '.agents/config/SCHEMA.md') throw new Error('injected write failure'); writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }"),
         loader: 'ts', resolveDir: dirname(args.path),
       }));

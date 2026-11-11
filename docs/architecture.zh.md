@@ -26,7 +26,7 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 | [Foundation](../packages/repo-seed/src/README.zh.md) | 共享 Markdown、YAML、Schema、OKF、i18n、配置化检查、配置、资源及仓库机制 |
 | [Wiki](../packages/repo-seed/src/modules/wiki/README.zh.md) 与 [Notes](../packages/repo-seed/src/modules/notes/README.zh.md) | 维护模块政策、文件范围和专属资源，调用 foundation |
 | [检查执行器](../packages/repo-seed/src/foundation/checks/run.ts) | 独立执行传入函数，保留问题诊断与实际覆盖 |
-| [资源](../packages/repo-seed/src/foundation/resources/materials.ts)与[初始化](../packages/repo-seed/src/foundation/resources/init.ts) | 适配安装后的链接，应用选定计划并保留宿主已有文件 |
+| [资源](../packages/repo-seed/src/foundation/adoption/materials.ts)与[初始化](../packages/repo-seed/src/foundation/adoption/write.ts) | 适配安装后的链接，应用选定计划并保留宿主已有文件 |
 | 宿主文件与 Git | 保留编写内容、已审配对快照和受保护 Notes 历史 |
 
 [资源树](../packages/repo-seed/assets)是交付规则与模板的可编辑源，不包含任何宿主已经完成的知识正文。安装和普通检查不注册 Git driver，注册遵循其显式流程。

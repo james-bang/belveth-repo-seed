@@ -13,7 +13,6 @@ function files(directory: string): string[] {
 type Domain = 'formats' | 'workspace' | 'okf' | 'i18n' | 'checks' | 'adoption' | 'result';
 const domains: Record<string, Domain> = {
   formats: 'formats', workspace: 'workspace', okf: 'okf', i18n: 'i18n', checks: 'checks', adoption: 'adoption',
-  resources: 'adoption',
 };
 const allowed: Record<Domain, readonly Domain[]> = {
   result: [], formats: ['result'], workspace: ['formats', 'result'], okf: ['formats', 'result'],

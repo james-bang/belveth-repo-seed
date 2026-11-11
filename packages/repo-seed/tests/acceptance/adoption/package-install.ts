@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { readMaterials } from '../../../src/foundation/resources/materials.ts'
+import { readMaterials } from '../../../src/foundation/adoption/materials.ts'
 
 export function packCli(): string {
   const directory = mkdtempSync(join(tmpdir(), 'bv-tarball-'))

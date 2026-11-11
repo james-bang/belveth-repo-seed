@@ -21,7 +21,7 @@ English | [中文](README.zh.md)
 
 Foundation owns shared [Markdown syntax](foundation/formats/markdown.ts), [YAML](foundation/formats/yaml.ts), [Schema](foundation/formats/frontmatter-schema.ts), [OKF](foundation/okf/run.ts), [i18n](foundation/i18n/README.md), configured [document checks](foundation/checks/README.md) and [Skills metadata](foundation/checks/README.md). [Wiki](modules/wiki/README.md) and [Notes](modules/notes/README.md) own their module policies and resource choices.
 
-[CLI wiring](cli.ts) selects ordinary operations; the [shared runner](foundation/checks/run.ts) aggregates results without importing modules. [Resource adaptation](foundation/resources/materials.ts) receives the explicit package root and preserves literal examples. [Initialization](foundation/resources/init.ts) applies the selected resource plan and creates missing host files. No operations facade or module registry is required.
+[CLI wiring](cli.ts) selects ordinary operations; the [shared runner](foundation/checks/run.ts) aggregates results without importing modules. [Resource adaptation](foundation/adoption/materials.ts) receives the explicit package root and preserves literal examples. [Initialization](foundation/adoption/write.ts) applies the selected resource plan and creates missing host files. No operations facade or module registry is required.
 
 <a id="validation"></a>
 
