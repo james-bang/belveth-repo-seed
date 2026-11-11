@@ -140,7 +140,7 @@ try {
   run('set clone email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
   cli('fresh clone source pair is recoverable', ['i18n', 'check', '--cached', 'docs/acceptance/workflow.md'])
   assert.ok(!existsSync(join(root, 'docs/i18n')), 'project documents must not alias delivered rules')
-  assert.ok(existsSync(join(root, 'packages/repo-seed/assets/docs/i18n/terminology.md')))
+  assert.ok(existsSync(join(root, 'packages/repo-seed/assets/.agents/references/i18n/terminology.md')))
   const en2 = en.replace('Either language can lead an update.', 'Either language can lead an update; review the counterpart before confirmation.')
   const zh2 = zh.replace('任一语言都可以先修改。', '任一语言都可以先修改；确认前需要审查另一侧。')
   write('docs/acceptance/workflow.md', en2)

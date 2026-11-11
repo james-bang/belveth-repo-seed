@@ -5,6 +5,8 @@ description: Create, restructure, review, audit, or migrate project Markdown doc
 
 # Project documentation
 
+For content in the project’s selected bilingual scope, read the [maintenance contract](../../references/i18n/maintenance.md), [translation rules](../../references/i18n/translation-rules.md) and selected terminology. Use [style samples](../../references/i18n/style-samples.md) for new pairs or uncertain register. Ordinary maintenance does not load the template, generate briefs or invoke the manual translation Skill.
+
 ## Summary
 
 The documentation standard: make every page searchable, newcomer-readable, and exact enough for agents and maintainers, and, when a website exists, keep it a tested projection of repository Markdown. Apply repository `AGENTS.md` files and executed gates first, then this workflow for format-owned metadata, progressive detail, corpus audits, and website publication. Preserve one owner per fact: source, tests, generated catalogs, package READMEs, guides, decision records, and temporary working records each keep their own kind of truth. Use the neutral example in [review criteria](references/review.md#reference-example) to calibrate structure without assuming product behavior.

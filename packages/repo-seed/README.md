@@ -29,7 +29,7 @@ Create `.agents/repo-seed-config.yml` with this selection:
 ```yaml
 checks: [docs]
 docs:
-  include: ["README*.md", "AGENTS.md", "docs/**/*.md", ".agents/skills/**/*.md", ".agents/notes/**/*.md"]
+  include: ["README*.md", "AGENTS.md", "docs/**/*.md", ".agents/skills/**/*.md", ".agents/references/**/*.md", ".agents/notes/**/*.md"]
   ignore: [".agents/notes/archived/**"]
   budgets:
     AGENTS.md: 1950
@@ -75,13 +75,27 @@ The default bilingual scope includes README files and `docs/`. Preserve the host
 
 Repo Seed is a BelVeth product, distributed as `@belveth/repo-seed` with the `repo-seed` executable. Existing `@belveth/cli` hosts must update their dependency and source links, replace `bv seed` with `repo-seed init`, and replace other `bv` invocations with `repo-seed`. Update a registered Git driver through the [merge-driver procedure](src/foundation/i18n/merge-setup.md). Review and merge adopted instructions and Skills while preserving host customizations; init preserves existing files and does not repair their links. After the new command, source links and host checks work, remove the old dependency. Existing configuration, pairing records, Notes seals and Git history remain in place. The old executable and subcommand have no forwarding aliases.
 
-Optional Reference, Guide, Testing and Postmortem resources remain in the installed `assets/docs/` tree. Existing configuration without `checks` stays Wiki-only. Review additions to scope and terminology explicitly; repeated init does not merge them.
+Optional Reference, Guide, Testing and Postmortem resources remain in the installed `assets/docs/` tree.
+
+The installed assets/docs/ supplies public documentation instructions. Shared i18n rules, terminology and the template are delivered from assets/.agents/references/i18n to the host’s .agents/references/i18n, alongside shared Skills, regardless of its selected bilingual scope. Existing configuration without checks stays Wiki-only; repeated init preserves existing files and does not merge scope, terms or custom prompts.
 
 A separate tools-directory installation can execute the CLI with `--project`, but delivered source links address host `node_modules/@belveth/repo-seed`. That layout requires explicit link adaptation and a host link check; use host-local installation for the complete quick start. Installation, init and lint do not register Git drivers or delete existing Skills.
 
 Old `bv-legacy verify-*` checks are covered by aggregate `repo-seed lint`; pairing writes become `repo-seed i18n confirm`, briefs become `repo-seed i18n brief`, and archive writes become `repo-seed notes seal --base <commit>`. Sidecars, recovery history and archive formats remain. Existing hosts move their manifests through the [configuration procedure](#configuration-layout). Hosts with a registered Git driver update and verify it through the [merge-driver procedure](src/foundation/i18n/merge-setup.md); changing a script path alone does not establish completed migration.
 
 Agents and tools select terminology through i18n.terminology and the template through optional i18n.prompt in the unified configuration; omitted paths keep the delivered defaults. Explicit files replace defaults without fallback. See [i18n configuration](src/foundation/i18n/README.md#internals) before changing existing inputs.
+
+<a id="i18n-materials"></a>
+
+### Migrate shared i18n materials
+
+Hosts upgrading from docs/i18n delivery must review the old package’s exact materials before changing paths. The default input paths are .agents/references/i18n/terminology.md and .agents/references/i18n/translation-prompt.md; Agent readers, brief and check-prompt use the same configured files.
+
+1. Preserve host edits and unknown files. Move the old README triplet to maintenance, translation-rules with both companions, and the three single-file references to .agents/references/i18n. Review and merge existing destinations instead of overwriting them.
+2. Keep customized terminology/templates in place with explicit i18n.terminology/i18n.prompt, or move them to chosen host paths and update those fields. Missing selected files fail; no old-path or package fallback is used.
+3. Update adopted Skill and root-entry links to the shared references, preserve manual-only translation flags, and retain the host’s chosen content scope. Add .agents/references/**/*.md to docs.include so shared links are checked; keep i18n.include at the host’s chosen content scope. Shared materials do not add host translation duties.
+4. Run the host documentation aggregate, named-pair checks, a brief for an edited active pair, and i18n check-prompt. Confirm only reviewed pairs. Compare custom input effects; these commands do not call a model or prove translation fidelity.
+5. Remove only exact old delivery files with accounted-for consumers. Preserve other docs/i18n content, business documents, frozen Notes, Git registration and snapshot refs. If the migration is incomplete, restore only its own changes or retain the previous usable version.
 
 ### Maintain packaged resources
 

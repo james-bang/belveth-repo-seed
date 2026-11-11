@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm packages/repo-seed/assets/docs/AGENTS.md
-AGENTS.md: 3af9c36937b73b283a8d80a39093102f4880dc24
-AGENTS.zh.md: 53e04301291b771f9cc396d8d32b0db05cccd7bd
+AGENTS.md: dd946cb9be064e2e42f79f0a3672a86b6e6cab20
+AGENTS.zh.md: cc1cbe88f3e35acd9a8a0f94e7a4bbd720b77b61

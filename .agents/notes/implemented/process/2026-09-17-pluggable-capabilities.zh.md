@@ -26,7 +26,7 @@ Status: implemented
 
 [停止新增 Notes](../../../../packages/repo-seed/assets/.agents/notes/README.zh.md#stop-creating-notes)将新决定转交指定宿主归属，既有事实、生命周期和双语义务继续成立。外部决定不授权删除旧三件套，也不允许把旧决定改写成相反决定。原未来价值与替代规则继续适用；冻结历史保留字节、路径、三件套、仅追加封存、可信基线、入站链接及实际执行的验证。
 
-[i18n 退出](../../../../packages/repo-seed/assets/docs/i18n/README.zh.md#leave-and-rejoin)分别处理活动范围、入站语言目标及 Git 合并属性，保留普通文档、译文、最后确认的 sidecar、历史及恢复 refs。重新采用先发现相对已记录基线的变化，再审查、同步并确认选定配对。不能假设普通 clone 会传递本地 snapshot refs 或 Git 注册。
+[i18n 退出](../../../../packages/repo-seed/assets/.agents/references/i18n/maintenance.zh.md#leave-and-rejoin)分别处理活动范围、入站语言目标及 Git 合并属性，保留普通文档、译文、最后确认的 sidecar、历史及恢复 refs。重新采用先发现相对已记录基线的变化，再审查、同步并确认选定配对。不能假设普通 clone 会传递本地 snapshot refs 或 Git 注册。
 
 [替换](../../../../scripts/maintenance/README.zh.md#replace)先验证消费方的任务、输入、输出、失败行为、维护及历史保证，再撤销旧路由。宿主事实或命令绑定可以改变而不改稳定正文。宿主自有 Guide 方法只有在保留指南满足受众、前提、操作、结果、恢复及维护规则，并且真实任务可用时，才构成具体内容替换。包装、同名或成功的空检查器不能证明兼容。
 

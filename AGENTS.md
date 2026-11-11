@@ -21,10 +21,10 @@ Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE]
 - 测试政策遵循 [Testing](packages/repo-seed/assets/docs/testing/README.md)。
 - 决定记录遵循 [Notes](packages/repo-seed/assets/.agents/notes/README.md)。
 - 故障分析遵循 [Postmortem](packages/repo-seed/assets/docs/postmortem/README.md)。
-- 本仓库活动文档及 Notes 维护中英文，遵循 [i18n](packages/repo-seed/assets/docs/i18n/README.md)，范围由下述清单声明。
+- 本仓库活动文档及 Notes 维护中英文，遵循 [i18n](.agents/references/i18n/maintenance.md)，范围由下述清单声明。
 
 - 检查范围由[统一配置](.agents/repo-seed-config.yml)的 docs 与 i18n 分区声明；宿主业务事实与命令由目标项目自己的入口绑定。
-- 日常双语更新按 [i18n 规则](packages/repo-seed/assets/docs/i18n/README.md) 执行；扩展翻译 skill 仅在用户显式调用时使用。
+- 日常双语更新按 [i18n 规则](.agents/references/i18n/maintenance.md) 执行；扩展翻译 skill 仅在用户显式调用时使用。
 - 本项目当前说明、产品设计与正式工程验收归 [docs/](docs/README.zh.md)，遵循[项目文档规则](docs/AGENTS.md)。来源历史从[来源引入记录](docs/records/source-import/README.zh.md)查阅；新的来源引入单独记录版本、许可、适配及实际验收。对外交付规则归 `packages/repo-seed/assets/`。
 - 文档改动运行 `pnpm run test:docs`；工具改动还运行 `pnpm run lint` 和 `pnpm run test:tools`。第一批外层验收使用 `pnpm run test:acceptance:workspace`，Notes 生命周期验收使用 `pnpm run test:acceptance:notes`。
 

@@ -7,14 +7,13 @@
       "docs/AGENTS.zh.md",
       "docs/AGENTS.i18n.yaml",
       ".agents/skills",
-      ".agents/repo-seed-config.yml"
+      ".agents/repo-seed-config.yml",
+      ".agents/references/i18n"
     ]
   },
   "modules": {
     "i18n": {
-      "files": [
-        "docs/i18n"
-      ],
+      "files": [],
       "configSections": [
         "i18n"
       ]

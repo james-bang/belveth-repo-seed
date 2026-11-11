@@ -10,6 +10,8 @@ All supplied skills are available as shared methods; their task and invocation c
 
 Before creating, editing or reviewing a document, read its format owner identified by the project entry. Read that owner’s content requirements before using a template. Navigation pages explain purpose and entry points; templates are starting points, not separate rule owners. Missing required facts or rules remain explicit gaps.
 
+For content in the host’s selected bilingual scope, follow the shared [i18n reference materials](../.agents/references/i18n/) and resolve terminology/template paths through the unified configuration. Ordinary documentation work does not activate the manual extended translation Skill.
+
 ## Document structure
 
 These structure rules apply to human-facing documentation; decision and evidence records retain their owning formats. An incident report is an incident-scoped reference; chronology records evidence, not a teaching sequence. A document's subject and tree position fix its scope: describe its own subject at appropriate detail and direct children only by purpose, responsibility, and high-level behavior; link to the owning descendant for lower-level detail. Document type does not widen that scope. A reference may be exhaustive only about its own subject. Testing mechanisms, fixtures, and harnesses belong at the lowest owning level; higher documents link there.

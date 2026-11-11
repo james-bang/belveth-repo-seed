@@ -63,7 +63,7 @@ let complete = false
 let baselineRevision = ''
 try {
   mkdirSync(root)
-  for (const name of ['.agents/repo-seed-config.yml', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', ...(bilingual ? ['docs/i18n', '.agents/skills/dsh-translate-docs'] : [])]) {
+  for (const name of ['.agents/repo-seed-config.yml', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', '.agents/references/i18n', '.agents/skills/dsh-translate-docs']) {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(materials, name), join(root, name), { recursive: true })
   }
@@ -71,7 +71,7 @@ try {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(materials, name), join(root, name))
   }
-  write('AGENTS.md', `# Notes fixture rules\n\nUse [documentation rules](docs/AGENTS.md) and [Notes](.agents/notes/README.md). ${bilingual ? 'Use [i18n](docs/i18n/README.md) for the configured active Notes scope.' : 'Maintain active Notes in English only.'} Run the documentation aggregate and tool checks from [package.json](package.json).\n`)
+  write('AGENTS.md', `# Notes fixture rules\n\nUse [documentation rules](docs/AGENTS.md) and [Notes](.agents/notes/README.md). ${bilingual ? 'Use [i18n](.agents/references/i18n/maintenance.md) for the configured active Notes scope.' : 'Maintain active Notes in English only.'} Run the documentation aggregate and tool checks from [package.json](package.json).\n`)
   write('README.md', '# Notes fixture\n\nUse [project rules](AGENTS.md). This is isolated lifecycle evidence.\n')
   write('.gitignore', 'node_modules/\n.artifacts/\n')
   write(archiveManifest, '{"version":1,"files":{}}\n')

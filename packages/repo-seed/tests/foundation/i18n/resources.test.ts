@@ -46,8 +46,8 @@ test('brief uses configured terminology while docs contains only project content
 
 test('explicit missing, external or symlinked terminology fails instead of using a default', t => {
   const { root, configure, invoke } = fixture(t);
-  mkdirSync(join(root, 'docs/i18n'));
-  writeFileSync(join(root, 'docs/i18n/terminology.md'), '# Default terminology\n');
+  mkdirSync(join(root, '.agents/references/i18n'), { recursive: true });
+  writeFileSync(join(root, '.agents/references/i18n/terminology.md'), '# Default terminology\n');
   symlinkSync(join(root, 'rules'), join(root, 'linked'), 'dir');
   for (const [path, expected] of [['missing.md', /ENOENT/], ['../outside.md', /Path outside project/], [join(root, 'rules/terms.md'), /project-relative file path/], ['linked/terms.md', /Symlink is not supported/]] as const) {
     configure(path);
@@ -61,11 +61,11 @@ test('explicit missing, external or symlinked terminology fails instead of using
 
 test('prompt snapshots consume configured template and terminology instead of stale defaults', t => {
   const { root, invoke } = fixture(t);
-  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/docs/i18n/translation-prompt.md'), 'utf8');
+  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md'), 'utf8');
   writeFileSync(join(root, 'rules/prompt.md'), template.replace('# Translation Prompt', '# Translation Prompt\n\nSELECTED_PROMPT_MARKER'));
-  mkdirSync(join(root, 'docs/i18n'), { recursive: true });
-  writeFileSync(join(root, 'docs/i18n/translation-prompt.md'), 'STALE_DEFAULT_PROMPT');
-  writeFileSync(join(root, 'docs/i18n/terminology.md'), 'STALE_DEFAULT_TERMINOLOGY');
+  mkdirSync(join(root, '.agents/references/i18n'), { recursive: true });
+  writeFileSync(join(root, '.agents/references/i18n/translation-prompt.md'), 'STALE_DEFAULT_PROMPT');
+  writeFileSync(join(root, '.agents/references/i18n/terminology.md'), 'STALE_DEFAULT_TERMINOLOGY');
   writeHostConfig(root, { i18n: { include: ['docs/*.md'], ignore: [], excluded: [], terminology: 'rules/terms.md', prompt: 'rules/prompt.md' } });
   const before = readFileSync(join(root, '.agents/repo-seed-config.yml'));
   const result = invoke('check-prompt', '--snapshot');
@@ -80,10 +80,10 @@ test('prompt snapshots consume configured template and terminology instead of st
 
 test('prompt selection rejects invalid or inaccessible explicit files without fallback', t => {
   const { root, invoke } = fixture(t);
-  mkdirSync(join(root, 'docs/i18n'), { recursive: true });
-  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/docs/i18n/translation-prompt.md'));
-  writeFileSync(join(root, 'docs/i18n/translation-prompt.md'), template);
-  symlinkSync(resolve(import.meta.dirname, '../../../assets/docs/i18n/translation-prompt.md'), join(root, 'linked-prompt.md'));
+  mkdirSync(join(root, '.agents/references/i18n'), { recursive: true });
+  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md'));
+  writeFileSync(join(root, '.agents/references/i18n/translation-prompt.md'), template);
+  symlinkSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md'), join(root, 'linked-prompt.md'));
   for (const [prompt, expected] of [['missing.md', /ENOENT/], ['../outside.md', /Path outside project/], [join(root, 'rules/prompt.md'), /i18n.prompt/], ['linked-prompt.md', /Symlink is not supported/], ['', /i18n.prompt/], [7, /i18n.prompt/]] as const) {
     writeHostConfig(root, { i18n: { include: ['docs/*.md'], ignore: [], excluded: [], terminology: 'rules/terms.md', prompt } });
     const result = invoke('check-prompt', '--json');
@@ -103,7 +103,7 @@ test('brief does not open an unrelated missing template', t => {
 
 test('unreadable selected terminology and template fail explicitly', { skip: permissionSkip }, t => {
   const { root, invoke } = fixture(t);
-  writeFileSync(join(root, 'rules/prompt.md'), readFileSync(resolve(import.meta.dirname, '../../../assets/docs/i18n/translation-prompt.md')));
+  writeFileSync(join(root, 'rules/prompt.md'), readFileSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md')));
   writeHostConfig(root, { i18n: { include: ['docs/*.md'], ignore: [], excluded: [], terminology: 'rules/terms.md', prompt: 'rules/prompt.md' } });
   for (const file of ['rules/terms.md', 'rules/prompt.md']) {
     chmodSync(join(root, file), 0o000);

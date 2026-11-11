@@ -5,9 +5,4 @@ export const conditionalSkillLinks: Record<string, { entry: string; module: stri
     module: 'notes',
     targets: ['.agents/notes/README.md', '.agents/notes/archived/AGENTS.md', 'scripts/notes/README.md'],
   },
-  '.agents/skills/dsh-translate-docs/SKILL.md': {
-    entry: 'docs/i18n/README.md',
-    module: 'i18n',
-    targets: ['docs/i18n/README.md', 'docs/i18n/translation-rules.md', 'docs/i18n/terminology.md', 'docs/i18n/translation-prompt.md', 'docs/i18n/style-samples.md'],
-  },
 }

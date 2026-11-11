@@ -9,6 +9,7 @@ docs:
     - AGENTS.md
     - docs/**/*.md
     - .agents/skills/**/*.md
+    - .agents/references/**/*.md
     - .agents/notes/**/*.md
     - packages/repo-seed/README*.md
     - packages/repo-seed/AGENTS.md
@@ -33,6 +34,8 @@ i18n:
     - docs/**/*.md
     - packages/repo-seed/assets/docs/**/*.md
     - packages/repo-seed/assets/.agents/notes/**/*.md
+    - packages/repo-seed/assets/.agents/references/i18n/*.md
+    - .agents/references/i18n/*.md
     - packages/repo-seed/src/foundation/i18n/merge-setup.md
   ignore:
     - .agents/notes/archived/**
@@ -51,13 +54,16 @@ i18n:
     - docs/AGENTS.md
     - .agents/notes/AGENTS.md
     - .agents/notes/implemented/AGENTS.md
-    - packages/repo-seed/assets/docs/i18n/style-samples.md
-    - packages/repo-seed/assets/docs/i18n/terminology.md
-    - packages/repo-seed/assets/docs/i18n/translation-prompt.md
+    - .agents/references/i18n/style-samples.md
+    - .agents/references/i18n/terminology.md
+    - .agents/references/i18n/translation-prompt.md
+    - packages/repo-seed/assets/.agents/references/i18n/style-samples.md
+    - packages/repo-seed/assets/.agents/references/i18n/terminology.md
+    - packages/repo-seed/assets/.agents/references/i18n/translation-prompt.md
     - packages/repo-seed/assets/.agents/notes/AGENTS.md
     - packages/repo-seed/assets/.agents/notes/implemented/AGENTS.md
     - docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md
     - docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md
     - docs/records/source-import/designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md
-  terminology: packages/repo-seed/assets/docs/i18n/terminology.md
-  prompt: packages/repo-seed/assets/docs/i18n/translation-prompt.md
+  terminology: .agents/references/i18n/terminology.md
+  prompt: .agents/references/i18n/translation-prompt.md

@@ -3,8 +3,8 @@ import { projectPath } from '../workspace/paths.ts';
 import type { TranslationPairingManifest } from './translation-pairing.ts';
 
 const defaults = {
-  terminology: 'docs/i18n/terminology.md',
-  prompt: 'docs/i18n/translation-prompt.md',
+  terminology: '.agents/references/i18n/terminology.md',
+  prompt: '.agents/references/i18n/translation-prompt.md',
 };
 
 /** Read one selected host input; omitted fields select defaults, inaccessible files fail. */

@@ -567,8 +567,8 @@ describe('translation scope CLI', () => {
       mkdirSync(join(root, '.agents'), { recursive: true })
       writeFileSync(join(root, 'package.json'), '{"type":"module"}')
       execFileSync('git', ['init', '--quiet', root])
-      mkdirSync(join(root, 'docs/i18n'), { recursive: true })
-      writeFileSync(join(root, 'docs/i18n/terminology.md'), '# Terminology\n')
+      mkdirSync(join(root, '.agents/references/i18n'), { recursive: true })
+      writeFileSync(join(root, '.agents/references/i18n/terminology.md'), '# Terminology\n')
       mkdirSync(join(root, 'handbook/frozen'), { recursive: true })
       const manifestPath = join(root, '.agents/repo-seed-config.yml')
       const manifest = { include: ['handbook/**'], ignore: ['handbook/frozen/**'], excluded: ['handbook/reference.md'] }

@@ -8,6 +8,7 @@ docs:
     - AGENTS.md
     - docs/**/*.md
     - .agents/skills/**/*.md
+    - .agents/references/**/*.md
     - .agents/notes/**/*.md
   ignore:
     - .agents/notes/archived/**
@@ -34,8 +35,5 @@ i18n:
     - "**/.artifacts/**"
     - "**/vendor/**"
   excluded:
-    - docs/i18n/style-samples.md
-    - docs/i18n/terminology.md
-    - docs/i18n/translation-prompt.md
     - .agents/notes/AGENTS.md
     - .agents/notes/implemented/AGENTS.md

@@ -12,7 +12,7 @@ import {
 } from '../../../src/foundation/i18n/translation-prompt.ts'
 
 const root = resolve(import.meta.dirname, '../../..')
-const document = readFileSync(join(root, 'assets/docs/i18n/translation-prompt.md'), 'utf8')
+const document = readFileSync(join(root, 'assets/.agents/references/i18n/translation-prompt.md'), 'utf8')
 const terminology = '| English | 中文 |\n|---|---|\n| agent | agent |'
 
 const retainedExamples = [

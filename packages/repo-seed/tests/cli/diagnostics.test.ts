@@ -124,7 +124,7 @@ test('literal CLI pair arguments cannot turn read-only operations into writes', 
   const { root, write, pair } = host(t);
   const code = '\n```ts\nconst value = 1;\n```\n';
   pair('docs/guide', english + code, chinese + code);
-  write('docs/i18n/terminology.md', '# Terminology\n');
+  write('.agents/references/i18n/terminology.md', '# Terminology\n');
   execFileSync('git', ['init', '--quiet', root]);
   const cli = resolve(import.meta.dirname, '../../dist/cli.js');
   const invoke = (...args: string[]) => spawnSync(process.execPath, [cli, '--project', root, '--json', 'i18n', ...args], { encoding: 'utf8' });

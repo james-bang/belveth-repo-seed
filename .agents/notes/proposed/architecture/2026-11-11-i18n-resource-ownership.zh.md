@@ -18,7 +18,7 @@ Agent 与工具使用相同宿主输入：没有覆盖时读取交付的 .agents
 
 选择性吸收上游 fcc0ad46 的通用英文 UI sentence case 及同批升级说明方法；保留 Notes 政策，暂缓章节哈希与已实施机械 Note 删除，不引入 DSH 持久化/发布要求，实际采用时记录来源。迁移保留宿主定制、无关正文/配置，修复活动链接及适配 sidecar，仅删除已承接的旧交付文件；退出 i18n 保留共享参考。
 
-通用 UI 大小写及同批迁移说明方法已实施，来源为上游 fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159 的 dsh-prose-standard 与 dsh-create-upgrade-guide。适配不引入 DSH UI 接口、检查命令、固定指南 kind 或版本目录；输入选择已实施：Agent 与工具共用配置选定的术语/模板路径，配置错误在命令边界失败，brief 不读取模板正文；共享材料归位尚未实施。
+通用 UI 大小写及同批迁移说明方法已实施，来源为上游 fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159 的 dsh-prose-standard 与 dsh-create-upgrade-guide。适配不引入 DSH UI 接口、检查命令、固定指南 kind 或版本目录；输入选择已实施：Agent 与工具共用配置选定的术语/模板路径，配置错误在命令边界失败，brief 不读取模板正文；九份材料已归共享参考，Agent 与工具共用选定宿主文件；迁移及完整验收尚未完成。
 
 保留既有 [MIT 来源声明](../../../../packages/repo-seed/licenses/DSH-NOTICE.txt)。验证：pnpm run test:docs 通过，共 63 组配对、250 个文件，包含提示词契约及交付资源检查；范围差异检查通过。
 

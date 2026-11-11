@@ -5,6 +5,8 @@ description: Use before pushing, force-pushing, marking ready for review, or cla
 
 # Selecting Pre-Push Checks
 
+When the diff changes the selected template, terminology or rendering/input-selection behavior, include the project’s prompt check and relevant consumer tests. Use the [maintenance contract](../../references/i18n/maintenance.md) for the actual selected inputs and scope; do not load the full reference corpus, translate, or confirm pairs merely to choose checks.
+
 ## Project context
 
 Read the [project entry](../../../../AGENTS.md), affected-directory instructions, and affected source or configuration. Follow the entry’s links to actual architecture, contributor setup, test commands and decision owners; no fixed fact-template paths are required. Resolve actual commands, default branch, installed hooks, coverage thresholds, and architecture from those owners. An unfilled template is missing evidence; report the gap instead of inventing a project fact.

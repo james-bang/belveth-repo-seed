@@ -155,9 +155,9 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   const packageBefore = read(host, 'package.json')
   const configBefore = read(host, '.agents/repo-seed-config.yml')
   const routingBefore = read(host, 'AGENTS.md')
-  const roots = ['docs/i18n/']
-  const removed = [...host.stableFiles.keys()].filter(path => roots.some(root => path.startsWith(root)))
-  for (const path of removed) {
+  const shared = [...host.stableFiles.keys()].filter(path => path.startsWith('.agents/references/i18n/'))
+  assert.equal(shared.length, 9)
+  for (const path of shared) {
     if (host.stableFiles.has(path)) assert.ok(readFileSync(join(host.root, path)).equals(host.stableFiles.get(path)!))
   }
   if (registration !== 'unregistered') {
@@ -183,9 +183,9 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   assert.equal(readHostConfig(host.root).i18n, undefined)
   host.write(host.root, 'package.json', JSON.stringify(pkg, null, 2) + '\n')
   host.write(host.root, 'AGENTS.md', routingBefore.replace(/^i18n is adopted.*\n/m, '') + '\nReport maintainers maintain the English Guide under its existing content contract and public checks. Retained Chinese documents are independent reading resources; their sidecars record the last bilingual confirmation. The English report guide owns the current commands and recovery behavior.\n')
-  host.run(host.root, 'remove reviewed unconsumed i18n delivery files only', ['git', 'rm', '--', ...removed])
-  for (const path of removed) assert.ok(!existsSync(join(host.root, path)))
-  for (const [path, bytes] of host.stableFiles) if (!removed.includes(path)) assert.ok(readFileSync(join(host.root, path)).equals(bytes), `i18n exit changed retained stable material ${path}`)
+  host.run(host.root, 'shared i18n references survive withdrawal', ['git', 'diff', '--exit-code', '--', ...shared])
+  for (const path of shared) assert.ok(existsSync(join(host.root, path)))
+  for (const [path, bytes] of host.stableFiles) assert.ok(readFileSync(join(host.root, path)).equals(bytes), `i18n exit changed retained stable material ${path}`)
   host.write(host.root, guide, confirmedEnglish.replace('For report CLI users:', 'For local report CLI users:'))
   assert.notEqual(read(host, guide), confirmedEnglish)
   assert.equal(read(host, guideZh), confirmedChinese)
@@ -229,13 +229,13 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   }
 
   preflight(host, ['foundation', 'guide', 'i18n'], baseline)
-  host.run(host.root, 'restore exact reviewed i18n materials from adopted checkpoint', ['git', 'restore', '--source', baseline, '--staged', '--worktree', '--', ...removed])
+  host.run(host.root, 'readoption keeps exact shared i18n materials', ['git', 'diff', '--exit-code', '--', ...shared])
   host.write(host.root, 'package.json', packageBefore)
   const originalConfiguration = parseYaml(configBefore)
   writeHostConfig(host.root, { checks: originalConfiguration.checks, i18n: originalConfiguration.i18n })
   assert.deepEqual(readHostConfig(host.root).docs, retainedDocs)
   host.write(host.root, 'AGENTS.md', routingBefore)
-  for (const path of removed) if (host.stableFiles.has(path)) assert.ok(readFileSync(join(host.root, path)).equals(host.stableFiles.get(path)!))
+  for (const path of shared) if (host.stableFiles.has(path)) assert.ok(readFileSync(join(host.root, path)).equals(host.stableFiles.get(path)!))
   rejected(host, 'readoption detects retained one-sided changes before confirmation', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide], 1, 'out of sync')
   host.run(host.root, 'readoption brief exposes last confirmed English baseline', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', guide], 0, 'For report CLI users:')
   assert.equal(read(host, guideMeta), record, 'readoption must not bulk-rehash unreviewed pairs')

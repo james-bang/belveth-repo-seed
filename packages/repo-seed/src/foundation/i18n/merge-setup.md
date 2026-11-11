@@ -57,7 +57,7 @@ Use repo-seed i18n merge --resolve after restoring dependencies or resolving own
 
 ## Narrow the merge scope
 
-Keep attribute ownership aligned with the [active bilingual scope](../../../assets/docs/i18n/README.md#leave-and-rejoin). If a broad `*.i18n.yaml` rule belongs to this adoption, replace it with patterns selecting only active sidecars. Preserve other attributes and strategies. For example, when only the Guide tree remains active, the host-owned rule is:
+Keep attribute ownership aligned with the [active bilingual scope](../../../assets/.agents/references/i18n/maintenance.md#leave-and-rejoin). If a broad `*.i18n.yaml` rule belongs to this adoption, replace it with patterns selecting only active sidecars. Preserve other attributes and strategies. For example, when only the Guide tree remains active, the host-owned rule is:
 
 ```text
 docs/guide/**/*.i18n.yaml merge=dsh-translation-pairing

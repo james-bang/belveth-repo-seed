@@ -17,7 +17,6 @@ export function foundationResources(config: { checks: readonly string[]; schemas
   resources.set(CONFIG_PATH, stringify(initial));
   for (const [path, body] of materials) {
     if (path === CONFIG_PATH) continue;
-    if (path.startsWith('docs/i18n/') && !config.checks.includes('i18n')) continue;
     if (/^docs\/(reference|guide|testing|postmortem)\//.test(path)) continue;
     resources.set(path, body);
   }

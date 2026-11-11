@@ -29,7 +29,7 @@ mkdir -p .agents
 ```yaml
 checks: [docs]
 docs:
-  include: ["README*.md", "AGENTS.md", "docs/**/*.md", ".agents/skills/**/*.md", ".agents/notes/**/*.md"]
+  include: ["README*.md", "AGENTS.md", "docs/**/*.md", ".agents/skills/**/*.md", ".agents/references/**/*.md", ".agents/notes/**/*.md"]
   ignore: [".agents/notes/archived/**"]
   budgets:
     AGENTS.md: 1950
@@ -75,13 +75,27 @@ npx --no-install repo-seed lint
 
 Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。已有 `@belveth/cli` 宿主需要更新依赖和源码链接，将 `bv seed` 改为 `repo-seed init`，其他 `bv` 调用改为 `repo-seed`。已注册的 Git driver 按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)更新。审查并合并已采用的指令与 Skills，保留宿主定制；init 保留已有文件，不修复其中的链接。新命令、源码链接和宿主检查可用后，再移除旧依赖。现有配置、配对记录、Notes 封存和 Git 历史保留原归属。旧命令与旧子命令不提供转发别名。
 
-Reference、Guide、Testing 和 Postmortem 可选资源保留在安装包 `assets/docs/` 中。未声明 `checks` 的已有配置保持 Wiki-only。范围与术语的补充需要显式审查，重复 init 不会合并它们。
+Reference、Guide、Testing 和 Postmortem 可选资源保留在安装包 `assets/docs/` 中。
+
+安装包 assets/docs/ 提供公共文档指令；共享 i18n 规则、术语及模板从 assets/.agents/references/i18n 交付到宿主 .agents/references/i18n，与共享 Skills 并列，不因双语范围选择而删减。已有配置缺少 checks 时仍只选择 Wiki；重复 init 保留已有文件，不合并范围、术语或定制模板。
 
 独立工具目录安装可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 `node_modules/@belveth/repo-seed`。这种布局需要显式适配链接并检查宿主链接；完整快速接入使用宿主本地安装。安装、init 和 lint 不注册 Git driver，也不删除已有 Skills。
 
 旧 `bv-legacy verify-*` 检查由 `repo-seed lint` 聚合承接；配对写入改为 `repo-seed i18n confirm`，简报改为 `repo-seed i18n brief`，归档写入改为 `repo-seed notes seal --base <commit>`。sidecar、恢复历史和归档格式保留。已有宿主按[配置流程](#configuration-layout)移动清单。Git driver 已注册的宿主按[合并驱动说明](src/foundation/i18n/merge-setup.zh.md)更新路径并验证；不能把修改脚本路径当成自动完成迁移。
 
 Agent 与工具通过统一配置的 i18n.terminology 选择术语，通过可选 i18n.prompt 选择模板；路径缺省时使用交付默认值，显式文件替换默认值且不回退。调整已有输入前先读 [i18n 配置](src/foundation/i18n/README.zh.md#internals)。
+
+<a id="i18n-materials"></a>
+
+### 迁移共享 i18n 材料
+
+从 docs/i18n 交付升级的宿主，先审查旧包的精确材料再改路径。默认输入为 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md；Agent 读者、brief 与 check-prompt 使用相同配置文件。
+
+1. 保留宿主修改及未知文件。旧 README 三件套改名 maintenance，translation-rules 连同两个伴随文件，以及三个单文件参考归 .agents/references/i18n；已有目标先审查合并，不能覆盖。
+2. 定制术语/模板可以原位保留并显式配置 i18n.terminology/i18n.prompt，也可移至宿主选定路径后更新字段；选定文件缺失失败，不回退旧路径或包默认值。
+3. 更新采用的 Skill 和根入口链接，保留仅显式调用开关及宿主选择的内容范围，将 .agents/references/**/*.md 加入 docs.include 以检查共享链接，i18n.include 保持宿主选定内容范围；共享材料不增加宿主翻译义务。
+4. 运行宿主文档聚合、点名配对检查、已编辑活动配对的简报及 i18n check-prompt；只确认已审查配对，对比定制输入效果。这些命令不调用模型，也不证明翻译忠实度。
+5. 只移除消费方已经承接的精确旧交付文件，保留 docs/i18n 下其他内容、业务正文、冻结 Notes、Git 注册及快照 refs；迁移未完成时，只恢复本次改动或保留原可用版本。
 
 ### 维护包内资源
 

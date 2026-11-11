@@ -5,6 +5,8 @@ description: 'Use when working in a repository adopting this seed to find non-ob
 
 # Finding Project Simplifications
 
+For i18n materials or consumers in scope, follow the [maintenance contract](../../references/i18n/maintenance.md) to the selected inputs and inspect actual readers, commands, tests and Agent references. Read the template when its retention or behavior is under review; absence of a model-calling command alone does not establish nonuse.
+
 ## Project context
 
 Read root and affected-directory `AGENTS.md`. Follow the [project entry](../../../AGENTS.md) to its actual architecture, contributor setup, test commands and decision owners; these may be existing project files at any location. Verify current consumers, supported platforms, compatibility promises, release status, and the project's recorded rationale before proposing removal. An unfilled template is missing evidence, not permission to assume a pre-release policy or discard compatibility.

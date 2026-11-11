@@ -167,6 +167,13 @@ try {
   const hostRules = '# Host instructions\n\nPreserve the project rules.\n\n' + entry + '\n'
   writeFileSync(join(minimal, 'AGENTS.md'), hostRules)
   minimalRun('quick-start first lint', ['lint'])
+  const sharedReference = '.agents/references/i18n/maintenance.md'
+  const sharedBytes = readFileSync(join(minimal, sharedReference))
+  assert.equal(readdirSync(join(minimal, '.agents/references/i18n')).length, 9)
+  writeFileSync(join(minimal, sharedReference), sharedBytes.toString() + '\n[Broken](missing-shared-reference.md)\n')
+  const sharedFinding = JSON.parse(minimalRun('quick-start checks shared references without adopting bilingual scope', ['lint', '--json'], 1))
+  assert.ok(sharedFinding.diagnostics.some((d: {file: string; code: string}) => d.file === sharedReference && d.code === 'target'))
+  writeFileSync(join(minimal, sharedReference), sharedBytes)
   assert.equal(readFileSync(join(minimal, 'README.md'), 'utf8'), existingReadme)
   for (const path of ['.git', 'wiki', '.agents/notes', 'README.zh.md']) assert.ok(!existsSync(join(minimal, path)), `minimal adoption unexpectedly created ${path}`)
   writeFileSync(join(minimal, 'README.md'), existingReadme + '\n[Broken](missing-guide.md)\n')
@@ -253,7 +260,7 @@ try {
   fullRun('invalid archive baseline is execution failure', ['notes', 'seal', '--base', 'missing-ref'], 2, 'cannot read baseline')
   fullRun('empty archive seal', ['notes', 'seal', '--base', 'HEAD'])
   writeHostConfig(full, { checks: ['docs', 'i18n'] })
-  writeFileSync(join(full, 'docs/i18n/README.md'), readFileSync(join(full, 'docs/i18n/README.md'), 'utf8') + '\n[Broken](missing-target.md)\n')
+  writeFileSync(join(full, '.agents/references/i18n/maintenance.md'), readFileSync(join(full, '.agents/references/i18n/maintenance.md'), 'utf8') + '\n[Broken](missing-target.md)\n')
   removeConfigSection(full, 'i18n')
   const partial = JSON.parse(fullRun('execution failure preserves independent findings', ['lint', '--json'], 2))
   assert.ok(partial.diagnostics.some((d: {message:string}) => d.message.includes('missing-target.md')))

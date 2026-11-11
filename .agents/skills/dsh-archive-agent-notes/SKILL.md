@@ -9,6 +9,8 @@ Reduce the active decision corpus without erasing history that can still guide w
 
 Apply this workflow only when the project adopts Notes or retains Notes history. Availability of this skill does not adopt Notes or require a new record. If Notes is not adopted and no history remains, stop this workflow and use the project's existing decision owner. The module links below are conditional on that applicability; a required but missing Notes entry is a configuration gap. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
 
+For active bilingual Notes work, read the applicable [maintenance contract](../../references/i18n/maintenance.md), [translation rules](../../references/i18n/translation-rules.md) and selected terminology after the Notes owner. Do not load the template by default, translate frozen records or repair their outbound links.
+
 ## Read the contracts
 
 Read [the Agent Note rules](../../notes/README.md), [the archive instructions](../../notes/archived/AGENTS.md), and the applicable active lifecycle instructions before classifying. Use current code, configuration, package docs, generated catalogs, newer Agent Notes, and inbound links to establish whether a rationale still owns or constrains anything.

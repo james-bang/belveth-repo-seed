@@ -49,7 +49,7 @@ description: "检查交付资源及指定宿主的退出前提。"
    pnpm run check:exit --host /absolute/host/root --retain foundation,guide --base <trusted-full-commit-sha>
    ```
 
-4. 预检通过后，更新宿主任务路由及有效入站引用，再调整扫描与聚合命令。单独处理 [i18n 范围或能力退出](../../packages/repo-seed/assets/docs/i18n/README.zh.md#leave-and-rejoin)。先按所属操作说明恢复注册，再删除无用工具。只移除经过审查、明确列出且没有保留消费方的交付文件；绝不递归删除内容目录。
+4. 预检通过后，更新宿主任务路由及有效入站引用，再调整扫描与聚合命令。单独处理 [i18n 范围或能力退出](../../packages/repo-seed/assets/.agents/references/i18n/maintenance.zh.md#leave-and-rejoin)。先按所属操作说明恢复注册，再删除无用工具。只移除经过审查、明确列出且没有保留消费方的交付文件；绝不递归删除内容目录。
 5. 运行保留的文档检查与真实业务任务。针对每项持续保护，通过实际聚合命令演练相关违规，再恢复正确输入并重跑。检查器文件存在或空命令成功都不能证明保护成立。对照记录的状态检查保留内容、历史、配置及无关工作。
 6. 调整失败时保留诊断，仅恢复本次变更的文件、路由和配置值，并验证原组合。不得整体 reset 宿主或覆盖无关工作。配置冲突或未完成合并须先解决，再重试。
 
@@ -67,7 +67,7 @@ description: "检查交付资源及指定宿主的退出前提。"
 
 用宿主自有内容方法替换 Guide 时，建立真实约定，覆盖受众、前提、操作、预期结果、失败恢复和维护。按该约定调整保留的宿主指南、修复引用，并执行其任务及拒绝／恢复路径。然后撤下 Guide 路由及其无消费者的交付材料。同名文件、成功的空检查器或无人维护的文档都不能证明替换成立。
 
-Notes 与 i18n 的替代实现必须按各自的 [Notes](../../packages/repo-seed/assets/.agents/notes/README.zh.md) 和 [i18n](../../packages/repo-seed/assets/docs/i18n/README.zh.md) 规则，保留完整的消费方义务、数据及历史保护。缺少证据时保留原能力。本流程不认证任意第三方实现，也不提供安装器、卸载器或自动语言／依赖包裁剪。
+Notes 与 i18n 的替代实现必须按各自的 [Notes](../../packages/repo-seed/assets/.agents/notes/README.zh.md) 和 [i18n](../../packages/repo-seed/assets/.agents/references/i18n/maintenance.zh.md) 规则，保留完整的消费方义务、数据及历史保护。缺少证据时保留原能力。本流程不认证任意第三方实现，也不提供安装器、卸载器或自动语言／依赖包裁剪。
 
 ## 开发备注
 

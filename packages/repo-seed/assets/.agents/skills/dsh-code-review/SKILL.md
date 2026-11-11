@@ -5,6 +5,8 @@ description: Use when reviewing a pull request in a repository adopting this see
 
 # Reviewing a Project Change
 
+Read the shared [maintenance contract](../../references/i18n/maintenance.md), [translation rules](../../references/i18n/translation-rules.md) and selected terminology for applicable bilingual changes. When the template or its consumer changes, inspect the selected template and executable rendering contract. Reviewing these materials does not invoke the manual translation Skill.
+
 ## Project context
 
 Read the [project entry](../../../../AGENTS.md), affected-directory instructions, and affected source or configuration. Follow the entry’s links to actual architecture, contributor setup, test commands and decision owners; no fixed fact-template paths are required. Resolve actual commands, default branch, installed hooks, coverage thresholds, and architecture from those owners. An unfilled template is missing evidence; report the gap instead of inventing a project fact.
