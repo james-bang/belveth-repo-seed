@@ -16,6 +16,8 @@ description: "设计 foundation 基础能力、宿主配置及 Wiki/Notes 模块
 - 决定归属：[共享文档基础决定](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.zh.md)。
 - 当前实现：[架构说明](../architecture.zh.md)与[包契约](../../packages/repo-seed/README.zh.md)；产品目标沿用 [MVP 设计](2026_10_16-01-BelVeth-MVP知识维护设计.md)。
 
+后续内部归属遵循已实施的[六领域设计](2026-11-11-foundation-domain-refactor.zh.md)；本记录保留原源码基线与迁移方案。
+
 ## 目录
 
 - [范围与成功标准](#scope)

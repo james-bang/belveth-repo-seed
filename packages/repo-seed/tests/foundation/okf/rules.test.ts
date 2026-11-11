@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { runOkfFrontmatterRules } from '../../../src/foundation/okf/frontmatter/registry.ts';
 import { runOkfRules } from '../../../src/foundation/okf/run.ts';
 import { selectEnabledOkfRules } from '../../../src/foundation/okf/rules.ts';
-import { runOkfProjectRules } from '../../../src/foundation/okf/project/rules.ts';
+import { runOkfProjectRules } from '../../../src/foundation/okf/project.ts';
 
 // Local supplements: the baseline has no direct unit suite for these six schemas.
 const metadata: [string, string, string, string | null][] = [

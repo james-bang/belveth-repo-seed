@@ -25,6 +25,7 @@ test('foundation and modules retain inward imports and an acyclic dependency gra
   const graph = new Map<string, string[]>();
   for (const file of files(source)) {
     const owner = relative(source, file).replaceAll('\\', '/');
+    if (owner.startsWith('foundation/')) assert.ok(domainOf(owner), `Unknown foundation owner: ${owner}`);
     const targets: string[] = [];
     const ast = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
     const visit = (node: ts.Node) => {

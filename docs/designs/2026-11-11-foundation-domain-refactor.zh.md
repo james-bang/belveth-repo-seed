@@ -11,9 +11,9 @@ description: "按六组职责收敛 foundation，解释 Frontmatter Schema，并
 维护者通过本方案将 foundation 收敛为文档表达、知识格式、双语一致性、项目检查、宿主访问和接入交付六组职责。先确定规则与数据由谁维护，再安排内部文件；普通函数和单向导入即可完成组合。公开 CLI、宿主配置、持久记录与冻结历史保持既有语义。
 
 - 日期：2026-11-11。
-- 状态：proposed；六组职责已确认，源码迁移按批实施中，尚未完成。
+- 状态：implemented；0～6 批与未过滤的完整验收已完成。
 - 源码基线：`c95cf075f04ab4cf1af353a8c3cb73a10d1c7184`。
-- 决定归属：[Foundation 领域边界提案](../../.agents/notes/proposed/architecture/2026-11-11-foundation-domain-boundaries.zh.md)。
+- 决定归属：[Foundation 领域边界决定](../../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.zh.md)。
 - 当前实现：[架构说明](../architecture.zh.md)及[已实施的文档基础设计](2026-11-11-document-foundation-refactor.zh.md)。
 
 ## 目录
@@ -25,7 +25,7 @@ description: "按六组职责收敛 foundation，解释 Frontmatter Schema，并
 - [迁移映射与职责交接](#mapping)
 - [行为与交付约束](#contracts)
 - [分批实施与验收](#delivery)
-- [已有验证与剩余验证](#verification)
+- [验证与边界](#verification)
 - [决定关系与取舍](#decisions)
 
 <a id="scope"></a>
@@ -215,7 +215,7 @@ assets 继续拥有交付规则和模板，不镜像源码领域目录。模块�
 
 每批执行 PDCA：Plan 明确本批改动清单、必须保留的行为和正负用例；Do 只修改授权范围并同步调用者、文档与交付链接；Check 运行覆盖该批的验证；Act 处理失败与审查结论，确认独立可用后提交本批。
 
-Fresh Review 由未参与本批实现的审查者或独立 agent 完成，依据最终 diff、基线和验收条件重新检查；核对真实调用者、失败传播、输入版本、包交付及冻结历史，不能只复述实现说明。审查指出的问题修复并完成相关重验后，按明确文件清单 Commit，核对暂存路径与内容，不混入原有未提交改动。第 0 批的忽略态基线不制造空提交；源码实施与提交属于后续执行阶段，本方案本身不宣称已重构。
+Fresh Review 由未参与本批实现的审查者或独立 agent 完成，依据最终 diff、基线和验收条件重新检查；核对真实调用者、失败传播、输入版本、包交付及冻结历史，不能只复述实现说明。审查指出的问题修复并完成相关重验后，按明确文件清单 Commit，核对暂存路径与内容，不混入原有未提交改动。第 0 批的忽略态基线不制造空提交；已完成的实施与验证边界记录在下节。
 
 工具批次运行根 `pnpm run lint`、`pnpm run test:tools` 和 `pnpm run test:docs`；再选择与该批相关的外层验收。宿主与安装边界运行 workspace/package 验收，Notes/封存相关运行 Notes 验收，接入组合相关运行 adoption 验收。构建生成 CLI 后再运行依赖它的检查，失败后先确认原因，不以重录 golden 或放宽规则代替修复。
 
@@ -223,19 +223,19 @@ Fresh Review 由未参与本批实现的审查者或独立 agent 完成，依据
 
 <a id="verification"></a>
 
-## 已有验证与剩余验证
+## 验证与边界
 
 在上述源码基线上，静态核对覆盖全部 66 个 src TypeScript 文件与 151 条相对导入，其中 foundation 发出 100 条。54 个 foundation 源文件及 21 项附属材料均有归属。现有依赖测试通过；将 Markdownlint 整体误归 formats 的负对照暴露 formats/workspace 循环，修正归属后无环。目标模型加入 adoption 到 i18n 的记录适配依赖后仍无环；合并 adoption/workspace 的负对照暴露 workspace/i18n 循环。
 
-本方案的 Schema 示例已在当前实现执行：数字 title 的 YAML 语法通过，字符串约束产生类型诊断，修正后通过。当前 Schema/OKF、Markdown 解析及依赖测试也用于核对设计所依赖的既有行为。它们证明当前实现和静态归属模型，不证明未来迁移已经通过构建、安装、完整接入、翻译质量或未测平台验收。
+Schema 示例已在该源码基线上执行：数字 title 的 YAML 语法通过，字符串约束产生类型诊断，修正后通过。Schema/OKF、Markdown 解析及依赖测试也核对了设计依赖的既有行为。这些迁移前证据证明基线行为和静态归属模型；实际实施验收单独记录在下段。
 
-实施阶段还需按批运行上节检查，验证抽取后的真实导入图、CLI 行为、源代码/bundle/安装定位、材料适配、只读操作及所有显式写入。日常日志归包内忽略态 .artifacts；需要长期维护的实际决定与选定工程证据按现有归属维护。
+实施已通过未过滤的 `pnpm run test:all`：八项命令、26 组接入及 74 项生命周期全部通过，工具测试无跳过。运行时/类型依赖检查约束六组归属及无环关系，安装包检查比较实际字节。54 份保护文件及 1013 个原有快照 refs 保留基线身份。`--` 后字面标志保持路径语义，关闭前述已复现的只读缺陷。日常日志归包内忽略态 .artifacts；实际决定及选定工程证据按现有归属维护。这些结果不证明翻译质量、远端 CI、未测平台或完整 Wiki/MVP 验收。
 
 <a id="decisions"></a>
 
 ## 决定关系与取舍
 
-本方案细化[已实施的共享文档基础决定](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.zh.md)的内部组织，不撤销统一配置、模块边界、只读约束、两种解析语义、交付范围和冻结历史义务。该决定及其来源、诊断、测试和 Notes/i18n 独立性相关记录仍有独立价值，继续活动；本提案不归档、删除或改判任何既有 Note。MVP 的实质 Wiki 与维护索引验收继续独立。
+本方案细化[已实施的共享文档基础决定](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.zh.md)的内部组织，不撤销统一配置、模块边界、只读约束、两种解析语义、交付范围和冻结历史义务。该决定及其来源、诊断、测试和 Notes/i18n 独立性相关记录仍有独立价值，继续活动；本轮重构不归档、删除或改判任何既有 Note。MVP 的实质 Wiki 与维护索引验收继续独立。
 
 相对于直接平铺共享文件，本方案用真实共同责任组织宿主访问；相对于按命令建立目录，它保留接入交付对材料和写入计划的整体责任。额外依赖约束增加少量测试维护，但能阻止通用语法读取宿主、基础设施接管领域政策及公共结果反向依赖。
 

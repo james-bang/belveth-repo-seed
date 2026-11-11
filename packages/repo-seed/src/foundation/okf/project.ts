@@ -1,5 +1,5 @@
-import { SUPPORTED_DOC_EXTENSIONS } from '../../formats/document-id.ts';
-import { isOkfRuleEnabled, type OkfRuleId, type OkfRuleToggles } from '../rule-meta.ts';
+import { SUPPORTED_DOC_EXTENSIONS } from '../formats/document-id.ts';
+import { isOkfRuleEnabled, type OkfRuleId, type OkfRuleToggles } from './rule-meta.ts';
 
 export interface OkfProjectFinding {
   readonly file: string;

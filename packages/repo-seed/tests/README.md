@@ -20,6 +20,8 @@ Run rule regressions, public-command tests and independent installation/adoption
 
 ## Test ownership
 
+[Dependency checks](foundation/dependencies.test.ts) enforce runtime and type import direction across the six foundation groups and modules, including files with no imports.
+
 Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, which discovers `*.test.ts` throughout this tree. OKF rule tests live in [foundation/okf](foundation/okf/), and native-configuration tests live in [foundation/checks/markdownlint](foundation/checks/markdownlint); the terminology-resource regression lives in [i18n](foundation/i18n/resources.test.ts). Cross-domain command tests and their permission helper live in [cli](cli/). Domain `*.spec.ts` files use Vitest and import their implementation from src. The [Vitest configuration](../vitest.config.ts) discovers specs only in this test tree; the [TypeScript configuration](../tsconfig.json) checks source and test inputs together.
 
 | Directory | Responsibility |

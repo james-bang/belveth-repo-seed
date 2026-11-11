@@ -16,6 +16,8 @@ Maintainers use this plan to collect document formats, cross-cutting i18n, docum
 - Decision owner: [shared document foundation decision](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.md).
 - Current implementation: [architecture](../architecture.md) and [package contract](../../packages/repo-seed/README.md); product goals remain in the [MVP design](2026_10_16-01-BelVeth-MVP知识维护设计.md).
 
+Subsequent internal ownership follows the implemented [six-domain design](2026-11-11-foundation-domain-refactor.md); this record retains its original source baseline and migration plan.
+
 ## Table of Contents
 
 - [Scope and success criteria](#scope)

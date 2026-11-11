@@ -11,7 +11,7 @@ import { DEFAULT_MARKDOWNLINT_CONFIG } from './default-config.ts';
 import { frontmatterSchemaCompileError, validateFrontmatterSource } from '../../foundation/formats/frontmatter-schema.ts';
 import { runMarkdownlint } from '../../foundation/checks/markdownlint/run.ts';
 import { runOkfFrontmatterRules } from '../../foundation/okf/frontmatter/registry.ts';
-import { runOkfProjectRules } from '../../foundation/okf/project/rules.ts';
+import { runOkfProjectRules } from '../../foundation/okf/project.ts';
 import { selectEnabledOkfRules } from '../../foundation/okf/rules.ts';
 import { runOkfRules } from '../../foundation/okf/run.ts';
 import type { LintDiagnostic } from '../../foundation/formats/diagnostics.ts';

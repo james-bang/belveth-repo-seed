@@ -20,6 +20,8 @@ description: "从源码检出运行 CLI 回归、领域测试与独立安装验�
 
 ## 测试归属
 
+[依赖检查](foundation/dependencies.test.ts)约束 foundation 六组与模块的运行时及类型导入方向，也检查没有导入的文件归属。
+
 命令测试（包括 [CLI 测试](cli/cli.test.ts)）使用 Node 测试运行器，递归发现本树中的 `*.test.ts`。OKF 规则测试归 [foundation/okf](foundation/okf/)，原生配置测试归 [foundation/checks/markdownlint](foundation/checks/markdownlint)，术语资源回归归 [i18n](foundation/i18n/resources.test.ts)，跨领域命令测试及其权限辅助文件归 [cli](cli/)。领域 `*.spec.ts` 使用 Vitest，直接从 src 导入实现。[Vitest 配置](../vitest.config.ts)仅在本测试树发现 spec，[TypeScript 配置](../tsconfig.json)同时检查源码和测试输入。
 
 | 目录 | 职责 |

@@ -11,9 +11,9 @@ English | [中文](2026-11-11-foundation-domain-refactor.zh.md)
 Maintainers can use this plan to organize foundation around document formats, knowledge format, bilingual consistency, project checks, host access and adoption. Establish ownership of rules and data before arranging files; ordinary functions and inward imports provide composition. Preserve existing public CLI, host configuration, persistent records and frozen-history semantics.
 
 - Date: 2026-11-11.
-- Status: proposed; the six responsibilities are agreed, and source migration is in progress and is not complete.
+- Status: implemented; batches 0–6 and the unfiltered complete acceptance are complete.
 - Source basis: `c95cf075f04ab4cf1af353a8c3cb73a10d1c7184`.
-- Decision owner: [Foundation domain boundaries proposal](../../.agents/notes/proposed/architecture/2026-11-11-foundation-domain-boundaries.md).
+- Decision owner: [Foundation domain boundaries decision](../../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.md).
 - Current implementation: [architecture](../architecture.md) and the [implemented document-foundation design](2026-11-11-document-foundation-refactor.md).
 
 ## Table of Contents
@@ -25,7 +25,7 @@ Maintainers can use this plan to organize foundation around document formats, kn
 - [Migration mapping and handoffs](#mapping)
 - [Behavior and delivery constraints](#contracts)
 - [Implementation batches and acceptance](#delivery)
-- [Existing and remaining verification](#verification)
+- [Verification and limits](#verification)
 - [Decision relationships and trade-offs](#decisions)
 
 <a id="scope"></a>
@@ -215,7 +215,7 @@ These batches belong to this work rather than continue the completed document-fo
 
 Each batch follows PDCA. Plan declares its change manifest, preserved behavior and positive/negative cases. Do changes only authorized scope and updates callers, docs and delivered links. Check runs verification covering the batch. Act resolves failures/review findings and commits an independently usable batch.
 
-Fresh Review is performed by a reviewer or independent agent who did not implement the batch, using the final diff, baseline and acceptance conditions. Check real consumers, failure propagation, input planes, delivery and frozen history rather than repeating implementation notes. Fix findings and rerun relevant checks before committing by an explicit file manifest; verify staged paths/content and preserve existing uncommitted work. Ignored baseline artifacts in batch 0 do not justify an empty commit. Source implementation and commits belong to subsequent execution; this plan does not claim the refactor is implemented.
+Fresh Review is performed by a reviewer or independent agent who did not implement the batch, using the final diff, baseline and acceptance conditions. Check real consumers, failure propagation, input planes, delivery and frozen history rather than repeating implementation notes. Fix findings and rerun relevant checks before committing by an explicit file manifest; verify staged paths/content and preserve existing uncommitted work. Ignored baseline artifacts in batch 0 do not justify an empty commit. The completed implementation and its verification limits are recorded below.
 
 Tool batches run root `pnpm run lint`, `pnpm run test:tools` and `pnpm run test:docs`, plus affected outer acceptance. Host/install boundaries use workspace/package acceptance, Notes/sealing changes use Notes acceptance, and adoption combinations use adoption acceptance. Build the CLI before dependent checks. Investigate failures rather than rerecord golden files or weaken rules to pass.
 
@@ -223,19 +223,19 @@ Closure runs unfiltered `pnpm run test:all`. Compare the baseline 26 adoption ca
 
 <a id="verification"></a>
 
-## Existing and remaining verification
+## Verification and limits
 
 Static inspection at the source basis covers all 66 src TypeScript files and 151 relative imports, including 100 imports emitted by foundation. All 54 foundation source files and 21 accompanying items have owners. The existing dependency test passes. A negative control assigning all Markdownlint to formats exposes a formats/workspace cycle; corrected ownership is acyclic. Adding the planned adoption-to-i18n record-adaptation edge remains acyclic; folding adoption/workspace exposes a workspace/i18n cycle.
 
-The Schema example ran against current code: numeric title passes YAML syntax, fails the supplied string constraint, and passes after correction. Current Schema/OKF, Markdown parsing and dependency tests also check assumptions used by this design. These establish current behavior and the static ownership model, not a future migrated build, installation, full adoption, translation quality or untested platform.
+The Schema example ran at the source basis: numeric title passes YAML syntax, fails the supplied string constraint, and passes after correction. Schema/OKF, Markdown parsing and dependency tests also verified assumptions used by this design. That pre-migration evidence establishes baseline behavior and the static ownership model; implementation verification is recorded separately below.
 
-Implementation must run the preceding batch checks to verify extracted imports, CLI behavior, source/bundle/install location, material adaptation, read-only operations and explicit writes. Routine logs belong in ignored package .artifacts; durable rationale and selected engineering evidence follow their existing owners.
+Implementation passes the unfiltered `pnpm run test:all`: all eight commands, 26 adoption cases and 74 lifecycle scenarios, with no skipped tool tests. Runtime/type dependency checks enforce the six groups and an acyclic graph; installed-package checks compare actual bytes. All 54 protected files and 1013 existing snapshot refs retain baseline identities. Literal flags after `--` retain path semantics, closing the reproduced read-only defect described above. Routine logs belong in ignored package .artifacts; durable decisions and selected engineering evidence follow their existing homes. These results do not establish translation quality, remote CI, untested platforms or complete Wiki/MVP acceptance.
 
 <a id="decisions"></a>
 
 ## Decision relationships and trade-offs
 
-This plan refines internal organization in the [implemented shared-foundation decision](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.md). It retains unified configuration, module boundaries, read-only guarantees, both parser semantics, delivery scope and frozen-history obligations. That decision and related provenance, diagnostics, testing and Notes/i18n independence records remain independently useful and active. This proposal archives, deletes or rejects no existing Note. Substantive Wiki and maintenance-index MVP acceptance remains separate.
+This plan refines internal organization in the [implemented shared-foundation decision](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.md). It retains unified configuration, module boundaries, read-only guarantees, both parser semantics, delivery scope and frozen-history obligations. That decision and related provenance, diagnostics, testing and Notes/i18n independence records remain independently useful and active. This refactor archives, deletes or rejects no existing Note. Substantive Wiki and maintenance-index MVP acceptance remains separate.
 
 Compared with flattening shared files, this plan organizes host access by actual shared responsibility. Compared with command-shaped directories, it preserves adoption's combined responsibility for materials and write plans. Dependency constraints add limited test maintenance while preventing general syntax from reading hosts, infrastructure from owning domain policy, and common results from importing domains.
 
