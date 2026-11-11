@@ -21,6 +21,8 @@ Read the implemented architecture before changing Repo Seed, and use product des
 
 Start with the [CLI guide](../packages/repo-seed/README.md) for installation and commands, then read [architecture](architecture.md) for responsibilities and file ownership. The [MVP design](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md) defines a product target; its accepted design status does not establish implementation or complete Wiki acceptance.
 
+The [document-foundation refactor design](designs/2026-11-11-document-foundation-refactor.md) defines foundation for formats, bilingual maintenance, configured checks and delivery, with Wiki/Notes under modules, explicit host configuration, migration boundaries and implementation batches; it does not describe shipped work.
+
 Current rationale lives in [Agent Notes](../.agents/notes/README.md). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [repository README](../README.md) owns development commands.
 
 Use [engineering acceptance records](records/README.md) for retained evidence about repository changes and their verification limits.

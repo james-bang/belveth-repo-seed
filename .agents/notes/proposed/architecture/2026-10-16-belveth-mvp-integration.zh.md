@@ -20,6 +20,8 @@ Wiki 初始化、文档方法、Notes 和双语维护需要形成一条可用流
 
 工具整合由[统一 CLI 决定](../../implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)维护：一份领域实现、唯一资源源文件及有限 `checks` 范围已落地，持久数据与历史格式保留。[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md")维护验证结果和旧版支持边界。当前分支已撤下 Legacy 包源码；这不表示旧产品全部支持承诺终止，也不代表完整 MVP 内容已验收。
 
+[文档基础提案](2026-11-11-document-foundation-refactor.zh.md)细化内部格式与共享机制边界，将格式、i18n、文档/Skills 检查、配置与交付放入 foundation，Wiki/Notes 归 modules，宿主配置范围，CLI 提供固定接线，不再单设 operations 层。产品固定组合不要求 i18n 继续作为上层领域。本 MVP 提案继续维护实质 Wiki 正文、维护提交和索引验收。
+
 ## 考虑过的替代方案
 
 **先建设插件整合：**在实际使用明确需求前就要求扩展接口，推迟可用流程。保留内部模块边界，完成 MVP 后再考虑插件。

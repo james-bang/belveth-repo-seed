@@ -20,6 +20,10 @@ The npm package includes the relocated corresponding source beside its built exe
 
 The [unified CLI](2026-11-09-unified-knowledge-cli.md) continues to own finite check selection and host boundaries. The [source closure](../process/2026-11-09-source-import-closure.md) owns evidence preservation, and [unconsumed-material removal](../simplification/2026-09-22-remove-unconsumed-material.md) retains its consumer-based deletion rationale. This decision implements domain placement without superseding those independent reasons. No Note is archived or deleted.
 
+## Related proposal
+
+The [document-foundation proposal](../../proposed/architecture/2026-11-11-document-foundation-refactor.md) examines independent ownership for generic format capabilities. It remains proposed; current runtime placement and the preservation obligations in this decision remain in force.
+
 ## Alternatives considered
 
 **Keep maintained rules grouped by upstream origin:** preserves their import layout but makes provenance the apparent owner of current behavior after source-import maintenance is closed.

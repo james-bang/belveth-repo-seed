@@ -20,6 +20,10 @@ npm 包在构建产物旁交付归位后的对应源码，源码清单与实际 
 
 [统一 CLI](2026-11-09-unified-knowledge-cli.zh.md)继续维护有限检查选择与宿主边界，[来源收束](../process/2026-11-09-source-import-closure.zh.md)维护证据保留，[无消费材料清理](../simplification/2026-09-22-remove-unconsumed-material.zh.md)保留按真实消费方判断删除的理由。本决定落实领域位置，不替代这些独立理由；没有 Note 被归档或删除。
 
+## 相关提案
+
+[文档基础提案](../../proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)讨论通用格式能力的独立归属。该方案仍为 proposed，当前运行时位置及本决定的保护义务继续适用。
+
 ## 曾考虑的替代方案
 
 **继续按上游来源归集维护中的规则：**保留引入布局，但在来源维护结束后，仍让来源身份表现为当前行为的维护归属。

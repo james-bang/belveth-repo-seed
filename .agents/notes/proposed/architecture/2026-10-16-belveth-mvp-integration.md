@@ -20,6 +20,8 @@ The [Notes/i18n independence decision](../../implemented/process/2026-09-22-note
 
 Tool integration is owned by the [unified CLI decision](../../implemented/architecture/2026-11-09-unified-knowledge-cli.md): one domain implementation, one resource source and finite `checks` selection are implemented, preserving persistent data and history formats. The [execution record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/acceptance.md") owns validation and old-version support boundaries. Current Legacy source is removed; this neither terminates every old-product support commitment nor accepts the complete MVP content.
 
+The [document-foundation proposal](2026-11-11-document-foundation-refactor.md) refines the internal format and shared-mechanism boundary, placing formats, i18n, document/Skills checks, configuration and delivery in foundation, with Wiki/Notes under modules and host-configured scopes. The CLI provides fixed wiring without a separate operations layer. The fixed product composition does not require i18n to remain an upper domain. This MVP proposal continues to own substantive Wiki content, maintenance commits and index acceptance.
+
 ## Alternatives considered
 
 **Build plugin integration first:** defers the usable workflow while requiring extension interfaces before real use identifies their needs. Keep internal module boundaries and revisit plugins after the MVP.

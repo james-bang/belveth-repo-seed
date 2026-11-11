@@ -22,6 +22,10 @@ Public command names, arguments, acceptance result locations and behavior remain
 
 This decision partially supersedes [capability maintenance ownership](2026-09-21-capability-maintenance-ownership.md) only where operational checks and acceptance share a directory. Root inventory ownership, seed-only delivery, provenance and historical-preservation obligations remain active. The earlier record retains independent rationale and is not eligible for archival or consolidation. Other active Notes retain their decisions and reference current paths; frozen records and unrelated work remain unchanged.
 
+## Related proposal
+
+The [document-foundation proposal](../../proposed/architecture/2026-11-11-document-foundation-refactor.md) addresses shared runtime placement. Repository-only maintenance/test ownership, direct calls, delivery and history protection remain governed by this decision; the proposal has not changed the implementation.
+
 ## Alternatives considered
 
 **Rename the whole directory to tests:** the real-repository checkers are directly callable maintenance tools, while acceptance constructs independent hosts and asserts outcomes. They need distinct homes.
