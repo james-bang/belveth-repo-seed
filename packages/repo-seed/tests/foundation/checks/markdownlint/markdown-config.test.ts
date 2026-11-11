@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   resolveNativeMarkdownlintConfig,
-} from '../../../../src/foundation/markdown/lint/config.ts';
+} from '../../../../src/foundation/checks/markdownlint/config.ts';
 
 let dir: string;
 

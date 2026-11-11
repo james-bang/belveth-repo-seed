@@ -1,11 +1,11 @@
-import { writeDocsConfig, writeHostConfig } from '../../helpers/config.ts';
+import { writeDocsConfig, writeHostConfig } from '../../../helpers/config.ts';
 import { spawnSync } from 'node:child_process'
 import { cpSync, mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { markdownFiles } from '../../../src/foundation/checks/docs/markdown-scope.ts'
-import { anchorCache, findViolations } from '../../../src/foundation/checks/docs/verify-md-links.ts'
+import { markdownFiles } from '../../../../src/foundation/checks/docs/markdown-scope.ts'
+import { anchorCache, findViolations } from '../../../../src/foundation/checks/docs/verify-md-links.ts'
 
 const roots: string[] = []
 afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true }) })
@@ -29,7 +29,7 @@ describe('host Markdown scope', () => {
     writeHostConfig(root, { checks: ['docs'] })
     writeDocsConfig(root, { budgets: {} })
     const run = (_name: string) => {
-      const result = spawnSync(process.execPath, [join(import.meta.dirname, '../../../dist/cli.js'), 'lint'], { cwd: root, encoding: 'utf8' })
+      const result = spawnSync(process.execPath, [join(import.meta.dirname, '../../../../dist/cli.js'), 'lint'], { cwd: root, encoding: 'utf8' })
       if (result.error) throw result.error
       return result
     }

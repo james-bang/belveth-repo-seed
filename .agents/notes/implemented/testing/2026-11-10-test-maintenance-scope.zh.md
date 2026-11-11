@@ -10,7 +10,7 @@ Status: implemented
 
 ## 决定
 
-[配置测试](../../../../packages/repo-seed/tests/foundation/markdown/lint/markdown-config.test.ts)调用 Wiki lint 实际使用的原生解析入口，移除测试专属的发现包装函数。相同的损坏 JSON 与缺失继承样例合并案例，保留结果、问题数量及解析器或文件系统细节断言。
+[配置测试](../../../../packages/repo-seed/tests/foundation/checks/markdownlint/markdown-config.test.ts)调用 Wiki lint 实际使用的原生解析入口，移除测试专属的发现包装函数。相同的损坏 JSON 与缺失继承样例合并案例，保留结果、问题数量及解析器或文件系统细节断言。
 
 旧根目录拒绝检查选取配置、契约和嵌套 legacy 清单代表。每个代表保留仅旧位置、新旧并存，lint、初始化与预览模式，迁移诊断及宿主未变化断言。生产规则拒绝旧根目录本身，不检查其内部文件名。
 

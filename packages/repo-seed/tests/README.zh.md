@@ -20,7 +20,7 @@ description: "从源码检出运行 CLI 回归、领域测试与独立安装验�
 
 ## 测试归属
 
-命令测试（包括 [CLI 测试](cli/cli.test.ts)）使用 Node 测试运行器，递归发现本树中的 `*.test.ts`。OKF 规则测试归 [foundation/okf](foundation/okf/)，原生配置测试归 [foundation/markdown/lint](foundation/markdown/lint/)，术语资源回归归 [i18n](foundation/i18n/resources.test.ts)，跨领域命令测试及其权限辅助文件归 [cli](cli/)。领域 `*.spec.ts` 使用 Vitest，直接从 src 导入实现。[Vitest 配置](../vitest.config.ts)仅在本测试树发现 spec，[TypeScript 配置](../tsconfig.json)同时检查源码和测试输入。
+命令测试（包括 [CLI 测试](cli/cli.test.ts)）使用 Node 测试运行器，递归发现本树中的 `*.test.ts`。OKF 规则测试归 [foundation/okf](foundation/okf/)，原生配置测试归 [foundation/checks/markdownlint](foundation/checks/markdownlint)，术语资源回归归 [i18n](foundation/i18n/resources.test.ts)，跨领域命令测试及其权限辅助文件归 [cli](cli/)。领域 `*.spec.ts` 使用 Vitest，直接从 src 导入实现。[Vitest 配置](../vitest.config.ts)仅在本测试树发现 spec，[TypeScript 配置](../tsconfig.json)同时检查源码和测试输入。
 
 | 目录 | 职责 |
 |---|---|
@@ -28,10 +28,10 @@ description: "从源码检出运行 CLI 回归、领域测试与独立安装验�
 | [acceptance](acceptance/) | 包安装、整仓恢复、接入与总检查 |
 | [foundation/okf](foundation/okf/) | OKF 规则与 Schema 约束 |
 | [i18n](foundation/i18n) | 配对、恢复、合并、链接及提示词渲染 |
-| [markdown](foundation/markdown) | Markdown 范围、目标、锚点与原生 Markdownlint 配置 |
+| [formats](foundation/formats) | 解析、Frontmatter Schema 与文档 ID |
+| [checks](foundation/checks) | 文档范围、链接、原生 Markdownlint 与 Skills 元数据 |
 | [notes](modules/notes) | Note 格式、树发现与冻结历史验证 |
-| [workspace](foundation/workspace) | 文件发现及 glob 行为 |
-| [skills](foundation/skills) | 调用元数据 |
+| [workspace](foundation/workspace) | 宿主配置、文件发现及 glob 行为 |
 | [maintenance](maintenance/) | 仓库专用退出预检测试 |
 
 原生配置案例调用 Wiki lint 实际使用的解析入口。输入相同的案例共用一份样例，保留各项结果与诊断断言。旧根目录拒绝检查选取配置、契约与 legacy 清单代表，覆盖仅旧位置、新旧并存及三种命令模式。

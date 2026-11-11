@@ -170,12 +170,12 @@ try {
     write('docs/acceptance/workflow.md', en3 + '\nA paragraph split\nacross physical lines.\n')
     pnpm('hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
-  mutate('packages/repo-seed/src/foundation/checks/docs/README.md', () => {
-    write('packages/repo-seed/src/foundation/checks/docs/README.md', original('packages/repo-seed/src/foundation/checks/docs/README.md') + '\n[Broken](missing-script-doc.md)\n')
+  mutate('packages/repo-seed/src/foundation/checks/README.md', () => {
+    write('packages/repo-seed/src/foundation/checks/README.md', original('packages/repo-seed/src/foundation/checks/README.md') + '\n[Broken](missing-script-doc.md)\n')
     pnpm('nested script README broken link rejected by aggregate', 'test:docs', [], 1, 'missing-script-doc.md')
   })
-  mutate('packages/repo-seed/src/foundation/checks/docs/README.md', () => {
-    write('packages/repo-seed/src/foundation/checks/docs/README.md', original('packages/repo-seed/src/foundation/checks/docs/README.md') + '\nA script paragraph split\nacross physical lines.\n')
+  mutate('packages/repo-seed/src/foundation/checks/README.md', () => {
+    write('packages/repo-seed/src/foundation/checks/README.md', original('packages/repo-seed/src/foundation/checks/README.md') + '\nA script paragraph split\nacross physical lines.\n')
     pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
   const migrationDesign = 'docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md'

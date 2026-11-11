@@ -4,7 +4,7 @@ import { markdownFiles } from './markdown-scope.ts';
 import { checkLinks } from './verify-md-links.ts';
 import { checkWrap } from './verify-md-wrap.ts';
 import { checkBudgets } from './verify-doc-budgets.ts';
-import { checkSkillMetadata } from '../../skills/verify-skill-invocation-metadata.ts';
+import { checkSkillMetadata } from '../skills.ts';
 
 export function documentChecks(root: string, target?: string) {
   const files = markdownFiles(root).map(file => relative(root, file.abs)).filter(file => !target || inside(target, resolve(root, file)));

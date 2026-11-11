@@ -22,6 +22,8 @@ Formats and shared results use the target owners. Frontmatter boundaries/positio
 
 Workspace owns shared host paths, discovery, configuration reading and Git object access. Wiki owns field schemas and content-path constraints; the CLI composes root validation and initialization defaults with the original validation order. Pairing still owns snapshot refs and merge-specific input selection.
 
+Project checks own Markdownlint configuration/execution, document policies and Skills metadata under one entry. The nested document-policy reference retains its own contracts and historical inbound citations; the parent entry links to it without duplicating rules. The runner remains neutral; Wiki keeps its default rules and selection, and existing checker behavior and test assertions remain unchanged.
+
 ## Alternatives considered
 
 **Flatten shared path, discovery and hash files:** removes a directory but hides their shared responsibility for accessing selected host content. Workspace provides that owner without creating a general repository framework.

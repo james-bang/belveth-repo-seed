@@ -20,7 +20,7 @@ Run rule regressions, public-command tests and independent installation/adoption
 
 ## Test ownership
 
-Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, which discovers `*.test.ts` throughout this tree. OKF rule tests live in [foundation/okf](foundation/okf/), and native-configuration tests live in [foundation/markdown/lint](foundation/markdown/lint/); the terminology-resource regression lives in [i18n](foundation/i18n/resources.test.ts). Cross-domain command tests and their permission helper live in [cli](cli/). Domain `*.spec.ts` files use Vitest and import their implementation from src. The [Vitest configuration](../vitest.config.ts) discovers specs only in this test tree; the [TypeScript configuration](../tsconfig.json) checks source and test inputs together.
+Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, which discovers `*.test.ts` throughout this tree. OKF rule tests live in [foundation/okf](foundation/okf/), and native-configuration tests live in [foundation/checks/markdownlint](foundation/checks/markdownlint); the terminology-resource regression lives in [i18n](foundation/i18n/resources.test.ts). Cross-domain command tests and their permission helper live in [cli](cli/). Domain `*.spec.ts` files use Vitest and import their implementation from src. The [Vitest configuration](../vitest.config.ts) discovers specs only in this test tree; the [TypeScript configuration](../tsconfig.json) checks source and test inputs together.
 
 | Directory | Responsibility |
 |---|---|
@@ -28,10 +28,10 @@ Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, w
 | [acceptance](acceptance/) | Package installation, workspace recovery, adoption and total checks |
 | [foundation/okf](foundation/okf/) | OKF rules and Schema constraints |
 | [i18n](foundation/i18n) | Pairing, recovery, merges, links and prompt rendering |
-| [markdown](foundation/markdown) | Markdown scope, targets, anchors and native Markdownlint configuration |
+| [formats](foundation/formats) | Parsing, Frontmatter Schema and document IDs |
+| [checks](foundation/checks) | Document scope, links, native Markdownlint and Skills metadata |
 | [notes](modules/notes) | Note format, tree discovery and frozen-history validation |
-| [workspace](foundation/workspace) | File discovery and glob behavior |
-| [skills](foundation/skills) | Invocation metadata |
+| [workspace](foundation/workspace) | Host configuration, file discovery and glob behavior |
 | [maintenance](maintenance/) | Repository-only exit-preflight tests |
 
 Native-configuration cases call the same resolver as Wiki lint. Cases with identical inputs share one fixture while retaining distinct result and diagnostic assertions. Old-root rejection uses representative configuration, contract and legacy-manifest files across old-only and mixed layouts and all three command modes.
