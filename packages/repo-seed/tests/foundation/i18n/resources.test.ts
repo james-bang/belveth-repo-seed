@@ -2,7 +2,7 @@ import { writeHostConfig } from '../../helpers/config.ts';
 import { permissionSkip } from '../../cli/permissions.ts';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
@@ -25,7 +25,8 @@ function fixture(t: TestContext) {
   const confirm = invoke('confirm', 'docs/guide.md');
   assert.equal(confirm.status, 0, confirm.stderr);
   writeFileSync(join(root, 'docs/guide.md'), readFileSync(join(root, 'docs/guide.md'), 'utf8').replace('has an owner.', 'has a responsible owner.'));
-  return { root, configure, invoke };
+  const refs = () => { const result = spawnSync('git', ['for-each-ref', '--format=%(refname) %(objectname)', 'refs/dsh/translation-pairing/snapshots/'], { cwd: root, env, encoding: 'utf8' }); assert.equal(result.status, 0, result.stderr); return result.stdout; };
+  return { root, configure, invoke, refs };
 }
 
 test('brief uses configured terminology while docs contains only project content', t => {
@@ -125,4 +126,63 @@ test('prompt contract failures identify the selected input files', t => {
   assert.equal(result.status, 1, result.stdout + result.stderr);
   assert.equal(JSON.parse(result.stdout).diagnostics[0].file, 'rules/broken-prompt.md');
   assert.match(result.stdout, /missing.*template|missing.*模板正文/);
+});
+
+
+test('legacy inputs remain usable only when explicitly selected', t => {
+  const { root, invoke, refs } = fixture(t);
+  mkdirSync(join(root, 'docs/i18n'), { recursive: true });
+  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md'), 'utf8');
+  writeFileSync(join(root, 'docs/i18n/translation-prompt.md'), template.replace('# Translation Prompt', '# Translation Prompt\n\nLEGACY_SELECTED_TEMPLATE'));
+  writeFileSync(join(root, 'docs/i18n/terminology.md'), '| English | 中文 |\n|---|---|\n| UniqueDirectory | 保留旧术语标记 |\n');
+  writeHostConfig(root, { i18n: { include: ['docs/guide.md'], ignore: [], excluded: [], terminology: 'docs/i18n/terminology.md', prompt: 'docs/i18n/translation-prompt.md' } });
+  const config = readFileSync(join(root, '.agents/repo-seed-config.yml'));
+  const record = readFileSync(join(root, 'docs/guide.i18n.yaml'));
+  const beforeRefs = refs();
+  const result = invoke('check-prompt', '--snapshot');
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /LEGACY_SELECTED_TEMPLATE/);
+  assert.match(result.stdout, /保留旧术语标记/);
+  assert.match(invoke('brief', 'docs/guide.md').stdout, /保留旧术语标记/);
+  assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), config);
+  assert.deepEqual(readFileSync(join(root, 'docs/guide.i18n.yaml')), record);
+  assert.equal(refs(), beforeRefs);
+  writeHostConfig(root, { i18n: { include: ['docs/guide.md'], ignore: [], excluded: [] } });
+  const missingDefault = invoke('check-prompt', '--json');
+  assert.equal(missingDefault.status, 2, missingDefault.stdout);
+  assert.match(missingDefault.stdout, /ENOENT.*references.*translation-prompt/);
+});
+
+test('init and explicit relocation preserve custom inputs, host comments and recovery records', t => {
+  const { root, invoke, refs } = fixture(t);
+  mkdirSync(join(root, 'docs/i18n'), { recursive: true });
+  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md'), 'utf8');
+  writeFileSync(join(root, 'docs/i18n/translation-prompt.md'), template.replace('# Translation Prompt', '# Translation Prompt\n\nMIGRATED_CUSTOM_TEMPLATE'));
+  writeFileSync(join(root, 'docs/i18n/terminology.md'), '| English | 中文 |\n|---|---|\n| UniqueDirectory | 迁移术语标记 |\n');
+  writeFileSync(join(root, 'docs/i18n/host-owned.md'), '# Host-owned reading\n\nKeep this unrelated document.\n');
+  writeHostConfig(root, { checks: ['docs', 'i18n'], docs: { include: ['docs/**/*.md', '.agents/references/**/*.md'], ignore: [], budgets: {} }, i18n: { include: ['docs/guide.md'], ignore: [], excluded: [], terminology: 'docs/i18n/terminology.md', prompt: 'docs/i18n/translation-prompt.md' } });
+  const configPath = join(root, '.agents/repo-seed-config.yml');
+  writeFileSync(configPath, '# Preserve host comment\n' + readFileSync(configPath, 'utf8'));
+  const config = readFileSync(configPath);
+  const record = readFileSync(join(root, 'docs/guide.i18n.yaml'));
+  const beforeRefs = refs();
+  const initialized = spawnSync(process.execPath, [resolve(import.meta.dirname, '../../../dist/cli.js'), '--project', root, 'init'], { cwd: tmpdir(), encoding: 'utf8' });
+  assert.equal(initialized.status, 0, initialized.stderr);
+  assert.deepEqual(readFileSync(configPath), config);
+  assert.equal(readdirSync(join(root, '.agents/references/i18n')).length, 9);
+  const before = invoke('check-prompt', '--snapshot');
+  assert.equal(before.status, 0, before.stderr);
+  assert.match(before.stdout, /MIGRATED_CUSTOM_TEMPLATE/);
+  assert.match(before.stdout, /迁移术语标记/);
+  mkdirSync(join(root, '.agents/i18n'), { recursive: true });
+  for (const name of ['terminology.md', 'translation-prompt.md']) renameSync(join(root, 'docs/i18n', name), join(root, '.agents/i18n', name));
+  writeFileSync(configPath, config.toString().replace('docs/i18n/terminology.md', '.agents/i18n/terminology.md').replace('docs/i18n/translation-prompt.md', '.agents/i18n/translation-prompt.md'));
+  const after = invoke('check-prompt', '--snapshot');
+  assert.equal(after.status, 0, after.stderr);
+  assert.equal(after.stdout, before.stdout);
+  assert.match(invoke('brief', 'docs/guide.md').stdout, /迁移术语标记/);
+  assert.match(readFileSync(configPath, 'utf8'), /^# Preserve host comment/);
+  assert.equal(readFileSync(join(root, 'docs/i18n/host-owned.md'), 'utf8'), '# Host-owned reading\n\nKeep this unrelated document.\n');
+  assert.deepEqual(readFileSync(join(root, 'docs/guide.i18n.yaml')), record);
+  assert.equal(refs(), beforeRefs);
 });
