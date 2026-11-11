@@ -1,4 +1,4 @@
-import { checkResult, type Result } from '../result.ts'
+import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
 import { packagePath } from '../package-path.ts'
 /** Verify that the committed translation prompt renders and parses as documented. */
 

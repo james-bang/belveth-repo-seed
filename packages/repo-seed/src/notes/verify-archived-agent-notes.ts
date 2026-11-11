@@ -1,4 +1,4 @@
-import { checkResult, type Result } from '../result.ts'
+import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
 /** Verify and append-seal the frozen Agent Note archive. */
 
 import { spawnSync } from 'node:child_process'

@@ -1,6 +1,7 @@
 import { lstatSync, readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
-import { loadConfig, projectPath, inside } from './config.ts';
+import { loadConfig } from './foundation/config/load.ts'
+import { projectPath, inside } from './foundation/repository/paths.ts';
 import { lintWiki } from './wiki/lint.ts';
 import { markdownFiles } from './markdown/markdown-scope.ts';
 import { checkLinks } from './markdown/verify-md-links.ts';
@@ -12,7 +13,7 @@ import { checkNoteFormat } from './notes/verify-agent-note-format.ts';
 import { checkArchive } from './notes/verify-archived-agent-notes.ts';
 import { checkPairing } from './i18n/verify-translation-pairing.ts';
 import { parseTranslationPairingManifest, translationScopeFiles, pairAnchorOfArgument, isTranslationScopeFile, isTranslationPairingManifestExcluded } from './i18n/translation-pairing.ts';
-import { message, type Result } from './result.ts';
+import { message, type Result } from './foundation/diagnostics/result.ts';
 
 /** Run declared checks independently so an execution failure does not hide other diagnostics. */
 export function lint(root: string, requested?: string, base?: string): Result {

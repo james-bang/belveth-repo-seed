@@ -1,7 +1,7 @@
 import { Command, CommanderError } from 'commander';
 import { spawnSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
-import { projectRoot } from './config.ts';
+import { projectRoot } from './foundation/repository/paths.ts';
 import { seed } from './seed.ts';
 import { lint } from './lint.ts';
 import { checkPairing } from './i18n/verify-translation-pairing.ts';
@@ -10,7 +10,7 @@ import { mergePairing } from './i18n/merge-translation-pairing.ts';
 import { checkTranslationPrompt } from './i18n/verify-translation-prompt.ts';
 import { checkArchive } from './notes/verify-archived-agent-notes.ts';
 import { checkBudgets } from './markdown/verify-doc-budgets.ts';
-import { message, type Result } from './result.ts';
+import { message, type Result } from './foundation/diagnostics/result.ts';
 
 let json = process.argv.includes('--json');
 function output(result: Result, errorsToStderr = false) {

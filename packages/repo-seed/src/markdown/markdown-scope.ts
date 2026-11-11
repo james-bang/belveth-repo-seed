@@ -1,7 +1,7 @@
 /** The host's shared scan configuration for Markdown links and paragraphs. */
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { repoPathMatches, uniqueRepoFiles, type RepoFile } from '../repository/repo-files.ts'
+import { repoPathMatches, uniqueRepoFiles, type RepoFile } from '../foundation/repository/files.ts'
 
 /** Discover active Markdown; ignored files can still be checked as link targets. */
 export function markdownFiles(root: string): RepoFile[] {

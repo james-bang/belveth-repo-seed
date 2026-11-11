@@ -43,3 +43,7 @@ The implementation would partially replace placement clauses in [Wiki runtime ow
 ## Risks
 
 Parser substitution, YAML permissiveness, source/bundle location changes and missed dynamic paths can alter behavior despite valid TypeScript imports. Internal source paths can have unknown external consumers; compatibility covers the public CLI and durable formats, while documented source/launcher relocation requires a host upgrade step rather than a permanent old directory or a general library API. Preserving parser differences bounds behavioral risk; explicit path migration keeps the final ownership clear and requires corresponding installation evidence.
+
+## Implementation progress
+
+Batch 1 moves shared paths, discovery, blob hashes, configuration loading and structured results into foundation. The existing four configuration inputs remain authoritative. Import and cycle checks constrain subsequent moves.

@@ -2,10 +2,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stringify } from 'yaml';
-import { loadConfig, present, projectPath } from './config.ts';
+import { loadConfig } from './foundation/config/load.ts'
+import { present, projectPath } from './foundation/repository/paths.ts';
 import { readPack } from './pack.ts';
 import { readMaterials } from './resources.ts';
-import { message, type Result } from './result.ts';
+import { message, type Result } from './foundation/diagnostics/result.ts';
 
 export function seed(root: string, options: { pack?: string; dryRun?: boolean }): Result {
   const result: Result = { status: 'passed', dryRun: options.dryRun ?? false, entries: [], failures: [] };

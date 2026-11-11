@@ -4,7 +4,8 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, expect, test } from 'vitest'
-import { extendArchiveManifest, gitBlobHash, renderArchiveManifest } from '../../src/notes/archived-agent-notes.ts'
+import { extendArchiveManifest, renderArchiveManifest } from '../../src/notes/archived-agent-notes.ts'
+import { gitBlobHash } from '../../src/foundation/repository/git-blob.ts'
 import { verifyCapabilityExit } from '../../../../scripts/maintenance/capability-exit.ts'
 
 const seedRoot = resolve(import.meta.dirname, '../..')

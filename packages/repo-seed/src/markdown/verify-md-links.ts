@@ -1,4 +1,4 @@
-import { checkResult, type Result } from '../result.ts'
+import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
 /**
  * Verify that relative Markdown links, images, and definitions resolve — the
  * target file must exist AND a `#fragment` onto a Markdown target (including

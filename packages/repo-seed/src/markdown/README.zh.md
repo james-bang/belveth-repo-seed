@@ -36,7 +36,7 @@ repo-seed docs budgets
 
 ## 实现与验证
 
-[verify-md-links.ts](verify-md-links.ts)解析链接目标与锚点；[verify-md-wrap.ts](verify-md-wrap.ts)定位多行正文段落；[verify-doc-budgets.ts](verify-doc-budgets.ts)按空白分隔统计词数。链接和段落检查使用 [Markdown 解析器](markdown.ts)和[仓库文件发现](../repository/repo-files.ts)。解析器向 Markdown 检查及 i18n 工具提供 GFM 解析、遍历、链接目标和标题；导入这些内部模块不会运行公开检查。修改解析行为前核对两类调用方，链接检查和双语结构比较都可能受影响。
+[verify-md-links.ts](verify-md-links.ts)解析链接目标与锚点；[verify-md-wrap.ts](verify-md-wrap.ts)定位多行正文段落；[verify-doc-budgets.ts](verify-doc-budgets.ts)按空白分隔统计词数。链接和段落检查使用 [Markdown 解析器](markdown.ts)和[仓库文件发现](../foundation/repository/files.ts)。解析器向 Markdown 检查及 i18n 工具提供 GFM 解析、遍历、链接目标和标题；导入这些内部模块不会运行公开检查。修改解析行为前核对两类调用方，链接检查和双语结构比较都可能受影响。
 
 [开发验证](../../README.zh.md#validation)覆盖目标与锚点语义、宿主路径、无效配置和指向排除历史的入站链接。修改这些工具后，运行宿主定义的工具测试和文档聚合检查。修改格式规则或预算时遵循[文档规范](../../assets/docs/AGENTS.zh.md)。
 

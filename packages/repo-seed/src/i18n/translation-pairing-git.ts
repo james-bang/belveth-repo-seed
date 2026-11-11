@@ -1,20 +1,14 @@
 /** Git-blob operations owned by the bilingual pairing workflow. */
 
 import { spawnSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
+import { gitBlobHash } from '../foundation/repository/git-blob.ts'
 
 const SNAPSHOT_REF_PREFIX = 'refs/dsh/translation-pairing/snapshots'
 
 /** Maximum buffered stdout or stderr for repository-owned Git subprocesses. */
 export const GIT_COMMAND_MAX_BUFFER = 1 << 26
 
-/** Full SHA-1 Git blob hash (the 40-hex format used by pairing records). */
-export function gitBlobHash(content: Buffer): string {
-  const hash = createHash('sha1')
-  hash.update(`blob ${content.byteLength}\0`)
-  hash.update(content)
-  return hash.digest('hex')
-}
+
 
 /**
  * Run one Git subprocess and return its exact stdout bytes.

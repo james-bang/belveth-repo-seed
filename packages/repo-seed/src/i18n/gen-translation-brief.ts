@@ -1,4 +1,4 @@
-import { checkResult, type Result } from '../result.ts'
+import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
 /**
  * Print the minimal-update briefing for out-of-sync translation pairs:
  * `repo-seed i18n brief [--apply] [pair paths...]`. With no
@@ -16,7 +16,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
-import { projectPath } from '../config.ts'
+import { projectPath } from '../foundation/repository/paths.ts'
 import { parseMarkdown } from '../markdown/markdown.ts'
 import { parseTranslationPairingRecord, translationPairPaths } from './translation-pairing-record.ts'
 import {

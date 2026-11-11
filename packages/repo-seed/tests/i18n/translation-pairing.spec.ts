@@ -6,12 +6,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { parseMarkdown } from '../../src/markdown/markdown.ts'
-import {
-  gitBlobHash,
-  gitIndexPaths,
-  readGitIndexBlob,
-  storeGitBlob,
-} from '../../src/i18n/translation-pairing-git.ts'
+import { gitIndexPaths, readGitIndexBlob, storeGitBlob } from '../../src/i18n/translation-pairing-git.ts'
+import { gitBlobHash } from '../../src/foundation/repository/git-blob.ts'
 import {
   parseTranslationPairingRecord,
   renderTranslationPairingRecord,

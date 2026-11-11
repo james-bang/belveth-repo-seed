@@ -1,4 +1,4 @@
-import { checkResult, type Result } from '../result.ts'
+import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
 /**
  * Enforce `wc -w`-style ceilings from `.agents/config/docs/doc-budgets.manifest.json`.
  * Missing files and invalid ceilings fail; `--list` reports current usage.

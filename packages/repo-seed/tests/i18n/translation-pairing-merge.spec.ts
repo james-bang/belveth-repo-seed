@@ -15,7 +15,8 @@ import { tmpdir } from 'node:os'
 import { delimiter, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { gitBlobHash, storeGitBlob } from '../../src/i18n/translation-pairing-git.ts'
+import { storeGitBlob } from '../../src/i18n/translation-pairing-git.ts'
+import { gitBlobHash } from '../../src/foundation/repository/git-blob.ts'
 import {
   mergeTranslationPairingRecords as mergeTranslationPairingRecordsWithScope,
   repositoryTranslationPairSource,
@@ -91,7 +92,7 @@ function installFixtureRuntime(root: string): void {
   cpSync(join(workspaceRoot, 'src/i18n'), join(root, 'src/i18n'), { recursive: true })
   cpSync(join(workspaceRoot, 'src/markdown'), join(root, 'src/markdown'), { recursive: true })
   cpSync(join(workspaceRoot, 'assets/.agents/config'), join(root, '.agents/config'), { recursive: true })
-  cpSync(join(workspaceRoot, 'src/repository'), join(root, 'src/repository'), { recursive: true })
+  cpSync(join(workspaceRoot, 'src/foundation'), join(root, 'src/foundation'), { recursive: true })
   write(root, 'package.json', '{"type":"module"}\n')
   write(root, '.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({
     include: ['docs/**/*.md'], ignore: [], excluded: [],

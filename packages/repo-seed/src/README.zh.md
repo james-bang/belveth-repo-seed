@@ -23,6 +23,8 @@ description: "维护 CLI 及其领域检查。"
 
 <a id="validation"></a>
 
+共享路径、文件发现和 Git blob ID 归 foundation/repository；配置加载归 foundation/config，结构化结果归 foundation/diagnostics。配置输入保留现有位置。
+
 ## 验证
 
 在仓库根运行 `pnpm run lint` 和 `pnpm run test:tools`。[包验证契约](../README.zh.md#validation)定义开发及安装包检查。纯测试及辅助脚本归仓库测试树，安装后检查继续保留必需运行样例。

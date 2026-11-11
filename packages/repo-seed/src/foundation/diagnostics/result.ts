@@ -1,12 +1,5 @@
-export interface Diagnostic {
-  file: string;
-  line: number;
-  column: number;
-  source: string;
-  code: string;
-  severity: string;
-  message: string;
-}
+import type { Diagnostic } from './types.ts';
+
 export interface Failure { message: string; path?: string; base?: 'project' | 'content' }
 export function message(error: unknown): string { return error instanceof Error ? error.message : String(error); }
 export interface Result {

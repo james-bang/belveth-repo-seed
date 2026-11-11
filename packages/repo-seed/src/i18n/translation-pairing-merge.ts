@@ -5,14 +5,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { parseMarkdown } from '../markdown/markdown.ts'
-import {
-  GIT_COMMAND_MAX_BUFFER,
-  gitBlobHash,
-  gitMergeInputPaths,
-  readGitIndexBlob,
-  runGit,
-  storeGitBlob,
-} from './translation-pairing-git.ts'
+import { GIT_COMMAND_MAX_BUFFER, gitMergeInputPaths, readGitIndexBlob, runGit, storeGitBlob } from './translation-pairing-git.ts'
+import { gitBlobHash } from '../foundation/repository/git-blob.ts'
 import {
   languageSwitcherTargets,
   parseTranslationPairingManifest,

@@ -1,4 +1,5 @@
-import { checkResult, type Diagnostic, type Result } from '../result.ts'
+import type { Diagnostic } from '../foundation/diagnostics/types.ts';
+import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
 /**
  * Enforce complete English/Chinese pairs, matching structure, and recorded git
  * blob hashes for every document in the configured project scope. Ignored paths
@@ -14,12 +15,8 @@ import { checkResult, type Diagnostic, type Result } from '../result.ts'
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import { parseMarkdown } from '../markdown/markdown.ts'
-import {
-  gitBlobHash,
-  gitIndexPaths,
-  readGitIndexBlob,
-  storeGitBlob,
-} from './translation-pairing-git.ts'
+import { gitIndexPaths, readGitIndexBlob, storeGitBlob } from './translation-pairing-git.ts'
+import { gitBlobHash } from '../foundation/repository/git-blob.ts'
 import {
   parseTranslationPairingRecord,
   renderTranslationPairingRecord,

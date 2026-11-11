@@ -1,8 +1,10 @@
+import type { Diagnostic } from '../foundation/diagnostics/types.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import ignore, { type Ignore } from 'ignore';
 import { isMap, LineCounter, parseDocument } from 'yaml';
-import { inside, loadConfig, present, projectPath } from '../config.ts';
+import { inside, present, projectPath } from '../foundation/repository/paths.ts'
+import { loadConfig } from '../foundation/config/load.ts';
 import { resolveNativeMarkdownlintConfig } from './markdown-config.ts';
 import { FRONTMATTER_RE } from './frontmatter.ts';
 import { compileAppliesTo } from './applies-to.ts';
@@ -14,7 +16,7 @@ import { runOkfProjectRules } from './okf-project/rules.ts';
 import { selectEnabledOkfRules } from './okf-rules.ts';
 import { runOkfRules } from './okf-runner.ts';
 import type { LintDiagnostic } from './types.ts';
-import { message, type Diagnostic, type Result } from '../result.ts';
+import { message, type Result } from '../foundation/diagnostics/result.ts';
 
 function filesInScope(root: string, content: string): string[] {
   const files: string[] = [];

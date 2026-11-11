@@ -2,6 +2,7 @@
 
 import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
+import { gitBlobHash } from '../foundation/repository/git-blob.ts'
 import { AGENT_NOTE_CLASSES } from './agent-note-tree.ts'
 
 /** Versioned fields in the frozen-content manifest. */
@@ -13,14 +14,6 @@ export interface ArchiveManifest {
 /** Hash one archived artifact independently of the repository's Git object format. */
 function archiveContentHash(content: Buffer): string {
   return `sha256:${createHash('sha256').update(content).digest('hex')}`
-}
-
-/** Compute the SHA-1 Git blob id used by bilingual consistency sidecars. */
-export function gitBlobHash(content: Buffer): string {
-  const hash = createHash('sha1')
-  hash.update(`blob ${content.byteLength}\0`)
-  hash.update(content)
-  return hash.digest('hex')
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

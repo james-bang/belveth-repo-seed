@@ -23,6 +23,8 @@ English | [中文](README.zh.md)
 
 <a id="validation"></a>
 
+Shared paths, file discovery and Git blob IDs belong to foundation/repository; configuration loading belongs to foundation/config and structured results to foundation/diagnostics. Configuration inputs retain their existing paths.
+
 ## Validation
 
 Run `pnpm run lint` and `pnpm run test:tools` from the repository root. The [package validation contract](../README.md#validation) defines development and installed-package checks. Pure tests and their helpers belong to the repository test tree; installed checks retain their required runtime examples.
