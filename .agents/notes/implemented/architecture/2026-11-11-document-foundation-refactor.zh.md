@@ -36,6 +36,8 @@ Status: implemented
 
 ## 验证
 
+以下结果记录该次 foundation 重构。当前文档交付及缩减后的接入矩阵遵循[套件退役决定](../simplification/2026-11-11-optional-document-bundles-retirement.zh.md)。
+
 未过滤的[完整验收](../../../../packages/repo-seed/tests/acceptance/all.mjs)八项命令全部通过，包含全部 26 组接入和 74 个生命周期场景，工具用例无跳过。依赖测试约束向内的运行时/类型导入与无环图；解析测试保留 GFM 与 OKF Frontmatter 的两种语义。CLI 回归覆盖问题诊断、部分覆盖、独立失败聚合和资源写入失败。
 
 配置测试与真实 Git 探针区分工作区、stage-0 和未合并索引，拒绝四项退役输入，只读操作保留索引与 refs。根配置转换保留每个配置值及其顺序。真实安装包逐字节核对源码和资源；launcher 新安装和基线升级验证显式注册及运行时不可用冲突。共享分区退出/重新采用、局部 lint 的全局归档保护保留正例与有效负对照。

@@ -16,11 +16,7 @@ Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE]
 
 ## 本仓库采用的文档能力
 
-- 系统组成与接口说明遵循 [Reference](packages/repo-seed/assets/docs/reference/README.md)。
-- 使用、开发与操作指南遵循 [Guide](packages/repo-seed/assets/docs/guide/README.md)。
-- 测试政策遵循 [Testing](packages/repo-seed/assets/docs/testing/README.md)。
 - 决定记录遵循 [Notes](packages/repo-seed/assets/.agents/notes/README.md)。
-- 故障分析遵循 [Postmortem](packages/repo-seed/assets/docs/postmortem/README.md)。
 - 本仓库活动文档及 Notes 维护中英文，遵循 [i18n](.agents/references/i18n/maintenance.md)，范围由下述清单声明。
 
 - 检查范围由[统一配置](.agents/repo-seed-config.yml)的 docs 与 i18n 分区声明；宿主业务事实与命令由目标项目自己的入口绑定。

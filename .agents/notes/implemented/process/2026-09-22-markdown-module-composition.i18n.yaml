@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-22-markdown-module-composition.md
-2026-09-22-markdown-module-composition.md: 7932652205684b82030c5ef67c9bce0ef8980126
-2026-09-22-markdown-module-composition.zh.md: 31acfd07cdd544c6910c501a8a6c6f76d098a21f
+2026-09-22-markdown-module-composition.md: facbab46c4eb5de52b373300a7419f98399e8ed8
+2026-09-22-markdown-module-composition.zh.md: 7063daf7bd710f58117d11ec7daad4154e085312

@@ -6,6 +6,8 @@ Status: implemented
 
 ## 问题
 
+[文档套件退役决定](../simplification/2026-11-11-optional-document-bundles-retirement.zh.md)替代本记录中 Reference、Guide、Testing 和 Postmortem 的交付条款。这些条款描述原有组合；独立规则归属、宿主事实保留、显式采用及安全退出的理由仍适用于保留能力。
+
 [Markdown 组合决定](2026-09-22-markdown-module-composition.zh.md)部分替代本记录的模块分类、skills 归属与接入入口。独立要求与历史证据仍在其记录范围内有效。
 
 标题骨架不能告诉作者文档何时归入某模块、哪些条件性事实重要，以及什么证据能证明完成。公共写作规则无法替代这些模块专属判断。

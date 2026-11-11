@@ -38,6 +38,8 @@ The [shared i18n resource decision](2026-11-11-i18n-resource-ownership.md) refin
 
 ## Verification
 
+The following results record the foundation refactor. Current documentation delivery and its reduced acceptance matrix follow the [bundle-retirement decision](../simplification/2026-11-11-optional-document-bundles-retirement.md).
+
 The unfiltered [complete acceptance](../../../../packages/repo-seed/tests/acceptance/all.mjs) passes all eight commands. All 26 adoption cases and 74 lifecycle scenarios retain their identities and capabilities, with effective disabled-checker controls and no skipped tool cases. Dependency tests enforce the six groups and acyclic runtime/type imports, including negative controls. Actual installed-package checks compare source/resource bytes and exercise CLI, launcher and material paths.
 
 Baseline comparisons preserve root field-validation order, independent i18n sections, diagnostic positions, worktree/staged/unmerged inputs, snapshot recovery, merge behavior, and initialization preservation/races/failures. Real Git regressions verify both literal-flag read-only fixes. Record adaptation tests preserve custom comments, reversed field order and blank lines. All 54 protected baseline files and 1013 existing snapshot refs retain their bytes or object identities, including attribution, configuration, frozen history, runtime examples and golden output.

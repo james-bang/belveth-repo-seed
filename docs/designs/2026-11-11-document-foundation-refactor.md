@@ -18,6 +18,8 @@ Maintainers use this plan to collect document formats, cross-cutting i18n, docum
 
 Subsequent internal ownership follows the implemented [six-domain design](2026-11-11-foundation-domain-refactor.md); this record retains its original source baseline and migration plan.
 
+Current delivered documentation follows the [document-bundle retirement](../../.agents/notes/implemented/simplification/2026-11-11-optional-document-bundles-retirement.md). This design retains its source basis and the acceptance evidence from that refactor.
+
 ## Table of Contents
 
 - [Scope and success criteria](#scope)

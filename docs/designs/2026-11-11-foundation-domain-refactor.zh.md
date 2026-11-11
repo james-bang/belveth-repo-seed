@@ -16,6 +16,8 @@ description: "按六组职责收敛 foundation，解释 Frontmatter Schema，并
 - 决定归属：[Foundation 领域边界决定](../../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.zh.md)。
 - 当前实现：[架构说明](../architecture.zh.md)及[已实施的文档基础设计](2026-11-11-document-foundation-refactor.zh.md)。
 
+当前交付文档遵循[文档套件退役决定](../../.agents/notes/implemented/simplification/2026-11-11-optional-document-bundles-retirement.zh.md)。本设计保留原源码基线及该次重构的验收证据。
+
 ## 目录
 
 - [目标与成功标准](#scope)

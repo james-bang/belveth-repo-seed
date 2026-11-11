@@ -144,6 +144,7 @@ try {
   assert.ok(existsSync(join(pkg, 'src/modules/notes/verify-archived-agent-notes.ts')))
   assert.ok(existsSync(join(pkg, 'src/foundation/i18n/merge-translation-pairing-driver.sh')))
   assert.ok(!existsSync(join(pkg, 'src/upstream')))
+  for (const name of ['reference', 'guide', 'testing', 'postmortem']) assert.ok(!existsSync(join(pkg, 'assets/docs', name)), `retired documentation bundle shipped: ${name}`)
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(pkg, 'src/markdown-config.ts')))
   for (const old of ['seed.ts', 'lint.ts', 'resources.ts', 'pack.ts', 'operations']) assert.ok(!existsSync(join(pkg, 'src', old)));

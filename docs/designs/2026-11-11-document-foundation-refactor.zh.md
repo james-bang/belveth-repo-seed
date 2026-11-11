@@ -18,6 +18,8 @@ description: "设计 foundation 基础能力、宿主配置及 Wiki/Notes 模块
 
 后续内部归属遵循已实施的[六领域设计](2026-11-11-foundation-domain-refactor.zh.md)；本记录保留原源码基线与迁移方案。
 
+当前交付文档遵循[文档套件退役决定](../../.agents/notes/implemented/simplification/2026-11-11-optional-document-bundles-retirement.zh.md)。本设计保留原源码基线及该次重构的验收证据。
+
 ## 目录
 
 - [范围与成功标准](#scope)

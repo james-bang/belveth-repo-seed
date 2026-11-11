@@ -1,6 +1,0 @@
-# Bilingual-pair consistency record: the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm .agents/notes/proposed/simplification/2026-11-11-optional-document-bundles-retirement.md
-2026-11-11-optional-document-bundles-retirement.md: b956611585d0e93db488ba4646b30eec7d7fb09e
-2026-11-11-optional-document-bundles-retirement.zh.md: 5cd7b876dad84799c5e6ce052d0d7176c5614900

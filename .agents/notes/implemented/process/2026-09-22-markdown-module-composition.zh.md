@@ -6,6 +6,8 @@ Status: implemented
 
 ## 问题
 
+[文档套件退役决定](../simplification/2026-11-11-optional-document-bundles-retirement.zh.md)替代本记录中 Reference、Guide、Testing 和 Postmortem 的交付条款。这些条款描述原有组合；独立规则归属、宿主事实保留、显式采用及安全退出的理由仍适用于保留能力。
+
 [Notes/i18n 解耦决定](2026-09-22-notes-i18n-decoupling.zh.md)局部替代本记录中强制双语 Notes 与保留 i18n 的要求。这些条款描述原组合；当前语言形式和退出规则由该决定维护。下文独立的生命周期、历史、归属及采用理由继续有效。
 
 文件清单与平行文档分类让能力选择比写作任务本身更复杂。架构与子系统参考具有同一目的，教程、配方与贡献者准备都指导任务。Markdown 能力开关也无法控制 skill 发现。

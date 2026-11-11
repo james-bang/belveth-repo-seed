@@ -16,6 +16,8 @@ Maintainers can use this plan to organize foundation around document formats, kn
 - Decision owner: [Foundation domain boundaries decision](../../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.md).
 - Current implementation: [architecture](../architecture.md) and the [implemented document-foundation design](2026-11-11-document-foundation-refactor.md).
 
+Current delivered documentation follows the [document-bundle retirement](../../.agents/notes/implemented/simplification/2026-11-11-optional-document-bundles-retirement.md). This design retains its source basis and the acceptance evidence from that refactor.
+
 ## Table of Contents
 
 - [Goals and success criteria](#scope)

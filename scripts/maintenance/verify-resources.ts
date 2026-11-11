@@ -1,4 +1,4 @@
-/** Check the actual delivered tree, including optional formats, without a parallel ownership registry. */
+/** Check the actual delivered tree, shared documentation and i18n resources, without a parallel ownership registry. */
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'

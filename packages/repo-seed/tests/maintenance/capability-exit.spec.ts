@@ -102,7 +102,9 @@ test('retained dependencies are rejected with a chain instead of being added aut
   const f = fixture()
   expect(f.verify(['foundation', 'notes'])).toEqual([])
   expect(f.verify(['notes', 'i18n'])).toContain('retained capability notes: missing required dependency notes -> foundation')
-  expect(f.verify(['foundation', 'missing'])).toContain('retained capability missing: unknown capability')
+  for (const name of ['guide', 'reference', 'testing', 'postmortem', 'missing']) {
+    expect(f.verify(['foundation', name])).toContain(`retained capability ${name}: unknown capability`)
+  }
 })
 
 test.each(['proposed', 'implemented', 'rejected'])('actual %s fragments cannot be hidden by host scan configuration', lifecycle => {

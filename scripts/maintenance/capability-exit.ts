@@ -40,7 +40,7 @@ export function verifyCapabilityExit(hostRoot: string, retain: string[], base: s
   }
 
   const selected = new Set(retain)
-  const known = ['foundation', 'guide', 'reference', 'testing', 'postmortem', 'notes', 'i18n']
+  const known = ['foundation', 'notes', 'i18n']
   for (const name of selected) {
     if (!known.includes(name)) errors.push(`retained capability ${name}: unknown capability`)
     else if (name !== 'foundation' && !selected.has('foundation')) errors.push(`retained capability ${name}: missing required dependency ${name} -> foundation`)

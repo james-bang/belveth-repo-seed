@@ -75,9 +75,9 @@ npx --no-install repo-seed lint
 
 Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。已有 `@belveth/cli` 宿主需要更新依赖和源码链接，将 `bv seed` 改为 `repo-seed init`，其他 `bv` 调用改为 `repo-seed`。已注册的 Git driver 按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)更新。审查并合并已采用的指令与 Skills，保留宿主定制；init 保留已有文件，不修复其中的链接。新命令、源码链接和宿主检查可用后，再移除旧依赖。现有配置、配对记录、Notes 封存和 Git 历史保留原归属。旧命令与旧子命令不提供转发别名。
 
-Reference、Guide、Testing 和 Postmortem 可选资源保留在安装包 `assets/docs/` 中。
-
 安装包 assets/docs/ 提供公共文档指令；共享 i18n 规则、术语及模板从 assets/.agents/references/i18n 交付到宿主 .agents/references/i18n，与共享 Skills 并列，不因双语范围选择而删减。已有配置缺少 checks 时仍只选择 Wiki；重复 init 保留已有文件，不合并范围、术语或定制模板。
+
+assets/docs/ 不再提供 Reference、Guide、Testing 和 Postmortem 套件。使用这些套件的宿主升级前，须保留自身文档，并将仍需依赖的包内契约保存为宿主自有文件。保留内容仍依赖某份本地契约时继续保留，或在公共文档规则下建立宿主自有替代约定。更新宿主入口和可编辑的入站链接，再运行其文档及业务检查，包含拒绝和恢复路径。init 保留已有文件，不会迁移这些绑定。
 
 独立工具目录安装可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 `node_modules/@belveth/repo-seed`。这种布局需要显式适配链接并检查宿主链接；完整快速接入使用宿主本地安装。安装、init 和 lint 不注册 Git driver，也不删除已有 Skills。
 
