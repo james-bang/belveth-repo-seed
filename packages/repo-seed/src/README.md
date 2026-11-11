@@ -23,7 +23,7 @@ English | [中文](README.zh.md)
 
 <a id="validation"></a>
 
-Shared paths, file discovery and Git blob IDs belong to foundation/repository; configuration loading belongs to foundation/config and structured results to foundation/diagnostics. Configuration inputs retain their existing paths.
+Shared paths, file discovery and Git blob IDs belong to foundation/repository; configuration loading belongs to foundation/config and structured results to foundation/diagnostics. Runtime settings belong to the host .agents/repo-seed-config.yml; each consumer validates its own section.
 
 ## Validation
 

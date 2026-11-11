@@ -47,7 +47,7 @@ i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象�
 
 [统一 CLI 决定](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)维护实现边界。[MVP 提案](../.agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)继续将实质 Wiki 正文与维护索引作为独立验收工作。
 
-[根 AGENTS.md](../AGENTS.md) 统一维护全局指令、任务方法与检查要求；.agents/config/config.yml 选择检查，同一 config 目录下分别保存文档与双语清单。CLI 读取这些项目相对设置。Wiki 内部契约跟随内容，项目说明与工程证据继续归 docs。
+[根 AGENTS.md](../AGENTS.md) 统一维护全局指令、任务方法与检查要求；.agents/repo-seed-config.yml 选择检查，同一文件的 docs/i18n 分区分别维护文档与双语范围并独立校验。CLI 读取这些项目相对设置。Wiki 内部契约跟随内容，项目说明与工程证据继续归 docs。
 
 ## 开发备注
 

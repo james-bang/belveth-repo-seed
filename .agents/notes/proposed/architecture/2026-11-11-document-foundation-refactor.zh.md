@@ -55,3 +55,7 @@ Status: proposed
 第 4 批将双语协议、说明、运行样例及可执行合并入口归入 foundation/i18n。CLI 为提示词检查提供包根。既有 Git 登记须显式迁移路径，配置仍使用原有清单协议。
 
 第 5 批将 Note 生命周期、归档实现、模块说明和测试归入 modules/notes。实际 Notes、可信归档数据、封存清单、快照及其既有位置保持不变。
+
+第 6 批将四份输入合入 .agents/repo-seed-config.yml。共同读取器使用调用方选定的工作区/索引输入，各消费方只校验自身分区。一份交付模板与初始化写入点维护默认值；共享文件的接入及 i18n 退出/重新采用保留其他设置。配置切换不改变解析器或冻结数据格式。
+
+配置位置与独立文件条款部分替代[领域清单决定](../../implemented/architecture/2026-11-09-domain-manifest-layout.zh.md)及[协作配置决定](../../implemented/architecture/2026-11-10-agent-collaboration-config.zh.md)。其显式迁移、宿主归属与冻结历史理由继续活动，两份记录均不归档或删除。

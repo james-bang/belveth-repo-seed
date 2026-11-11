@@ -47,7 +47,7 @@ Placement: failure evidence → incident records; rationale → the project deci
 
 ## Wordcount Budgets
 
-[.agents/config/docs/doc-budgets.manifest.json](../.agents/config/docs/doc-budgets.manifest.json) sets standing-doc ceilings. Run the project command for `verify-doc-budgets`; the checker rejects excess or missing files.
+[.agents/repo-seed-config.yml](../.agents/repo-seed-config.yml) sets standing-doc ceilings. Run the project command for `verify-doc-budgets`; the checker rejects excess or missing files.
 
 When the gate goes red:
 

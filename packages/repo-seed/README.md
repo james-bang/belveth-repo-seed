@@ -21,13 +21,19 @@ In the host project root, install that package and create the configuration dire
 
 ```sh
 npm install --save-dev /tmp/belveth-package/belveth-repo-seed-0.1.0.tgz
-mkdir -p .agents/config
+mkdir -p .agents
 ```
 
-Create `.agents/config/config.yml` with this selection:
+Create `.agents/repo-seed-config.yml` with this selection:
 
 ```yaml
 checks: [docs]
+docs:
+  include: ["README*.md", "AGENTS.md", "docs/**/*.md", ".agents/skills/**/*.md", ".agents/notes/**/*.md"]
+  ignore: [".agents/notes/archived/**"]
+  budgets:
+    AGENTS.md: 1950
+    docs/AGENTS.md: 1320
 ```
 
 Preview and create the missing rules and shared Skills:
@@ -86,7 +92,7 @@ The framework contract is maintained in [assets/common/SCHEMA.md](assets/common/
 ## Configuration
 
 ```yaml
-checks: [docs, wiki, notes, i18n]
+checks: [wiki]
 content:
   dir: wiki
 pack: codebase-wiki
@@ -95,7 +101,7 @@ schemas:
     file: ".agents/config/schemas/module.schema.json"
 ```
 
-Save this as `.agents/config/config.yml`. Omit `schemas` when no domain constraint is needed. Patterns match content-relative paths without extensions; Schema files are project-relative. Multiple matching schemas apply together. Schema references within one file work; network and cross-file references are not loaded.
+Save this as `.agents/repo-seed-config.yml`. Omit `schemas` when no domain constraint is needed. Patterns match content-relative paths without extensions; Schema files are project-relative. Multiple matching schemas apply together. Schema references within one file work; network and cross-file references are not loaded.
 
 The project defaults to the invocation directory, without upward discovery. Other paths are project-relative. `content.dir` must resolve to a non-root subdirectory inside the project, outside tool resources. A value resolving to the project root, including `.` or `docs/..`, fails with exit 2. For an existing root configuration, move knowledge to a chosen subdirectory and update the configuration and links explicitly; init does not relocate it. Init requires `--pack codebase-wiki` for a new project; a conflicting Pack is an error. Lint requires configuration and accepts an optional project-relative file or directory. Only declared checks run; unknown checks, an empty selection or missing required configuration fail. Local pairing checks expand the whole pair; archive integrity remains global. Unselected Wiki checks require neither content nor pack.
 
@@ -105,17 +111,13 @@ The nearest native Markdownlint data file governs a document. JSON, JSONC, YAML 
 
 <a id="configuration-layout"></a>
 
-### Host maintenance manifests
+### Shared runtime configuration
 
-The selected domains read these project-relative files. Their content paths remain relative to the host root.
+The single [.agents/repo-seed-config.yml template](assets/.agents/repo-seed-config.yml) owns defaults. `checks` selects aggregate execution; `docs.include` and `docs.ignore` select Markdown, `docs.budgets` sets word ceilings, and `i18n` owns pairing scope and optional terminology. Add only the sections used by selected capabilities; a selected consumer reports missing required settings. Existing complete configuration is preserved byte-for-byte by init. A fresh Wiki init composes the template with its Wiki settings once.
 
-| File | Responsibility |
-|---|---|
-| [.agents/config/docs/markdown-scope.manifest.json](assets/.agents/config/docs/markdown-scope.manifest.json) | Markdown scan includes and exclusions |
-| [.agents/config/docs/doc-budgets.manifest.json](assets/.agents/config/docs/doc-budgets.manifest.json) | Word ceilings for listed documents |
-| [.agents/config/i18n/translation-pairing.manifest.json](assets/.agents/config/i18n/translation-pairing.manifest.json) | Bilingual scope, exceptions and optional brief terminology |
+To migrate, combine `.agents/config/config.yml` root fields with the old Markdown scope's include/ignore and budget map under `docs`, and the old pairing manifest under `i18n`. Preserve every list, path, limit, exception, terminology setting and Schema mapping. Preview the YAML conversion, test it with the new CLI in an isolated host, then create the new file and remove the four old inputs together. Old YAML or JSON inputs cause an explicit migration error; there is no fallback or second authority. Preserve unrelated `.agents/config/SCHEMA.md` and Schema files, and remove old directories only when empty. Root `.belveth/` hosts move the same values into the new file and their shared contract into `.agents/config/SCHEMA.md`, reviewing destination conflicts first. Wiki-local `.belveth/` resources and root `.belvethignore` retain their paths.
 
-Move the existing root `.belveth/` configuration into `.agents/config/`: keep config.yml, the shared SCHEMA.md and any project schemas; place docs and i18n manifests at the locations above. Manifests still under `.belveth/legacy/` move directly to their corresponding domain. Preserve custom includes, ignores, exclusions, budgets, terminology and Schema mappings. Configuration values remain project-relative; update any mapping that names a moved Schema file. Review and merge each destination conflict before removing the old copy; templates must not overwrite host settings. Remove the old root only after its contents have been accounted for. Wiki-local `.belveth/` contracts and templates and root `.belvethignore` keep their paths.
+The shared file belongs to foundation. Exiting or readopting i18n changes its section and check selection while preserving `docs` and all other host settings. Pairing sidecars, snapshot refs, actual Notes and sealing manifests remain separate data.
 
 Update adopted documents, Skills and root instructions. Root AGENTS.md owns task methods, factual owners and actual check commands. Init preserves existing files and does not repair their old links or merge root instructions. It does not create a separate .agents/README. If a host previously adopted that navigation, first transfer valid custom guidance and repair inbound links, then remove its English, Chinese and pairing-record files together. Remove only their dedicated scan and pairing entries; retain other scope, confirmations and frozen history. The CLI interprets these settings; their location is not a universal Agent configuration standard.
 

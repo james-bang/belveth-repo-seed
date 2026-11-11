@@ -81,14 +81,14 @@ foundation 操作入口接收显式项目根，可以通过基础层代码加载
 
 以 `.agents/repo-seed-config.yml` 作为唯一运行配置文件。将旧入口 `.agents/config/config.yml` 与三份 JSON 清单合入其中，保留根 `checks`、`content`、`pack`、`schemas` 的含义，增加 `docs`、`i18n` 分区。配置加载代码归 `src/foundation/config/`，宿主配置值仍留在其项目根。
 
-| 当前输入 | 统一后位置 |
+| 基线输入 | 统一后位置 |
 |---|---|
 | 现有 `.agents/config/config.yml` 字段 | 在新文件保留根字段 |
 | `docs/markdown-scope.manifest.json` | `docs.include`、`docs.ignore` |
 | `docs/doc-budgets.manifest.json` | `docs.budgets`，保留每个路径及限额 |
 | `i18n/translation-pairing.manifest.json` | `i18n.include`、`ignore`、`excluded` 及可选 `terminology` |
 
-下面是拟议格式，当前 CLI 尚不接受，也不用于替换本仓库实际范围：
+下方格式用于说明范围选择，不替换本仓库实际范围：
 
 ```yaml
 checks: [docs, notes, i18n]
@@ -300,7 +300,7 @@ pnpm run test:docs
 
 ### 原设计阶段验证边界
 
-本计划依据当前源码、配置脚本、外层运行器及接入过滤方式编写。已有只读试验验证解析差异和配置无损转换，当前 CLI 仍不支持拟议格式。原设计修订只验证双语方案及仓库文档，该证据不代表实施检查或最终验收。当前分批实施另行记录各批实际证据。
+本计划依据当前源码、配置脚本、外层运行器及接入过滤方式编写。已有只读试验验证解析差异和配置无损转换，配置支持由实施阶段另行验证。原设计修订只验证双语方案及仓库文档，该证据不代表实施检查或最终验收。当前分批实施另行记录各批实际证据。
 
 <a id="decisions"></a>
 

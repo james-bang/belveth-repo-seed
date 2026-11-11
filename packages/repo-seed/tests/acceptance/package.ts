@@ -1,3 +1,4 @@
+import { writeDocsConfig, writeHostConfig, removeConfigSection } from '../helpers/config.ts';
 /** Verify host commands and Wiki contracts through one real package installation. */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -146,13 +147,13 @@ try {
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(pkg, 'src/markdown-config.ts')))
   assert.ok(existsSync(join(pkg, 'licenses/DSH-MIT.txt')))
-  assert.ok(existsSync(join(pkg, 'assets/.agents/config/docs/markdown-scope.manifest.json')))
+  assert.ok(existsSync(join(pkg, 'assets/.agents/repo-seed-config.yml')))
   const before = inventory(pkg)
   const minimal = join(directory, 'existing documents')
   mkdirSync(minimal)
   run('install quick-start package in the host', minimal, ['npm', 'install', '--save-dev', '--no-audit', '--no-fund', tarball])
-  mkdirSync(join(minimal, '.agents/config'), { recursive: true })
-  writeFileSync(join(minimal, '.agents/config/config.yml'), 'checks: [docs]\n')
+  mkdirSync(join(minimal, '.agents'), { recursive: true })
+  writeFileSync(join(minimal, '.agents/repo-seed-config.yml'), readFileSync(join(pkg, 'README.md'), 'utf8').match(/```yaml\n([\s\S]*?)\n```/)![1]!)
   const existingReadme = '# Existing project\n\nExisting single-language documentation.\n'
   writeFileSync(join(minimal, 'README.md'), existingReadme)
   const minimalRun = (label: string, args: string[], expected = 0, diagnostic?: string) => run(label, minimal, ['npx', '--no-install', 'repo-seed', ...args], expected, diagnostic)
@@ -178,17 +179,17 @@ try {
   invoke('help lists installed commands', ['--help'], 0, 'notes')
   invoke('unknown command fails', ['missing-command'], 2, 'unknown command')
   run('missing project argument fails', directory, [process.execPath, cli, '--project'], 2, 'argument missing')
-  write('.agents/config/config.yml', 'checks: [docs]\n')
-  invoke('missing declared scope fails', ['lint'], 2, 'markdown-scope.manifest.json')
-  write('.agents/config/docs/doc-budgets.manifest.json', '{}\n')
-  write('.agents/config/docs/markdown-scope.manifest.json', JSON.stringify({ include: ['README*.md'], ignore: [] }))
+  write('.agents/repo-seed-config.yml', 'checks: [docs]\n')
+  invoke('missing declared scope fails', ['lint'], 2, 'repo-seed-config.yml')
+  writeDocsConfig(host, { budgets: {} })
+  writeDocsConfig(host, { include: ['README*.md'], ignore: [] })
   write('README.md', '# Host\n\nEnglish | [中文](README.zh.md)\n\nText.\n')
   write('README.zh.md', '# 宿主\n\n[English](README.md) | 中文\n\n正文。\n')
   invoke('external invocation checks selected host', ['lint'])
   write('README.md', readFileSync(join(host, 'README.md'), 'utf8') + '\n[Broken](missing.md)\n')
   invoke('host broken link is diagnosed', ['lint'], 1, 'missing.md')
   write('README.md', '# Host\n\nEnglish | [中文](README.zh.md)\n\nText.\n')
-  write('.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['README.md'], ignore: [], excluded: [] }))
+  writeHostConfig(host, { i18n: { include: ['README.md'], ignore: [], excluded: [] } })
   write('README.i18n.yaml', ['README.md', 'README.zh.md'].map(name => {
     const body = readFileSync(join(host, name));
     return `${name}: ${createHash('sha1').update(`blob ${body.length}\0`).update(body).digest('hex')}`
@@ -197,7 +198,7 @@ try {
   run('initialize host Git', host, ['git', 'init', '--object-format=sha1', '-b', 'main'])
   run('author', host, ['git', 'config', 'user.name', 'Legacy acceptance'])
   run('email', host, ['git', 'config', 'user.email', 'legacy@example.invalid'])
-  write('.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['README.md'], ignore: [], excluded: [] }))
+  writeHostConfig(host, { i18n: { include: ['README.md'], ignore: [], excluded: [] } })
   invoke('explicit write records host pair', ['i18n', 'confirm', 'README.md'])
   invoke('read host pair', ['i18n', 'check', 'README.md'])
   run('stage host', host, ['git', 'add', '.'])
@@ -206,7 +207,7 @@ try {
   const worktree = join(directory, 'linked worktree')
   run('create linked worktree', host, ['git', 'worktree', 'add', '-b', 'linked', worktree])
   run('linked worktree Git lookup', directory, [process.execPath, cli, '--project', worktree, 'i18n', 'check', 'README.md'])
-  run('Git subdirectory is rejected', directory, [process.execPath, cli, '--project', join(host, '.agents/config'), 'i18n', 'check', '--cached'], 2, 'worktree root')
+  run('Git subdirectory is rejected', directory, [process.execPath, cli, '--project', join(host, '.agents'), 'i18n', 'check', '--cached'], 2, 'worktree root')
   // The target is supplied explicitly even when the caller is inside another Git repository.
   run('different caller Git does not capture target writes', seed, [process.execPath, cli, '--project', worktree, 'i18n', 'confirm', 'README.md'])
   const full = join(directory, 'default host')
@@ -249,9 +250,9 @@ try {
   fullRun('seal requires baseline', ['notes', 'seal'], 2, '--base')
   fullRun('invalid archive baseline is execution failure', ['notes', 'seal', '--base', 'missing-ref'], 2, 'cannot read baseline')
   fullRun('empty archive seal', ['notes', 'seal', '--base', 'HEAD'])
-  writeFileSync(join(full, '.agents/config/config.yml'), 'checks: [docs, i18n]\n')
+  writeHostConfig(full, { checks: ['docs', 'i18n'] })
   writeFileSync(join(full, 'docs/i18n/README.md'), readFileSync(join(full, 'docs/i18n/README.md'), 'utf8') + '\n[Broken](missing-target.md)\n')
-  rmSync(join(full, '.agents/config/i18n/translation-pairing.manifest.json'))
+  removeConfigSection(full, 'i18n')
   const partial = JSON.parse(fullRun('execution failure preserves independent findings', ['lint', '--json'], 2))
   assert.ok(partial.diagnostics.some((d: {message:string}) => d.message.includes('missing-target.md')))
   assert.ok(partial.failures.length > 0)
@@ -296,17 +297,17 @@ try {
     for (const contentDir of ['wiki', 'knowledge', 'docs/knowledge']) {
       const root = contentDir === 'wiki' ? host : join(directory, contentDir.replaceAll('/', '-'))
       mkdirSync(root, { recursive: true })
-      put(root, '.agents/config/config.yml', `content:\n  dir: ${contentDir}\npack: codebase-wiki\n`)
+      put(root, '.agents/repo-seed-config.yml', `content:\n  dir: ${contentDir}\npack: codebase-wiki\n`)
       const initial = snapshot(root)
       const preview = wikiRun(root, 'init', '--pack', 'codebase-wiki', '--dry-run')
       assert.equal(preview.code, 0); assert.deepEqual(snapshot(root), initial)
       const seeded = wikiRun(root, 'init', '--pack', 'codebase-wiki'); assert.equal(seeded.code, 0)
       const resources = ['.agents/config/SCHEMA.md', ...packFiles.map(file => join(contentDir, file))]
       const entryFiles = ['.agents/README.md', '.agents/README.zh.md', '.agents/README.i18n.yaml']
-      const expected = ['.agents/config/config.yml', ...resources].sort()
+      const expected = ['.agents/repo-seed-config.yml', ...resources].sort()
       assert.deepEqual(files(root), expected)
       assert.deepEqual(seeded.result.entries!.map(e => e.path).sort(), expected)
-      assert.ok(seeded.result.entries!.every(e => e.kind === 'file' && e.action === (e.path === '.agents/config/config.yml' ? 'preserve' : 'created')))
+      assert.ok(seeded.result.entries!.every(e => e.kind === 'file' && e.action === (e.path === '.agents/repo-seed-config.yml' ? 'preserve' : 'created')))
       assert.equal(existsSync(join(root, '.belveth')), false)
       assert.equal(existsSync(join(root, '.agents/skills')), false)
       assert.equal(existsSync(join(root, '.agents/notes')), false)
@@ -356,12 +357,12 @@ try {
     const bad = wikiRun(host, 'lint'); assert.equal(bad.code, 1)
     assert.equal(bad.result.fileCount, 2)
     assert.ok(bad.result.diagnostics!.some(d => d.code === 'frontmatter-required' && d.file === 'wiki/OVERVIEW.md'))
-    writeFileSync(join(host, '.agents/config/config.yml'), 'content: [\n')
+    writeFileSync(join(host, '.agents/repo-seed-config.yml'), 'content: [\n')
     const failed = wikiRun(host, 'lint'); assert.equal(failed.code, 2); assert.equal(failed.result.status, 'failed'); assert.ok(failed.result.failures.length)
     wikiChecks.push('lint positive, negative and configuration failure exit 0/1/2')
     const invalid = join(directory, 'invalid'); mkdirSync(invalid)
     for (const contentDir of ['.', './', 'wiki/..', 'docs/knowledge/../..', invalid]) {
-      put(invalid, '.agents/config/config.yml', `content:\n  dir: ${JSON.stringify(contentDir)}\npack: codebase-wiki\n`)
+      put(invalid, '.agents/repo-seed-config.yml', `content:\n  dir: ${JSON.stringify(contentDir)}\npack: codebase-wiki\n`)
       const before = snapshot(invalid)
       for (const args of [['init', '--dry-run'], ['init'], ['lint']]) {
         const rejected = wikiRun(invalid, ...args)

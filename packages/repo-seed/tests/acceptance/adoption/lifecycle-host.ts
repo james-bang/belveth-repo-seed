@@ -1,3 +1,4 @@
+import { writeHostConfig } from '../../helpers/config.ts';
 /** Lifecycle exercises reuse adopted Git checkpoints; no host installation or removal API is delivered. */
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -122,5 +123,5 @@ export function disableRule(bundle: string, checker: string): string {
 }
 
 export function selectChecks(host: LifecycleHost, checks: string[]): void {
-  host.write(host.root, '.agents/config/config.yml', JSON.stringify({ checks }) + '\n')
+  writeHostConfig(host.root, { checks })
 }

@@ -1,15 +1,13 @@
+import { CONFIG_PATH, requireConfiguration } from '../../config/read.ts'
 /** The host's shared scan configuration for Markdown links and paragraphs. */
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { repoPathMatches, uniqueRepoFiles, type RepoFile } from '../../repository/files.ts'
 
 /** Discover active Markdown; ignored files can still be checked as link targets. */
 export function markdownFiles(root: string): RepoFile[] {
-  const path = '.agents/config/docs/markdown-scope.manifest.json'
-  const manifest = JSON.parse(readFileSync(resolve(root, path), 'utf8')) as {
-    include?: unknown
-    ignore?: unknown
-  }
+  const path = `${CONFIG_PATH}: docs`
+  const value = requireConfiguration(root).docs
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) throw new TypeError(`${path} must be an object with include and ignore`)
+  const manifest = value as { include?: unknown; ignore?: unknown }
   for (const field of ['include', 'ignore'] as const) {
     const patterns = manifest[field]
     if (!Array.isArray(patterns) || patterns.some(pattern => typeof pattern !== 'string' || !pattern)) {

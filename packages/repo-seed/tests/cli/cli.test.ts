@@ -19,7 +19,7 @@ function run(root: string, ...args: string[]) {
 }
 function init(root: string) { config(root); assert.equal(run(root, 'init', '--pack', 'codebase-wiki').code, 0); }
 const good = '---\ntype: Module\n---\n\n# Module\n\nA useful module.\n';
-function config(root: string, schemas = '') { put(root, '.agents/config/config.yml', `content:\n  dir: wiki\npack: codebase-wiki\n${schemas}`); }
+function config(root: string, schemas = '') { put(root, '.agents/repo-seed-config.yml', `content:\n  dir: wiki\npack: codebase-wiki\n${schemas}`); }
 function snapshot(root: string) {
   return readdirSync(root, { recursive: true, withFileTypes: true }).map(entry => [join(entry.parentPath, entry.name).slice(root.length), entry.isSymbolicLink() ? readlinkSync(join(entry.parentPath, entry.name)) : entry.isDirectory() ? null : readFileSync(join(entry.parentPath, entry.name), 'utf8')]);
 }
@@ -59,7 +59,7 @@ test('configuration selection, invalid data and unsupported arguments fail with 
   assert.equal(removedOption.code, 2); assert.match(removedOption.result.failures[0].message, /unknown option.*--skills-dir/);
   assert.deepEqual(snapshot(root), before);
   assert.equal(run(root, 'lint', '--fix').code, 2);
-  put(root, '.agents/config/config.yml', 'content: [\n'); assert.equal(run(root, 'lint').code, 2);
+  put(root, '.agents/repo-seed-config.yml', 'content: [\n'); assert.equal(run(root, 'lint').code, 2);
 });
 test('seed validates all target conflicts before writing', () => {
   const root = host(); put(root, 'wiki/modules', 'file blocks directory'); const before = snapshot(root);
@@ -77,7 +77,7 @@ test('project escape and dangling symlinks are rejected without outside writes',
   symlinkSync(join(outside, 'missing'), join(root, '.agents'));
   assert.equal(run(root, 'init', '--pack', 'codebase-wiki').code, 2); assert.deepEqual(snapshot(outside), []);
   rmSync(join(root, '.agents')); init(root);
-  put(root, '.agents/config/config.yml', 'content:\n  dir: ../outside\npack: codebase-wiki\n');
+  put(root, '.agents/repo-seed-config.yml', 'content:\n  dir: ../outside\npack: codebase-wiki\n');
   assert.equal(run(root, 'lint').code, 2);
 });
 test('OKF metadata, reserved files and real locations; lint is read-only', () => {
@@ -183,7 +183,7 @@ test('Pack reader preserves hidden paths and exact bytes and rejects missing, un
 test('editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective', async (t) => {
   const isolated = host(); cpSync(resolve('dist'), join(isolated, 'dist'), { recursive: true }); cpSync(resolve('assets'), join(isolated, 'assets'), { recursive: true });
   put(isolated, 'package.json', '{"type":"module"}'); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
-  const root = host(); put(root, '.agents/config/config.yml', 'content:\n  dir: knowledge\npack: codebase-wiki\n');
+  const root = host(); put(root, '.agents/repo-seed-config.yml', 'content:\n  dir: knowledge\npack: codebase-wiki\n');
   const pack = join(isolated, 'assets/packs/codebase-wiki'); const edited = '---\ntype: Overview\n---\n\n# Custom initial page\n';
   const common = join(isolated, 'assets/common/SCHEMA.md'); const publicContract = '# Custom public contract\r\n';
   writeFileSync(common, publicContract);
@@ -355,12 +355,12 @@ test('hidden explicit files remain excluded and Markdownlint cascade reaches the
 });
 
 test('seed plans independent public and Pack resources, preserves config and restores a missing contract', () => {
-  const root = host(); config(root); const original = readFileSync(join(root, '.agents/config/config.yml'));
+  const root = host(); config(root); const original = readFileSync(join(root, '.agents/repo-seed-config.yml'));
   const plan = run(root, 'init', '--dry-run'); assert.equal(plan.code, 0);
   const resources = [...readPack(resolve('assets/packs/codebase-wiki')).keys()].map(path => join('wiki', path));
   assert.ok(plan.result.entries.every((e: any) => e.kind === 'file'));
-  assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/config/config.yml', '.agents/config/SCHEMA.md', ...resources].sort());
-  assert.equal(run(root, 'init').code, 0); assert.deepEqual(readFileSync(join(root, '.agents/config/config.yml')), original);
+  assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/repo-seed-config.yml', '.agents/config/SCHEMA.md', ...resources].sort());
+  assert.equal(run(root, 'init').code, 0); assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), original);
   rmSync(join(root, '.agents/config/SCHEMA.md')); assert.equal(run(root, 'init').code, 0);
   assert.deepEqual(readFileSync(join(root, '.agents/config/SCHEMA.md')), readFileSync(resolve('assets/common/SCHEMA.md')));
   assert.equal(existsSync(join(root, '.belveth')), false);
@@ -373,11 +373,11 @@ test('seed plans independent public and Pack resources, preserves config and res
 test('seed path constraints preserve existing content and reject external, null and symlink targets', () => {
   const outside = host();
   for (const content of ['../escape', outside, 'bad\0path']) {
-    const root = host(); put(root, '.agents/config/config.yml', `content:\n  dir: ${JSON.stringify(content)}\npack: codebase-wiki\n`);
+    const root = host(); put(root, '.agents/repo-seed-config.yml', `content:\n  dir: ${JSON.stringify(content)}\npack: codebase-wiki\n`);
     const before = snapshot(root); assert.equal(run(root, 'init').code, 2); assert.deepEqual(snapshot(root), before);
   }
   const root = host(); symlinkSync(outside, join(root, 'linked'));
-  put(root, '.agents/config/config.yml', 'content:\n  dir: linked/sub\npack: codebase-wiki\n');
+  put(root, '.agents/repo-seed-config.yml', 'content:\n  dir: linked/sub\npack: codebase-wiki\n');
   assert.equal(run(root, 'init').code, 2); assert.deepEqual(snapshot(outside), []);
   const skillsHost = host(); mkdirSync(join(skillsHost, '.agents')); symlinkSync(outside, join(skillsHost, '.agents/skills'));
   const skillsBefore = snapshot(skillsHost);
@@ -388,7 +388,7 @@ test('seed path constraints preserve existing content and reject external, null 
   assert.equal(readlinkSync(join(skillsHost, '.agents/skills')), outside); assert.deepEqual(snapshot(outside), []);
   const local = host();
   for (const content of ['knowledge', 'docs/knowledge', 'second']) {
-    put(local, '.agents/config/config.yml', `content:\n  dir: ${content}\npack: codebase-wiki\n`);
+    put(local, '.agents/repo-seed-config.yml', `content:\n  dir: ${content}\npack: codebase-wiki\n`);
     put(local, join(content, '.keep'), 'preserved');
     assert.equal(run(local, 'init').code, 0); assert.equal(readFileSync(join(local, content, '.keep'), 'utf8'), 'preserved');
     assert.equal(run(local, 'init').code, 0);
@@ -400,7 +400,7 @@ test('seed path constraints preserve existing content and reject external, null 
 test('resolved project-root content is rejected with migration guidance by seed and lint', () => {
   const root = host(); put(root, 'OVERVIEW.md', good);
   for (const content of ['.', './', 'wiki/..', 'docs/wiki/../..', root]) {
-    put(root, '.agents/config/config.yml', `content:\n  dir: ${JSON.stringify(content)}\npack: codebase-wiki\n`);
+    put(root, '.agents/repo-seed-config.yml', `content:\n  dir: ${JSON.stringify(content)}\npack: codebase-wiki\n`);
     const before = snapshot(root);
     for (const args of [['init'], ['init', '--dry-run'], ['lint']]) {
       const out = run(root, ...args); assert.equal(out.code, 2);
@@ -413,7 +413,7 @@ test('resolved project-root content is rejected with migration guidance by seed 
 
 test('content roots cannot enter directories excluded from knowledge lint', () => {
   for (const content of ['.belveth', '.agents/skills', 'wiki/.belveth', 'docs/../.hidden/wiki', 'node_modules/wiki', 'docs/node_modules/wiki']) {
-    const root = host(); put(root, '.agents/config/config.yml', `content:\n  dir: ${content}\npack: codebase-wiki\n`);
+    const root = host(); put(root, '.agents/repo-seed-config.yml', `content:\n  dir: ${content}\npack: codebase-wiki\n`);
     const before = snapshot(root);
     for (const command of ['init', 'lint']) {
       const out = run(root, command); assert.equal(out.code, 2);
@@ -423,7 +423,7 @@ test('content roots cannot enter directories excluded from knowledge lint', () =
   }
   for (const skill of ['SKILL.md', 'methods/SKILL.md', 'methods/wiki/SKILL.md']) {
     const root = host(); put(root, skill, '# Existing method\n');
-    put(root, '.agents/config/config.yml', 'content:\n  dir: methods/wiki\npack: codebase-wiki\n');
+    put(root, '.agents/repo-seed-config.yml', 'content:\n  dir: methods/wiki\npack: codebase-wiki\n');
     const before = snapshot(root);
     for (const command of ['init', 'lint']) {
       const out = run(root, command); assert.equal(out.code, 2);

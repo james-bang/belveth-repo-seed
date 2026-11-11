@@ -47,7 +47,7 @@
 
 ## 字数预算
 
-[.agents/config/docs/doc-budgets.manifest.json](../.agents/config/docs/doc-budgets.manifest.json) 设定常驻文档的字数上限。运行项目中对应 `verify-doc-budgets` 的命令；检查器会拒绝超限或文件缺失的情况。
+[.agents/repo-seed-config.yml](../.agents/repo-seed-config.yml) 设定常驻文档的字数上限。运行项目中对应 `verify-doc-budgets` 的命令；检查器会拒绝超限或文件缺失的情况。
 
 检查失败时，依次处理：
 

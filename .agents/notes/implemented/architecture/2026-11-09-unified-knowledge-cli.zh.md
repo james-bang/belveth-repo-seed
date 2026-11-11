@@ -10,7 +10,7 @@ Wiki 与 Legacy 分包重复维护安装、路由和交付状态。固定组合�
 
 ## 决定
 
-`@belveth/repo-seed` 提供 `repo-seed init`、聚合 `repo-seed lint`、配对确认和归档封存，以及专项 i18n 与预算操作。每项规则只有一份实现，并接收明确宿主根目录。有限的 `checks` 字段选择内置领域，领域清单遵循[领域布局决定](2026-11-09-domain-manifest-layout.zh.md)，归 `.agents/config/docs/` 与 `.agents/config/i18n/`。未声明 `checks` 的旧配置保持 Wiki-only。Notes 仍可独立于 i18n 使用。
+`@belveth/repo-seed` 提供 `repo-seed init`、聚合 `repo-seed lint`、配对确认和归档封存，以及专项 i18n 与预算操作。每项规则只有一份实现，并接收明确宿主根目录。有限的 `checks` 字段选择内置领域，宿主设置按[基础能力决定](../../proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)使用 `.agents/repo-seed-config.yml` 的 `docs` 与 `i18n` 分区。未声明 `checks` 的旧配置保持 Wiki-only。Notes 仍可独立于 i18n 使用。
 
 资源在 [assets](../../../../packages/repo-seed/assets) 保留唯一可编辑源。seed 创建缺失文件、适配真实资源链接，并保留已有宿主文件。根指令显式合并；安装和检查不注册 Git 设置。仓库专用资源验证检查实际交付，退出预检保留历史保护，无须通用依赖遍历。
 

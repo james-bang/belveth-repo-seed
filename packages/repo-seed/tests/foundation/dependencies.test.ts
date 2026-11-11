@@ -29,6 +29,7 @@ test('foundation and modules retain inward imports and an acyclic dependency gra
           if (/^foundation\/(repository|diagnostics)\//.test(owner)) {
             assert.match(target, /^foundation\/(repository|diagnostics)\//, `${owner} imports a higher capability: ${target}`);
           }
+          if (owner.startsWith('foundation/config/')) assert.match(target, /^foundation\/(config|yaml|repository|diagnostics)\//, `${owner} imports a section consumer: ${target}`);
           if (owner.startsWith('foundation/okf/')) assert.ok(!target.startsWith('foundation/i18n/'), `${owner} imports i18n`);
           if (owner.startsWith('foundation/i18n/')) assert.ok(!target.startsWith('foundation/okf/'), `${owner} imports OKF`);
         }

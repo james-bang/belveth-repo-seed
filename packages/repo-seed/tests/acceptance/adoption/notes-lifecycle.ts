@@ -1,3 +1,5 @@
+import { readHostConfig, writeHostConfig, writeDocsConfig, removeConfigSection } from '../../helpers/config.ts';
+import { parse as parseYaml } from 'yaml';
 /** Exercise independent Notes, bilingual withdrawal, retained obligations and eligible empty exit. */
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -17,8 +19,9 @@ import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { markdownFiles } from '${new URL('../../../src/foundation/checks/docs/markdown-scope.ts', import.meta.url).href}';
+import { requireConfiguration } from '${new URL('../../../src/foundation/config/read.ts', import.meta.url).href}';
 import { isTranslationScopeFile, isTranslationPairingManifestExcluded, pairAnchorOfArgument, parseTranslationPairingManifest } from '${new URL('../../../src/foundation/i18n/translation-pairing.ts', import.meta.url).href}';
-const manifest = parseTranslationPairingManifest(readFileSync('.agents/config/i18n/translation-pairing.manifest.json', 'utf8'));
+const manifest = parseTranslationPairingManifest(requireConfiguration(process.cwd()).i18n);
 const markdown = new Set(markdownFiles(process.cwd()).map(file => relative(process.cwd(), file.abs)));
 const records = ['proposed', 'implemented', 'rejected'].flatMap(lifecycle => globSync('.agents/notes/' + lifecycle + '/**/*').filter(path => /\\.(?:md|i18n\\.yaml)$/.test(path) && !/\\/(?:AGENTS|CLAUDE)\\.md$/.test(path)));
 for (const path of records) {
@@ -59,8 +62,8 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string, ru
   const command = ['pnpm', 'run', 'test:docs']
   rejectWithoutWrites(host, `${checker}: aggregate rejects isolated violation`, command, diagnostic)
   const packageBytes = read(host, 'package.json')
-  const configBytes = read(host, '.agents/config/config.yml')
-  const checks = JSON.parse(configBytes).checks as string[]
+  const configBytes = read(host, '.agents/repo-seed-config.yml')
+  const checks = readHostConfig(host.root).checks as string[]
   const sourcePath = 'node_modules/@belveth/repo-seed/dist/cli.js'
   const source = read(host, sourcePath)
   const bypassStatus = checker === 'verify-agent-note-classification' ? 1 : 0
@@ -80,7 +83,7 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string, ru
     const removedOutput = host.run(host.root, `${checker}: removed aggregate check negative control`, command, 0)
     assert.throws(() => assert.ok(removedOutput.includes(diagnostic), `${checker}: removed aggregate check negative control erased the required diagnostic`), /negative control/)
     host.markNegativeControl()
-    host.write(host.root, '.agents/config/config.yml', configBytes)
+    host.write(host.root, '.agents/repo-seed-config.yml', configBytes)
     host.write(host.root, 'package.json', packageBytes)
     const entry = checker === 'verify-translation-prompt' ? ['i18n', 'check-prompt'] : ['lint']
     const restored = ['pnpm', 'exec', 'repo-seed', ...entry, '--json']
@@ -90,7 +93,7 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string, ru
     assert.equal(hostState(host), before, `${checker}: restored check wrote host state`)
   } finally {
     host.write(host.root, sourcePath, source)
-    host.write(host.root, '.agents/config/config.yml', configBytes)
+    host.write(host.root, '.agents/repo-seed-config.yml', configBytes)
     host.write(host.root, 'package.json', packageBytes)
   }
 }
@@ -125,7 +128,7 @@ export function verifyMonolingualNotes(host: LifecycleHost): void {
 /** The reviewed conversion removes only active Note translations; ordinary documents keep their exit contract. */
 function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
   const host = forkHost(adopted, active ? 'notes-i18n-exit' : 'history-i18n-exit')
-  const scope = '.agents/config/i18n/translation-pairing.manifest.json'
+  const scope = '.agents/repo-seed-config.yml'
   const stems = ['proposed', 'implemented', 'rejected'].flatMap(lifecycle => globSync(`.agents/notes/${lifecycle}/**/*.md`, { cwd: host.root }))
     .filter(path => !path.endsWith('.zh.md') && !path.endsWith('/AGENTS.md')).map(path => path.slice(0, -3))
   assert.equal(stems.length > 0, active)
@@ -151,15 +154,15 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
   host.run(host.root, 'register owned Notes pairing driver', ['git', 'config', '--local', driverKey, 'sh node_modules/@belveth/repo-seed/src/foundation/i18n/merge-translation-pairing-driver.sh %O %A %B %P'])
   const baseline = checkpoint(host, 'reviewed confirmed Notes committed before i18n exit')
   const packageBefore = read(host, 'package.json')
-  const configBefore = read(host, '.agents/config/config.yml')
+  const configBefore = read(host, '.agents/repo-seed-config.yml')
   const routingBefore = read(host, 'AGENTS.md')
   const originalNotes = new Map(stems.flatMap(stem => suffixes.map(suffix => [stem + suffix, read(host, stem + suffix)] as const)))
   if (active) {
     preflight(host, ['foundation', 'notes'], baseline, 1, 'active bilingual Agent Note artifact requires retained i18n')
     const originalScope = read(host, scope)
-    const smaller = JSON.parse(originalScope)
+    const smaller = readHostConfig(host.root).i18n
     smaller.include = smaller.include.filter((pattern: string) => !pattern.includes('.agents/notes/'))
-    host.write(host.root, scope, JSON.stringify(smaller, null, 2) + '\n')
+    writeHostConfig(host.root, { i18n: smaller })
     coverage(host, 1, 'active Notes coverage:')
     preflight(host, ['foundation', 'notes'], baseline, 1, 'active bilingual Agent Note artifact requires retained i18n')
     host.write(host.root, scope, originalScope)
@@ -168,7 +171,7 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
       host.write(host.root, stem + '.md', read(host, stem + '.md').replace(/^English \|.*\n\n/m, ''))
     }
     host.write(host.root, 'README.md', read(host, 'README.md').replace(`${partial}.zh.md#当前契约`, `${partial}.md#current-contract`))
-    host.write(host.root, scope, JSON.stringify(smaller, null, 2) + '\n')
+    writeHostConfig(host.root, { i18n: smaller })
     host.check(host.root, 'English Notes coexist with remaining bilingual document consumers')
     const methods = read(host, 'engineering/methods.md')
     host.write(host.root, 'engineering/methods.md', methods + '\nUnconfirmed change outside Notes.\n')
@@ -177,10 +180,15 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
     checkpoint(host, 'Notes-only bilingual scope exit with other consumers retained')
     recordLifecycle(host, 'Notes-only scope exit retains other bilingual consumers', ['foundation', 'notes', 'i18n'], baseline)
   }
-  const removed = [...host.stableFiles.keys(), scope].filter(path => path.startsWith('docs/i18n/') || path === '.agents/config/i18n/translation-pairing.manifest.json')
+  const removed = [...host.stableFiles.keys()].filter(path => path.startsWith('docs/i18n/'))
   const pkg = JSON.parse(packageBefore)
   pkg.scripts['test:docs'] = 'repo-seed lint'
   selectChecks(host, ['docs', 'notes'])
+  removeConfigSection(host.root, 'i18n')
+  writeDocsConfig(host.root, { budgets: { ...readHostConfig(host.root).docs.budgets, 'engineering/system.md': 10000 } })
+  const retainedDocs = structuredClone(readHostConfig(host.root).docs)
+  assert.ok(existsSync(join(host.root, scope)))
+  assert.equal(readHostConfig(host.root).i18n, undefined)
   host.write(host.root, 'package.json', JSON.stringify(pkg, null, 2) + '\n')
   host.write(host.root, 'AGENTS.md', routingBefore.replace(/^i18n is adopted.*\n/m, '') + '\nMaintain active Notes in English only. Their removed translations remain in committed history. Frozen Notes remain unchanged under their seal checks. Other retained Chinese documents remain reading resources with their last confirmation; their English versions own subsequent maintenance.\n')
   host.run(host.root, 'restore Notes adoption Git driver configuration', ['git', 'config', '--local', '--unset', driverKey])
@@ -217,7 +225,9 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
   if (!active) return
   host.run(host.root, 'restore adopted i18n files for explicit readoption', ['git', 'restore', '--source', baseline, '--staged', '--worktree', '--', ...removed])
   host.write(host.root, 'package.json', packageBefore)
-  host.write(host.root, '.agents/config/config.yml', configBefore)
+  const originalConfiguration = parseYaml(configBefore)
+  writeHostConfig(host.root, { checks: originalConfiguration.checks, i18n: originalConfiguration.i18n })
+  assert.deepEqual(readHostConfig(host.root).docs, retainedDocs)
   host.write(host.root, 'AGENTS.md', routingBefore)
   rejectWithoutWrites(host, 'readoption requires missing Notes translations', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', partial + '.md'], 'in-scope documentation must merge bilingual')
   for (const stem of stems) {
@@ -269,18 +279,18 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
   const maintained = checkpoint(host, 'stop new Notes and maintain surviving guarantees')
   const retainedRecordBytes = new Map([partial, rejected, archived].flatMap(stem => suffixes.map(suffix => [stem + suffix, read(host, stem + suffix)] as const)))
 
-  for (const path of ['.agents/config/i18n/translation-pairing.manifest.json', '.agents/config/docs/markdown-scope.manifest.json']) {
-    const original = read(host, path)
+  for (const section of ['docs', 'i18n']) {
+    const original = read(host, '.agents/repo-seed-config.yml')
     for (const hide of ['ignore', 'include']) {
-      const config = JSON.parse(original)
+      const config = readHostConfig(host.root)[section]
       if (hide === 'ignore') config.ignore.push('.agents/notes/implemented/**/*.md')
       else config.include = config.include.filter((pattern: string) => !pattern.includes('.agents/'))
-      host.write(host.root, path, JSON.stringify(config, null, 2) + '\n')
+      writeHostConfig(host.root, { [section]: config })
       const before = hostState(host)
       coverage(host, 1, 'active Notes coverage:')
       assert.equal(hostState(host), before)
       preflight(host, ['foundation', 'i18n'], maintained, 1, partial + '.md')
-      host.write(host.root, path, original)
+      host.write(host.root, '.agents/repo-seed-config.yml', original)
       coverage(host)
     }
   }
@@ -439,21 +449,22 @@ export function verifyEmptyNotesExit(adopted: LifecycleHost): void {
     const config = JSON.parse(readFileSync(join(host.seed, 'tests/acceptance/adoption/fixtures/materials.json'), 'utf8'))
     const removedModules = keepI18n ? ['notes'] : ['notes', 'i18n']
     const removedDeclarations: string[] = removedModules.flatMap(name => config.modules[name].files)
-    const removal = [...host.stableFiles.keys(), manifestPath, '.agents/config/i18n/translation-pairing.manifest.json'].filter(path => removedDeclarations.some(prefix => path === prefix || path.startsWith(prefix + '/')))
+    const removal = [...host.stableFiles.keys(), manifestPath].filter(path => removedDeclarations.some(prefix => path === prefix || path.startsWith(prefix + '/')))
     for (const path of new Set(removal)) rmSync(join(host.root, path))
     for (const path of removal) assert.ok(!existsSync(join(host.root, path)), `empty Notes exit retained withdrawn material ${path}`)
     const packageData = JSON.parse(read(host, 'package.json'))
     packageData.scripts['test:docs'] = 'repo-seed lint' + (keepI18n ? ' && repo-seed i18n check-prompt' : '')
     selectChecks(host, ['docs', ...(keepI18n ? ['i18n'] : [])])
+    if (!keepI18n) removeConfigSection(host.root, 'i18n')
     host.write(host.root, 'package.json', JSON.stringify(packageData, null, 2) + '\n')
     host.write(host.root, 'AGENTS.md', read(host, 'AGENTS.md').split('\n').filter(line => !line.startsWith('Notes is adopted') && (keepI18n || !line.startsWith('i18n is adopted'))).join('\n')
       + '\nNew decisions belong to [engineering decisions](engineering/decisions.md). The engineering maintainer owns retained project documents and verifies source, commands and links with the remaining documentation and business checks.\n')
-    const markdownPath = '.agents/config/docs/markdown-scope.manifest.json'
-    const markdown = JSON.parse(read(host, markdownPath))
+    const markdownPath = '.agents/repo-seed-config.yml'
+    const markdown = readHostConfig(host.root).docs
     markdown.ignore = markdown.ignore.filter((pattern: string) => !pattern.startsWith('.agents/notes/'))
-    host.write(host.root, markdownPath, JSON.stringify(markdown, null, 2) + '\n')
+    writeDocsConfig(host.root, markdown)
     if (keepI18n) {
-      host.write(host.root, '.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['engineering/reference.md'], ignore: [], excluded: [] }, null, 2) + '\n')
+      writeHostConfig(host.root, { i18n: { include: ['engineering/reference.md'], ignore: [], excluded: [] } })
       host.write(host.root, 'engineering/reference.md', '# Report maintenance\n\nEnglish | [中文](reference.zh.md)\n\nRun python3 -m unittest -v from the root to verify integer validation and count/total output.\n')
       host.write(host.root, 'engineering/reference.zh.md', '# 报告维护\n\n[English](reference.md) | 中文\n\n从根目录运行 python3 -m unittest -v，验证整数校验与 count/total 输出。\n')
       confirm(host, 'engineering/reference')

@@ -1,3 +1,4 @@
+import { writeDocsConfig } from '../helpers/config.ts';
 /** Exercise real public commands in a copied repository, including committed recovery and rejecting violations. */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -44,7 +45,7 @@ let complete = false
 let baselineRevision = ''
 try {
   assert.ok(!existsSync(join(seed, '.belveth')), 'root tool configuration must live in .agents/config')
-  assert.ok(existsSync(join(seed, '.agents/config/config.yml')))
+  assert.ok(existsSync(join(seed, '.agents/repo-seed-config.yml')))
   for (const name of ['README.md', 'README.zh.md', 'README.i18n.yaml']) assert.ok(!existsSync(join(seed, '.agents', name)), name)
   assert.ok(!existsSync(join(seed, 'migration')), 'source checkout must retire the root migration directory')
   mkdirSync(root)
@@ -199,8 +200,8 @@ try {
     write('docs/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')
     cli('structural mismatch rejected', ['i18n', 'check', 'docs/acceptance/workflow.md'], 1, 'workflow')
   })
-  mutate('.agents/config/docs/doc-budgets.manifest.json', () => {
-    write('.agents/config/docs/doc-budgets.manifest.json', JSON.stringify({ 'AGENTS.md': 1 }))
+  mutate('.agents/repo-seed-config.yml', () => {
+    writeDocsConfig(root, { budgets: { 'AGENTS.md': 1 } })
     pnpm('budget overflow rejected by aggregate', 'test:docs', [], 1, 'exceeds')
   })
   mutate('.agents/skills/dsh-translate-docs/agents/openai.yaml', () => {

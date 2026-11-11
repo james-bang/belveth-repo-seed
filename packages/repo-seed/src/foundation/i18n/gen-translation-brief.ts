@@ -1,3 +1,4 @@
+import { requireConfiguration } from '../config/read.ts'
 import { checkResult, type Result } from '../diagnostics/result.ts'
 /**
  * Print the minimal-update briefing for out-of-sync translation pairs:
@@ -49,7 +50,7 @@ const output: string[] = []
 const failures: string[] = []
 let checked: string[] = []
 const finish = (code: number) => checkResult('translation-brief', checked, failures, output, code)
-const manifest = parseTranslationPairingManifest(readFileSync(join(root, '.agents/config/i18n/translation-pairing.manifest.json'), 'utf8'))
+const manifest = parseTranslationPairingManifest(requireConfiguration(root).i18n)
 const isTranslationPairSource = translationPairSourcePredicate(manifest)
 const terminology = readFileSync(manifest.terminology === undefined
   ? join(root, 'docs/i18n/terminology.md')

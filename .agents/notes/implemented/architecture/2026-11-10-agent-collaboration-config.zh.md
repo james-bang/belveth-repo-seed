@@ -33,3 +33,7 @@ seed 与 lint 在创建初始化文件前拒绝仍存在根 .belveth 的项目�
 ## 后果
 
 用户通过根指令查找方法、决定与设置。已有接入者需迁移配置并修复实际入口链接。目录归位不会激活方法、采用可选能力、注册 Git 设置、生成知识或证明事实准确。[验收记录](../../../../docs/records/agent-config-layout/acceptance.zh.md)维护 PDCA、实际检查、保留证据与验证边界。
+
+## 当前配置归属
+
+[文档基础决定](../../proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)在第 6 批替代本记录的配置目录与独立文件条款：运行值现归 .agents/repo-seed-config.yml，docs/i18n 分区分别校验。显式迁移、宿主归属、内容相对路径与冻结历史义务继续适用，本记录保留这些边界的理由。

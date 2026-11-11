@@ -1,4 +1,5 @@
-import { lstatSync, readFileSync } from 'node:fs';
+import { requireConfiguration } from './foundation/config/read.ts';
+import { lstatSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { loadConfig } from './foundation/config/load.ts'
 import { projectPath, inside } from './foundation/repository/paths.ts';
@@ -60,7 +61,7 @@ export function lint(root: string, requested?: string, base?: string): Result {
           collect(() => checkArchive(root, false, base));
         } else if (check === 'i18n') {
           if (!target) { applicable = true; return checkPairing(root); }
-          const manifest = parseTranslationPairingManifest(readFileSync(projectPath(root, '.agents/config/i18n/translation-pairing.manifest.json'), 'utf8'));
+          const manifest = parseTranslationPairingManifest(requireConfiguration(root).i18n);
           const anchors = [...new Set(translationScopeFiles(root, manifest).filter(selected).map(pairAnchorOfArgument))].filter(path => isTranslationScopeFile(path, manifest) && !isTranslationPairingManifestExcluded(path, manifest));
           if (anchors.length) { applicable = true; return checkPairing(root, anchors); }
         }

@@ -7,15 +7,16 @@
       "docs/AGENTS.zh.md",
       "docs/AGENTS.i18n.yaml",
       ".agents/skills",
-      ".agents/config/docs/markdown-scope.manifest.json",
-      ".agents/config/docs/doc-budgets.manifest.json"
+      ".agents/repo-seed-config.yml"
     ]
   },
   "modules": {
     "i18n": {
       "files": [
-        "docs/i18n",
-        ".agents/config/i18n/translation-pairing.manifest.json"
+        "docs/i18n"
+      ],
+      "configSections": [
+        "i18n"
       ]
     },
     "guide": {

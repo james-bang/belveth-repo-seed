@@ -31,3 +31,7 @@ The [collaboration configuration decision](2026-11-10-agent-collaboration-config
 ## Consequences
 
 Current paths describe their responsibilities. Existing adopters must move configuration and update references before enabling the new shared-material workflow; seed does not perform that migration. A destination conflict requires a deliberate merge. A path move alone does not authorize translation confirmation, archive edits or Git driver registration. [The execution record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdomain-manifest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/domain-manifest-layout/acceptance.md") owns PDCA, independent review and actual validation limits.
+
+## Current configuration owner
+
+The [document-foundation decision](../../proposed/architecture/2026-11-11-document-foundation-refactor.md) replaces this record’s configuration-directory and separate-file clauses in batch 6: runtime values now belong to .agents/repo-seed-config.yml, with independently validated docs/i18n sections. Explicit migration, host ownership, content-relative paths and frozen-history obligations remain in force. This record retains the rationale for those boundaries.

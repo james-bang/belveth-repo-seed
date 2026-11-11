@@ -6,7 +6,7 @@ description: Connect codebase Wiki reading and maintenance to the host root AGEN
 
 ## Manual integration
 
-After seeding, merge only the Markdown block below into the host root AGENTS.md, preserving existing instructions. The example uses `content.dir: wiki`. Replace both `wiki/` link prefixes with the actual project-relative content directory from the project's `.agents/config/config.yml`; for `docs/knowledge`, use `docs/knowledge/`.
+After seeding, merge only the Markdown block below into the host root AGENTS.md, preserving existing instructions. The example uses `content.dir: wiki`. Replace both `wiki/` link prefixes with the actual project-relative content directory from the project's `.agents/repo-seed-config.yml`; for `docs/knowledge`, use `docs/knowledge/`.
 
 Resolve the merged links from the host root AGENTS.md, not from this snippet file. Verify that they open the configured OVERVIEW and Pack contract. The public contract remains at project `.agents/config/SCHEMA.md`, independently of content nesting; follow the [Pack contract](SCHEMA.md#public-contract-and-task-routes) to read it for maintenance.
 

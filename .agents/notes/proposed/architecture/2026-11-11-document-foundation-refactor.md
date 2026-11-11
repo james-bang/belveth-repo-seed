@@ -55,3 +55,7 @@ Batch 3 moves Schema dialect validation, native Markdownlint, document-ID matchi
 Batch 4 moves bilingual protocols, documentation, runtime examples and the executable merge launcher into foundation/i18n. The CLI supplies the package root to prompt checking. Existing Git registrations need explicit path migration; configuration still uses the original manifest protocol.
 
 Batch 5 moves Note lifecycle and archive implementation, module documentation and tests into modules/notes. Actual Notes, trusted archive data, sealing manifests, snapshots and their existing locations remain unchanged.
+
+Batch 6 consolidates all four inputs in .agents/repo-seed-config.yml. The common reader selects the caller’s worktree/index plane and consumers validate only their sections. One delivered template and init writer provide defaults; shared-file adoption and i18n withdrawal/readoption preserve other settings. No parser or frozen-data format changes accompany the configuration cutover.
+
+Configuration placement and separate-file clauses partially supersede the [domain-manifest decision](../../implemented/architecture/2026-11-09-domain-manifest-layout.md) and [collaboration-config decision](../../implemented/architecture/2026-11-10-agent-collaboration-config.md). Their explicit migration, host ownership and frozen-history rationale remains active; neither record is archived or deleted.

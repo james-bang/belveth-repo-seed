@@ -1,3 +1,4 @@
+import { writeHostConfig } from '../helpers/config.ts';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -21,7 +22,7 @@ function host(t: TestContext) {
     const name = stem.slice(stem.lastIndexOf('/') + 1);
     write(`${stem}.i18n.yaml`, `${name}.md: ${gitBlobHash(Buffer.from(english))}\n${name}.zh.md: ${gitBlobHash(Buffer.from(chinese))}\n`);
   };
-  write('.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['docs/*.md'], ignore: [], excluded: [] }));
+  writeHostConfig(root, { i18n: { include: ['docs/*.md'], ignore: [], excluded: [] } });
   return { root, write, pair };
 }
 
@@ -99,7 +100,7 @@ test('pairing drift diagnostics retain read-only list and staged-input semantics
 
 test('aggregate and direct CLI pairing checks preserve locations in JSON and text', t => {
   const { root, write, pair } = host(t);
-  write('.agents/config/config.yml', 'checks: [i18n]\n');
+  writeHostConfig(root, { checks: ['i18n'] });
   pair('docs/guide', english, chinese);
   const record = readFileSync(join(root, 'docs/guide.i18n.yaml'));
   write('docs/guide.zh.md', chinese + '\n更新。\n');

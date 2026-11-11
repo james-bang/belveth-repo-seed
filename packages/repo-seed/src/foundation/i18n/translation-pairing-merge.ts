@@ -1,7 +1,8 @@
+import { requireConfiguration } from '../config/read.ts'
 /** Fail-closed composition of bilingual pairing records during Git merges. */
 
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { parseMarkdown } from '../markdown/parse.ts'
@@ -278,11 +279,9 @@ export function mergeTranslationPairingRecords(
 
 /** Read the repository manifest and return its active bilingual-source predicate. */
 export function repositoryTranslationPairSource(root: string): (sourcePath: string) => boolean {
-  const path = '.agents/config/i18n/translation-pairing.manifest.json'
-  const content = readGitIndexBlob(root, path)?.content ?? readFileSync(join(root, path))
-  const manifest = parseTranslationPairingManifest(
-    content.toString('utf8'),
-  )
+  const config = requireConfiguration(root, path => readGitIndexBlob(root, path)?.content
+    ?? (existsSync(join(root, path)) ? readFileSync(join(root, path)) : undefined))
+  const manifest = parseTranslationPairingManifest(config.i18n)
   return translationPairSourcePredicate(manifest)
 }
 

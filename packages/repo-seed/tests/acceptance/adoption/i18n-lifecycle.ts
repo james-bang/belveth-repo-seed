@@ -1,3 +1,5 @@
+import { parse as parseYaml } from 'yaml';
+import { readHostConfig, writeHostConfig, writeDocsConfig, removeConfigSection } from '../../helpers/config.ts';
 /** Exercise manual i18n scope changes, Git ownership, withdrawal and readoption on adopted hosts. */
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
@@ -9,7 +11,7 @@ import { disableRule, selectChecks } from './lifecycle-host.ts'
 const guide = 'docs/guide/report.md'
 const guideZh = 'docs/guide/report.zh.md'
 const guideMeta = 'docs/guide/report.i18n.yaml'
-const scope = '.agents/config/i18n/translation-pairing.manifest.json'
+const scope = '.agents/repo-seed-config.yml'
 const driverKey = 'merge.dsh-translation-pairing.driver'
 const nameKey = 'merge.dsh-translation-pairing.name'
 const driver = 'sh node_modules/@belveth/repo-seed/src/foundation/i18n/merge-translation-pairing-driver.sh %O %A %B %P'
@@ -49,9 +51,9 @@ function scopedLifecycle(original: LifecycleHost): void {
   const baseline = checkpoint(host, 'valid bilingual reference checkpoint')
   preflight(host, ['foundation', 'guide', 'i18n'], baseline)
   const retainedReference = new Map([reference, referenceZh, referenceMeta].map(path => [path, read(host, path)]))
-  const manifest = JSON.parse(read(host, scope))
+  const manifest = readHostConfig(host.root).i18n
   manifest.ignore.push(reference, referenceZh)
-  host.write(host.root, scope, JSON.stringify(manifest, null, 2) + '\n')
+  writeHostConfig(host.root, { i18n: manifest })
   rejected(host, 'scope contraction exposes non-equivalent language targets', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide], 1, 'link target')
   host.write(host.root, guideZh, read(host, guideZh).replace('reference.zh.md?view=cli#overview', 'reference.md?view=cli#overview'))
   host.write(host.root, 'AGENTS.md', read(host, 'AGENTS.md') + '\nReport maintainers own both retained reference language resources. The English [reference](docs/guide/reference.md?view=cli#overview) is authoritative. Its sidecar preserves the last bilingual confirmation and does not attest to later independent edits. Active Guide pairs keep following the configured i18n scope.\n')
@@ -71,7 +73,7 @@ function scopedLifecycle(original: LifecycleHost): void {
   rejected(host, 'contracted active scope still rejects one-sided edits', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide], 1, 'out of sync')
   const checker = 'node_modules/@belveth/repo-seed/dist/cli.js'
   const checkerSource = read(host, checker)
-  const originalConfig = read(host, '.agents/config/config.yml')
+  const originalConfig = read(host, '.agents/repo-seed-config.yml')
   for (const disabling of ['implementation', 'aggregate']) {
     if (disabling === 'implementation') host.write(host.root, checker, disableRule(checkerSource, 'verify-translation-pairing'))
     else {
@@ -82,7 +84,7 @@ function scopedLifecycle(original: LifecycleHost): void {
     host.markNegativeControl()
     assert.equal(hostState(host), before)
     host.write(host.root, checker, checkerSource)
-    host.write(host.root, '.agents/config/config.yml', originalConfig)
+    host.write(host.root, '.agents/repo-seed-config.yml', originalConfig)
   }
   rejected(host, 'restored contracted aggregate rejects the same active drift', ['pnpm', 'run', 'test:docs'], 1, 'out of sync')
   host.run(host.root, 'contracted scope brief recovers its confirmed baseline', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', guide], 0, 'For report CLI users:')
@@ -151,11 +153,10 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   const retainedPaths = ['LICENSE', 'NOTICE', 'report.py', 'test_report.py', '.host-hooks/pre-commit', 'host-policy.host', 'engineering/system.md', 'engineering/decisions.md', ...(host.name.startsWith('existing-') ? ['docs/rfc/integer-input.md'] : [])]
   const retained = new Map(retainedPaths.map(path => [path, read(host, path)]))
   const packageBefore = read(host, 'package.json')
-  const configBefore = read(host, '.agents/config/config.yml')
+  const configBefore = read(host, '.agents/repo-seed-config.yml')
   const routingBefore = read(host, 'AGENTS.md')
   const roots = ['docs/i18n/']
   const removed = [...host.stableFiles.keys()].filter(path => roots.some(root => path.startsWith(root)))
-  removed.push(scope)
   for (const path of removed) {
     if (host.stableFiles.has(path)) assert.ok(readFileSync(join(host.root, path)).equals(host.stableFiles.get(path)!))
   }
@@ -175,6 +176,11 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   const pkg = JSON.parse(packageBefore)
   pkg.scripts['test:docs'] = 'repo-seed lint'
   selectChecks(host, ['docs'])
+  removeConfigSection(host.root, 'i18n')
+  writeDocsConfig(host.root, { budgets: { ...readHostConfig(host.root).docs.budgets, [guide]: 10000 } })
+  const retainedDocs = structuredClone(readHostConfig(host.root).docs)
+  assert.ok(existsSync(join(host.root, scope)))
+  assert.equal(readHostConfig(host.root).i18n, undefined)
   host.write(host.root, 'package.json', JSON.stringify(pkg, null, 2) + '\n')
   host.write(host.root, 'AGENTS.md', routingBefore.replace(/^i18n is adopted.*\n/m, '') + '\nReport maintainers maintain the English Guide under its existing content contract and public checks. Retained Chinese documents are independent reading resources; their sidecars record the last bilingual confirmation. The English report guide owns the current commands and recovery behavior.\n')
   host.run(host.root, 'remove reviewed unconsumed i18n delivery files only', ['git', 'rm', '--', ...removed])
@@ -225,7 +231,9 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   preflight(host, ['foundation', 'guide', 'i18n'], baseline)
   host.run(host.root, 'restore exact reviewed i18n materials from adopted checkpoint', ['git', 'restore', '--source', baseline, '--staged', '--worktree', '--', ...removed])
   host.write(host.root, 'package.json', packageBefore)
-  host.write(host.root, '.agents/config/config.yml', configBefore)
+  const originalConfiguration = parseYaml(configBefore)
+  writeHostConfig(host.root, { checks: originalConfiguration.checks, i18n: originalConfiguration.i18n })
+  assert.deepEqual(readHostConfig(host.root).docs, retainedDocs)
   host.write(host.root, 'AGENTS.md', routingBefore)
   for (const path of removed) if (host.stableFiles.has(path)) assert.ok(readFileSync(join(host.root, path)).equals(host.stableFiles.get(path)!))
   rejected(host, 'readoption detects retained one-sided changes before confirmation', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide], 1, 'out of sync')

@@ -1,3 +1,4 @@
+import { CONFIG_PATH } from '../config/read.ts'
 /**
  * Scope, generated-region grammar, and structural helpers for the
  * bilingual-document pairing gate.
@@ -99,21 +100,20 @@ export function translationScopeFiles(root: string, manifest: TranslationPairing
 function manifestStrings(record: Record<string, unknown>, field: 'include' | 'ignore' | 'excluded'): string[] {
   const value = record[field]
   if (!Array.isArray(value) || !value.every((entry): entry is string => typeof entry === 'string')) {
-    throw new Error(`translation-pairing.manifest.json: ${field} must be an array of strings`)
+    throw new Error(`${CONFIG_PATH}: i18n ${field} must be an array of strings`)
   }
   return value
 }
 
 /** Parse the explicit project scope; no repository layout is inferred when fields are absent. */
-export function parseTranslationPairingManifest(content: string): TranslationPairingManifest {
-  const value: unknown = JSON.parse(content)
+export function parseTranslationPairingManifest(value: unknown): TranslationPairingManifest {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    throw new Error('translation-pairing.manifest.json: expected an object')
+    throw new Error(`${CONFIG_PATH}: i18n must be an object`)
   }
   const record = value as Record<string, unknown>
   const unsupported = Object.keys(record).filter(field => !['include', 'ignore', 'excluded', 'terminology'].includes(field))
   if (unsupported.length > 0) {
-    throw new Error(`translation-pairing.manifest.json: unsupported field(s): ${unsupported.join(', ')}; every in-scope document is required`)
+    throw new Error(`${CONFIG_PATH}: i18n unsupported field(s): ${unsupported.join(', ')}; every in-scope document is required`)
   }
   const manifest: TranslationPairingManifest = {
     include: manifestStrings(record, 'include'),
@@ -122,7 +122,7 @@ export function parseTranslationPairingManifest(content: string): TranslationPai
   }
   if (record.terminology !== undefined) {
     if (typeof record.terminology !== 'string' || !record.terminology.trim() || isAbsolute(record.terminology)) {
-      throw new Error('translation-pairing.manifest.json: terminology must be a nonempty project-relative file path')
+      throw new Error(`${CONFIG_PATH}: i18n.terminology must be a nonempty project-relative file path`)
     }
     manifest.terminology = record.terminology
   }

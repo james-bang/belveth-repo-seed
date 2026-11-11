@@ -31,3 +31,7 @@ Markdown 扫描范围与文档预算归 .agents/config/docs，双语范围归 .a
 ## 后果
 
 当前路径直接说明职责。已有接入者需先移动配置并更新引用，再启用新的共享材料流程；seed 不负责该迁移。目标冲突需要显式合并。仅移动路径不授权确认翻译、修改归档或注册 Git driver。[执行记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdomain-manifest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/domain-manifest-layout/acceptance.md")维护 PDCA、独立审查与实际验证边界。
+
+## 当前配置归属
+
+[文档基础决定](../../proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)在第 6 批替代本记录的配置目录与独立文件条款：运行值现归 .agents/repo-seed-config.yml，docs/i18n 分区分别校验。显式迁移、宿主归属、内容相对路径与冻结历史义务继续适用，本记录保留这些边界的理由。

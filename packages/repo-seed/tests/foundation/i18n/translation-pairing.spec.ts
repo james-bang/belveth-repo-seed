@@ -1,3 +1,4 @@
+import { writeHostConfig } from '../../helpers/config.ts';
 /** Regression tests for bilingual snapshots, corpus scope, and structure. */
 
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -28,7 +29,7 @@ import {
 } from '../../../src/foundation/i18n/translation-pairing.ts'
 
 const fixturePairSource = (): boolean => true
-const scopeFixture = parseTranslationPairingManifest(JSON.stringify({
+const scopeFixture = parseTranslationPairingManifest({
   include: [
     '**/[Rr][Ee][Aa][Dd][Mm][Ee].md',
     '[Bb][Rr][Aa][Nn][Dd]_[Gg][Uu][Ii][Dd][Ee][Ll][Ii][Nn][Ee][Ss].md',
@@ -51,7 +52,7 @@ const scopeFixture = parseTranslationPairingManifest(JSON.stringify({
     '**/vendor/**',
   ],
   excluded: [],
-}))
+})
 
 function signature(markdown: string) {
   return translationStructureSignature(
@@ -193,15 +194,15 @@ describe('translation pairing snapshots', () => {
 describe('translation pairing manifest', () => {
   it('accepts an explicit terminology path and rejects empty or non-string paths', () => {
     const scope = { include: ['docs/**/*.md'], ignore: [], excluded: [] }
-    expect(parseTranslationPairingManifest(JSON.stringify({ ...scope, terminology: 'rules/terms.md' })).terminology).toBe('rules/terms.md')
+    expect(parseTranslationPairingManifest({ ...scope, terminology: 'rules/terms.md' }).terminology).toBe('rules/terms.md')
     for (const terminology of ['', '  ', 1, null]) {
-      expect(() => parseTranslationPairingManifest(JSON.stringify({ ...scope, terminology }))).toThrow('terminology must be a nonempty project-relative file path')
+      expect(() => parseTranslationPairingManifest({ ...scope, terminology })).toThrow('terminology must be a nonempty project-relative file path')
     }
   })
   it('distinguishes ignored history from sources forbidden to carry pair artifacts', () => {
-    const manifest = parseTranslationPairingManifest(JSON.stringify({
+    const manifest = parseTranslationPairingManifest({
       include: ['handbook/**'], ignore: ['handbook/frozen/**'], excluded: ['handbook/reference.md'],
-    }))
+    })
     for (const file of ['handbook/guide.md', 'handbook/guide.zh.md', 'handbook/guide.i18n.yaml']) {
       expect(isTranslationScopeFile(file, manifest)).toBe(true)
     }
@@ -215,15 +216,15 @@ describe('translation pairing manifest', () => {
   it.each(['include', 'ignore', 'excluded'] as const)('requires an explicit string list for %s', field => {
     const manifest: Record<string, unknown> = { include: ['handbook/**'], ignore: [], excluded: [] }
     delete manifest[field]
-    expect(() => parseTranslationPairingManifest(JSON.stringify(manifest))).toThrow(`${field} must be an array of strings`)
+    expect(() => parseTranslationPairingManifest(manifest)).toThrow(`${field} must be an array of strings`)
     manifest[field] = [42]
-    expect(() => parseTranslationPairingManifest(JSON.stringify(manifest))).toThrow(`${field} must be an array of strings`)
+    expect(() => parseTranslationPairingManifest(manifest)).toThrow(`${field} must be an array of strings`)
   })
 
   it('uses the explicit project scope and pairing-format exemptions', () => {
-    const manifest = parseTranslationPairingManifest(JSON.stringify({
+    const manifest = parseTranslationPairingManifest({
       include: ['docs/**/*.md'], ignore: [], excluded: ['docs/generated/'],
-    }))
+    })
     expect(manifest).toEqual({
       include: ['docs/**/*.md'], ignore: [], excluded: ['docs/generated/'],
     })
@@ -238,17 +239,17 @@ describe('translation pairing manifest', () => {
     ['requiredClasses', ['readme']],
     ['requiredSince', '2026-07-14'],
   ] as const)('rejects obsolete policy field %s instead of accepting an inert requirement', (field, value) => {
-    expect(() => parseTranslationPairingManifest(JSON.stringify({
+    expect(() => parseTranslationPairingManifest({
       include: ['docs/**/*.md'], ignore: [], excluded: [],
       [field]: value,
-    }))).toThrow(`unsupported field(s): ${field}; every in-scope document is required`)
+    })).toThrow(`unsupported field(s): ${field}; every in-scope document is required`)
   })
 
   it('rejects a missing or non-string exclusion list', () => {
-    expect(() => parseTranslationPairingManifest('{}')).toThrow('include must be an array of strings')
-    expect(() => parseTranslationPairingManifest(JSON.stringify({
+    expect(() => parseTranslationPairingManifest({})).toThrow('include must be an array of strings')
+    expect(() => parseTranslationPairingManifest({
       include: ['docs/**/*.md'], ignore: [], excluded: [42],
-    }))).toThrow('excluded must be an array of strings')
+    })).toThrow('excluded must be an array of strings')
   })
 })
 
@@ -617,15 +618,15 @@ describe('translation scope CLI', () => {
   it('shares custom scope across confirmation, checks, briefing, locale links, and the index', { timeout: 30_000 }, () => {
     const root = mkdtempSync(join(tmpdir(), 'seed-project-pairing-scope-'))
     try {
-      mkdirSync(join(root, '.agents/config/i18n'), { recursive: true })
+      mkdirSync(join(root, '.agents'), { recursive: true })
       writeFileSync(join(root, 'package.json'), '{"type":"module"}')
       execFileSync('git', ['init', '--quiet', root])
       mkdirSync(join(root, 'docs/i18n'), { recursive: true })
       writeFileSync(join(root, 'docs/i18n/terminology.md'), '# Terminology\n')
       mkdirSync(join(root, 'handbook/frozen'), { recursive: true })
-      const manifestPath = join(root, '.agents/config/i18n/translation-pairing.manifest.json')
+      const manifestPath = join(root, '.agents/repo-seed-config.yml')
       const manifest = { include: ['handbook/**'], ignore: ['handbook/frozen/**'], excluded: ['handbook/reference.md'] }
-      writeFileSync(manifestPath, JSON.stringify(manifest))
+      writeHostConfig(root, { i18n: manifest })
       writeFileSync(join(root, 'README.md'), '# Single language\n')
       writeFileSync(join(root, 'handbook/reference.md'), '# Unpaired reference\n')
       const english = '# Guide\n\nEnglish | [中文](guide.zh.md)\n\nRead [peer](peer.md).\n\nOriginal instructions.\n'
@@ -651,13 +652,13 @@ describe('translation scope CLI', () => {
         expect(briefing.stderr).toContain('not an in-scope documentation pair')
       }
 
-      execFileSync('git', ['-C', root, 'add', 'handbook', '.agents/config/i18n/translation-pairing.manifest.json'])
-      writeFileSync(manifestPath, JSON.stringify({ include: ['README.md'], ignore: [], excluded: [] }))
+      execFileSync('git', ['-C', root, 'add', 'handbook', '.agents/repo-seed-config.yml'])
+      writeHostConfig(root, { i18n: { include: ['README.md'], ignore: [], excluded: [] } })
       expect(run(['check', '--cached', 'handbook/guide.md']).status).toBe(0)
       const outsideWorktreeScope = run(['check', 'handbook/guide.md'])
       expect(outsideWorktreeScope.status).toBe(2)
       expect(outsideWorktreeScope.stderr).toContain('is not an in-scope pair')
-      writeFileSync(manifestPath, JSON.stringify(manifest))
+      writeHostConfig(root, { i18n: manifest })
 
       writeFileSync(join(root, 'handbook/guide.zh.md'), chinese.replace('peer.zh.md', 'peer.md'))
       expect(run(['confirm', 'handbook/guide.md']).status).toBe(0)
@@ -711,9 +712,9 @@ describe('translation scope CLI', () => {
   it('checks lib README and former generated paths without imposing a Python-only scope', () => {
     const root = mkdtempSync(join(tmpdir(), 'seed-pairing-scope-'))
     try {
-      mkdirSync(join(root, '.agents/config/i18n'), { recursive: true })
+      mkdirSync(join(root, '.agents'), { recursive: true })
       writeFileSync(join(root, 'package.json'), '{"type":"module"}')
-      writeFileSync(join(root, '.agents/config/i18n/translation-pairing.manifest.json'), JSON.stringify({ ...scopeFixture, excluded: [] }))
+      writeHostConfig(root, { i18n: { ...scopeFixture, excluded: [] } })
       execFileSync('git', ['init', '--quiet', root])
       for (const path of ['lib', 'python', 'rust', 'docs']) mkdirSync(join(root, path))
       writeFileSync(join(root, 'lib/README.md'), '# Library\n')

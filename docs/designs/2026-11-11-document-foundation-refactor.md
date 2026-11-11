@@ -88,7 +88,7 @@ Use `.agents/repo-seed-config.yml` as the single runtime configuration file. Mov
 | `docs/doc-budgets.manifest.json` | `docs.budgets`, preserving each path and ceiling |
 | `i18n/translation-pairing.manifest.json` | `i18n.include`, `ignore`, `excluded` and optional `terminology` |
 
-The following is the proposed format, not configuration accepted by the current CLI or a replacement for this repository's actual scope:
+The following format illustrates scope selection; it does not replace this repository's actual scope:
 
 ```yaml
 checks: [docs, notes, i18n]
@@ -300,7 +300,7 @@ Stop the current batch for an undesigned parser/resource difference, changed rul
 
 ### Design validation boundary
 
-This plan is grounded in current source, configured scripts, outer runners and their adoption filters. Read-only experiments already checked parser differences and lossless configuration conversion; the current CLI still does not support the proposed format. The original design revision validated bilingual documentation only. That evidence did not establish implementation checks or final acceptance; batch execution now records its own evidence separately.
+This plan is grounded in current source, configured scripts, outer runners and their adoption filters. Read-only experiments already checked parser differences and lossless configuration conversion; configuration support is verified separately during implementation. The original design revision validated bilingual documentation only. That evidence did not establish implementation checks or final acceptance; batch execution now records its own evidence separately.
 
 <a id="decisions"></a>
 

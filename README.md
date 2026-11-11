@@ -68,7 +68,7 @@ Commit language files with their sidecar so ordinary clones can recover confirme
 | `pnpm run test:acceptance:package` | One installed package: host boundaries, specialized operations and Wiki contracts |
 | `pnpm run test:all` | All required local checks |
 
-[Configuration](.agents/config/config.yml) selects `docs`, `notes` and `i18n` here. [Markdown scope](.agents/config/docs/markdown-scope.manifest.json) and [pairing scope](.agents/config/i18n/translation-pairing.manifest.json) are owned by `.agents/config/docs/` and `.agents/config/i18n/`; see [existing-host migration](packages/repo-seed/README.md#configuration-layout). CI supplies a trusted pre-change `DSH_ARCHIVE_BASE_REF`; `repo-seed lint --base <commit>` overrides it. [Exit preflight](scripts/maintenance/README.md#exit) protects retained content and history when checks are withdrawn. Business validation belongs to the host.
+[Configuration](.agents/repo-seed-config.yml) selects `docs`, `notes` and `i18n` here. [Markdown scope](.agents/repo-seed-config.yml) and [pairing scope](.agents/repo-seed-config.yml) use the `docs` and `i18n` sections of the same file; see [existing-host migration](packages/repo-seed/README.md#configuration-layout). CI supplies a trusted pre-change `DSH_ARCHIVE_BASE_REF`; `repo-seed lint --base <commit>` overrides it. [Exit preflight](scripts/maintenance/README.md#exit) protects retained content and history when checks are withdrawn. Business validation belongs to the host.
 
 <a id="source-and-limits"></a>
 

@@ -1,3 +1,4 @@
+import { writeDocsConfig, writeHostConfig, removeConfigSection } from '../../helpers/config.ts';
 /** Exercise Notes through public commands in independent Git history and a fresh clone. */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -62,7 +63,7 @@ let complete = false
 let baselineRevision = ''
 try {
   mkdirSync(root)
-  for (const name of ['.agents/config/docs/markdown-scope.manifest.json', '.agents/config/docs/doc-budgets.manifest.json', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', ...(bilingual ? ['.agents/config/i18n/translation-pairing.manifest.json', 'docs/i18n', '.agents/skills/dsh-translate-docs'] : [])]) {
+  for (const name of ['.agents/repo-seed-config.yml', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', ...(bilingual ? ['docs/i18n', '.agents/skills/dsh-translate-docs'] : [])]) {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(materials, name), join(root, name), { recursive: true })
   }
@@ -74,10 +75,11 @@ try {
   write('README.md', '# Notes fixture\n\nUse [project rules](AGENTS.md). This is isolated lifecycle evidence.\n')
   write('.gitignore', 'node_modules/\n.artifacts/\n')
   write(archiveManifest, '{"version":1,"files":{}}\n')
-  write('.agents/config/docs/markdown-scope.manifest.json', JSON.stringify({ include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'] }) + '\n')
-  if (bilingual) write('.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({ include: ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'], excluded: ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] }) + '\n')
+  writeDocsConfig(root, { include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'] })
+  if (bilingual) writeHostConfig(root, { i18n: { include: ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'], excluded: ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] } })
   toolPackage.scripts['test:docs'] = 'repo-seed lint' + (bilingual ? ' && repo-seed i18n check-prompt' : '')
-  write('.agents/config/config.yml', JSON.stringify({ checks: ['docs', 'notes', ...(bilingual ? ['i18n'] : [])] }) + '\n')
+  writeHostConfig(root, { checks: ['docs', 'notes', ...(bilingual ? ['i18n'] : [])] })
+  if (!bilingual) removeConfigSection(root, 'i18n')
   write('package.json', JSON.stringify(toolPackage, null, 2) + '\n')
   run('install packed legacy', 'pnpm', ['install', '--offline'])
   run('initialize own Git database', 'git', ['init', '--quiet', '--initial-branch=main'])

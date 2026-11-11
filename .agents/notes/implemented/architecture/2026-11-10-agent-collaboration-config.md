@@ -33,3 +33,7 @@ This partially supersedes the root-home choice in [domain-owned manifests](2026-
 ## Consequences
 
 Root instructions route users to methods, decisions and settings. Existing adopters must migrate configuration and repair their actual entry links. The move does not activate methods, adopt optional capabilities, register Git settings, generate knowledge or establish factual accuracy. The [acceptance record](../../../../docs/records/agent-config-layout/acceptance.md) owns PDCA, executed checks, preservation evidence and verification limits.
+
+## Current configuration owner
+
+The [document-foundation decision](../../proposed/architecture/2026-11-11-document-foundation-refactor.md) replaces this record’s configuration-directory and separate-file clauses in batch 6: runtime values now belong to .agents/repo-seed-config.yml, with independently validated docs/i18n sections. Explicit migration, host ownership, content-relative paths and frozen-history obligations remain in force. This record retains the rationale for those boundaries.

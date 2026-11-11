@@ -1,3 +1,4 @@
+import { writeHostConfig } from '../../helpers/config.ts';
 /** Integration coverage for automatic and explicit pairing-record conflict resolution. */
 
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -89,12 +90,11 @@ function installFixtureRuntime(root: string): void {
     linkType,
   )
   cpSync(join(workspaceRoot, 'dist'), join(root, 'dist'), { recursive: true })
-  cpSync(join(workspaceRoot, 'assets/.agents/config'), join(root, '.agents/config'), { recursive: true })
   cpSync(join(workspaceRoot, 'src/foundation'), join(root, 'src/foundation'), { recursive: true })
   write(root, 'package.json', '{"type":"module"}\n')
-  write(root, '.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify({
+  writeHostConfig(root, { i18n: {
     include: ['docs/**/*.md'], ignore: [], excluded: [],
-  }))
+  } })
 }
 
 function startMergeWithFakeNode(
@@ -276,7 +276,7 @@ describe('translation pairing merge composition', { timeout: 90_000 }, () => {
   it('merges custom project paths using the same manifest and preserves ignored history', () => {
     const fixture = createFixture(false)
     const manifest = { include: ['handbook/**'], ignore: ['handbook/frozen/**'], excluded: [] }
-    write(fixture.root, '.agents/config/i18n/translation-pairing.manifest.json', JSON.stringify(manifest))
+    writeHostConfig(fixture.root, { i18n: manifest })
     const ancestor = record(fixture.root, 'handbook/guide.md', baseSource, baseZh)
     const current = record(fixture.root, 'handbook/guide.md', currentSource, currentZh)
     const other = record(fixture.root, 'handbook/guide.md', otherSource, otherZh)

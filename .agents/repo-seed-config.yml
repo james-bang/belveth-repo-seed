@@ -1,0 +1,62 @@
+checks:
+  - docs
+  - notes
+  - i18n
+docs:
+  include:
+    - README.md
+    - README.zh.md
+    - AGENTS.md
+    - docs/**/*.md
+    - .agents/skills/**/*.md
+    - .agents/notes/**/*.md
+    - packages/repo-seed/README*.md
+    - packages/repo-seed/AGENTS.md
+    - packages/repo-seed/assets/docs/**/*.md
+    - packages/repo-seed/assets/.agents/**/*.md
+    - packages/repo-seed/src/**/*.md
+    - scripts/maintenance/**/*.md
+    - packages/repo-seed/tests/**/*.md
+  ignore:
+    - .agents/notes/archived/**
+    - packages/repo-seed/assets/.agents/notes/archived/**
+  budgets:
+    AGENTS.md: 1950
+    packages/repo-seed/assets/docs/AGENTS.md: 1320
+i18n:
+  include:
+    - "**/[Rr][Ee][Aa][Dd][Mm][Ee].md"
+    - "[Bb][Rr][Aa][Nn][Dd]_[Gg][Uu][Ii][Dd][Ee][Ll][Ii][Nn][Ee][Ss].md"
+    - "[Cc][Oo][Nn][Tt][Rr][Ii][Bb][Uu][Tt][Ii][Nn][Gg].md"
+    - "[Ss][Aa][Ff][Ee][Tt][Yy].md"
+    - .agents/notes/**/*.md
+    - docs/**/*.md
+    - packages/repo-seed/assets/docs/**/*.md
+    - packages/repo-seed/assets/.agents/notes/**/*.md
+    - packages/repo-seed/src/foundation/i18n/merge-setup.md
+  ignore:
+    - .agents/notes/archived/**
+    - "**/node_modules/**"
+    - "**/.pnpm-store/**"
+    - "**/.cache/**"
+    - "**/coverage/**"
+    - "**/tmp/**"
+    - "**/__pycache__/**"
+    - "**/.pytest_cache/**"
+    - "**/.artifacts/**"
+    - "**/vendor/**"
+    - packages/repo-seed/assets/.agents/notes/archived/**
+    - externals/**
+  excluded:
+    - docs/AGENTS.md
+    - .agents/notes/AGENTS.md
+    - .agents/notes/implemented/AGENTS.md
+    - packages/repo-seed/assets/docs/i18n/style-samples.md
+    - packages/repo-seed/assets/docs/i18n/terminology.md
+    - packages/repo-seed/assets/docs/i18n/translation-prompt.md
+    - packages/repo-seed/assets/.agents/notes/AGENTS.md
+    - packages/repo-seed/assets/.agents/notes/implemented/AGENTS.md
+    - docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md
+    - docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md
+    - docs/records/source-import/designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md
+  terminology: packages/repo-seed/assets/docs/i18n/terminology.md

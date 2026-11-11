@@ -1,3 +1,4 @@
+import { requireConfiguration } from '../config/read.ts'
 import type { Diagnostic } from '../diagnostics/types.ts';
 import { checkResult, type Result } from '../diagnostics/result.ts'
 /**
@@ -80,11 +81,9 @@ function repositoryFileExists(file: string): boolean {
   return indexMode ? indexFiles?.has(file) === true : readRepositoryFile(file) !== undefined
 }
 
-const manifestContent = readRepositoryFile('.agents/config/i18n/translation-pairing.manifest.json')
-if (manifestContent === undefined) {
-  throw new Error('.agents/config/i18n/translation-pairing.manifest.json is missing from the selected content plane')
-}
-const manifest = parseTranslationPairingManifest(manifestContent.toString('utf8'))
+const manifest = parseTranslationPairingManifest(requireConfiguration(root, path => indexMode
+  ? readGitIndexBlob(root, path)?.content
+  : readRepositoryFile(path)).i18n)
 const isTranslationPairSource = translationPairSourcePredicate(manifest)
 
 /**

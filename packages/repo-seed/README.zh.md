@@ -21,13 +21,19 @@ pnpm --filter @belveth/repo-seed pack --pack-destination /tmp/belveth-package
 
 ```sh
 npm install --save-dev /tmp/belveth-package/belveth-repo-seed-0.1.0.tgz
-mkdir -p .agents/config
+mkdir -p .agents
 ```
 
-创建 `.agents/config/config.yml`，选择文档检查：
+创建 `.agents/repo-seed-config.yml`，选择文档检查：
 
 ```yaml
 checks: [docs]
+docs:
+  include: ["README*.md", "AGENTS.md", "docs/**/*.md", ".agents/skills/**/*.md", ".agents/notes/**/*.md"]
+  ignore: [".agents/notes/archived/**"]
+  budgets:
+    AGENTS.md: 1950
+    docs/AGENTS.md: 1320
 ```
 
 预览并创建缺失的规则和共享 Skills：
@@ -86,7 +92,7 @@ Reference、Guide、Testing 和 Postmortem 可选资源保留在安装包 `asset
 ## 配置
 
 ```yaml
-checks: [docs, wiki, notes, i18n]
+checks: [wiki]
 content:
   dir: wiki
 pack: codebase-wiki
@@ -95,7 +101,7 @@ schemas:
     file: ".agents/config/schemas/module.schema.json"
 ```
 
-保存到 `.agents/config/config.yml`。没有领域约束时省略 `schemas`。匹配模式针对内容相对路径，不含扩展名；Schema 文件相对项目根。多个匹配 Schema 共同生效。支持单文件内引用，不加载网络或跨文件引用。
+保存到 `.agents/repo-seed-config.yml`。没有领域约束时省略 `schemas`。匹配模式针对内容相对路径，不含扩展名；Schema 文件相对项目根。多个匹配 Schema 共同生效。支持单文件内引用，不加载网络或跨文件引用。
 
 项目默认使用调用目录，不向上查找。其他路径相对项目根。`content.dir` 必须解析为项目内且位于工具资源之外的非根子目录。解析到项目根的值（包括 `.` 或 `docs/..`）会退出 2。已有根目录配置需要显式将知识移到选定子目录，并修改配置和链接；init 不搬迁内容。新项目 init 必须指定 `--pack codebase-wiki`；Pack 与配置冲突时报错。lint 必须有配置，可指定项目相对的文件或目录。只运行声明的检查；未知检查、空集合或缺少必需配置均失败。局部配对检查展开完整配对，归档完整性仍全局检查。未选择 Wiki 时无须 content 或 pack。
 
@@ -105,21 +111,17 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 <a id="configuration-layout"></a>
 
-### 宿主维护清单
+### 共享运行配置
 
-选定领域读取下列项目相对文件，其中的内容路径仍相对宿主根目录。
+唯一的 [.agents/repo-seed-config.yml 模板](assets/.agents/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
 
-| 文件 | 职责 |
-|---|---|
-| [.agents/config/docs/markdown-scope.manifest.json](assets/.agents/config/docs/markdown-scope.manifest.json) | Markdown 扫描范围与排除项 |
-| [.agents/config/docs/doc-budgets.manifest.json](assets/.agents/config/docs/doc-budgets.manifest.json) | 指定文档的字数上限 |
-| [.agents/config/i18n/translation-pairing.manifest.json](assets/.agents/config/i18n/translation-pairing.manifest.json) | 双语范围、例外与可选简报术语 |
+迁移时，将 `.agents/config/config.yml` 根字段、旧 Markdown 范围的 include/ignore 与预算表合入 `docs`，旧配对清单合入 `i18n`。保留全部列表、路径、限额、例外、术语及 Schema 映射。先预览 YAML 转换，在隔离宿主用新 CLI 验证，再同批建立新文件并移除四份旧输入。旧 YAML 或 JSON 输入会触发明确迁移错误，没有回退或第二来源。保留无关的 `.agents/config/SCHEMA.md` 与 Schema 文件，旧目录仅在变空后移除。根 `.belveth/` 宿主将同样的值归入新文件，公共契约归 `.agents/config/SCHEMA.md`，先审查目标冲突。Wiki 内部 `.belveth/` 资源及根 `.belvethignore` 保持位置。
 
-将已有根 `.belveth/` 配置迁入 `.agents/config/`：保留 config.yml、公共 SCHEMA.md 和项目自定义 schemas；docs、i18n 清单放到上表对应位置。仍在 `.belveth/legacy/` 的清单直接归入对应领域。保留自定义纳入、忽略、例外、预算、术语和 Schema 映射。配置值仍相对项目根目录；映射指向已移动 Schema 时，同步更新路径。先审查并合并每个目标冲突，再移除旧副本；不能用模板覆盖宿主设置。核对全部内容归属后再移除旧根目录。Wiki 内部的 `.belveth/` 契约与模板，以及根 `.belvethignore` 保留原路径。
+共享文件归 foundation。退出或重新采用 i18n 只修改其分区与检查选择，保留 `docs` 和其他宿主设置。配对 sidecar、snapshot refs、实际 Notes 及封存清单继续作为独立数据。
 
 同步更新采用的文档、Skills 与根指令。根 AGENTS.md 统一维护任务方法、事实归属与实际检查命令。init 保留已有文件，不修复旧链接，也不合并根指令；它不创建单独的 .agents/README。已采用该导航的宿主先迁移有效的自定义指引并修复入站链接，再整体移除英文、中文与配对记录。只移除其专属扫描与配对条目，保留其他范围、确认记录与冻结历史。这些设置由 CLI 解释，放入该目录不代表所有 Agent 通用的配置标准。
 
-保留文档 sidecar、Git 历史、确认对象与冻结 Notes。仅移动配置无需重新确认配对；编辑过的双语文档须审查后才确认。配置移动与已审查链接一起暂存，`repo-seed i18n check --cached <pair>` 从索引读取新清单。普通 clone 通过既有历史恢复已提交的确认正文。Git driver 注册仍须显式执行；更新采用的路径引用，并按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)验证。
+保留文档 sidecar、Git 历史、确认对象与冻结 Notes。仅移动配置无需重新确认配对；编辑过的双语文档须审查后才确认。配置移动与已审查链接一起暂存，`repo-seed i18n check --cached <pair>` 从索引读取统一配置。普通 clone 通过既有历史恢复已提交的确认正文。Git driver 注册仍须显式执行；更新采用的路径引用，并按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)验证。
 
 运行 `repo-seed lint`；选定 i18n 时再运行 `repo-seed i18n check <pair>`。初始化前审查 `repo-seed init --dry-run`。init 与 lint 拒绝仍存在根 `.belveth/` 的项目，包括新旧位置并存与仅选择 Wiki 的情况；初始化不会在此情况下写入。检查只读取新位置，不回退旧文件。仅选择 Wiki 的宿主会获得其配置、公共契约与 Pack，不交付 Skills、Notes 或共享文档规则。
 

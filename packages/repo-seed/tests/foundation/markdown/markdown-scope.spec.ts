@@ -1,3 +1,4 @@
+import { writeDocsConfig, writeHostConfig } from '../../helpers/config.ts';
 import { spawnSync } from 'node:child_process'
 import { cpSync, mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -13,7 +14,7 @@ function fixture(manifest: unknown): string {
   const root = mkdtempSync(join(tmpdir(), 'markdown-scope-'))
   roots.push(root)
   mkdirSync(join(root, '.agents/config/docs'), { recursive: true })
-  writeFileSync(join(root, '.agents/config/docs/markdown-scope.manifest.json'), JSON.stringify(manifest))
+  writeDocsConfig(root, manifest)
   return root
 }
 
@@ -25,8 +26,8 @@ function write(root: string, path: string, text: string): void {
 describe('host Markdown scope', () => {
   it('both public commands honor the same nondefault scope and preserve inbound checks', () => {
     const root = fixture({ include: ['handbook/**/*.md'], ignore: ['handbook/history/**'] })
-    write(root, '.agents/config/config.yml', 'checks: [docs]\n')
-    write(root, '.agents/config/docs/doc-budgets.manifest.json', '{}\n')
+    writeHostConfig(root, { checks: ['docs'] })
+    writeDocsConfig(root, { budgets: {} })
     const run = (_name: string) => {
       const result = spawnSync(process.execPath, [join(import.meta.dirname, '../../../dist/cli.js'), 'lint'], { cwd: root, encoding: 'utf8' })
       if (result.error) throw result.error

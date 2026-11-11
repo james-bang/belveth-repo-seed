@@ -1,6 +1,7 @@
+import { CONFIG_PATH, requireConfiguration } from '../../config/read.ts'
 import { checkResult, type Result } from '../../diagnostics/result.ts'
 /**
- * Enforce `wc -w`-style ceilings from `.agents/config/docs/doc-budgets.manifest.json`.
+ * Enforce `wc -w`-style ceilings from `.agents/repo-seed-config.yml docs.budgets`.
  * Missing files and invalid ceilings fail; `--list` reports current usage.
  * Only listed standing docs are budgeted. Ceilings ratchet down with at least
  * 5% headroom; raising one requires the justification defined in
@@ -12,15 +13,15 @@ import { resolve } from 'node:path'
 
 export function checkBudgets(root: string, listOnly = false, selected?: string[]): Result {
 
-const MANIFEST_PATH = resolve(root, '.agents/config/docs/doc-budgets.manifest.json')
+const docs = requireConfiguration(root).docs as { budgets?: unknown } | undefined
 
 /** `wc -w` equivalent: count whitespace-delimited tokens. */
 function countWords(text: string): number {
   return text.split(/\s+/).filter(Boolean).length
 }
 
-const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) as Record<string, number>
-if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) throw new Error('doc-budgets.manifest.json must be an object of file ceilings')
+const manifest = docs?.budgets as Record<string, number>
+if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) throw new Error(`${CONFIG_PATH}: docs.budgets must be an object of file ceilings`)
 
 
 const failures: string[] = []
@@ -34,7 +35,7 @@ for (const [path, ceiling] of Object.entries(manifest)) {
   const abs = resolve(root, path)
   if (!existsSync(abs)) {
     rows.push(`MISS  ${'—'.padStart(6)} / ${String(ceiling).padEnd(6)} ${path}`)
-    failures.push(`${path}: budgeted file does not exist (renamed or deleted? update .agents/config/docs/doc-budgets.manifest.json in the same change)`)
+    failures.push(`${path}: budgeted file does not exist (renamed or deleted? update .agents/repo-seed-config.yml docs.budgets in the same change)`)
     continue
   }
   const words = countWords(readFileSync(abs, 'utf8'))

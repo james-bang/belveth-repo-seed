@@ -23,7 +23,7 @@ description: "维护 CLI 及其领域检查。"
 
 <a id="validation"></a>
 
-共享路径、文件发现和 Git blob ID 归 foundation/repository；配置加载归 foundation/config，结构化结果归 foundation/diagnostics。配置输入保留现有位置。
+共享路径、文件发现和 Git blob ID 归 foundation/repository；配置加载归 foundation/config，结构化结果归 foundation/diagnostics。运行设置归宿主 .agents/repo-seed-config.yml，各消费能力校验自己的分区。
 
 ## 验证
 
