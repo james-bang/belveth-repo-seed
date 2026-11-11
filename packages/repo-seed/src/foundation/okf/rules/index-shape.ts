@@ -1,6 +1,6 @@
 import type { List, ListItem } from 'mdast';
 import { EXIT, visit } from 'unist-util-visit';
-import { defineScopedOkfRule } from '../okf-runner.ts';
+import { defineScopedOkfRule } from '../run.ts';
 
 const INDEX_SCOPE = '**/index';
 

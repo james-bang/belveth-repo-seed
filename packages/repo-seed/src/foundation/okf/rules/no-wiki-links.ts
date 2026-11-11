@@ -1,6 +1,6 @@
 import type { Point } from 'unist';
 import { visit } from 'unist-util-visit';
-import { defineOkfRule } from '../okf-runner.ts';
+import { defineOkfRule } from '../run.ts';
 
 const WIKI_LINK = /\[\[[^[\]\n]+\]\]/g;
 

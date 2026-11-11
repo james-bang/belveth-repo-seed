@@ -1,5 +1,5 @@
-import { isOkfRuleEnabled, type OkfRuleId, type OkfRuleToggles } from './okf-rule-meta.ts';
-import type { OkfRule } from './okf-runner.ts';
+import { isOkfRuleEnabled, type OkfRuleId, type OkfRuleToggles } from './rule-meta.ts';
+import type { OkfRule } from './run.ts';
 import { indexShape } from './rules/index-shape.ts';
 import { logShape } from './rules/log-shape.ts';
 import { noWikiLinks } from './rules/no-wiki-links.ts';

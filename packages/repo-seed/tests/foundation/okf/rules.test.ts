@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { runOkfFrontmatterRules } from '../../src/wiki/okf-frontmatter/registry.ts';
-import { runOkfRules } from '../../src/wiki/okf-runner.ts';
-import { selectEnabledOkfRules } from '../../src/wiki/okf-rules.ts';
-import { runOkfProjectRules } from '../../src/wiki/okf-project/rules.ts';
-import { compileAppliesTo } from '../../src/wiki/applies-to.ts';
-import { validateFrontmatterSource, frontmatterSchemaCompileError } from '../../src/wiki/frontmatter-validate.ts';
+import { runOkfFrontmatterRules } from '../../../src/foundation/okf/frontmatter/registry.ts';
+import { runOkfRules } from '../../../src/foundation/okf/run.ts';
+import { selectEnabledOkfRules } from '../../../src/foundation/okf/rules.ts';
+import { runOkfProjectRules } from '../../../src/foundation/okf/project/rules.ts';
+import { compileAppliesTo } from '../../../src/foundation/markdown/document-id.ts';
+import { validateFrontmatterSource, frontmatterSchemaCompileError } from '../../../src/foundation/schema/validate.ts';
 
 // Local supplements: the baseline has no direct unit suite for these six schemas.
 const metadata: [string, string, string, string | null][] = [

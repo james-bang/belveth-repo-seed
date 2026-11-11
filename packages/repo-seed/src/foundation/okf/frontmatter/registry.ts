@@ -1,11 +1,11 @@
-import { compileAppliesTo } from '../applies-to.ts';
-import { validateFrontmatterSource } from '../frontmatter-validate.ts';
+import { compileAppliesTo } from '../../markdown/document-id.ts';
+import { validateFrontmatterSource } from '../../schema/validate.ts';
 import {
   isOkfRuleEnabled,
   type OkfRuleId,
   type OkfRuleToggles,
-} from '../okf-rule-meta.ts';
-import type { LintDiagnostic } from '../types.ts';
+} from '../rule-meta.ts';
+import type { LintDiagnostic } from '../../diagnostics/types.ts';
 import { okfSchemaPathFor } from './paths.ts';
 import {
   OKF_ATTESTED_COMPUTATION_SCHEMA,

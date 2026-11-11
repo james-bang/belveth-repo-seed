@@ -1,5 +1,5 @@
 import type { Configuration } from 'markdownlint';
-import type { MarkdownlintRuleSetting } from './types.ts';
+import type { MarkdownlintRuleSetting } from '../../foundation/markdown/lint/types.ts';
 
 export const DEFAULT_MARKDOWNLINT_CONFIG: Record<string, MarkdownlintRuleSetting> = {
   default: true,

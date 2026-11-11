@@ -1,5 +1,5 @@
 import { docStem, RESERVED_LOG_STEM } from '../reserved-docs.ts';
-import { defineOkfRule } from '../okf-runner.ts';
+import { defineOkfRule } from '../run.ts';
 
 const RESERVED_STEMS = ['index', RESERVED_LOG_STEM] as const;
 

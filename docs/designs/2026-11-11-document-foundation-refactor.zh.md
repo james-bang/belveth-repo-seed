@@ -11,7 +11,7 @@ description: "设计 foundation 基础能力、宿主配置及 Wiki/Notes 模块
 维护者通过本方案将文档格式、横向 i18n、文档/Skills 检查、配置和资源交付收拢到同包内的 foundation。Wiki 和 Notes 归 modules 并复用基础能力，宿主配置选择启用检查、政策值及双语路径。重构保留宿主正文和无关文件、公开命令与检查行为，按批次验证后交付。
 
 - 日期：2026-11-11。
-- 状态：proposed；本方案尚未实施，设计检查不代表运行时重构已通过验收。
+- 状态：in progress；按已验证批次实施，最终组合验收仍待第 8 批完成。
 - 源码基线：`c474ff0da5b59c6c30a7f00ac8ae7ef3318440e1`。
 - 决定归属：[共享文档基础提案](../../.agents/notes/proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)。
 - 当前实现：[架构说明](../architecture.zh.md)与[包契约](../../packages/repo-seed/README.zh.md)；产品目标沿用 [MVP 设计](2026_10_16-01-BelVeth-MVP知识维护设计.md)。
@@ -191,8 +191,8 @@ packages/repo-seed/
 | Wiki 的 `frontmatter.ts`、`frontmatter-validate.ts`、`applies-to.ts`、`doc-extensions.ts` | 边界切分归 `markdown/frontmatter.ts`，校验归 `schema/validate.ts`，文档 ID 匹配归 `markdown/document-id.ts`，扩展名归 `markdown/extensions.ts`；YAML 语法与字段定位归 `yaml/positions.ts`，保留不同解析约束 |
 | Wiki 的 `markdown-config.ts`、`markdownlint-runner.ts` | 移至 `foundation/markdown/lint/config.ts` 与 `run.ts`；`modules/wiki/default-config.ts` 保留默认政策 |
 | Wiki 的 `okf-*`、`okf-frontmatter/`、`okf-project/`、`rules/`、`reserved-docs.ts` | 移入 `foundation/okf/`，保持规则 ID、固定数组、作用范围和执行错误 |
-| [wiki/types.ts](../../packages/repo-seed/src/wiki/types.ts) | 按实际消费者拆分诊断、Markdownlint、Schema 和 OKF 类型；不把旧展示类型升级成公共 API |
-| [wiki/lint.ts](../../packages/repo-seed/src/wiki/lint.ts) 及剩余 Wiki 专有源码/说明 | 移至 `modules/wiki/`，保留范围、默认政策和编排，复用 foundation |
+| [wiki/types.ts](../../packages/repo-seed/src/foundation/diagnostics/types.ts) | 按实际消费者拆分诊断、Markdownlint、Schema 和 OKF 类型；不把旧展示类型升级成公共 API |
+| [wiki/lint.ts](../../packages/repo-seed/src/modules/wiki/lint.ts) 及剩余 Wiki 专有源码/说明 | 移至 `modules/wiki/`，保留范围、默认政策和编排，复用 foundation |
 | 现有 Notes 源码与模块说明 | 移至 `modules/notes/`，保留协议和可信基线检查；实际 Notes、归档及封存清单不移动 |
 | 测试 | 共享及政策测试归 `tests/foundation/`，Wiki/Notes 测试归 `tests/modules/wiki/` 和 `tests/modules/notes/`，外层验收保留原职责 |
 
@@ -206,7 +206,7 @@ packages/repo-seed/
 
 ### 解析兼容
 
-[通用 Markdown 解析](../../packages/repo-seed/src/foundation/markdown/parse.ts)使用 `fromMarkdown + GFM`；[OKF 执行器](../../packages/repo-seed/src/wiki/okf-runner.ts)使用 `unified + GFM + YAML Frontmatter`。相同 Frontmatter 在两条管线中可以产生不同节点、标题和链接。此次保留两种语义入口，不建立全局文档对象，也不让所有调用方切换到其中一种解析方式。
+[通用 Markdown 解析](../../packages/repo-seed/src/foundation/markdown/parse.ts)使用 `fromMarkdown + GFM`；[OKF 执行器](../../packages/repo-seed/src/foundation/okf/run.ts)使用 `unified + GFM + YAML Frontmatter`。相同 Frontmatter 在两条管线中可以产生不同节点、标题和链接。此次保留两种语义入口，不建立全局文档对象，也不让所有调用方切换到其中一种解析方式。
 
 YAML 的配置读取、Frontmatter 语法检查和字段定位保持原有错误策略与选项。特别是 [i18n sidecar](../../packages/repo-seed/src/i18n/translation-pairing-record.ts)继续使用严格的两份 Markdown 文件名与两个 40 位哈希协议，不能替换为通用 YAML 解析。Notes 状态和章节继续按自身文本格式检查。
 
@@ -228,7 +228,7 @@ YAML 语法错误仍阻止该文档的 OKF 与 Schema 检查，Markdownlint 仍�
 
 这是一项显式安装路径迁移。已有 Git 配置可能写入旧 shell 路径，已交付 Markdown 可能链接旧源码。更新随包配置说明与模板，在新安装及基线包升级中验证，并说明既有宿主如何自行迁移注册、刷新受影响的链接。保留无关 Git 配置与属性，初始化不静默改写它们；宿主完成注册迁移前保留旧安装版本。CLI 名称、driver 配置键、配对记录、快照 refs 和封存格式不变。最终设计不承诺旧深层源码路径兼容，也不无限保留 `src/i18n/`；已知注册尚未迁移时必须如实报告缺口。
 
-[package-path.ts](../../packages/repo-seed/src/package-path.ts)同时服务源码与 bundle，保留在 src 根。CLI 将它解析出的包/资源路径传给 foundation。seed 行为归 `foundation/resources/`，把当前基于 `import.meta.url` 的资源定位改为接收这个显式输入；不得在搬动文件后调整相对父级数量，也不得让基础层导入根定位锚点。公开 CLI 入口保持兼容，上文明示的已知源码/launcher 路径需要迁移；未知内部源码深层导入不在兼容承诺内。原先指向 `src/notes/`、`src/wiki/` 且仍有效的资源链接也须承接到 `src/modules/` 新归属。
+[package-path.ts](../../packages/repo-seed/src/package-path.ts)同时服务源码与 bundle，保留在 src 根。CLI 将它解析出的包/资源路径传给 foundation。seed 行为归 `foundation/resources/`，把当前基于 `import.meta.url` 的资源定位改为接收这个显式输入；不得在搬动文件后调整相对父级数量，也不得让基础层导入根定位锚点。公开 CLI 入口保持兼容，上文明示的已知源码/launcher 路径需要迁移；未知内部源码深层导入不在兼容承诺内。原先指向 `src/notes/`、`src/modules/wiki/` 且仍有效的资源链接也须承接到 `src/modules/` 新归属。
 
 许可署名、已封存 Notes 的字节和位置、manifest、已有确认对象与 refs、历史引用的提交/原路径/锚点均保留。来源历史继续使用既有留档提交，不刷新迁移哈希或恢复旧副本。冻结 Notes 的历史源码链接保持原样，目标按对应 Git 版本读取，不恢复为当前源码副本。
 
@@ -236,7 +236,7 @@ YAML 语法错误仍阻止该文档的 OKF 与 Schema 检查，Markdownlint 仍�
 
 ## 分批实施与验证
 
-采用准备阶段 0，加八批实施。每批结束时，当前工作树必须可构建、可验证，真实消费者、文档和安装路径均可用；通过条件由本批证据证明，不依赖下一批修复。本节是执行方案，重构尚未开始。
+采用准备阶段 0，加八批实施。每批结束时，当前工作树必须可构建、可验证，真实消费者、文档和安装路径均可用；通过条件由本批证据证明，不依赖下一批修复。实施遵循本执行方案，已完成批次由决定记录维护。
 
 ### 0：固定实施基线
 
@@ -298,9 +298,9 @@ pnpm run test:docs
 
 解析/资源出现未设计差异，规则 ID/位置改变，宿主数据被改写，可信基线无效，封存不匹配或审查阻断未解决时，停止本批。定位并修复，或只还原本批改动；不得刷新 golden、放宽断言、改冻结记录、reset 无关工作，或提交半可用状态后继续。已提交批次用正常后续提交修复或撤销。已移动源码不得依赖后续批次恢复导入、样例、资源链接或安装入口。
 
-### 本轮设计验证边界
+### 原设计阶段验证边界
 
-本计划依据当前源码、配置脚本、外层运行器及接入过滤方式编写。已有只读试验验证解析差异和配置无损转换，当前 CLI 仍不支持拟议格式。本次只验证双语方案及仓库文档；准备、实施检查、独立批次审查与最终全量验收均属后续工作，本轮不报告它们已执行。
+本计划依据当前源码、配置脚本、外层运行器及接入过滤方式编写。已有只读试验验证解析差异和配置无损转换，当前 CLI 仍不支持拟议格式。原设计修订只验证双语方案及仓库文档，该证据不代表实施检查或最终验收。当前分批实施另行记录各批实际证据。
 
 <a id="decisions"></a>
 

@@ -93,7 +93,7 @@ try {
   assert.ok(!existsSync(join(root, 'packages/repo-seed/src/i18n/test-fixture-cleanup.ts')))
   assert.ok(!existsSync(join(root, 'packages/repo-seed/src/i18n/snapshots')))
   assert.ok(existsSync(join(root, 'packages/repo-seed/src/i18n/fixtures/translation-prompt/response.txt')))
-  assert.ok(existsSync(join(root, 'packages/repo-seed/src/wiki/lint.ts')))
+  assert.ok(existsSync(join(root, 'packages/repo-seed/src/modules/wiki/lint.ts')))
   assert.ok(!existsSync(join(root, 'packages/repo-seed/src/wiki-lint.ts')))
   assert.ok(!existsSync(join(root, 'packages/repo-seed/src/upstream/markdown/lint/okf-runner.ts')))
   assert.equal(run('clone does not inherit private snapshot refs', 'git', ['for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots']).trim(), '')

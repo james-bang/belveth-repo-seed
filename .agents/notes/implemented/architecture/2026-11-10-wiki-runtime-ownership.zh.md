@@ -10,7 +10,7 @@ Wiki 编排和原生 Markdownlint 配置散在顶层 CLI（命令行界面）操
 
 ## 决定
 
-[Wiki](../../../../packages/repo-seed/src/wiki/README.zh.md)维护检查实现、原生配置以及其运行时消费的 19 个规则、元数据和辅助模块。已有元数据、项目级与正文规则分组保留在本领域内。聚合检查直接导入 wiki/lint，测试调用方导入对应实现，不建立旧源码路径的转发树。
+[Wiki](../../../../packages/repo-seed/src/modules/wiki/README.zh.md)维护检查实现、原生配置以及其运行时消费的 19 个规则、元数据和辅助模块。已有元数据、项目级与正文规则分组保留在本领域内。聚合检查直接导入 wiki/lint，测试调用方导入对应实现，不建立旧源码路径的转发树。
 
 领域归位当时只调整相对导入和导航，保留该阶段的规则实现、导出、诊断、错误处理与宿主配置。通用 Markdown 解析继续服务于实际 Markdown 和 i18n 消费方，不引入通用插件、规则注册或共享基类抽象。
 
@@ -22,7 +22,7 @@ npm 包在构建产物旁交付归位后的对应源码，源码清单与实际 
 
 ## 相关提案
 
-[文档基础提案](../../proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)讨论通用格式能力的独立归属。该方案仍为 proposed，当前运行时位置及本决定的保护义务继续适用。
+[文档基础提案](../../proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)讨论通用格式能力的独立归属。其第 3 批实施替代本决定原有的位置条款：通用格式与校验现归 foundation，modules/wiki 维护范围、默认政策和编排。本决定继续维护署名、诊断、显式消费者迁移及保护义务。
 
 ## 曾考虑的替代方案
 

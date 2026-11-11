@@ -20,15 +20,15 @@ Run rule regressions, public-command tests and independent installation/adoption
 
 ## Test ownership
 
-Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, which discovers `*.test.ts` throughout this tree. Wiki rule and native-configuration tests live in [wiki](wiki/); the terminology-resource regression lives in [i18n](i18n/resources.test.ts). Cross-domain command tests and their permission helper live in [cli](cli/). Domain `*.spec.ts` files use Vitest and import their implementation from src. The [Vitest configuration](../vitest.config.ts) discovers specs only in this test tree; the [TypeScript configuration](../tsconfig.json) checks source and test inputs together.
+Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, which discovers `*.test.ts` throughout this tree. OKF rule tests live in [foundation/okf](foundation/okf/), and native-configuration tests live in [foundation/markdown/lint](foundation/markdown/lint/); the terminology-resource regression lives in [i18n](i18n/resources.test.ts). Cross-domain command tests and their permission helper live in [cli](cli/). Domain `*.spec.ts` files use Vitest and import their implementation from src. The [Vitest configuration](../vitest.config.ts) discovers specs only in this test tree; the [TypeScript configuration](../tsconfig.json) checks source and test inputs together.
 
 | Directory | Responsibility |
 |---|---|
 | [cli](cli/) | Public commands, configuration, diagnostics and integration |
 | [acceptance](acceptance/) | Package installation, workspace recovery, adoption and total checks |
-| [wiki](wiki/) | Wiki rules and native Markdownlint configuration |
+| [foundation/okf](foundation/okf/) | OKF rules and Schema constraints |
 | [i18n](i18n/) | Pairing, recovery, merges, links and prompt rendering |
-| [markdown](foundation/markdown) | Markdown scope, targets and anchors |
+| [markdown](foundation/markdown) | Markdown scope, targets, anchors and native Markdownlint configuration |
 | [notes](notes/) | Note format, tree discovery and frozen-history validation |
 | [repository](foundation/repository) | File discovery and glob behavior |
 | [skills](foundation/skills) | Invocation metadata |

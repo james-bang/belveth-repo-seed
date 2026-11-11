@@ -49,3 +49,5 @@ Status: proposed
 第 1 批将共享路径、发现、blob 哈希、配置加载及结构化结果归入 foundation。现有四份配置输入继续有效。导入与循环检查约束后续归位。
 
 第 2 批将无政策的 Markdown 解析、锚点和 YAML 定位与配置化文档检查分开，并将 Skills 元数据检查归入 foundation。现有解析语义与清单输入保持不变。
+
+第 3 批将 Schema 方言校验、原生 Markdownlint、文档 ID 匹配及 OKF 规则归入 foundation；Wiki 在 modules/wiki 保留范围、默认政策和顺序。内部诊断及 Schema 类型随实际消费者归位，移除无调用的目录展示类型。

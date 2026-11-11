@@ -11,7 +11,7 @@ English | [中文](2026-11-11-document-foundation-refactor.zh.md)
 Maintainers use this plan to collect document formats, cross-cutting i18n, document/Skills checks, configuration and resource delivery into foundation inside the existing package. Wiki and Notes live in modules and consume foundation; host configuration selects enabled checks, policy values and bilingual paths. Each migration batch preserves host content and unrelated files, public commands and check behavior and receives its own validation.
 
 - Date: 2026-11-11.
-- Status: proposed; this design is unimplemented, and design checks do not establish runtime-refactor acceptance.
+- Status: in progress; implementation proceeds in verified batches. Final combined acceptance remains due in batch 8.
 - Source baseline: `c474ff0da5b59c6c30a7f00ac8ae7ef3318440e1`.
 - Decision owner: [shared document foundation proposal](../../.agents/notes/proposed/architecture/2026-11-11-document-foundation-refactor.md).
 - Current implementation: [architecture](../architecture.md) and [package contract](../../packages/repo-seed/README.md); product goals remain in the [MVP design](2026_10_16-01-BelVeth-MVP知识维护设计.md).
@@ -191,8 +191,8 @@ packages/repo-seed/
 | Wiki `frontmatter.ts`, `frontmatter-validate.ts`, `applies-to.ts`, `doc-extensions.ts` | Place boundaries in `markdown/frontmatter.ts`, validation in `schema/validate.ts`, document-ID matching in `markdown/document-id.ts`, and extensions in `markdown/extensions.ts`; put YAML syntax/field locations in `yaml/positions.ts`, preserving differing parser constraints |
 | Wiki `markdown-config.ts`, `markdownlint-runner.ts` | Move to `foundation/markdown/lint/config.ts` and `run.ts`; keep defaults in `modules/wiki/default-config.ts` |
 | Wiki `okf-*`, `okf-frontmatter/`, `okf-project/`, `rules/`, `reserved-docs.ts` | Move to `foundation/okf/`, retaining IDs, fixed arrays, scopes and execution failures |
-| [wiki/types.ts](../../packages/repo-seed/src/wiki/types.ts) | Split diagnostics, Markdownlint, Schema and OKF types by actual consumers; do not promote old presentation types into a public API |
-| [wiki/lint.ts](../../packages/repo-seed/src/wiki/lint.ts) and remaining Wiki-specific source/docs | Move to `modules/wiki/`; retain scope, defaults and orchestration while consuming foundation |
+| [wiki/types.ts](../../packages/repo-seed/src/foundation/diagnostics/types.ts) | Split diagnostics, Markdownlint, Schema and OKF types by actual consumers; do not promote old presentation types into a public API |
+| [wiki/lint.ts](../../packages/repo-seed/src/modules/wiki/lint.ts) and remaining Wiki-specific source/docs | Move to `modules/wiki/`; retain scope, defaults and orchestration while consuming foundation |
 | Existing Notes source and module docs | Move to `modules/notes/`; retain protocols and trusted-baseline checks. Actual Notes, archives and seal manifests do not move |
 | Tests | Shared and policy tests follow `tests/foundation/`; Wiki/Notes tests follow `tests/modules/wiki/` and `tests/modules/notes/`. Outer acceptance retains its existing responsibility |
 
@@ -206,7 +206,7 @@ Every move updates imports, direct consumers, embedded-script URLs, active docum
 
 ### Parsing compatibility
 
-[General Markdown parsing](../../packages/repo-seed/src/foundation/markdown/parse.ts) uses `fromMarkdown + GFM`; the [OKF runner](../../packages/repo-seed/src/wiki/okf-runner.ts) uses `unified + GFM + YAML Frontmatter`. The same Frontmatter can produce different nodes, headings and links in those pipelines. Retain both semantic entries in this refactor; do not introduce a universal document object or switch every consumer to one parser.
+[General Markdown parsing](../../packages/repo-seed/src/foundation/markdown/parse.ts) uses `fromMarkdown + GFM`; the [OKF runner](../../packages/repo-seed/src/foundation/okf/run.ts) uses `unified + GFM + YAML Frontmatter`. The same Frontmatter can produce different nodes, headings and links in those pipelines. Retain both semantic entries in this refactor; do not introduce a universal document object or switch every consumer to one parser.
 
 Configuration YAML reading, Frontmatter syntax checks and field locations retain their error policies and options. In particular, [i18n sidecars](../../packages/repo-seed/src/i18n/translation-pairing-record.ts) retain the strict protocol of two Markdown filenames and two 40-character hashes; generic YAML parsing must not replace it. Notes status and sections keep their own text-format checks.
 
@@ -228,7 +228,7 @@ The merge launcher belongs at `src/foundation/i18n/merge-translation-pairing-dri
 
 This is an explicit installed-path migration. Existing Git configuration can contain the old shell path, and previously delivered Markdown can link to old source paths. Update shipped setup instructions and templates, test both a fresh installation and an upgrade from the baseline package, and document how an existing host changes its own registration and refreshes affected links. Preserve unrelated Git configuration and attributes; package initialization must not silently rewrite them. Keep the old installed version until its host registration is migrated. CLI names, driver keys, pairing records, snapshot refs and seal formats do not change. The final design does not promise compatibility for old deep source paths or retain `src/i18n/` indefinitely; an unresolved known registration must be reported as a migration gap.
 
-[package-path.ts](../../packages/repo-seed/src/package-path.ts) serves source and bundle execution and remains at the src root. The CLI supplies its resolved package/assets paths to foundation. Move seed behavior into `foundation/resources/` and replace seed's current `import.meta.url` asset lookup with that explicit input; do not change relative parent counts after moving the file or make foundation import the root anchor. Public CLI entries remain compatible; the known source/launcher paths identified above require migration. Unknown deep imports of internal source files have no compatibility promise. Resource links into the former `src/notes/` and `src/wiki/` homes must also follow the new `src/modules/` homes wherever they remain valid.
+[package-path.ts](../../packages/repo-seed/src/package-path.ts) serves source and bundle execution and remains at the src root. The CLI supplies its resolved package/assets paths to foundation. Move seed behavior into `foundation/resources/` and replace seed's current `import.meta.url` asset lookup with that explicit input; do not change relative parent counts after moving the file or make foundation import the root anchor. Public CLI entries remain compatible; the known source/launcher paths identified above require migration. Unknown deep imports of internal source files have no compatibility promise. Resource links into the former `src/notes/` and `src/modules/wiki/` homes must also follow the new `src/modules/` homes wherever they remain valid.
 
 Preserve license attribution, sealed Note bytes/locations/manifests, confirmed Git objects/refs and historical citations' commit/original-path/fragment. Source history retains its existing archive revisions without refreshed import hashes or restored working copies. Frozen Notes keep historical source links unchanged; their targets are read at the corresponding Git revision rather than restored as current-source copies.
 
@@ -236,7 +236,7 @@ Preserve license attribution, sealed Note bytes/locations/manifests, confirmed G
 
 ## Implementation batches and validation
 
-Use preparation stage 0 followed by eight implementation batches. Each batch must leave a buildable, testable checkout with its actual consumers, documentation and delivery paths working. Passing depends on the current batch's evidence, not a later cleanup. This section is the execution plan; the refactor has not started.
+Use preparation stage 0 followed by eight implementation batches. Each batch must leave a buildable, testable checkout with its actual consumers, documentation and delivery paths working. Passing depends on the current batch's evidence, not a later cleanup. Implementation follows this execution plan; completed batches are recorded in the decision owner.
 
 ### 0: Prepare the baseline
 
@@ -300,7 +300,7 @@ Stop the current batch for an undesigned parser/resource difference, changed rul
 
 ### Design validation boundary
 
-This plan is grounded in current source, configured scripts, outer runners and their adoption filters. Read-only experiments already checked parser differences and lossless configuration conversion; the current CLI still does not support the proposed format. This revision validates the bilingual design and repository documentation only. Preparation, implementation checks, independent batch reviews and final rehearsal remain future work; no such execution is claimed here.
+This plan is grounded in current source, configured scripts, outer runners and their adoption filters. Read-only experiments already checked parser differences and lossless configuration conversion; the current CLI still does not support the proposed format. The original design revision validated bilingual documentation only. That evidence did not establish implementation checks or final acceptance; batch execution now records its own evidence separately.
 
 <a id="decisions"></a>
 

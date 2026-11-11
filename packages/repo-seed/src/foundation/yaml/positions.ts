@@ -1,5 +1,5 @@
-import { isMap, LineCounter, parseDocument } from 'yaml';
-import { FRONTMATTER_RE } from '../markdown/frontmatter.ts';
+import { isMap, isScalar, LineCounter, parseDocument } from 'yaml';
+import { stripFrontmatter, unwrapFrontmatterFences, FRONTMATTER_RE } from '../markdown/frontmatter.ts';
 import type { Diagnostic } from '../diagnostics/types.ts';
 
 export function yamlFindings(text: string, file: string): Diagnostic[] {
@@ -15,4 +15,36 @@ export function yamlFindings(text: string, file: string): Diagnostic[] {
   });
   if (doc.contents !== null && !isMap(doc.contents)) return [make('Frontmatter must be a YAML mapping', 2)];
   return [];
+}
+
+export function parseFrontmatterData(text: string): {
+  data: Record<string, unknown>;
+  keyLines: Map<string, number>;
+} {
+  const keyLines = new Map<string, number>();
+  if (!FRONTMATTER_RE.test(text)) return { data: {}, keyLines };
+  const { frontmatter } = stripFrontmatter(text);
+  const yamlBody = unwrapFrontmatterFences(frontmatter);
+  if (yamlBody.trim() === '') return { data: {}, keyLines };
+
+  const doc = parseDocument(yamlBody, { uniqueKeys: false });
+  if (doc.errors.length > 0) return { data: {}, keyLines };
+  const data: unknown = doc.toJS();
+  if (data === null || typeof data !== 'object' || Array.isArray(data)) {
+    return { data: {}, keyLines };
+  }
+
+  if (isMap(doc.contents)) {
+    for (const pair of doc.contents.items) {
+      const key = pair.key;
+      if (!isScalar(key) || typeof key.value !== 'string' || !key.range) continue;
+      let line = 0;
+      const cap = Math.min(key.range[0], yamlBody.length);
+      for (let i = 0; i < cap; i++) {
+        if (yamlBody.charCodeAt(i) === 10) line++;
+      }
+      if (!keyLines.has(key.value)) keyLines.set(key.value, line + 1);
+    }
+  }
+  return { data: data as Record<string, unknown>, keyLines };
 }

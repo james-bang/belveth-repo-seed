@@ -1,5 +1,5 @@
 import picomatch from 'picomatch';
-import { SUPPORTED_DOC_EXTENSIONS } from '../foundation/markdown/extensions.ts';
+import { SUPPORTED_DOC_EXTENSIONS } from './extensions.ts';
 
 type PathMatcher = (path: string) => boolean;
 

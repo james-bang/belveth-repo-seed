@@ -10,7 +10,7 @@ Repeated equivalent fixtures and shared negative controls increase maintenance a
 
 ## Decision
 
-[Configuration tests](../../../../packages/repo-seed/tests/wiki/markdown-config.test.ts) call the native resolver used by Wiki lint. The test-only discovery wrapper is removed. Identical malformed-JSON and missing-inheritance fixtures share cases while retaining result, problem-count and parser or filesystem-detail assertions.
+[Configuration tests](../../../../packages/repo-seed/tests/foundation/markdown/lint/markdown-config.test.ts) call the native resolver used by Wiki lint. The test-only discovery wrapper is removed. Identical malformed-JSON and missing-inheritance fixtures share cases while retaining result, problem-count and parser or filesystem-detail assertions.
 
 Old-root rejection selects configuration, contract and nested legacy-manifest representatives. Each keeps old-only and mixed layouts, lint, initialization and dry-run modes, migration diagnostics and unchanged-host assertions. The production rule rejects the old root itself without inspecting its child names.
 

@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/bug-fix/2026-11-10-diagnostic-locations.md
-2026-11-10-diagnostic-locations.md: 9becdd1bc84127789f8278b2a2a64e544f61612b
-2026-11-10-diagnostic-locations.zh.md: 3c980add66c4a1714cbde53309172ba340bcce57
+2026-11-10-diagnostic-locations.md: d7c392df1ff87ab06e7e845b7859fa7c9549bd40
+2026-11-10-diagnostic-locations.zh.md: 03051b8aeea574f33692daa218fe97bc16e2aa4c

@@ -1,21 +1,12 @@
+import { parseFrontmatterData } from '../yaml/positions.ts';
 import Ajv, { type ValidateFunction } from 'ajv';
 import Ajv2019 from 'ajv/dist/2019.js';
 import Ajv2020 from 'ajv/dist/2020.js';
 import type AjvCore from 'ajv/dist/core.js';
 import addFormats from 'ajv-formats';
-import { isMap, isScalar, parseDocument } from 'yaml';
-import {
-  FRONTMATTER_RE,
-  stripFrontmatter,
-  unwrapFrontmatterFences,
-} from '../foundation/markdown/frontmatter.ts';
-import { compileAppliesTo } from './applies-to.ts';
-import type {
-  FrontmatterScope,
-  LintDiagnostic,
-  LintPluginId,
-  ResolvedFrontmatterSchemaEntry,
-} from './types.ts';
+import { compileAppliesTo } from '../markdown/document-id.ts';
+import type { FrontmatterScope, LintDiagnostic, LintPluginId } from '../diagnostics/types.ts';
+import type { ResolvedFrontmatterSchemaEntry } from './types.ts';
 
 export interface LoadedFrontmatterSchema {
   file: string;
@@ -151,38 +142,6 @@ export function frontmatterSchemaCompileError(schema: Record<string, unknown>): 
   } catch (err) {
     return err instanceof Error ? err.message : String(err);
   }
-}
-
-function parseFrontmatterData(text: string): {
-  data: Record<string, unknown>;
-  keyLines: Map<string, number>;
-} {
-  const keyLines = new Map<string, number>();
-  if (!FRONTMATTER_RE.test(text)) return { data: {}, keyLines };
-  const { frontmatter } = stripFrontmatter(text);
-  const yamlBody = unwrapFrontmatterFences(frontmatter);
-  if (yamlBody.trim() === '') return { data: {}, keyLines };
-
-  const doc = parseDocument(yamlBody, { uniqueKeys: false });
-  if (doc.errors.length > 0) return { data: {}, keyLines };
-  const data: unknown = doc.toJS();
-  if (data === null || typeof data !== 'object' || Array.isArray(data)) {
-    return { data: {}, keyLines };
-  }
-
-  if (isMap(doc.contents)) {
-    for (const pair of doc.contents.items) {
-      const key = pair.key;
-      if (!isScalar(key) || typeof key.value !== 'string' || !key.range) continue;
-      let line = 0;
-      const cap = Math.min(key.range[0], yamlBody.length);
-      for (let i = 0; i < cap; i++) {
-        if (yamlBody.charCodeAt(i) === 10) line++;
-      }
-      if (!keyLines.has(key.value)) keyLines.set(key.value, line + 1);
-    }
-  }
-  return { data: data as Record<string, unknown>, keyLines };
 }
 
 const FORMAT_HINTS: Record<string, string> = {

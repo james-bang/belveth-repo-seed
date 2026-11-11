@@ -1,7 +1,7 @@
 import type { Heading } from 'mdast';
 import { toString as headingText } from 'mdast-util-to-string';
 import { visit } from 'unist-util-visit';
-import { defineScopedOkfRule } from '../okf-runner.ts';
+import { defineScopedOkfRule } from '../run.ts';
 
 const LOG_SCOPE = '**/log';
 

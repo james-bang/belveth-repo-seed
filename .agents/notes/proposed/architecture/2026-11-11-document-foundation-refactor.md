@@ -49,3 +49,5 @@ Parser substitution, YAML permissiveness, source/bundle location changes and mis
 Batch 1 moves shared paths, discovery, blob hashes, configuration loading and structured results into foundation. The existing four configuration inputs remain authoritative. Import and cycle checks constrain subsequent moves.
 
 Batch 2 separates policy-free Markdown parsing, anchors and YAML positions from configured document checks, and moves Skills metadata checks into foundation. Existing parser semantics and manifest inputs remain unchanged.
+
+Batch 3 moves Schema dialect validation, native Markdownlint, document-ID matching and OKF rules into foundation; Wiki retains scope, defaults and ordering under modules/wiki. Internal diagnostic and Schema types follow actual consumers; unused catalog types are removed.

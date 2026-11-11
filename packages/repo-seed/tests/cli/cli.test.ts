@@ -7,7 +7,7 @@ import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, readdirSync, rmSyn
 import { readPack } from '../../src/pack.ts';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { defineOkfRule, runOkfRules } from '../../src/wiki/okf-runner.ts';
+import { defineOkfRule, runOkfRules } from '../../src/foundation/okf/run.ts';
 const roots: string[] = [];
 after(() => { for (const root of roots) rmSync(root, { recursive: true, force: true }); });
 function host() { const root = mkdtempSync(join(tmpdir(), 'bv-test-')); roots.push(root); return root; }

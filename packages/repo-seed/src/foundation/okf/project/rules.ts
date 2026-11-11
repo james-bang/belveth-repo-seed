@@ -1,5 +1,5 @@
-import { SUPPORTED_DOC_EXTENSIONS } from '../../foundation/markdown/extensions.ts';
-import { isOkfRuleEnabled, type OkfRuleId, type OkfRuleToggles } from '../okf-rule-meta.ts';
+import { SUPPORTED_DOC_EXTENSIONS } from '../../markdown/extensions.ts';
+import { isOkfRuleEnabled, type OkfRuleId, type OkfRuleToggles } from '../rule-meta.ts';
 
 export interface OkfProjectFinding {
   readonly file: string;

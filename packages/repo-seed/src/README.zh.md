@@ -19,7 +19,7 @@ description: "维护 CLI 及其领域检查。"
 
 ## 领域
 
-[Markdown](foundation/checks/docs/README.zh.md) 负责公共文档规则，[Notes](notes/README.zh.md) 负责生命周期与归档检查，[i18n](i18n/README.zh.md) 负责配对与恢复。[Skills](foundation/skills/README.zh.md) 检查调用元数据。[Wiki](wiki/README.zh.md) 负责知识文档校验；[lint.ts](lint.ts) 只聚合已声明检查。[资源交付](resources.ts)适配包内源码链接并保留字面示例；[seed.ts](seed.ts) 创建宿主缺失文件。
+[Markdown](foundation/checks/docs/README.zh.md) 负责公共文档规则，[Notes](notes/README.zh.md) 负责生命周期与归档检查，[i18n](i18n/README.zh.md) 负责配对与恢复。[Skills](foundation/skills/README.zh.md) 检查调用元数据。[Wiki](modules/wiki/README.zh.md) 负责知识文档校验；[lint.ts](lint.ts) 只聚合已声明检查。[资源交付](resources.ts)适配包内源码链接并保留字面示例；[seed.ts](seed.ts) 创建宿主缺失文件。
 
 <a id="validation"></a>
 

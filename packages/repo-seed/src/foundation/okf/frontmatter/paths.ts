@@ -1,4 +1,4 @@
-import type { OkfRuleId } from '../okf-rule-meta.ts';
+import type { OkfRuleId } from '../rule-meta.ts';
 
 export const OKF_SCHEMA_DIR = '.agents/config/okf';
 

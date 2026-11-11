@@ -2,7 +2,7 @@ import { lstatSync, readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { loadConfig } from './foundation/config/load.ts'
 import { projectPath, inside } from './foundation/repository/paths.ts';
-import { lintWiki } from './wiki/lint.ts';
+import { lintWiki } from './modules/wiki/lint.ts';
 import { markdownFiles } from './foundation/checks/docs/markdown-scope.ts';
 import { checkLinks } from './foundation/checks/docs/verify-md-links.ts';
 import { checkWrap } from './foundation/checks/docs/verify-md-wrap.ts';

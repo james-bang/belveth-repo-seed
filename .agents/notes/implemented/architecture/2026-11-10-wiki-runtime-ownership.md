@@ -10,7 +10,7 @@ Wiki orchestration and native Markdownlint configuration live beside top-level C
 
 ## Decision
 
-[Wiki](../../../../packages/repo-seed/src/wiki/README.md) owns the lint implementation, native configuration and the 19 rule, metadata and support modules that its runtime consumes. Existing frontmatter, project-rule and body-rule groups remain within that domain. The aggregate imports wiki/lint directly; test consumers import the owning modules. Source code has no compatibility forwarding tree.
+[Wiki](../../../../packages/repo-seed/src/modules/wiki/README.md) owns the lint implementation, native configuration and the 19 rule, metadata and support modules that its runtime consumes. Existing frontmatter, project-rule and body-rule groups remain within that domain. The aggregate imports wiki/lint directly; test consumers import the owning modules. Source code has no compatibility forwarding tree.
 
 The domain relocation changed relative imports and navigation only, preserving rule implementations, exports, diagnostics, error handling and host configuration at that stage. General Markdown parsing stays with its actual Markdown and i18n consumers. No generic plugin, rule-registration or shared-base abstraction is introduced.
 
@@ -22,7 +22,7 @@ The [unified CLI](2026-11-09-unified-knowledge-cli.md) continues to own finite c
 
 ## Related proposal
 
-The [document-foundation proposal](../../proposed/architecture/2026-11-11-document-foundation-refactor.md) examines independent ownership for generic format capabilities. It remains proposed; current runtime placement and the preservation obligations in this decision remain in force.
+The [document-foundation proposal](../../proposed/architecture/2026-11-11-document-foundation-refactor.md) examines independent ownership for generic format capabilities. Its third implementation batch replaces the placement clauses of this original decision: generic formats and validation now belong to foundation, while modules/wiki owns scope, defaults and orchestration. This decision retains its attribution, diagnostics, explicit consumer migration and preservation obligations.
 
 ## Alternatives considered
 
