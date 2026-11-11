@@ -59,3 +59,5 @@ Status: proposed
 第 6 批将四份输入合入 .agents/repo-seed-config.yml。共同读取器使用调用方选定的工作区/索引输入，各消费方只校验自身分区。一份交付模板与初始化写入点维护默认值；共享文件的接入及 i18n 退出/重新采用保留其他设置。配置切换不改变解析器或冻结数据格式。
 
 配置位置与独立文件条款部分替代[领域清单决定](../../implemented/architecture/2026-11-09-domain-manifest-layout.zh.md)及[协作配置决定](../../implemented/architecture/2026-11-10-agent-collaboration-config.zh.md)。其显式迁移、宿主归属与冻结历史理由继续活动，两份记录均不归档或删除。
+
+第 7 批将 Pack 读取、链接适配与初始化归入 foundation/resources；模块选择自己的资源 Map 与 Wiki 文档范围。CLI 提供包根与固定调用，范围所属方选择操作，共享执行器聚合普通回调而不导入模块。旧执行源码根撤除。

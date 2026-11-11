@@ -24,7 +24,7 @@ Markdown 解析与锚点归 packages/repo-seed/src/foundation/markdown，配置�
 
 ## 相关提案
 
-[文档基础提案](../../proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)讨论共享运行时的位置。维护/测试仅留仓库、直接调用、交付和历史保护继续由本决定维护；该提案尚未改变实现。
+[文档基础提案](../../proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)明确运行机制的共享 foundation 归属。维护/测试仅留仓库、直接调用、交付和历史保护继续由本决定维护。
 
 ## 考虑过的替代方案
 

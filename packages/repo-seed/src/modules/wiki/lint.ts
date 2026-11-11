@@ -115,3 +115,9 @@ export function lintWiki(root: string, requested?: string): Result {
   result.ran = [...ran];
   return result;
 }
+
+export function wikiChecks(root: string, contentDirectory: string, target?: string) {
+  const content = projectPath(root, contentDirectory);
+  if (target && !inside(content, target) && !inside(target, content)) return { applicable: false, operations: [] };
+  return { applicable: true, operations: [() => lintWiki(root, target && inside(content, target) ? relative(root, target) : undefined)] };
+}

@@ -1,3 +1,4 @@
+import { inside } from '../repository/paths.ts';
 import { requireConfiguration } from '../config/read.ts'
 import type { Diagnostic } from '../diagnostics/types.ts';
 import { checkResult, type Result } from '../diagnostics/result.ts'
@@ -27,6 +28,7 @@ import {
   languageSwitcherTargets,
   parseTranslationPairingCliArgs,
   parseTranslationPairingManifest,
+  pairAnchorOfArgument,
   partitionGeneratedRegions,
   isTranslationPairingManifestExcluded,
   isTranslationScopeFile,
@@ -347,4 +349,12 @@ if (issues.length === 0) {
 }
 
 return finish(1)
+}
+
+export function pairingChecks(root: string, target?: string) {
+  if (!target) return { applicable: true, operations: [() => checkPairing(root)] };
+  const manifest = parseTranslationPairingManifest(requireConfiguration(root).i18n);
+  const anchors = [...new Set(translationScopeFiles(root, manifest).filter(file => inside(target, resolve(root, file))).map(pairAnchorOfArgument))]
+    .filter(path => isTranslationScopeFile(path, manifest) && !isTranslationPairingManifestExcluded(path, manifest));
+  return { applicable: anchors.length > 0, operations: anchors.length ? [() => checkPairing(root, anchors)] : [] };
 }

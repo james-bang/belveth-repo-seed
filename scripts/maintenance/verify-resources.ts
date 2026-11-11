@@ -3,13 +3,13 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { readMaterials } from '../../packages/repo-seed/src/resources.ts'
+import { readMaterials } from '../../packages/repo-seed/src/foundation/resources/materials.ts'
 import { checkLinks } from '../../packages/repo-seed/src/foundation/checks/docs/verify-md-links.ts'
 import { checkPairing } from '../../packages/repo-seed/src/foundation/i18n/verify-translation-pairing.ts'
 
 const root = mkdtempSync(join(tmpdir(), 'bv-resource-check-'))
 try {
-  for (const [path, bytes] of readMaterials()) {
+  for (const [path, bytes] of readMaterials(resolve(import.meta.dirname, '../../packages/repo-seed'))) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), bytes)
   }

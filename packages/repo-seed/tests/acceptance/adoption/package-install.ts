@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { readMaterials } from '../../../src/resources.ts'
+import { readMaterials } from '../../../src/foundation/resources/materials.ts'
 
 export function packCli(): string {
   const directory = mkdtempSync(join(tmpdir(), 'bv-tarball-'))
@@ -15,7 +15,7 @@ export function packCli(): string {
 /** Materialize host-path resources only inside acceptance fixtures. */
 export function materialFixture(): string {
   const directory = mkdtempSync(join(tmpdir(), 'bv-material-fixture-'))
-  for (const [path, bytes] of readMaterials()) {
+  for (const [path, bytes] of readMaterials(resolve(import.meta.dirname, '../../..'))) {
     mkdirSync(dirname(join(directory, path)), { recursive: true })
     writeFileSync(join(directory, path), bytes)
   }

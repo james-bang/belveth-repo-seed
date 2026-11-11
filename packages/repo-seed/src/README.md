@@ -19,7 +19,9 @@ English | [中文](README.zh.md)
 
 ## Domains
 
-[Markdown](foundation/checks/docs/README.md) owns public document rules, [Notes](modules/notes/README.md) owns lifecycle and archive checks, and [i18n](foundation/i18n/README.md) owns pairing and recovery. [Skills](foundation/skills/README.md) checks invocation metadata. [Wiki](modules/wiki/README.md) owns knowledge-document validation; [lint.ts](lint.ts) aggregates only declared checks. [Resources](resources.ts) adapts package-owned links while preserving literal examples; [seed.ts](seed.ts) creates missing host files.
+Foundation owns shared [Markdown syntax](foundation/markdown/parse.ts), [YAML](foundation/yaml/parse.ts), [Schema](foundation/schema/validate.ts), [OKF](foundation/okf/run.ts), [i18n](foundation/i18n/README.md), configured [document checks](foundation/checks/docs/README.md) and [Skills metadata](foundation/skills/README.md). [Wiki](modules/wiki/README.md) and [Notes](modules/notes/README.md) own their module policies and resource choices.
+
+[CLI wiring](cli.ts) selects ordinary operations; the [shared runner](foundation/checks/run.ts) aggregates results without importing modules. [Resource adaptation](foundation/resources/materials.ts) receives the explicit package root and preserves literal examples. [Initialization](foundation/resources/init.ts) applies the selected resource plan and creates missing host files. No operations facade or module registry is required.
 
 <a id="validation"></a>
 

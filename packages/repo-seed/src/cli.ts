@@ -1,17 +1,68 @@
+import { loadConfig } from './foundation/config/load.ts';
+import { CONFIG_PATH } from './foundation/config/read.ts';
+import { readMaterials } from './foundation/resources/materials.ts';
+import { foundationResources } from './foundation/resources/prepare.ts';
+import { applyResources } from './foundation/resources/init.ts';
+import { runChecks } from './foundation/checks/run.ts';
+import { documentChecks } from './foundation/checks/docs/run.ts';
+import { wikiChecks } from './modules/wiki/lint.ts';
+import { wikiResources } from './modules/wiki/resources.ts';
+import { noteChecks } from './modules/notes/lint.ts';
+import { noteResources } from './modules/notes/resources.ts';
+
 import { packagePath } from './package-path.ts';
 import { Command, CommanderError } from 'commander';
 import { spawnSync } from 'node:child_process';
-import { realpathSync } from 'node:fs';
-import { projectRoot } from './foundation/repository/paths.ts';
-import { seed } from './seed.ts';
-import { lint } from './lint.ts';
-import { checkPairing } from './foundation/i18n/verify-translation-pairing.ts';
+import { lstatSync, realpathSync } from 'node:fs';
+import { projectRoot, projectPath } from './foundation/repository/paths.ts';
+import { checkPairing, pairingChecks } from './foundation/i18n/verify-translation-pairing.ts';
 import { translationBrief } from './foundation/i18n/gen-translation-brief.ts';
 import { mergePairing } from './foundation/i18n/merge-translation-pairing.ts';
 import { checkTranslationPrompt } from './foundation/i18n/verify-translation-prompt.ts';
 import { checkArchive } from './modules/notes/verify-archived-agent-notes.ts';
 import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
 import { message, type Result } from './foundation/diagnostics/result.ts';
+
+function seed(root: string, options: { pack?: string; dryRun?: boolean }): Result {
+  return applyResources(root, () => {
+    const { config, fresh } = loadConfig(root, options.pack);
+    const packageRoot = packagePath('');
+    const materials = config.checks.some(check => check !== 'wiki') ? readMaterials(packageRoot) : new Map<string, Buffer>();
+    const notes = noteResources(materials);
+    const common = new Map([...materials].filter(([path]) => !notes.has(path)));
+    const wiki = config.checks.includes('wiki') ? wikiResources(packageRoot, config.content!.dir, config.pack!) : undefined;
+    const foundation = foundationResources(config, fresh, common, wiki?.documentPatterns ?? []);
+    const resources = new Map<string, string | Buffer>([[CONFIG_PATH, foundation.get(CONFIG_PATH)!]]);
+    for (const [path, bytes] of wiki?.files ?? []) resources.set(path, bytes);
+    for (const [path] of materials) {
+      if (path === CONFIG_PATH) continue;
+      const bytes = notes.has(path) ? config.checks.includes('notes') ? notes.get(path) : undefined : foundation.get(path);
+      if (bytes !== undefined) resources.set(path, bytes);
+    }
+    return resources;
+  }, options.dryRun);
+}
+
+function lint(root: string, requested?: string, base?: string): Result {
+  return runChecks([() => {
+    const { config } = loadConfig(root);
+    const target = requested === undefined ? undefined : projectPath(root, requested);
+    if (target) lstatSync(target);
+    let applicable = !target;
+    const operations = [...new Set(config.checks)].map(check => () => {
+      const selected = check === 'wiki' ? wikiChecks(root, config.content!.dir, target)
+        : check === 'docs' ? documentChecks(root, target)
+        : check === 'notes' ? noteChecks(root, target, base) : pairingChecks(root, target);
+      applicable ||= selected.applicable;
+      return runChecks(selected.operations);
+    });
+    operations.push(() => {
+      if (!applicable) throw new Error('No applicable files in the requested lint scope');
+      return { status: 'passed', failures: [] } as Result;
+    });
+    return runChecks(operations);
+  }]);
+}
 
 let json = process.argv.includes('--json');
 function output(result: Result, errorsToStderr = false) {

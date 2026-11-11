@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { gitBlobHash } from '../../src/foundation/repository/git-blob.ts';
-import { readMaterials } from '../../src/resources.ts';
+import { readMaterials } from '../../src/foundation/resources/materials.ts';
 import { parseMarkdown, visitMarkdown } from '../../src/foundation/markdown/parse.ts';
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
@@ -19,7 +19,7 @@ test('resource adaptation preserves every literal code example', () => {
     });
     return values;
   };
-  for (const [path, bytes] of readMaterials()) {
+  for (const [path, bytes] of readMaterials(resolve(import.meta.dirname, '../..'))) {
     if (!path.endsWith('.md')) continue;
     const source = readFileSync(resolve(import.meta.dirname, '../../assets', path), 'utf8');
     assert.deepEqual(literals(bytes.toString()), literals(source), path);

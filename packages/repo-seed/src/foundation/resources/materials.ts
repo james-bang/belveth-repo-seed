@@ -1,13 +1,12 @@
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { readPack } from './pack.ts';
-import { packagePath } from './package-path.ts';
-import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from './foundation/markdown/parse.ts';
-import { gitBlobHash } from './foundation/repository/git-blob.ts';
+import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from '../markdown/parse.ts';
+import { gitBlobHash } from '../repository/git-blob.ts';
 
 /** Adapt package-owned source links to installed code without maintaining a generated materials tree. */
-export function readMaterials(): Map<string, Buffer> {
+export function readMaterials(packageRoot: string): Map<string, Buffer> {
   const files = new Map<string, Buffer>();
-  const assets = packagePath('assets');
+  const assets = join(packageRoot, 'assets');
   for (const directory of ['docs', '.agents']) {
     for (const [path, bytes] of readPack(join(assets, directory))) files.set(join(directory, path), bytes);
   }
@@ -22,7 +21,7 @@ export function readMaterials(): Map<string, Buffer> {
       const { path: name, suffix } = splitMarkdownUrlTarget(url);
       const target = resolve(assets, dirname(path), decodeURIComponent(name!));
       if (target.startsWith(assets + sep)) return;
-      const destination = relative(packagePath(''), target).split(sep).join('/').replace(/\.zh\.md$/, '.md');
+      const destination = relative(packageRoot, target).split(sep).join('/').replace(/\.zh\.md$/, '.md');
       const installed = destination === 'AGENTS.md' ? 'AGENTS.md' : `node_modules/@belveth/repo-seed/${destination}`;
       const adapted = relative(dirname(path), installed).split(sep).join('/') + suffix;
       const { start, end } = markdownDestination(body, node);

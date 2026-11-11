@@ -24,7 +24,7 @@ This decision partially supersedes [capability maintenance ownership](2026-09-21
 
 ## Related proposal
 
-The [document-foundation proposal](../../proposed/architecture/2026-11-11-document-foundation-refactor.md) addresses shared runtime placement. Repository-only maintenance/test ownership, direct calls, delivery and history protection remain governed by this decision; the proposal has not changed the implementation.
+The [document-foundation proposal](../../proposed/architecture/2026-11-11-document-foundation-refactor.md) defines shared foundation placement for runtime mechanisms. Repository-only maintenance/test ownership, direct calls, delivery and history protection remain governed by this decision.
 
 ## Alternatives considered
 

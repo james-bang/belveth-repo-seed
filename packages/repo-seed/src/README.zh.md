@@ -19,7 +19,9 @@ description: "维护 CLI 及其领域检查。"
 
 ## 领域
 
-[Markdown](foundation/checks/docs/README.zh.md) 负责公共文档规则，[Notes](modules/notes/README.zh.md) 负责生命周期与归档检查，[i18n](foundation/i18n/README.zh.md) 负责配对与恢复。[Skills](foundation/skills/README.zh.md) 检查调用元数据。[Wiki](modules/wiki/README.zh.md) 负责知识文档校验；[lint.ts](lint.ts) 只聚合已声明检查。[资源交付](resources.ts)适配包内源码链接并保留字面示例；[seed.ts](seed.ts) 创建宿主缺失文件。
+Foundation 负责共享的 [Markdown 语法](foundation/markdown/parse.ts)、[YAML](foundation/yaml/parse.ts)、[Schema](foundation/schema/validate.ts)、[OKF](foundation/okf/run.ts)、[i18n](foundation/i18n/README.zh.md)、配置化[文档检查](foundation/checks/docs/README.zh.md)与 [Skills 元数据](foundation/skills/README.zh.md)。[Wiki](modules/wiki/README.zh.md) 和 [Notes](modules/notes/README.zh.md) 各自维护模块政策与资源选择。
+
+[CLI 接线](cli.ts)选择普通函数调用，[共享执行器](foundation/checks/run.ts)聚合结果且不导入模块。[资源适配](foundation/resources/materials.ts)接收明确包根并保留字面样例，[初始化](foundation/resources/init.ts)应用选定资源计划并创建宿主缺失文件。不设置 operations 转发层或模块注册表。
 
 <a id="validation"></a>
 

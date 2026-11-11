@@ -22,11 +22,11 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 
 | Component | Responsibility |
 |---|---|
-| [CLI](../packages/repo-seed/src/cli.ts) | Resolve arguments and project root; present results and exit codes |
-| [Initialization](../packages/repo-seed/src/seed.ts) | Plan resources and create missing host files while preserving existing files |
-| [Lint](../packages/repo-seed/src/lint.ts) | Run the domains selected by the host, retaining findings and independent execution failures |
-| [Domain modules](../packages/repo-seed/src/README.md) | Own Markdown, Wiki, Notes and i18n semantics and their file scopes |
-| [Resources](../packages/repo-seed/src/resources.ts) | Read package-owned rules and adapt source links for installed hosts |
+| [CLI](../packages/repo-seed/src/cli.ts) | Resolve the host and package paths, compose fixed calls and resource plans, present results and exit codes |
+| [Foundation](../packages/repo-seed/src/README.md) | Share Markdown, YAML, Schema, OKF, i18n, configured checks, configuration, resources and repository mechanisms |
+| [Wiki](../packages/repo-seed/src/modules/wiki/README.md) and [Notes](../packages/repo-seed/src/modules/notes/README.md) | Own module policy, file scope and module-specific resources; consume foundation |
+| [Check runner](../packages/repo-seed/src/foundation/checks/run.ts) | Execute supplied functions independently, preserving findings and actual coverage |
+| [Resources](../packages/repo-seed/src/foundation/resources/materials.ts) and [initialization](../packages/repo-seed/src/foundation/resources/init.ts) | Adapt installed links and apply the selected plan while preserving existing host files |
 | Host files and Git | Retain authored content, reviewed pair snapshots and protected Notes history |
 
 The [assets tree](../packages/repo-seed/assets) is the editable source of delivered rules and templates. It contains no host's completed knowledge. Installation and ordinary checks do not register Git drivers; registration follows its explicit procedure.
