@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { collectSkillInvocationMetadataViolations } from '../../src/skills/verify-skill-invocation-metadata.ts'
+import { collectSkillInvocationMetadataViolations } from '../../../src/foundation/skills/verify-skill-invocation-metadata.ts'
 
 const roots: string[] = []
 

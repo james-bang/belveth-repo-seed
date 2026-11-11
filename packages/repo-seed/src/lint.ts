@@ -3,11 +3,11 @@ import { relative, resolve } from 'node:path';
 import { loadConfig } from './foundation/config/load.ts'
 import { projectPath, inside } from './foundation/repository/paths.ts';
 import { lintWiki } from './wiki/lint.ts';
-import { markdownFiles } from './markdown/markdown-scope.ts';
-import { checkLinks } from './markdown/verify-md-links.ts';
-import { checkWrap } from './markdown/verify-md-wrap.ts';
-import { checkBudgets } from './markdown/verify-doc-budgets.ts';
-import { checkSkillMetadata } from './skills/verify-skill-invocation-metadata.ts';
+import { markdownFiles } from './foundation/checks/docs/markdown-scope.ts';
+import { checkLinks } from './foundation/checks/docs/verify-md-links.ts';
+import { checkWrap } from './foundation/checks/docs/verify-md-wrap.ts';
+import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
+import { checkSkillMetadata } from './foundation/skills/verify-skill-invocation-metadata.ts';
 import { checkNoteTree } from './notes/verify-agent-note-classification.ts';
 import { checkNoteFormat } from './notes/verify-agent-note-format.ts';
 import { checkArchive } from './notes/verify-archived-agent-notes.ts';

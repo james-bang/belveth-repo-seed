@@ -4,8 +4,8 @@ import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { markdownFiles } from '../../src/markdown/markdown-scope.ts'
-import { parseMarkdown, visitMarkdown } from '../../src/markdown/markdown.ts'
+import { markdownFiles } from '../../src/foundation/checks/docs/markdown-scope.ts'
+import { parseMarkdown, visitMarkdown } from '../../src/foundation/markdown/parse.ts'
 
 const seed = resolve(import.meta.dirname, '../../../..')
 const evidenceRevision = '511e68abda0a203c1a57ac2e425d5220eb2a220f'
@@ -169,12 +169,12 @@ try {
     write('docs/acceptance/workflow.md', en3 + '\nA paragraph split\nacross physical lines.\n')
     pnpm('hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
-  mutate('packages/repo-seed/src/markdown/README.md', () => {
-    write('packages/repo-seed/src/markdown/README.md', original('packages/repo-seed/src/markdown/README.md') + '\n[Broken](missing-script-doc.md)\n')
+  mutate('packages/repo-seed/src/foundation/checks/docs/README.md', () => {
+    write('packages/repo-seed/src/foundation/checks/docs/README.md', original('packages/repo-seed/src/foundation/checks/docs/README.md') + '\n[Broken](missing-script-doc.md)\n')
     pnpm('nested script README broken link rejected by aggregate', 'test:docs', [], 1, 'missing-script-doc.md')
   })
-  mutate('packages/repo-seed/src/markdown/README.md', () => {
-    write('packages/repo-seed/src/markdown/README.md', original('packages/repo-seed/src/markdown/README.md') + '\nA script paragraph split\nacross physical lines.\n')
+  mutate('packages/repo-seed/src/foundation/checks/docs/README.md', () => {
+    write('packages/repo-seed/src/foundation/checks/docs/README.md', original('packages/repo-seed/src/foundation/checks/docs/README.md') + '\nA script paragraph split\nacross physical lines.\n')
     pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
   const migrationDesign = 'docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md'

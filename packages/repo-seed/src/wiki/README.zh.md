@@ -29,7 +29,7 @@ checks 包含 wiki 时执行 Wiki 领域。正文位于配置的 content.dir 下
 
 ## 实现与验证
 
-[聚合检查](../lint.ts)选择本领域。本目录维护 Wiki 的文件发现、配置、Frontmatter 校验与 OKF 规则管线。元数据、项目级与正文规则保留内部职责分组。共享链接、段落、预算检查和通用文档解析归 [Markdown](../markdown/README.zh.md)，Notes 与 i18n 维护各自语义。
+[聚合检查](../lint.ts)选择本领域。本目录维护 Wiki 的文件发现、配置、Frontmatter 校验与 OKF 规则管线。元数据、项目级与正文规则保留内部职责分组。共享链接、段落、预算检查和通用文档解析归 [Markdown](../foundation/checks/docs/README.zh.md)，Notes 与 i18n 维护各自语义。
 
 [规则测试](../../tests/wiki/rules.test.ts)、[原生配置测试](../../tests/wiki/markdown-config.test.ts)与 [CLI 测试](../../tests/cli/cli.test.ts)覆盖规则行为、位置与失败处理。在仓库根运行 `pnpm run lint` 和 `pnpm run test:tools`；[安装验收](../../tests/acceptance/package.ts)共用一次真实安装，对比交付源码与资源字节，验证安装后的命令、Wiki 契约及宿主路径行为。
 

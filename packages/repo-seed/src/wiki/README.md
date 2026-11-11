@@ -29,7 +29,7 @@ Project rules examine the selected file set. Each Markdown document receives fro
 
 ## Implementation and validation
 
-The aggregate [lint operation](../lint.ts) selects this domain. This directory owns its file discovery, configuration, frontmatter validation and OKF rule pipeline. Frontmatter, project-wide and body rules retain their internal groups. Shared link, paragraph and budget checks plus general document parsing belong to [Markdown](../markdown/README.md); Notes and i18n keep their own semantics.
+The aggregate [lint operation](../lint.ts) selects this domain. This directory owns its file discovery, configuration, frontmatter validation and OKF rule pipeline. Frontmatter, project-wide and body rules retain their internal groups. Shared link, paragraph and budget checks plus general document parsing belong to [Markdown](../foundation/checks/docs/README.md); Notes and i18n keep their own semantics.
 
 [Rule tests](../../tests/wiki/rules.test.ts), [native-configuration tests](../../tests/wiki/markdown-config.test.ts) and [CLI tests](../../tests/cli/cli.test.ts) cover rule behavior, positions and failure handling. From the repository root, run `pnpm run lint` and `pnpm run test:tools`; [package acceptance](../../tests/acceptance/package.ts) shares one real installation to compare shipped source and resource bytes and verify installed commands, Wiki contracts and host paths.
 

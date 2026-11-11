@@ -9,7 +9,7 @@ import { translationBrief } from './i18n/gen-translation-brief.ts';
 import { mergePairing } from './i18n/merge-translation-pairing.ts';
 import { checkTranslationPrompt } from './i18n/verify-translation-prompt.ts';
 import { checkArchive } from './notes/verify-archived-agent-notes.ts';
-import { checkBudgets } from './markdown/verify-doc-budgets.ts';
+import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
 import { message, type Result } from './foundation/diagnostics/result.ts';
 
 let json = process.argv.includes('--json');

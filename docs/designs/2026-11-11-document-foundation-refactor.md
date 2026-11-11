@@ -174,8 +174,8 @@ packages/repo-seed/
 
 | Current owner | Target and treatment |
 |---|---|
-| [markdown/markdown.ts](../../packages/repo-seed/src/markdown/markdown.ts) | Move to `foundation/markdown/parse.ts`, preserving parsing results and source offsets |
-| [markdown/verify-md-links.ts](../../packages/repo-seed/src/markdown/verify-md-links.ts) | Keep configured checking in `foundation/checks/docs/`; extract existing pure anchors, slugs and link structure into `foundation/markdown/links.ts`, retaining source order and positions |
+| [markdown/markdown.ts](../../packages/repo-seed/src/foundation/markdown/parse.ts) | Move to `foundation/markdown/parse.ts`, preserving parsing results and source offsets |
+| [markdown/verify-md-links.ts](../../packages/repo-seed/src/foundation/checks/docs/verify-md-links.ts) | Keep configured checking in `foundation/checks/docs/`; extract existing pure anchors, slugs and link structure into `foundation/markdown/links.ts`, retaining source order and positions |
 | `markdown/markdown-scope.ts`, `conditional-links.ts`, `verify-md-wrap.ts`, `verify-doc-budgets.ts` | Move to `foundation/checks/docs/`; retain existing manifest semantics, exemptions, ceilings and per-check caches |
 | [repository/repo-files.ts](../../packages/repo-seed/src/foundation/repository/files.ts) | Move to `foundation/repository/files.ts` without replacing existing glob semantics |
 | The four current runtime configuration files | Consolidate into `.agents/repo-seed-config.yml` with `docs` and `i18n` sections in the dedicated format-migration batch; update all readers, templates, inventories, conditional links and active instructions |
@@ -206,7 +206,7 @@ Every move updates imports, direct consumers, embedded-script URLs, active docum
 
 ### Parsing compatibility
 
-[General Markdown parsing](../../packages/repo-seed/src/markdown/markdown.ts) uses `fromMarkdown + GFM`; the [OKF runner](../../packages/repo-seed/src/wiki/okf-runner.ts) uses `unified + GFM + YAML Frontmatter`. The same Frontmatter can produce different nodes, headings and links in those pipelines. Retain both semantic entries in this refactor; do not introduce a universal document object or switch every consumer to one parser.
+[General Markdown parsing](../../packages/repo-seed/src/foundation/markdown/parse.ts) uses `fromMarkdown + GFM`; the [OKF runner](../../packages/repo-seed/src/wiki/okf-runner.ts) uses `unified + GFM + YAML Frontmatter`. The same Frontmatter can produce different nodes, headings and links in those pipelines. Retain both semantic entries in this refactor; do not introduce a universal document object or switch every consumer to one parser.
 
 Configuration YAML reading, Frontmatter syntax checks and field locations retain their error policies and options. In particular, [i18n sidecars](../../packages/repo-seed/src/i18n/translation-pairing-record.ts) retain the strict protocol of two Markdown filenames and two 40-character hashes; generic YAML parsing must not replace it. Notes status and sections keep their own text-format checks.
 

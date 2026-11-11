@@ -14,7 +14,7 @@ import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
 
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
-import { parseMarkdown } from '../markdown/markdown.ts'
+import { parseMarkdown } from '../foundation/markdown/parse.ts'
 import { gitIndexPaths, readGitIndexBlob, storeGitBlob } from './translation-pairing-git.ts'
 import { gitBlobHash } from '../foundation/repository/git-blob.ts'
 import {

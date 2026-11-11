@@ -1,7 +1,7 @@
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { readPack } from './pack.ts';
 import { packagePath } from './package-path.ts';
-import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from './markdown/markdown.ts';
+import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from './foundation/markdown/parse.ts';
 import { gitBlobHash } from './foundation/repository/git-blob.ts';
 
 /** Adapt package-owned source links to installed code without maintaining a generated materials tree. */

@@ -174,8 +174,8 @@ packages/repo-seed/
 
 | 当前归属 | 目标与处理 |
 |---|---|
-| [markdown/markdown.ts](../../packages/repo-seed/src/markdown/markdown.ts) | 移至 `foundation/markdown/parse.ts`，先保留解析结果和所有原文 offsets |
-| [markdown/verify-md-links.ts](../../packages/repo-seed/src/markdown/verify-md-links.ts) | 配置化检查归 `foundation/checks/docs/`；现有纯锚点、slug 和链接结构能力提取到 `foundation/markdown/links.ts`，保留原文顺序与位置 |
+| [markdown/markdown.ts](../../packages/repo-seed/src/foundation/markdown/parse.ts) | 移至 `foundation/markdown/parse.ts`，先保留解析结果和所有原文 offsets |
+| [markdown/verify-md-links.ts](../../packages/repo-seed/src/foundation/checks/docs/verify-md-links.ts) | 配置化检查归 `foundation/checks/docs/`；现有纯锚点、slug 和链接结构能力提取到 `foundation/markdown/links.ts`，保留原文顺序与位置 |
 | `markdown/markdown-scope.ts`、`conditional-links.ts`、`verify-md-wrap.ts`、`verify-doc-budgets.ts` | 移至 `foundation/checks/docs/`；保留既有清单语义、豁免、限额及单次检查缓存 |
 | [repository/repo-files.ts](../../packages/repo-seed/src/foundation/repository/files.ts) | 移至 `foundation/repository/files.ts`，不替换现有 glob 语义 |
 | 当前四份运行配置 | 在独立格式迁移批次合入 `.agents/repo-seed-config.yml` 的根字段及 `docs`、`i18n` 分区，同步所有读取器、模板、接入清单、条件链接和活动指令 |
@@ -206,7 +206,7 @@ packages/repo-seed/
 
 ### 解析兼容
 
-[通用 Markdown 解析](../../packages/repo-seed/src/markdown/markdown.ts)使用 `fromMarkdown + GFM`；[OKF 执行器](../../packages/repo-seed/src/wiki/okf-runner.ts)使用 `unified + GFM + YAML Frontmatter`。相同 Frontmatter 在两条管线中可以产生不同节点、标题和链接。此次保留两种语义入口，不建立全局文档对象，也不让所有调用方切换到其中一种解析方式。
+[通用 Markdown 解析](../../packages/repo-seed/src/foundation/markdown/parse.ts)使用 `fromMarkdown + GFM`；[OKF 执行器](../../packages/repo-seed/src/wiki/okf-runner.ts)使用 `unified + GFM + YAML Frontmatter`。相同 Frontmatter 在两条管线中可以产生不同节点、标题和链接。此次保留两种语义入口，不建立全局文档对象，也不让所有调用方切换到其中一种解析方式。
 
 YAML 的配置读取、Frontmatter 语法检查和字段定位保持原有错误策略与选项。特别是 [i18n sidecar](../../packages/repo-seed/src/i18n/translation-pairing-record.ts)继续使用严格的两份 Markdown 文件名与两个 40 位哈希协议，不能替换为通用 YAML 解析。Notes 状态和章节继续按自身文本格式检查。
 

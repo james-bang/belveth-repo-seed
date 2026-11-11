@@ -1,4 +1,4 @@
-import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
+import { checkResult, type Result } from '../../diagnostics/result.ts'
 /**
  * Reject Markdown prose paragraphs spanning multiple physical lines. The GFM
  * AST distinguishes paragraphs—including those in lists and blockquotes—from
@@ -10,7 +10,7 @@ import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
 import { readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import type { Nodes } from 'mdast'
-import { parseMarkdown, visitMarkdown } from './markdown.ts'
+import { parseMarkdown, visitMarkdown } from '../../markdown/parse.ts'
 import { markdownFiles } from './markdown-scope.ts'
 
 

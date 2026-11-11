@@ -3,8 +3,8 @@ import { cpSync, mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } fr
 import { tmpdir } from 'node:os'
 import { dirname, join, relative } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { markdownFiles } from '../../src/markdown/markdown-scope.ts'
-import { anchorCache, findViolations } from '../../src/markdown/verify-md-links.ts'
+import { markdownFiles } from '../../../src/foundation/checks/docs/markdown-scope.ts'
+import { anchorCache, findViolations } from '../../../src/foundation/checks/docs/verify-md-links.ts'
 
 const roots: string[] = []
 afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true }) })
@@ -28,7 +28,7 @@ describe('host Markdown scope', () => {
     write(root, '.agents/config/config.yml', 'checks: [docs]\n')
     write(root, '.agents/config/docs/doc-budgets.manifest.json', '{}\n')
     const run = (_name: string) => {
-      const result = spawnSync(process.execPath, [join(import.meta.dirname, '../../dist/cli.js'), 'lint'], { cwd: root, encoding: 'utf8' })
+      const result = spawnSync(process.execPath, [join(import.meta.dirname, '../../../dist/cli.js'), 'lint'], { cwd: root, encoding: 'utf8' })
       if (result.error) throw result.error
       return result
     }

@@ -17,7 +17,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { projectPath } from '../foundation/repository/paths.ts'
-import { parseMarkdown } from '../markdown/markdown.ts'
+import { parseMarkdown } from '../foundation/markdown/parse.ts'
 import { parseTranslationPairingRecord, translationPairPaths } from './translation-pairing-record.ts'
 import {
   isTranslationPairingManifestExcluded,

@@ -8,7 +8,7 @@ import {
   FRONTMATTER_RE,
   stripFrontmatter,
   unwrapFrontmatterFences,
-} from './frontmatter.ts';
+} from '../foundation/markdown/frontmatter.ts';
 import { compileAppliesTo } from './applies-to.ts';
 import type {
   FrontmatterScope,

@@ -90,7 +90,6 @@ function installFixtureRuntime(root: string): void {
   )
   cpSync(join(workspaceRoot, 'dist'), join(root, 'dist'), { recursive: true })
   cpSync(join(workspaceRoot, 'src/i18n'), join(root, 'src/i18n'), { recursive: true })
-  cpSync(join(workspaceRoot, 'src/markdown'), join(root, 'src/markdown'), { recursive: true })
   cpSync(join(workspaceRoot, 'assets/.agents/config'), join(root, '.agents/config'), { recursive: true })
   cpSync(join(workspaceRoot, 'src/foundation'), join(root, 'src/foundation'), { recursive: true })
   write(root, 'package.json', '{"type":"module"}\n')

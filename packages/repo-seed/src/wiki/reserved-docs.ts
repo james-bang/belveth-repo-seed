@@ -1,4 +1,4 @@
-import { SUPPORTED_DOC_EXTENSIONS } from './doc-extensions.ts';
+import { SUPPORTED_DOC_EXTENSIONS } from '../foundation/markdown/extensions.ts';
 
 export function docStem(docName: string): string {
   const base = docName.slice(docName.lastIndexOf('/') + 1);

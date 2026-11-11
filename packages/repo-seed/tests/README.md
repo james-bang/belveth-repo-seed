@@ -28,10 +28,10 @@ Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, w
 | [acceptance](acceptance/) | Package installation, workspace recovery, adoption and total checks |
 | [wiki](wiki/) | Wiki rules and native Markdownlint configuration |
 | [i18n](i18n/) | Pairing, recovery, merges, links and prompt rendering |
-| [markdown](markdown/) | Markdown scope, targets and anchors |
+| [markdown](foundation/markdown) | Markdown scope, targets and anchors |
 | [notes](notes/) | Note format, tree discovery and frozen-history validation |
 | [repository](foundation/repository) | File discovery and glob behavior |
-| [skills](skills/) | Invocation metadata |
+| [skills](foundation/skills) | Invocation metadata |
 | [maintenance](maintenance/) | Repository-only exit-preflight tests |
 
 Native-configuration cases call the same resolver as Wiki lint. Cases with identical inputs share one fixture while retaining distinct result and diagnostic assertions. Old-root rejection uses representative configuration, contract and legacy-manifest files across old-only and mixed layouts and all three command modes.

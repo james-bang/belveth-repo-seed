@@ -16,7 +16,7 @@ const scopeInventory = `
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { relative } from 'node:path';
-import { markdownFiles } from '${new URL('../../../src/markdown/markdown-scope.ts', import.meta.url).href}';
+import { markdownFiles } from '${new URL('../../../src/foundation/checks/docs/markdown-scope.ts', import.meta.url).href}';
 import { isTranslationScopeFile, isTranslationPairingManifestExcluded, pairAnchorOfArgument, parseTranslationPairingManifest } from '${new URL('../../../src/i18n/translation-pairing.ts', import.meta.url).href}';
 const manifest = parseTranslationPairingManifest(readFileSync('.agents/config/i18n/translation-pairing.manifest.json', 'utf8'));
 const markdown = new Set(markdownFiles(process.cwd()).map(file => relative(process.cwd(), file.abs)));

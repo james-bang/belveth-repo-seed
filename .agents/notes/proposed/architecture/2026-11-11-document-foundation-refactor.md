@@ -47,3 +47,5 @@ Parser substitution, YAML permissiveness, source/bundle location changes and mis
 ## Implementation progress
 
 Batch 1 moves shared paths, discovery, blob hashes, configuration loading and structured results into foundation. The existing four configuration inputs remain authoritative. Import and cycle checks constrain subsequent moves.
+
+Batch 2 separates policy-free Markdown parsing, anchors and YAML positions from configured document checks, and moves Skills metadata checks into foundation. Existing parser semantics and manifest inputs remain unchanged.

@@ -28,10 +28,10 @@ description: "从源码检出运行 CLI 回归、领域测试与独立安装验�
 | [acceptance](acceptance/) | 包安装、整仓恢复、接入与总检查 |
 | [wiki](wiki/) | Wiki 规则与原生 Markdownlint 配置 |
 | [i18n](i18n/) | 配对、恢复、合并、链接及提示词渲染 |
-| [markdown](markdown/) | Markdown 范围、目标与锚点 |
+| [markdown](foundation/markdown) | Markdown 范围、目标与锚点 |
 | [notes](notes/) | Note 格式、树发现与冻结历史验证 |
 | [repository](foundation/repository) | 文件发现及 glob 行为 |
-| [skills](skills/) | 调用元数据 |
+| [skills](foundation/skills) | 调用元数据 |
 | [maintenance](maintenance/) | 仓库专用退出预检测试 |
 
 原生配置案例调用 Wiki lint 实际使用的解析入口。输入相同的案例共用一份样例，保留各项结果与诊断断言。旧根目录拒绝检查选取配置、契约与 legacy 清单代表，覆盖仅旧位置、新旧并存及三种命令模式。

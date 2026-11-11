@@ -11,7 +11,7 @@
  */
 
 import type { Nodes } from 'mdast'
-import { parseMarkdown } from '../markdown/markdown.ts'
+import { parseMarkdown } from '../foundation/markdown/parse.ts'
 
 /** One block-level span of a Markdown document, in document order. */
 export interface MarkdownSpan {

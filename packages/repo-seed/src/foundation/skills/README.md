@@ -33,7 +33,7 @@ Skills without agents/openai.yaml are outside this check. A pass proves metadata
 
 ## Implementation and validation
 
-[verify-skill-invocation-metadata.ts](verify-skill-invocation-metadata.ts) uses js-yaml to parse metadata and collects policy violations. [Development validation](../../README.md#validation) covers manual-only mismatches through the host-defined tool test command. Register this checker in the host documentation aggregate when adopting a skill with invocation metadata. Correct the owning metadata files together, then rerun the check.
+[verify-skill-invocation-metadata.ts](verify-skill-invocation-metadata.ts) uses js-yaml to parse metadata and collects policy violations. [Development validation](../../../README.md#validation) covers manual-only mismatches through the host-defined tool test command. Register this checker in the host documentation aggregate when adopting a skill with invocation metadata. Correct the owning metadata files together, then rerun the check.
 
 <a id="dev-note"></a>
 

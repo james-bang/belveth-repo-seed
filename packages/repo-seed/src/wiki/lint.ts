@@ -1,12 +1,11 @@
+import { yamlFindings } from '../foundation/yaml/positions.ts';
 import type { Diagnostic } from '../foundation/diagnostics/types.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import ignore, { type Ignore } from 'ignore';
-import { isMap, LineCounter, parseDocument } from 'yaml';
 import { inside, present, projectPath } from '../foundation/repository/paths.ts'
 import { loadConfig } from '../foundation/config/load.ts';
 import { resolveNativeMarkdownlintConfig } from './markdown-config.ts';
-import { FRONTMATTER_RE } from './frontmatter.ts';
 import { compileAppliesTo } from './applies-to.ts';
 import { DEFAULT_MARKDOWNLINT_CONFIG } from './default-config.ts';
 import { frontmatterSchemaCompileError, validateFrontmatterSource } from './frontmatter-validate.ts';
@@ -45,20 +44,6 @@ function filesInScope(root: string, content: string): string[] {
   }
   walk(root, []);
   return files.sort();
-}
-function yamlFindings(text: string, file: string): Diagnostic[] {
-  if (!/^---[ \t]*\r?\n/.test(text)) return [];
-  const match = text.match(FRONTMATTER_RE);
-  const make = (message: string, line = 1, column = 1): Diagnostic => ({ file, line, column, message, source: 'frontmatter', code: 'yaml-syntax', severity: 'error' });
-  if (!match) return [make('Unclosed YAML frontmatter')];
-  const counter = new LineCounter();
-  const doc = parseDocument(match[1] ?? '', { lineCounter: counter });
-  if (doc.errors.length) return doc.errors.map(error => {
-    const position = counter.linePos(error.pos[0]);
-    return make(error.message, position.line + 1, position.col);
-  });
-  if (doc.contents !== null && !isMap(doc.contents)) return [make('Frontmatter must be a YAML mapping', 2)];
-  return [];
 }
 function diagnostic(file: string, item: LintDiagnostic): Diagnostic {
   return { file, line: item.range.start.line + 1, column: item.range.start.character + 1, source: item.source, code: item.code, severity: item.severity, message: item.message };
