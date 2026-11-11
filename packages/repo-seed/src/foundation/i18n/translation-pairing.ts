@@ -1,11 +1,11 @@
-import { CONFIG_PATH } from '../config/read.ts'
+import { CONFIG_PATH } from '../workspace/config.ts'
 /**
  * Scope, generated-region grammar, and structural helpers for the
  * bilingual-document pairing gate.
  */
 
 import { basename, isAbsolute, relative, sep } from 'node:path'
-import { repoPathMatches, uniqueRepoFiles } from '../repository/files.ts'
+import { repoPathMatches, uniqueRepoFiles } from '../workspace/files.ts'
 import type { Nodes } from 'mdast'
 import {
   languageSwitcherLinkOffset,

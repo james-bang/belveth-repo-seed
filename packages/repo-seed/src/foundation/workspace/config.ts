@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { present, projectPath } from '../repository/paths.ts';
+import { present, projectPath } from './paths.ts';
 import { yamlData } from '../formats/yaml.ts';
 
 export const CONFIG_PATH = '.agents/repo-seed-config.yml';

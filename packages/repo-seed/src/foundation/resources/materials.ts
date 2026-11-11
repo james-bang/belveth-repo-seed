@@ -1,7 +1,7 @@
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { readPack } from './pack.ts';
 import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from '../formats/markdown.ts';
-import { gitBlobHash } from '../repository/git-blob.ts';
+import { gitBlobHash } from '../workspace/git.ts';
 
 /** Adapt package-owned source links to installed code without maintaining a generated materials tree. */
 export function readMaterials(packageRoot: string): Map<string, Buffer> {

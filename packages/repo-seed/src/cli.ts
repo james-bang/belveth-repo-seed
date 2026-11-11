@@ -1,5 +1,6 @@
-import { loadConfig } from './foundation/config/load.ts';
-import { CONFIG_PATH } from './foundation/config/read.ts';
+import { wikiConfigSchema, DEFAULT_WIKI_CONFIG, validateWikiPaths } from './modules/wiki/config.ts';
+import { z } from 'zod';
+import { CONFIG_PATH, readConfiguration } from './foundation/workspace/config.ts';
 import { readMaterials } from './foundation/resources/materials.ts';
 import { foundationResources } from './foundation/resources/prepare.ts';
 import { applyResources } from './foundation/resources/init.ts';
@@ -14,7 +15,7 @@ import { packagePath } from './package-path.ts';
 import { Command, CommanderError } from 'commander';
 import { spawnSync } from 'node:child_process';
 import { lstatSync, realpathSync } from 'node:fs';
-import { projectRoot, projectPath } from './foundation/repository/paths.ts';
+import { projectRoot, projectPath, present } from './foundation/workspace/paths.ts';
 import { checkPairing, pairingChecks } from './foundation/i18n/verify-translation-pairing.ts';
 import { translationBrief } from './foundation/i18n/gen-translation-brief.ts';
 import { mergePairing } from './foundation/i18n/merge-translation-pairing.ts';
@@ -22,6 +23,30 @@ import { checkTranslationPrompt } from './foundation/i18n/verify-translation-pro
 import { checkArchive } from './modules/notes/verify-archived-agent-notes.ts';
 import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
 import { message, type Result } from './foundation/result.ts';
+
+const schema = z.object({
+  checks: z.array(z.enum(['docs', 'wiki', 'notes', 'i18n'])).min(1).default(['wiki']),
+  content: wikiConfigSchema.shape.content,
+  pack: wikiConfigSchema.shape.pack,
+  docs: z.unknown().optional(),
+  i18n: z.unknown().optional(),
+  schemas: wikiConfigSchema.shape.schemas,
+}).strict().superRefine((config, context) => {
+  if (config.checks.includes('wiki') && (!config.content || !config.pack)) context.addIssue({ code: 'custom', message: 'Wiki checks require content.dir and pack' });
+});
+type Config = z.infer<typeof schema>;
+function loadConfig(root: string, pack?: string): { config: Config; fresh: boolean } {
+  if (present(projectPath(root, '.belveth'))) {
+    throw new Error('Root .belveth/ is retired; move its runtime configuration to .agents/repo-seed-config.yml and shared contract to .agents/config/SCHEMA.md before running repo-seed; preserve existing settings and review destination conflicts. Wiki-local .belveth/ resources stay with their content.');
+  }
+  const input = readConfiguration(root);
+  const fresh = input === undefined;
+  if (fresh && pack !== 'codebase-wiki') throw new Error(`No configuration at ${CONFIG_PATH}; initialize with repo-seed init --pack codebase-wiki`);
+  const config: Config = fresh ? { checks: ['docs', 'wiki', 'notes', 'i18n'], ...DEFAULT_WIKI_CONFIG } : schema.parse(input);
+  if (pack !== undefined && pack !== config.pack) throw new Error(`Pack conflicts with configuration: ${pack}`);
+  validateWikiPaths(root, config);
+  return { config, fresh };
+}
 
 function seed(root: string, options: { pack?: string; dryRun?: boolean }): Result {
   return applyResources(root, () => {
@@ -50,7 +75,7 @@ function lint(root: string, requested?: string, base?: string): Result {
     if (target) lstatSync(target);
     let applicable = !target;
     const operations = [...new Set(config.checks)].map(check => () => {
-      const selected = check === 'wiki' ? wikiChecks(root, config.content!.dir, target)
+      const selected = check === 'wiki' ? wikiChecks(root, config, target)
         : check === 'docs' ? documentChecks(root, target)
         : check === 'notes' ? noteChecks(root, target, base) : pairingChecks(root, target);
       applicable ||= selected.applicable;

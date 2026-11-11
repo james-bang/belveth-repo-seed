@@ -1,4 +1,4 @@
-import { requireConfiguration } from '../config/read.ts'
+import { requireConfiguration } from '../workspace/config.ts'
 /** Fail-closed composition of bilingual pairing records during Git merges. */
 
 import { spawnSync } from 'node:child_process'
@@ -6,8 +6,9 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { parseMarkdown } from '../formats/markdown.ts'
-import { GIT_COMMAND_MAX_BUFFER, gitMergeInputPaths, readGitIndexBlob, runGit, storeGitBlob } from './translation-pairing-git.ts'
-import { gitBlobHash } from '../repository/git-blob.ts'
+import { GIT_COMMAND_MAX_BUFFER, readGitIndexBlob, runGit } from '../workspace/git.ts'
+import { gitMergeInputPaths, storeGitBlob } from './translation-pairing-git.ts'
+import { gitBlobHash } from '../workspace/git.ts'
 import {
   languageSwitcherTargets,
   parseTranslationPairingManifest,

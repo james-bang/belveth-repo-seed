@@ -172,7 +172,7 @@ All 54 baseline foundation TypeScript files have a primary owner, alongside 12 d
 | Four resources files | adoption | Preserve material/write flow and call i18n record adaptation |
 | Two diagnostics files | result and formats | Separate common results and format diagnostics while preserving coordinate conversion |
 
-Wiki supplies validation for content, pack, schema mappings and content-directory constraints mixed into [root configuration loading](../../packages/repo-seed/src/foundation/config/load.ts); the caller composes initialization defaults. CLI root-configuration composition must preserve existing field structure and validation triggers, including invalid supplied root fields when Wiki is unselected. Explicit i18n operations still read only their required section. Relocation must not make previously rejected inputs pass silently.
+Wiki supplies validation for content, pack, schema mappings and content-directory constraints mixed into [root configuration loading](../../packages/repo-seed/src/cli.ts); the caller composes initialization defaults. CLI root-configuration composition must preserve existing field structure and validation triggers, including invalid supplied root fields when Wiki is unselected. Explicit i18n operations still read only their required section. Relocation must not make previously rejected inputs pass silently.
 
 i18n owns bilingual sidecar updates mixed into [material adaptation](../../packages/repo-seed/src/foundation/resources/materials.ts); adoption calls that pure operation. Preserve comments, field ordering and newlines. Canonical rerendering cannot substitute for byte-equivalence checks.
 

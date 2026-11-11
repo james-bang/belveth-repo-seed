@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { checkNoteFormat } from '../../src/modules/notes/verify-agent-note-format.ts';
 import { checkPairing } from '../../src/foundation/i18n/verify-translation-pairing.ts';
-import { gitBlobHash } from '../../src/foundation/repository/git-blob.ts';
+import { gitBlobHash } from '../../src/foundation/workspace/git.ts';
 
 function host(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'bv-diagnostics-'));

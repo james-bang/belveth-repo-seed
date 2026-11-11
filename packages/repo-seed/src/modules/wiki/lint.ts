@@ -3,8 +3,8 @@ import type { Diagnostic } from '../../foundation/result.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import ignore, { type Ignore } from 'ignore';
-import { inside, present, projectPath } from '../../foundation/repository/paths.ts'
-import { loadConfig } from '../../foundation/config/load.ts';
+import { inside, present, projectPath } from '../../foundation/workspace/paths.ts'
+import type { WikiConfig } from './config.ts';
 import { resolveNativeMarkdownlintConfig } from '../../foundation/markdown/lint/config.ts';
 import { compileAppliesTo } from '../../foundation/formats/document-id.ts';
 import { DEFAULT_MARKDOWNLINT_CONFIG } from './default-config.ts';
@@ -48,12 +48,11 @@ function filesInScope(root: string, content: string): string[] {
 function diagnostic(file: string, item: LintDiagnostic): Diagnostic {
   return { file, line: item.range.start.line + 1, column: item.range.start.character + 1, source: item.source, code: item.code, severity: item.severity, message: item.message };
 }
-export function lintWiki(root: string, requested?: string): Result {
+export function lintWiki(root: string, config: WikiConfig, requested?: string): Result {
   const result: Result = { status: 'passed', fileCount: 0, ran: [], diagnostics: [], failures: [] };
   const ran = new Set<string>();
   let active: string | undefined;
   try {
-    const { config } = loadConfig(root);
     const content = projectPath(root, config.content!.dir);
     if (!present(content)?.isDirectory()) throw new Error(`Content directory does not exist: ${config.content!.dir}`);
     const target = requested === undefined ? content : projectPath(root, requested);
@@ -116,8 +115,8 @@ export function lintWiki(root: string, requested?: string): Result {
   return result;
 }
 
-export function wikiChecks(root: string, contentDirectory: string, target?: string) {
-  const content = projectPath(root, contentDirectory);
+export function wikiChecks(root: string, config: WikiConfig, target?: string) {
+  const content = projectPath(root, config.content!.dir);
   if (target && !inside(content, target) && !inside(target, content)) return { applicable: false, operations: [] };
-  return { applicable: true, operations: [() => lintWiki(root, target && inside(content, target) ? relative(root, target) : undefined)] };
+  return { applicable: true, operations: [() => lintWiki(root, config, target && inside(content, target) ? relative(root, target) : undefined)] };
 }

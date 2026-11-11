@@ -1,5 +1,5 @@
-import { inside } from '../repository/paths.ts';
-import { requireConfiguration } from '../config/read.ts'
+import { inside } from '../workspace/paths.ts';
+import { requireConfiguration } from '../workspace/config.ts'
 import type { Diagnostic } from '../result.ts';
 import { checkResult, type Result } from '../result.ts'
 /**
@@ -17,8 +17,9 @@ import { checkResult, type Result } from '../result.ts'
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import { parseMarkdown } from '../formats/markdown.ts'
-import { gitIndexPaths, readGitIndexBlob, storeGitBlob } from './translation-pairing-git.ts'
-import { gitBlobHash } from '../repository/git-blob.ts'
+import { gitIndexPaths, readGitIndexBlob } from '../workspace/git.ts'
+import { storeGitBlob } from './translation-pairing-git.ts'
+import { gitBlobHash } from '../workspace/git.ts'
 import {
   parseTranslationPairingRecord,
   renderTranslationPairingRecord,

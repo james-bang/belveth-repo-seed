@@ -7,8 +7,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { parseMarkdown } from '../../../src/foundation/formats/markdown.ts'
-import { gitIndexPaths, readGitIndexBlob, storeGitBlob } from '../../../src/foundation/i18n/translation-pairing-git.ts'
-import { gitBlobHash } from '../../../src/foundation/repository/git-blob.ts'
+import { gitIndexPaths, readGitIndexBlob } from '../../../src/foundation/workspace/git.ts'
+import { storeGitBlob } from '../../../src/foundation/i18n/translation-pairing-git.ts'
+import { gitBlobHash } from '../../../src/foundation/workspace/git.ts'
 import {
   parseTranslationPairingRecord,
   renderTranslationPairingRecord,

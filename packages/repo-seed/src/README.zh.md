@@ -25,7 +25,7 @@ Foundation 负责共享的 [Markdown 语法](foundation/formats/markdown.ts)、[
 
 <a id="validation"></a>
 
-共享路径、文件发现和 Git blob ID 归 foundation/repository；配置加载归 foundation/config，结构化结果归 foundation/result.ts。运行设置归宿主 .agents/repo-seed-config.yml，各消费能力校验自己的分区。
+共享路径、文件发现与 Git 访问归 foundation/workspace。宿主配置读取归 foundation/workspace/config.ts，CLI 使用模块拥有的字段组合根校验，结构化结果归 foundation/result.ts。运行设置归宿主 .agents/repo-seed-config.yml，各消费能力校验自己的分区。
 
 ## 验证
 

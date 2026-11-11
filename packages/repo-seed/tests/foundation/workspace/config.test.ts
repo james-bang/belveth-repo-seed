@@ -113,3 +113,17 @@ test('unmerged retired configuration cannot bypass cached pairing', t => {
     assert.equal(run('i18n', 'check', '--cached', 'docs/guide.md').code, 0);
   }
 });
+
+test('root validation retains all invalid module fields when Wiki is unselected', t => {
+  const { root, write, run, snapshot } = host(t);
+  write('README.md', '# Host\n');
+  writeHostConfig(root, { checks: ['docs'], docs: { include: ['README.md'], ignore: [], budgets: {} }, content: 7, pack: 'unknown', schemas: 'invalid', unexpected: true });
+  const before = snapshot();
+  for (const args of [['lint'], ['init', '--dry-run'], ['init']]) {
+    const checked = run(...args);
+    assert.equal(checked.code, 2);
+    const issues = JSON.parse(checked.result.failures[0].message) as { path: string[] }[];
+    assert.deepEqual(issues.map(issue => issue.path[0] ?? '(root)'), ['content', 'pack', 'schemas', '(root)']);
+    assert.deepEqual(snapshot(), before);
+  }
+});

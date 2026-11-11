@@ -7,7 +7,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, r
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { packCli, materialFixture } from './package-install.ts'
-import { gitBlobHash } from '../../../src/foundation/repository/git-blob.ts'
+import { gitBlobHash } from '../../../src/foundation/workspace/git.ts'
 
 const seed = resolve(import.meta.dirname, '../../..')
 const tarball = packCli()

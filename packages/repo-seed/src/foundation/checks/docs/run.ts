@@ -1,5 +1,5 @@
 import { relative, resolve } from 'node:path';
-import { inside } from '../../repository/paths.ts';
+import { inside } from '../../workspace/paths.ts';
 import { markdownFiles } from './markdown-scope.ts';
 import { checkLinks } from './verify-md-links.ts';
 import { checkWrap } from './verify-md-wrap.ts';

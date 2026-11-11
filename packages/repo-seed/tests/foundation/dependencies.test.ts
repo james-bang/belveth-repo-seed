@@ -10,6 +10,18 @@ function files(directory: string): string[] {
     ? files(join(directory, entry.name)) : entry.name.endsWith('.ts') ? [join(directory, entry.name)] : []);
 }
 
+type Domain = 'formats' | 'workspace' | 'okf' | 'i18n' | 'checks' | 'adoption' | 'result';
+const domains: Record<string, Domain> = {
+  formats: 'formats', workspace: 'workspace', okf: 'okf', i18n: 'i18n', checks: 'checks', adoption: 'adoption',
+  markdown: 'checks', skills: 'checks', resources: 'adoption',
+};
+const allowed: Record<Domain, readonly Domain[]> = {
+  result: [], formats: ['result'], workspace: ['formats', 'result'], okf: ['formats', 'result'],
+  i18n: ['formats', 'workspace', 'result'], checks: ['formats', 'workspace', 'result'],
+  adoption: ['formats', 'workspace', 'i18n', 'result'],
+};
+const domainOf = (path: string): Domain | undefined => path === 'foundation/result.ts' ? 'result' : domains[path.split('/')[1]!];
+
 test('foundation and modules retain inward imports and an acyclic dependency graph', () => {
   const graph = new Map<string, string[]>();
   for (const file of files(source)) {
@@ -29,15 +41,10 @@ test('foundation and modules retain inward imports and an acyclic dependency gra
         targets.push(target);
         if (owner.startsWith('foundation/')) {
           assert.ok(target.startsWith('foundation/'), `${owner} imports outside foundation: ${target}`);
-          if (/^foundation\/repository\//.test(owner)) {
-            assert.match(target, /^foundation\/repository\//, `${owner} imports a higher capability: ${target}`);
-          }
+          const from = domainOf(owner), to = domainOf(target);
+          assert.ok(from && to, `Unknown foundation owner: ${owner} -> ${target}`);
+          assert.ok(from === to || allowed[from].includes(to), `${owner} imports forbidden domain: ${target}`);
           if (owner === 'foundation/checks/run.ts') assert.equal(target, 'foundation/result.ts', `${owner} imports selected policy: ${target}`);
-          if (owner === 'foundation/result.ts') assert.fail(`${owner} imports another source file: ${target}`);
-          if (owner.startsWith('foundation/formats/')) assert.ok(target.startsWith('foundation/formats/') || target === 'foundation/result.ts', `${owner} imports host or policy: ${target}`);
-          if (owner.startsWith('foundation/config/')) assert.match(target, /^foundation\/(config|formats|repository)\//, `${owner} imports a section consumer: ${target}`);
-          if (owner.startsWith('foundation/okf/')) assert.ok(!target.startsWith('foundation/i18n/'), `${owner} imports i18n`);
-          if (owner.startsWith('foundation/i18n/')) assert.ok(!target.startsWith('foundation/okf/'), `${owner} imports OKF`);
         }
         if (owner.startsWith('modules/')) {
           const module = owner.split('/')[1];

@@ -172,7 +172,7 @@ adoption 区分包材料读取、安装路径适配、计划组合和宿主写�
 | resources 的 4 个文件 | adoption | 保留材料与写入流程，调用 i18n 的记录适配 |
 | diagnostics 的 2 个文件 | result 与 formats | 公共结果和格式诊断分别归属，保持坐标转换 |
 
-[根配置加载](../../packages/repo-seed/src/foundation/config/load.ts)中的 content、pack、Schema 映射及内容目录限制由 Wiki 提供校验；初始化默认值由调用方组合。CLI 的根配置组合校验必须保留现有字段结构和触发条件，包括未选 Wiki 时已经提供的无效根字段；显式 i18n 操作继续只读取自己需要的分区。搬移校验不能让原先失败的输入静默通过。
+[根配置加载](../../packages/repo-seed/src/cli.ts)中的 content、pack、Schema 映射及内容目录限制由 Wiki 提供校验；初始化默认值由调用方组合。CLI 的根配置组合校验必须保留现有字段结构和触发条件，包括未选 Wiki 时已经提供的无效根字段；显式 i18n 操作继续只读取自己需要的分区。搬移校验不能让原先失败的输入静默通过。
 
 [材料适配](../../packages/repo-seed/src/foundation/resources/materials.ts)中的双语 sidecar 更新由 i18n 拥有，adoption 调用该纯操作。保留原有注释、字段顺序与换行；不能用规范化重渲染代替逐字节等价验证。
 

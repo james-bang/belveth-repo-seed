@@ -1,9 +1,8 @@
 import { stringify } from 'yaml';
-import { CONFIG_PATH } from '../config/read.ts';
-import type { Config } from '../config/load.ts';
+import { CONFIG_PATH } from '../workspace/config.ts';
 import { yamlData } from '../formats/yaml.ts';
 
-export function foundationResources(config: Config, fresh: boolean, materials: Map<string, Buffer>, documentPatterns: readonly string[]): Map<string, string | Buffer> {
+export function foundationResources(config: { checks: readonly string[]; schemas: readonly unknown[]; docs?: unknown; i18n?: unknown }, fresh: boolean, materials: Map<string, Buffer>, documentPatterns: readonly string[]): Map<string, string | Buffer> {
   const resources = new Map<string, string | Buffer>();
   const initial: Record<string, unknown> = { ...config };
   if (!config.schemas.length) delete initial.schemas;

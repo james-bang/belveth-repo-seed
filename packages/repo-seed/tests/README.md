@@ -30,7 +30,7 @@ Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, w
 | [i18n](foundation/i18n) | Pairing, recovery, merges, links and prompt rendering |
 | [markdown](foundation/markdown) | Markdown scope, targets, anchors and native Markdownlint configuration |
 | [notes](modules/notes) | Note format, tree discovery and frozen-history validation |
-| [repository](foundation/repository) | File discovery and glob behavior |
+| [workspace](foundation/workspace) | File discovery and glob behavior |
 | [skills](foundation/skills) | Invocation metadata |
 | [maintenance](maintenance/) | Repository-only exit-preflight tests |
 

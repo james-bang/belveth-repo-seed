@@ -30,7 +30,7 @@ description: "从源码检出运行 CLI 回归、领域测试与独立安装验�
 | [i18n](foundation/i18n) | 配对、恢复、合并、链接及提示词渲染 |
 | [markdown](foundation/markdown) | Markdown 范围、目标、锚点与原生 Markdownlint 配置 |
 | [notes](modules/notes) | Note 格式、树发现与冻结历史验证 |
-| [repository](foundation/repository) | 文件发现及 glob 行为 |
+| [workspace](foundation/workspace) | 文件发现及 glob 行为 |
 | [skills](foundation/skills) | 调用元数据 |
 | [maintenance](maintenance/) | 仓库专用退出预检测试 |
 

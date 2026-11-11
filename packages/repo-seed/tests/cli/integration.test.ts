@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { gitBlobHash } from '../../src/foundation/repository/git-blob.ts';
+import { gitBlobHash } from '../../src/foundation/workspace/git.ts';
 import { readMaterials } from '../../src/foundation/resources/materials.ts';
 import { parseMarkdown, visitMarkdown } from '../../src/foundation/formats/markdown.ts';
 

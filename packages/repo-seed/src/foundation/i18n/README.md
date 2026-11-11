@@ -42,7 +42,7 @@ Diagnostics name the affected source, translation or consistency-record file. Li
 
 ## Responsibilities and configuration
 
-[verify-translation-pairing.ts](verify-translation-pairing.ts) coordinates checking and confirmation. [translation-pairing.ts](translation-pairing.ts) owns scope and structural comparison, [translation-pairing-record.ts](translation-pairing-record.ts) owns record paths and parsing, and [translation-pairing-git.ts](translation-pairing-git.ts) owns Git content access and snapshots.
+[verify-translation-pairing.ts](verify-translation-pairing.ts) coordinates checking and confirmation. [translation-pairing.ts](translation-pairing.ts) owns scope and structural comparison, [translation-pairing-record.ts](translation-pairing-record.ts) owns record paths and parsing, and [translation-pairing-git.ts](translation-pairing-git.ts) owns snapshot retention and merge-input selection. [Workspace Git access](../workspace/git.ts) reads index/object bytes and writes objects without assigning pairing refs.
 
 [gen-translation-brief.ts](gen-translation-brief.ts) loads confirmed text and renders a brief through [translation-brief.ts](translation-brief.ts). [translation-links.ts](translation-links.ts) checks link locales and normalizes targets for comparison. The `i18n` section of [repo-seed-config.yml](../../../assets/.agents/repo-seed-config.yml) defines `include` and `ignore` globs plus explicit `excluded` exceptions. Includes match English anchor paths; all three artifacts share that scope. `ignore` skips active maintenance while allowing existing triplets; `excluded` forbids a translation and sidecar. Review scope changes under the pairing contract.
 

@@ -3,7 +3,7 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import type { MarkdownlintRuleSetting } from './types.ts';
 import { type ParseError, parse as parseJsonc, printParseErrorCode } from 'jsonc-parser';
 import { parse as parseYaml } from 'yaml';
-import { inside } from '../../repository/paths.ts';
+import { inside } from '../../workspace/paths.ts';
 const isInside = (path: string, root: string) => inside(root, path);
 
 const MARKDOWNLINT_CANDIDATE_FILES = [

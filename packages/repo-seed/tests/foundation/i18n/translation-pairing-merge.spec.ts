@@ -17,7 +17,7 @@ import { delimiter, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
 import { storeGitBlob } from '../../../src/foundation/i18n/translation-pairing-git.ts'
-import { gitBlobHash } from '../../../src/foundation/repository/git-blob.ts'
+import { gitBlobHash } from '../../../src/foundation/workspace/git.ts'
 import {
   mergeTranslationPairingRecords as mergeTranslationPairingRecordsWithScope,
   repositoryTranslationPairSource,

@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, realpathSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { repoPathMatches, uniqueRepoFiles } from '../../../src/foundation/repository/files.ts'
+import { repoPathMatches, uniqueRepoFiles } from '../../../src/foundation/workspace/files.ts'
 
 interface Tree {
   root: string

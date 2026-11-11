@@ -25,7 +25,7 @@ Foundation owns shared [Markdown syntax](foundation/formats/markdown.ts), [YAML]
 
 <a id="validation"></a>
 
-Shared paths, file discovery and Git blob IDs belong to foundation/repository; configuration loading belongs to foundation/config and structured results to foundation/result.ts. Runtime settings belong to the host .agents/repo-seed-config.yml; each consumer validates its own section.
+Shared paths, file discovery and Git access belong to foundation/workspace. Host configuration reading belongs to foundation/workspace/config.ts; the CLI composes root validation with module-owned fields, and structured results belong to foundation/result.ts. Runtime settings belong to the host .agents/repo-seed-config.yml; each consumer validates its own section.
 
 ## Validation
 

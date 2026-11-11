@@ -18,7 +18,9 @@ Allowed dependencies are formats to common results; workspace and OKF to formats
 
 The six responsibilities are agreed; the source layout and migration remain proposed. This refines internal placement in the [implemented foundation decision](../../implemented/architecture/2026-11-11-document-foundation-refactor.md), whose configuration, parser, persistence, host-preservation and delivery obligations remain current. [Unified CLI composition](../../implemented/architecture/2026-11-09-unified-knowledge-cli.md), [diagnostic locations](../../implemented/bug-fix/2026-11-10-diagnostic-locations.md), [test ownership](../../implemented/testing/2026-11-10-test-maintenance-scope.md) and [Notes/i18n independence](../../implemented/process/2026-09-22-notes-i18n-decoupling.md) retain their independent rules. No implemented Note is fully superseded, and none is archived, deleted or rejected.
 
-Formats and shared results use the target owners. Frontmatter boundaries/positions and Schema execution are colocated; format-native diagnostics retain their separate coordinates. Remaining host-access, check, bilingual and adoption migrations follow the planned batches.
+Formats and shared results use the target owners. Frontmatter boundaries/positions and Schema execution are colocated; format-native diagnostics retain their separate coordinates. Other responsibilities follow the defined domain boundaries.
+
+Workspace owns shared host paths, discovery, configuration reading and Git object access. Wiki owns field schemas and content-path constraints; the CLI composes root validation and initialization defaults with the original validation order. Pairing still owns snapshot refs and merge-specific input selection.
 
 ## Alternatives considered
 
