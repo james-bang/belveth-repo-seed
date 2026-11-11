@@ -10,11 +10,11 @@ Status: proposed
 
 ## 提案
 
-[重构设计](../../../../docs/designs/2026-11-11-document-foundation-refactor.zh.md)定义同包内的 foundation 与产品模块。foundation 维护 Markdown、YAML、Schema、OKF、i18n、配置化文档检查、Skills 元数据、配置加载、资源交付、仓库访问及诊断。Wiki 和 Notes 归 `modules/wiki/` 与 `modules/notes/`，保留自身领域规则。宿主配置提供实际范围和政策值，沿用唯一配对清单选择双语路径。
+[重构设计](../../../../docs/designs/2026-11-11-document-foundation-refactor.zh.md)定义同包内的 foundation 与产品模块。foundation 维护 Markdown、YAML、Schema、OKF、i18n、配置化文档检查、Skills 元数据、配置加载、资源交付、仓库访问及诊断。Wiki 和 Notes 归 `modules/wiki/` 与 `modules/notes/`，保留自身领域规则。宿主配置提供实际范围和政策值，合入 `.agents/repo-seed-config.yml` 的既有根字段及 `docs`、`i18n` 分区；共享文件归 foundation，各能力校验自身分区，接入/退出保留其他分区。
 
 配置化 i18n 入口直接通过基础层加载输入，不再单设 operations 转发。CLI 解析参数、提供包路径、组合选定普通函数并呈现结果。基础执行器接收调用方提供的函数，不导入模块。模块专有资源计划保留自身归属，通用文件适配与初始化归基础层。普通函数足以表达依赖，无须插件注册、服务容器或通用工具目录。
 
-保留两种现用 Markdown 解析语义、严格 i18n sidecar、Note 格式和冻结历史行为。依赖共享基础不要求每份文档符合 OKF。宿主资源位置、运行样例正文和公开 CLI 行为保持稳定。最终源码树只保留 foundation、modules、CLI 及包定位锚点，撤掉旧根 i18n、Wiki、Notes、checks、Skills 和 operations 实现；模块说明/样例随代码归属，shell launcher 归包级 `bin/`。受影响的资源链接/记录和已安装 Git 注册需要显式迁移，初始化不得静默改写宿主配置。实施分为七批独立验证；本记录描述提案，不报告已经交付。
+保留两种现用 Markdown 解析语义、严格 i18n sidecar、Note 格式和冻结历史行为。依赖共享基础不要求每份文档符合 OKF。已声明配置迁移以外的宿主位置、运行样例正文和公开 CLI 行为保持稳定。最终源码树只保留 foundation、modules、CLI 及包定位锚点，撤掉旧根 i18n、Wiki、Notes、checks、Skills 和 operations 实现；模块说明/样例随代码归属，shell launcher 随 i18n 能力归 `src/foundation/i18n/merge-translation-pairing-driver.sh`，不另设包级 bin 目录。受影响的资源链接/记录和已安装 Git 注册需要显式迁移，初始化不得静默改写宿主配置。配置合并单列显式格式迁移，保持唯一模板/写入点，不永久回退旧清单；文档 sidecar 和冻结账本仍是独立数据。实施含基线准备与八批独立 PDCA/Fresh Review/Commit：第 1–5 批保留旧配置协议，第 6 批同时切换读取器、模板/写入点及接入归属，第 7 批收尾剩余源码/CLI 组合，第 8 批全量验收；包路径输入和真实安装检查随首个受影响消费者落实。本记录描述提案，不报告已经交付。
 
 实施将部分替代 [Wiki 运行时归属](../../implemented/architecture/2026-11-10-wiki-runtime-ownership.zh.md)与[脚本职责](../../implemented/process/2026-09-22-script-responsibility-layout.zh.md)的位置条款。其编排、来源、诊断、直接调用、测试仅留仓库及宿主保护理由继续活动。[统一 CLI](../../implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)与[测试维护](../../implemented/testing/2026-11-10-test-maintenance-scope.zh.md)的义务继续适用。[MVP 提案](2026-10-16-belveth-mvp-integration.zh.md)继续维护实质 Wiki 和维护索引验收，插件提案继续后置。[Notes/i18n 独立性决定](../../implemented/process/2026-09-22-notes-i18n-decoupling.zh.md)继续拥有单语 Notes、显式双语退出/重新采用及冻结历史保护。进入基础层使双语维护可复用，不使其变成必选；聚合检查选择不定义或取消内容范围。本设计没有完整替代、归档、删除或拒绝任何既有 Note。
 
@@ -33,10 +33,11 @@ Status: proposed
 ## 验收标准
 
 - foundation 没有向上的运行时/类型导入或静态循环。模块使用基础层，不导入 CLI 或彼此；选定模块函数可以传给基础执行器，无须注册表。导入不会自动检查或写入。
-- 既有解析结果、规则 ID、公开诊断、范围、只读保证、可信基线和持久格式保持等价。
+- 既有解析结果、规则 ID、文档诊断、范围、只读保证、可信基线及配对/封存格式保持等价；运行配置显式合一，配置错误改为指向统一文件与分区。
+- 四份运行配置无损合并，不静默覆盖宿主改动；暂存/合并选择正确的统一文件输入，旧清单不得成为第二来源，退出分区保留共享设置。
 - 一份 i18n 配置范围支持模块路径和局部路径；仅 Wiki、仅 Notes 及不启用范围均保留各自义务。暂存与合并输入平面、严格排除、范围外拒绝及配对去重保留专门检查。
-- 保留既有宿主资源位置、无关资源字节、署名、运行样例正文、预期输出和冻结历史。只调整列入范围的链接/记录，真实安装包与当前源码一致；新安装及基线升级测试覆盖显式 launcher 注册、运行时不可用行为及旧源码目录撤除。
-- 每批源码改动通过必需的类型、工具及文档检查，并独立审查。最终完整验收保留 26 组接入和 74 个生命周期场景，跳过仍报告未覆盖。
+- 保留既有宿主资源位置、无关资源字节、署名、运行样例正文、预期输出和冻结历史。只调整列入范围的配置及链接/记录，真实安装包与当前源码一致；新安装及基线升级测试覆盖显式 launcher 注册、运行时不可用行为及旧源码目录撤除。
+- 每个源码批次完成 PDCA 范围、必需类型/工具/文档检查、适用安装宿主证据及独立 Fresh Review 后再按范围提交，不用后续批次修复已提交的坏入口。最终完整验收保留 26 组接入和 74 个生命周期，移除过滤，跳过仍报告未覆盖。
 - 仅在交付后更新现行实现事实。部分决定归属保持活动并交叉引用；设计验证不代表重构或完整 MVP 已完成验收。
 
 ## 风险
