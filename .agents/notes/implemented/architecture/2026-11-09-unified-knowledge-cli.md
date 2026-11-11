@@ -10,7 +10,7 @@ Separate Wiki and Legacy packages duplicate installation, routing and delivery s
 
 ## Decision
 
-`@belveth/repo-seed` provides `repo-seed init`, aggregate `repo-seed lint`, pairing confirmation and archive sealing, with specialized i18n and budget operations. Each rule has one implementation that receives an explicit host root. The finite `checks` field selects built-in domains; host settings use the `docs` and `i18n` sections of `.agents/repo-seed-config.yml` under the [foundation decision](../../proposed/architecture/2026-11-11-document-foundation-refactor.md). Old configuration without `checks` stays Wiki-only. Notes remain usable without i18n.
+`@belveth/repo-seed` provides `repo-seed init`, aggregate `repo-seed lint`, pairing confirmation and archive sealing, with specialized i18n and budget operations. Each rule has one implementation that receives an explicit host root. The finite `checks` field selects built-in domains; host settings use the `docs` and `i18n` sections of `.agents/repo-seed-config.yml` under the [foundation decision](2026-11-11-document-foundation-refactor.md). Old configuration without `checks` stays Wiki-only. Notes remain usable without i18n.
 
 Resources have one editable source in [assets](../../../../packages/repo-seed/assets). Seed creates missing files, adapts actual resource links and preserves existing host files. Root instructions are merged explicitly; installation and checks never register Git settings. Repository-only resource verification checks actual delivery, while exit preflight retains historical protections without a general dependency traversal.
 

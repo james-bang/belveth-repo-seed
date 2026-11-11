@@ -11,9 +11,9 @@ English | [中文](2026-11-11-document-foundation-refactor.zh.md)
 Maintainers use this plan to collect document formats, cross-cutting i18n, document/Skills checks, configuration and resource delivery into foundation inside the existing package. Wiki and Notes live in modules and consume foundation; host configuration selects enabled checks, policy values and bilingual paths. Each migration batch preserves host content and unrelated files, public commands and check behavior and receives its own validation.
 
 - Date: 2026-11-11.
-- Status: in progress; implementation proceeds in verified batches. Final combined acceptance remains due in batch 8.
+- Status: implemented; batches 0–8 and unfiltered combined acceptance are complete. Verification and limits belong to the [implemented decision](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.md).
 - Source baseline: `c474ff0da5b59c6c30a7f00ac8ae7ef3318440e1`.
-- Decision owner: [shared document foundation proposal](../../.agents/notes/proposed/architecture/2026-11-11-document-foundation-refactor.md).
+- Decision owner: [shared document foundation decision](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.md).
 - Current implementation: [architecture](../architecture.md) and [package contract](../../packages/repo-seed/README.md); product goals remain in the [MVP design](2026_10_16-01-BelVeth-MVP知识维护设计.md).
 
 ## Table of Contents

@@ -22,7 +22,7 @@ npm 包在构建产物旁交付归位后的对应源码，源码清单与实际 
 
 ## 相关提案
 
-[文档基础提案](../../proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)讨论通用格式能力的独立归属。其第 3 批实施替代本决定原有的位置条款：通用格式与校验现归 foundation，modules/wiki 维护范围、默认政策和编排。本决定继续维护署名、诊断、显式消费者迁移及保护义务。
+[文档基础决定](2026-11-11-document-foundation-refactor.zh.md)部分替代本记录的位置条款：通用格式与校验归 foundation，modules/wiki 维护范围、默认政策及编排。本决定继续维护署名、诊断、显式消费者迁移及保护义务。
 
 ## 曾考虑的替代方案
 

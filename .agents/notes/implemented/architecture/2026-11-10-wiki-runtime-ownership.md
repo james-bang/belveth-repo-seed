@@ -22,7 +22,7 @@ The [unified CLI](2026-11-09-unified-knowledge-cli.md) continues to own finite c
 
 ## Related proposal
 
-The [document-foundation proposal](../../proposed/architecture/2026-11-11-document-foundation-refactor.md) examines independent ownership for generic format capabilities. Its third implementation batch replaces the placement clauses of this original decision: generic formats and validation now belong to foundation, while modules/wiki owns scope, defaults and orchestration. This decision retains its attribution, diagnostics, explicit consumer migration and preservation obligations.
+The [document-foundation decision](2026-11-11-document-foundation-refactor.md) partially replaces this record’s placement clauses: generic formats and validation belong to foundation, while modules/wiki owns scope, defaults and orchestration. This decision retains its attribution, diagnostics, explicit consumer migration and preservation obligations.
 
 ## Alternatives considered
 

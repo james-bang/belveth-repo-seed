@@ -34,4 +34,4 @@ Markdown 扫描范围与文档预算归 .agents/config/docs，双语范围归 .a
 
 ## 当前配置归属
 
-[文档基础决定](../../proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)在第 6 批替代本记录的配置目录与独立文件条款：运行值现归 .agents/repo-seed-config.yml，docs/i18n 分区分别校验。显式迁移、宿主归属、内容相对路径与冻结历史义务继续适用，本记录保留这些边界的理由。
+[文档基础决定](2026-11-11-document-foundation-refactor.zh.md)替代本记录的配置目录与独立文件条款：运行值归 .agents/repo-seed-config.yml，docs/i18n 分区分别校验。显式迁移、宿主归属、内容相对路径与冻结历史义务继续适用，本记录保留这些边界的理由。

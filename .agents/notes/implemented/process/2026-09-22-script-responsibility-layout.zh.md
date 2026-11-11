@@ -22,9 +22,9 @@ Markdown 解析与锚点归 packages/repo-seed/src/foundation/markdown，配置�
 
 本决定仅部分替代[能力维护材料归属](2026-09-21-capability-maintenance-ownership.zh.md)中操作检查与验收共址的安排。根目录清单归属、seed 专用材料不交付、追溯与历史保护义务继续有效。原记录保留独立理由，不满足归档或合并条件。其他活动 Notes 保留原决定并引用当前路径；冻结记录与无关工作保持不变。
 
-## 相关提案
+## 相关决定
 
-[文档基础提案](../../proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)明确运行机制的共享 foundation 归属。维护/测试仅留仓库、直接调用、交付和历史保护继续由本决定维护。
+[文档基础决定](../architecture/2026-11-11-document-foundation-refactor.zh.md)明确运行机制的共享 foundation 归属。维护/测试仅留仓库、直接调用、交付和历史保护继续由本决定维护。
 
 ## 考虑过的替代方案
 

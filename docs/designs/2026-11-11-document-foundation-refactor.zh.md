@@ -11,9 +11,9 @@ description: "设计 foundation 基础能力、宿主配置及 Wiki/Notes 模块
 维护者通过本方案将文档格式、横向 i18n、文档/Skills 检查、配置和资源交付收拢到同包内的 foundation。Wiki 和 Notes 归 modules 并复用基础能力，宿主配置选择启用检查、政策值及双语路径。重构保留宿主正文和无关文件、公开命令与检查行为，按批次验证后交付。
 
 - 日期：2026-11-11。
-- 状态：in progress；按已验证批次实施，最终组合验收仍待第 8 批完成。
+- 状态：implemented；第 0–8 批及未过滤组合验收已完成，验证及边界见[已实施决定](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.zh.md)。
 - 源码基线：`c474ff0da5b59c6c30a7f00ac8ae7ef3318440e1`。
-- 决定归属：[共享文档基础提案](../../.agents/notes/proposed/architecture/2026-11-11-document-foundation-refactor.zh.md)。
+- 决定归属：[共享文档基础决定](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.zh.md)。
 - 当前实现：[架构说明](../architecture.zh.md)与[包契约](../../packages/repo-seed/README.zh.md)；产品目标沿用 [MVP 设计](2026_10_16-01-BelVeth-MVP知识维护设计.md)。
 
 ## 目录

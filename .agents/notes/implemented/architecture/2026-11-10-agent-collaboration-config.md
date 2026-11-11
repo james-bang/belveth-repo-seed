@@ -36,4 +36,4 @@ Root instructions route users to methods, decisions and settings. Existing adopt
 
 ## Current configuration owner
 
-The [document-foundation decision](../../proposed/architecture/2026-11-11-document-foundation-refactor.md) replaces this record’s configuration-directory and separate-file clauses in batch 6: runtime values now belong to .agents/repo-seed-config.yml, with independently validated docs/i18n sections. Explicit migration, host ownership, content-relative paths and frozen-history obligations remain in force. This record retains the rationale for those boundaries.
+The [document-foundation decision](2026-11-11-document-foundation-refactor.md) replaces this record’s configuration-directory and separate-file clauses: runtime values belong to .agents/repo-seed-config.yml, with independently validated docs/i18n sections. Explicit migration, host ownership, content-relative paths and frozen-history obligations remain in force. This record retains the rationale for those boundaries.

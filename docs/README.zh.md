@@ -21,7 +21,7 @@ description: "理解 Repo Seed 已实现的架构，并查找产品设计。"
 
 先通过 [CLI 指南](../packages/repo-seed/README.zh.md)了解安装与命令，再读[架构](architecture.zh.md)理解职责与文件归属。[MVP 设计](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)定义产品目标，其设计已验收状态不代表实施或完整 Wiki 验收已经完成。
 
-[文档基础重构设计](designs/2026-11-11-document-foundation-refactor.zh.md)定义格式、双语、配置化检查与交付的 foundation，Wiki/Notes 归 modules，并明确宿主配置、迁移边界及实施批次；它描述待实施方案。
+[文档基础重构设计](designs/2026-11-11-document-foundation-refactor.zh.md)定义格式、双语、配置化检查与交付的 foundation，Wiki/Notes 归 modules，并明确宿主配置、迁移边界及实施批次；重构已实施，验证及剩余产品边界归其决定记录。
 
 当前理由归入 [Agent Notes](../.agents/notes/README.zh.md)。[来源引入历史](records/source-import/README.zh.md)保留来源引入和分版本证据。[仓库 README](../README.zh.md)维护开发命令。
 

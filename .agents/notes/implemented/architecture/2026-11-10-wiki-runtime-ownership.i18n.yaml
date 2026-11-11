@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-10-wiki-runtime-ownership.md
-2026-11-10-wiki-runtime-ownership.md: ef8414a82a2ed55e57b7cdfd93c7a4b8e3a89290
-2026-11-10-wiki-runtime-ownership.zh.md: bdfe9bc4a5e55a711a489be154409673095e7d6c
+2026-11-10-wiki-runtime-ownership.md: 49c5dd74bbb05e6e00baf66597c49449c4c374e5
+2026-11-10-wiki-runtime-ownership.zh.md: a8f1b97c7fc0418cfaf0ea149f2d894441d23559
