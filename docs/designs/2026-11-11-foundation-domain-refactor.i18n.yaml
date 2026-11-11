@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm docs/designs/2026-11-11-foundation-domain-refactor.md
+2026-11-11-foundation-domain-refactor.md: a8ea2ff49f3cd71f93e2d9a2003f998008c856d0
+2026-11-11-foundation-domain-refactor.zh.md: 38ed49edf952dc156dbd1e05625a89f13384a174

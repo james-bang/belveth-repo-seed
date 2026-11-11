@@ -18,6 +18,8 @@ Status: implemented
 
 本决定部分替代 [Wiki 运行时归属](2026-11-10-wiki-runtime-ownership.zh.md)与[脚本职责](../process/2026-09-22-script-responsibility-layout.zh.md)的位置条款。其编排、来源、诊断、直接调用、测试仅留仓库及宿主保护理由继续活动。[统一 CLI](2026-11-09-unified-knowledge-cli.zh.md)与[测试维护](../testing/2026-11-10-test-maintenance-scope.zh.md)的义务继续适用。[MVP 提案](../../proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)继续维护实质 Wiki 和维护索引验收，其分层及 i18n 归属条款由本决定承接；插件提案继续后置。[Notes/i18n 独立性决定](../process/2026-09-22-notes-i18n-decoupling.zh.md)继续拥有单语 Notes、显式双语退出/重新采用及冻结历史保护。进入基础层使双语维护可复用，不使其变成必选；聚合检查选择不定义或取消内容范围。配置位置与独立文件条款部分替代[领域清单决定](2026-11-09-domain-manifest-layout.zh.md)及[协作配置决定](2026-11-10-agent-collaboration-config.zh.md)。其显式迁移、宿主归属与冻结历史理由继续活动，两份记录均不归档或删除。没有完整替代、归档、删除或拒绝任何既有 Note。
 
+拟议的 [Foundation 领域边界](../../proposed/architecture/2026-11-11-foundation-domain-boundaries.zh.md)细化内部归属与依赖。六组迁移尚未实施；本决定继续拥有已交付的配置、解析、宿主保护与交付保证。
+
 ## 考虑过的替代方案
 
 **继续按当前直接消费者归属：**减少路径变化，但让可复用格式从属于 Wiki，机制与维护政策继续混杂。
