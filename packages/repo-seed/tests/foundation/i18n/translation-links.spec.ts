@@ -8,7 +8,7 @@ import {
   normalizeTranslationMarkdownLinks,
   translationLinkLocaleViolations,
   type TranslationLinkContext,
-} from '../../src/i18n/translation-links.ts'
+} from '../../../src/foundation/i18n/translation-links.ts'
 import { removeFixtureSafely } from './test-fixture-cleanup.ts'
 
 const roots: string[] = []

@@ -4,7 +4,7 @@
  */
 
 import { basename, isAbsolute, relative, sep } from 'node:path'
-import { repoPathMatches, uniqueRepoFiles } from '../foundation/repository/files.ts'
+import { repoPathMatches, uniqueRepoFiles } from '../repository/files.ts'
 import type { Nodes } from 'mdast'
 import {
   languageSwitcherLinkOffset,

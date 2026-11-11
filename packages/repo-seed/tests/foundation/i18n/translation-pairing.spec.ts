@@ -5,14 +5,14 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symli
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { parseMarkdown } from '../../src/foundation/markdown/parse.ts'
-import { gitIndexPaths, readGitIndexBlob, storeGitBlob } from '../../src/i18n/translation-pairing-git.ts'
-import { gitBlobHash } from '../../src/foundation/repository/git-blob.ts'
+import { parseMarkdown } from '../../../src/foundation/markdown/parse.ts'
+import { gitIndexPaths, readGitIndexBlob, storeGitBlob } from '../../../src/foundation/i18n/translation-pairing-git.ts'
+import { gitBlobHash } from '../../../src/foundation/repository/git-blob.ts'
 import {
   parseTranslationPairingRecord,
   renderTranslationPairingRecord,
   translationPairPaths,
-} from '../../src/i18n/translation-pairing-record.ts'
+} from '../../../src/foundation/i18n/translation-pairing-record.ts'
 import {
   isTranslationPairingManifestExcluded,
   isTranslationScopeFile,
@@ -25,7 +25,7 @@ import {
   translationScopeFiles,
   translationStructureDiff,
   translationStructureSignature,
-} from '../../src/i18n/translation-pairing.ts'
+} from '../../../src/foundation/i18n/translation-pairing.ts'
 
 const fixturePairSource = (): boolean => true
 const scopeFixture = parseTranslationPairingManifest(JSON.stringify({
@@ -636,7 +636,7 @@ describe('translation scope CLI', () => {
       writeFileSync(join(root, 'handbook/peer.zh.md'), '# 同伴\n\n[English](peer.md) | 中文\n')
       for (const suffix of ['md', 'zh.md', 'i18n.yaml']) writeFileSync(join(root, `handbook/frozen/history.${suffix}`), 'retained history\n')
       const run = (args: string[]) => spawnSync(process.execPath, [
-        join(import.meta.dirname, '../../dist/cli.js'), 'i18n', ...args,
+        join(import.meta.dirname, '../../../dist/cli.js'), 'i18n', ...args,
       ], { cwd: root, encoding: 'utf8' })
       expect(run(['confirm', '--all']).status).toBe(0)
       expect(run(['check']).status).toBe(0)
@@ -720,7 +720,7 @@ describe('translation scope CLI', () => {
       writeFileSync(join(root, 'python/guide.md'), '# Outside scope\n')
       writeFileSync(join(root, 'rust/guide.md'), '# Outside scope\n')
       const run = (args: string[]) => spawnSync(process.execPath, [
-        join(import.meta.dirname, '../../dist/cli.js'), 'i18n', ...args,
+        join(import.meta.dirname, '../../../dist/cli.js'), 'i18n', ...args,
       ], { cwd: root, encoding: 'utf8' })
       const missingPair = run(['check'])
       expect(missingPair.status).toBe(1)

@@ -11,8 +11,8 @@ import { checkSkillMetadata } from './foundation/skills/verify-skill-invocation-
 import { checkNoteTree } from './notes/verify-agent-note-classification.ts';
 import { checkNoteFormat } from './notes/verify-agent-note-format.ts';
 import { checkArchive } from './notes/verify-archived-agent-notes.ts';
-import { checkPairing } from './i18n/verify-translation-pairing.ts';
-import { parseTranslationPairingManifest, translationScopeFiles, pairAnchorOfArgument, isTranslationScopeFile, isTranslationPairingManifestExcluded } from './i18n/translation-pairing.ts';
+import { checkPairing } from './foundation/i18n/verify-translation-pairing.ts';
+import { parseTranslationPairingManifest, translationScopeFiles, pairAnchorOfArgument, isTranslationScopeFile, isTranslationPairingManifestExcluded } from './foundation/i18n/translation-pairing.ts';
 import { message, type Result } from './foundation/diagnostics/result.ts';
 
 /** Run declared checks independently so an execution failure does not hide other diagnostics. */

@@ -1,7 +1,7 @@
 /** Git-blob operations owned by the bilingual pairing workflow. */
 
 import { spawnSync } from 'node:child_process'
-import { gitBlobHash } from '../foundation/repository/git-blob.ts'
+import { gitBlobHash } from '../repository/git-blob.ts'
 
 const SNAPSHOT_REF_PREFIX = 'refs/dsh/translation-pairing/snapshots'
 

@@ -10,7 +10,7 @@ current_path=$2
 other_path=$3
 meta_path=$4
 driver_directory=$(CDPATH= cd -P "$(dirname "$0")" && pwd) || exit 129
-driver_path=$driver_directory/../../dist/cli.js
+driver_path=$driver_directory/../../../dist/cli.js
 
 if command -v node >/dev/null 2>&1 \
   && node "$driver_path" i18n merge --probe >/dev/null 2>&1; then

@@ -20,14 +20,14 @@ Run rule regressions, public-command tests and independent installation/adoption
 
 ## Test ownership
 
-Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, which discovers `*.test.ts` throughout this tree. OKF rule tests live in [foundation/okf](foundation/okf/), and native-configuration tests live in [foundation/markdown/lint](foundation/markdown/lint/); the terminology-resource regression lives in [i18n](i18n/resources.test.ts). Cross-domain command tests and their permission helper live in [cli](cli/). Domain `*.spec.ts` files use Vitest and import their implementation from src. The [Vitest configuration](../vitest.config.ts) discovers specs only in this test tree; the [TypeScript configuration](../tsconfig.json) checks source and test inputs together.
+Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, which discovers `*.test.ts` throughout this tree. OKF rule tests live in [foundation/okf](foundation/okf/), and native-configuration tests live in [foundation/markdown/lint](foundation/markdown/lint/); the terminology-resource regression lives in [i18n](foundation/i18n/resources.test.ts). Cross-domain command tests and their permission helper live in [cli](cli/). Domain `*.spec.ts` files use Vitest and import their implementation from src. The [Vitest configuration](../vitest.config.ts) discovers specs only in this test tree; the [TypeScript configuration](../tsconfig.json) checks source and test inputs together.
 
 | Directory | Responsibility |
 |---|---|
 | [cli](cli/) | Public commands, configuration, diagnostics and integration |
 | [acceptance](acceptance/) | Package installation, workspace recovery, adoption and total checks |
 | [foundation/okf](foundation/okf/) | OKF rules and Schema constraints |
-| [i18n](i18n/) | Pairing, recovery, merges, links and prompt rendering |
+| [i18n](foundation/i18n) | Pairing, recovery, merges, links and prompt rendering |
 | [markdown](foundation/markdown) | Markdown scope, targets, anchors and native Markdownlint configuration |
 | [notes](notes/) | Note format, tree discovery and frozen-history validation |
 | [repository](foundation/repository) | File discovery and glob behavior |
@@ -36,7 +36,7 @@ Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, w
 
 Native-configuration cases call the same resolver as Wiki lint. Cases with identical inputs share one fixture while retaining distinct result and diagnostic assertions. Old-root rejection uses representative configuration, contract and legacy-manifest files across old-only and mixed layouts and all three command modes.
 
-The [i18n cleanup helper](i18n/test-fixture-cleanup.ts) serves its two test consumers. It unlinks symlinks or Windows junctions before removing temporary trees; it has no independent command and is not a runtime dependency.
+The [i18n cleanup helper](foundation/i18n/test-fixture-cleanup.ts) serves its two test consumers. It unlinks symlinks or Windows junctions before removing temporary trees; it has no independent command and is not a runtime dependency.
 
 <a id="checks"></a>
 
@@ -64,9 +64,9 @@ Run the documentation aggregate after document changes. Run [Notes acceptance](a
 
 ## Snapshots and runtime examples
 
-The [prompt snapshot test](i18n/translation-prompt.expected.spec.ts) invokes the built CLI and compares its complete request/response output with the [golden JSON](i18n/snapshots/translation-prompt-v4/request-response.expected.json). The golden output belongs to tests and is not installed.
+The [prompt snapshot test](foundation/i18n/translation-prompt.expected.spec.ts) invokes the built CLI and compares its complete request/response output with the [golden JSON](foundation/i18n/snapshots/translation-prompt-v4/request-response.expected.json). The golden output belongs to tests and is not installed.
 
-The eight [prompt examples](../src/i18n/fixtures/translation-prompt/) are different inputs: the [formal checker](../src/i18n/verify-translation-prompt.ts) reads them from the installed package. Preserve their paths and bytes when moving tests. Host acceptance compares that installed command's snapshot output to the repository golden without shipping the golden itself.
+The eight [prompt examples](../src/foundation/i18n/examples/translation-prompt) are different inputs: the [formal checker](../src/foundation/i18n/verify-translation-prompt.ts) reads them from the installed package. Preserve their paths and bytes when moving tests. Host acceptance compares that installed command's snapshot output to the repository golden without shipping the golden itself.
 
 ## Dev Note
 

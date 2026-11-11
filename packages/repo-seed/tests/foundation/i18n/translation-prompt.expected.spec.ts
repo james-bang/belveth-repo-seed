@@ -7,8 +7,8 @@ import { promisify } from 'node:util'
 import { describe, expect, it } from 'vitest'
 
 const execFileAsync = promisify(execFile)
-const root = resolve(import.meta.dirname, '../..')
-const expected = join(root, 'tests/i18n/snapshots/translation-prompt-v4/request-response.expected.json')
+const root = resolve(import.meta.dirname, '../../..')
+const expected = join(root, 'tests/foundation/i18n/snapshots/translation-prompt-v4/request-response.expected.json')
 const refreshing = process.env.DSH_SNAPSHOT === 'record' || process.env.DSH_SNAPSHOT === 'refresh'
 
 describe('translation prompt runnable snapshot', () => {

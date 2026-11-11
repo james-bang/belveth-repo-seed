@@ -12,7 +12,7 @@ const guideMeta = 'docs/guide/report.i18n.yaml'
 const scope = '.agents/config/i18n/translation-pairing.manifest.json'
 const driverKey = 'merge.dsh-translation-pairing.driver'
 const nameKey = 'merge.dsh-translation-pairing.name'
-const driver = 'sh node_modules/@belveth/repo-seed/src/i18n/merge-translation-pairing-driver.sh %O %A %B %P'
+const driver = 'sh node_modules/@belveth/repo-seed/src/foundation/i18n/merge-translation-pairing-driver.sh %O %A %B %P'
 const snapshotPrefix = 'refs/dsh/translation-pairing/snapshots/'
 
 function read(host: LifecycleHost, path: string): string {

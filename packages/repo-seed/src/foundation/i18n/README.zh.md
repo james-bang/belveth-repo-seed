@@ -20,7 +20,7 @@ description: "检查双语文档，确认已审查内容，并对照最后确认
 
 ## 维护流程
 
-范围、翻译审查及 Git 恢复的持久性要求由[配对规则](../../assets/docs/i18n/README.zh.md)维护。从仓库根目录运行稳定工具入口（或宿主定义的别名），将 `<pair>` 替换为范围内文档路径：
+范围、翻译审查及 Git 恢复的持久性要求由[配对规则](../../../assets/docs/i18n/README.zh.md)维护。从仓库根目录运行稳定工具入口（或宿主定义的别名），将 `<pair>` 替换为范围内文档路径：
 
 ```sh
 repo-seed i18n check <pair>
@@ -44,7 +44,7 @@ repo-seed i18n confirm <pair>
 
 [verify-translation-pairing.ts](verify-translation-pairing.ts)编排检查与确认。[translation-pairing.ts](translation-pairing.ts)负责范围和结构比较，[translation-pairing-record.ts](translation-pairing-record.ts)负责记录路径与解析，[translation-pairing-git.ts](translation-pairing-git.ts)负责 Git 内容读取与快照。
 
-[gen-translation-brief.ts](gen-translation-brief.ts)加载确认正文，通过 [translation-brief.ts](translation-brief.ts)生成简报。[translation-links.ts](translation-links.ts)检查链接目标语言，并为比较规范化目标。[translation-pairing.manifest.json](../../assets/.agents/config/i18n/translation-pairing.manifest.json)定义 `include`、`ignore` glob 及显式 `excluded` 例外。纳入规则匹配英文基准路径，三个文件共用该范围。`ignore` 跳过活动维护但允许已有三件套；`excluded` 禁止译文与 sidecar。范围变更须按配对约定审查。
+[gen-translation-brief.ts](gen-translation-brief.ts)加载确认正文，通过 [translation-brief.ts](translation-brief.ts)生成简报。[translation-links.ts](translation-links.ts)检查链接目标语言，并为比较规范化目标。[translation-pairing.manifest.json](../../../assets/.agents/config/i18n/translation-pairing.manifest.json)定义 `include`、`ignore` glob 及显式 `excluded` 例外。纳入规则匹配英文基准路径，三个文件共用该范围。`ignore` 跳过活动维护但允许已有三件套；`excluded` 禁止译文与 sidecar。范围变更须按配对约定审查。
 
 配对清单可以通过 terminology 指定简报使用的项目相对文件，默认是 docs/i18n/terminology.md。显式路径必须位于项目内，不能经过符号链接。文件缺失时失败，不改读其他文件。该字段不移动 seed 输出。提示词检查读取选定项目下的 docs/i18n，仓库维护者可以通过已有 --project 参数选择包内资源。
 
@@ -52,7 +52,7 @@ repo-seed i18n confirm <pair>
 
 ## 验证
 
-[开发验证](../../README.zh.md#validation)覆盖配对与范围、已提交及未提交内容恢复、单侧变化、对象缺失和机械更新。同时运行宿主文档聚合检查，其配置范围必须包括宿主承诺双语维护的每篇文档。
+[开发验证](../../../README.zh.md#validation)覆盖配对与范围、已提交及未提交内容恢复、单侧变化、对象缺失和机械更新。同时运行宿主文档聚合检查，其配置范围必须包括宿主承诺双语维护的每篇文档。
 
 <a id="dev-note"></a>
 

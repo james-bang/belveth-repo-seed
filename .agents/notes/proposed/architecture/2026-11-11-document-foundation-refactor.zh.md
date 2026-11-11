@@ -51,3 +51,5 @@ Status: proposed
 第 2 批将无政策的 Markdown 解析、锚点和 YAML 定位与配置化文档检查分开，并将 Skills 元数据检查归入 foundation。现有解析语义与清单输入保持不变。
 
 第 3 批将 Schema 方言校验、原生 Markdownlint、文档 ID 匹配及 OKF 规则归入 foundation；Wiki 在 modules/wiki 保留范围、默认政策和顺序。内部诊断及 Schema 类型随实际消费者归位，移除无调用的目录展示类型。
+
+第 4 批将双语协议、说明、运行样例及可执行合并入口归入 foundation/i18n。CLI 为提示词检查提供包根。既有 Git 登记须显式迁移路径，配置仍使用原有清单协议。

@@ -1,4 +1,4 @@
-import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
+import { checkResult, type Result } from '../diagnostics/result.ts'
 /**
  * Print the minimal-update briefing for out-of-sync translation pairs:
  * `repo-seed i18n brief [--apply] [pair paths...]`. With no
@@ -8,7 +8,7 @@ import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
  * the narrowest safe granularity — code-fence-only splice, changed
  * Markdown units, heading sections, whole document — and `--apply` writes
  * the computed counterpart for pairs whose change is code-fence-only.
- * The briefing rules live in `src/i18n/translation-brief.ts`; the
+ * The briefing rules live in `src/foundation/i18n/translation-brief.ts`; the
  * consuming workflow is `.agents/skills/dsh-translate-docs/SKILL.md`.
  */
 
@@ -16,8 +16,8 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
-import { projectPath } from '../foundation/repository/paths.ts'
-import { parseMarkdown } from '../foundation/markdown/parse.ts'
+import { projectPath } from '../repository/paths.ts'
+import { parseMarkdown } from '../markdown/parse.ts'
 import { parseTranslationPairingRecord, translationPairPaths } from './translation-pairing-record.ts'
 import {
   isTranslationPairingManifestExcluded,

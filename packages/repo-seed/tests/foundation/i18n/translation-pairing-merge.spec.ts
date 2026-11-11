@@ -15,22 +15,22 @@ import { tmpdir } from 'node:os'
 import { delimiter, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { storeGitBlob } from '../../src/i18n/translation-pairing-git.ts'
-import { gitBlobHash } from '../../src/foundation/repository/git-blob.ts'
+import { storeGitBlob } from '../../../src/foundation/i18n/translation-pairing-git.ts'
+import { gitBlobHash } from '../../../src/foundation/repository/git-blob.ts'
 import {
   mergeTranslationPairingRecords as mergeTranslationPairingRecordsWithScope,
   repositoryTranslationPairSource,
   resolveTranslationPairingConflicts as resolveTranslationPairingConflictsWithScope,
-} from '../../src/i18n/translation-pairing-merge.ts'
+} from '../../../src/foundation/i18n/translation-pairing-merge.ts'
 import {
   renderTranslationPairingRecord,
   translationPairPaths,
-} from '../../src/i18n/translation-pairing-record.ts'
+} from '../../../src/foundation/i18n/translation-pairing-record.ts'
 import { removeFixtureSafely } from './test-fixture-cleanup.ts'
 
-const driver = fileURLToPath(new URL('../../dist/cli.js', import.meta.url))
-const driverLauncher = fileURLToPath(new URL('../../src/i18n/merge-translation-pairing-driver.sh', import.meta.url))
-const workspaceRoot = fileURLToPath(new URL('../../', import.meta.url))
+const driver = fileURLToPath(new URL('../../../dist/cli.js', import.meta.url))
+const driverLauncher = fileURLToPath(new URL('../../../src/foundation/i18n/merge-translation-pairing-driver.sh', import.meta.url))
+const workspaceRoot = fileURLToPath(new URL('../../..', import.meta.url))
 const tsxLoader = import.meta.resolve('tsx/esm')
 const fixtures: string[] = []
 
@@ -89,7 +89,6 @@ function installFixtureRuntime(root: string): void {
     linkType,
   )
   cpSync(join(workspaceRoot, 'dist'), join(root, 'dist'), { recursive: true })
-  cpSync(join(workspaceRoot, 'src/i18n'), join(root, 'src/i18n'), { recursive: true })
   cpSync(join(workspaceRoot, 'assets/.agents/config'), join(root, '.agents/config'), { recursive: true })
   cpSync(join(workspaceRoot, 'src/foundation'), join(root, 'src/foundation'), { recursive: true })
   write(root, 'package.json', '{"type":"module"}\n')
@@ -525,7 +524,7 @@ describe('translation pairing merge composition', { timeout: 90_000 }, () => {
     git(fixture, [
       'config',
       'merge.dsh-translation-pairing.driver',
-      'src/i18n/merge-translation-pairing-driver.sh %O %A %B %P',
+      'src/foundation/i18n/merge-translation-pairing-driver.sh %O %A %B %P',
     ])
 
     git(fixture, ['merge', '--no-edit', 'master'])
@@ -559,7 +558,7 @@ describe('translation pairing merge composition', { timeout: 90_000 }, () => {
     git(fixture, [
       'config',
       'merge.dsh-translation-pairing.driver',
-      'src/i18n/merge-translation-pairing-driver.sh %O %A %B %P',
+      'src/foundation/i18n/merge-translation-pairing-driver.sh %O %A %B %P',
     ])
 
     const merge = spawnSync('git', ['-C', fixture.root, 'merge', '--no-edit', 'master'], {
@@ -647,7 +646,7 @@ describe('translation pairing merge composition', { timeout: 90_000 }, () => {
     git(fixture, [
       'config',
       'merge.dsh-translation-pairing.driver',
-      'src/i18n/merge-translation-pairing-driver.sh %O %A %B %P',
+      'src/foundation/i18n/merge-translation-pairing-driver.sh %O %A %B %P',
     ])
     const hooks = join(fixture.root, 'hooks')
     write(
@@ -737,3 +736,30 @@ describe('translation pairing merge composition', { timeout: 90_000 }, () => {
     expectMergedPair(fixture)
   })
 })
+
+it('requires explicit migration of an existing legacy launcher registration', () => {
+  const fixture = createFixture();
+  createDivergedPair(fixture);
+  installFixtureRuntime(fixture.root);
+  const key = 'merge.dsh-translation-pairing.driver';
+  const legacy = 'src/i18n/merge-translation-pairing-driver.sh %O %A %B %P';
+  git(fixture, ['config', key, legacy]);
+  const attributes = readFileSync(join(fixture.root, '.gitattributes'), 'utf8');
+  const before = git(fixture, ['rev-parse', 'HEAD']);
+  const probe = spawnSync(process.execPath, [driver, 'i18n', 'merge', '--probe'], {
+    cwd: fixture.root, encoding: 'utf8', env: fixture.env,
+  });
+  expect(probe.status, probe.stderr).toBe(0);
+  expect(git(fixture, ['config', '--get', key])).toBe(legacy);
+  expect(readFileSync(join(fixture.root, '.gitattributes'), 'utf8')).toBe(attributes);
+  const outdated = spawnSync('git', ['-C', fixture.root, 'merge', '--no-edit', 'master'], {
+    encoding: 'utf8', env: fixture.env,
+  });
+  expect(outdated.status).not.toBe(0);
+  expect(outdated.stdout + outdated.stderr).toContain('src/i18n/merge-translation-pairing-driver.sh');
+  git(fixture, ['merge', '--abort']);
+  expect(git(fixture, ['rev-parse', 'HEAD'])).toBe(before);
+  git(fixture, ['config', key, 'src/foundation/i18n/merge-translation-pairing-driver.sh %O %A %B %P']);
+  git(fixture, ['merge', '--no-edit', 'master']);
+  expectMergedPair(fixture);
+});

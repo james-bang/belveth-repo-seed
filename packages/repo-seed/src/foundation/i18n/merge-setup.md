@@ -42,8 +42,10 @@ After confirming no conflicting policy, add the repository-local configuration b
 
 ```sh
 git config --local merge.dsh-translation-pairing.name "Bilingual pairing records"
-git config --local merge.dsh-translation-pairing.driver "sh node_modules/@belveth/repo-seed/src/i18n/merge-translation-pairing-driver.sh %O %A %B %P"
+git config --local merge.dsh-translation-pairing.driver "sh node_modules/@belveth/repo-seed/src/foundation/i18n/merge-translation-pairing-driver.sh %O %A %B %P"
 ```
+
+For an existing installation registered to `src/i18n/merge-translation-pairing-driver.sh`, explicitly replace that driver value with the command above after upgrading. Check origin, scope and attributes first; preserve other Git values and attributes. Installing or probing the new runtime does not change an existing registration.
 
 <a id="section-4"></a>
 
@@ -55,7 +57,7 @@ Use repo-seed i18n merge --resolve after restoring dependencies or resolving own
 
 ## Narrow the merge scope
 
-Keep attribute ownership aligned with the [active bilingual scope](../../assets/docs/i18n/README.md#leave-and-rejoin). If a broad `*.i18n.yaml` rule belongs to this adoption, replace it with patterns selecting only active sidecars. Preserve other attributes and strategies. For example, when only the Guide tree remains active, the host-owned rule is:
+Keep attribute ownership aligned with the [active bilingual scope](../../../assets/docs/i18n/README.md#leave-and-rejoin). If a broad `*.i18n.yaml` rule belongs to this adoption, replace it with patterns selecting only active sidecars. Preserve other attributes and strategies. For example, when only the Guide tree remains active, the host-owned rule is:
 
 ```text
 docs/guide/**/*.i18n.yaml merge=dsh-translation-pairing

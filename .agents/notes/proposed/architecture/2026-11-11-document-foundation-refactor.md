@@ -51,3 +51,5 @@ Batch 1 moves shared paths, discovery, blob hashes, configuration loading and st
 Batch 2 separates policy-free Markdown parsing, anchors and YAML positions from configured document checks, and moves Skills metadata checks into foundation. Existing parser semantics and manifest inputs remain unchanged.
 
 Batch 3 moves Schema dialect validation, native Markdownlint, document-ID matching and OKF rules into foundation; Wiki retains scope, defaults and ordering under modules/wiki. Internal diagnostic and Schema types follow actual consumers; unused catalog types are removed.
+
+Batch 4 moves bilingual protocols, documentation, runtime examples and the executable merge launcher into foundation/i18n. The CLI supplies the package root to prompt checking. Existing Git registrations need explicit path migration; configuration still uses the original manifest protocol.

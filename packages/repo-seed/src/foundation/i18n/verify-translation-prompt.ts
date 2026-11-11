@@ -1,5 +1,4 @@
-import { checkResult, type Result } from '../foundation/diagnostics/result.ts'
-import { packagePath } from '../package-path.ts'
+import { checkResult, type Result } from '../diagnostics/result.ts'
 /** Verify that the committed translation prompt renders and parses as documented. */
 
 import { readFileSync } from 'node:fs'
@@ -15,7 +14,7 @@ import {
   type TranslationExample,
 } from './translation-prompt.ts'
 
-export function checkTranslationPrompt(root: string, snapshot = false): Result {
+export function checkTranslationPrompt(root: string, packageRoot: string, snapshot = false): Result {
 const output: string[] = []
 
 try {
@@ -26,19 +25,19 @@ try {
   // churn the prompt snapshot. Each pair mirrors the other side's structure and uses
   // terminology-table forms.
   const examplePaths = [
-    ['src/i18n/fixtures/translation-prompt/examples/product.md', 'src/i18n/fixtures/translation-prompt/examples/product.zh.md'],
-    ['src/i18n/fixtures/translation-prompt/examples/rules.md', 'src/i18n/fixtures/translation-prompt/examples/rules.zh.md'],
+    ['src/foundation/i18n/examples/translation-prompt/examples/product.md', 'src/foundation/i18n/examples/translation-prompt/examples/product.zh.md'],
+    ['src/foundation/i18n/examples/translation-prompt/examples/rules.md', 'src/foundation/i18n/examples/translation-prompt/examples/rules.zh.md'],
     [
-      'src/i18n/fixtures/translation-prompt/examples/agent-note.md',
-      'src/i18n/fixtures/translation-prompt/examples/agent-note.zh.md',
+      'src/foundation/i18n/examples/translation-prompt/examples/agent-note.md',
+      'src/foundation/i18n/examples/translation-prompt/examples/agent-note.zh.md',
     ],
   ] as const
   const examples: TranslationExample[] = examplePaths.map(([english, chinese]) => ({
-    english: readFileSync(packagePath(english), 'utf8'),
-    chinese: readFileSync(packagePath(chinese), 'utf8'),
+    english: readFileSync(join(packageRoot, english), 'utf8'),
+    chinese: readFileSync(join(packageRoot, chinese), 'utf8'),
   }))
-  const sourceDocument = readFileSync(packagePath('src/i18n/fixtures/translation-prompt/snapshot-note.md'), 'utf8')
-  const recordedResponse = readFileSync(packagePath('src/i18n/fixtures/translation-prompt/response.txt'), 'utf8')
+  const sourceDocument = readFileSync(join(packageRoot, 'src/foundation/i18n/examples/translation-prompt/snapshot-note.md'), 'utf8')
+  const recordedResponse = readFileSync(join(packageRoot, 'src/foundation/i18n/examples/translation-prompt/response.txt'), 'utf8')
   const documented = documentedTranslationPromptPlaceholders(document)
   if (documented.join('\n') !== TRANSLATION_PROMPT_PLACEHOLDERS.join('\n')) {
     throw new Error(`placeholder table must list exactly: ${TRANSLATION_PROMPT_PLACEHOLDERS.join(', ')}`)

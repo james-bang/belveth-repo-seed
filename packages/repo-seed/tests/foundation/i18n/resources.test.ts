@@ -18,7 +18,7 @@ function fixture(t: TestContext) {
   writeFileSync(join(root, 'rules/terms.md'), '| English | 中文 |\n|---|---|\n| UniqueDirectory | 唯一术语标记 |\n');
   writeFileSync(join(root, 'docs/guide.md'), '# Guide\n\nEnglish | [中文](guide.zh.md)\n\nUniqueDirectory has an owner.\n');
   writeFileSync(join(root, 'docs/guide.zh.md'), '# 指南\n\n[English](guide.md) | 中文\n\n唯一目录有维护者。\n');
-  const cli = resolve(import.meta.dirname, '../../dist/cli.js');
+  const cli = resolve(import.meta.dirname, '../../../dist/cli.js');
   const invoke = (...args: string[]) => spawnSync(process.execPath, [cli, '--project', root, 'i18n', ...args], { cwd: tmpdir(), env, encoding: 'utf8' });
   const confirm = invoke('confirm', 'docs/guide.md');
   assert.equal(confirm.status, 0, confirm.stderr);

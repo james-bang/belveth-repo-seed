@@ -67,15 +67,15 @@ npx --no-install repo-seed lint
 
 ### 安装与迁移边界
 
-Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。已有 `@belveth/cli` 宿主需要更新依赖和源码链接，将 `bv seed` 改为 `repo-seed init`，其他 `bv` 调用改为 `repo-seed`。已注册的 Git driver 按[合并驱动流程](src/i18n/merge-setup.zh.md)更新。审查并合并已采用的指令与 Skills，保留宿主定制；init 保留已有文件，不修复其中的链接。新命令、源码链接和宿主检查可用后，再移除旧依赖。现有配置、配对记录、Notes 封存和 Git 历史保留原归属。旧命令与旧子命令不提供转发别名。
+Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。已有 `@belveth/cli` 宿主需要更新依赖和源码链接，将 `bv seed` 改为 `repo-seed init`，其他 `bv` 调用改为 `repo-seed`。已注册的 Git driver 按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)更新。审查并合并已采用的指令与 Skills，保留宿主定制；init 保留已有文件，不修复其中的链接。新命令、源码链接和宿主检查可用后，再移除旧依赖。现有配置、配对记录、Notes 封存和 Git 历史保留原归属。旧命令与旧子命令不提供转发别名。
 
 Reference、Guide、Testing 和 Postmortem 可选资源保留在安装包 `assets/docs/` 中。未声明 `checks` 的已有配置保持 Wiki-only。范围与术语的补充需要显式审查，重复 init 不会合并它们。
 
 独立工具目录安装可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 `node_modules/@belveth/repo-seed`。这种布局需要显式适配链接并检查宿主链接；完整快速接入使用宿主本地安装。安装、init 和 lint 不注册 Git driver，也不删除已有 Skills。
 
-旧 `bv-legacy verify-*` 检查由 `repo-seed lint` 聚合承接；配对写入改为 `repo-seed i18n confirm`，简报改为 `repo-seed i18n brief`，归档写入改为 `repo-seed notes seal --base <commit>`。sidecar、恢复历史和归档格式保留。已有宿主按[配置流程](#configuration-layout)移动清单。Git driver 已注册的宿主按[合并驱动说明](src/i18n/merge-setup.zh.md)更新路径并验证；不能把修改脚本路径当成自动完成迁移。
+旧 `bv-legacy verify-*` 检查由 `repo-seed lint` 聚合承接；配对写入改为 `repo-seed i18n confirm`，简报改为 `repo-seed i18n brief`，归档写入改为 `repo-seed notes seal --base <commit>`。sidecar、恢复历史和归档格式保留。已有宿主按[配置流程](#configuration-layout)移动清单。Git driver 已注册的宿主按[合并驱动说明](src/foundation/i18n/merge-setup.zh.md)更新路径并验证；不能把修改脚本路径当成自动完成迁移。
 
-简报术语可以在配对清单中选择，见 [i18n 配置](src/i18n/README.zh.md#internals)。
+简报术语可以在配对清单中选择，见 [i18n 配置](src/foundation/i18n/README.zh.md#internals)。
 
 ### 维护包内资源
 
@@ -119,7 +119,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 同步更新采用的文档、Skills 与根指令。根 AGENTS.md 统一维护任务方法、事实归属与实际检查命令。init 保留已有文件，不修复旧链接，也不合并根指令；它不创建单独的 .agents/README。已采用该导航的宿主先迁移有效的自定义指引并修复入站链接，再整体移除英文、中文与配对记录。只移除其专属扫描与配对条目，保留其他范围、确认记录与冻结历史。这些设置由 CLI 解释，放入该目录不代表所有 Agent 通用的配置标准。
 
-保留文档 sidecar、Git 历史、确认对象与冻结 Notes。仅移动配置无需重新确认配对；编辑过的双语文档须审查后才确认。配置移动与已审查链接一起暂存，`repo-seed i18n check --cached <pair>` 从索引读取新清单。普通 clone 通过既有历史恢复已提交的确认正文。Git driver 注册仍须显式执行；更新采用的路径引用，并按[合并驱动流程](src/i18n/merge-setup.zh.md)验证。
+保留文档 sidecar、Git 历史、确认对象与冻结 Notes。仅移动配置无需重新确认配对；编辑过的双语文档须审查后才确认。配置移动与已审查链接一起暂存，`repo-seed i18n check --cached <pair>` 从索引读取新清单。普通 clone 通过既有历史恢复已提交的确认正文。Git driver 注册仍须显式执行；更新采用的路径引用，并按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)验证。
 
 运行 `repo-seed lint`；选定 i18n 时再运行 `repo-seed i18n check <pair>`。初始化前审查 `repo-seed init --dry-run`。init 与 lint 拒绝仍存在根 `.belveth/` 的项目，包括新旧位置并存与仅选择 Wiki 的情况；初始化不会在此情况下写入。检查只读取新位置，不回退旧文件。仅选择 Wiki 的宿主会获得其配置、公共契约与 Pack，不交付 Skills、Notes 或共享文档规则。
 
@@ -141,7 +141,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 ## 结果与验证
 
-包内保留运行源码、CLI 资源和来源声明。仓库测试、其清理辅助脚本与预期快照归开发检出，不随包交付。[翻译提示词样例](src/i18n/fixtures/translation-prompt/)是安装后提示词检查的输入，继续随包保留。以下开发命令从源码工作区运行。
+包内保留运行源码、CLI 资源和来源声明。仓库测试、其清理辅助脚本与预期快照归开发检出，不随包交付。[翻译提示词样例](src/foundation/i18n/examples/translation-prompt)是安装后提示词检查的输入，继续随包保留。以下开发命令从源码工作区运行。
 
 退出 `0` 表示完成且无问题，`1` 表示文档问题，`2` 表示配置或执行失败；init 不使用 `1`。lint 只读。`--json` 输出单个对象，包含状态、诊断、失败和实际执行范围；诊断行列从一开始。部分完成不能通过。
 

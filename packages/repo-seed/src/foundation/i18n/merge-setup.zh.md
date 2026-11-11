@@ -42,8 +42,10 @@ description: "显式配置本地 Git driver，在配对无法验证时保留可�
 
 ```sh
 git config --local merge.dsh-translation-pairing.name "Bilingual pairing records"
-git config --local merge.dsh-translation-pairing.driver "sh node_modules/@belveth/repo-seed/src/i18n/merge-translation-pairing-driver.sh %O %A %B %P"
+git config --local merge.dsh-translation-pairing.driver "sh node_modules/@belveth/repo-seed/src/foundation/i18n/merge-translation-pairing-driver.sh %O %A %B %P"
 ```
+
+已有安装若登记了 `src/i18n/merge-translation-pairing-driver.sh`，升级后须显式用上方命令替换该 driver 值。先核对 origin、scope 与 attributes，保留其他 Git 值和属性。安装或探测新运行时不会改写既有登记。
 
 <a id="section-4"></a>
 
@@ -55,7 +57,7 @@ git config --local merge.dsh-translation-pairing.driver "sh node_modules/@belvet
 
 ## 缩小合并范围
 
-让属性归属与[活动双语范围](../../assets/docs/i18n/README.zh.md#leave-and-rejoin)保持一致。如果宽泛的 `*.i18n.yaml` 规则由本次采用拥有，将其替换为仅选择活动 sidecar 的模式。保留其他属性与策略。例如，仅 Guide 目录仍活跃时，宿主拥有的规则为：
+让属性归属与[活动双语范围](../../../assets/docs/i18n/README.zh.md#leave-and-rejoin)保持一致。如果宽泛的 `*.i18n.yaml` 规则由本次采用拥有，将其替换为仅选择活动 sidecar 的模式。保留其他属性与策略。例如，仅 Guide 目录仍活跃时，宿主拥有的规则为：
 
 ```text
 docs/guide/**/*.i18n.yaml merge=dsh-translation-pairing

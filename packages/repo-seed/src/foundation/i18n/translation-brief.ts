@@ -6,12 +6,12 @@
  * rows those changes touch, first-occurrence movement notes, and a digest of
  * the binding update rules. The unit mapping, mechanical code splice, and
  * first-occurrence tracking follow the incremental-pipeline planner mechanics.
- * The CLI wrapper is `src/i18n/gen-translation-brief.ts`; the workflow that
+ * The CLI wrapper is `src/foundation/i18n/gen-translation-brief.ts`; the workflow that
  * consumes the briefing is `.agents/skills/dsh-translate-docs/SKILL.md`.
  */
 
 import type { Nodes } from 'mdast'
-import { parseMarkdown } from '../foundation/markdown/parse.ts'
+import { parseMarkdown } from '../markdown/parse.ts'
 
 /** One block-level span of a Markdown document, in document order. */
 export interface MarkdownSpan {

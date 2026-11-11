@@ -208,7 +208,7 @@ packages/repo-seed/
 
 [通用 Markdown 解析](../../packages/repo-seed/src/foundation/markdown/parse.ts)使用 `fromMarkdown + GFM`；[OKF 执行器](../../packages/repo-seed/src/foundation/okf/run.ts)使用 `unified + GFM + YAML Frontmatter`。相同 Frontmatter 在两条管线中可以产生不同节点、标题和链接。此次保留两种语义入口，不建立全局文档对象，也不让所有调用方切换到其中一种解析方式。
 
-YAML 的配置读取、Frontmatter 语法检查和字段定位保持原有错误策略与选项。特别是 [i18n sidecar](../../packages/repo-seed/src/i18n/translation-pairing-record.ts)继续使用严格的两份 Markdown 文件名与两个 40 位哈希协议，不能替换为通用 YAML 解析。Notes 状态和章节继续按自身文本格式检查。
+YAML 的配置读取、Frontmatter 语法检查和字段定位保持原有错误策略与选项。特别是 [i18n sidecar](../../packages/repo-seed/src/foundation/i18n/translation-pairing-record.ts)继续使用严格的两份 Markdown 文件名与两个 40 位哈希协议，不能替换为通用 YAML 解析。Notes 状态和章节继续按自身文本格式检查。
 
 OKF 内置字段定义继续随代码交付，Markdown 契约继续供人和 Agent 阅读。`okf-frontmatter/paths.ts` 中的 `.agents/config/okf` 当前只是内部输入标签，不代表要创建的宿主目录。重构不引入额外 Schema 生成器；无消费标签或导出的删除另做定向证明，不混入位置迁移。
 
@@ -228,7 +228,7 @@ YAML 语法错误仍阻止该文档的 OKF 与 Schema 检查，Markdownlint 仍�
 
 这是一项显式安装路径迁移。已有 Git 配置可能写入旧 shell 路径，已交付 Markdown 可能链接旧源码。更新随包配置说明与模板，在新安装及基线包升级中验证，并说明既有宿主如何自行迁移注册、刷新受影响的链接。保留无关 Git 配置与属性，初始化不静默改写它们；宿主完成注册迁移前保留旧安装版本。CLI 名称、driver 配置键、配对记录、快照 refs 和封存格式不变。最终设计不承诺旧深层源码路径兼容，也不无限保留 `src/i18n/`；已知注册尚未迁移时必须如实报告缺口。
 
-[package-path.ts](../../packages/repo-seed/src/package-path.ts)同时服务源码与 bundle，保留在 src 根。CLI 将它解析出的包/资源路径传给 foundation。seed 行为归 `foundation/resources/`，把当前基于 `import.meta.url` 的资源定位改为接收这个显式输入；不得在搬动文件后调整相对父级数量，也不得让基础层导入根定位锚点。公开 CLI 入口保持兼容，上文明示的已知源码/launcher 路径需要迁移；未知内部源码深层导入不在兼容承诺内。原先指向 `src/notes/`、`src/modules/wiki/` 且仍有效的资源链接也须承接到 `src/modules/` 新归属。
+[package-path.ts](../../packages/repo-seed/src/package-path.ts)同时服务源码与 bundle，保留在 src 根。CLI 将它解析出的包/资源路径传给 foundation。seed 行为归 `foundation/resources/`，把当前基于 `import.meta.url` 的资源定位改为接收这个显式输入；不得在搬动文件后调整相对父级数量，也不得让基础层导入根定位锚点。公开 CLI 入口保持兼容，上文明示的已知源码/launcher 路径需要迁移；未知内部源码深层导入不在兼容承诺内。原先指向 `src/notes/`、`src/wiki/` 且仍有效的资源链接也须承接到 `src/modules/` 新归属。
 
 许可署名、已封存 Notes 的字节和位置、manifest、已有确认对象与 refs、历史引用的提交/原路径/锚点均保留。来源历史继续使用既有留档提交，不刷新迁移哈希或恢复旧副本。冻结 Notes 的历史源码链接保持原样，目标按对应 Git 版本读取，不恢复为当前源码副本。
 

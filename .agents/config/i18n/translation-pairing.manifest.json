@@ -8,7 +8,7 @@
     "docs/**/*.md",
     "packages/repo-seed/assets/docs/**/*.md",
     "packages/repo-seed/assets/.agents/notes/**/*.md",
-    "packages/repo-seed/src/i18n/merge-setup.md"
+    "packages/repo-seed/src/foundation/i18n/merge-setup.md"
   ],
   "ignore": [
     ".agents/notes/archived/**",

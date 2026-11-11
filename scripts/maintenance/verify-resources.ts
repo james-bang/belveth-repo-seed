@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { readMaterials } from '../../packages/repo-seed/src/resources.ts'
 import { checkLinks } from '../../packages/repo-seed/src/foundation/checks/docs/verify-md-links.ts'
-import { checkPairing } from '../../packages/repo-seed/src/i18n/verify-translation-pairing.ts'
+import { checkPairing } from '../../packages/repo-seed/src/foundation/i18n/verify-translation-pairing.ts'
 
 const root = mkdtempSync(join(tmpdir(), 'bv-resource-check-'))
 try {

@@ -20,7 +20,7 @@ Check paired documents, confirm reviewed content, and inspect changes against th
 
 ## Maintenance flow
 
-Follow the [pairing rules](../../assets/docs/i18n/README.md) for scope, translation review, and durable Git recovery. From the repository root, replace `<pair>` with an in-scope document path and run the stable tool entry point (or its host-defined alias):
+Follow the [pairing rules](../../../assets/docs/i18n/README.md) for scope, translation review, and durable Git recovery. From the repository root, replace `<pair>` with an in-scope document path and run the stable tool entry point (or its host-defined alias):
 
 ```sh
 repo-seed i18n check <pair>
@@ -44,7 +44,7 @@ Diagnostics name the affected source, translation or consistency-record file. Li
 
 [verify-translation-pairing.ts](verify-translation-pairing.ts) coordinates checking and confirmation. [translation-pairing.ts](translation-pairing.ts) owns scope and structural comparison, [translation-pairing-record.ts](translation-pairing-record.ts) owns record paths and parsing, and [translation-pairing-git.ts](translation-pairing-git.ts) owns Git content access and snapshots.
 
-[gen-translation-brief.ts](gen-translation-brief.ts) loads confirmed text and renders a brief through [translation-brief.ts](translation-brief.ts). [translation-links.ts](translation-links.ts) checks link locales and normalizes targets for comparison. [translation-pairing.manifest.json](../../assets/.agents/config/i18n/translation-pairing.manifest.json) defines `include` and `ignore` globs plus explicit `excluded` exceptions. Includes match English anchor paths; all three artifacts share that scope. `ignore` skips active maintenance while allowing existing triplets; `excluded` forbids a translation and sidecar. Review scope changes under the pairing contract.
+[gen-translation-brief.ts](gen-translation-brief.ts) loads confirmed text and renders a brief through [translation-brief.ts](translation-brief.ts). [translation-links.ts](translation-links.ts) checks link locales and normalizes targets for comparison. [translation-pairing.manifest.json](../../../assets/.agents/config/i18n/translation-pairing.manifest.json) defines `include` and `ignore` globs plus explicit `excluded` exceptions. Includes match English anchor paths; all three artifacts share that scope. `ignore` skips active maintenance while allowing existing triplets; `excluded` forbids a translation and sidecar. Review scope changes under the pairing contract.
 
 The pairing manifest may set terminology to a project-relative file for briefs; the default is docs/i18n/terminology.md. Explicit paths must stay inside the project and cannot traverse symlinks. Missing files fail without a replacement. This field does not relocate seed output. Prompt validation reads docs/i18n under its selected project; repository maintainers can select package assets with the existing --project option.
 
@@ -52,7 +52,7 @@ The pairing manifest may set terminology to a project-relative file for briefs; 
 
 ## Validation
 
-[Development validation](../../README.md#validation) covers pairing and scope, committed and uncommitted recovery, one-sided drift, missing objects and mechanical updates. Run the host documentation aggregate as well; its configured corpus must include every document that the host promises to maintain bilingually.
+[Development validation](../../../README.md#validation) covers pairing and scope, committed and uncommitted recovery, one-sided drift, missing objects and mechanical updates. Run the host documentation aggregate as well; its configured corpus must include every document that the host promises to maintain bilingually.
 
 <a id="dev-note"></a>
 

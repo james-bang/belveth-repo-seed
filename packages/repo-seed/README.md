@@ -67,15 +67,15 @@ The default bilingual scope includes README files and `docs/`. Preserve the host
 
 ### Installation and migration boundaries
 
-Repo Seed is a BelVeth product, distributed as `@belveth/repo-seed` with the `repo-seed` executable. Existing `@belveth/cli` hosts must update their dependency and source links, replace `bv seed` with `repo-seed init`, and replace other `bv` invocations with `repo-seed`. Update a registered Git driver through the [merge-driver procedure](src/i18n/merge-setup.md). Review and merge adopted instructions and Skills while preserving host customizations; init preserves existing files and does not repair their links. After the new command, source links and host checks work, remove the old dependency. Existing configuration, pairing records, Notes seals and Git history remain in place. The old executable and subcommand have no forwarding aliases.
+Repo Seed is a BelVeth product, distributed as `@belveth/repo-seed` with the `repo-seed` executable. Existing `@belveth/cli` hosts must update their dependency and source links, replace `bv seed` with `repo-seed init`, and replace other `bv` invocations with `repo-seed`. Update a registered Git driver through the [merge-driver procedure](src/foundation/i18n/merge-setup.md). Review and merge adopted instructions and Skills while preserving host customizations; init preserves existing files and does not repair their links. After the new command, source links and host checks work, remove the old dependency. Existing configuration, pairing records, Notes seals and Git history remain in place. The old executable and subcommand have no forwarding aliases.
 
 Optional Reference, Guide, Testing and Postmortem resources remain in the installed `assets/docs/` tree. Existing configuration without `checks` stays Wiki-only. Review additions to scope and terminology explicitly; repeated init does not merge them.
 
 A separate tools-directory installation can execute the CLI with `--project`, but delivered source links address host `node_modules/@belveth/repo-seed`. That layout requires explicit link adaptation and a host link check; use host-local installation for the complete quick start. Installation, init and lint do not register Git drivers or delete existing Skills.
 
-Old `bv-legacy verify-*` checks are covered by aggregate `repo-seed lint`; pairing writes become `repo-seed i18n confirm`, briefs become `repo-seed i18n brief`, and archive writes become `repo-seed notes seal --base <commit>`. Sidecars, recovery history and archive formats remain. Existing hosts move their manifests through the [configuration procedure](#configuration-layout). Hosts with a registered Git driver update and verify it through the [merge-driver procedure](src/i18n/merge-setup.md); changing a script path alone does not establish completed migration.
+Old `bv-legacy verify-*` checks are covered by aggregate `repo-seed lint`; pairing writes become `repo-seed i18n confirm`, briefs become `repo-seed i18n brief`, and archive writes become `repo-seed notes seal --base <commit>`. Sidecars, recovery history and archive formats remain. Existing hosts move their manifests through the [configuration procedure](#configuration-layout). Hosts with a registered Git driver update and verify it through the [merge-driver procedure](src/foundation/i18n/merge-setup.md); changing a script path alone does not establish completed migration.
 
-Briefing terminology can be selected in the pairing manifest; see [i18n configuration](src/i18n/README.md#internals).
+Briefing terminology can be selected in the pairing manifest; see [i18n configuration](src/foundation/i18n/README.md#internals).
 
 ### Maintain packaged resources
 
@@ -119,7 +119,7 @@ Move the existing root `.belveth/` configuration into `.agents/config/`: keep co
 
 Update adopted documents, Skills and root instructions. Root AGENTS.md owns task methods, factual owners and actual check commands. Init preserves existing files and does not repair their old links or merge root instructions. It does not create a separate .agents/README. If a host previously adopted that navigation, first transfer valid custom guidance and repair inbound links, then remove its English, Chinese and pairing-record files together. Remove only their dedicated scan and pairing entries; retain other scope, confirmations and frozen history. The CLI interprets these settings; their location is not a universal Agent configuration standard.
 
-Keep document sidecars, Git history, confirmation objects and frozen Notes. Moving configuration alone does not require reconfirming pairs. Review any edited bilingual documents before confirming them. Stage the configuration move with reviewed link updates; `repo-seed i18n check --cached <pair>` reads the new manifest from the index. Ordinary clones recover committed confirmation text through existing history. Git driver registration remains explicit; update adopted path references and verify the driver through the [merge-driver procedure](src/i18n/merge-setup.md).
+Keep document sidecars, Git history, confirmation objects and frozen Notes. Moving configuration alone does not require reconfirming pairs. Review any edited bilingual documents before confirming them. Stage the configuration move with reviewed link updates; `repo-seed i18n check --cached <pair>` reads the new manifest from the index. Ordinary clones recover committed confirmation text through existing history. Git driver registration remains explicit; update adopted path references and verify the driver through the [merge-driver procedure](src/foundation/i18n/merge-setup.md).
 
 Run `repo-seed lint` and, when i18n is selected, `repo-seed i18n check <pair>`. Review `repo-seed init --dry-run` before seeding. Init and lint reject a remaining root `.belveth/`, including mixed layouts and Wiki-only projects, before initialization writes. Readers use the new locations without old-path fallback. A Wiki-only host receives its configuration, the shared contract and Pack; it receives no Skills, Notes or shared documentation rules.
 
@@ -141,7 +141,7 @@ Use `repo-seed lint` for daily checks; hosts adopting translation prompts additi
 
 ## Results and validation
 
-The package includes runtime source, CLI resources and source notices. Repository tests, their cleanup helper and golden snapshots stay in the development checkout and are excluded from the package. The [translation-prompt examples](src/i18n/fixtures/translation-prompt/) are inputs to the installed prompt checker and remain included. Run the development commands below from the source workspace.
+The package includes runtime source, CLI resources and source notices. Repository tests, their cleanup helper and golden snapshots stay in the development checkout and are excluded from the package. The [translation-prompt examples](src/foundation/i18n/examples/translation-prompt) are inputs to the installed prompt checker and remain included. Run the development commands below from the source workspace.
 
 Exit `0` means completed without findings; `1` means document findings; `2` means configuration or execution failure. Init does not use `1`. Lint is read-only. `--json` emits one object with status, findings, failures and actual execution coverage; diagnostic line/column numbers start at one. A partial run cannot pass.
 

@@ -1,13 +1,14 @@
+import { packagePath } from './package-path.ts';
 import { Command, CommanderError } from 'commander';
 import { spawnSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
 import { projectRoot } from './foundation/repository/paths.ts';
 import { seed } from './seed.ts';
 import { lint } from './lint.ts';
-import { checkPairing } from './i18n/verify-translation-pairing.ts';
-import { translationBrief } from './i18n/gen-translation-brief.ts';
-import { mergePairing } from './i18n/merge-translation-pairing.ts';
-import { checkTranslationPrompt } from './i18n/verify-translation-prompt.ts';
+import { checkPairing } from './foundation/i18n/verify-translation-pairing.ts';
+import { translationBrief } from './foundation/i18n/gen-translation-brief.ts';
+import { mergePairing } from './foundation/i18n/merge-translation-pairing.ts';
+import { checkTranslationPrompt } from './foundation/i18n/verify-translation-prompt.ts';
 import { checkArchive } from './notes/verify-archived-agent-notes.ts';
 import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
 import { message, type Result } from './foundation/diagnostics/result.ts';
@@ -53,7 +54,7 @@ i18n.command('brief').argument('[pairs...]', 'Pair files').option('--apply', 'Ap
   .action((pairs, options, command) => output(translationBrief(rootOf(command, true), [...(options.apply ? ['--apply'] : []), ...pairs]), true));
 i18n.command('check-prompt').option('--snapshot', 'Print the rendered request and recorded response')
   .action((options, command) => {
-    const result = checkTranslationPrompt(rootOf(command), options.snapshot);
+    const result = checkTranslationPrompt(rootOf(command), packagePath(''), options.snapshot);
     if (options.snapshot && !json && result.status === 'passed') process.stdout.write(result.output!.join(''));
     else output(result);
   });

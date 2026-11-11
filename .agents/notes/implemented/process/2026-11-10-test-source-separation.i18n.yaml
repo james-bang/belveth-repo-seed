@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-11-10-test-source-separation.md
-2026-11-10-test-source-separation.md: 858b02acf9473591fe222e74f527e4c25552b442
-2026-11-10-test-source-separation.zh.md: e6c7827f45eb30fca6c0892111e8035402a0e9d7
+2026-11-10-test-source-separation.md: e8078fba9193f25d45c7409c6c19f89dc1a5af6c
+2026-11-10-test-source-separation.zh.md: 8ef924d0767f2f64ec20caad83654f735a9a89d3
