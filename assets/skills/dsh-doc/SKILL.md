@@ -59,6 +59,8 @@ Select a template by the document’s job and the target project’s verified co
 - [Library](templates/package-library.md): explain callable entry points and caller obligations, without inventing activation steps.
 - [Configuration bundle](templates/package-bundle.md): explain an actual installable collection or configuration layer, including activation, override, removal, and failure semantics.
 
+For a host adopting the package format, record each English README path and verified kind in `docs.packageReadmes`, for example `packages/parser/README.md: package-library`. Include the page in the documentation scope. Run `repo-seed lint` to check kind and description in both in-scope languages and the English Summary (at most 100 words). Leaf packages also require Table of Contents and Dev Note, with 概述, 目录 and 开发备注 in Chinese. Group maps keep their own navigation. Confirm model-visible effects and limitations against the actual consumer; bind any specialized checks in the host.
+
 Read the document’s owning content requirements before its template. Preserve the project’s existing format and parser requirements. Introduce a new kind only if the project has a real template-selection consumer and an unambiguous owner; update its mapping and focused checks together.
 
 ## Voice rules

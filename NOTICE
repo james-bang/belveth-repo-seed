@@ -49,6 +49,9 @@ deepseek-harness, including sources at commits
 c291e7961a515f6d7af9304e7fd1d257929aef26 and
 27f4e39e66cb98f5d7812b7c86abc8f943bc3cbb.
 
+The shared Skill alignment also uses revision
+fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159 as its behavioral reference.
+
 The following upstream license applies to those materials. Preserve this
 notice when adopting them; the seed LICENSE separately retains its copyright.
 

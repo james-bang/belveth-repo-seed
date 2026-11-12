@@ -3,7 +3,7 @@
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { gfmFromMarkdown } from 'mdast-util-gfm'
 import { gfm } from 'micromark-extension-gfm'
-import type { Nodes } from 'mdast'
+import type { Nodes, Root } from 'mdast'
 
 /** Rendered text of one parsed Markdown heading. */
 export interface MarkdownHeadingLine {
@@ -12,7 +12,7 @@ export interface MarkdownHeadingLine {
 }
 
 /** Parse GitHub-flavored Markdown with the repository's standard extensions. */
-export function parseMarkdown(source: string): Nodes {
+export function parseMarkdown(source: string): Root {
   return fromMarkdown(source, { extensions: [gfm()], mdastExtensions: [gfmFromMarkdown()] })
 }
 

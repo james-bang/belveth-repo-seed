@@ -18,7 +18,7 @@ Use the metadata required by the owning module or parser. If it uses a `descript
 
 ## The kind system
 
-The [optional templates](../SKILL.md#kind-system-and-templates) distinguish a group map, component reference, library, and configuration bundle by consumer behavior. They do not require `kind` frontmatter. If the target project already selects templates by `kind`, read its actual mapping and use only supported values. A new value requires a distinct template, an unambiguous owner, and the project’s focused mapping check. Verify the manifest, entry, loader, and activation before classifying; folder names and dependency installation alone are insufficient.
+The [optional templates](../SKILL.md#kind-system-and-templates) distinguish a group map, component reference, library, and configuration bundle by consumer behavior. For a page enrolled through `docs.packageReadmes`, the declared kind and the frontmatter must agree. If the target project already selects templates by `kind`, read its actual mapping and use only supported values. A new value requires a distinct template, an unambiguous owner, and the project’s focused mapping check. Verify the manifest, entry, loader, and activation before classifying; folder names and dependency installation alone are insufficient.
 
 ## Description quality
 

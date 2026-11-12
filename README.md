@@ -154,6 +154,8 @@ Use `repo-seed lint` for daily checks; hosts adopting translation prompts additi
 
 ### Document checks
 
+Hosts may set `docs.packageReadmes` to a mapping such as `{packages/parser/README.md: package-library}`. Use exact English README paths in the docs scope. Choose package-group, package-reference, package-library or package-bundle from the actual consumption model. Lint checks the declared kind and nonempty description in both in-scope languages. Each English page needs a Summary of at most 100 whitespace-delimited words. Leaf packages also require Table of Contents and Dev Note; their Chinese headings are 概述, 目录 and 开发备注.
+
 The docs check reads repository-relative globs from docs.include and docs.ignore; both lists are required and include must be nonempty. Ignored documents remain valid inbound-link targets, including their anchors. Relative targets and Markdown anchors must exist; external URLs are not fetched. Paragraph checks reject prose split across physical lines, preserving tables and code fences. docs.budgets checks only its listed files; missing files, invalid ceilings and exceeded budgets fail.
 
 The same docs selection checks direct .agents/skills directories containing agents/openai.yaml against sibling SKILL.md frontmatter. disable-model-invocation and policy.allow_implicit_invocation must agree on manual-only behavior; a manual-only Skill cannot set user-invocable to false. Skills without agents/openai.yaml are outside this metadata check. It reports mismatches without rewriting files and does not establish Skill quality or actual invocation support. Skills is not a separate check name. Unselected capability guidance is omitted from newly delivered materials; retained Skill links receive no missing-target exemption.

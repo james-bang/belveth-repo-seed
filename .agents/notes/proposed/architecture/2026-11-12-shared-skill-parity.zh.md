@@ -105,6 +105,8 @@ DSH 的 `references/historical-patterns.md` 用真实决策区分“没有静态
 
 依据：[seed 正文](../../../../assets/skills/agent-experience/SKILL.md)、[DSH 正文](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/packages/preset/agent-preset/skills/agent-experience/SKILL.md)。
 
+包格式由宿主显式登记英文 README 路径和四种类型。文档聚合检查真实 Markdown 标题和英文摘要上限。DSH 的 doc-quick 还运行类型摘录、元数据、模型体验和限制章节检查，doc-sync 增加网站构建与投影测试。宿主的模型、摘录与网站专项需绑定实际消费者。
+
 ## 实施顺序
 
 | 批次 | 实施内容 | 进入下一批前的证据 |

@@ -2,7 +2,7 @@
 
 Use for a map of related components, regardless of directory layout. Link direct children by responsibility; each child owns its detailed contract.
 
-This is an optional writing skeleton, not a machine-checked package kind. Use the target format’s metadata if required; a description should say what the page covers and when to read it. Replace placeholders with verified project facts and retain only applicable sections. Use the [hierarchy rules](../references/structure-hierarchy.md#documentation-hierarchy); this navigation page has no runtime contract of its own.
+For pages enrolled in the [package README format](../SKILL.md#kind-system-and-templates), set `kind: package-group` and supply a nonempty description. Other pages follow their host format; a description should say what the page covers and when to read it. Replace placeholders with verified project facts and retain only applicable sections. Use the [hierarchy rules](../references/structure-hierarchy.md#documentation-hierarchy); this navigation page has no runtime contract of its own.
 
 ## Suggested page
 
@@ -10,9 +10,13 @@ This is an optional writing skeleton, not a machine-checked package kind. Use th
 
 Name the actual subject. Follow the project-selected format for any additional title metadata or navigation.
 
-### Summary and contents
+## Summary
 
-Write three to five sentences covering reader-visible capability, when to choose it, main cost, and the most important boundary. Add links to the actual sections. Honor the owning format’s size constraints; no product-specific Summary gate is assumed.
+Write three to five sentences covering reader-visible capability, when to choose it, main cost, and the most important boundary. Keep the English Summary within 100 words on enrolled pages.
+
+## Table of Contents
+
+Link to the actual sections.
 
 ## Components
 

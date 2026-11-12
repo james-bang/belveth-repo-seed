@@ -105,6 +105,8 @@ The instruction files compare byte for byte. This skill guides model-facing tool
 
 Sources include [seed instructions](../../../../assets/skills/agent-experience/SKILL.md), [DSH instructions](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/packages/preset/agent-preset/skills/agent-experience/SKILL.md).
 
+Package format adoption uses an explicit host map from English README paths to the four package kinds. The docs aggregate checks real Markdown headings and the English Summary limit. DSH doc-quick also runs type equivalence, metadata, model-experience and limitations checks; doc-sync adds the site build and projection tests. Host-specific model, excerpt and website checks need their actual consumers.
+
 ## Delivery order
 
 | Batch | Work | Evidence before proceeding |

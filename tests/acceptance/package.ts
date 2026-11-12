@@ -173,6 +173,13 @@ try {
   const hostRules = '# Host instructions\n\nPreserve the project rules.\n\n' + entry + '\n'
   writeFileSync(join(minimal, 'AGENTS.md'), hostRules)
   minimalRun('quick-start first lint', ['lint'])
+  const packagePage = 'packages/parser/README.md'
+  writeDocsConfig(minimal, { include: ['README.md', packagePage, '.agents/**/*.md', 'AGENTS.md'], packageReadmes: { [packagePage]: 'package-library' } })
+  const packageBody = '---\ndescription: Parser\nkind: package-library\n---\n# Parser\n\n## Summary\n\nWORDS\n\n## Table of Contents\n\n### Dev Note\n'
+  put(minimal, packagePage, packageBody.replace('WORDS', 'word '.repeat(101).trim()))
+  minimalRun('installed package rejects a 101-word Summary', ['lint', packagePage], 1, 'Summary has 101 words')
+  put(minimal, packagePage, packageBody.replace('WORDS', 'word '.repeat(100).trim()))
+  minimalRun('installed package accepts a 100-word Summary and ordinary project homepage', ['lint'])
   const sharedReference = '.agents/references/documentation-standard.md'
   const sharedBytes = readFileSync(join(minimal, sharedReference))
   for (const path of ['.agents/references/i18n', '.agents/references/notes', '.agents/skills/dsh-translate-docs', '.agents/skills/dsh-archive-agent-notes']) assert.ok(!existsSync(join(minimal, path)), `unselected resource copied: ${path}`)
