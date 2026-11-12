@@ -14,7 +14,7 @@ Status: implemented
 
 ## Decision
 
-可复用规则和模板由 [CLI 资源源树](../../../../assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../tests/acceptance/adoption/README.zh.md)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
+可复用规则和模板由 [CLI 资源源树](../../../../assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../README.zh.md#acceptance-tests)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
 
 稳定规则、skills、工具及配套说明原样复制。宿主修改自己的入口与显式范围配置，并从模板编写新文档。Guide README 说明模块材料；宿主 README 拥有项目指南目录。保留随附的双语参考文件，不因此给单语宿主增加翻译义务。
 

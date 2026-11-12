@@ -25,7 +25,7 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 |---|---|
 | [CLI](../src/cli.ts) | Resolve the host and package paths, compose fixed calls and resource plans, present results and exit codes |
 | [Foundation](#foundation) | Six groups share formats, host access, OKF, i18n, configured checks and adoption; common results connect operations |
-| [Wiki](../src/modules/wiki/README.md) and [Notes](../src/modules/notes/README.md) | Own module policy, file scope and module-specific resources; consume foundation |
+| [Wiki](../src/modules/wiki/) and [Notes](../src/modules/notes/) | Own module policy, file scope and module-specific resources; consume foundation |
 | [Check runner](../src/foundation/checks/run.ts) | Execute supplied functions independently, preserving findings and actual coverage |
 | [Adoption](../src/foundation/adoption/materials.ts) and [initialization](../src/foundation/adoption/write.ts) | Adapt installed links and apply the selected plan while preserving existing host files |
 | Host files and Git | Retain authored content, reviewed pair snapshots and protected Notes history |
@@ -43,8 +43,8 @@ Foundation has six groups. Ordinary functions receive explicit inputs; importing
 | [formats](../src/foundation/formats) | Markdown, YAML, Frontmatter, caller-supplied Schema, links and document IDs |
 | [workspace](../src/foundation/workspace) | Host paths, file discovery, configuration reading and shared Git access |
 | [okf](../src/foundation/okf) | Knowledge-format fields, bodies, reserved files and its own remark pipeline |
-| [i18n](../src/foundation/i18n/README.md) | Pairing, reviewed snapshots, confirmation, briefing and merge |
-| [checks](../src/foundation/checks/README.md) | Configured project checks, Skills metadata, native Markdownlint and neutral result aggregation |
+| [i18n](../src/foundation/i18n/) | Pairing, reviewed snapshots, confirmation, briefing and merge |
+| [checks](../src/foundation/checks/) | Configured project checks, Skills metadata, native Markdownlint and neutral result aggregation |
 | [adoption](../src/foundation/adoption) | Package-tree reading, installed-link adaptation, file planning and missing-file writes |
 
 [Common results](../src/foundation/result.ts) are an exchange contract. Repository dependency checks enforce inward imports and an acyclic graph. Formats interprets supplied content without reading a host. Workspace reads selected inputs without owning Wiki constraints or i18n snapshot policy. Adoption calls i18n for text-preserving record adaptation.

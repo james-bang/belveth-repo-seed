@@ -90,7 +90,7 @@ npx --no-install repo-seed lint
 
 Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。初始化创建缺失资源，保留已有配置、指令、正文及 Git 历史。宿主指令需要显式审查合并；init 不覆盖定制文件，也不修复其中的链接。
 
-共享文档规则、i18n 参考材料及 Skills 交付到 .agents/references 和 .agents/skills 下，正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](src/foundation/i18n/README.zh.md#internals)。
+共享文档规则、i18n 参考材料及 Skills 交付到 .agents/references 和 .agents/skills 下，正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
 
 单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)操作。
 
@@ -150,6 +150,34 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 日常检查用 `repo-seed lint`；采用翻译提示词的项目额外运行 `repo-seed i18n check-prompt`。归档检查可用 `repo-seed lint --base <commit>` 或兼容的 `DSH_ARCHIVE_BASE_REF`，命令行优先；CI 必须提供可信基线。依赖 Git 的操作要求 `--project` 指向工作树根。撤销检查仍需遵循 Notes/i18n 退出规则，不意味着可以删除历史。
 
+<a id="document-checks"></a>
+
+### 文档检查
+
+docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两个列表都必需，include 不得为空。忽略的文档仍可作为入站链接目标，包括其锚点。相对目标及 Markdown 锚点必须存在，不抓取外部 URL。段落检查拒绝跨物理行拆分的正文，保留表格和代码围栏。docs.budgets 只检查列出的文件；缺失文件、无效上限及超限都会失败。
+
+同一 docs 选择还会读取 .agents/skills 的直接子目录，将 agents/openai.yaml 与同级 SKILL.md frontmatter 对照。disable-model-invocation 与 policy.allow_implicit_invocation 必须对仅手动调用保持一致；仅手动调用的 Skill 不得将 user-invocable 设为 false。没有 agents/openai.yaml 的 Skill 不参与此元数据检查。检查报告不一致而不改写文件，也不证明 Skill 质量或实际调用支持。Skills 不是单独的检查名。未采用 Notes 时仍交付共享 Notes 规则，Skill 链接没有目标缺失豁免。
+
+<a id="i18n-tools"></a>
+
+### 双语输入与审查
+
+[配对规则](assets/references/i18n/maintenance.zh.md)维护审查与恢复。i18n.include 匹配英文锚定路径，并选定配对的三个文件。ignore 允许已有三件套退出活动维护；excluded 禁止译文和 sidecar。选定的术语与提示词路径相对项目根，默认值为 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md。显式文件替代默认值，不回退。只读输入只允许遍历项目内的符号链接；缺失、不可读、外部、悬空及循环输入均失败。配置加载与资源写入拒绝符号链接。
+
+任一语言都可先编辑。检查配对，审查并更新对侧，再一起确认两篇文档及其 sidecar。确认将精确的已审正文存入 Git 对象和快照 refs；缺失历史对象属于错误。显式简报要求配对不同步、完整且位于范围内；自动发现也拒绝损坏或不完整的记录。简报读取术语与确认正文，不读取提示词，也不翻译正文。可选 --apply 只写入符合条件的纯代码围栏变化，审查与确认仍是独立步骤。
+
+提示词检查读取两项选定输入，可在无配置时验证默认文件；提供无效配置会失败。检查验证渲染、响应章节及随包样例，不调用模型。[合并设置](src/foundation/i18n/merge-setup.zh.md)维护显式 Git 注册、恢复与撤销。配对诊断标识相关源文、译文或 sidecar；语言链接问题保留原始行号，整对比较使用第 1 行。列表模式不输出文档问题，暂存模式保留文件与索引。结构检查不证明翻译忠实。
+
+<a id="notes-archives"></a>
+
+### Notes 与归档基线
+
+[Notes 规则](assets/references/notes/README.zh.md)维护生命周期与语义审查。检查验证生命周期/分类路径、完整文件集及英文标题/章节；可选 i18n 检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档接受英文文件或完整双语三件套。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循[归档流程](assets/skills/dsh-archive-agent-notes/SKILL.md)。
+
+归档验证优先选择 --base，其次为 DSH_ARCHIVE_BASE_REF，仅在本地只读检查时默认使用已提交 HEAD。CI 与封存必须指定可信的变更前提交。空值、零值及不可读基线会失败；不含清单的有效提交代表初始空基线。若正文与清单篡改已提交进 HEAD，需使用更早的可信基线才能识别。接入保留已有归档与清单字节，仅新宿主从空清单开始。封存先校验每个已有封存，再追加新哈希，不覆盖变化的封存。
+
+冻结路径采用历史 ignore，保留入站链接与封存校验，排除出站链接、格式与翻译维护。普通配对确认排除归档。包维护者运行 pnpm run test:acceptance:notes，验证独立安装、生命周期、伪造及 clone；宿主使用自身绑定的检查。检查通过不证明语义质量或未测平台行为。
+
 <a id="validation"></a>
 
 ## 结果与验证
@@ -191,6 +219,26 @@ pnpm run test:docs
 ### 源码检查与范围
 
 pnpm run lint 检查全部源码、测试及维护类型，pnpm run test:tools 运行 Node 与领域回归，pnpm run test:docs 检查项目文档及交付资源。验收命令检查工作区恢复、真实包安装、Notes 和接入，pnpm run test:all 运行完整集合。CI 提供可信变更前 DSH_ARCHIVE_BASE_REF；保留归档祖先及配对快照 refs。仓库专用退出检查仍归 scripts/maintenance/。
+
+<a id="test-ownership"></a>
+
+### 测试归属与报告
+
+测试、样例、权限辅助文件及 golden 输出归源码检出。Node 发现 tests/**/*.test.ts，Vitest 只发现 tests/**/*.spec.ts，TypeScript 同时检查源码、测试及维护工具。测试按 foundation/module 归属组织，跨领域命令测试归 tests/cli，验收归 tests/acceptance。依赖检查约束导入方向，包括没有导入的文件。i18n 清理辅助文件服务其测试消费方，移除样例前先解除别名，没有独立命令。
+
+提示词快照测试将完整 CLI 请求/响应输出与仅留仓库的 golden JSON 比较。随包交付的八份提示词样例是另一组运行输入，由安装后的检查器读取；其路径与字节须保留。打包验收对照安装后的源码/资源，拒绝纯测试材料。整仓验收覆盖独立检出与普通 clone 恢复。
+
+报告记录开始时间、源码提交、工作区脏状态和实际演练范围。.artifacts 下每个固定文件名以原子方式替换其上一份完整报告。验收自有临时树包含包、材料与宿主，成功时移除，失败时保留并报告位置，包括准备阶段失败。权限跳过与缺少测试汇总仍属于未覆盖。
+
+<a id="acceptance-tests"></a>
+
+### 独立接入验收
+
+pnpm run test:acceptance:adoption 在新建和已有 Python 仓库中安装真实 tarball，复制选定且已适配的资源，不复制工具源码或 node_modules，创建宿主锁文件，核验交付字节、未选择能力、宿主事实、业务命令及 Git 历史。矩阵覆盖公共基础、i18n、单语/双语 Notes、完整组合及空 Notes。需要 Python 3、Git、Node、pnpm 及软件源/store 中可用的依赖，不演练已退役文档套件。
+
+每种组合保留正常聚合与保护检查。代表性的 public/full 宿主演练链接、换行、预算及禁用检查器负例，full 宿主另测配对漂移。Notes/i18n 分支保留自身范围与生命周期检查。负对照修改并恢复安装后的 bundle，要求指定的公开诊断。窄范围 Note 格式案例仍归单元测试。生命周期分支记录保留绑定、文件身份、可信基线与 Git 配置，覆盖拒绝、替换、退役、退出、重新采用及恢复。代表性的最终状态使用普通 clone 与冻结安装；退出能力的 Python 宿主运行自身业务检查。
+
+默认运行全部用例。SEED_ADOPTION_CASES 选择点名的定向用例，例如 new-i18n,existing-i18n；过滤后的报告不代表完整矩阵。结果覆盖 .artifacts/adoption-acceptance.json，保留 stdout、stderr、预期/实际退出码、生命周期身份及前后状态。预期失败属于有效结果。真实宿主退出前提归 scripts/maintenance/README.md。脚本化验收不证明 Agent 读取、翻译质量、任意配置合并、发布或远端 CI，语义审查仍需判断持续义务。
 
 <a id="source-and-limits"></a>
 

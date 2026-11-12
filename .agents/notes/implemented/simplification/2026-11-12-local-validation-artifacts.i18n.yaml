@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/simplification/2026-11-12-local-validation-artifacts.md
-2026-11-12-local-validation-artifacts.md: 482ed95300497bec01501625c736a8abf8d077ad
-2026-11-12-local-validation-artifacts.zh.md: 8bbe920f730a346aa1269294366a659c84fef0d8
+2026-11-12-local-validation-artifacts.md: 8613a67a6fdf1ba9c3c1a19c91a34fb60f722b5b
+2026-11-12-local-validation-artifacts.zh.md: c768e0e9de196eb7b8dc3f6d442ee4b41bbec7e0

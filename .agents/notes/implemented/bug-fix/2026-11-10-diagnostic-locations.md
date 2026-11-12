@@ -12,7 +12,7 @@ Wiki findings report content-relative filenames while public Markdown findings u
 
 Public Wiki Diagnostic.file values are relative to the selected project root for project rules, YAML syntax, Frontmatter, body rules and Markdownlint. Internal rule selection and Schema matching retain content-relative names. Failure.path and Failure.base preserve their separate execution-failure contract. Text and JSON consume the same diagnostics.
 
-The [Wiki contract](../../../../src/modules/wiki/README.md) owns current behavior. The Wiki-runtime ownership and unified-CLI records retain their structural, host-selection and failure-preservation rationale; no record is fully superseded, archived or deleted.
+The [Wiki contract](../../../../README.md#validation) owns current behavior. The Wiki-runtime ownership and unified-CLI records retain their structural, host-selection and failure-preservation rationale; no record is fully superseded, archived or deleted.
 
 Notes format and pairing checks create typed diagnostics where violations are detected. Notes retain original physical line numbers while excluding fenced examples; pairing identifies the source, counterpart or sidecar and the original locale-link line. Pair-wide comparisons use the source anchor at line 1. Runtime failures remain separate. Listing suppresses findings and staged checks preserve read-only index semantics. Public drift guidance uses repo-seed i18n confirm.
 

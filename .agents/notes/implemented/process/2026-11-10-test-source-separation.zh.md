@@ -10,9 +10,9 @@ Status: implemented
 
 ## 决定
 
-[CLI 测试](../../../../tests/README.zh.md)维护纯领域 spec、i18n 清理辅助脚本与提示词预期快照。领域目录对应实现归属，直接导入源码。Vitest 仅在 tests 中发现 spec，Node 命令测试保留原有运行器。包 TypeScript 配置继续同时检查源码与测试。 Node 领域回归也归相应测试目录：Wiki 规则与原生配置归 tests/foundation/okf 与 tests/foundation/checks/docs/lint，术语资源归 tests/foundation/i18n。Node 入口递归只选取 `*.test.ts`，Vitest 继续只选取 `*.spec.ts`。跨领域 CLI、配置及诊断测试按[测试维护决定](../testing/2026-11-10-test-maintenance-scope.zh.md)归 tests/cli。领域案例移动保留测试正文，只调整源码或可执行文件定位。
+[CLI 测试](../../../../tests/)维护纯领域 spec、i18n 清理辅助脚本与提示词预期快照。领域目录对应实现归属，直接导入源码。Vitest 仅在 tests 中发现 spec，Node 命令测试保留原有运行器。包 TypeScript 配置继续同时检查源码与测试。 Node 领域回归也归相应测试目录：Wiki 规则与原生配置归 tests/foundation/okf 与 tests/foundation/checks/markdownlint，术语资源归 tests/foundation/i18n。Node 入口递归只选取 `*.test.ts`，Vitest 继续只选取 `*.spec.ts`。跨领域 CLI、配置及诊断测试按[测试维护决定](../testing/2026-11-10-test-maintenance-scope.zh.md)归 tests/cli。领域案例移动保留测试正文，只调整源码或可执行文件定位。
 
-包清单继续保留 src、dist、assets 及现有文档与许可文件。把纯测试移出 src，即可通过现有清单排除，无需第二份排除列表。安装包验收拒绝交付源码中出现测试案例、清理脚本或预期快照，核对运行源码与资源字节，并验证安装后提示词快照匹配仓库预期。源码 README 链接包内验证说明；测试专属导航与清理说明归仅在仓库保留的测试 README。
+包清单继续保留 src、dist、assets 及现有文档与许可文件。把纯测试移出 src，即可通过现有清单排除，无需第二份排除列表。安装包验收拒绝交付源码中出现测试案例、清理脚本或预期快照，核对运行源码与资源字节，并验证安装后提示词快照匹配仓库预期。根 README 维护包验证及源码检出的测试说明，源码与测试树不设置 README 页面。
 
 八份提示词样例在 src/foundation/i18n/examples/translation-prompt 保持路径与字节不变。正式提示词检查及其快照输出读取这些安装后的输入，不读取预期 JSON。源码、合并 shell 启动器、模板、声明与宿主行为继续保留现有格式及职责。本次不引入兼容包装、运行路径回退或快照再生成。
 
@@ -24,7 +24,7 @@ Status: implemented
 
 **将所有样例搬入 tests：**会移走安装后提示词检查必需的运行输入。归属应依据调用证据，不能只看 fixture 目录名。
 
-**为保留源码文档链接而交付整个测试树：**仅为开发导航增加安装内容。包内验证说明与独立仓库测试入口让各自受众的引用有效。
+**为保留源码文档链接而交付整个测试树：**仅为开发导航增加安装内容。根 README 提供包验证及源码检出的测试说明，无须交付测试文件。
 
 ## 后果
 

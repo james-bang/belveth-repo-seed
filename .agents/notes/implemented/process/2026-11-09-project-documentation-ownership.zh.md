@@ -14,6 +14,8 @@ Status: implemented
 
 [根 docs](../../../../docs/README.zh.md)是实际目录，维护当前项目架构。[CLI 资源](../../../../assets)继续作为交付规则与模板的可编辑源。[来源引入入口](../../../../docs/records/source-import/README.zh.md)维护分版本 Git 证据；[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护该存储边界。已完成设计及撤回提案归 Git 历史，不再作为活动入口。
 
+包 README 维护命令、配置及诊断语义，docs/architecture.md 维护内部职责。源码与测试目录不设置 README 页面，根指南维护开发命令、测试发现及验收边界。共享规则与 Skills 链接发布包 README，内部导航指向实际源码目录。Git 集成说明及正式检查样例继续跟随消费方。
+
 统一配置通过 i18n.terminology 和 i18n.prompt 显式选择术语及模板输入；未覆盖时，Agent 与工具读取 .agents/references/i18n/terminology.md 和 .agents/references/i18n/translation-prompt.md。简报只读选定术语，提示词检查读取二者。选定只读输入允许使用项目内别名，缺失、外部、悬空及循环路径均失败，不改读其他文件。配置与资源写入仍拒绝符号链接。[共享归属决定](../architecture/2026-11-12-shared-assets-ownership.zh.md)维护此范围限制及本地别名；输入选择不改变 seed 目标。仓库独立的交付检查将包资源组装到宿主路径后检查该临时目录。[共享 i18n 资源决定](../architecture/2026-11-11-i18n-resource-ownership.zh.md)维护这些输入/默认路径条款及迁移，本决定继续维护项目与交付归属。
 
 共享文档标准交付到 .agents/references/documentation-standard.md，宿主可在 docs/AGENTS.md 维护本项目的子目录指令。宿主根入口链接共享标准并说明本地规则。
@@ -23,6 +25,8 @@ Status: implemented
 本决定将[迁移整理决定](2026-09-17-migration-material-organization.zh.md)的范围限定为来源引入设计和迁移证据。其主题归集、历史保真及分版本验证继续有价值。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)继续维护资源归属和宿主保护。两份 Note 均未被完整替代，也不满足归档条件。
 
 ## 曾考虑的替代方案
+
+**为每个源码组保留 README：**可以就近阅读，却重复包命令及当前架构。统一的发布命令指南与既有架构页保留这些职责，无须源码目录索引。
 
 **把全部交付规则复制到项目 docs：**继续保留归属歧义，并重复维护正文。
 

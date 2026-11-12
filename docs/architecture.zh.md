@@ -25,7 +25,7 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 |---|---|
 | [CLI](../src/cli.ts) | 确定宿主与包路径，固定组合调用和资源计划，呈现结果与退出码 |
 | [Foundation](#foundation) | 六组共享文档表达、宿主访问、OKF、i18n、配置化检查与接入交付，公共结果连接操作 |
-| [Wiki](../src/modules/wiki/README.zh.md) 与 [Notes](../src/modules/notes/README.zh.md) | 维护模块政策、文件范围和专属资源，调用 foundation |
+| [Wiki](../src/modules/wiki/) 与 [Notes](../src/modules/notes/) | 维护模块政策、文件范围和专属资源，调用 foundation |
 | [检查执行器](../src/foundation/checks/run.ts) | 独立执行传入函数，保留问题诊断与实际覆盖 |
 | [接入交付](../src/foundation/adoption/materials.ts)与[初始化](../src/foundation/adoption/write.ts) | 适配安装后的链接，应用选定计划并保留宿主已有文件 |
 | 宿主文件与 Git | 保留编写内容、已审配对快照和受保护 Notes 历史 |
@@ -43,8 +43,8 @@ Foundation 分为六组。普通函数接收明确输入，导入各组不会触
 | [formats](../src/foundation/formats) | Markdown、YAML、Frontmatter、调用方提供的 Schema、链接与文档 ID |
 | [workspace](../src/foundation/workspace) | 宿主路径、文件发现、配置读取及共享 Git 访问 |
 | [okf](../src/foundation/okf) | 知识格式的字段、正文、保留文件及其专属 remark 管线 |
-| [i18n](../src/foundation/i18n/README.zh.md) | 配对、已审查快照、确认、简报与合并 |
-| [checks](../src/foundation/checks/README.zh.md) | 配置化项目检查、Skills 元数据、原生 Markdownlint 与中立结果聚合 |
+| [i18n](../src/foundation/i18n/) | 配对、已审查快照、确认、简报与合并 |
+| [checks](../src/foundation/checks/) | 配置化项目检查、Skills 元数据、原生 Markdownlint 与中立结果聚合 |
 | [adoption](../src/foundation/adoption) | 交付树读取、安装链接适配、文件计划及缺失文件写入 |
 
 [公共结果](../src/foundation/result.ts)是交换约定。仓库依赖检查约束向内导入与无环关系。Formats 解释传入内容而不读取宿主；workspace 读取选定输入，不拥有 Wiki 约束或 i18n 快照政策；adoption 调用 i18n 保留文本布局地适配记录。

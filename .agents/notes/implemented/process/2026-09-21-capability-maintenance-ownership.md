@@ -14,7 +14,7 @@ Capability declarations, adoption instructions and lifecycle validation remain n
 
 ## Decision
 
-The [CLI resource source tree](../../../../assets) owns reusable rules and templates; hosts declare adopted scope, facts, checks and retained history. The [unified CLI decision](../architecture/2026-11-09-unified-knowledge-cli.md) owns fixed delivery and finite check selection. [Resource verification and exit preflight](../../../../scripts/maintenance/README.md) own completeness and safe withdrawal; [adoption acceptance](../../../../tests/acceptance/adoption/README.md) owns real host exercises. The former module inventory remains migration evidence only, outside runtime and delivery.
+The [CLI resource source tree](../../../../assets) owns reusable rules and templates; hosts declare adopted scope, facts, checks and retained history. The [unified CLI decision](../architecture/2026-11-09-unified-knowledge-cli.md) owns fixed delivery and finite check selection. [Resource verification and exit preflight](../../../../scripts/maintenance/README.md) own completeness and safe withdrawal; [adoption acceptance](../../../../README.md#acceptance-tests) owns real host exercises. The former module inventory remains migration evidence only, outside runtime and delivery.
 
 These are repository maintenance materials. Installed acceptance checks actual artifacts and references; hosts declare choices, facts and checks through their own entries and configuration.
 

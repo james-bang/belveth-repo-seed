@@ -34,7 +34,7 @@ Raw historical results retain their bytes, including paths valid at execution ti
 
 ## Consequences
 
-[Capability maintenance ownership](2026-09-21-capability-maintenance-ownership.md) partially supersedes the placement of long-lived capability materials: their inventory and adoption procedure live at the repository root, and [module checks](../../../../scripts/maintenance/README.md) and [adoption acceptance](../../../../tests/acceptance/adoption/README.md) have separate responsibility directories. This record continues to own topic grouping and historical preservation of source-import records.
+[Capability maintenance ownership](2026-09-21-capability-maintenance-ownership.md) partially supersedes the placement of long-lived capability materials: their inventory and adoption procedure live at the repository root, and [module checks](../../../../scripts/maintenance/README.md) and [adoption acceptance](../../../../README.md#acceptance-tests) have separate responsibility directories. This record continues to own topic grouping and historical preservation of source-import records.
 
 Links gain a directory level, and moves require coordinated navigation, bilingual confirmation and check coverage; historical storage follows the retirement decision and source-import bookkeeping follows the closure decision. Historical paths inside raw outputs remain intentionally unchanged; they describe their recorded revision rather than the current checkout.
 
