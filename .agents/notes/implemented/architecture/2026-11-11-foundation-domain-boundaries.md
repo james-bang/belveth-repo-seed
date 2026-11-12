@@ -10,7 +10,7 @@ Small technical directories alongside larger capabilities obscure shared respons
 
 ## Decision
 
-The [project architecture](../../../../docs/architecture.md#foundation) owns the source responsibility map and dependency overview; the package README owns installation, commands and checks. The [domain design](../../../../docs/designs/2026-11-11-foundation-domain-refactor.md) assigns formats, OKF, i18n and configured checks as capabilities, with workspace and adoption as support. Common results remain a small exchange contract. Ordinary functions and explicit imports compose one package, CLI and host configuration without a registry or service container.
+The [project architecture](../../../../docs/architecture.md#foundation) owns the source responsibility map and dependency overview; the package README owns installation, commands and checks. The [project architecture](../../../../docs/architecture.md#foundation) assigns formats, OKF, i18n and configured checks as capabilities, with workspace and adoption as support. Common results remain a small exchange contract. Ordinary functions and explicit imports compose one package, CLI and host configuration without a registry or service container.
 
 Formats owns generic syntax, Frontmatter boundaries and source positions, links, document IDs and caller-supplied JSON Schema validation. OKF retains its field schemas and remark pipeline. Format-native diagnostics retain their zero-based ranges; result owns one-based public diagnostics. Markdownlint configuration discovery and execution belong to checks, avoiding a formats/workspace cycle. The lower document-policy reference retains its own rules and historical inbound links; the checks entry links to it without duplicating policy.
 

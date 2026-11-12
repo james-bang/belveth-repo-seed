@@ -14,7 +14,8 @@ const seed = resolve(import.meta.dirname, '../..')
 const source = reportContext(seed)
 const evidenceRevision = '511e68abda0a203c1a57ac2e425d5220eb2a220f'
 const archiveRevision = '7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23'
-const archiveRevisions = [evidenceRevision, archiveRevision]
+const planningRevision = 'af8e9179fc9ab8525572757438f1696c43573d8c'
+const archiveRevisions = [evidenceRevision, archiveRevision, planningRevision]
 const workspace = mkdtempSync(join(tmpdir(), 'belveth-seed-acceptance-'))
 let root = join(workspace, 'origin')
 const results: { name: string; command: string; expectedExit: number; actualExit: number | null; output: string }[] = []
@@ -54,7 +55,7 @@ try {
   const lock = parseYaml(readFileSync(join(seed, 'pnpm-lock.yaml'), 'utf8'))
   assert.deepEqual(Object.keys(lock.importers), ['.'])
   assert.deepEqual(parseYaml(readFileSync(join(seed, 'pnpm-workspace.yaml'), 'utf8')), { allowBuilds: { esbuild: true } })
-  assert.ok(!existsSync(join(seed, '.belveth')), 'root tool configuration must live in .agents/config')
+  assert.ok(!existsSync(join(seed, '.belveth')), 'root tool configuration must live in .agents/repo-seed-config.yml')
   assert.ok(existsSync(join(seed, '.agents/repo-seed-config.yml')))
   for (const name of ['README.md', 'README.zh.md', 'README.i18n.yaml']) assert.ok(!existsSync(join(seed, '.agents', name)), name)
   assert.ok(!existsSync(join(seed, 'migration')), 'source checkout must retire the root migration directory')
@@ -64,10 +65,10 @@ try {
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
   const projects = JSON.parse(run('independent checkout discovers one root package', 'pnpm', ['-r', 'list', '--depth', '-1', '--json']))
   assert.deepEqual(projects.map((pkg: { name: string; path: string }) => [pkg.name, pkg.path]), [['@belveth/repo-seed', root]])
-  pnpm('build independent CLI', 'build:cli')
+  pnpm('build independent CLI', 'build')
   run('initialize independent Git database', 'git', ['init', '--quiet', '--initial-branch=main'])
-  run('import retained migration archive', 'git', ['fetch', '--quiet', '--no-tags', seed, archiveRevision])
-  run('retain migration archive as an ancestor', 'git', ['reset', '--soft', archiveRevision])
+  run('import retained migration archive', 'git', ['fetch', '--quiet', '--no-tags', seed, planningRevision])
+  run('retain migration archive as an ancestor', 'git', ['reset', '--soft', planningRevision])
   run('set fixture author', 'git', ['config', 'user.name', 'Seed acceptance'])
   run('set fixture email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
   run('stage independent seed', 'git', ['add', '.'])
@@ -124,7 +125,7 @@ try {
   assert.ok(!existsSync(join(root, 'src/upstream/markdown/lint/okf-runner.ts')))
   assert.equal(run('clone does not inherit private snapshot refs', 'git', ['for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots']).trim(), '')
   run('install cloned workspace', 'pnpm', ['install', '--frozen-lockfile'])
-  pnpm('build CLI in fresh clone', 'build:cli')
+  pnpm('build CLI in fresh clone', 'build')
   run('built clone exposes Repo Seed', process.execPath, ['dist/cli.js', '--help'], 0, 'Usage: repo-seed')
   run('built clone exposes init', process.execPath, ['dist/cli.js', 'init', '--help'], 0, '--dry-run')
   cli('fresh clone reads shared translation inputs', ['i18n', 'check-prompt'])
@@ -146,7 +147,8 @@ try {
       assert.ok(revision && archiveRevisions.includes(revision))
       assert.ok(path)
       const earlierEvidence = /^(migration\/(upstream|patches|records)(\/|$)|scripts\/maintenance\/verify-migration\.ts$)/.test(path)
-      assert.equal(revision, earlierEvidence ? evidenceRevision : archiveRevision)
+      const retiredPlan = path.startsWith('docs/designs/') || path.startsWith('docs/records/source-import/designs/') || path.startsWith('.agents/notes/proposed/')
+      assert.equal(revision, retiredPlan ? planningRevision : earlierEvidence ? evidenceRevision : archiveRevision)
       historicalTargets.add(`${revision}:${path}`)
     })
   }
@@ -226,14 +228,14 @@ try {
     write(sharedGuide, original(sharedGuide) + '\nUnconfirmed shared guidance.\n')
     cli('shared source pairing drift is rejected', ['i18n', 'check', sharedGuide], 1, 'out-of-sync')
   })
-  const migrationDesign = 'docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md'
-  mutate(migrationDesign, () => {
-    write(migrationDesign, original(migrationDesign) + '\n[Broken](missing-migration-design.md)\n')
-    pnpm('retained historical design links scanned', 'test:docs', [], 1, 'missing-migration-design.md')
+  const architecture = 'docs/architecture.md'
+  mutate(architecture, () => {
+    write(architecture, original(architecture) + '\n[Broken](missing-architecture.md)\n')
+    pnpm('current architecture links scanned', 'test:docs', [], 1, 'missing-architecture.md')
   })
-  mutate(migrationDesign, () => {
-    write(migrationDesign, original(migrationDesign) + '\nA design paragraph\nsplit across lines.\n')
-    pnpm('retained historical design paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
+  mutate(architecture, () => {
+    write(architecture, original(architecture) + '\nAn architecture paragraph\nsplit across lines.\n')
+    pnpm('current architecture paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
   })
   const engineeringRecord = 'docs/records/migration-retirement/acceptance.md'
   mutate(engineeringRecord, () => {

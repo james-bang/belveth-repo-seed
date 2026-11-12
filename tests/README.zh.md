@@ -36,7 +36,7 @@ description: "从源码检出运行 CLI 回归、领域测试与独立安装验�
 | [workspace](foundation/workspace) | 宿主配置、文件发现及 glob 行为 |
 | [maintenance](maintenance/) | 仓库专用退出预检测试 |
 
-原生配置案例调用 Wiki lint 实际使用的解析入口。输入相同的案例共用一份样例，保留各项结果与诊断断言。旧根目录拒绝检查选取配置、契约与 legacy 清单代表，覆盖仅旧位置、新旧并存及三种命令模式。
+原生配置案例调用 Wiki lint 实际使用的解析入口。输入相同的案例共用一份样例，保留各项结果与诊断断言。当前配置检查保留定制分区、拒绝未合并的暂存配置，并验证普通 clone 恢复。
 
 [i18n 清理辅助脚本](foundation/i18n/test-fixture-cleanup.ts)服务两个测试调用方，在移除临时树前先解除符号链接或 Windows junction；它没有独立命令，也不是运行时依赖。
 

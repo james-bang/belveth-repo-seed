@@ -10,7 +10,7 @@ Status: implemented
 
 ## Decision
 
-[已实施设计](../../../../docs/designs/2026-11-12-shared-assets-ownership.zh.md)将 references/、skills/、wiki/ 和 repo-seed-config.yml 直接置于 assets 下。Notes 格式、分类、已实现记录维护及归档规则归 references/notes，可执行检查仍归 src/modules/notes。该模块只为新宿主创建简短读取入口及初始归档状态；当前树或可信基线已有记录而状态缺失时，在写入资源前失败。
+[项目架构](../../../../docs/architecture.zh.md)将 references/、skills/、wiki/ 和 repo-seed-config.yml 直接置于 assets 下。Notes 格式、分类、已实现记录维护及归档规则归 references/notes，可执行检查仍归 src/modules/notes。该模块只为新宿主创建简短读取入口及初始归档状态；当前树或可信基线已有记录而状态缺失时，在写入资源前失败。
 
 仅根 .agents/references 和 .agents/skills 通过相对目录软链接指向包内源。实际配置、Notes 及冻结归档保留实文件与宿主归属。核对位置相关链接及配对元数据后，原有 38 个共享文件没有实质定制。下游宿主仍获得普通资源副本，迁移时审查自身定制。
 

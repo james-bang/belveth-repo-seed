@@ -10,9 +10,11 @@ A one-product repository maintains two package manifests, a workspace self-depen
 
 ## Decision
 
-The repository root is the @belveth/repo-seed package, following the [root-package design](../../../../docs/designs/2026-11-12-single-root-package.md). One manifest, lockfile importer and TypeScript project own product code, tests and maintenance. Check names remain available without workspace recursion. pnpm-workspace.yaml retains only the esbuild installation policy. Shared references and Skills use root aliases into assets; configuration, actual Notes and frozen history retain their existing paths as real files or directories. The package excludes root project instructions and private material.
+The repository root is the @belveth/repo-seed package, following the [project architecture](../../../../docs/architecture.md). One manifest, lockfile importer and TypeScript project own product code, tests and maintenance. Root checks run without workspace recursion. pnpm-workspace.yaml retains only the esbuild installation policy. Shared references and Skills use root aliases into assets; configuration, actual Notes and frozen history retain their existing paths as real files or directories. The package excludes root project instructions and private material.
 
 This partially refines the [package decision](2026-09-23-legacy-package.md), [shared-source decision](2026-11-12-shared-assets-ownership.md), [product identity](2026-11-10-repo-seed-product-identity.md) and [maintenance layout](../process/2026-11-09-test-and-maintenance-layout.md). Their independent installation, host ownership, naming, shared-source identity, write restrictions, lifecycle and recovery rationale remain active. Changing the checkout layout does not fully supersede or archive them.
+
+The [prerelease cleanup decision](../simplification/2026-11-12-prerelease-cleanup.md) owns removal of completed plans and old-version upgrade procedures. This record retains its independent architecture, host-ownership and history rationale.
 
 ## Alternatives considered
 

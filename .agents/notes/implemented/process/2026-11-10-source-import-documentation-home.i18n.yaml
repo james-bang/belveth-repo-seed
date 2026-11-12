@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-11-10-source-import-documentation-home.md
-2026-11-10-source-import-documentation-home.md: 525191cd14a5088890a901ccaec7456c600b43ae
-2026-11-10-source-import-documentation-home.zh.md: dd0214a6659cf71dd4bc23157a29a119021d896a
+2026-11-10-source-import-documentation-home.md: 52ef4b0f483a243323e116c26885957ea4a9757f
+2026-11-10-source-import-documentation-home.zh.md: 8e84a5f45f8c42aeda3e44300939b3cb3896c1aa

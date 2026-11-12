@@ -36,7 +36,7 @@ Command tests, including [CLI tests](cli/cli.test.ts), use Node's test runner, w
 | [workspace](foundation/workspace) | Host configuration, file discovery and glob behavior |
 | [maintenance](maintenance/) | Repository-only exit-preflight tests |
 
-Native-configuration cases call the same resolver as Wiki lint. Cases with identical inputs share one fixture while retaining distinct result and diagnostic assertions. Old-root rejection uses representative configuration, contract and legacy-manifest files across old-only and mixed layouts and all three command modes.
+Native-configuration cases call the same resolver as Wiki lint. Cases with identical inputs share one fixture while retaining distinct result and diagnostic assertions. Current configuration checks preserve customized sections, reject an unmerged staged configuration and verify ordinary-clone recovery.
 
 The [i18n cleanup helper](foundation/i18n/test-fixture-cleanup.ts) serves its two test consumers. It unlinks symlinks or Windows junctions before removing temporary trees; it has no independent command and is not a runtime dependency.
 
@@ -58,7 +58,7 @@ pnpm run test:acceptance:package
 pnpm run test:acceptance:workspace
 ```
 
-Root and package `pnpm run test:all` use the same [total-check runner](acceptance/all.mjs), including repository documentation and workspace recovery. Logs and the aggregate report live in .artifacts; skipped permission cases or a missing test summary report `uncovered` and exit 2. [Runner contract tests](acceptance/runner.test.ts) isolate exit and skip handling; the complete run supplies real execution evidence.
+Root `pnpm run test:all` uses the [total-check runner](acceptance/all.mjs), including repository documentation and workspace recovery. Logs and the aggregate report live in .artifacts; skipped permission cases or a missing test summary report `uncovered` and exit 2. [Runner contract tests](acceptance/runner.test.ts) isolate exit and skip handling; the complete run supplies real execution evidence.
 
 Reports record their start time, source commit, dirty worktree state and actual scope. Complete files atomically replace the previous reports; each fixed filename describes its last completed run. Suite-owned temporary directories include packages, materials and hosts. Success removes the whole directory; failure preserves it and reports its location, including packaging and material-assembly failures.
 

@@ -1,4 +1,3 @@
-import { parse as parseYaml } from 'yaml';
 import { readHostConfig, writeDocsConfig, writeHostConfig } from '../helpers/config.ts';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -8,14 +7,8 @@ import { dirname, join, resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
-const retiredConfigurations = [
-  '.agents/config/config.yml',
-  '.agents/config/docs/markdown-scope.manifest.json',
-  '.agents/config/docs/doc-budgets.manifest.json',
-  '.agents/config/i18n/translation-pairing.manifest.json',
-];
 function host(t: TestContext) {
-  const root = mkdtempSync(join(tmpdir(), 'bv-config-layout-'));
+  const root = mkdtempSync(join(tmpdir(), 'repo-seed-config-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' };
   const write = (path: string, text: string) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), text); };
@@ -41,7 +34,6 @@ test('fresh seed delivers one configuration and preserves all customized section
   assert.equal(planned.result.entries.filter((entry: {path: string}) => entry.path === '.agents/repo-seed-config.yml').length, 1);
   assert.equal(run('init', '--pack', 'codebase-wiki').code, 0);
   assert.equal(existsSync(join(root, '.belveth')), false);
-  for (const path of retiredConfigurations) assert.equal(existsSync(join(root, path)), false, path);
   const config = readHostConfig(root);
   assert.ok(config.docs.include.includes('wiki/**/*.md'));
   assert.ok(config.i18n.include.length);
@@ -54,25 +46,7 @@ test('fresh seed delivers one configuration and preserves all customized section
   assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), before);
 });
 
-test('old root configuration and contracts reject lint, dry-run and init before writes', t => {
-  for (const old of ['.belveth/config.yml', '.belveth/SCHEMA.md', '.belveth/legacy/translation-pairing.manifest.json']) {
-    const { write, run, snapshot } = host(t);
-    write(old, 'preserve host settings\n');
-    for (const mixed of [false, true]) {
-      if (mixed) write('.agents/repo-seed-config.yml', 'checks: [docs]\n');
-      for (const args of [['lint'], ['init', '--pack', 'codebase-wiki', '--dry-run'], ['init', '--pack', 'codebase-wiki']]) {
-        const before = snapshot(); const failed = run(...args);
-        assert.equal(failed.code, 2);
-        assert.match(failed.result.failures[0].message, /Root \.belveth\/ is retired/);
-        assert.ok(failed.result.failures[0].message.includes('.agents/repo-seed-config.yml'));
-        assert.ok(failed.result.failures[0].message.includes('.agents/references/okf.md'));
-        assert.deepEqual(snapshot(), before);
-      }
-    }
-  }
-});
-
-test('manual moves preserve scope, confirmation history, cached input and ordinary-clone recovery', t => {
+test('unified configuration preserves scope, confirmation history, cached input and ordinary-clone recovery', t => {
   const { root, write, run, invoke, git } = host(t);
   write('.agents/repo-seed-config.yml', 'checks: [docs, i18n]\n');
   writeDocsConfig(root, { include: ['docs/guide*.md'], ignore: [] });
@@ -86,26 +60,7 @@ test('manual moves preserve scope, confirmation history, cached input and ordina
   assert.equal(run('i18n', 'confirm', 'docs/guide.md').code, 0);
   const sidecar = readFileSync(join(root, 'docs/guide.i18n.yaml'));
   const config = readFileSync(join(root, '.agents/repo-seed-config.yml'));
-  const original = readHostConfig(root);
-  write('.belveth/config.yml', JSON.stringify({ checks: original.checks }));
-  write('.belveth/docs/markdown-scope.manifest.json', JSON.stringify({ include: original.docs.include, ignore: original.docs.ignore }));
-  write('.belveth/docs/doc-budgets.manifest.json', JSON.stringify(original.docs.budgets));
-  write('.belveth/i18n/translation-pairing.manifest.json', JSON.stringify(original.i18n));
-  rmSync(join(root, '.agents/repo-seed-config.yml'));
-  git('add', '.'); git('commit', '--quiet', '-m', 'Host configuration and recoverable pair in old root');
-  assert.equal(run('lint').code, 2);
-  assert.equal(run('i18n', 'check', 'docs/guide.md').code, 2);
-  const combined = {
-    ...parseYaml(readFileSync(join(root, '.belveth/config.yml'), 'utf8')),
-    docs: {
-      ...JSON.parse(readFileSync(join(root, '.belveth/docs/markdown-scope.manifest.json'), 'utf8')),
-      budgets: JSON.parse(readFileSync(join(root, '.belveth/docs/doc-budgets.manifest.json'), 'utf8')),
-    },
-    i18n: JSON.parse(readFileSync(join(root, '.belveth/i18n/translation-pairing.manifest.json'), 'utf8')),
-  };
-  assert.deepEqual(combined, original);
-  writeHostConfig(root, combined);
-  rmSync(join(root, '.belveth'), { recursive: true });
+  git('add', '.'); git('commit', '--quiet', '-m', 'Host configuration and recoverable pair');
   assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), config);
   assert.deepEqual(readFileSync(join(root, 'docs/guide.i18n.yaml')), sidecar);
   assert.equal(run('lint').code, 0);
@@ -116,7 +71,7 @@ test('manual moves preserve scope, confirmation history, cached input and ordina
   assert.equal(run('i18n', 'check', '--cached', 'docs/guide.md').code, 0);
   assert.equal(run('i18n', 'check', 'docs/guide.md').code, 2);
   write('.agents/repo-seed-config.yml', config.toString());
-  git('commit', '--quiet', '-m', 'Move host manifests without changing confirmation history');
+  git('commit', '--quiet', '-m', 'Preserve unified configuration and confirmation history');
   const clone = join(root, 'clone');
   git('clone', '--quiet', '--no-local', root, clone);
   const refs = spawnSync('git', ['for-each-ref', '--format=%(refname)', 'refs/dsh/translation-pairing/snapshots'], { cwd: clone, encoding: 'utf8' });

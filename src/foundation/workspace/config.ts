@@ -3,12 +3,6 @@ import { present, projectPath } from './paths.ts';
 import { yamlData } from '../formats/yaml.ts';
 
 export const CONFIG_PATH = '.agents/repo-seed-config.yml';
-const retired = [
-  '.agents/config/config.yml',
-  '.agents/config/docs/markdown-scope.manifest.json',
-  '.agents/config/docs/doc-budgets.manifest.json',
-  '.agents/config/i18n/translation-pairing.manifest.json',
-];
 type Reader = (path: string) => Buffer | undefined;
 
 /** Read only the caller's selected content plane; section owners validate their own values. */
@@ -16,9 +10,6 @@ export function readConfiguration(root: string, read: Reader = path => {
   const file = projectPath(root, path);
   return present(file) ? readFileSync(file) : undefined;
 }): Record<string, unknown> | undefined {
-  for (const path of retired) {
-    if (read(path) !== undefined) throw new Error(`${path} is retired; explicitly combine the root fields and docs/i18n sections in ${CONFIG_PATH}, then remove the old inputs; preserve host settings and resolve conflicts before retrying`);
-  }
   const content = read(CONFIG_PATH);
   if (content === undefined) return undefined;
   const value = yamlData(content.toString('utf8'), CONFIG_PATH);

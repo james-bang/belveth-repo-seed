@@ -16,7 +16,7 @@ import { packagePath } from './package-path.ts';
 import { Command, CommanderError } from 'commander';
 import { spawnSync } from 'node:child_process';
 import { lstatSync, realpathSync } from 'node:fs';
-import { projectRoot, projectPath, present } from './foundation/workspace/paths.ts';
+import { projectRoot, projectPath } from './foundation/workspace/paths.ts';
 import { checkPairing, pairingChecks } from './foundation/i18n/verify-translation-pairing.ts';
 import { translationBrief } from './foundation/i18n/gen-translation-brief.ts';
 import { mergePairing, type PairingMergeRequest } from './foundation/i18n/merge-translation-pairing.ts';
@@ -37,9 +37,6 @@ const schema = z.object({
 });
 type Config = z.infer<typeof schema>;
 function loadConfig(root: string, pack?: string): { config: Config; fresh: boolean } {
-  if (present(projectPath(root, '.belveth'))) {
-    throw new Error('Root .belveth/ is retired; move its runtime configuration to .agents/repo-seed-config.yml and shared contract to .agents/references/okf.md before running repo-seed; preserve existing settings and review destination conflicts. Wiki-local .belveth/ resources stay with their content.');
-  }
   const input = readConfiguration(root);
   const fresh = input === undefined;
   if (fresh && pack !== 'codebase-wiki') throw new Error(`No configuration at ${CONFIG_PATH}; initialize with repo-seed init --pack codebase-wiki`);

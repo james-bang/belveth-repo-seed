@@ -32,7 +32,6 @@
     "test:acceptance:notes": "tsx tests/acceptance/adoption/notes-acceptance.ts && LEGACY_NOTES_LANGUAGE=en tsx tests/acceptance/adoption/notes-acceptance.ts",
     "test:acceptance:workspace": "tsx tests/acceptance/workspace.ts",
     "test:acceptance:package": "tsx tests/acceptance/package.ts",
-    "build:cli": "pnpm run build",
     "test:tools": "pnpm run test",
     "test:docs": "node dist/cli.js lint && pnpm run verify-resources",
     "verify-resources": "tsx scripts/maintenance/verify-resources.ts",

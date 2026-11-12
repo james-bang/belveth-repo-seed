@@ -14,7 +14,7 @@ Status: implemented
 
 ## 决定
 
-[已验收设计](../../../../docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md)以公共文档规则及全部交付 skills 为基础，提供六个可选模块：Reference、Guide、Testing、Notes、Postmortem 与 i18n。每个模块有目录和入口 Markdown。项目 AGENTS 仅要求遵循使用的入口，入口按任务指向规则与模板。背景链接不构成采用。不新增解析器、运行时加载器、安装器或勾选登记表。
+[已验收设计](../../../../docs/records/source-import/README.zh.md?ref=af8e9179fc9ab8525572757438f1696c43573d8c&path=docs%2Frecords%2Fsource-import%2Fdesigns%2F2026_09_22-01-Markdown%E6%A8%A1%E5%9D%97%E5%BC%95%E5%85%A5%E4%B8%8E%E6%B8%90%E8%BF%9B%E5%BC%8F%E6%8A%AB%E9%9C%B2%E8%AE%BE%E8%AE%A1.md#archive "git show af8e9179fc9ab8525572757438f1696c43573d8c:docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md")以公共文档规则及全部交付 skills 为基础，提供六个可选模块：Reference、Guide、Testing、Notes、Postmortem 与 i18n。每个模块有目录和入口 Markdown。项目 AGENTS 仅要求遵循使用的入口，入口按任务指向规则与模板。背景链接不构成采用。不新增解析器、运行时加载器、安装器或勾选登记表。
 
 Reference 维护架构、局部契约与行为查阅。Guide 维护教程、配方与贡献者操作，保留重试、清理、恢复及数据保护。Testing 维护接受的证据与政策，公共 skills 为当前改动选择检查。Notes 维护决定与生命周期，Postmortem 维护事件证据，i18n 维护双语。既有事实与决定历史保留归属；模板不能替代核实内容。
 

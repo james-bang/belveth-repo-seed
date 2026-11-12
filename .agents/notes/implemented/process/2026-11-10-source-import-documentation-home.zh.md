@@ -10,13 +10,15 @@ Status: implemented
 
 ## 决定
 
-[来源引入记录](../../../../docs/records/source-import/README.zh.md)维护一个双语入口与两份保留的中文历史设计，根目录不保留 migration。账本与 21 份已完成设计集合在 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23 保留精确字节，来源原文、补丁与报告继续固定在 511e68abda0a203c1a57ac2e425d5220eb2a220f。历史引用保留精确版本、原路径与锚点，通过当前相对导航指向统一留档入口。普通 clone 保留两个祖先提交。
+[来源引入记录](../../../../docs/records/source-import/README.zh.md)维护一个双语历史入口，根目录不保留 migration。账本与 21 份已完成设计集合在 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23 保留精确字节，来源原文、补丁与报告继续固定在 511e68abda0a203c1a57ac2e425d5220eb2a220f。历史引用保留精确版本、原路径与锚点，通过当前相对导航指向统一留档入口。普通 clone 保留两个祖先提交。
 
 [逐设计核对](../../../../docs/records/source-import/decision-audit.json)标识可复用方法、宿主归属、Notes 生命周期、语言范围、安全退出、Pack 资源及安装与测试边界的活动归属。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)同时承接原先主要集中在插件提案中的已交付抽取取舍。详细历史映射、替代方案与结果仍可按记录版本读取，当前理由在 Notes 与交付契约维护。
 
-[两份保留设计](../../../../docs/records/source-import/README.zh.md#design-status)保留日期、状态、正文与边界，仅修导航并显式豁免配对。Markdown 模块验收仍缺真实 Agent 用户旅程；通用插件继续后置，固定 MVP 仍需实质内容与维护索引验收。旧 Node.js 22/MIT 支持与当前 Node.js 24 CLI 行为继续分别承担义务。文档移动不改变实施或验收状态。
+[发布前清理决定](../simplification/2026-11-12-prerelease-cleanup.zh.md)将工作区中的旧设计和两个过时提案退役至 af8e917。当前行为归 README、架构、源码及活动决定维护。旧计划中的真实 Agent 验收缺口仍是历史事实，删除计划不将其标为完成。项目尚未发布，没有旧用户升级或旧版本支持义务。
 
 本决定部分替代[证据退役](2026-11-10-migration-evidence-retirement.zh.md)、[材料整理](2026-09-17-migration-material-organization.zh.md)、[来源收束](2026-11-09-source-import-closure.zh.md)和[项目文档归属](2026-11-09-project-documentation-ownership.zh.md)中的工作区放置条款。它们仍有独立的留档访问、主题归集、署名、截止版本及项目与交付归属理由，没有记录被完整替代或满足归档条件。本批不删除或归档活动 Note；封存 Notes、路径与封存保持不变。
+
+[发布前清理决定](../simplification/2026-11-12-prerelease-cleanup.zh.md)维护已完成计划及旧版本升级流程的移除，本记录继续保留独立的架构、宿主归属与历史理由。
 
 ## 曾考虑的替代方案
 

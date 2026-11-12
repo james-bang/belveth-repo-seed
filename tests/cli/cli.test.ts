@@ -23,17 +23,12 @@ function config(root: string, schemas = '') { put(root, '.agents/repo-seed-confi
 function snapshot(root: string) {
   return readdirSync(root, { recursive: true, withFileTypes: true }).map(entry => [join(entry.parentPath, entry.name).slice(root.length), entry.isSymbolicLink() ? readlinkSync(join(entry.parentPath, entry.name)) : entry.isDirectory() ? null : readFileSync(join(entry.parentPath, entry.name), 'utf8')]);
 }
-test('Repo Seed exposes init and rejects the retired seed command without writes', () => {
+test('Repo Seed exposes its current name and init command', () => {
   const help = spawnSync(process.execPath, [resolve('dist/cli.js'), '--help'], { encoding: 'utf8' });
   assert.equal(help.status, 0); assert.equal(help.stderr, '');
   assert.match(help.stdout, /Usage: repo-seed/);
   assert.match(help.stdout, /^  init\b/m);
-  assert.doesNotMatch(help.stdout, /^  seed\b/m);
-  const root = host(); const before = snapshot(root);
-  const retired = run(root, 'seed');
-  assert.equal(retired.code, 2);
-  assert.match(retired.result.failures[0].message, /unknown command 'seed'/);
-  assert.deepEqual(snapshot(root), before);
+
 });
 test('dry-run checks resources without creating paths; seed preserves edited contracts, pages and old Skills', () => {
   const root = host(); const before = snapshot(root);

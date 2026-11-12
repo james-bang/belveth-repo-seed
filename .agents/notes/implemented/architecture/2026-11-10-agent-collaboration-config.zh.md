@@ -10,15 +10,17 @@ Status: implemented
 
 ## 决定
 
-[根入口决定](2026-11-10-root-collaboration-entry.zh.md)替代本记录中单独设置 .agents/README 导航的选择。[根 AGENTS.md](../../../../AGENTS.md)统一维护全局指令、任务方法与检查要求。Skills 保留在 .agents/skills，实际决定与冻结历史保留在 .agents/notes，项目说明与工程证据继续归 docs。配置归 .agents/config：config.yml 选择能力与 Wiki 内容，docs 保存 Markdown 范围与预算，i18n 保存双语范围。这些设置由 CLI 解释，不是所有 Agent 通用的配置格式。
+[根入口决定](2026-11-10-root-collaboration-entry.zh.md)替代本记录中单独设置 .agents/README 导航的选择。[根 AGENTS.md](../../../../AGENTS.md)统一维护全局指令、任务方法与检查要求。Skills 保留在 .agents/skills，实际决定与冻结历史保留在 .agents/notes，项目说明与工程证据继续归 docs。配置归 .agents/repo-seed-config.yml：根字段选择能力与 Wiki 内容，docs 分区保存 Markdown 范围与预算，i18n 分区保存双语范围。这些设置由 CLI 解释，不是所有 Agent 通用的配置格式。
 
 根实例配置本仓库，[CLI assets](../../../../assets)维护交付模板。可选 Notes、i18n 规则与共享方法继续按原有能力选择交付，seed 不生成单独的协作 README。仅选择 Wiki 时不交付 Skills、Notes 或共享文档规则。seed 保留已有导航与配置，不合并根指令。宿主按[接入流程](../../../../README.zh.md#configuration-layout)显式把导航及选定任务方法接入根指令。
 
-seed 与 lint 在创建初始化文件前拒绝仍存在根 .belveth 的项目，包括仅有旧位置、新旧并存和仅选择 Wiki 的布局。宿主显式移动实际配置、公共 SCHEMA.md 与项目 schemas，审查目标冲突，更新相对项目根的 Schema 引用，核对全部内容后移除旧根目录。更早的 legacy 清单直接归对应 docs、i18n 领域。读取方只使用新位置，不回退旧配置。Wiki 内部的 .belveth 契约与模板，以及根 .belvethignore 保留原路径。
+配置只读取 .agents/repo-seed-config.yml，不探测旧实验布局，也不提供迁移诊断。Wiki 内部的 .belveth 契约与模板，以及根 .belvethignore 保留当前路径。宿主文件、显式配置和 Git 状态仍受初始化与只读检查的写入范围约束。
 
 配置归位保留内容路径相对项目根的语义、文档 sidecar、Git 确认对象与恢复、合并驱动注册、许可署名及冻结 Notes。暂存配对与 Git 合并从其选定仓库平面读取新清单。导航更新需要双语审查，仅移动清单不要求重新确认整个文档范围。
 
-本决定部分替代[领域清单](2026-11-09-domain-manifest-layout.zh.md)的根目录归属选择。该记录继续维护独立领域格式、不回退、显式宿主迁移和历史保留理由。统一 CLI、包边界与文档归属决定仍有独立价值。没有 Note 被归档或删除。
+本决定部分替代[领域清单](2026-11-09-domain-manifest-layout.zh.md)的根目录归属选择。该记录继续维护独立领域格式、唯一配置归属和历史保留理由。统一 CLI、包边界与文档归属决定仍有独立价值。没有 Note 被归档或删除。
+
+[发布前清理](../simplification/2026-11-12-prerelease-cleanup.zh.md)移除旧布局探测与升级义务，独立的配置归属与历史保护理由继续适用。
 
 ## 曾考虑的替代方案
 
@@ -28,12 +30,12 @@ seed 与 lint 在创建初始化文件前拒绝仍存在根 .belveth 的项目�
 
 **设置直接与方法和记录并列：**缩短路径，却容易让文档设置与项目正文混淆。config 目录集中机器读取的设置，保留已有领域清单。
 
-**同时读取两个根目录，或在旧配置旁生成默认值：**引入优先级，可能忽略自定义范围。显式迁移与写入前拒绝确保活动配置唯一明确。
+**同时读取两个根目录，或在旧配置旁生成默认值：**引入优先级，可能忽略自定义范围。唯一的显式配置路径确保活动配置明确。
 
 ## 后果
 
-用户通过根指令查找方法、决定与设置。已有接入者需迁移配置并修复实际入口链接。目录归位不会激活方法、采用可选能力、注册 Git 设置、生成知识或证明事实准确。[验收记录](../../../../docs/records/agent-config-layout/acceptance.zh.md)维护 PDCA、实际检查、保留证据与验证边界。
+用户通过根指令查找方法、决定与设置。目录归位不会激活方法、采用可选能力、注册 Git 设置、生成知识或证明事实准确。[验收记录](../../../../docs/records/agent-config-layout/acceptance.zh.md)维护 PDCA、实际检查、保留证据与验证边界。
 
 ## 当前配置归属
 
-[文档基础决定](2026-11-11-document-foundation-refactor.zh.md)替代本记录的配置目录与独立文件条款：运行值归 .agents/repo-seed-config.yml，docs/i18n 分区分别校验。显式迁移、宿主归属、内容相对路径与冻结历史义务继续适用，本记录保留这些边界的理由。
+[文档基础决定](2026-11-11-document-foundation-refactor.zh.md)替代本记录的配置目录与独立文件条款：运行值归 .agents/repo-seed-config.yml，docs/i18n 分区分别校验。宿主归属、内容相对路径与冻结历史义务继续适用，本记录保留这些边界的理由。

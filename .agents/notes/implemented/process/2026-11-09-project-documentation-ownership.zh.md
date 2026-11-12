@@ -12,13 +12,13 @@ Status: implemented
 
 ## 决定
 
-[根 docs](../../../../docs/README.zh.md)是实际目录，维护 BelVeth 已实现的架构与产品设计。[CLI 资源](../../../../assets)继续作为交付规则与模板的可编辑源。[来源引入入口](../../../../docs/records/source-import/README.zh.md)链接两份保留的历史设计与分版本 Git 证据；[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护该存储边界。[MVP 设计](../../../../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)保留原文、设计已验收状态及实施边界，导航跟随新位置。既有中文单语格式具有明确配对例外。[MVP 提案](../../proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)仍为 proposed。
+[根 docs](../../../../docs/README.zh.md)是实际目录，维护当前项目架构。[CLI 资源](../../../../assets)继续作为交付规则与模板的可编辑源。[来源引入入口](../../../../docs/records/source-import/README.zh.md)维护分版本 Git 证据；[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护该存储边界。已完成设计及撤回提案归 Git 历史，不再作为活动入口。
 
 统一配置通过 i18n.terminology 和 i18n.prompt 显式选择术语及模板输入；未覆盖时，Agent 与工具读取 .agents/references/i18n/terminology.md 和 .agents/references/i18n/translation-prompt.md。简报只读选定术语，提示词检查读取二者。选定只读输入允许使用项目内别名，缺失、外部、悬空及循环路径均失败，不改读其他文件。配置与资源写入仍拒绝符号链接。[共享归属决定](../architecture/2026-11-12-shared-assets-ownership.zh.md)维护此范围限制及本地别名；输入选择不改变 seed 目标。仓库独立的交付检查将包资源组装到宿主路径后检查该临时目录。[共享 i18n 资源决定](../architecture/2026-11-11-i18n-resource-ownership.zh.md)维护这些输入/默认路径条款及迁移，本决定继续维护项目与交付归属。
 
 共享文档标准交付到 .agents/references/documentation-standard.md，宿主可在 docs/AGENTS.md 维护本项目的子目录指令。宿主根入口链接共享标准并说明本地规则。
 
-项目页面与交付源分别声明 Markdown 和双语范围。根项目规则与保留的中文设计具有明确格式例外。clone 恢复检查实际项目文档及其确认历史，不依赖 docs 目录别名。
+项目页面与交付源分别声明 Markdown 和双语范围。根项目指令保留明确格式例外。clone 恢复检查实际项目文档及其确认历史，不依赖 docs 目录别名。
 
 本决定将[迁移整理决定](2026-09-17-migration-material-organization.zh.md)的范围限定为来源引入设计和迁移证据。其主题归集、历史保真及分版本验证继续有价值。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)继续维护资源归属和宿主保护。两份 Note 均未被完整替代，也不满足归档条件。
 
@@ -32,4 +32,4 @@ Status: implemented
 
 ## 后果
 
-维护者可以编辑项目说明而不改变宿主模板。直接使用旧别名的消费方需要改用规范资源或实际项目页面。采用旧 i18n 默认值的宿主须按 [CLI 迁移说明](../../../../README.zh.md#i18n-materials)操作，显式字段可继续选择旧定制输入。冻结来源、历史补丁、封存 Notes 和原始证据保持字节不变。[执行记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdocumentation-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/documentation-ownership/acceptance.md")维护 PDCA、独立审查及实际结果。
+维护者可以编辑项目说明而不改变宿主模板。共享资源与实际项目页面各有明确入口；显式字段可选择宿主定制输入。冻结来源、历史补丁、封存 Notes 和原始证据保持字节不变。[执行记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fdocumentation-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/documentation-ownership/acceptance.md")维护 PDCA、独立审查及实际结果。

@@ -21,25 +21,6 @@ function host(t: TestContext) {
   return { root, write, run, snapshot };
 }
 
-test('every retired input rejects all consuming entries without writing or falling back', t => {
-  const { root, write, run, snapshot } = host(t);
-  writeHostConfig(root, { checks: ['docs', 'i18n'], docs: { include: ['README.md'], ignore: [], budgets: {} }, i18n: { include: [], ignore: [], excluded: [] } });
-  write('README.md', '# Host\n');
-  assert.equal(run('lint').code, 0);
-  for (const old of ['.agents/config/config.yml', '.agents/config/docs/markdown-scope.manifest.json', '.agents/config/docs/doc-budgets.manifest.json', '.agents/config/i18n/translation-pairing.manifest.json']) {
-    write(old, 'retained host input\n');
-    const before = snapshot();
-    for (const args of [['lint'], ['init', '--dry-run'], ['init'], ['i18n', 'check']]) {
-      const result = run(...args);
-      assert.equal(result.code, 2);
-      assert.ok(result.result.failures.some((failure: {message: string}) => failure.message.includes(old) && failure.message.includes(configPath) && failure.message.includes('retired')));
-      assert.deepEqual(snapshot(), before);
-    }
-    rmSync(join(root, old));
-  }
-  assert.equal(run('lint').code, 0);
-});
-
 test('standalone pairing validates its section without unrelated Wiki or docs settings', t => {
   const { root, run } = host(t);
   writeHostConfig(root, { checks: ['wiki'], content: 'invalid Wiki shape', pack: 'unknown', schemas: 'invalid Wiki mappings', docs: 7, i18n: { include: [], ignore: [], excluded: [] } });
@@ -78,7 +59,7 @@ test('prompt validation has no runtime-configuration prerequisite', t => {
   assert.equal(run('i18n', 'check-prompt').code, 0);
 });
 
-test('unmerged retired configuration cannot bypass cached pairing', t => {
+test('unmerged current configuration cannot bypass cached pairing', t => {
   const { root, write, run } = host(t);
   const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_DEFAULT_HASH: 'sha1' };
   const git = (args: string[], input?: string) => {
@@ -98,20 +79,20 @@ test('unmerged retired configuration cannot bypass cached pairing', t => {
   write('docs/guide.i18n.yaml', `guide.md: ${english}\nguide.zh.md: ${chinese}\n`);
   git(['add', '.']);
   assert.equal(run('i18n', 'check', '--cached', 'docs/guide.md').code, 0);
-  const blob = git(['hash-object', '-w', '--stdin'], 'old unresolved configuration\n');
-  for (const old of ['.agents/config/config.yml', '.agents/config/docs/markdown-scope.manifest.json', '.agents/config/docs/doc-budgets.manifest.json', '.agents/config/i18n/translation-pairing.manifest.json']) {
-    git(['update-index', '--index-info'], [1, 2, 3].map(stage => `100644 ${blob} ${stage}\t${old}\n`).join(''));
-    const index = readFileSync(join(root, '.git/index'));
-    const config = readFileSync(join(root, configPath));
-    const failed = run('i18n', 'check', '--cached', 'docs/guide.md');
-    assert.equal(failed.code, 2);
-    assert.ok(failed.result.failures.some((failure: {message: string}) => failure.message.includes(old) && failure.message.includes('resolved')));
-    assert.deepEqual(readFileSync(join(root, '.git/index')), index);
-    assert.deepEqual(readFileSync(join(root, configPath)), config);
-    assert.equal(run('i18n', 'check', 'docs/guide.md').code, 0);
-    git(['update-index', '--force-remove', '--', old]);
-    assert.equal(run('i18n', 'check', '--cached', 'docs/guide.md').code, 0);
-  }
+  const blob = git(['hash-object', '-w', '--stdin'], 'unresolved current configuration\n');
+  git(['update-index', '--force-remove', '--', configPath]);
+  git(['update-index', '--index-info'], [1, 2, 3].map(stage => `100644 ${blob} ${stage}\t${configPath}\n`).join(''));
+  const index = readFileSync(join(root, '.git/index'));
+  const config = readFileSync(join(root, configPath));
+  const failed = run('i18n', 'check', '--cached', 'docs/guide.md');
+  assert.equal(failed.code, 2);
+  assert.ok(failed.result.failures.some((failure: {message: string}) => failure.message.includes(configPath) && failure.message.includes('resolved')));
+  assert.deepEqual(readFileSync(join(root, '.git/index')), index);
+  assert.deepEqual(readFileSync(join(root, configPath)), config);
+  assert.equal(run('i18n', 'check', 'docs/guide.md').code, 0);
+  git(['add', configPath]);
+  const restored = run('i18n', 'check', '--cached', 'docs/guide.md');
+  assert.equal(restored.code, 0, JSON.stringify(restored.result));
 });
 
 test('root validation retains all invalid module fields when Wiki is unselected', t => {

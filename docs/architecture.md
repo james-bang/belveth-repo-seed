@@ -73,7 +73,7 @@ Root docs describes this project; package assets defines what other projects can
 
 Agents and tools use the same selected [terminology](../assets/references/i18n/terminology.md) and [template](../assets/references/i18n/translation-prompt.md). Read-only translation input aliases must resolve inside the project; configuration and resource writes continue rejecting symlinks. Other hosts receive regular copied resources with adapted links. The delivered-resource verifier checks those copies in a temporary host; workspace acceptance checks the development aliases and committed clone recovery separately.
 
-The [foundation domain decision](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.md) defines six-group ownership and import direction. The [unified CLI decision](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.md) owns command composition. The [MVP proposal](../.agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.md) retains substantive Wiki content and the maintenance index as separate acceptance work.
+The [foundation domain decision](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.md) defines six-group ownership and import direction. The [unified CLI decision](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.md) owns command composition.
 
 [Root AGENTS.md](../AGENTS.md) owns global instructions, task routes and required checks; .agents/repo-seed-config.yml selects checks and holds the independently validated docs/i18n sections in the same file. The CLI reads these project-relative settings. Wiki-local contracts remain with their content; project explanations and engineering evidence remain in docs.
 

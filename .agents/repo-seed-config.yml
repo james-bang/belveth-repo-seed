@@ -55,8 +55,5 @@ i18n:
     - assets/references/i18n/translation-prompt.md
     - assets/references/notes/implemented.md
     - assets/references/notes/archiving.md
-    - docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md
-    - docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md
-    - docs/records/source-import/designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md
   terminology: .agents/references/i18n/terminology.md
   prompt: .agents/references/i18n/translation-prompt.md

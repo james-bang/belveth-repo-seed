@@ -10,9 +10,11 @@ Status: implemented
 
 ## 决定
 
-仓库根目录就是 @belveth/repo-seed 包，遵循[根包设计](../../../../docs/designs/2026-11-12-single-root-package.zh.md)。唯一清单、锁文件 importer 和 TypeScript 项目维护产品代码、测试与维护工具。检查名保留，执行不再经工作区递归。pnpm-workspace.yaml 仅保留 esbuild 安装政策。共享参考材料和 Skills 通过根别名指向 assets；配置、实际 Notes 和冻结历史保留原路径及实体文件或目录归属。包排除根项目指令及私有材料。
+仓库根目录就是 @belveth/repo-seed 包，遵循[项目架构](../../../../docs/architecture.zh.md)。唯一清单、锁文件 importer 和 TypeScript 项目维护产品代码、测试与维护工具。根检查不经工作区递归。pnpm-workspace.yaml 仅保留 esbuild 安装政策。共享参考材料和 Skills 通过根别名指向 assets；配置、实际 Notes 和冻结历史保留原路径及实体文件或目录归属。包排除根项目指令及私有材料。
 
 本决定部分细化[包决定](2026-09-23-legacy-package.zh.md)、[共享源决定](2026-11-12-shared-assets-ownership.zh.md)、[产品身份](2026-11-10-repo-seed-product-identity.zh.md)及[维护布局](../process/2026-11-09-test-and-maintenance-layout.zh.md)。它们独立的安装、宿主归属、命名、共享源身份、写入限制、生命周期及恢复理由仍然有效。改变检出布局不构成完整替代，也不将它们归档。
+
+[发布前清理决定](../simplification/2026-11-12-prerelease-cleanup.zh.md)维护已完成计划及旧版本升级流程的移除，本记录继续保留独立的架构、宿主归属与历史理由。
 
 ## 考虑过的替代方案
 

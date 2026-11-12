@@ -14,7 +14,7 @@ description: "按记录版本查阅来源引入证据，并查找仍有效的决
 
 - [读取 Git 留档](#archive)
 - [查找历史证据](#reading)
-- [设计状态与遗留义务](#design-status)
+- [历史设计](#design-status)
 - [文档归属](#layout)
 - [保留与再次引入](#ownership)
 
@@ -33,7 +33,7 @@ git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-i
 git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json
 ```
 
-将最后一版 migration 快照导出到临时目录，其中包含两份保留设计与旧导航，共 29 个文件：
+将最后一版 migration 快照导出到临时目录，其中包含两份历史设计与旧导航，共 29 个文件：
 
 ```sh
 archive_dir=$(mktemp -d)
@@ -53,26 +53,21 @@ tar -xf "$archive_dir/source-import.tar" -C "$archive_dir"
 
 <a id="design-status"></a>
 
-## 设计状态与遗留义务
+## 历史设计
 
-两份保留的中文设计保留原日期、状态及正文，仅导航跟随当前位置。显式配对豁免用于保留历史文本。设计批准、实施和行为验收是不同事实；已完成集合内的旧待验收标签仍描述历史观察。
-
-| 设计 | 证据与当前阅读方式 |
-|---|---|
-| [Markdown 模块与渐进式披露](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md) | 模块整理已实施。[报告](README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fmarkdown-modules%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/markdown-modules/acceptance.md")覆盖 24 条脚本接入路径中的 10 条，缺少设计要求的真实 Agent 用户旅程。这项验收义务仍未完成。 |
-| [OpenKnowledge 无服务框架](designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md) | 基础 CLI 抽取已实现。通用插件仍是[后置提案](../../../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.zh.md)，不属于未完成来源引入任务。当前产品工作遵循固定组合的 [MVP 设计](../../designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)；实质 Wiki 内容及其维护索引仍需单独验收。 |
+项目所有者确认 Repo Seed 尚未发布、没有旧用户后，工作区设计集合与两个过时提案退役。原文保留在 af8e9179fc9ab8525572757438f1696c43573d8c。当前行为归[架构](../../architecture.zh.md)、[CLI 契约](../../../README.zh.md)与活动 Notes 维护。[清理决定](../../../.agents/notes/implemented/simplification/2026-11-12-prerelease-cleanup.zh.md)记录本次范围。撤回计划不代表其未执行的真实 Agent 验收已经完成，也不引入插件或维护索引承诺。
 
 <a id="layout"></a>
 
 ## 文档归属
 
-本目录维护历史入口、两份保留设计及本次退役证据。[历史账本](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json")、[适配总账](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md")和[已完成设计](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed")在 Git 保留原始字节。项目说明与产品设计归 [docs](../../README.zh.md)，交付规则和模板归 [CLI 资源](../../../assets/)。
+本目录维护历史入口及退役证据。[历史账本](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json")、[适配总账](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md")和[已完成设计](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed")在 Git 保留原始字节。当前项目说明归 [docs](../../README.zh.md)，交付规则和模板归 [CLI 资源](../../../assets/)。
 
 <a id="ownership"></a>
 
 ## 保留与再次引入
 
-来源许可、NOTICE 与署名继续随交付保留。当前 Node.js 24 CLI 与旧 Node.js 22/MIT 包的可复现性分别具有支持边界，删除历史文件不代表终止未知的支持承诺。[Notes 封存校验](../../../src/modules/notes/README.zh.md)继续保留可信基线及永久冻结保护。
+来源许可、NOTICE 与署名继续随交付保留。当前工具链为 Node.js 24 或更新版本；历史实验不产生旧版本支持承诺。[Notes 封存校验](../../../src/modules/notes/README.zh.md)继续保留可信基线及永久冻结保护。
 
 新正式证据遵循[工程记录规则](../README.zh.md)，日常输出留在忽略的 .artifacts 目录。再次主动引入上游改动时，单独记录来源版本、许可、适配及实际验收，不刷新旧账本或重建根目录 migration。
 

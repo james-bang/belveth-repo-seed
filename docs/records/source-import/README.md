@@ -14,7 +14,7 @@ Use this entrance to read the source, adaptation and acceptance evidence for Bel
 
 - [Read Git archives](#archive)
 - [Find historical evidence](#reading)
-- [Design status and remaining obligations](#design-status)
+- [Historical designs](#design-status)
 - [Document ownership](#layout)
 - [Preservation and new imports](#ownership)
 
@@ -33,7 +33,7 @@ git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-i
 git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json
 ```
 
-Export the final migration snapshot, containing 29 files including both retained designs and the old navigation, to a temporary directory:
+Export the final migration snapshot, containing 29 files including both historical designs and the old navigation, to a temporary directory:
 
 ```sh
 archive_dir=$(mktemp -d)
@@ -53,26 +53,21 @@ The [per-design audit](decision-audit.json) maps all 21 retired designs to curre
 
 <a id="design-status"></a>
 
-## Design status and remaining obligations
+## Historical designs
 
-The two retained Chinese designs preserve their original dates, status and body; only navigation follows this location. Their explicit pairing exemptions preserve historical text. Design approval, implementation and behavior acceptance are separate facts; old pending labels inside the completed collection remain historical observations.
-
-| Design | Evidence and current reading |
-|---|---|
-| [Markdown modules and progressive disclosure](designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md) | Module organization is implemented. Its [report](README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fmarkdown-modules%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/markdown-modules/acceptance.md") covers 10 of 24 scripted adoption paths and lacks the required real-Agent user journeys. That acceptance obligation remains open. |
-| [OpenKnowledge headless framework](designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md) | Base CLI extraction is implemented. Generic plugins remain a [deferred proposal](../../../.agents/notes/proposed/process/2026-09-22-open-knowledge-headless-reuse.md), outside outstanding source-import work. Current product work follows the fixed-composition [MVP design](../../designs/2026_10_16-01-BelVeth-MVP知识维护设计.md); substantive Wiki content and its maintenance index remain separately unaccepted. |
+The working-tree design collection and two obsolete proposals were retired after the project owner confirmed that Repo Seed is unpublished and has no old users. Their original texts remain at af8e9179fc9ab8525572757438f1696c43573d8c. Current behavior belongs to the [architecture](../../architecture.md), [CLI contract](../../../README.md) and active Notes. The [cleanup decision](../../../.agents/notes/implemented/simplification/2026-11-12-prerelease-cleanup.md) records the scope. Withdrawing plans does not complete their unexecuted real-Agent acceptance or introduce a plugin or maintenance-index commitment.
 
 <a id="layout"></a>
 
 ## Document ownership
 
-This directory owns the history entrance, two retained designs and the retirement evidence. The [historical ledger](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json"), [adaptation log](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md") and [completed designs](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed") retain their original bytes in Git. Project explanations and product designs belong to [docs](../../README.md); delivered rules and templates belong to [CLI assets](../../../assets/).
+This directory owns the history entrance and retirement evidence. The [historical ledger](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json"), [adaptation log](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md") and [completed designs](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed") retain their original bytes in Git. Current project explanations belong to [docs](../../README.md); delivered rules and templates belong to [CLI assets](../../../assets/).
 
 <a id="ownership"></a>
 
 ## Preservation and new imports
 
-Source licenses, NOTICE and attribution remain delivered obligations. The current Node.js 24 CLI and reproducibility of old Node.js 22/MIT packages have separate support boundaries; removing historical files does not terminate an unknown support commitment. [Notes archive verification](../../../src/modules/notes/README.md) retains its trusted baseline and permanent frozen-history protection.
+Source licenses, NOTICE and attribution remain delivered obligations. The current toolchain is Node.js 24 or later; historical experiments do not create an old-version support commitment. [Notes archive verification](../../../src/modules/notes/README.md) retains its trusted baseline and permanent frozen-history protection.
 
 New formal evidence follows [engineering record rules](../README.md); routine output stays in ignored .artifacts directories. A deliberate new upstream import records source version, license, adaptation and actual acceptance separately, without refreshing old ledgers or recreating the root migration directory.
 
