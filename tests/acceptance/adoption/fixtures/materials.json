@@ -7,6 +7,7 @@
       ".agents/references/documentation-standard.zh.md",
       ".agents/references/documentation-standard.i18n.yaml",
       ".agents/repo-seed-config.yml",
+      ".agents/skills/agent-experience",
       ".agents/skills/dsh-doc",
       ".agents/skills/dsh-prose-standard",
       ".agents/skills/dsh-trim-cot-leakage",

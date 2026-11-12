@@ -165,6 +165,8 @@ try {
   minimalRun('quick-start dry run', ['init', '--dry-run'])
   assert.ok(!existsSync(join(minimal, 'docs')))
   minimalRun('quick-start seed', ['init'])
+  assert.deepEqual(readFileSync(join(minimal, '.agents/skills/agent-experience/SKILL.md')),
+    readFileSync(join(seed, 'assets/skills/agent-experience/SKILL.md')), 'init delivers the agent-experience source bytes')
   assert.ok(!existsSync(join(minimal, 'docs')), 'shared rules must leave host docs to the project')
   const entry = readFileSync(join(pkg, 'README.md'), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
   assert.ok(entry, 'quick start must contain the host instruction block')

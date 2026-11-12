@@ -10,6 +10,7 @@
 
 - 修改工具与测试：先读 [项目架构](docs/architecture.zh.md)、[测试入口](README.zh.md#checks-and-scope)及受影响目录指令。
 - 文档组织与事实核对：[dsh-doc](assets/skills/dsh-doc/SKILL.md)。
+- 设计 Skill、面向模型的工具说明与按需读取流程：[agent-experience](assets/skills/agent-experience/SKILL.md)。
 - 文字完整性与审查：[dsh-prose-standard](assets/skills/dsh-prose-standard/SKILL.md)。
 - 会话残留清理：[dsh-trim-cot-leakage](assets/skills/dsh-trim-cot-leakage/SKILL.md)。
 - 非琐碎改动在同一变更中新增或更新相关 [Agent Note](assets/references/notes/README.md)，按 [Notes 入口](assets/references/notes/README.md)检查替代关系；`.agents/notes/archived/` 是永久冻结区，不编辑正文或出站链接；保留入站引用检查和专属封存验证。
