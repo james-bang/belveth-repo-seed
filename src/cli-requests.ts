@@ -16,13 +16,13 @@ export function pairingRequest(mode: 'check' | 'confirm', pairs: readonly string
   if (listMode && (writeMode || allMode || cachedMode || anchors.length > 0)) {
     throw new Error('--list reports the whole corpus and takes no other flags or paths');
   }
-  if (allMode && !writeMode) throw new Error('--all only applies to --write');
-  if (cachedMode && writeMode) throw new Error('--cached is a read-only index check and cannot be combined with --write');
+  if (allMode && !writeMode) throw new Error('--all is only available with repo-seed i18n confirm');
+  if (cachedMode && writeMode) throw new Error('--cached is a read-only option for repo-seed i18n check');
   if (cachedMode && anchors.length === 0) throw new Error('--cached requires the staged pair paths to check');
   if (writeMode) {
-    if (anchors.length > 0 && allMode) throw new Error('--write takes either pair paths or --all, not both');
+    if (anchors.length > 0 && allMode) throw new Error('repo-seed i18n confirm accepts either pair paths or --all, not both');
     if (anchors.length === 0 && !allMode) {
-      throw new Error('--write requires the pair(s) you confirmed (any file of a pair), or --all to re-record every complete pair; recording pairs you did not review blesses unconfirmed content');
+      throw new Error('repo-seed i18n confirm requires one or more reviewed pair paths or --all to confirm every complete pair');
     }
     return { input: 'worktree', mode: 'confirm', scope: allMode ? 'corpus' : 'pairs', anchors };
   }
