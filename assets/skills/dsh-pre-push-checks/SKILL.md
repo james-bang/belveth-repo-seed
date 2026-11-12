@@ -26,16 +26,13 @@ git status --short --branch
 git rev-parse --show-toplevel
 ```
 
-2. Verify the live PR base or stack parent, fetch that ref, and inspect the complete scope against it.
+2. For an ordinary push, verify the destination base and use the exact local source commit you intend to push, including commits ahead of an existing PR. For a new branch, establish the intended integration base with the host; a PR need not exist. For review of a published PR or a post-publication stack check, fetch and use its verified remote base and head. From the selected worktree root, invoke the installed CLI using the host’s package runner (shown for a local npm installation). In the Repo Seed source checkout, use `node dist/cli.js` as the executable.
 
 ```sh
-git diff --name-status <verified-base-ref>...HEAD
-git diff --name-status --cached
-git diff --name-status
-git ls-files --others --exclude-standard
+npx --no-install repo-seed change-scope --base <verified-base-ref> --head <verified-head-ref>
 ```
 
-These Git commands do not guess or fetch a base. Supply the ref verified from the current remote or host workflow; substitute the verified head for HEAD when reviewing another commit. Read the merge-base diff and all worktree layers together. A host change-scope tool may provide the equivalent inventory if installed. After merging a changed base, rerun the report, reassess which behavior the combined scope can affect, and rerun only checks invalidated by the merge.
+Read the resolved base, head and unique merge-base OIDs. Stop if the command fails. `paths.committed` compares the merge base to the requested head; inspect their blobs for the before and after versions. Staged, unstaged and untracked paths belong to the current checkout (`worktreeHeadSha`), even when reviewing another head. Inspect HEAD versus index, index versus worktree, and untracked worktree bytes respectively. Paths are JSON strings and renames include both names. Re-run after a retarget, merge or stack rewrite and reassess which tests cover the new range.
 
 ## Select relevant evidence
 
@@ -73,7 +70,7 @@ After any rewritten push, fetch the live heads again and re-audit unresolved rev
 This exception applies only when the adopted stack tool combines fetching, cascading rewrites, and publication in one operation. Before running it, require a clean worktree, verify its concurrency protection, and record the stack order and exact remote heads. After it returns:
 
 1. Re-query every branch head and the tool's authoritative stack order.
-2. Inspect the changed scope of every rewritten layer against its live PR base.
+2. Discard check and approval evidence tied to each replaced head, even when a neighboring layer still has green checks. Inspect every rewritten layer against its live PR base.
 3. Run the relevant evidence selected by this skill for each affected layer.
 4. Keep every PR unmerged and report validation as pending until all selected checks pass.
 

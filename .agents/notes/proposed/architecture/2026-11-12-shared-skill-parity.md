@@ -107,6 +107,8 @@ Sources include [seed instructions](../../../../assets/skills/agent-experience/S
 
 Package format adoption uses an explicit host map from English README paths to the four package kinds. The docs aggregate checks real Markdown headings and the English Summary limit. DSH doc-quick also runs type equivalence, metadata, model-experience and limitations checks; doc-sync adds the site build and projection tests. Host-specific model, excerpt and website checks need their actual consumers.
 
+Code review and pre-push now use one read-only change-scope command. NUL-delimited Git paths, fatal UTF-8 decoding, explicit submodule visibility and merge-base rejection are shared across both callers. Local layers identify the checkout HEAD separately. This keeps host CI evidence tied to the reviewed commit.
+
 ## Delivery order
 
 | Batch | Work | Evidence before proceeding |
@@ -128,4 +130,4 @@ Start with focused cases and then use the actual aggregates on both sides. Cover
 
 ## Risks
 
-Either implementation can diverge from its instructions. Preserve a reproducible counterexample and identify the public contract used to judge it. Record evidence gaps on hosts lacking GitHub, a website, model usage data or the relevant schema. Editorial quality, selection by a real agent and remote CI each require their own evidence. The limited examples above were exercised for this design. The batches, complete workflows in both repositories, live PR operations and real-model quality comparisons remain untested.
+Either implementation can diverge from its instructions. Preserve a reproducible counterexample and identify the public contract used to judge it. Record evidence gaps on hosts lacking GitHub, a website, model usage data or the relevant schema. Editorial quality, selection by a real agent and remote CI each require their own evidence. The limited examples above were exercised for this design. Delivery evidence is recorded per batch. Live PR operations and model quality across different runtimes require separate evidence.

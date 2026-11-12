@@ -1,3 +1,4 @@
+import { changeScope } from './foundation/workspace/change-scope.ts';
 import { pairingRequest, type PairingOptions } from './cli-requests.ts';
 import { wikiConfigSchema, DEFAULT_WIKI_CONFIG, validateWikiPaths } from './modules/wiki/config.ts';
 import { z } from 'zod';
@@ -120,6 +121,9 @@ const program = new Command().name('repo-seed').description('Initialize and main
   .exitOverride().configureOutput({ writeErr: () => {} });
 program.command('init').option('--pack <name>', 'Starter pack').option('--dry-run', 'Plan without writing')
   .action((options, command) => output(seed(rootOf(command), options)));
+program.command('change-scope').description('Report the committed range and local Git layers as JSON')
+  .requiredOption('--base <ref>', 'Verified review base').option('--head <ref>', 'Verified review head', 'HEAD')
+  .action((options, command) => console.log(JSON.stringify(changeScope(rootOf(command), options.base, options.head), null, 2)));
 program.command('lint').argument('[path]', 'Project-relative file or directory').option('--base <commit>', 'Trusted pre-change archive baseline')
   .action((path, options, command) => output(lint(rootOf(command), path, options.base)));
 const i18n = program.command('i18n').description('Maintain reviewed bilingual pairs');

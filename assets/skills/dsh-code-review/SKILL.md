@@ -15,7 +15,7 @@ Read the [project entry](../../../AGENTS.md), affected-directory instructions, a
 
 Resolve applicable documentation maintenance, language scope, decision format and lifecycle from the project entry. Read and execute only the rules and checks selected there. Do not create a new decision system or require an unselected capability. Report missing architecture facts, check commands or decision ownership explicitly before relying on them. Preserve rationale, alternatives, compatibility obligations and verification gaps in the existing decision owner. Documentation checks and business checks provide separate evidence.
 
-**This skill is guidance, not a complete checklist.** Verify and fetch the PR's live base and exact head, then inspect `git diff --name-status <verified-base-ref>...<verified-head-ref>`, staged and unstaged diffs, and untracked files before reading the diff and enough surrounding code to understand the design. This inventory identifies paths and dirty layers but does not replace semantic review. Re-establish the base and refresh the inventory after a retarget or merge. Prioritize correctness, lifecycle, security, and broken required behavior over style; a short review with one substantiated blocker is better than a list of nits.
+**This skill is guidance, not a complete checklist.** Verify the PR’s live base and exact head and follow the [shared change-scope procedure](../dsh-pre-push-checks/SKILL.md#inspect-the-outgoing-change) before reading the diff and surrounding code. Repeat it after a retarget or merge. Prioritize correctness, lifecycle, security, and broken required behavior over style; a short review with one substantiated blocker is better than a list of nits.
 
 ## Sources of truth
 

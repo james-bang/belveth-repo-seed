@@ -140,6 +140,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 | 命令 | 范围与写入 |
 |---|---|
+| `repo-seed change-scope --base <ref> [--head <ref>]` | 只读 JSON，报告提交 OID、唯一合并基点和四层路径。未提交改动属于当前检出。引用有歧义、多个合并基点或路径不是有效 UTF-8 时失败。 |
 | `repo-seed i18n check [pairs...]` | 只读；`--cached` 要求路径并读取暂存区，`--list` 仅全量查询且不因漂移失败 |
 | `repo-seed i18n confirm <pairs...>` 或 `--all` | 只在审查后写确认记录与必要 Git 快照，不翻译或证明语义正确 |
 | `repo-seed i18n brief [pairs...]` | 输出双向差异和恢复基线；`--apply` 仅拼接符合约束的代码块，不确认配对 |

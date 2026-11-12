@@ -140,6 +140,7 @@ Run `repo-seed init --dry-run` to review resource writes, then run `repo-seed li
 
 | Command | Scope and writes |
 |---|---|
+| `repo-seed change-scope --base <ref> [--head <ref>]` | Read-only JSON of commit OIDs, the unique merge base and four path lists. Dirty layers belong to the selected checkout. Ambiguous refs, multiple merge bases and invalid UTF-8 paths fail. |
 | `repo-seed i18n check [pairs...]` | Read-only; `--cached` requires paths and reads staged bytes; `--list` is full-corpus only and does not fail for drift |
 | `repo-seed i18n confirm <pairs...>` or `--all` | After review, writes confirmation records and necessary Git snapshots; does not translate or establish meaning |
 | `repo-seed i18n brief [pairs...]` | Reports bidirectional changes and recovered baselines; `--apply` only splices eligible code fences without confirming pairs |
