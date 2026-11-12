@@ -1,6 +1,6 @@
 # 迁移参考
 
-Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE](licenses/DSH-NOTICE.txt)。来源引入已经完成，当前实现由本仓库 Git、决定记录和测试维护。原文、补丁及验收记录保留在[迁移留档](docs/records/source-import/README.zh.md#archive)指定的 Git 提交中，当前工作区不维护这些副本或目标哈希。再次主动引入上游改动时，单独记录来源、许可、适配与实际验收。当前文档与留档归属见[来源历史归属决定](.agents/notes/implemented/process/2026-11-10-source-import-documentation-home.zh.md)。
+Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE](NOTICE)。来源引入已经完成，当前实现由本仓库 Git、决定记录和测试维护。原文、补丁及验收记录保留在[迁移留档](docs/records/source-import/README.zh.md#archive)指定的 Git 提交中，当前工作区不维护这些副本或目标哈希。再次主动引入上游改动时，单独记录来源、许可、适配与实际验收。当前文档与留档归属见[来源历史归属决定](.agents/notes/implemented/process/2026-11-10-source-import-documentation-home.zh.md)。
 
 # 项目入口
 

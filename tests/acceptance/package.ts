@@ -127,7 +127,7 @@ try {
   const manifest = JSON.parse(readFileSync(join(pkg, 'package.json'), 'utf8'))
   assert.equal(manifest.name, '@belveth/repo-seed')
   assert.deepEqual(manifest.bin, { 'repo-seed': 'dist/cli.js' })
-  for (const path of ['AGENTS.md', 'docs', 'scripts', 'tests', '.agents', '.github', 'externals', '.artifacts', 'packages']) assert.ok(!existsSync(join(pkg, path)), `Repository-owned material shipped: ${path}`)
+  for (const path of ['AGENTS.md', 'docs', 'scripts', 'tests', '.agents', '.github', 'externals', '.artifacts', 'packages', 'licenses']) assert.ok(!existsSync(join(pkg, path)), `Repository-owned material shipped: ${path}`)
   for (const path of ['README.md', 'README.zh.md']) assert.deepEqual(findViolations(join(pkg, path), anchorCache(), pkg), [], `Installed README links: ${path}`)
   assert.ok(!existsSync(join(installer, 'node_modules/.bin/bv')))
   assert.ok(!existsSync(join(installer, 'node_modules/@belveth/cli')))
@@ -154,7 +154,7 @@ try {
   assert.ok(!existsSync(join(pkg, 'src/markdown-config.ts')))
   for (const old of ['seed.ts', 'lint.ts', 'resources.ts', 'pack.ts', 'operations']) assert.ok(!existsSync(join(pkg, 'src', old)));
   for (const current of ['foundation/adoption/write.ts', 'foundation/adoption/materials.ts', 'foundation/checks/run.ts', 'modules/wiki/resources.ts', 'modules/notes/resources.ts']) assert.ok(existsSync(join(pkg, 'src', current)));
-  assert.ok(existsSync(join(pkg, 'licenses/DSH-MIT.txt')))
+  for (const name of ['LICENSE', 'NOTICE']) assert.deepEqual(readFileSync(join(pkg, name)), readFileSync(join(seed, name)), `Installed attribution: ${name}`)
   assert.ok(existsSync(join(pkg, 'assets/repo-seed-config.yml')))
   const before = inventory(pkg)
   const minimal = join(directory, 'existing documents')

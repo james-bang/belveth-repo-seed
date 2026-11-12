@@ -228,4 +228,4 @@ pnpm run lint 检查全部源码、测试及维护类型，pnpm run test:tools �
 
 ## 来源与许可
 
-本包基于 Inkeep OpenKnowledge 的 `d167c0252601810781c408417c65b215ccee846f` 适配，采用 GPL-3.0-or-later。参见 [NOTICE](NOTICE) 与 [LICENSE](LICENSE)。MIT 来源材料保留 licenses 中的原许可条款，根目录收拢不重授其许可。DSH 工具和资源保留 [MIT 来源声明](licenses/DSH-NOTICE.txt)及[原许可](licenses/DSH-MIT.txt)。不提供通用插件 API。旧 Node.js 22/MIT 包可从记录的整合前源版本复现，本分支维护 Node.js 24 CLI；本地留存产物和支持边界见仓库迁移记录。
+本包基于 Inkeep OpenKnowledge 的 `d167c0252601810781c408417c65b215ccee846f` 适配，采用 GPL-3.0-or-later。参见 [NOTICE](NOTICE) 与 [LICENSE](LICENSE)。MIT 来源材料保留原许可条款，根目录收拢不重授其许可。DSH 工具和资源保留[完整 MIT 原许可及来源署名](NOTICE)。不提供通用插件 API。旧 Node.js 22/MIT 包可从记录的整合前源版本复现，本分支维护 Node.js 24 CLI；本地留存产物和支持边界见仓库迁移记录。

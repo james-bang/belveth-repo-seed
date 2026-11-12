@@ -28,7 +28,7 @@ The repository becomes the single @belveth/repo-seed package. Source, assets, te
 
 ## Ownership and layout
 
-The root owns src/, assets/, tests/, scripts/maintenance/, docs/, licenses/, build.mjs, tsconfig.json, vitest.config.ts and package.json. The dist/ and .artifacts/ directories remain ignored generated output. Root .agents remains a real host directory; references and skills point to ../assets/references and ../assets/skills. Configuration and all actual Notes retain their root locations. The executable package-path calculation keeps the existing src/dist-to-parent relationship without adding discovery or fallback.
+The root owns src/, assets/, tests/, scripts/maintenance/, docs/, build.mjs, tsconfig.json, vitest.config.ts and package.json. The dist/ and .artifacts/ directories remain ignored generated output. Root .agents remains a real host directory; references and skills point to ../assets/references and ../assets/skills. Configuration and all actual Notes retain their root locations. The executable package-path calculation keeps the existing src/dist-to-parent relationship without adding discovery or fallback.
 
 One root package.json owns dependencies, bin, package metadata, scripts and the publication allowlist. Package name, version, Node requirement and repo-seed command retain their existing values. The allowlist retains dist, src, assets, license texts, the product README and necessary build metadata; it excludes project AGENTS, docs, scripts, tests, actual .agents data, externals and validation output. Root project instructions must not become installed tool instructions.
 
@@ -44,7 +44,7 @@ Keep pnpm-workspace.yaml only for the existing allowBuilds.esbuild installation 
 
 Root README combines the product installation and command contract with source-development guidance. Preserve the existing quick-start YAML and Markdown recipes and public anchors such as adopt-modules, validation and configuration-layout. Links in the published README must resolve within shipped material; repository-only navigation uses explicitly source-checkout paths rather than broken installed links. Preserve project-specific AGENTS instructions while merging the child package's source/test ownership rules, and omit root AGENTS from publication.
 
-Move the existing GPL product LICENSE to root. The former root MIT LICENSE is byte-identical to licenses/DSH-MIT.txt; the former root NOTICE is byte-identical to licenses/DSH-NOTICE.txt. Retain those exact bytes under licenses, carry the product provenance NOTICE to root and update only obsolete location wording. The move does not relicense MIT-derived materials or change the separately retained historical package. Verify license retention by content mapping, not by requiring the old root LICENSE path to remain MIT.
+Root LICENSE retains the existing GPL product license. Root NOTICE retains the OpenKnowledge provenance and embeds the complete, unchanged MIT source license and DSH source notice under contributor headings. Both former root texts retain their exact bytes without a separate licenses directory. This layout does not relicense MIT-derived materials or change the separately retained historical package. Package acceptance compares installed NOTICE and LICENSE bytes with source and rejects the retired directory.
 
 ## Migration and protection
 

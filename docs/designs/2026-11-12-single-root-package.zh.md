@@ -28,7 +28,7 @@ description: "将 Repo Seed 收拢到仓库根，保留宿主数据、来源署�
 
 ## 归属与布局
 
-根目录拥有 src/、assets/、tests/、scripts/maintenance/、docs/、licenses/、build.mjs、tsconfig.json、vitest.config.ts 和 package.json。dist/ 与 .artifacts/ 仍为忽略的生成物目录。根 .agents 继续是宿主实目录，references 和 skills 指向 ../assets/references 与 ../assets/skills。配置与全部实际 Notes 保留根位置。可执行包定位继续使用 src/dist 到父目录的现有关系，不增加发现或回退。
+根目录拥有 src/、assets/、tests/、scripts/maintenance/、docs/、build.mjs、tsconfig.json、vitest.config.ts 和 package.json。dist/ 与 .artifacts/ 仍为忽略的生成物目录。根 .agents 继续是宿主实目录，references 和 skills 指向 ../assets/references 与 ../assets/skills。配置与全部实际 Notes 保留根位置。可执行包定位继续使用 src/dist 到父目录的现有关系，不增加发现或回退。
 
 唯一根 package.json 维护依赖、bin、包元数据、脚本及发布白名单。包名、版本、Node 要求与 repo-seed 命令保留现有值。白名单保留 dist、src、assets、许可文本、产品 README 及必要构建元数据，排除项目 AGENTS、docs、scripts、tests、实际 .agents 数据、externals 与验收输出。根项目指令不得成为安装后的工具指令。
 
@@ -46,7 +46,7 @@ pnpm-workspace.yaml 只保留现有 allowBuilds.esbuild 安装政策，移除 pa
 
 根 README 合并产品安装、命令契约与源码开发说明。保留既有快速接入 YAML、Markdown 配方及 adopt-modules、validation、configuration-layout 等公开锚点。发布 README 的链接必须在交付材料内可达；仓库专用导航以明确的源码检出路径表达，避免安装后出现坏链接。合并子包的源码/测试归属规则时保留根项目专属 AGENTS 指令，并将根 AGENTS 排除发布。
 
-将现有 GPL 产品 LICENSE 迁至根目录。原根 MIT LICENSE 与 licenses/DSH-MIT.txt 字节相同，原根 NOTICE 与 licenses/DSH-NOTICE.txt 字节相同。在 licenses 保留这些原字节，将产品来源 NOTICE 承接到根，仅更新失效的位置说明。搬迁不重授 MIT 来源材料许可，也不改变独立留存的历史包。按内容映射核验许可保留，不要求旧根 LICENSE 路径继续存放 MIT。
+根 LICENSE 保留现有 GPL 产品许可。根 NOTICE 保留 OpenKnowledge 来源声明，并按贡献方标题嵌入完整、未改动的 MIT 来源许可和 DSH 来源声明。两份原根文本保留原始字节，不再单设 licenses 目录。该布局不重授 MIT 来源材料许可，也不改变独立留存的历史包。包验收对照源码核验安装后 NOTICE 与 LICENSE 字节，并拒绝退役目录。
 
 <a id="migration-and-protection"></a>
 

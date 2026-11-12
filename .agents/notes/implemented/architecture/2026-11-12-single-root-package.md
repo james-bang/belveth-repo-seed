@@ -22,9 +22,11 @@ This partially refines the [package decision](2026-09-23-legacy-package.md), [sh
 
 **Copy root host instructions into the package:** distributes this project's data references to unrelated hosts. One root manifest and an explicit publication allowlist preserve the actual boundary.
 
+**Keep a separate source-license directory:** two source texts can live intact under contributor headings in the existing provenance NOTICE. A separate directory adds navigation and package entries without a distinct responsibility. Original text bytes remain required; dropping them or replacing them with links is not this consolidation.
+
 ## Consequences
 
-Source development uses root commands and node dist/cli.js; installed hosts continue using repo-seed and their existing installation paths. Deep source-checkout paths change. Root README combines product and development guidance while installed links remain within shipped material. Root GPL licensing and the exact original MIT and DSH attribution texts in licenses preserve their respective ownership; consolidation does not relicense them.
+Source development uses root commands and node dist/cli.js; installed hosts continue using repo-seed and their existing installation paths. Deep source-checkout paths change. Root README combines product and development guidance while installed links remain within shipped material. Root GPL licensing and the exact original MIT and DSH attribution texts embedded in NOTICE preserve their respective ownership; consolidation does not relicense them.
 
 ## Verification
 

@@ -44,7 +44,7 @@ This design reorganizes existing materials and makes their consumers explicit. I
 
 ## Verified current consumers
 
-The upstream basis is `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`. Its current tracked files and call sites were inspected; historical usage is supported by Git records, not by replaying historical model requests. The [existing notice](../../licenses/DSH-NOTICE.txt) remains the attribution owner.
+The upstream basis is `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`. Its current tracked files and call sites were inspected; historical usage is supported by Git records, not by replaying historical model requests. The [existing notice](../../NOTICE) remains the attribution owner.
 
 | Consumer | Current evidence | Design implication |
 |---|---|---|

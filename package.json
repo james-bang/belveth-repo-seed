@@ -19,8 +19,7 @@
     "README.md",
     "README.zh.md",
     "build.mjs",
-    "tsconfig.json",
-    "licenses"
+    "tsconfig.json"
   ],
   "scripts": {
     "build": "node build.mjs",

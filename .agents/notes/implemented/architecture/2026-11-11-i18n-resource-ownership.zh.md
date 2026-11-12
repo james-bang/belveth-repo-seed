@@ -16,7 +16,7 @@ Status: implemented
 
 init 交付共享参考，不将其纳入宿主内容配对范围，不覆盖已有文件或配置；普通文档/链接检查覆盖这些材料。本仓库只配对实际维护约定/规则源三件套一次，根别名读取相同文件，三个单文件格式继续排除；退出 i18n 保留共享参考。迁移说明通过显式字段保留定制输入，逐个核对旧交付文件，保留无关正文、注释、记录、Git 注册及恢复 refs。
 
-通用英文 UI sentence case 和同批迁移说明方法适配自上游 fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159 的 dsh-prose-standard 与 dsh-create-upgrade-guide；既有 [MIT 来源声明](../../../../licenses/DSH-NOTICE.txt)保持原样。不引入 DSH UI 接口、固定指南/版本目录、持久化/发布要求、章节哈希及已实施 Note 删除政策。
+通用英文 UI sentence case 和同批迁移说明方法适配自上游 fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159 的 dsh-prose-standard 与 dsh-create-upgrade-guide；既有 [MIT 来源声明](../../../../NOTICE)保持原样。不引入 DSH UI 接口、固定指南/版本目录、持久化/发布要求、章节哈希及已实施 Note 删除政策。
 
 [共享归属决定](2026-11-12-shared-assets-ownership.zh.md)维护本仓库的实际共享源、Notes 规则分离及项目内只读别名。其他宿主保留其采用文件与配置，本记录中的独立契约继续活动。
 
