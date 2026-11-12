@@ -51,7 +51,7 @@ When the target project generates a paired document, edit its owning source and 
 
 **Excluded** (never paired, and the gate rejects a `.zh.md` or `.i18n.yaml` for them):
 
-- `docs/AGENTS.md` — the English documentation instruction file; the root instructions follow the host language.
+- A host may explicitly exclude its own single-language docs/AGENTS.md. The shared documentation standard has English and Chinese versions; the root instructions follow the host language.
 - `.agents/references/i18n/terminology.md` and [style-samples.md](style-samples.md) — both are bilingual by construction.
 - [translation-prompt.md](translation-prompt.md) — the automated pipeline's prompt template; its body is machine-consumed verbatim, so a paired translation would change pipeline behavior.
 - Project-specific never-paired formats require an explicit reason. Retained historical triplets belong in `ignore`, not `excluded`; configure their required protection separately in the project entry.

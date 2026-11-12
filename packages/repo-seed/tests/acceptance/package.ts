@@ -144,7 +144,7 @@ try {
   assert.ok(existsSync(join(pkg, 'src/modules/notes/verify-archived-agent-notes.ts')))
   assert.ok(existsSync(join(pkg, 'src/foundation/i18n/merge-translation-pairing-driver.sh')))
   assert.ok(!existsSync(join(pkg, 'src/upstream')))
-  for (const name of ['reference', 'guide', 'testing', 'postmortem']) assert.ok(!existsSync(join(pkg, 'assets/docs', name)), `retired documentation bundle shipped: ${name}`)
+  for (const directory of ['assets/common', 'assets/docs']) assert.ok(!existsSync(join(pkg, directory)), `retired asset directory shipped: ${directory}`)
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(pkg, 'src/markdown-config.ts')))
   for (const old of ['seed.ts', 'lint.ts', 'resources.ts', 'pack.ts', 'operations']) assert.ok(!existsSync(join(pkg, 'src', old)));
@@ -163,6 +163,7 @@ try {
   minimalRun('quick-start dry run', ['init', '--dry-run'])
   assert.ok(!existsSync(join(minimal, 'docs')))
   minimalRun('quick-start seed', ['init'])
+  assert.ok(!existsSync(join(minimal, 'docs')), 'shared rules must leave host docs to the project')
   const entry = readFileSync(join(pkg, 'README.md'), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
   assert.ok(entry, 'quick start must contain the host instruction block')
   const hostRules = '# Host instructions\n\nPreserve the project rules.\n\n' + entry + '\n'
@@ -182,7 +183,10 @@ try {
   assert.ok(located.diagnostics.some((d: {file: string; code: string}) => d.file === 'README.md' && d.code === 'target'))
   writeFileSync(join(minimal, 'README.md'), existingReadme)
   minimalRun('quick-start repaired document', ['lint', 'README.md'])
+  const localRules = '# Host documentation rules\n\nKeep local instructions.\n'
+  put(minimal, 'docs/AGENTS.md', localRules)
   minimalRun('quick-start repeat seed', ['init'])
+  assert.equal(readFileSync(join(minimal, 'docs/AGENTS.md'), 'utf8'), localRules)
   assert.equal(readFileSync(join(minimal, 'AGENTS.md'), 'utf8'), hostRules)
   assert.equal(readFileSync(join(minimal, 'README.md'), 'utf8'), existingReadme)
   const invoke = (label: string, args: string[], expected = 0, diagnostic?: string) => run(label, directory, [process.execPath, cli, '--project', host, ...args], expected, diagnostic)
@@ -229,7 +233,7 @@ try {
   assert.deepEqual(inventory(full), beforeDry)
   fullRun('default seed installs fixed resources', ['init', '--pack', 'codebase-wiki'])
   assert.ok(!existsSync(join(full, 'AGENTS.md')), 'seed must not author the project entry')
-  writeFileSync(join(full, 'AGENTS.md'), '# Host rules\n\nUse [documentation rules](docs/AGENTS.md).\n')
+  writeFileSync(join(full, 'AGENTS.md'), '# Host rules\n\nUse [documentation rules](.agents/references/documentation-standard.md).\n')
   writeFileSync(join(full, '.gitignore'), 'node_modules/\n')
   run('initialize full host', full, ['git', 'init', '-b', 'main'])
   run('full host author', full, ['git', 'config', 'user.name', 'CLI acceptance'])

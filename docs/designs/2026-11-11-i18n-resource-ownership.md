@@ -65,17 +65,18 @@ The asset tree owns shared material sources. The host tree owns its adopted copi
 ```text
 packages/repo-seed/
 ├─ assets/
-│  ├─ docs/
-│  │  └─ AGENTS.{md,zh.md,i18n.yaml}
 │  └─ .agents/
 │     ├─ skills/
 │     │  └─ existing Skills
-│     └─ references/i18n/
-│        ├─ maintenance.{md,zh.md,i18n.yaml}
-│        ├─ translation-rules.{md,zh.md,i18n.yaml}
-│        ├─ terminology.md
-│        ├─ translation-prompt.md
-│        └─ style-samples.md
+│     └─ references/
+│        ├─ documentation-standard.{md,zh.md,i18n.yaml}
+│        ├─ okf.md
+│        └─ i18n/
+│           ├─ maintenance.{md,zh.md,i18n.yaml}
+│           ├─ translation-rules.{md,zh.md,i18n.yaml}
+│           ├─ terminology.md
+│           ├─ translation-prompt.md
+│           └─ style-samples.md
 └─ src/foundation/i18n/
    ├─ translation-prompt.ts
    ├─ verify-translation-prompt.ts
@@ -94,7 +95,7 @@ The following reading contract is implemented in the source and adopted Skills. 
 
 | Entry or Skill | Trigger | Read | Do not infer |
 |---|---|---|---|
-| Project AGENTS and public docs/AGENTS | Project adopts i18n for the target content | Unified configuration and direct maintenance entry | No copied full workflow or automatic extended Skill |
+| Project AGENTS and the shared documentation standard | Project adopts i18n for the target content | Unified configuration and direct maintenance entry | No copied full workflow or automatic extended Skill |
 | dsh-doc | Create/change/move in-scope bilingual content | maintenance, translation-rules and selected terminology; style-samples for a new pair or register uncertainty | No routine template load, generated brief or delegated translation |
 | dsh-prose-standard | Review/edit bilingual wording | Applicable maintenance rules, translation-rules and selected terminology; style-samples when judging register | No default machine-template load or translation orchestration |
 | dsh-trim-cot-leakage | Trim in-scope prose | Its existing prose rules; consult translation-rules/terminology when the bilingual edit affects meaning or terms | No template load merely because Markdown is present |

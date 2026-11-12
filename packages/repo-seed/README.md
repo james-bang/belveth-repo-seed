@@ -33,7 +33,7 @@ docs:
   ignore: [".agents/notes/archived/**"]
   budgets:
     AGENTS.md: 1950
-    docs/AGENTS.md: 1320
+    .agents/references/documentation-standard.md: 1320
 ```
 
 Preview and create the missing rules and shared Skills:
@@ -48,7 +48,7 @@ Keep task methods, factual owners and actual check commands in root AGENTS.md.
 Merge the following paragraphs into host AGENTS.md, creating it when absent and retaining existing instructions. This is the explicit connection between installed methods and the Agent's work:
 
 ```markdown
-Follow [documentation rules](docs/AGENTS.md) when editing project documentation. Use the installed `dsh-doc` skill for document maintenance.
+Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed `dsh-doc` skill for document maintenance.
 
 Run `npx --no-install repo-seed lint` after documentation changes.
 ```
@@ -75,9 +75,11 @@ The default bilingual scope includes README files and `docs/`. Preserve the host
 
 Repo Seed is a BelVeth product, distributed as `@belveth/repo-seed` with the `repo-seed` executable. Existing `@belveth/cli` hosts must update their dependency and source links, replace `bv seed` with `repo-seed init`, and replace other `bv` invocations with `repo-seed`. Update a registered Git driver through the [merge-driver procedure](src/foundation/i18n/merge-setup.md). Review and merge adopted instructions and Skills while preserving host customizations; init preserves existing files and does not repair their links. After the new command, source links and host checks work, remove the old dependency. Existing configuration, pairing records, Notes seals and Git history remain in place. The old executable and subcommand have no forwarding aliases.
 
-The installed assets/docs/ supplies public documentation instructions. Shared i18n rules, terminology and the template are delivered from assets/.agents/references/i18n to the host’s .agents/references/i18n, alongside shared Skills, regardless of its selected bilingual scope. Existing configuration without checks stays Wiki-only; repeated init preserves existing files and does not merge scope, terms or custom prompts.
+Shared documentation rules are delivered to .agents/references/documentation-standard.md. Shared i18n rules, terminology and the template are delivered from assets/.agents/references/i18n to the host’s .agents/references/i18n, alongside shared Skills, regardless of its selected bilingual scope. Existing configuration without checks stays Wiki-only; repeated init preserves existing files and does not merge scope, terms or custom prompts.
 
-Reference, Guide, Testing and Postmortem bundles are absent from assets/docs/. Before upgrading a host that uses them, preserve its documents and any required package-backed contracts as host-owned files. Keep a local contract while retained content depends on it, or establish a host-owned replacement under the shared documentation rules. Update the host entry and editable inbound links, then run its documentation and business checks, including rejection and recovery paths. init preserves existing files and does not migrate those bindings.
+When upgrading from the docs/AGENTS triplet, preserve existing host instructions, translations and pairing history. Run `repo-seed init --dry-run`, then `repo-seed init` to install missing references. Review the new standard alongside your old copy. Keep project-specific rules in docs/AGENTS.md and point root AGENTS.md, adopted Skills, Notes and other editable links to the shared standard. Transfer the applicable docs.budgets entry and review the i18n scope for both retained and moved pairs. Run `repo-seed lint` and check the selected pairs before retiring any superseded copies.
+
+The package omits Reference, Guide, Testing and Postmortem bundles. Before upgrading a host that uses them, preserve its documents and any required package-backed contracts as host-owned files. Keep a local contract while retained content depends on it, or establish a host-owned replacement under the shared documentation rules. Update the host entry and editable inbound links, then run its documentation and business checks, including rejection and recovery paths. init preserves existing files and does not migrate those bindings.
 
 A separate tools-directory installation can execute the CLI with `--project`, but delivered source links address host `node_modules/@belveth/repo-seed`. That layout requires explicit link adaptation and a host link check; use host-local installation for the complete quick start. Installation, init and lint do not register Git drivers or delete existing Skills.
 

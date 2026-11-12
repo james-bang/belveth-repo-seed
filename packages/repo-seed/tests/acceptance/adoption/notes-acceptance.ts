@@ -67,11 +67,11 @@ try {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(materials, name), join(root, name), { recursive: true })
   }
-  for (const name of ['docs/AGENTS.md', 'docs/AGENTS.zh.md', 'docs/AGENTS.i18n.yaml', '.agents/notes/AGENTS.md', '.agents/notes/README.md', '.agents/notes/README.zh.md', '.agents/notes/README.i18n.yaml', '.agents/notes/implemented/AGENTS.md', '.agents/notes/archived/AGENTS.md', 'LICENSE', 'NOTICE']) {
+  for (const name of ['.agents/references/documentation-standard.md', '.agents/references/documentation-standard.zh.md', '.agents/references/documentation-standard.i18n.yaml', '.agents/notes/AGENTS.md', '.agents/notes/README.md', '.agents/notes/README.zh.md', '.agents/notes/README.i18n.yaml', '.agents/notes/implemented/AGENTS.md', '.agents/notes/archived/AGENTS.md', 'LICENSE', 'NOTICE']) {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(materials, name), join(root, name))
   }
-  write('AGENTS.md', `# Notes fixture rules\n\nUse [documentation rules](docs/AGENTS.md) and [Notes](.agents/notes/README.md). ${bilingual ? 'Use [i18n](.agents/references/i18n/maintenance.md) for the configured active Notes scope.' : 'Maintain active Notes in English only.'} Run the documentation aggregate and tool checks from [package.json](package.json).\n`)
+  write('AGENTS.md', `# Notes fixture rules\n\nUse [documentation rules](.agents/references/documentation-standard.md) and [Notes](.agents/notes/README.md). ${bilingual ? 'Use [i18n](.agents/references/i18n/maintenance.md) for the configured active Notes scope.' : 'Maintain active Notes in English only.'} Run the documentation aggregate and tool checks from [package.json](package.json).\n`)
   write('README.md', '# Notes fixture\n\nUse [project rules](AGENTS.md). This is isolated lifecycle evidence.\n')
   write('.gitignore', 'node_modules/\n.artifacts/\n')
   write(archiveManifest, '{"version":1,"files":{}}\n')

@@ -29,7 +29,7 @@ The documentation standard: make every page searchable, newcomer-readable, and e
 
 Follow this sequence for each requested scope. Keep the common reader path brief, but do not delete failures, ownership, limitations, or other required contracts merely to reduce words.
 
-1. Read root and more-specific `AGENTS.md`, [the documentation standard](../../../docs/AGENTS.md), the target page, its source/tests, navigation owner, and project-selected format rules. Resolve required check commands, content ownership, and protected paths from those entries; report missing bindings instead of inventing them.
+1. Read root and more-specific `AGENTS.md`, [the documentation standard](../../references/documentation-standard.md), the target page, its source/tests, navigation owner, and project-selected format rules. Resolve required check commands, content ownership, and protected paths from those entries; report missing bindings instead of inventing them.
 2. Classify the page by one primary job and reader: product quick start, user task guide, contributor tutorial, architecture overview, package/subsystem reference, generated reference, agent instruction, decision record, or scratch.
 3. Place the page at its nearest owner. Keep package contracts beside package code; use the selected documentation modules for cross-component material; follow their existing owners rather than introducing a new tree.
 4. Define the reader's starting state, observable outcome, likely failure, recovery path, and next useful depth before writing details.
@@ -84,7 +84,7 @@ Do not apply a universal word limit to exhaustive references. Measure entry-path
 
 ## Audit the corpus
 
-Read, do not re-summarize, [docs/AGENTS.md](../../../docs/AGENTS.md) for hierarchy, tutorial/reference forms, taxonomy, budgets, and the slop checklist, and [root AGENTS.md](../../../../AGENTS.md) for the project’s selected task rules, decision owner, and protected material. Apply the declared exclusions to discovery, review, and edits; frozen history is not an evolving prose target.
+Read, do not re-summarize, [documentation standard](../../references/documentation-standard.md) for hierarchy, tutorial/reference forms, taxonomy, budgets, and the slop checklist, and [root AGENTS.md](../../../../AGENTS.md) for the project’s selected task rules, decision owner, and protected material. Apply the declared exclusions to discovery, review, and edits; frozen history is not an evolving prose target.
 
 Apply the standard's authoring order to every human-facing document in scope (formats owned elsewhere keep their own structure): locate the document and state its own subject; set the permitted detail level and move deeper explanations to owning descendants with links; classify tutorial or reference from intended use, not path; for a tutorial, order concepts by prerequisite and difficulty; split substantial mixed forms. Then check placement constraints: generated catalogs are never hand-edited; a move is atomic with every inbound link repaired in the same change.
 
@@ -92,7 +92,7 @@ After the structural pass, hunt the slop checklist with the cheapest probes firs
 
 ## Wordcount budgets
 
-Run `repo-seed docs budgets` to compare standing documents against ceilings in [.agents/repo-seed-config.yml](../../repo-seed-config.yml); a red gate follows the ordered relocate-condense-raise policy in [docs/AGENTS.md](../../../docs/AGENTS.md#wordcount-budgets). Ceilings are guardrails, not reduction targets: at or below target, retain at least 5% headroom; raise a ceiling only when the words need the space, and justify the manifest diff in the PR.
+Run `repo-seed docs budgets` to compare standing documents against ceilings in [.agents/repo-seed-config.yml](../../repo-seed-config.yml); a red gate follows the ordered relocate-condense-raise policy in [documentation standard](../../references/documentation-standard.md#wordcount-budgets). Ceilings are guardrails, not reduction targets: at or below target, retain at least 5% headroom; raise a ceiling only when the words need the space, and justify the manifest diff in the PR.
 
 ## Website publication
 

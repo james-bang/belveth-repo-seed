@@ -4,7 +4,7 @@ import { checkResult, type Result } from '../../result.ts'
  * AST distinguishes paragraphs—including those in lists and blockquotes—from
  * multiline structural nodes. The checker never rewrites; symlinked instruction
  * files are deduped. VitePress frontmatter and custom-container delimiters are
- * masked before parsing. The owning convention is in `docs/AGENTS.md`.
+ * masked before parsing. The owning convention is in `.agents/references/documentation-standard.md`.
  */
 
 import { readFileSync } from 'node:fs'

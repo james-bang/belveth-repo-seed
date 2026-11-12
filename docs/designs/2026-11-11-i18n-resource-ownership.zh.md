@@ -65,17 +65,18 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 ```text
 packages/repo-seed/
 ├─ assets/
-│  ├─ docs/
-│  │  └─ AGENTS.{md,zh.md,i18n.yaml}
 │  └─ .agents/
 │     ├─ skills/
 │     │  └─ existing Skills
-│     └─ references/i18n/
-│        ├─ maintenance.{md,zh.md,i18n.yaml}
-│        ├─ translation-rules.{md,zh.md,i18n.yaml}
-│        ├─ terminology.md
-│        ├─ translation-prompt.md
-│        └─ style-samples.md
+│     └─ references/
+│        ├─ documentation-standard.{md,zh.md,i18n.yaml}
+│        ├─ okf.md
+│        └─ i18n/
+│           ├─ maintenance.{md,zh.md,i18n.yaml}
+│           ├─ translation-rules.{md,zh.md,i18n.yaml}
+│           ├─ terminology.md
+│           ├─ translation-prompt.md
+│           └─ style-samples.md
 └─ src/foundation/i18n/
    ├─ translation-prompt.ts
    ├─ verify-translation-prompt.ts
@@ -94,7 +95,7 @@ packages/repo-seed/
 
 | 入口或 Skill | 何时触发 | 读取什么 | 不隐含什么 |
 |---|---|---|---|
-| 项目 AGENTS 与公共 docs/AGENTS | 项目对目标内容采用 i18n | 统一配置及直接的 maintenance 入口 | 不复制完整流程，不自动调用扩展 Skill |
+| 项目 AGENTS 与共享文档标准 | 项目对目标内容采用 i18n | 统一配置及直接的 maintenance 入口 | 不复制完整流程，不自动调用扩展 Skill |
 | dsh-doc | 新建/修改/移动范围内双语内容 | maintenance、translation-rules、选定术语；新配对或语体不确定时读 style-samples | 日常不加载模板、不生成简报、不委派翻译 |
 | dsh-prose-standard | 审查/修改双语文字 | 适用维护约定、translation-rules、选定术语；判断语体时读 style-samples | 不默认加载机器模板，不编排翻译 |
 | dsh-trim-cot-leakage | 清理范围内文字 | 既有文字规范；双语修改影响含义或术语时查 translation-rules/术语 | 不因文件是 Markdown 就加载模板 |

@@ -33,7 +33,7 @@ docs:
   ignore: [".agents/notes/archived/**"]
   budgets:
     AGENTS.md: 1950
-    docs/AGENTS.md: 1320
+    .agents/references/documentation-standard.md: 1320
 ```
 
 预览并创建缺失的规则和共享 Skills：
@@ -48,7 +48,7 @@ npx --no-install repo-seed init
 将以下段落合入宿主 AGENTS.md；不存在时创建，已有指令保留。这一步把安装的方法接入 Agent 的实际工作：
 
 ```markdown
-Follow [documentation rules](docs/AGENTS.md) when editing project documentation. Use the installed `dsh-doc` skill for document maintenance.
+Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed `dsh-doc` skill for document maintenance.
 
 Run `npx --no-install repo-seed lint` after documentation changes.
 ```
@@ -75,9 +75,11 @@ npx --no-install repo-seed lint
 
 Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。已有 `@belveth/cli` 宿主需要更新依赖和源码链接，将 `bv seed` 改为 `repo-seed init`，其他 `bv` 调用改为 `repo-seed`。已注册的 Git driver 按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)更新。审查并合并已采用的指令与 Skills，保留宿主定制；init 保留已有文件，不修复其中的链接。新命令、源码链接和宿主检查可用后，再移除旧依赖。现有配置、配对记录、Notes 封存和 Git 历史保留原归属。旧命令与旧子命令不提供转发别名。
 
-安装包 assets/docs/ 提供公共文档指令；共享 i18n 规则、术语及模板从 assets/.agents/references/i18n 交付到宿主 .agents/references/i18n，与共享 Skills 并列，不因双语范围选择而删减。已有配置缺少 checks 时仍只选择 Wiki；重复 init 保留已有文件，不合并范围、术语或定制模板。
+共享文档标准交付到 .agents/references/documentation-standard.md。共享 i18n 规则、术语及模板从 assets/.agents/references/i18n 交付到宿主 .agents/references/i18n，与共享 Skills 并列，不因双语范围选择而删减。已有配置缺少 checks 时仍只选择 Wiki；重复 init 保留已有文件，不合并范围、术语或定制模板。
 
-assets/docs/ 不再提供 Reference、Guide、Testing 和 Postmortem 套件。使用这些套件的宿主升级前，须保留自身文档，并将仍需依赖的包内契约保存为宿主自有文件。保留内容仍依赖某份本地契约时继续保留，或在公共文档规则下建立宿主自有替代约定。更新宿主入口和可编辑的入站链接，再运行其文档及业务检查，包含拒绝和恢复路径。init 保留已有文件，不会迁移这些绑定。
+从 docs/AGENTS 三件套升级时，保留宿主已有指令、译文和配对历史。先运行 `repo-seed init --dry-run`，再运行 `repo-seed init` 交付缺失的参考文件。对照旧副本审阅新标准，把项目专属规则留在 docs/AGENTS.md，让根 AGENTS.md、已采用的 Skills、Notes 和其他可编辑链接指向共享标准。迁移适用的 docs.budgets 条目，并核对保留和移动的配对是否处于预期 i18n 范围。运行 `repo-seed lint` 并检查选定配对后，再退役已被承接的副本。
+
+安装包不再提供 Reference、Guide、Testing 和 Postmortem 套件。使用这些套件的宿主升级前，须保留自身文档，并将仍需依赖的包内契约保存为宿主自有文件。保留内容仍依赖某份本地契约时继续保留，或在公共文档规则下建立宿主自有替代约定。更新宿主入口和可编辑的入站链接，再运行其文档及业务检查，包含拒绝和恢复路径。init 保留已有文件，不会迁移这些绑定。
 
 独立工具目录安装可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 `node_modules/@belveth/repo-seed`。这种布局需要显式适配链接并检查宿主链接；完整快速接入使用宿主本地安装。安装、init 和 lint 不注册 Git driver，也不删除已有 Skills。
 

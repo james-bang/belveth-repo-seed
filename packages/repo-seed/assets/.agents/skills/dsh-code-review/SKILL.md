@@ -19,7 +19,7 @@ Resolve applicable documentation maintenance, language scope, decision format an
 
 - Root and affected-directory `AGENTS.md` files own repository and component conventions.
 - Current source, interfaces, configuration, and tests establish implemented behavior. Read the project's architecture and decision records for rationale; disagreement with a record calls for a design discussion, not an automatic veto.
-- [Documentation rules](../../../docs/AGENTS.md) and [dsh-prose-standard](../dsh-prose-standard/SKILL.md) own placement, required coverage, and editorial judgment.
+- [Documentation rules](../../references/documentation-standard.md) and [dsh-prose-standard](../dsh-prose-standard/SKILL.md) own placement, required coverage, and editorial judgment.
 - The project-bound testing instructions, actual CI workflows, and installed hooks establish required checks. Confirm what each executes and for which revision; do not assume a hook or CI covers a missing local check.
 - For content within the project’s declared bilingual scope, use its bound translation and terminology rules. Compare meaning and structure; recorded hashes do not establish semantic fidelity. An optional extended translation skill requires explicit user invocation.
 

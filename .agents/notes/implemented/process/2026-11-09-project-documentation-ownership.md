@@ -16,6 +16,8 @@ Root docs aliases CLI rule assets, so the apparent project documentation directo
 
 The unified configuration explicitly selects adopted terminology and template inputs through i18n.terminology and i18n.prompt. Without overrides, Agents and tools read .agents/references/i18n/terminology.md and .agents/references/i18n/translation-prompt.md. Briefs read only the selected terminology; prompt checks read both. Explicit missing, external or symlinked paths fail without replacement. Input selection does not change seed destinations. The separate repository delivery check selects package assets as its project. The [shared i18n resource decision](../architecture/2026-11-11-i18n-resource-ownership.md) owns these input/default-path clauses and their migration; this decision retains project-versus-delivery ownership.
 
+The shared documentation standard ships under .agents/references/documentation-standard.md so the host can use docs/AGENTS.md for its own subtree instructions. The host root links the shared standard and identifies local rules.
+
 Project pages and delivered sources have separate Markdown and bilingual scope entries. Root project rules and the preserved Chinese design are explicit format exemptions. Clone recovery checks real project docs and its confirmed history; it no longer depends on a directory alias.
 
 This decision limits the [migration organization decision](2026-09-17-migration-material-organization.md) to source-import designs and migration evidence. Its topic grouping, historical preservation and version-bound validation remain useful. The [unified CLI decision](../architecture/2026-11-09-unified-knowledge-cli.md) retains resource ownership and host protection. Neither Note is fully superseded or eligible for archival.

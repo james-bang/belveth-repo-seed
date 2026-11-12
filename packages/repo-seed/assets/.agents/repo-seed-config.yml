@@ -14,9 +14,10 @@ docs:
     - .agents/notes/archived/**
   budgets:
     AGENTS.md: 1950
-    docs/AGENTS.md: 1320
+    .agents/references/documentation-standard.md: 1320
 i18n:
   include:
+    - .agents/references/documentation-standard.md
     - "**/[Rr][Ee][Aa][Dd][Mm][Ee].md"
     - "[Bb][Rr][Aa][Nn][Dd]_[Gg][Uu][Ii][Dd][Ee][Ll][Ii][Nn][Ee][Ss].md"
     - "[Cc][Oo][Nn][Tt][Rr][Ii][Bb][Uu][Tt][Ii][Nn][Gg].md"

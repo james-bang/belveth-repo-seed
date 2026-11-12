@@ -3,9 +3,9 @@
     "files": [
       "LICENSE",
       "NOTICE",
-      "docs/AGENTS.md",
-      "docs/AGENTS.zh.md",
-      "docs/AGENTS.i18n.yaml",
+      ".agents/references/documentation-standard.md",
+      ".agents/references/documentation-standard.zh.md",
+      ".agents/references/documentation-standard.i18n.yaml",
       ".agents/skills",
       ".agents/repo-seed-config.yml",
       ".agents/references/i18n"

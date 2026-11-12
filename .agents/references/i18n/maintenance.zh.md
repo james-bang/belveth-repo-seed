@@ -51,7 +51,7 @@
 
 **排除**（永不配对，门禁拒绝为它们建 `.zh.md` 或 `.i18n.yaml`）：
 
-- `docs/AGENTS.md`：英文文档指令文件；根指令遵循宿主语言。
+- 宿主可以显式排除自有的单语 docs/AGENTS.md。共享文档标准提供中英文版本，根指令遵循宿主语言。
 - `.agents/references/i18n/terminology.md` 与 [style-samples.md](style-samples.md)：二者本身即为中英对照文档。
 - [translation-prompt.md](translation-prompt.md)：自动翻译流水线的提示词模板；正文逐字进入模型请求，配对翻译会改变流水线行为。
 - 项目特有的不配对格式必须注明理由。保留的历史三件套应放入 `ignore`，而非 `excluded`；在项目入口单独配置其必需保护。
