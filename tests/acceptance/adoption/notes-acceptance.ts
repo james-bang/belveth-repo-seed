@@ -1,5 +1,5 @@
 import { reportContext, writeReport } from '../report.ts'
-import { writeDocsConfig, writeHostConfig, removeConfigSection } from '../../helpers/config.ts';
+import { readHostConfig, writeDocsConfig, writeHostConfig, removeConfigSection } from '../../helpers/config.ts';
 /** Exercise Notes through public commands in independent Git history and a fresh clone. */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -215,14 +215,20 @@ try {
   rmSync(join(root, '.agents/notes/archived/unknown'), { recursive: true })
   const monolingualArchive = archived.replace('fixture', 'english-only')
   write(monolingualArchive + '.md', read(archived + '.md').replace(`English | [中文](${basename(archived)}.zh.md)\n\n`, ''))
+  if (bilingual) {
+    const config = readHostConfig(root)
+    writeHostConfig(root, { i18n: { ...config.i18n, ignore: [...config.i18n.ignore, monolingualArchive.replace('/archived/', '/implemented/') + '.md'] } })
+  }
   cli(bilingual ? 'seal English-only archive beside frozen bilingual history' : 'append English-only archive', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF])
   command(bilingual ? 'mixed archive aggregate' : 'English-only archives aggregate', 'test:docs')
   const mixedManifest = read(archiveManifest)
   const incompleteArchive = archived.replace('fixture', 'incomplete')
   for (const parts of [['.md', '.zh.md'], ['.md', '.i18n.yaml'], ['.zh.md', '.i18n.yaml'], ['.zh.md'], ['.i18n.yaml']]) {
     for (const suffix of parts) write(incompleteArchive + suffix, (bilingual || suffix === '.md' ? read(archived + suffix) : '').replaceAll('2026-09-15-fixture', '2026-09-15-incomplete'))
-    cli(`partial archive rejected ${parts.join(',')}`, ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF], 1, 'incomplete archived triplet')
-    assert.equal(read(archiveManifest), mixedManifest, 'rejected partial archive must not change the manifest')
+    const opaque = !bilingual && parts.includes('.md')
+    cli(`${opaque ? 'opaque attachments accepted' : 'partial archive rejected'} ${parts.join(',')}`, ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF], opaque ? 0 : 1, opaque ? undefined : parts.includes('.md') ? 'incomplete pair' : 'missing primary record')
+    if (opaque) write(archiveManifest, mixedManifest)
+    else assert.equal(read(archiveManifest), mixedManifest, 'rejected partial archive must not change the manifest')
     for (const suffix of parts) rmSync(join(root, incompleteArchive + suffix))
   }
   const secondArchive = archived.replace('fixture', 'second')

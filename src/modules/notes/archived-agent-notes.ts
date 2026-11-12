@@ -2,7 +2,7 @@
 
 import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
-import { gitBlobHash } from '../../foundation/workspace/git.ts'
+import { noteRecordFiles, noteRecordSource } from './record-files.ts'
 import { AGENT_NOTE_CLASSES } from './agent-note-tree.ts'
 
 /** Versioned fields in the frozen-content manifest. */
@@ -57,6 +57,10 @@ export function validateArchiveManifestExtension(
     if (actual === undefined) errors.push(`${path}: sealed manifest entry is missing`)
     else if (actual !== expected) errors.push(`${path}: sealed manifest hash changed`)
   }
+  const sealedRecords = new Set(Object.keys(baseline.files).map(noteRecordSource))
+  for (const path of Object.keys(current.files)) {
+    if (baseline.files[path] === undefined && sealedRecords.has(noteRecordSource(path))) errors.push(`${path}: cannot add an attachment to a sealed record`)
+  }
   return errors
 }
 
@@ -70,24 +74,7 @@ function validDate(value: string): boolean {
   return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
 }
 
-interface Triplet {
-  source?: Buffer
-  zh?: Buffer
-  meta?: Buffer
-}
-
-function pairMeta(content: string): Map<string, string> | undefined {
-  const entries = new Map<string, string>()
-  for (const line of content.split('\n')) {
-    if (line === '' || line.startsWith('#')) continue
-    const match = /^([^:#]+\.md): ([0-9a-f]{40})$/.exec(line)
-    if (match?.[1] === undefined || match[2] === undefined) return undefined
-    entries.set(match[1], match[2])
-  }
-  return entries
-}
-
-function validateHeader(path: string, content: Buffer, sourceBase: string, switcher?: string): string[] {
+function validateHeader(path: string, content: Buffer, sourceBase: string): string[] {
   const errors: string[] = []
   const lines = content.toString('utf8').split('\n')
   if (!/^# Agent Note: \S/.test(lines[0] ?? '')) errors.push(`${path}: line 1 must be \`# Agent Note: <title>\``)
@@ -100,64 +87,33 @@ function validateHeader(path: string, content: Buffer, sourceBase: string, switc
     errors.push(`${path}: archive date ${archived} predates the note filename`)
   }
   if (lines[4] !== '') errors.push(`${path}: line 5 must be blank`)
-  if (switcher !== undefined && lines[5] !== switcher) errors.push(`${path}: line 6 must be ${JSON.stringify(switcher)}`)
   return errors
 }
 
-/** Validate the closed kind tree, archive headers, and English files or complete bilingual triplets. */
-export function validateArchiveArtifacts(artifacts: ReadonlyMap<string, Buffer>): string[] {
+/** Validate machine metadata of related Note documents selected by the application. */
+export function validateArchiveDocuments(documents: ReadonlyMap<string, Buffer>): string[] {
   const errors: string[] = []
-  const triplets = new Map<string, Triplet>()
-  for (const [path, content] of artifacts) {
-    const match = /^([^/]+)\/(\d{4}-\d{2}-\d{2}-.+?)(\.zh\.md|\.i18n\.yaml|\.md)$/.exec(path)
-    if (match?.[1] === undefined || match[2] === undefined || match[3] === undefined) {
-      errors.push(`${path}: expected {kind}/yyyy-mm-dd-topic.{md,zh.md,i18n.yaml}`)
-      continue
-    }
-    if (!(AGENT_NOTE_CLASSES as readonly string[]).includes(match[1])) {
-      errors.push(`${path}: unknown Agent Note kind ${JSON.stringify(match[1])}`)
-      continue
-    }
-    const key = `${match[1]}/${match[2]}`
-    const triplet = triplets.get(key) ?? {}
-    if (match[3] === '.md') triplet.source = content
-    else if (match[3] === '.zh.md') triplet.zh = content
-    else triplet.meta = content
-    triplets.set(key, triplet)
+  const dates = new Set<string>()
+  for (const [path, content] of documents) {
+    errors.push(...validateHeader(path, content, basename(path)))
+    const date = /^Archived: (\d{4}-\d{2}-\d{2})$/m.exec(content.toString('utf8'))?.[1]
+    if (date !== undefined) dates.add(date)
   }
+  if (dates.size > 1) errors.push(`${[...documents.keys()].join(', ')}: related Note archive dates differ`)
+  return errors
+}
 
-  for (const [key, triplet] of [...triplets].sort(([left], [right]) => left.localeCompare(right))) {
-    const sourcePath = `${key}.md`
-    const zhPath = `${key}.zh.md`
-    const metaPath = `${key}.i18n.yaml`
-    const { source, zh, meta } = triplet
-    const sourceBase = basename(key)
-    if (source !== undefined && zh === undefined && meta === undefined) {
-      errors.push(...validateHeader(sourcePath, source, sourceBase))
-      continue
-    }
-    const missing = [
-      source === undefined ? sourcePath : undefined,
-      zh === undefined ? zhPath : undefined,
-      meta === undefined ? metaPath : undefined,
-    ].filter((path): path is string => path !== undefined)
-    if (source === undefined || zh === undefined || meta === undefined) {
-      errors.push(`${key}: incomplete archived triplet; missing ${missing.join(', ')}`)
-      continue
-    }
-    errors.push(...validateHeader(sourcePath, source, sourceBase, `English | [中文](${sourceBase}.zh.md)`))
-    errors.push(...validateHeader(zhPath, zh, sourceBase, `[English](${sourceBase}.md) | 中文`))
-    const sourceDate = /^Archived: (\d{4}-\d{2}-\d{2})$/m.exec(source.toString('utf8'))?.[1]
-    const zhDate = /^Archived: (\d{4}-\d{2}-\d{2})$/m.exec(zh.toString('utf8'))?.[1]
-    if (sourceDate !== undefined && zhDate !== undefined && sourceDate !== zhDate) {
-      errors.push(`${key}: English and Chinese archive dates differ (${sourceDate} vs ${zhDate})`)
-    }
-    const pair = pairMeta(meta.toString('utf8'))
-    if (pair === undefined || pair.size !== 2
-      || pair.get(`${sourceBase}.md`) !== gitBlobHash(source)
-      || pair.get(`${sourceBase}.zh.md`) !== gitBlobHash(zh)) {
-      errors.push(`${metaPath}: consistency record must contain the current Git blob hashes of both archived sides`)
-    }
+/** Validate the closed kind tree and primary metadata; attachment bytes are opaque. */
+export function validateArchiveArtifacts(artifacts: ReadonlyMap<string, Buffer>): string[] {
+  const { records, errors } = noteRecordFiles(artifacts.keys())
+  for (const path of artifacts.keys()) {
+    const parts = path.split('/')
+    if (parts.length !== 2) errors.push(`${path}: expected {kind}/yyyy-mm-dd-topic.md or a same-stem attachment`)
+    else if (!(AGENT_NOTE_CLASSES as readonly string[]).includes(parts[0]!)) errors.push(`${path}: unknown Agent Note kind ${JSON.stringify(parts[0])}`)
+  }
+  for (const source of records.keys()) {
+    const content = artifacts.get(source)
+    if (content !== undefined) errors.push(...validateArchiveDocuments(new Map([[source, content]])))
   }
   return errors
 }
@@ -174,9 +130,14 @@ export function extendArchiveManifest(
     if (content === undefined) errors.push(`${path}: sealed artifact is missing`)
     else if (archiveContentHash(content) !== expected) errors.push(`${path}: sealed content hash changed`)
   }
+  const sealedRecords = new Set(Object.keys(existing.files).map(noteRecordSource))
   const added: string[] = []
   for (const [path, content] of [...artifacts].sort(([left], [right]) => left.localeCompare(right))) {
     if (files[path] !== undefined) continue
+    if (sealedRecords.has(noteRecordSource(path))) {
+      errors.push(`${path}: cannot add an attachment to a sealed record`)
+      continue
+    }
     files[path] = archiveContentHash(content)
     added.push(path)
   }

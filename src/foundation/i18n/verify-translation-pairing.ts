@@ -15,34 +15,23 @@ import { checkResult, type Result } from '../result.ts'
  */
 
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import { basename, join, resolve } from 'node:path'
-import { parseMarkdown } from '../formats/markdown.ts'
+import { join, resolve } from 'node:path'
 import { gitIndexPaths, readGitIndexBlob } from '../workspace/git.ts'
 import { storeGitBlob } from './translation-pairing-git.ts'
-import { gitBlobHash } from '../workspace/git.ts'
 import {
-  parseTranslationPairingRecord,
   renderTranslationPairingRecord,
   translationPairPaths,
 } from './translation-pairing-record.ts'
 import {
-  languageSwitcherTargets,
   type TranslationPairingRequest,
   parseTranslationPairingManifest,
   pairAnchorOfArgument,
-  partitionGeneratedRegions,
   isTranslationPairingManifestExcluded,
   isTranslationScopeFile,
   translationScopeFiles,
   translationPairSourcePredicate,
-  translationStructureDiff,
-  translationStructureSignature,
 } from './translation-pairing.ts'
-import {
-  hasLanguageSwitcher,
-  normalizeTranslationMarkdownLinks,
-  translationLinkLocaleViolations,
-} from './translation-links.ts'
+import { validatePairContent } from './pair-content.ts'
 
 /** Check/list are read-only; explicit confirmation records sidecars and pins Git snapshots. */
 export function checkPairing(root: string, request: TranslationPairingRequest = { input: 'worktree', mode: 'check', scope: 'corpus', anchors: [] }): Result {
@@ -216,107 +205,11 @@ for (const source of [...pairAnchors].sort()) {
   if (sourceContent === undefined || zhContent === undefined || metaContent === undefined) {
     throw new Error(`${source}: complete pair became unreadable`)
   }
-  const record = parseTranslationPairingRecord(metaContent.toString('utf8'), paths)
-  if (record === undefined) {
-    report(meta, 'invalid-record', `malformed consistency record (expected exactly \`${basename(source)}: <40-hex>\` and \`${basename(zh)}: <40-hex>\`)`)
-    continue
-  }
-
-  let consistent = true
-  for (const [file, content] of [[source, sourceContent], [zh, zhContent]] as const) {
-    const current = gitBlobHash(content)
-    const recorded = file === source ? record.sourceHash : record.zhHash
-    if (recorded !== current) {
-      report(file, 'out-of-sync', `out of sync — content no longer matches the pair's last confirmed-consistent state in ${meta} (bring the other side along, then run repo-seed i18n confirm ${source})`)
-      consistent = false
-    }
-  }
-  if (!consistent) {
-    state.set(source, 'out-of-sync')
-    continue
-  }
-
-  const sourceText = sourceContent.toString('utf8')
-  const zhText = zhContent.toString('utf8')
-  const sourceSwitcherTargets = languageSwitcherTargets(source)
-  const zhSwitcherTargets = languageSwitcherTargets(zh)
-  for (const violation of [
-    ...translationLinkLocaleViolations(sourceText, {
-      repoRoot: root,
-      sourcePath: source,
-      isTranslationPairSource,
-      repositoryFileExists,
-    }, zhSwitcherTargets),
-    ...translationLinkLocaleViolations(zhText, {
-      repoRoot: root,
-      sourcePath: zh,
-      isTranslationPairSource,
-      repositoryFileExists,
-    }, sourceSwitcherTargets),
-  ]) {
-    report(violation.sourcePath, 'wrong-locale', `link target ${JSON.stringify(violation.url)} uses the wrong locale; expected ${JSON.stringify(violation.expectedUrl)}`, violation.line)
-    state.set(source, 'out-of-sync')
-  }
-
-  // Generated regions must remain byte-identical after paired document paths
-  // are normalized to one semantic target. The structural signature below
-  // compares their contents again as part of the whole document; this named
-  // check rejects any prose, ordering, code, marker, or non-locale URL drift.
-  let sourceRegions: { regions: string[]; stripped: string }
-  let zhRegions: { regions: string[]; stripped: string }
-  try {
-    sourceRegions = partitionGeneratedRegions(sourceText)
-    zhRegions = partitionGeneratedRegions(zhText)
-  } catch (error) {
-    report(source, 'invalid-generated-region', `${source} ↔ ${zh}: ${error instanceof Error ? error.message : String(error)}`)
-    state.set(source, 'out-of-sync')
-    continue
-  }
-  const normalizedSourceRegions = sourceRegions.regions.map(region => normalizeTranslationMarkdownLinks(region, {
-    repoRoot: root,
-    sourcePath: source,
-    isTranslationPairSource,
-    repositoryFileExists,
-  }))
-  const normalizedZhRegions = zhRegions.regions.map(region => normalizeTranslationMarkdownLinks(region, {
-    repoRoot: root,
-    sourcePath: zh,
-    isTranslationPairSource,
-    repositoryFileExists,
-  }))
-  if (normalizedSourceRegions.length !== normalizedZhRegions.length
-    || normalizedSourceRegions.some((region, index) => region !== normalizedZhRegions[index])) {
-    report(source, 'generated-region-mismatch', `${source} ↔ ${zh}: generated regions differ beyond paired-document locale paths — regenerate both sides`)
-    state.set(source, 'out-of-sync')
-  }
-
-  const sourceTree = parseMarkdown(sourceText)
-  const zhTree = parseMarkdown(zhText)
-  if (!hasLanguageSwitcher(zhTree, zhText, sourceSwitcherTargets)) {
-    report(zh, 'missing-switcher', `missing language switcher — no link to ${basename(source)}`)
-  }
-  if (!hasLanguageSwitcher(sourceTree, sourceText, zhSwitcherTargets)) {
-    report(source, 'missing-switcher', `missing language switcher — no link back to ${basename(zh)}`)
-  }
-  for (const divergence of translationStructureDiff(
-    translationStructureSignature(sourceTree, zhSwitcherTargets, {
-      repoRoot: root,
-      sourcePath: source,
-      isTranslationPairSource,
-      repositoryFileExists,
-      markdown: sourceText,
-    }),
-    translationStructureSignature(zhTree, sourceSwitcherTargets, {
-      repoRoot: root,
-      sourcePath: zh,
-      isTranslationPairSource,
-      repositoryFileExists,
-      markdown: zhText,
-    }),
-  )) {
-    report(source, 'structure-mismatch', `${source} ↔ ${zh}: ${divergence}`)
-  }
-  if (!state.has(source)) state.set(source, 'ok')
+  const validation = validatePairContent(source, { source: sourceContent, zh: zhContent, meta: metaContent }, {
+    repoRoot: root, isTranslationPairSource, repositoryFileExists,
+  })
+  issues.push(...validation.diagnostics)
+  if (validation.state !== undefined) state.set(source, validation.state)
 }
 
 // Complete the state map for --list: any in-scope, non-excluded document with no pair is missing.

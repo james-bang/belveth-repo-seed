@@ -1,3 +1,4 @@
+import { noteRecordSource } from './record-files.ts';
 import { relative, resolve } from 'node:path';
 import { inside } from '../../foundation/workspace/paths.ts';
 import { checkNoteTree } from './verify-agent-note-classification.ts';
@@ -6,7 +7,7 @@ import { checkArchive } from './verify-archived-agent-notes.ts';
 
 export function noteChecks(root: string, target?: string, base?: string) {
   const tree = checkNoteTree(root);
-  const notes = tree.files!.filter(file => !target || inside(target, resolve(root, file)) || ['.zh.md', '.i18n.yaml'].some(suffix => file.replace(/\.md$/, suffix) === relative(root, target)));
+  const notes = tree.files!.filter(file => !target || inside(target, resolve(root, file)) || file === noteRecordSource(relative(root, target)));
   const noteRoot = resolve(root, '.agents/notes');
   const applicable = !target || notes.length > 0 || inside(noteRoot, target) || inside(target, noteRoot);
   const operations = applicable ? [() => tree, () => checkNoteFormat(root, target ? notes : undefined)] : [];

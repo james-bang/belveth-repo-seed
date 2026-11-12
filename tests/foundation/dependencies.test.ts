@@ -48,6 +48,7 @@ test('foundation and modules retain inward imports and an acyclic dependency gra
         }
         if (owner.startsWith('modules/')) {
           const module = owner.split('/')[1];
+          if (module === 'notes') assert.ok(!target.startsWith('foundation/i18n/'), `${owner} imports i18n: ${target}`);
           assert.ok(target.startsWith('foundation/') || target.startsWith(`modules/${module}/`), `${owner} imports outside its module or foundation: ${target}`);
         }
       }

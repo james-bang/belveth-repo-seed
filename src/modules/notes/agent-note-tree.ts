@@ -3,8 +3,9 @@
  * sets are closed under `.agents/references/notes/README.md`; importing this module is pure.
  */
 
-import { globSync, readdirSync } from 'node:fs'
+import { globSync, lstatSync, readdirSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
+import { noteRecordFiles, noteRecordSource } from './record-files.ts'
 
 
 
@@ -34,7 +35,7 @@ interface AgentNote {
 /**
  * Walk the Agent Note tree, enforcing the structure rules. Returns every valid Agent Note
  * plus one error string per violation (unknown lifecycle or class folder, bad
- * depth, bad filename, or incomplete companions). Callers treat a non-empty
+ * depth, bad filename, or orphan attachments). Callers treat a non-empty
  * error list as fatal. Bilingual scope and content consistency belong to i18n.
  */
 export function walkAgentNoteTree(root: string): { notes: AgentNote[]; errors: string[] } {
@@ -54,11 +55,17 @@ export function walkAgentNoteTree(root: string): { notes: AgentNote[]; errors: s
     }
   }
   for (const lifecycle of AGENT_NOTE_LIFECYCLES) {
-    const artifacts = new Set(globSync(`${lifecycle}/**/*.{md,i18n.yaml}`, { cwd: root }).map(path => path.split(sep).join('/')))
-    const anchors = new Set([...artifacts]
+    const artifacts = globSync(`${lifecycle}/**/*`, { cwd: root })
+      .map(path => path.split(sep).join('/'))
       .filter(path => !(path.split('/').length === 2 && ROOT_ALLOWLIST.has(path.split('/')[1] ?? '')))
-      .map(path => path.replace(/\.(?:zh\.md|i18n\.yaml)$/, '.md')))
-    for (const match of [...anchors].sort()) {
+      .filter(path => {
+        const entry = lstatSync(resolve(root, path))
+        if (entry.isSymbolicLink()) errors.push(`structure: ${path} — only regular record files are allowed`)
+        return entry.isFile()
+      })
+    const grouped = noteRecordFiles(artifacts)
+    errors.push(...grouped.errors.map(error => `structure: ${error}`))
+    for (const match of [...new Set(artifacts.map(noteRecordSource))].sort()) {
       const segs = match.split('/')
       const cls = segs[1]
       const base = segs[2]
@@ -70,16 +77,7 @@ export function walkAgentNoteTree(root: string): { notes: AgentNote[]; errors: s
         errors.push(`structure: ${match} — unknown class folder "${cls}" (allowed: ${AGENT_NOTE_CLASSES.join(', ')})`)
         continue
       }
-      if (!/^\d{4}-\d{2}-\d{2}-.+\.md$/.test(base)) {
-        errors.push(`structure: ${match} — filename must be yyyy-mm-dd-topic.md`)
-        continue
-      }
-      const companions = [match.replace(/\.md$/, '.zh.md'), match.replace(/\.md$/, '.i18n.yaml')]
-      if (companions.some(path => artifacts.has(path))) {
-        const missing = [match, ...companions].filter(path => !artifacts.has(path))
-        if (missing.length > 0) errors.push(`structure: ${match} — incomplete Agent Note triplet; missing ${missing.join(', ')}`)
-      }
-      if (artifacts.has(match)) notes.push({ lifecycle, rel: match })
+      if (artifacts.includes(match) && grouped.records.has(match)) notes.push({ lifecycle, rel: match })
     }
   }
   return { notes, errors }

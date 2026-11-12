@@ -21,7 +21,7 @@ import { checkPairing, pairingChecks } from './foundation/i18n/verify-translatio
 import { translationBrief } from './foundation/i18n/gen-translation-brief.ts';
 import { mergePairing, type PairingMergeRequest } from './foundation/i18n/merge-translation-pairing.ts';
 import { checkTranslationPrompt } from './foundation/i18n/verify-translation-prompt.ts';
-import { checkArchive } from './modules/notes/verify-archived-agent-notes.ts';
+import { sealNotes } from './seal-notes.ts';
 import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
 import { checkResult, message, type Result } from './foundation/result.ts';
 
@@ -158,7 +158,10 @@ i18n.command('merge').argument('[files...]', 'Git driver: ancestor current other
     }
   });
 program.command('notes').command('seal').requiredOption('--base <commit>', 'Trusted pre-change archive baseline')
-  .action((options, command) => output(checkArchive(rootOf(command, true), true, options.base)));
+  .action((options, command) => {
+    const root = rootOf(command, true);
+    output(sealNotes(root, options.base, loadConfig(root).config));
+  });
 program.command('docs').command('budgets').option('--list', 'Report word usage without failing for excess')
   .action((options, command) => output(checkBudgets(rootOf(command), options.list)));
 try {

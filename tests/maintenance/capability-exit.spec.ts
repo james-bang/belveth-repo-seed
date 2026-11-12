@@ -172,12 +172,11 @@ test('committing replacement body, pairing hashes and manifest still fails again
   expect(f.verify(protectedSet, forged)).toEqual([])
 })
 
-test('missing archived sidecars report both the incomplete triplet and the missing sealed artifact', () => {
+test('missing archived attachments report the missing sealed artifact without interpreting their format', () => {
   const f = fixture(); f.seal()
   const base = f.commit()
   rmSync(join(f.root, archive, `process/${noteBase}.i18n.yaml`))
   const errors = f.verify(protectedSet, base).join('\n')
-  expect(errors).toContain('incomplete archived triplet')
   expect(errors).toContain(`${archive}/process/${noteBase}.i18n.yaml: sealed artifact is missing`)
 })
 

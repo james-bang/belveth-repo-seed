@@ -54,13 +54,17 @@ describe('Agent Note tree', () => {
     { suffixes: ['.zh.md'] },
     { suffixes: ['.i18n.yaml'] },
     { suffixes: ['.zh.md', '.i18n.yaml'] },
-    { suffixes: ['.md', '.zh.md'] },
-    { suffixes: ['.md', '.i18n.yaml'] },
   ])('rejects an incomplete artifact set $suffixes', ({ suffixes }) => {
     const stem = 'proposed/process/2026-09-22-incomplete'
     const result = walkAgentNoteTree(fixture(suffixes.map(suffix => stem + suffix)))
-    expect(result.errors.join('\n')).toContain('incomplete Agent Note triplet')
+    expect(result.errors.join('\n')).toContain('missing primary record')
     expect(result.errors.join('\n')).toContain(stem)
+  })
+
+  it('accepts arbitrary opaque attachments without requiring a translation triplet', () => {
+    const primary = 'implemented/process/2026-09-22-record.md'
+    const result = walkAgentNoteTree(fixture([primary, primary.replace('.md', '.data.json'), primary.replace('.md', '.zh.md')]))
+    expect(result).toEqual({ notes: [{ lifecycle: 'implemented', rel: primary }], errors: [] })
   })
 
   it.each(['.zh.md', '.i18n.yaml'])('checks the class of an isolated %s companion', suffix => {
@@ -88,6 +92,6 @@ describe('Agent Note tree', () => {
     const result = walkAgentNoteTree(fixture([path]))
     expect(result.notes).toEqual([])
     expect(result.errors.join('\n')).toContain('filename must be yyyy-mm-dd-topic')
-    expect(result.errors.join('\n')).toContain('implemented/process/undated.md')
+    expect(result.errors.join('\n')).toContain(path)
   })
 })

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { repoPathMatches } from '../../../src/foundation/workspace/files.ts'
-import { extendArchiveManifest, parseArchiveManifest, renderArchiveManifest, validateArchiveArtifacts, validateArchiveManifestExtension, type ArchiveManifest } from '../../../src/modules/notes/archived-agent-notes.ts'
+import { extendArchiveManifest, parseArchiveManifest, renderArchiveManifest, validateArchiveArtifacts, validateArchiveManifestExtension, validateArchiveDocuments, type ArchiveManifest } from '../../../src/modules/notes/archived-agent-notes.ts'
 import { gitBlobHash } from '../../../src/foundation/workspace/git.ts'
 
 function fixture(): Map<string, Buffer> {
@@ -45,13 +45,11 @@ describe('archived Agent Notes', () => {
     { suffixes: ['.zh.md'] },
     { suffixes: ['.i18n.yaml'] },
     { suffixes: ['.zh.md', '.i18n.yaml'] },
-    { suffixes: ['.md', '.zh.md'] },
-    { suffixes: ['.md', '.i18n.yaml'] },
   ])('rejects an incomplete archived artifact set $suffixes', ({ suffixes }) => {
     const stem = 'process/2026-07-26-example'
     const retained = new Set(suffixes.map(suffix => stem + suffix))
     const artifacts = new Map([...fixture()].filter(([path]) => retained.has(path)))
-    expect(validateArchiveArtifacts(artifacts).join('\n')).toContain('incomplete archived triplet')
+    expect(validateArchiveArtifacts(artifacts).join('\n')).toContain('missing primary record')
   })
 
   it.each([
@@ -67,41 +65,30 @@ describe('archived Agent Notes', () => {
     expect(validateArchiveArtifacts(artifacts).join('\n')).toContain(error)
   })
 
-  it('rejects different bilingual archive dates even when the sidecar hashes are current', () => {
-    const artifacts = fixture()
-    const base = '2026-07-26-example'
-    const source = artifacts.get(`process/${base}.md`)!
-    const zh = Buffer.from(artifacts.get(`process/${base}.zh.md`)!.toString('utf8').replace('Archived: 2026-07-26', 'Archived: 2026-07-27'))
-    artifacts.set(`process/${base}.zh.md`, zh)
-    artifacts.set(
-      `process/${base}.i18n.yaml`,
-      Buffer.from(`${base}.md: ${gitBlobHash(source)}\n${base}.zh.md: ${gitBlobHash(zh)}\n`),
-    )
-    expect(validateArchiveArtifacts(artifacts)).toEqual([
-      `process/${base}: English and Chinese archive dates differ (2026-07-26 vs 2026-07-27)`,
-    ])
+  it('validates related Note metadata only when explicitly selected by the application', () => {
+    const documents = new Map([...fixture()].filter(([path]) => path.endsWith('.md')))
+    const path = 'process/2026-07-26-example.zh.md'
+    documents.set(path, Buffer.from(documents.get(path)!.toString().replace('Archived: 2026-07-26', 'Archived: 2026-07-27')))
+    expect(validateArchiveDocuments(documents).join('\n')).toContain('related Note archive dates differ')
+    expect(validateArchiveArtifacts(documents)).toEqual([])
   })
 
-  it.each(['.md', '.zh.md'])('rejects a stale bilingual sidecar after the %s content changes', suffix => {
-    const artifacts = fixture()
-    const path = `process/2026-07-26-example${suffix}`
-    artifacts.set(path, Buffer.concat([artifacts.get(path)!, Buffer.from('\nChanged content.\n')]))
-    expect(validateArchiveArtifacts(artifacts)).toEqual([
-      'process/2026-07-26-example.i18n.yaml: consistency record must contain the current Git blob hashes of both archived sides',
-    ])
+  it('treats attachment bytes as opaque, including retained translation material', () => {
+    const artifacts = singleFileFixture()
+    artifacts.set('process/2026-07-27-english.zh.md', Buffer.from('inactive material'))
+    artifacts.set('process/2026-07-27-english.diagram.svg', Buffer.from('<svg/>'))
+    expect(validateArchiveArtifacts(artifacts)).toEqual([])
   })
 
-  it.each(['.md', '.zh.md'])('keeps the language switcher required for a bilingual %s archive', suffix => {
-    const artifacts = fixture()
-    const base = '2026-07-26-example'
-    const path = `process/${base}${suffix}`
-    artifacts.set(path, Buffer.from(artifacts.get(path)!.toString('utf8').split('\n').filter((_, line) => line !== 5).join('\n')))
-    artifacts.set(`process/${base}.i18n.yaml`, Buffer.from([
-      `${base}.md: ${gitBlobHash(artifacts.get(`process/${base}.md`)!)}`,
-      `${base}.zh.md: ${gitBlobHash(artifacts.get(`process/${base}.zh.md`)!)}`,
-      '',
-    ].join('\n')))
-    expect(validateArchiveArtifacts(artifacts)).toEqual([expect.stringContaining(`${path}: line 6 must be`)])
+  it('rejects adding attachments to a sealed record, including a rewritten manifest', () => {
+    const artifacts = singleFileFixture()
+    const initial = extendArchiveManifest({ version: 1, files: {} }, artifacts)
+    const baseline: ArchiveManifest = { version: 1, files: initial.files }
+    const path = 'process/2026-07-27-english.extra.json'
+    artifacts.set(path, Buffer.from('{}'))
+    expect(extendArchiveManifest(baseline, artifacts).errors).toContain(`${path}: cannot add an attachment to a sealed record`)
+    const forged = extendArchiveManifest({ version: 1, files: {} }, artifacts)
+    expect(validateArchiveManifestExtension(baseline, { version: 1, files: forged.files })).toContain(`${path}: cannot add an attachment to a sealed record`)
   })
 
   it('extends the manifest without permitting a sealed change or removal', () => {

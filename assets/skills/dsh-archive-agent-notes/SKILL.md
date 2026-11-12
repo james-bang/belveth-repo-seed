@@ -61,11 +61,11 @@ For rejected notes:
 
 ## Archive one implemented Note
 
-1. Check the project’s selected language scope. Complete any [language transition](../../references/notes/README.md#language-maintenance) while the Note is active. Move the English `foo.md`, or the complete bilingual `foo.md`, `foo.zh.md`, and `foo.i18n.yaml` triplet from `implemented/<kind>/` to `archived/<kind>/`; `implemented` is deliberately absent from the archive path.
-2. Make no body edits. Insert only `Archived: YYYY-MM-DD` immediately below `Status: implemented` in the English file and, for a bilingual Note, its Chinese counterpart, using the same archival date.
-3. For a bilingual Note, re-record the sidecar hashes mechanically for the two metadata-only edits. A monolingual Note has no counterpart or sidecar. Do not translate, reformat, update facts, or repair links inside the note.
+1. Check the project’s selected language scope. Complete any [language transition](../../references/notes/README.md#language-maintenance) while the Note is active. Move the primary `yyyy-mm-dd-topic.md` and all same-stem attachments together from `implemented/<kind>/` to `archived/<kind>/`; `implemented` is deliberately absent from the archive path.
+2. Make no body edits. Insert only `Archived: YYYY-MM-DD` immediately below `Status: implemented` in the primary record. Only when i18n selects the original implemented path, insert the same date in its paired document.
+3. If i18n selects the original implemented-record path, re-record the sidecar hashes mechanically for the two metadata-only edits. Unselected attachments remain opaque; retain them with the primary. Do not translate, reformat, update facts, or repair links inside the note.
 4. Search for inbound links from active prose. Redirect them to current authority, retarget them to the archived path only when the historical snapshot is intentionally cited, or delete them. Never verify or repair links out of the archived note.
-5. Run `repo-seed notes seal --base <commit>`. Its append-only mode first proves every existing seal still matches, then adds only the new artifact hashes. Run the normal verifier afterward.
+5. Run `repo-seed notes seal --base <commit>`. The CLI validates any pair selected at the original implemented path and related Note metadata, then proves existing seals against the trusted pre-change commit before adding the new record group. Archive-path ignores cannot bypass preparation; sealed groups cannot acquire attachments. Run the normal verifier afterward.
 
 After the Note is sealed, never edit, move, translate, reformat, or delete it. Archived notes remain valid inbound-link targets but are historical snapshots, not authority for current behavior.
 
