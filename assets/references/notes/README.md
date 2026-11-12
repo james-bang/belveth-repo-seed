@@ -4,22 +4,15 @@ English | [中文](README.zh.md)
 
 An **Agent Note** records a decision or proposal that affects this codebase — the *why* and *what we gave up*, the parts code and docs can't carry. This reference defines where Agent Notes live, when to write one, and [the in-file format](#the-file-format).
 
-Notes can be adopted with the public documentation foundation alone. The [project entry](../../../AGENTS.md) binds checks and selects any bilingual scope. English-only Notes are complete records; bilingual Notes use an English/Chinese/sidecar triplet under the project-selected i18n rules. Preserve existing host records and archive-manifest bytes during adoption; only a new host without a manifest starts empty. Keep archive paths in historical ignore with inbound-link and seal checks.
+Notes can be adopted with the public documentation foundation alone. The [project entry](../../../AGENTS.md) binds checks and selects any bilingual scope under the [i18n contract](../i18n/maintenance.md). Notes records are complete without i18n. Preserve existing host records and archive-manifest bytes during adoption; only a new host without a manifest starts empty. Keep archive paths in historical ignore with inbound-link and seal checks.
 
 <a id="language-maintenance"></a>
 
 ## Language maintenance
 
-An English `foo.md` is authoritative outside bilingual scope. Within the explicitly selected scope, `foo.md`, `foo.zh.md` and `foo.i18n.yaml` are required, both languages have equal authority, and either can lead an update. Missing companions do not opt a record out of that scope. Notes checks require a primary `yyyy-mm-dd-topic.md` (with no dots in the topic) and treat all same-stem attachments as opaque files. i18n checks completeness and synchronization only within the selected scope.
+Notes requires a primary `yyyy-mm-dd-topic.md` (with no dots in the topic) and treats all same-stem attachments as opaque files. Outside bilingual scope, the primary owns current content; within selected scope, apply the [i18n pairing contract](../i18n/maintenance.md#the-pairing-contract). Missing companions do not change the project's declared scope.
 
-To leave bilingual maintenance for selected active Notes:
-
-1. Review both sides, resolve decisions present in only one language, and commit recoverable pairs to reachable Git history. Record the pre-change commit so a normal clone can recover them.
-2. Explicitly change project policy and i18n scope. Name the primary record as the current reading and maintenance target. Translations and sidecars may remain as inactive attachments: the sidecar points to the last confirmed snapshots, while retained document text may have drifted and carries no synchronization promise. Repair editable navigation so readers can distinguish current decisions from retained translations; do not alter frozen archives.
-3. Run the remaining Markdown and Notes checks. Keep i18n for any other selected consumers; otherwise restore only owned Git merge registrations and remove its check selection and configuration section. Retain guidance still used for navigation, or repair those links before removing unused materials. Initialization preserves existing files rather than repairing adopted links.
-4. On failure, restore only this operation’s files and configuration from the recorded state, preserve unrelated work, and verify the original combination.
-
-To re-enable bilingual maintenance, declare the scope and run the pairing check before confirmation. Review retained attachments against the recorded baseline, recover missing confirmed text from history, and synchronize the current documents. If companions were explicitly removed, create and review them from the current record. Restore language links and confirm only reviewed pairs. Old sidecars and bulk hash updates cannot establish synchronization. After confirmation, both languages regain equal authority. Frozen translations remain untouched.
+The shared [withdrawal and reentry procedure](../i18n/maintenance.md#leave-and-rejoin) owns language-scope changes, recovery and review. Such changes do not alter Note lifecycles, attachment ownership or [frozen-history protection](archiving.md). Retained inactive attachments do not require i18n or promise synchronization. Stopping new-note creation alone does not change language policy.
 
 ## Layout and naming
 

@@ -14,17 +14,13 @@ export function readMaterials(packageRoot: string, checks: readonly string[]): M
     { source: join(assets, 'references'), destination: '.agents/references' },
     { source: join(assets, 'skills'), destination: '.agents/skills' },
   ];
+  const excluded = [join(assets, 'references/okf.md')];
+  if (!checks.includes('notes')) excluded.push(join(assets, 'references/notes'), join(assets, 'skills/dsh-archive-agent-notes'));
+  if (!checks.includes('i18n')) excluded.push(join(assets, 'references/i18n'), join(assets, 'skills/dsh-translate-docs'));
   files.set('.agents/repo-seed-config.yml', readFileSync(join(assets, 'repo-seed-config.yml')));
   const sources = new Map<string, string>();
   for (const tree of roots) {
-    for (const [path, bytes] of readPack(tree.source, join(assets, 'references/okf.md'))) {
-      if (tree.destination === '.agents/references') {
-        if (path.startsWith('notes/') && !checks.includes('notes')) continue;
-        if (path.startsWith('i18n/') && !checks.includes('i18n')) continue;
-      } else {
-        if (path.startsWith('dsh-archive-agent-notes/') && !checks.includes('notes')) continue;
-        if (path.startsWith('dsh-translate-docs/') && !checks.includes('i18n')) continue;
-      }
+    for (const [path, bytes] of readPack(tree.source, excluded)) {
       const destination = join(tree.destination, path);
       files.set(destination, bytes);
       sources.set(destination, join(tree.source, path));

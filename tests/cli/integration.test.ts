@@ -2,7 +2,7 @@ import { writeDocsConfig, writeHostConfig } from '../helpers/config.ts';
 import assert from 'node:assert/strict';
 import { parse } from 'yaml';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
@@ -11,6 +11,53 @@ import { readMaterials } from '../../src/foundation/adoption/materials.ts';
 import { parseMarkdown, visitMarkdown } from '../../src/foundation/formats/markdown.ts';
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
+
+for (const [selected, unselected, skill] of [
+  ['notes', 'i18n', 'dsh-translate-docs'],
+  ['i18n', 'notes', 'dsh-archive-agent-notes'],
+] as const) {
+  test(`unselected ${unselected} resource trees cannot block ${selected} adoption`, t => {
+    const { root } = host(t);
+    const tool = join(root, 'tool');
+    mkdirSync(tool);
+    for (const directory of ['dist', 'assets']) cpSync(resolve(import.meta.dirname, '../..', directory), join(tool, directory), { recursive: true });
+    cpSync(resolve(import.meta.dirname, '../../package.json'), join(tool, 'package.json'));
+    symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(tool, 'node_modules'), 'dir');
+    writeHostConfig(root, { checks: [selected] });
+    const run = (...args: string[]) => {
+      const result = spawnSync(process.execPath, [join(tool, 'dist/cli.js'), '--project', root, '--json', 'init', ...args], { encoding: 'utf8' });
+      assert.ifError(result.error);
+      return { code: result.status, result: JSON.parse(result.stdout) };
+    };
+    assert.equal(run('--dry-run').code, 0);
+    const targets = [`references/${unselected}`, `skills/${skill}`];
+    for (const target of targets) {
+      const directory = join(tool, 'assets', target);
+      for (const nested of [false, true]) {
+        const path = nested ? join(directory, 'broken-resource.md') : directory;
+        const backup = join(tool, 'withheld-resource');
+        if (!nested) renameSync(directory, backup);
+        symlinkSync('missing-resource', path, nested ? 'file' : 'dir');
+        const ignored = run('--dry-run');
+        assert.equal(ignored.code, 0, JSON.stringify(ignored.result));
+        writeHostConfig(root, { checks: ['notes', 'i18n'] });
+        const required = run();
+        assert.equal(required.code, 2, JSON.stringify(required.result));
+        assert.match(JSON.stringify(required.result), /Pack symlinks are not supported/);
+        assert.ok(!existsSync(join(root, '.agents/references')), 'a selected resource failure must precede host writes');
+        writeHostConfig(root, { checks: [selected] });
+        rmSync(path);
+        if (!nested) renameSync(backup, directory);
+      }
+    }
+    for (const target of targets) symlinkSync('missing-resource', join(tool, 'assets', target, 'broken-resource.md'), 'file');
+    const initialized = run();
+    assert.equal(initialized.code, 0, JSON.stringify(initialized.result));
+    assert.ok(existsSync(join(root, '.agents/references', selected)));
+    assert.ok(!existsSync(join(root, '.agents/references', unselected)));
+    assert.ok(!existsSync(join(root, '.agents/skills', skill)));
+  });
+}
 
 test('resource adaptation preserves every literal code example', () => {
   const literals = (body: string) => {
