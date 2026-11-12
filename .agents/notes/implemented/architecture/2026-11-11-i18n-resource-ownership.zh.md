@@ -32,8 +32,8 @@ init 交付共享参考，不将其纳入宿主内容配对范围，不覆盖已
 
 ## 验证
 
-实施按 0～5 批执行范围检查、独立 Fresh Review 及提交；未过滤 pnpm run test:all 全部八项通过：构建、文档、lint、工具、工作区、Notes、接入和打包。基线保留原有未提交字节/暂存区、受保护文件、快照 refs 和真实旧安装包。旧 tarball SHA256 为 db6bf7825615b6b92f99cc7391f460512d1aef861a108fd92a7104cfe42cd9a8，迁移 tarball SHA256 为 a2eee981d87ca6e8bc515a5eb82c748e095f68c970debac7b0470c9af8d21a8f；两者包含另行保留的未提交可选文档退役，仅凭提交 OID 无法确定其字节。
+实施按 0～5 批执行范围检查、独立 Fresh Review 及提交；未过滤 pnpm run test:all 全部八项通过：构建、文档、lint、工具、工作区、Notes、接入和打包。基线保留原有未提交字节/暂存区、受保护文件、快照 refs 和真实旧安装包。旧 tarball SHA256 为 a53af049171a8e1fedae94e05ccbedb80940c57aa65dd3c1d6b0f76ea6966564，迁移 tarball SHA256 为 63911489d337ca6dcdda531dbad4663764d4873e166c997a883677aaa064a901；两者包含另行保留的未提交可选文档退役，仅凭提交 OID 无法确定其字节。
 
 真实旧安装包升级经显式旧路径及定制输入搬迁后，请求/响应快照逐字节相同；缺少新默认文件时失败，未审查配对仍失败。宿主注释、无关旧文档、许可/署名夹具、配对记录、非空快照 refs 及 Git 配置均保留；持久 CLI 回归覆盖旧路径选择及 init/定制搬迁。范围检查通过，共 147 项 Node 测试、273 项领域测试、零跳过，文档 65 组配对/259 个文件；接入及生命周期覆盖保留全部 12 和 66 个基线身份。
 
-忽略态证据归 packages/repo-seed/.artifacts/i18n-implementation。静态链接与调用元数据证明声明阅读入口，不证明真实 Agent 遵从或翻译质量；未执行真实 Agent/模型请求、远端 CI 或发布。
+选定历史证据保留在[工程记录](../../../../docs/records/local-validation/acceptance.zh.md#history)。静态链接与调用元数据证明声明阅读入口，不证明真实 Agent 遵从或翻译质量；未执行真实 Agent/模型请求、远端 CI 或发布。

@@ -29,3 +29,5 @@ This refines the local-output handling in [migration organization](../process/20
 ## Consequences
 
 Temporary resources have one cleanup owner and initialization failures retain evidence. Reports shrink by removing duplicate output, while the existing eight checks and domain-specific assertions continue to establish coverage. Interrupted processes can leave temporary directories. Older reports retain their own execution identity and scope.
+
+The [engineering record](../../../../docs/records/local-validation/acceptance.md) owns the selected historical evidence, cleanup manifest and executed verification.

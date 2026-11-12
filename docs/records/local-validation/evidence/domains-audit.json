@@ -1,0 +1,120 @@
+{
+  "complete": true,
+  "scenarioIdentityBaseline": "prior completed full acceptance at source basis; used only as identity comparator, not current pass evidence",
+  "cases": [
+    "existing-full",
+    "existing-guide-i18n",
+    "existing-guide-mono",
+    "existing-notes",
+    "existing-notes-empty",
+    "existing-notes-mono",
+    "existing-postmortem-i18n",
+    "existing-postmortem-mono",
+    "existing-public",
+    "existing-reference-i18n",
+    "existing-reference-mono",
+    "existing-testing-i18n",
+    "existing-testing-mono",
+    "new-full",
+    "new-guide-i18n",
+    "new-guide-mono",
+    "new-notes",
+    "new-notes-empty",
+    "new-notes-mono",
+    "new-postmortem-i18n",
+    "new-postmortem-mono",
+    "new-public",
+    "new-reference-i18n",
+    "new-reference-mono",
+    "new-testing-i18n",
+    "new-testing-mono"
+  ],
+  "lifecycles": 74,
+  "negativeControls": 72,
+  "negativeControlLabels": {
+    "stable disabled link checker negative control": 4,
+    "contracted scope detects disabled pairing implementation": 2,
+    "contracted scope detects disabled pairing aggregate": 2,
+    "disabled archive checker negative control": 6,
+    "verify-agent-note-format: empty checker negative control": 4,
+    "verify-agent-note-format: removed aggregate check negative control": 4,
+    "verify-md-links: empty checker negative control": 4,
+    "verify-md-links: removed aggregate check negative control": 4,
+    "verify-md-wrap: empty checker negative control": 2,
+    "verify-md-wrap: removed aggregate check negative control": 2,
+    "verify-doc-budgets: empty checker negative control": 2,
+    "verify-doc-budgets: removed aggregate check negative control": 2,
+    "verify-skill-invocation-metadata: empty checker negative control": 2,
+    "verify-skill-invocation-metadata: removed aggregate check negative control": 2,
+    "verify-translation-pairing: empty checker negative control": 2,
+    "verify-translation-pairing: removed aggregate check negative control": 2,
+    "verify-translation-prompt: empty checker negative control": 2,
+    "verify-translation-prompt: removed aggregate check negative control": 2,
+    "verify-agent-note-classification: empty checker negative control": 2,
+    "verify-agent-note-classification: removed aggregate check negative control": 2,
+    "verify-archived-agent-notes: empty checker negative control": 8,
+    "verify-archived-agent-notes: removed aggregate check negative control": 8,
+    "disabled pairing checker negative control": 2
+  },
+  "commands": 5393,
+  "protectedFiles": 54,
+  "protectedRefs": 1013,
+  "sixGroups": [
+    "formats",
+    "workspace",
+    "okf",
+    "i18n",
+    "checks",
+    "adoption"
+  ],
+  "allChecks": [
+    {
+      "name": "build:cli",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:docs",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "lint",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:tools",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:acceptance:workspace",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:acceptance:notes",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:acceptance:adoption",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:acceptance:package",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    }
+  ]
+}

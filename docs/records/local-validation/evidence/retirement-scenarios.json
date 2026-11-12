@@ -1,0 +1,283 @@
+{
+  "exactMatch": true,
+  "adoption": [
+    "existing-full",
+    "existing-i18n",
+    "existing-notes",
+    "existing-notes-empty",
+    "existing-notes-mono",
+    "existing-public",
+    "new-full",
+    "new-i18n",
+    "new-notes",
+    "new-notes-empty",
+    "new-notes-mono",
+    "new-public"
+  ],
+  "lifecycle": [
+    [
+      "existing-full-replace-bindings",
+      "replace-project-bindings"
+    ],
+    [
+      "existing-i18n-i18n-exit-previous-values",
+      "i18n-complete-exit-previous-values"
+    ],
+    [
+      "existing-i18n-i18n-exit-previous-values",
+      "i18n-readopt-previous-values"
+    ],
+    [
+      "existing-i18n-i18n-exit-registered",
+      "i18n-complete-exit-registered"
+    ],
+    [
+      "existing-i18n-i18n-exit-registered",
+      "i18n-readopt-registered"
+    ],
+    [
+      "existing-i18n-i18n-exit-registered-clean-exit",
+      "i18n-exit-clean-clone"
+    ],
+    [
+      "existing-i18n-i18n-exit-registered-clean-readoption",
+      "i18n-readoption-clean-clone"
+    ],
+    [
+      "existing-i18n-i18n-exit-unregistered",
+      "i18n-complete-exit-unregistered"
+    ],
+    [
+      "existing-i18n-i18n-exit-unregistered",
+      "i18n-readopt-unregistered"
+    ],
+    [
+      "existing-i18n-i18n-interruption",
+      "i18n-interrupted-exit-and-scoped-recovery"
+    ],
+    [
+      "existing-i18n-i18n-scope",
+      "i18n-partial-scope-and-actual-merge"
+    ],
+    [
+      "existing-notes-empty-empty-notes-exit-i18n",
+      "empty Notes exit with independent i18n decision"
+    ],
+    [
+      "existing-notes-empty-empty-notes-exit-i18n-clean",
+      "clean installed empty Notes exit"
+    ],
+    [
+      "existing-notes-empty-empty-notes-retain-i18n",
+      "empty Notes exit with independent i18n decision"
+    ],
+    [
+      "existing-notes-empty-empty-notes-retain-i18n-clean",
+      "clean installed empty Notes exit"
+    ],
+    [
+      "existing-notes-mono-clean-mono",
+      "independent single-language Notes maintenance"
+    ],
+    [
+      "existing-notes-notes-history-only",
+      "Notes history only after eligible completed lifecycle"
+    ],
+    [
+      "existing-notes-notes-history-only-committed-forgery",
+      "trusted baseline rejects committed archive forgery"
+    ],
+    [
+      "existing-notes-notes-history-only-erased-history",
+      "erased archive and manifest cannot fabricate empty history"
+    ],
+    [
+      "existing-notes-notes-history-only-history-i18n-exit",
+      "only frozen Notes exit i18n"
+    ],
+    [
+      "existing-notes-notes-history-only-history-i18n-exit-clean-exit",
+      "Notes i18n exit clean clone"
+    ],
+    [
+      "existing-notes-notes-i18n-exit",
+      "Notes i18n readoption after English maintenance"
+    ],
+    [
+      "existing-notes-notes-i18n-exit",
+      "Notes-only scope exit retains other bilingual consumers"
+    ],
+    [
+      "existing-notes-notes-i18n-exit",
+      "active Notes exit i18n with committed translation history"
+    ],
+    [
+      "existing-notes-notes-i18n-exit-clean-exit",
+      "Notes i18n exit clean clone"
+    ],
+    [
+      "existing-notes-notes-i18n-exit-clean-readoption",
+      "Notes i18n readoption clean clone"
+    ],
+    [
+      "existing-notes-notes-maintained",
+      "Notes stop new records while maintaining active obligations"
+    ],
+    [
+      "existing-notes-notes-maintained-active-fragment--i18n-yaml",
+      "active .i18n.yaml fragment refuses Notes exit"
+    ],
+    [
+      "existing-notes-notes-maintained-active-fragment--md",
+      "active .md fragment refuses Notes exit"
+    ],
+    [
+      "existing-notes-notes-maintained-active-fragment--zh-md",
+      "active .zh.md fragment refuses Notes exit"
+    ],
+    [
+      "existing-notes-notes-maintained-clean",
+      "clean installed Notes retained maintenance"
+    ],
+    [
+      "existing-public-exit-foundation",
+      "exit-foundation"
+    ],
+    [
+      "existing-public-exit-foundation-clean",
+      "fully-exited-clean-clone"
+    ],
+    [
+      "new-full-replace-bindings",
+      "replace-project-bindings"
+    ],
+    [
+      "new-i18n-i18n-exit-previous-values",
+      "i18n-complete-exit-previous-values"
+    ],
+    [
+      "new-i18n-i18n-exit-previous-values",
+      "i18n-readopt-previous-values"
+    ],
+    [
+      "new-i18n-i18n-exit-registered",
+      "i18n-complete-exit-registered"
+    ],
+    [
+      "new-i18n-i18n-exit-registered",
+      "i18n-readopt-registered"
+    ],
+    [
+      "new-i18n-i18n-exit-registered-clean-exit",
+      "i18n-exit-clean-clone"
+    ],
+    [
+      "new-i18n-i18n-exit-registered-clean-readoption",
+      "i18n-readoption-clean-clone"
+    ],
+    [
+      "new-i18n-i18n-exit-unregistered",
+      "i18n-complete-exit-unregistered"
+    ],
+    [
+      "new-i18n-i18n-exit-unregistered",
+      "i18n-readopt-unregistered"
+    ],
+    [
+      "new-i18n-i18n-interruption",
+      "i18n-interrupted-exit-and-scoped-recovery"
+    ],
+    [
+      "new-i18n-i18n-scope",
+      "i18n-partial-scope-and-actual-merge"
+    ],
+    [
+      "new-notes-empty-empty-notes-exit-i18n",
+      "empty Notes exit with independent i18n decision"
+    ],
+    [
+      "new-notes-empty-empty-notes-exit-i18n-clean",
+      "clean installed empty Notes exit"
+    ],
+    [
+      "new-notes-empty-empty-notes-retain-i18n",
+      "empty Notes exit with independent i18n decision"
+    ],
+    [
+      "new-notes-empty-empty-notes-retain-i18n-clean",
+      "clean installed empty Notes exit"
+    ],
+    [
+      "new-notes-mono-clean-mono",
+      "independent single-language Notes maintenance"
+    ],
+    [
+      "new-notes-notes-history-only",
+      "Notes history only after eligible completed lifecycle"
+    ],
+    [
+      "new-notes-notes-history-only-committed-forgery",
+      "trusted baseline rejects committed archive forgery"
+    ],
+    [
+      "new-notes-notes-history-only-erased-history",
+      "erased archive and manifest cannot fabricate empty history"
+    ],
+    [
+      "new-notes-notes-history-only-history-i18n-exit",
+      "only frozen Notes exit i18n"
+    ],
+    [
+      "new-notes-notes-history-only-history-i18n-exit-clean-exit",
+      "Notes i18n exit clean clone"
+    ],
+    [
+      "new-notes-notes-i18n-exit",
+      "Notes i18n readoption after English maintenance"
+    ],
+    [
+      "new-notes-notes-i18n-exit",
+      "Notes-only scope exit retains other bilingual consumers"
+    ],
+    [
+      "new-notes-notes-i18n-exit",
+      "active Notes exit i18n with committed translation history"
+    ],
+    [
+      "new-notes-notes-i18n-exit-clean-exit",
+      "Notes i18n exit clean clone"
+    ],
+    [
+      "new-notes-notes-i18n-exit-clean-readoption",
+      "Notes i18n readoption clean clone"
+    ],
+    [
+      "new-notes-notes-maintained",
+      "Notes stop new records while maintaining active obligations"
+    ],
+    [
+      "new-notes-notes-maintained-active-fragment--i18n-yaml",
+      "active .i18n.yaml fragment refuses Notes exit"
+    ],
+    [
+      "new-notes-notes-maintained-active-fragment--md",
+      "active .md fragment refuses Notes exit"
+    ],
+    [
+      "new-notes-notes-maintained-active-fragment--zh-md",
+      "active .zh.md fragment refuses Notes exit"
+    ],
+    [
+      "new-notes-notes-maintained-clean",
+      "clean installed Notes retained maintenance"
+    ],
+    [
+      "new-public-exit-foundation",
+      "exit-foundation"
+    ],
+    [
+      "new-public-exit-foundation-clean",
+      "fully-exited-clean-clone"
+    ]
+  ]
+}

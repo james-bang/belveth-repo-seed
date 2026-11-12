@@ -1,0 +1,19 @@
+✔ report publication replaces complete JSON and removes failed temporary writes (2.816616ms)
+✔ package.ts retains pack initialization failure and its report (220.620853ms)
+✔ adoption/acceptance.ts retains pack initialization failure and its report (235.806096ms)
+✔ adoption/acceptance.ts retains materials initialization failure and its report (234.095579ms)
+✔ adoption/acceptance.ts retains manifest initialization failure and its report (188.515939ms)
+✔ adoption/notes-acceptance.ts retains pack initialization failure and its report (212.11141ms)
+✔ adoption/notes-acceptance.ts retains materials initialization failure and its report (199.48838ms)
+✔ total-check runner reports passed (309.565361ms)
+✔ total-check runner reports failed (313.217293ms)
+✔ total-check runner reports skipped (309.30647ms)
+✔ total-check runner reports missing-summary (280.291427ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1427.495823

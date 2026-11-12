@@ -246,7 +246,7 @@ Use preparation stage 0 followed by eight implementation batches. Each batch mus
 
 Record the current HEAD, design-content hash, staged/unstaged/untracked work and the scope of preserved user edits. Do not require a clean checkout or hide those edits through a reset or stash. Record the actual environment and save a baseline tarball, installed source/resource inventory, representative positive/negative CLI diagnostics and the four current configuration inputs. Preserve hashes for attribution, frozen Notes/manifests and runtime-example bodies, plus confirmed objects, snapshot refs and the trusted archive baseline.
 
-Prior reports can establish baseline behavior only when their source, configuration and environment match; they cannot validate later code. Refresh missing baseline evidence with focused checks rather than automatically running the full suite. Record whether preserved edits participate in a run. Keep routine evidence under `packages/repo-seed/.artifacts/foundation-refactor/`, separate from retained engineering records. Create no empty interfaces, directories or process-only commits for preparation.
+Prior reports can establish baseline behavior only when their source, configuration and environment match; they cannot validate later code. Refresh missing baseline evidence with focused checks rather than automatically running the full suite. Record whether preserved edits participate in a run. Keep routine evidence under `packages/repo-seed/.artifacts/`. Selected historical results follow the [engineering record](../records/local-validation/acceptance.md#history). Create no empty interfaces, directories or process-only commits for preparation.
 
 ### The PDCA cycle for every batch
 

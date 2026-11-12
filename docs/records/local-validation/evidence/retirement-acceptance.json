@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "at": "2026-11-11T13:52:16.480Z",
+  "node": "v24.15.0",
+  "platform": "linux",
+  "checks": [
+    {
+      "name": "build:cli",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:docs",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "lint",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:tools",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:acceptance:workspace",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:acceptance:notes",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:acceptance:adoption",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    },
+    {
+      "name": "test:acceptance:package",
+      "status": "passed",
+      "exitCode": 0,
+      "skipped": 0
+    }
+  ]
+}

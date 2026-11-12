@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "node": "v24.15.0",
+  "platform": "linux",
+  "at": "2026-09-24T02:31:51.241Z",
+  "checks": [
+    "real tarball and dependencies installed without workspace links; all asset paths and bytes match",
+    "wiki: exact common and Pack paths/bytes, no Skills or root instructions, dry-run unchanged, 80 local resource links/anchors resolve, hidden rules excluded from lint",
+    "knowledge: exact common and Pack paths/bytes, no Skills or root instructions, dry-run unchanged, 80 local resource links/anchors resolve, hidden rules excluded from lint",
+    "docs/knowledge: exact common and Pack paths/bytes, no Skills or root instructions, dry-run unchanged, 80 local resource links/anchors resolve, hidden rules excluded from lint",
+    "repeat seed and dry-run preserve edited knowledge, contracts, workflows, templates, old Skills and root AGENTS; --skills-dir is rejected",
+    "lint positive, negative and configuration failure exit 0/1/2",
+    "literal, normalized and absolute project-root content.dir values fail without writes"
+  ],
+  "failures": [],
+  "tarballSha256": "a79057c5f7a48610f4cd789c484e2c9605b98d01939def69400991894245f19e"
+}

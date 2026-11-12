@@ -23,6 +23,7 @@ description: "查找长期保留的工程验收证据，了解其范围与保存
 
 | 主题 | 记录 |
 |---|---|
+| 本地验收产物精简 | [验收](local-validation/acceptance.zh.md) |
 | 迁移导航与工程证据归属 | [验收](migration-navigation/acceptance.zh.md) |
 | 工作区迁移证据退役 | [验收](migration-retirement/acceptance.zh.md) |
 | 来源引入文档归属 | [验收](source-import/acceptance.zh.md) |

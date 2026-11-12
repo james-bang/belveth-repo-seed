@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "oldTarballSHA256": "a53af049171a8e1fedae94e05ccbedb80940c57aa65dd3c1d6b0f76ea6966564",
+  "newTarballSHA256": "63911489d337ca6dcdda531dbad4663764d4873e166c997a883677aaa064a901",
+  "customSnapshotSHA256": "a1fb818c01ec587b7050fb02997397e83c8d44fef431aed3c0c9119a5cf955da",
+  "checks": [
+    {
+      "label": "pack-new",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "git-init",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "install-old",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "old-init",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "old-confirm",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "old-add",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "old-commit",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "refs-before",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "old-custom-snapshot",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "install-new",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "new-no-implicit-legacy-fallback",
+      "exitCode": 2,
+      "expected": 2
+    },
+    {
+      "label": "new-explicit-legacy-snapshot",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "new-init-preserves-host",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "refresh-unmodified-fixture-skills",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "new-relocated-snapshot",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "new-custom-brief",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "label": "new-unreviewed-pair-still-rejected",
+      "exitCode": 1,
+      "expected": 1
+    },
+    {
+      "label": "refs-after",
+      "exitCode": 0,
+      "expected": 0
+    }
+  ],
+  "preserved": [
+    "custom input bytes",
+    "host comment",
+    "unrelated legacy document",
+    "pairing record",
+    "snapshot refs",
+    "Git configuration",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "limit": "manual migration fixture and deterministic CLI only; no real-Agent or model request"
+}

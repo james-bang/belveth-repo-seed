@@ -1,0 +1,7 @@
+$ node packages/repo-seed/dist/cli.js lint && node packages/repo-seed/dist/cli.js --project packages/repo-seed/assets i18n check-prompt && pnpm run verify-resources
+verify-translation-pairing: 75 pair(s) checked across all in-scope documentation, all consistent.
+passed: 286 files checked
+verify-translation-prompt: both directions render, reviewed examples assemble, and the consumed response is target-path correct.
+passed: 2 files checked
+$ tsx scripts/maintenance/verify-resources.ts
+Resource links and bilingual delivery are complete.

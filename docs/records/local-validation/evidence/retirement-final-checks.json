@@ -1,0 +1,12 @@
+[
+  {
+    "name": "test:docs",
+    "exitCode": 0,
+    "seconds": 4.6
+  },
+  {
+    "name": "test:acceptance:package",
+    "exitCode": 0,
+    "seconds": 18.5
+  }
+]

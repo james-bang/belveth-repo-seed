@@ -1,0 +1,74 @@
+{
+  "taskCommitted": true,
+  "indexClean": true,
+  "originalPendingPathsRetained": 102,
+  "protectedFilesUnchanged": 8,
+  "frozenFilesUnchanged": 4,
+  "originalSnapshotRefsPreserved": 1152,
+  "currentSnapshotRefs": 1228,
+  "externalCheckoutClean": true,
+  "completeAcceptance": {
+    "status": "passed",
+    "at": "2026-11-11T11:11:02.640Z",
+    "node": "v24.15.0",
+    "platform": "linux",
+    "checks": [
+      {
+        "name": "build:cli",
+        "status": "passed",
+        "exitCode": 0,
+        "skipped": 0
+      },
+      {
+        "name": "test:docs",
+        "status": "passed",
+        "exitCode": 0,
+        "skipped": 0
+      },
+      {
+        "name": "lint",
+        "status": "passed",
+        "exitCode": 0,
+        "skipped": 0
+      },
+      {
+        "name": "test:tools",
+        "status": "passed",
+        "exitCode": 0,
+        "skipped": 0
+      },
+      {
+        "name": "test:acceptance:workspace",
+        "status": "passed",
+        "exitCode": 0,
+        "skipped": 0
+      },
+      {
+        "name": "test:acceptance:notes",
+        "status": "passed",
+        "exitCode": 0,
+        "skipped": 0
+      },
+      {
+        "name": "test:acceptance:adoption",
+        "status": "passed",
+        "exitCode": 0,
+        "skipped": 0
+      },
+      {
+        "name": "test:acceptance:package",
+        "status": "passed",
+        "exitCode": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "commits": [
+    "b3f2679 docs: close shared i18n resource migration and acceptance",
+    "802af7d test(i18n): preserve legacy and customized material migrations",
+    "318a761 refactor(i18n): deliver shared references and align Skill readers",
+    "8b64b7e refactor(i18n): unify configured terminology and prompt inputs",
+    "859e411 docs: adopt generic UI casing and migration guidance",
+    "aab73a0 docs: define shared i18n resources and Skill reading contracts"
+  ]
+}

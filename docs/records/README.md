@@ -23,6 +23,7 @@ Each topic keeps its report beside the evidence needed to assess that report.
 
 | Topic | Record |
 |---|---|
+| Local validation artifacts | [Acceptance](local-validation/acceptance.md) |
 | Migration navigation and engineering evidence ownership | [Acceptance](migration-navigation/acceptance.md) |
 | Working-tree migration evidence retirement | [Acceptance](migration-retirement/acceptance.md) |
 | Source-import documentation ownership | [Acceptance](source-import/acceptance.md) |
