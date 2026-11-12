@@ -1,0 +1,9 @@
+# AGENTS.md — Agent Notes
+
+Agent Notes are effectively RFCs written by agents: durable proposals and decision records that preserve rationale, alternatives, consequences, and required verification. Follow the [documentation standard](../../.agents/references/documentation-standard.md) and the [Agent Note rules](README.md).
+
+**Every new Agent Note triggers a supersession check.** Search the active tree for older notes covering the same decision or mechanism, classify any full or partial supersession with [`dsh-archive-agent-notes`](../../.agents/skills/dsh-archive-agent-notes/SKILL.md), and archive every qualifying implemented Note in the same PR. Keep partial supersessions active and cross-linked.
+
+Files under [`archived/`](archived/AGENTS.md) are frozen historical snapshots: never edit them or treat them as current authority.
+
+The project entry selects the owner for new decisions and may [stop creating Notes](README.md#stop-creating-notes). Existing active records retain their lifecycle and factual maintenance, with bilingual duties for the selected scope; an external new decision owner does not authorize deleting old Notes. Language transitions follow the [Notes language rules](README.md#language-maintenance). Keep frozen-history protection even when no new Notes are created.

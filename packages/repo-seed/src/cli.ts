@@ -56,7 +56,7 @@ function seed(root: string, options: { pack?: string; dryRun?: boolean }): Resul
     const materials = config.checks.some(check => check !== 'wiki') ? readMaterials(packageRoot) : new Map<string, Buffer>();
     const notes = noteResources(materials);
     const common = new Map([...materials].filter(([path]) => !notes.has(path)));
-    const wiki = config.checks.includes('wiki') ? wikiResources(packageRoot, config.content!.dir, config.pack!) : undefined;
+    const wiki = config.checks.includes('wiki') ? wikiResources(packageRoot, config.content!.dir) : undefined;
     const foundation = foundationResources(config, fresh, common, wiki?.documentPatterns ?? []);
     const resources = new Map<string, string | Buffer>([[CONFIG_PATH, foundation.get(CONFIG_PATH)!]]);
     for (const [path, bytes] of wiki?.files ?? []) resources.set(path, bytes);

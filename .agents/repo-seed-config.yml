@@ -14,12 +14,13 @@ docs:
     - packages/repo-seed/README*.md
     - packages/repo-seed/AGENTS.md
     - packages/repo-seed/assets/.agents/**/*.md
+    - packages/repo-seed/assets/modules/notes/**/*.md
     - packages/repo-seed/src/**/*.md
     - scripts/maintenance/**/*.md
     - packages/repo-seed/tests/**/*.md
   ignore:
     - .agents/notes/archived/**
-    - packages/repo-seed/assets/.agents/notes/archived/**
+    - packages/repo-seed/assets/modules/notes/archived/**
   budgets:
     AGENTS.md: 1950
     packages/repo-seed/assets/.agents/references/documentation-standard.md: 1320
@@ -31,7 +32,7 @@ i18n:
     - "[Ss][Aa][Ff][Ee][Tt][Yy].md"
     - .agents/notes/**/*.md
     - docs/**/*.md
-    - packages/repo-seed/assets/.agents/notes/**/*.md
+    - packages/repo-seed/assets/modules/notes/**/*.md
     - packages/repo-seed/assets/.agents/references/documentation-standard.md
     - packages/repo-seed/assets/.agents/references/i18n/*.md
     - .agents/references/i18n/*.md
@@ -47,7 +48,7 @@ i18n:
     - "**/.pytest_cache/**"
     - "**/.artifacts/**"
     - "**/vendor/**"
-    - packages/repo-seed/assets/.agents/notes/archived/**
+    - packages/repo-seed/assets/modules/notes/archived/**
     - externals/**
   excluded:
     - docs/AGENTS.md
@@ -59,8 +60,8 @@ i18n:
     - packages/repo-seed/assets/.agents/references/i18n/style-samples.md
     - packages/repo-seed/assets/.agents/references/i18n/terminology.md
     - packages/repo-seed/assets/.agents/references/i18n/translation-prompt.md
-    - packages/repo-seed/assets/.agents/notes/AGENTS.md
-    - packages/repo-seed/assets/.agents/notes/implemented/AGENTS.md
+    - packages/repo-seed/assets/modules/notes/AGENTS.md
+    - packages/repo-seed/assets/modules/notes/implemented/AGENTS.md
     - docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md
     - docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md
     - docs/records/source-import/designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md

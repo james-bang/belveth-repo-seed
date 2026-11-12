@@ -67,7 +67,7 @@ For a new host adopting the complete combination, ensure a trusted Git commit ex
 
 With no Repo Seed configuration, `npx --no-install repo-seed init --pack codebase-wiki` selects `docs`, `wiki`, `notes` and `i18n`. To extend an existing selection, review and merge the [configuration](#configure-checks), preview with `init --dry-run`, then init the missing resources. Existing files and configuration remain unchanged.
 
-Follow the selected Pack's [entrance snippet](assets/packs/codebase-wiki/.belveth/entrance-snippet.md), delivered at `<content.dir>/.belveth/entrance-snippet.md`, to merge the Wiki and other selected rules into root AGENTS.md. The CLI does not merge root instructions or generate Wiki content.
+Follow the selected Pack's [entrance snippet](assets/modules/wiki/.belveth/entrance-snippet.md), delivered at `<content.dir>/.belveth/entrance-snippet.md`, to merge the Wiki and other selected rules into root AGENTS.md. The CLI does not merge root instructions or generate Wiki content.
 
 The default bilingual scope includes README files and `docs/`. Preserve the host's language policy: deliberately leave unadopted monolingual documents outside the new scope, or translate, review and confirm named pairs. Changing scope does not discard existing confirmation or frozen-history obligations. Run `npx --no-install repo-seed lint` and, when adopting translation prompts, `npx --no-install repo-seed i18n check-prompt` before committing the adopted resources.
 
@@ -101,7 +101,7 @@ Hosts upgrading from docs/i18n delivery must review the old package’s exact ma
 
 ### Maintain packaged resources
 
-The framework contract is maintained in [assets/.agents/references/okf.md](assets/.agents/references/okf.md). The built-in Pack is an ordinary tree at `assets/packs/codebase-wiki/`, starting at its [.belveth/SCHEMA.md](assets/packs/codebase-wiki/.belveth/SCHEMA.md). Edit its linked procedures and directory contracts, short descriptions under `.belveth/frontmatter.yml`, and starter templates under `.belveth/templates/`. Pack-relative paths map to `content.dir`; init copies exact bytes, including hidden resources, without a content registry or template engine. Repackage the CLI to distribute edits; existing project files remain unchanged when init runs again.
+The framework contract is maintained in [assets/.agents/references/okf.md](assets/.agents/references/okf.md). The built-in Pack is an ordinary tree at `assets/modules/wiki/`, starting at its [.belveth/SCHEMA.md](assets/modules/wiki/.belveth/SCHEMA.md). Edit its linked procedures and directory contracts, short descriptions under `.belveth/frontmatter.yml`, and starter templates under `.belveth/templates/`. Pack-relative paths map to `content.dir`; init copies exact bytes, including hidden resources, without a content registry or template engine. Repackage the CLI to distribute edits; existing project files remain unchanged when init runs again.
 
 <a id="configure-checks"></a>
 

@@ -67,7 +67,7 @@ npx --no-install repo-seed lint
 
 尚无 Repo Seed 配置时，`npx --no-install repo-seed init --pack codebase-wiki` 选择 `docs`、`wiki`、`notes` 和 `i18n`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `init --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
 
-按所选 Pack 的[入口片段](assets/packs/codebase-wiki/.belveth/entrance-snippet.md)，将 Wiki 和其他已选规则合入根 AGENTS.md。片段交付在 `<content.dir>/.belveth/entrance-snippet.md`；CLI 不合并根指令，也不生成 Wiki 正文。
+按所选 Pack 的[入口片段](assets/modules/wiki/.belveth/entrance-snippet.md)，将 Wiki 和其他已选规则合入根 AGENTS.md。片段交付在 `<content.dir>/.belveth/entrance-snippet.md`；CLI 不合并根指令，也不生成 Wiki 正文。
 
 默认双语范围包含 README 文件和 `docs/`。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `npx --no-install repo-seed lint`，采用翻译提示词时另运行 `npx --no-install repo-seed i18n check-prompt`。
 
@@ -101,7 +101,7 @@ Agent 与工具通过统一配置的 i18n.terminology 选择术语，通过可�
 
 ### 维护包内资源
 
-框架契约由 [assets/.agents/references/okf.md](assets/.agents/references/okf.md) 维护。内置 Pack 是 `assets/packs/codebase-wiki/` 下的普通文件树，以 [.belveth/SCHEMA.md](assets/packs/codebase-wiki/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
+框架契约由 [assets/.agents/references/okf.md](assets/.agents/references/okf.md) 维护。内置 Pack 是 `assets/modules/wiki/` 下的普通文件树，以 [.belveth/SCHEMA.md](assets/modules/wiki/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
 
 <a id="configure-checks"></a>
 

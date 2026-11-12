@@ -271,7 +271,7 @@ try {
   assert.ok(partial.diagnostics.some((d: {message:string}) => d.message.includes('missing-target.md')))
   assert.ok(partial.failures.length > 0)
   assert.ok(!readdirSync(pkg).includes('migration'))
-  assert.ok(!readdirSync(join(pkg, 'assets/.agents/notes')).includes('proposed'))
+  assert.ok(!readdirSync(join(pkg, 'assets/modules/notes')).includes('proposed'))
   assert.ok(!existsSync(join(host, 'scripts')), 'legacy checks must not require a host scripts directory')
   {
     const installed = pkg
@@ -294,7 +294,7 @@ try {
       return { code: out.status, result: JSON.parse(out.stdout) }
     }
     const host = join(directory, 'wiki host'); mkdirSync(host)
-    const pack = join(installed, 'assets/packs/codebase-wiki')
+    const pack = join(installed, 'assets/modules/wiki')
     const packFiles = files(pack)
     const requiredRules = ['.belveth/entrance-snippet.md', '.belveth/SCHEMA.md', '.belveth/generate.md', '.belveth/refresh.md', ...['architecture', 'modules', 'flows', 'concepts', 'guides'].map(dir => `${dir}/.belveth/SCHEMA.md`)]
     for (const file of requiredRules) assert.ok(packFiles.includes(file), `Missing Pack contract: ${file}`)
@@ -306,7 +306,7 @@ try {
       const tree = unified().use(remarkParse).parse(readFileSync(join(installed, readme), 'utf8'))
       const links: string[] = []
       visit(tree, 'link', node => links.push(node.url))
-      assert.ok(links.includes(`assets/packs/codebase-wiki/${entranceFile}`), `${readme}: missing Pack entrance route`)
+      assert.ok(links.includes(`assets/modules/wiki/${entranceFile}`), `${readme}: missing Pack entrance route`)
     }
     for (const contentDir of ['wiki', 'knowledge', 'docs/knowledge']) {
       const root = contentDir === 'wiki' ? host : join(directory, contentDir.replaceAll('/', '-'))

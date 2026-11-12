@@ -9,8 +9,17 @@ export const OKF_REFERENCE = '.agents/references/okf.md';
 export function readMaterials(packageRoot: string): Map<string, Buffer> {
   const files = new Map<string, Buffer>();
   const assets = join(packageRoot, 'assets');
-  for (const [path, bytes] of readPack(join(assets, '.agents'), join(assets, OKF_REFERENCE))) {
-    files.set(join('.agents', path), bytes);
+  const roots = [
+    { source: join(assets, '.agents'), destination: '.agents' },
+    { source: join(assets, 'modules/notes'), destination: '.agents/notes' },
+  ];
+  const sources = new Map<string, string>();
+  for (const tree of roots) {
+    for (const [path, bytes] of readPack(tree.source, join(assets, OKF_REFERENCE))) {
+      const destination = join(tree.destination, path);
+      files.set(destination, bytes);
+      sources.set(destination, join(tree.source, path));
+    }
   }
   for (const [path, bytes] of files) {
     if (!path.endsWith('.md')) continue;
@@ -21,11 +30,14 @@ export function readMaterials(packageRoot: string): Map<string, Buffer> {
       const url = node.url;
       if (isExternalOrAbsoluteMarkdownUrl(url)) return;
       const { path: name, suffix } = splitMarkdownUrlTarget(url);
-      const target = resolve(assets, dirname(path), decodeURIComponent(name!));
-      if (target.startsWith(assets + sep)) return;
+      if (!name) return;
+      const target = resolve(dirname(sources.get(path)!), decodeURIComponent(name!));
+      const tree = roots.find(tree => target === tree.source || target.startsWith(tree.source + sep));
+      if (!tree && target.startsWith(assets + sep)) return;
       const destination = relative(packageRoot, target).split(sep).join('/').replace(/\.zh\.md$/, '.md');
-      const installed = destination === 'AGENTS.md' ? 'AGENTS.md' : `node_modules/@belveth/repo-seed/${destination}`;
-      const adapted = relative(dirname(path), installed).split(sep).join('/') + suffix;
+      const installed = tree ? join(tree.destination, relative(tree.source, target))
+        : destination === 'AGENTS.md' ? 'AGENTS.md' : `node_modules/@belveth/repo-seed/${destination}`;
+      const adapted = relative(dirname(path), installed).split(sep).join('/') + (name.endsWith('/') ? '/' : '') + suffix;
       const { start, end } = markdownDestination(body, node);
       replacements.push({ start, end, text: adapted });
     });

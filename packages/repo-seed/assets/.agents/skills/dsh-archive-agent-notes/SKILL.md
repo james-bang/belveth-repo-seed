@@ -13,13 +13,13 @@ For active bilingual Notes work, read the applicable [maintenance contract](../.
 
 ## Read the contracts
 
-Read [the Agent Note rules](../../notes/README.md), [the archive instructions](../../notes/archived/AGENTS.md), and the applicable active lifecycle instructions before classifying. Use current code, configuration, package docs, generated catalogs, newer Agent Notes, and inbound links to establish whether a rationale still owns or constrains anything.
+Read [the Agent Note rules](../../../modules/notes/README.md), [the archive instructions](../../../modules/notes/archived/AGENTS.md), and the applicable active lifecycle instructions before classifying. Use current code, configuration, package docs, generated catalogs, newer Agent Notes, and inbound links to establish whether a rationale still owns or constrains anything.
 
 ## Check supersession when adding a note
 
 Every new Agent Note triggers a scoped audit of active notes covering the same decision, mechanism, or rejected alternative. Classify each full or partial supersession while writing the new note: archive qualifying implemented Notes in the same PR, retain and cross-link partial supersessions or independently useful rationale, reject obsolete proposals, and delete rejected notes that no longer prevent a plausible mistake. Apply the Agent Note consolidation rule when the new owner absorbs every unique proposition; do not defer a known match to a later corpus audit.
 
-When the project entry [stops new-note creation](../../notes/README.md#stop-creating-notes), apply the same semantic audit to an external decision that replaces an active Note. Record and cross-link the new decision without rewriting the old Note into its opposite. An external owner does not qualify for the Notes consolidation-and-deletion rule: retain existing Notes with their factual, lifecycle and selected bilingual duties, and archive only those meeting the ordinary future-value criterion. Stopping creation alone never justifies archival; a conclusion-only replacement cannot erase unique compatibility guarantees or named verification gaps.
+When the project entry [stops new-note creation](../../../modules/notes/README.md#stop-creating-notes), apply the same semantic audit to an external decision that replaces an active Note. Record and cross-link the new decision without rewriting the old Note into its opposite. An external owner does not qualify for the Notes consolidation-and-deletion rule: retain existing Notes with their factual, lifecycle and selected bilingual duties, and archive only those meeting the ordinary future-value criterion. Stopping creation alone never justifies archival; a conclusion-only replacement cannot erase unique compatibility guarantees or named verification gaps.
 
 ## Classify by future value
 
@@ -33,7 +33,7 @@ Apply these lifecycle-specific outcomes:
 
 Do not archive toward a quota. Inspect every note in scope, classify analogous groups under one principle, use best judgment for close cases, and record genuinely borderline decisions for the handoff.
 
-If only frozen history remains, keep Notes and the public foundation, inbound-link checks and actual archive verification against a trusted pre-change baseline. Do not narrow active-record discovery, remove required checks or clear archive history to make an exit pass. An empty manifest or reference instructions alone create no permanent retention duty; use the [Notes exit conditions](../../notes/README.md#stop-creating-notes) for the actual record state.
+If only frozen history remains, keep Notes and the public foundation, inbound-link checks and actual archive verification against a trusted pre-change baseline. Do not narrow active-record discovery, remove required checks or clear archive history to make an exit pass. An empty manifest or reference instructions alone create no permanent retention duty; use the [Notes exit conditions](../../../modules/notes/README.md#stop-creating-notes) for the actual record state.
 
 ## Calibrated examples
 
@@ -61,7 +61,7 @@ For rejected notes:
 
 ## Archive one implemented Note
 
-1. Check the project’s selected language scope. Complete any [language transition](../../notes/README.md#language-maintenance) while the Note is active. Move the English `foo.md`, or the complete bilingual `foo.md`, `foo.zh.md`, and `foo.i18n.yaml` triplet from `implemented/<kind>/` to `archived/<kind>/`; `implemented` is deliberately absent from the archive path.
+1. Check the project’s selected language scope. Complete any [language transition](../../../modules/notes/README.md#language-maintenance) while the Note is active. Move the English `foo.md`, or the complete bilingual `foo.md`, `foo.zh.md`, and `foo.i18n.yaml` triplet from `implemented/<kind>/` to `archived/<kind>/`; `implemented` is deliberately absent from the archive path.
 2. Make no body edits. Insert only `Archived: YYYY-MM-DD` immediately below `Status: implemented` in the English file and, for a bilingual Note, its Chinese counterpart, using the same archival date.
 3. For a bilingual Note, re-record the sidecar hashes mechanically for the two metadata-only edits. A monolingual Note has no counterpart or sidecar. Do not translate, reformat, update facts, or repair links inside the note.
 4. Search for inbound links from active prose. Redirect them to current authority, retarget them to the archived path only when the historical snapshot is intentionally cited, or delete them. Never verify or repair links out of the archived note.
