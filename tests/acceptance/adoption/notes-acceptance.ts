@@ -62,7 +62,7 @@ let complete = false
 let baselineRevision = ''
 try {
   const tarball = packCli(join(workspace, 'package'))
-  const materials = materialFixture(join(workspace, 'materials'))
+  const materials = materialFixture(join(workspace, 'materials'), ['docs', 'notes', 'i18n'])
   const toolPackage = { name: 'legacy-notes-host', private: true, type: 'module', devDependencies: { '@belveth/repo-seed': `file:${tarball}` }, scripts: {} as Record<string, string> }
   mkdirSync(root)
   for (const name of ['.agents/repo-seed-config.yml', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', '.agents/references/notes', '.agents/references/i18n', '.agents/skills/dsh-translate-docs']) {

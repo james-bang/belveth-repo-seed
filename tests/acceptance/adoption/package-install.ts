@@ -13,9 +13,9 @@ export function packCli(directory: string): string {
 }
 
 /** Materialize host-path resources only inside acceptance fixtures. */
-export function materialFixture(directory: string): string {
+export function materialFixture(directory: string, checks: readonly string[]): string {
   mkdirSync(directory, { recursive: true })
-  for (const [path, bytes] of new Map([...readMaterials(resolve(import.meta.dirname, '../../..')), ...noteResources(directory)])) {
+  for (const [path, bytes] of new Map([...readMaterials(resolve(import.meta.dirname, '../../..'), checks), ...(checks.includes('notes') ? noteResources(directory) : [])])) {
     mkdirSync(dirname(join(directory, path)), { recursive: true })
     writeFileSync(join(directory, path), bytes)
   }

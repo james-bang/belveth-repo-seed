@@ -171,9 +171,9 @@ try {
   const hostRules = '# Host instructions\n\nPreserve the project rules.\n\n' + entry + '\n'
   writeFileSync(join(minimal, 'AGENTS.md'), hostRules)
   minimalRun('quick-start first lint', ['lint'])
-  const sharedReference = '.agents/references/i18n/maintenance.md'
+  const sharedReference = '.agents/references/documentation-standard.md'
   const sharedBytes = readFileSync(join(minimal, sharedReference))
-  assert.equal(readdirSync(join(minimal, '.agents/references/i18n')).length, 9)
+  for (const path of ['.agents/references/i18n', '.agents/references/notes', '.agents/skills/dsh-translate-docs', '.agents/skills/dsh-archive-agent-notes']) assert.ok(!existsSync(join(minimal, path)), `unselected resource copied: ${path}`)
   writeFileSync(join(minimal, sharedReference), sharedBytes.toString() + '\n[Broken](missing-shared-reference.md)\n')
   const sharedFinding = JSON.parse(minimalRun('quick-start checks shared references without adopting bilingual scope', ['lint', '--json'], 1))
   assert.ok(sharedFinding.diagnostics.some((d: {file: string; code: string}) => d.file === sharedReference && d.code === 'target'))

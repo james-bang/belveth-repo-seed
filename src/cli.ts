@@ -50,7 +50,7 @@ function seed(root: string, options: { pack?: string; dryRun?: boolean }): Resul
   return applyResources(root, () => {
     const { config, fresh } = loadConfig(root, options.pack);
     const packageRoot = packagePath('');
-    const materials = config.checks.some(check => check !== 'wiki') ? readMaterials(packageRoot) : new Map<string, Buffer>();
+    const materials = config.checks.some(check => check !== 'wiki') ? readMaterials(packageRoot, config.checks) : new Map<string, Buffer>();
     const notes = config.checks.includes('notes') ? noteResources(root) : new Map<string, Buffer>();
     const wiki = config.checks.includes('wiki') ? wikiResources(packageRoot, config.content!.dir) : undefined;
     const foundation = foundationResources(config, fresh, materials, wiki?.documentPatterns ?? []);

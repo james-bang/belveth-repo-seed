@@ -6,21 +6,29 @@
       ".agents/references/documentation-standard.md",
       ".agents/references/documentation-standard.zh.md",
       ".agents/references/documentation-standard.i18n.yaml",
-      ".agents/skills",
       ".agents/repo-seed-config.yml",
-      ".agents/references/i18n",
-      ".agents/references/notes"
+      ".agents/skills/dsh-doc",
+      ".agents/skills/dsh-prose-standard",
+      ".agents/skills/dsh-trim-cot-leakage",
+      ".agents/skills/dsh-code-review",
+      ".agents/skills/dsh-pre-push-checks",
+      ".agents/skills/dsh-find-simplifications"
     ]
   },
   "modules": {
     "i18n": {
-      "files": [],
+      "files": [
+        ".agents/references/i18n",
+        ".agents/skills/dsh-translate-docs"
+      ],
       "configSections": [
         "i18n"
       ]
     },
     "notes": {
       "files": [
+        ".agents/references/notes",
+        ".agents/skills/dsh-archive-agent-notes",
         ".agents/notes/AGENTS.md",
         ".agents/notes/implemented/AGENTS.md",
         ".agents/notes/archived/AGENTS.md",

@@ -22,7 +22,7 @@ for (const name of ['references', 'skills']) {
 }
 const root = mkdtempSync(join(tmpdir(), 'bv-resource-check-'))
 try {
-  for (const [path, bytes] of readMaterials(packageRoot)) {
+  for (const [path, bytes] of readMaterials(packageRoot, ['docs', 'notes', 'i18n'])) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), bytes)
   }

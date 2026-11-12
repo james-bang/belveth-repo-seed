@@ -1,5 +1,6 @@
 import { writeDocsConfig, writeHostConfig } from '../helpers/config.ts';
 import assert from 'node:assert/strict';
+import { parse } from 'yaml';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -19,7 +20,7 @@ test('resource adaptation preserves every literal code example', () => {
     });
     return values;
   };
-  for (const [path, bytes] of readMaterials(resolve(import.meta.dirname, '../..'))) {
+  for (const [path, bytes] of readMaterials(resolve(import.meta.dirname, '../..'), ['docs', 'notes', 'i18n'])) {
     if (!path.endsWith('.md')) continue;
     const sourcePath = path.replace('.agents/', '');
     const source = readFileSync(resolve(import.meta.dirname, '../../assets', sourcePath), 'utf8');
@@ -41,10 +42,10 @@ function host(t: { after: (fn: () => void) => void }) {
 test('resource relocation preserves URL suffixes, directory links and local fragments', t => {
   const { root, write } = host(t);
   write('assets/repo-seed-config.yml', 'checks: [docs]\n');
-  mkdirSync(join(root, 'assets/skills'), { recursive: true });
+  write('assets/skills/example/SKILL.md', '# Example\n');
   write('assets/references/guide.md', '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](notes/README.md?view=cli#format)\n');
   write('assets/references/notes/README.md', '# Notes\n\n[Guide](../guide.md#guide)\n');
-  const files = readMaterials(root);
+  const files = readMaterials(root, ['docs', 'notes', 'i18n']);
   assert.equal(files.get('.agents/references/guide.md')!.toString(), '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](notes/README.md?view=cli#format)\n');
   assert.equal(files.get('.agents/references/notes/README.md')!.toString(), '# Notes\n\n[Guide](../guide.md#guide)\n');
 });
@@ -192,3 +193,42 @@ test('shared read aliases do not allow initialization writes or linked configura
   assert.equal(lint.code, 2);
   assert.match(JSON.stringify(lint.result), /Symlink is not supported/);
 });
+
+for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
+  test(`adoption copies only selected resources: docs + ${capabilities.join(', ') || 'none'}`, t => {
+    const { root, write, run } = host(t);
+    const defaults = parse(readFileSync(resolve(import.meta.dirname, '../../assets/repo-seed-config.yml'), 'utf8'));
+    writeHostConfig(root, { checks: ['docs', ...capabilities], docs: defaults.docs, ...(capabilities.includes('i18n') ? { i18n: defaults.i18n } : {}) });
+    write('AGENTS.md', '# Host rules\n\nUse selected resources.\n');
+    for (const args of [['init', '--quiet'], ['add', '.'], ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Baseline']]) {
+      const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+      assert.equal(result.status, 0, result.stderr);
+    }
+    mkdirSync(join(root, 'node_modules/@belveth'), { recursive: true });
+    symlinkSync(resolve(import.meta.dirname, '../..'), join(root, 'node_modules/@belveth/repo-seed'), 'dir');
+    const initialized = run('init');
+    assert.equal(initialized.code, 0, JSON.stringify(initialized.result));
+    for (const [capability, paths] of [
+      ['notes', ['references/notes', 'skills/dsh-archive-agent-notes', 'notes']],
+      ['i18n', ['references/i18n', 'skills/dsh-translate-docs']],
+    ] as const) {
+      for (const path of paths) assert.equal(existsSync(join(root, '.agents', path)), capabilities.includes(capability), path);
+    }
+    assert.ok(existsSync(join(root, '.agents/references/documentation-standard.md')));
+    assert.ok(existsSync(join(root, '.agents/skills/dsh-doc/SKILL.md')));
+    const linted = run('lint');
+    assert.equal(linted.code, 0, JSON.stringify(linted.result));
+    if (capabilities.includes('i18n')) {
+      assert.equal(run('i18n', 'check-prompt').code, 0);
+      for (const path of ['terminology.md', 'translation-prompt.md']) {
+        const file = join(root, '.agents/references/i18n', path);
+        const before = readFileSync(file);
+        rmSync(file);
+        const checked = run('i18n', 'check-prompt');
+        assert.equal(checked.code, 2, JSON.stringify(checked.result));
+        assert.ok(JSON.stringify(checked.result).includes(path), JSON.stringify(checked.result));
+        writeFileSync(file, before);
+      }
+    }
+  });
+}

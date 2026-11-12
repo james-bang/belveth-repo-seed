@@ -56,7 +56,6 @@ try {
     modules: Record<string, { files: string[]; configSections?: string[] }>
   }
   const tarball = packCli(join(temporary, 'package'))
-  const materials = materialFixture(join(temporary, 'materials'))
   for (const [name, modules] of [
     ['public', []],
     ['i18n', ['i18n']],
@@ -64,6 +63,7 @@ try {
     ['full', Object.keys(plan.modules)],
     ['notes-empty', ['notes', 'i18n']],
   ] as const) {
+    const materials = materialFixture(join(temporary, `materials-${name}`), ['docs', ...modules])
     for (const adoptionPath of ['new', 'existing']) {
       if (requestedCases && !requestedCases.includes(`${adoptionPath}-${name}`)) continue
       exercisedCases.push(`${adoptionPath}-${name}`)

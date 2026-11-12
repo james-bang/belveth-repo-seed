@@ -51,9 +51,13 @@ return { artifacts, errors }
 /** Read seals from a verified pre-change commit; absence there means an empty archive. */
 export function readArchiveBaseline(root: string, ref: string): ArchiveManifest {
   const path = '.agents/notes/archived/manifest.json'
-  runGit(root, ['cat-file', '-e', `${ref}^{commit}`], 'verify archive baseline')
-  const entry = runGit(root, ['ls-tree', '--name-only', ref, '--', path], 'locate archive baseline').toString().trim()
-  return entry === '' ? { version: 1, files: {} } : parseArchiveManifest(runGit(root, ['show', `${ref}:${path}`], 'read archive baseline').toString())
+  try {
+    runGit(root, ['cat-file', '-e', `${ref}^{commit}`], 'verify archive baseline')
+    const entry = runGit(root, ['ls-tree', '--name-only', ref, '--', path], 'locate archive baseline').toString().trim()
+    return entry === '' ? { version: 1, files: {} } : parseArchiveManifest(runGit(root, ['show', `${ref}:${path}`], 'read archive baseline').toString())
+  } catch (error: unknown) {
+    throw new Error(`archived/manifest.json: cannot read baseline ${JSON.stringify(ref)}: ${error instanceof Error ? error.message : String(error)}`)
+  }
 }
 
 export function checkArchive(root: string, writeMode = false, base?: string): Result {
@@ -78,12 +82,8 @@ if (existsSync(manifestPath)) {
 // CI supplies its trusted pre-change commit; an empty value must not fall back to HEAD.
 const baselineRef = base ?? process.env.DSH_ARCHIVE_BASE_REF ?? 'HEAD'
 if ((writeMode || process.env.CI) && base === undefined && process.env.DSH_ARCHIVE_BASE_REF === undefined) throw new Error('Notes archive requires an explicit trusted --base commit')
-try {
-  const baseline = readArchiveBaseline(root, baselineRef)
-  errors.push(...validateArchiveManifestExtension(baseline, manifest))
-} catch (error: unknown) {
-  throw new Error(`archived/manifest.json: cannot read baseline ${JSON.stringify(baselineRef)}: ${error instanceof Error ? error.message : String(error)}`)
-}
+const baseline = readArchiveBaseline(root, baselineRef)
+errors.push(...validateArchiveManifestExtension(baseline, manifest))
 
 const extended = extendArchiveManifest(manifest, artifacts)
 errors.push(...extended.errors)

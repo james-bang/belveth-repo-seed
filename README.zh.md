@@ -84,13 +84,13 @@ npx --no-install repo-seed lint
 
 按所选 Pack 的[入口片段](assets/wiki/.belveth/entrance-snippet.md)，将 Wiki 和其他已选规则合入根 AGENTS.md。片段交付在 `<content.dir>/.belveth/entrance-snippet.md`；CLI 不合并根指令，也不生成 Wiki 正文。
 
-默认双语范围包含 README 文件和 `docs/`。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `npx --no-install repo-seed lint`，采用翻译提示词时另运行 `npx --no-install repo-seed i18n check-prompt`。
+默认双语范围包含 README 文件和 `docs/`；需要双语维护的活动 Notes 路径应显式加入。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `npx --no-install repo-seed lint`，采用翻译提示词时另运行 `npx --no-install repo-seed i18n check-prompt`。
 
 ### 安装行为
 
 Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。初始化创建缺失资源，保留已有配置、指令、正文及 Git 历史。宿主指令需要显式审查合并；init 不覆盖定制文件，也不修复其中的链接。
 
-共享文档规则、i18n 参考材料及 Skills 交付到 .agents/references 和 .agents/skills 下，正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
+共享文档方法交付到 .agents/references 和 .agents/skills 下。仅选定 Notes 时复制 Notes 参考及其归档 Skill；仅选定 i18n 时复制 i18n 参考及其手动 Skill。未选参考的可选链接指向安装包。正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
 
 单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)操作。
 
@@ -156,7 +156,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两个列表都必需，include 不得为空。忽略的文档仍可作为入站链接目标，包括其锚点。相对目标及 Markdown 锚点必须存在，不抓取外部 URL。段落检查拒绝跨物理行拆分的正文，保留表格和代码围栏。docs.budgets 只检查列出的文件；缺失文件、无效上限及超限都会失败。
 
-同一 docs 选择还会读取 .agents/skills 的直接子目录，将 agents/openai.yaml 与同级 SKILL.md frontmatter 对照。disable-model-invocation 与 policy.allow_implicit_invocation 必须对仅手动调用保持一致；仅手动调用的 Skill 不得将 user-invocable 设为 false。没有 agents/openai.yaml 的 Skill 不参与此元数据检查。检查报告不一致而不改写文件，也不证明 Skill 质量或实际调用支持。Skills 不是单独的检查名。未采用 Notes 时仍交付共享 Notes 规则，Skill 链接没有目标缺失豁免。
+同一 docs 选择还会读取 .agents/skills 的直接子目录，将 agents/openai.yaml 与同级 SKILL.md frontmatter 对照。disable-model-invocation 与 policy.allow_implicit_invocation 必须对仅手动调用保持一致；仅手动调用的 Skill 不得将 user-invocable 设为 false。没有 agents/openai.yaml 的 Skill 不参与此元数据检查。检查报告不一致而不改写文件，也不证明 Skill 质量或实际调用支持。Skills 不是单独的检查名。未选 Notes 时，可选规则链接指向完整安装包；Skill 链接没有目标缺失豁免。
 
 <a id="i18n-tools"></a>
 

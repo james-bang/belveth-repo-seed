@@ -6,8 +6,8 @@ import { adaptTranslationPairingRecord } from '../i18n/translation-pairing-recor
 
 export const OKF_REFERENCE = '.agents/references/okf.md';
 
-/** Adapt package-owned source links to installed code without maintaining a generated materials tree. */
-export function readMaterials(packageRoot: string): Map<string, Buffer> {
+/** Copy selected capability materials and adapt optional navigation to the installed package. Runtime inputs do not use this navigation fallback. */
+export function readMaterials(packageRoot: string, checks: readonly string[]): Map<string, Buffer> {
   const files = new Map<string, Buffer>();
   const assets = join(packageRoot, 'assets');
   const roots = [
@@ -18,6 +18,13 @@ export function readMaterials(packageRoot: string): Map<string, Buffer> {
   const sources = new Map<string, string>();
   for (const tree of roots) {
     for (const [path, bytes] of readPack(tree.source, join(assets, 'references/okf.md'))) {
+      if (tree.destination === '.agents/references') {
+        if (path.startsWith('notes/') && !checks.includes('notes')) continue;
+        if (path.startsWith('i18n/') && !checks.includes('i18n')) continue;
+      } else {
+        if (path.startsWith('dsh-archive-agent-notes/') && !checks.includes('notes')) continue;
+        if (path.startsWith('dsh-translate-docs/') && !checks.includes('i18n')) continue;
+      }
       const destination = join(tree.destination, path);
       files.set(destination, bytes);
       sources.set(destination, join(tree.source, path));
@@ -37,7 +44,9 @@ export function readMaterials(packageRoot: string): Map<string, Buffer> {
       const tree = roots.find(tree => target === tree.source || target.startsWith(tree.source + sep));
       if (!tree && target.startsWith(assets + sep)) return;
       const destination = relative(packageRoot, target).split(sep).join('/').replace(/\.zh\.md$/, '.md');
-      const installed = tree ? join(tree.destination, relative(tree.source, target))
+      const adopted = tree ? join(tree.destination, relative(tree.source, target)) : undefined;
+      const available = adopted !== undefined && (files.has(adopted) || [...files.keys()].some(path => path.startsWith(adopted + sep)));
+      const installed = available ? adopted
         : destination === 'AGENTS.md' ? 'AGENTS.md' : `node_modules/@belveth/repo-seed/${destination}`;
       const adapted = relative(dirname(path), installed).split(sep).join('/') + (name.endsWith('/') ? '/' : '') + suffix;
       const { start, end } = markdownDestination(body, node);
