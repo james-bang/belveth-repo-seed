@@ -1,11 +1,10 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { readMaterials } from '../../../src/foundation/adoption/materials.ts'
 
-export function packCli(): string {
-  const directory = mkdtempSync(join(tmpdir(), 'bv-tarball-'))
+export function packCli(directory: string): string {
+  mkdirSync(directory, { recursive: true })
   execFileSync('pnpm', ['pack', '--pack-destination', directory], { cwd: resolve(import.meta.dirname, '../../..'), stdio: 'pipe' })
   const files = readdirSync(directory).filter(file => file.endsWith('.tgz'))
   if (files.length !== 1) throw new Error(`expected one CLI tarball in ${directory}`)
@@ -13,8 +12,8 @@ export function packCli(): string {
 }
 
 /** Materialize host-path resources only inside acceptance fixtures. */
-export function materialFixture(): string {
-  const directory = mkdtempSync(join(tmpdir(), 'bv-material-fixture-'))
+export function materialFixture(directory: string): string {
+  mkdirSync(directory, { recursive: true })
   for (const [path, bytes] of readMaterials(resolve(import.meta.dirname, '../../..'))) {
     mkdirSync(dirname(join(directory, path)), { recursive: true })
     writeFileSync(join(directory, path), bytes)

@@ -31,6 +31,8 @@ Lifecycle branches reuse adopted Git checkpoints and record retained capabilitie
 
 Results overwrite .artifacts/adoption-acceptance.json; failures retain the temporary host. For a focused rerun, set `SEED_ADOPTION_CASES=new-i18n,existing-i18n` before the adoption command. Results name the selected cases; a filtered run does not prove the full matrix. The default runs every adoption and lifecycle case.
 
+Command records retain stdout and stderr separately. Expected nonzero exits remain valid test outcomes; reports compare actual results with each scenario’s expectation. Lifecycle identities and before/after state evidence remain available.
+
 The [host source](fixtures/python-host/report.py), [business tests](fixtures/python-host/test_report.py) are acceptance material, not target-project templates. Results record executed commands, stream outputs, delivered identities and retained lifecycle state. These scripted tool and content exercises do not prove agent entry-reading behavior, arbitrary package or configuration merges, remote CI, publication platforms or translation quality. Semantic review separately judges guarantees, recovery, causal attribution and surviving decision obligations; new formal reports follow [engineering record rules](../../../../../docs/records/README.md), while [existing reports](../../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records") are read from the fixed Git archive.
 
 <a id="host-validation"></a>

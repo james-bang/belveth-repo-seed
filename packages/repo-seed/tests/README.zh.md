@@ -60,6 +60,8 @@ pnpm run test:acceptance:workspace
 
 根目录与包内的 `pnpm run test:all` 使用同一个[总检查入口](acceptance/all.mjs)，包含仓库文档和整仓恢复。日志与总报告归 .artifacts；权限案例跳过或缺少测试汇总时报告 `uncovered` 并退出 2。[入口契约测试](acceptance/runner.test.ts)隔离验证退出和跳过语义，完整运行提供真实执行证据。
 
+报告记录开始时间、来源提交、工作区是否有未提交改动及实际范围。完整文件原子替换旧报告，每个固定文件名表示其最后完成的一次运行。每个验收临时目录包含安装包、材料及宿主，成功后整体清理，失败时保留并报告位置，包含打包和材料组装阶段失败。
+
 文档改动后运行文档聚合检查；生命周期或冻结历史变化时运行 [Notes 验收](acceptance/adoption/notes-acceptance.ts)。权限跳过仍属未覆盖，脚本化测试不能证明 Agent 读取行为、翻译质量、远端 CI 或未测平台。
 
 <a id="snapshots"></a>

@@ -10,6 +10,8 @@ Status: implemented
 
 [证据退役决定](2026-11-10-migration-evidence-retirement.zh.md)维护 Git 留档存储边界，本记录继续保留主题归集与历史保真理由。
 
+本地报告及临时目录的归属遵循[验收产物决定](../simplification/2026-11-12-local-validation-artifacts.zh.md)。
+
 ## 问题
 
 迁移证据在接入入口旁不断累积。仅靠文件名前缀难以跟读同一主题，不加区分地移动历史输出又可能改变其保存的证据。

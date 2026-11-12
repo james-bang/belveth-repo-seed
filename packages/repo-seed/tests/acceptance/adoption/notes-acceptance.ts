@@ -1,3 +1,4 @@
+import { reportContext, writeReport } from '../report.ts'
 import { writeDocsConfig, writeHostConfig, removeConfigSection } from '../../helpers/config.ts';
 /** Exercise Notes through public commands in independent Git history and a fresh clone. */
 import assert from 'node:assert/strict'
@@ -10,9 +11,7 @@ import { packCli, materialFixture } from './package-install.ts'
 import { gitBlobHash } from '../../../src/foundation/workspace/git.ts'
 
 const seed = resolve(import.meta.dirname, '../../..')
-const tarball = packCli()
-const materials = materialFixture()
-const toolPackage = { name: 'legacy-notes-host', private: true, type: 'module', devDependencies: { '@belveth/repo-seed': `file:${tarball}` }, scripts: {} as Record<string, string> }
+const source = reportContext(seed)
 const bilingual = process.env.LEGACY_NOTES_LANGUAGE !== 'en'
 const workspace = mkdtempSync(join(tmpdir(), 'seed-notes-acceptance-'))
 let root = join(workspace, 'origin')
@@ -62,6 +61,9 @@ const archiveManifest = '.agents/notes/archived/manifest.json'
 let complete = false
 let baselineRevision = ''
 try {
+  const tarball = packCli(join(workspace, 'package'))
+  const materials = materialFixture(join(workspace, 'materials'))
+  const toolPackage = { name: 'legacy-notes-host', private: true, type: 'module', devDependencies: { '@belveth/repo-seed': `file:${tarball}` }, scripts: {} as Record<string, string> }
   mkdirSync(root)
   for (const name of ['.agents/repo-seed-config.yml', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', '.agents/references/i18n', '.agents/skills/dsh-translate-docs']) {
     mkdirSync(dirname(join(root, name)), { recursive: true })
@@ -271,8 +273,7 @@ try {
   if (!bilingual) console.log('PASS English-only Notes lifecycle acceptance completed')
   complete = true
 } finally {
-  mkdirSync(join(seed, '.artifacts'), { recursive: true })
-  writeFileSync(join(seed, `.artifacts/notes-acceptance${bilingual ? '' : '-en'}.json`), JSON.stringify({ complete, bilingual, baselineRevision, toolHash: createHash('sha256').update(readFileSync(import.meta.filename)).digest('hex'), node: process.version, workspace, results }, null, 2) + '\n')
+  writeReport(join(seed, `.artifacts/notes-acceptance${bilingual ? '' : '-en'}.json`), { ...source, complete, bilingual, baselineRevision, toolHash: createHash('sha256').update(readFileSync(import.meta.filename)).digest('hex'), node: process.version, workspace, results })
   if (complete) rmSync(workspace, { recursive: true })
   else console.error(`Failed Notes fixture retained: ${workspace}`)
 }

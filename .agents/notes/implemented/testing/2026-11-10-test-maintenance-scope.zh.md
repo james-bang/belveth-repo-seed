@@ -4,6 +4,8 @@ Status: implemented
 
 [English](2026-11-10-test-maintenance-scope.md) | 中文
 
+本地报告及临时目录的归属遵循[验收产物决定](../simplification/2026-11-12-local-validation-artifacts.zh.md)。
+
 ## 问题
 
 等价样例和公共负例的重复执行增加维护与子进程开销，却没有增加独立变化的输入。测试还维持着配置包装和旧命令适配入口，偏离用户实际执行的命令。减少这些重复时，交付组合、诊断细节和依赖历史的保护仍需保留。

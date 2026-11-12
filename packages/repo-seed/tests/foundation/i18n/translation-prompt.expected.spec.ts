@@ -1,16 +1,18 @@
 /** Runnable keyless snapshot for the assembled translation request and consumed response. */
 
 import { materialFixture } from '../../acceptance/adoption/package-install.ts'
-import { rmSync } from 'node:fs'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { execFile } from 'node:child_process'
 import { access, mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
-import { afterAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 const execFileAsync = promisify(execFile)
 const root = resolve(import.meta.dirname, '../../..')
-const project = materialFixture()
+const project = mkdtempSync(join(tmpdir(), 'seed-prompt-'))
+beforeAll(() => materialFixture(project))
 afterAll(() => rmSync(project, { recursive: true, force: true }))
 const expected = join(root, 'tests/foundation/i18n/snapshots/translation-prompt-v4/request-response.expected.json')
 const refreshing = process.env.DSH_SNAPSHOT === 'record' || process.env.DSH_SNAPSHOT === 'refresh'

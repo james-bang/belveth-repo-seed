@@ -60,6 +60,8 @@ pnpm run test:acceptance:workspace
 
 Root and package `pnpm run test:all` use the same [total-check runner](acceptance/all.mjs), including repository documentation and workspace recovery. Logs and the aggregate report live in .artifacts; skipped permission cases or a missing test summary report `uncovered` and exit 2. [Runner contract tests](acceptance/runner.test.ts) isolate exit and skip handling; the complete run supplies real execution evidence.
 
+Reports record their start time, source commit, dirty worktree state and actual scope. Complete files atomically replace the previous reports; each fixed filename describes its last completed run. Suite-owned temporary directories include packages, materials and hosts. Success removes the whole directory; failure preserves it and reports its location, including packaging and material-assembly failures.
+
 Run the documentation aggregate after document changes. Run [Notes acceptance](acceptance/adoption/notes-acceptance.ts) for lifecycle or frozen-history changes. Permission skips remain uncovered cases; scripted tests do not prove Agent reading behavior, translation quality, remote CI or untested platforms.
 
 <a id="snapshots"></a>

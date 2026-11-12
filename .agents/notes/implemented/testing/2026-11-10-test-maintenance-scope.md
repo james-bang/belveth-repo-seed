@@ -4,6 +4,8 @@ Status: implemented
 
 English | [中文](2026-11-10-test-maintenance-scope.zh.md)
 
+Local report and temporary-directory ownership follows the [validation artifacts decision](../simplification/2026-11-12-local-validation-artifacts.md).
+
 ## Problem
 
 Repeated equivalent fixtures and shared negative controls increase maintenance and subprocess work without adding an independently varied input. Tests also keep a configuration wrapper and a legacy command adapter alive even though users run different entries. Reducing this repetition must retain delivery combinations, diagnostic details and history-sensitive protections.

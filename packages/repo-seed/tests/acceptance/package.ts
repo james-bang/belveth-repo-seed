@@ -1,3 +1,4 @@
+import { reportContext, writeReport } from './report.ts'
 import { writeDocsConfig, writeHostConfig, removeConfigSection } from '../helpers/config.ts';
 /** Verify host commands and Wiki contracts through one real package installation. */
 import assert from 'node:assert/strict'
@@ -17,6 +18,7 @@ import { visit } from 'unist-util-visit'
 import { toString } from 'mdast-util-to-string'
 
 const seed = resolve(import.meta.dirname, '../..')
+const source = reportContext(seed)
 const directory = mkdtempSync(join(tmpdir(), 'bv-install-'))
 const host = join(directory, 'host with spaces')
 const installer = join(directory, 'tools')
@@ -116,7 +118,7 @@ function checkResourceLinks(root: string, resources: string[]): number {
 
 try {
   mkdirSync(host); mkdirSync(installer)
-  const tarball = packCli()
+  const tarball = packCli(join(directory, 'package'))
   tarballSha256 = createHash('sha256').update(readFileSync(tarball)).digest('hex')
   run('npm installs tarball without build scripts', installer, ['npm', 'install', '--ignore-scripts', '--no-audit', '--no-fund', tarball])
   const pkg = join(installer, 'node_modules/@belveth/repo-seed')
@@ -392,8 +394,7 @@ try {
   assert.deepEqual(inventory(pkg), before, 'runtime modified the installed package')
   complete = true
 } finally {
-  mkdirSync(join(seed, '.artifacts'), { recursive: true })
-  writeFileSync(join(seed, '.artifacts/package-acceptance.json'), JSON.stringify({ complete, status: complete ? 'passed' : 'failed', at: new Date().toISOString(), node: process.version, platform: process.platform, tarballSha256, directory, wikiChecks, results }, null, 2) + '\n')
+  writeReport(join(seed, '.artifacts/package-acceptance.json'), { ...source, complete, status: complete ? 'passed' : 'failed', at: new Date().toISOString(), node: process.version, platform: process.platform, tarballSha256, directory, wikiChecks, results })
   if (complete) rmSync(directory, { recursive: true })
   else console.error(`Failed package fixture retained: ${directory}`)
 }

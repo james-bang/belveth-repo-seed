@@ -1,3 +1,4 @@
+import { reportContext, writeReport } from '../report.ts'
 import { writeDocsConfig, writeHostConfig, removeConfigSection } from '../../helpers/config.ts';
 /** Validate the published manual adoption recipe on independent Python hosts; this is not an installer. */
 import assert from 'node:assert/strict'
@@ -15,24 +16,20 @@ import { disableRule, lifecycleResults, type LifecycleHost } from './lifecycle-h
 import { verifyEmptyNotesExit, verifyMonolingualNotes, verifyNotesLifecycle } from './notes-lifecycle.ts'
 
 const seed = resolve(import.meta.dirname, '../../..')
+const source = reportContext(seed)
 const temporary = mkdtempSync(join(tmpdir(), 'seed-adoption-'))
-const results: { label: string; command: string[]; cwd: string; expected: number; status: number | null; output: string; stdout: string; stderr: string; input?: string; negativeControlCaught?: boolean }[] = []
+const results: { label: string; command: string[]; cwd: string; expected: number; status: number | null; stdout: string; stderr: string; input?: string; negativeControlCaught?: boolean }[] = []
 const stableDeliveries: { host: string; files: number; projectConfiguration: string[]; identities: Record<string, string> }[] = []
-const plan = JSON.parse(readFileSync(join(seed, 'tests/acceptance/adoption/fixtures/materials.json'), 'utf8')) as {
-  foundation: { files: string[] }
-  modules: Record<string, { files: string[]; configSections?: string[] }>
-}
-const tarball = packCli()
-const materials = materialFixture()
 const env = { ...process.env, DSH_ARCHIVE_BASE_REF: 'HEAD', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' }
 let complete = false
+let manifestHash: string | null = null
 const requestedCases = process.env.SEED_ADOPTION_CASES?.split(',')
 const exercisedCases: string[] = []
 function run(root: string, label: string, command: string[], expected = 0, diagnostic?: string, input?: string) {
   const result = spawnSync(command[0], command.slice(1), { cwd: root, env, encoding: 'utf8', input, maxBuffer: 8 * 1024 * 1024 })
   if (result.error) throw result.error
   const output = result.stdout + result.stderr
-  results.push({ label, command, cwd: root, expected, status: result.status, output, stdout: result.stdout, stderr: result.stderr, ...(input === undefined ? {} : { input }) })
+  results.push({ label, command, cwd: root, expected, status: result.status, stdout: result.stdout, stderr: result.stderr, ...(input === undefined ? {} : { input }) })
   assert.equal(result.status, expected, `${label}: ${output}`)
   if (diagnostic) assert.ok(output.includes(diagnostic), `${label}: expected ${diagnostic}: ${output}`)
   return output
@@ -52,6 +49,14 @@ function check(root: string, label: string, expected = 0, diagnostic?: string) {
 }
 
 try {
+  const planSource = readFileSync(join(seed, 'tests/acceptance/adoption/fixtures/materials.json'), 'utf8')
+  manifestHash = createHash('sha256').update(planSource).digest('hex')
+  const plan = JSON.parse(planSource) as {
+    foundation: { files: string[] }
+    modules: Record<string, { files: string[]; configSections?: string[] }>
+  }
+  const tarball = packCli(join(temporary, 'package'))
+  const materials = materialFixture(join(temporary, 'materials'))
   for (const [name, modules] of [
     ['public', []],
     ['i18n', ['i18n']],
@@ -455,7 +460,7 @@ try {
         const currentAgents = readFileSync(join(root, 'AGENTS.md'), 'utf8')
         write(root, 'AGENTS.md', currentAgents + '\n' + 'overflow '.repeat(2000) + '\n')
         check(root, 'public budget overflow rejected', 1, 'AGENTS.md:')
-        assert.ok(results.at(-1)!.output.includes('exceeds the 1950-word ceiling'))
+        assert.ok((results.at(-1)!.stdout + results.at(-1)!.stderr).includes('exceeds the 1950-word ceiling'))
         write(root, 'AGENTS.md', currentAgents)
       }
       check(root, `${name} restored aggregate`)
@@ -480,8 +485,7 @@ try {
   if (requestedCases) assert.deepEqual([...new Set(requestedCases)].sort(), exercisedCases.sort(), 'unknown adoption case')
   complete = true
 } finally {
-  mkdirSync(join(seed, '.artifacts'), { recursive: true })
-  writeFileSync(join(seed, '.artifacts/adoption-acceptance.json'), JSON.stringify({ complete, node: process.version, requestedCases: requestedCases ?? null, exercisedCases, manifestHash: createHash('sha256').update(readFileSync(join(seed, 'tests/acceptance/adoption/fixtures/materials.json'))).digest('hex'), temporary, stableDeliveries, lifecycleResults, results }, null, 2) + '\n')
+  writeReport(join(seed, '.artifacts/adoption-acceptance.json'), { ...source, complete, node: process.version, requestedCases: requestedCases ?? null, exercisedCases, manifestHash, temporary, stableDeliveries, lifecycleResults, results })
   if (complete) rmSync(temporary, { recursive: true, force: true })
   else console.error(`Adoption fixture retained: ${temporary}`)
 }

@@ -1,3 +1,4 @@
+import { reportContext, writeReport } from './report.ts'
 import { writeDocsConfig } from '../helpers/config.ts';
 /** Exercise real public commands in a copied repository, including committed recovery and rejecting violations. */
 import assert from 'node:assert/strict'
@@ -9,6 +10,7 @@ import { markdownFiles } from '../../src/foundation/checks/docs/markdown-scope.t
 import { parseMarkdown, visitMarkdown } from '../../src/foundation/formats/markdown.ts'
 
 const seed = resolve(import.meta.dirname, '../../../..')
+const source = reportContext(seed)
 const evidenceRevision = '511e68abda0a203c1a57ac2e425d5220eb2a220f'
 const archiveRevision = '7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23'
 const archiveRevisions = [evidenceRevision, archiveRevision]
@@ -222,8 +224,7 @@ try {
   pnpm('restored aggregate passes', 'test:docs')
   complete = true
 } finally {
-  mkdirSync(join(seed, 'packages/repo-seed/.artifacts'), { recursive: true })
-  writeFileSync(join(seed, 'packages/repo-seed/.artifacts/workspace-acceptance.json'), JSON.stringify({ complete, baselineRevision, archiveRevisions, node: process.version, isolatedRoot: root, results }, null, 2) + '\n')
+  writeReport(join(seed, 'packages/repo-seed/.artifacts/workspace-acceptance.json'), { ...source, complete, baselineRevision, archiveRevisions, node: process.version, isolatedRoot: root, results })
   if (complete) rmSync(workspace, { recursive: true, force: true })
   else console.error(`Failed fixture retained for diagnosis: ${root}`)
 }

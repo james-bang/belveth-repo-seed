@@ -10,6 +10,8 @@ The [project documentation decision](2026-11-09-project-documentation-ownership.
 
 The [evidence retirement decision](2026-11-10-migration-evidence-retirement.md) owns the Git-only storage boundary. Topic grouping and historical fidelity remain the rationale retained here.
 
+Local report and temporary-directory ownership follows the [validation artifacts decision](../simplification/2026-11-12-local-validation-artifacts.md).
+
 ## Problem
 
 Migration evidence accumulates beside adoption entry points. Filename prefixes alone make a topic hard to follow, while moving historical outputs indiscriminately can alter the evidence they preserve.
