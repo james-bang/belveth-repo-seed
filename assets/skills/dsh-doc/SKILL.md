@@ -39,7 +39,7 @@ Follow this sequence for each requested scope. Keep the common reader path brief
 6. Verify every claim against code, tests, generators, package metadata, or a current decision owner — and run the operations the page instructs, per the fact-check procedure below. Update the owner before any derivative artifact.
 7. Run focused checks, then the project documentation aggregate and `git diff --check`; for tool changes also run the project type/lint and tool tests; re-read the complete diff for correctness and then for brevity and repository fit.
 
-When a change breaks a host-visible command, configuration, data format or package entry, update the target project’s migration instructions in the same change. Name affected users, old and new behavior, ordered actions and observable verification. Follow the host’s actual document owner and release policy rather than creating a new guide tree or metadata kind.
+When a change breaks a host-visible command, configuration, data format or package entry, update the target project’s migration instructions in the same change. Name affected users, old and new behavior, ordered actions and observable verification. Use the host’s release owner and directory. Where it adopts the checked [upgrade guide](templates/upgrade-guide.md), list the English page in `docs.upgradeGuides` and run the host documentation aggregate. For a persisted-format change, follow the [compatibility evidence](references/review.md#persisted-format-changes).
 
 ## Fact-check procedure: test, do not assume
 

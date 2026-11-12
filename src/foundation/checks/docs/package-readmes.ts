@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { resolve, sep } from 'node:path';
 import { toString } from 'mdast-util-to-string';
 import { parseFrontmatterData, stripFrontmatter, yamlFindings } from '../../formats/frontmatter.ts';
 import { parseMarkdown } from '../../formats/markdown.ts';
-import { checkResult, type Diagnostic, type Result } from '../../result.ts';
+import type { Diagnostic, Result } from '../../result.ts';
 import { CONFIG_PATH } from '../../workspace/config.ts';
+
+import { checkDeclaredPages } from './declared-pages.ts';
 
 const kinds = ['package-group', 'package-reference', 'package-library', 'package-bundle'];
 
@@ -38,21 +38,13 @@ function readmeFindings(file: string, kind: string, source: string): Diagnostic[
 }
 
 /** Host declarations select the expected type independently of the page's own metadata. */
-export function checkPackageReadmes(root: string, declarations: unknown, files: string[], scoped: boolean): Result {
+export function checkPackageReadmes(root: string, declarations: unknown, files: string[], target?: string): Result {
   if (!declarations || typeof declarations !== 'object' || Array.isArray(declarations)) throw new Error(`${CONFIG_PATH}: docs.packageReadmes must map English README paths to package kinds`);
-  const inScope = new Set(files.map(file => file.split(sep).join('/')));
-  const selected: string[] = [];
-  const diagnostics: Diagnostic[] = [];
-  for (const [file, kind] of Object.entries(declarations)) {
+  const entries = Object.entries(declarations);
+  for (const [file, kind] of entries) {
     if (!/^(?:[^/\\]+\/)*README\.md$/u.test(file) || file.split('/').some(part => part === '.' || part === '..') || !kinds.includes(kind)) {
       throw new Error(`${CONFIG_PATH}: invalid docs.packageReadmes entry ${file}; use an exact English README.md path and one of ${kinds.join(', ')}`);
     }
-    if (!scoped && !inScope.has(file)) throw new Error(`${CONFIG_PATH}: package README ${file} is missing or outside docs scope`);
-    for (const path of [file, file.replace(/\.md$/, '.zh.md')]) {
-      if (!inScope.has(path)) continue;
-      selected.push(path);
-      diagnostics.push(...readmeFindings(path, kind, readFileSync(resolve(root, path), 'utf8')));
-    }
   }
-  return { ...checkResult('package-readmes', selected), diagnostics, status: diagnostics.length ? 'findings' : 'passed' };
+  return checkDeclaredPages(root, 'package-readmes', entries, files, target, readmeFindings);
 }

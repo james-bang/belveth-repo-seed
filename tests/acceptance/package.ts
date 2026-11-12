@@ -11,6 +11,7 @@ import { anchorCache, findViolations } from '../../src/foundation/checks/docs/ve
 import { packCli } from './adoption/package-install.ts'
 import type { Code, Root } from 'mdast'
 import type { Result } from '../../src/foundation/result.ts'
+import { parse as parseYaml } from 'yaml'
 import { unified } from 'unified'
 import remarkParse from 'remark-parse'
 import remarkFrontmatter from 'remark-frontmatter'
@@ -181,6 +182,19 @@ try {
   minimalRun('installed package rejects a 101-word Summary', ['lint', packagePage], 1, 'Summary has 101 words')
   put(minimal, packagePage, packageBody.replace('WORDS', 'word '.repeat(100).trim()))
   minimalRun('installed package accepts a 100-word Summary and ordinary project homepage', ['lint'])
+  const upgradePage = 'docs/releases/parser.md'
+  writeDocsConfig(minimal, { include: ['README.md', packagePage, 'docs/**/*.md', '.agents/**/*.md', 'AGENTS.md'], upgradeGuides: [upgradePage] })
+  const guide = '---\nkind: upgrade-guide\ndescription: Parser\n---\n# Parser\n\n## Change\n\n## Migration\n'
+  const atLimit = guide + '\n' + 'step '.repeat(500 - guide.trim().split(/\s+/u).length).trim() + '\n'
+  put(minimal, upgradePage, atLimit)
+  minimalRun('installed lint accepts a 500-word guide in the host release directory', ['lint', upgradePage])
+  put(minimal, upgradePage, atLimit + '\nextra\n')
+  minimalRun('installed lint rejects a 501-word guide', ['lint'], 1, 'Guide has 501 words')
+  rmSync(join(minimal, upgradePage))
+  put(minimal, 'docs/releases/other.md', '# Existing release note\n')
+  minimalRun('directory lint catches a missing enrolled guide', ['lint', 'docs/releases'], 2, upgradePage)
+  minimalRun('explicit root lint catches a missing enrolled guide', ['lint', '.'], 2, upgradePage)
+  put(minimal, upgradePage, guide)
   const sharedReference = '.agents/references/documentation-standard.md'
   const sharedBytes = readFileSync(join(minimal, sharedReference))
   for (const path of ['.agents/references/i18n', '.agents/references/notes', '.agents/skills/dsh-translate-docs', '.agents/skills/dsh-archive-agent-notes']) assert.ok(!existsSync(join(minimal, path)), `unselected resource copied: ${path}`)
@@ -271,6 +285,9 @@ try {
   assert.ok(aggregate.ran.includes('note-archive'))
   assert.ok(aggregate.ran.includes('translation-pairing'))
   assert.ok(aggregate.fileCount > 10)
+  const invocationPolicy = '.agents/skills/dsh-translate-docs/agents/openai.yaml'
+  assert.deepEqual(readFileSync(join(full, invocationPolicy)), readFileSync(join(seed, 'assets/skills/dsh-translate-docs/agents/openai.yaml')))
+  assert.equal(parseYaml(readFileSync(join(full, invocationPolicy), 'utf8')).policy.allow_implicit_invocation, false)
   const fullInstructions = readFileSync(join(full, 'AGENTS.md'))
   try {
     writeFileSync(join(full, 'AGENTS.md'), fullInstructions.toString() + '\n[Broken instruction route](missing-instruction-target.md)\n')

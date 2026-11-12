@@ -155,6 +155,8 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 ### 文档检查
 
+宿主可用 `docs.upgradeGuides` 登记已有迁移指南，列出 docs 范围内英文 Markdown 的确切路径。每页只声明 `kind: upgrade-guide` 与非空 description。一个一级标题后依次为 Change、Migration 两个二级标题，范围内的中文同级页对应变更、迁移。英文整份文件含元数据和标题，按空白分隔最多 500 词。目录和适用版本由宿主决定。
+
 宿主可配置 `docs.packageReadmes`，例如 `{packages/parser/README.md: package-library}`。键使用 docs 范围内英文 README 的确切路径。按实际使用方式选择 package-group、package-reference、package-library 或 package-bundle。lint 对范围内的两种语言检查指定 kind 和非空 description。每份英文页都需要 Summary，按空白分隔，最多 100 词。叶包另需 Table of Contents 和 Dev Note；对应中文标题为概述、目录和开发备注。
 
 docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两个列表都必需，include 不得为空。忽略的文档仍可作为入站链接目标，包括其锚点。相对目标及 Markdown 锚点必须存在，不抓取外部 URL。段落检查拒绝跨物理行拆分的正文，保留表格和代码围栏。docs.budgets 只检查列出的文件；缺失文件、无效上限及超限都会失败。

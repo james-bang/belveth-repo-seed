@@ -44,6 +44,10 @@ Require the following without forcing one universal internal heading set:
 
 Do not restate JSDoc or generated catalogs. Link the owner and explain only the decision or relationship needed locally. A package Summary describes reader-visible capability rather than registrations or internal components, and it omits source identifiers unless readers directly use them in configuration, commands, or a public API. Reject any user-facing section that narrates internals (function subjects, event streams, data flow) and any fold that enumerates APIs instead of explaining the concept.
 
+## Persisted format changes
+
+Use the host’s reader, writer and declared support window to distinguish three documents. A change record explains the compatibility decision, predecessor and schema change. A release comparison reconstructs the delta between two actual tags, including the generated schema evidence for each. A historical format reference identifies every reachable type from the released roots and links the versioned schema. Run the owning generator or verifier for that document, and exercise supported old data through the real reader before claiming compatibility. A host without the corresponding tags, schema or consumer can document its own guarantees without maintaining a DSH Session catalog.
+
 ## Reference example
 
 Consider a hypothetical audit-log library; this example is a writing model, not a shipped capability. Its Summary says readers can append and inspect audit records and names its persistence boundary. The use section explains when to choose it, the smallest verified caller example, storage location, flush behavior, and recovery from a write failure. A separate developer fold explains buffer ownership and lifecycle, linking implementation for exact detail instead of copying every function. Limitations stay visible to callers; adjacent references and a non-authoritative Dev Note follow the owning format. Before using any of those claims for a real library, execute its real entry and failure paths.

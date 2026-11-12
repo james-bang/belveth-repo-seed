@@ -9,7 +9,7 @@ user-invocable: true
 
 ## Invocation boundary
 
-This skill is available in the public foundation, but its module links and tools apply only after the project explicitly adopts i18n for the target documents. Report missing adoption, scope or tools; do not silently enable i18n.
+The package delivers this Skill when the host selects i18n. Use it only for documents in the selected scope. Report missing adoption, scope or tools; do not silently enable i18n.
 
 Run this extended workflow only when the user explicitly invokes `dsh-translate-docs` by name. Never select or load it for ordinary documentation work, from another skill, or from an inferred translation need; routine translation follows the one-shot, one-pass rule in [.agents/references/i18n/maintenance.md](../../references/i18n/maintenance.md).
 
@@ -32,6 +32,8 @@ Work only in the configured active bilingual scope. Respect host-declared frozen
 ## The update path (briefing-driven)
 
 The briefing keeps unchanged reviewed wording intact and puts the changed text, its last-confirmed state, terminology, and binding rules in one working set. A briefing narrows the work; clause-by-clause review still establishes translation fidelity.
+
+For a confirmed pair with only a shared code fence changed on one side, a read-only brief leaves both files untouched. After reviewing the proposed fence, an explicit `--apply` updates the opposite fence while preserving the confirmation record. Review both files before confirming the new full-file hashes. With several pairs, apply operates per pair: an error on another pair may leave eligible edits in the worktree. Inspect the diff, repair missing inputs and retry the affected pairs.
 
 1. **Generate the briefing**: `repo-seed i18n brief <any file of the pair>` (no arguments briefs every out-of-sync pair). The briefing maps the change at the narrowest safely aligned granularity — changed Markdown units (paragraph, table row, list item, heading), then whole heading sections, then whole document — and contains the authored side's diff since the last confirmed-consistent state, each changed unit's last-confirmed source, current source, and current counterpart text (with line numbers), the terminology rows the change touches, first-occurrence movement notes, and a digest of the binding update rules.
 2. **Mechanical-only diff? `--apply` it.** When every change lies inside code fences that the pair shares byte-identically, the briefing says so; `repo-seed i18n brief --apply <pair>` splices the edited fences into the counterpart and structure-validates the result before writing — no subagent, no hand-editing.

@@ -18,6 +18,8 @@ init 交付共享参考，不将其纳入宿主内容配对范围，不覆盖已
 
 通用英文 UI sentence case 和同批迁移说明方法适配自上游 fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159 的 dsh-prose-standard 与 dsh-create-upgrade-guide；既有 [MIT 来源声明](../../../../NOTICE)保持原样。不引入 DSH UI 接口、固定指南/版本目录、持久化/发布要求、章节哈希及已实施 Note 删除政策。
 
+[共享 Skill 对齐](2026-11-12-shared-skill-parity.zh.md)为宿主自选路径的升级指南增加可选格式检查，并保留上述确认、保留和冻结决定。
+
 [共享归属决定](2026-11-12-shared-assets-ownership.zh.md)维护本仓库的实际共享源、Notes 规则分离及项目内只读别名。其他宿主保留其采用文件与配置，本记录中的独立契约继续活动。
 
 ## 考虑过的替代方案

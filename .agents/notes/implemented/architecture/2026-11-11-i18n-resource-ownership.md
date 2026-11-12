@@ -18,6 +18,8 @@ init supplies shared references without adding them to a host's content pairing 
 
 Generic English UI sentence case and same-change migration guidance are adapted from dsh-prose-standard and dsh-create-upgrade-guide at upstream fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159. The existing [MIT source notice](../../../../NOTICE) remains unchanged. DSH UI APIs, fixed guide/version trees, persistence/release requirements, section hashes and implemented-Note deletion policy are not adopted.
 
+The [shared Skill alignment](2026-11-12-shared-skill-parity.md) adds opt-in format checks for upgrade guides at host-owned paths and preserves the confirmation, retention and freeze decisions above.
+
 The [shared-ownership decision](2026-11-12-shared-assets-ownership.md) owns this repository's physical shared sources, Notes guidance separation and confined read-only aliases. Other hosts retain their own adopted files and configuration; the independent contracts in this record remain active.
 
 ## Alternatives considered

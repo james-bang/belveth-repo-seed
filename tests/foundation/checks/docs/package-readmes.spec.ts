@@ -11,7 +11,7 @@ afterEach(() => { rmSync(root, { recursive: true, force: true }); });
 const page = '---\nkind: package-library\ndescription: Parser\n---\n# Parser\n\n## Summary\n\nParser.\n\n## Table of Contents\n\n### Dev Note\n';
 function findings(source: string) {
   writeFileSync(join(root, 'README.md'), source);
-  return checkPackageReadmes(root, { 'README.md': 'package-library' }, ['README.md'], false).diagnostics!.map(d => d.message);
+  return checkPackageReadmes(root, { 'README.md': 'package-library' }, ['README.md']).diagnostics!.map(d => d.message);
 }
 
 it('checks the enrolled kind, metadata and actual top-level headings', () => {
@@ -26,8 +26,8 @@ it('checks the enrolled kind, metadata and actual top-level headings', () => {
 it('checks Chinese headings on a selected sibling and reports enrollment drift on full lint', () => {
   const declared = { 'README.md': 'package-library' };
   writeFileSync(join(root, 'README.zh.md'), page.replace('## Summary', '## 概述').replace('## Table of Contents', '## 目录').replace('### Dev Note', '### 开发备注'));
-  expect(checkPackageReadmes(root, declared, ['README.zh.md'], true).status).toBe('passed');
-  expect(() => checkPackageReadmes(root, declared, ['README.zh.md'], false)).toThrow('outside docs scope');
+  expect(checkPackageReadmes(root, declared, ['README.zh.md'], join(root, 'README.zh.md')).status).toBe('passed');
+  expect(() => checkPackageReadmes(root, declared, ['README.zh.md'])).toThrow('outside docs scope');
 });
 
 it('allows group maps to use their own navigation and localized headings', () => {
@@ -35,7 +35,7 @@ it('allows group maps to use their own navigation and localized headings', () =>
   const group = page.replace('package-library', 'package-group').split('## Table of Contents')[0]!;
   writeFileSync(join(root, 'README.md'), group);
   writeFileSync(join(root, 'README.zh.md'), group.replace('## Summary', '## 概要'));
-  expect(checkPackageReadmes(root, declared, ['README.md', 'README.zh.md'], false).diagnostics).toEqual([]);
+  expect(checkPackageReadmes(root, declared, ['README.md', 'README.zh.md']).diagnostics).toEqual([]);
   writeFileSync(join(root, 'README.md'), group.replace('## Summary', '## About'));
-  expect(checkPackageReadmes(root, declared, ['README.md'], false).status).toBe('findings');
+  expect(checkPackageReadmes(root, declared, ['README.md']).status).toBe('findings');
 });

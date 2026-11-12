@@ -1,6 +1,0 @@
-# Bilingual-pair consistency record: the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm .agents/notes/proposed/architecture/2026-11-12-shared-skill-parity.md
-2026-11-12-shared-skill-parity.md: d6bf97283c89429e2ddd7fdede93a8ea9fc240f9
-2026-11-12-shared-skill-parity.zh.md: 0262251705e07c33e1a347b599b80c3fcd47b3bd
