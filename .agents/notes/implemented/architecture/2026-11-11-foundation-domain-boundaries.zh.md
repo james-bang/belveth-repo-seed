@@ -10,7 +10,7 @@ Status: implemented
 
 ## 决定
 
-[领域设计](../../../../docs/designs/2026-11-11-foundation-domain-refactor.zh.md)将 formats、OKF、i18n 和配置化检查作为能力，将 workspace 与 adoption 作为支撑。公共结果保持为小型交换约定。普通函数与明确导入组合一个包、CLI 和宿主配置，无须注册表或服务容器。
+[项目架构](../../../../docs/architecture.zh.md#foundation)维护源码职责和依赖概览，包 README 维护安装、命令及检查。[领域设计](../../../../docs/designs/2026-11-11-foundation-domain-refactor.zh.md)将 formats、OKF、i18n 和配置化检查作为能力，将 workspace 与 adoption 作为支撑。公共结果保持为小型交换约定。普通函数与明确导入组合一个包、CLI 和宿主配置，无须注册表或服务容器。
 
 Formats 拥有通用语法、Frontmatter 边界及原文位置、链接、文档 ID 与调用方提供的 JSON Schema 校验。OKF 保留字段 Schema 及专属 remark 管线。格式原生诊断保留零基 range，result 拥有一基公开诊断。Markdownlint 配置发现和执行归 checks，避免 formats/workspace 循环。下层文档政策参考继续拥有自身规则和历史入站引用，checks 入口通过链接导航而不复制政策。
 

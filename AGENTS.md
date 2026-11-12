@@ -8,7 +8,7 @@ Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE]
 
 本仓库提供文档规则、共享写作方法和双语维护工具。根 AGENTS.md 统一维护任务方法、事实归属与检查要求。先读 [README](README.md) 的运行命令，再读取适用的[文档规则](packages/repo-seed/assets/.agents/references/documentation-standard.md)。
 
-- 修改工具与测试：先读 [CLI 源码](packages/repo-seed/src/README.zh.md)、[测试入口](packages/repo-seed/tests/README.zh.md)及受影响目录指令。
+- 修改工具与测试：先读 [项目架构](docs/architecture.zh.md)、[测试入口](packages/repo-seed/tests/README.zh.md)及受影响目录指令。
 - 文档组织与事实核对：[dsh-doc](packages/repo-seed/assets/.agents/skills/dsh-doc/SKILL.md)。
 - 文字完整性与审查：[dsh-prose-standard](packages/repo-seed/assets/.agents/skills/dsh-prose-standard/SKILL.md)。
 - 会话残留清理：[dsh-trim-cot-leakage](packages/repo-seed/assets/.agents/skills/dsh-trim-cot-leakage/SKILL.md)。

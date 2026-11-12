@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm packages/repo-seed/README.md
-README.md: c3b7cdd0bf454ec1563d91f411fb993419ae47bf
-README.zh.md: ab1c8a70198c53df3c221bee5f77d0c2aa3bd556
+README.md: 2321d2e624b8f30621b0b1f6f5a44785a66f88a7
+README.zh.md: 5186fc19b908e17556c1e6a872fe43cd367fbea4

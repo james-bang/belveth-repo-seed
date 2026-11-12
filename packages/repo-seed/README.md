@@ -159,7 +159,7 @@ Use `repo-seed lint` for daily checks; hosts adopting translation prompts additi
 
 ## Results and validation
 
-[Source responsibilities](src/README.md) describe the six foundation groups and Wiki/Notes modules. Deep source paths are internal: when upgrading, review adopted source links, update them to the installed tree, then run the host checks; init preserves existing files and cannot repair those links.
+Deep source paths are internal: when upgrading, review adopted source links, update them to the installed tree, then run the host checks; init preserves existing files and cannot repair those links.
 
 The package includes runtime source, CLI resources and source notices. Repository tests, their cleanup helper and golden snapshots stay in the development checkout and are excluded from the package. The [translation-prompt examples](src/foundation/i18n/examples/translation-prompt) are inputs to the installed prompt checker and remain included. Run the development commands below from the source workspace.
 

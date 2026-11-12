@@ -13,6 +13,7 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 ## Table of Contents
 
 - [Responsibilities](#responsibilities)
+- [Foundation](#foundation)
 - [Operation flow](#flow)
 - [This repository's documents](#repository)
 
@@ -23,7 +24,7 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 | Component | Responsibility |
 |---|---|
 | [CLI](../packages/repo-seed/src/cli.ts) | Resolve the host and package paths, compose fixed calls and resource plans, present results and exit codes |
-| [Foundation](../packages/repo-seed/src/README.md) | Six groups share formats, host access, OKF, i18n, configured checks and adoption; common results connect operations |
+| [Foundation](#foundation) | Six groups share formats, host access, OKF, i18n, configured checks and adoption; common results connect operations |
 | [Wiki](../packages/repo-seed/src/modules/wiki/README.md) and [Notes](../packages/repo-seed/src/modules/notes/README.md) | Own module policy, file scope and module-specific resources; consume foundation |
 | [Check runner](../packages/repo-seed/src/foundation/checks/run.ts) | Execute supplied functions independently, preserving findings and actual coverage |
 | [Adoption](../packages/repo-seed/src/foundation/adoption/materials.ts) and [initialization](../packages/repo-seed/src/foundation/adoption/write.ts) | Adapt installed links and apply the selected plan while preserving existing host files |
@@ -31,11 +32,32 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 
 The [assets tree](../packages/repo-seed/assets) is the editable source of delivered rules and templates. It contains no host's completed knowledge. Installation and ordinary checks do not register Git drivers; registration follows its explicit procedure.
 
+<a id="foundation"></a>
+
+## Foundation
+
+Foundation has six groups. Ordinary functions receive explicit inputs; importing a group triggers no checks or host writes.
+
+| Group | Responsibility |
+|---|---|
+| [formats](../packages/repo-seed/src/foundation/formats) | Markdown, YAML, Frontmatter, caller-supplied Schema, links and document IDs |
+| [workspace](../packages/repo-seed/src/foundation/workspace) | Host paths, file discovery, configuration reading and shared Git access |
+| [okf](../packages/repo-seed/src/foundation/okf) | Knowledge-format fields, bodies, reserved files and its own remark pipeline |
+| [i18n](../packages/repo-seed/src/foundation/i18n/README.md) | Pairing, reviewed snapshots, confirmation, briefing and merge |
+| [checks](../packages/repo-seed/src/foundation/checks/README.md) | Configured project checks, Skills metadata, native Markdownlint and neutral result aggregation |
+| [adoption](../packages/repo-seed/src/foundation/adoption) | Package-tree reading, installed-link adaptation, file planning and missing-file writes |
+
+[Common results](../packages/repo-seed/src/foundation/result.ts) are an exchange contract. Repository dependency checks enforce inward imports and an acyclic graph. Formats interprets supplied content without reading a host. Workspace reads selected inputs without owning Wiki constraints or i18n snapshot policy. Adoption calls i18n for text-preserving record adaptation.
+
+[Package location](../packages/repo-seed/src/package-path.ts) supplies an explicit package root to adoption.
+
+Runtime settings belong to the host .agents/repo-seed-config.yml. [Configuration reading](../packages/repo-seed/src/foundation/workspace/config.ts) owns file access; each consumer validates its section. The CLI composes root validation with Wiki-owned fields and selects initialization defaults.
+
 <a id="flow"></a>
 
 ## Operation flow
 
-The CLI parses flags once and selects explicit requests. Literal arguments after `--` remain paths; read-only operations cannot become confirmation or apply through a second flag parse. Foundation groups use ordinary imports, with the detailed dependency rules in the domain decision.
+The CLI parses flags once; [request selection](../packages/repo-seed/src/cli-requests.ts) supplies typed operations. Literal arguments after `--` remain paths; read-only operations cannot become confirmation or apply through a second flag parse. Foundation groups use ordinary imports, with the detailed dependency rules in the domain decision.
 
 The CLI resolves the selected host and calls the requested operation. Initialization reads host configuration, combines selected resources, validates planned destinations and creates missing files. Lint reads declared checks and each domain's scope, then combines diagnostics and execution coverage without modifying host content.
 

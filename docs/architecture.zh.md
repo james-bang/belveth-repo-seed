@@ -13,6 +13,7 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 ## 目录
 
 - [职责](#responsibilities)
+- [Foundation](#foundation)
 - [操作流程](#flow)
 - [本仓库文档](#repository)
 
@@ -23,7 +24,7 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 | 组件 | 职责 |
 |---|---|
 | [CLI](../packages/repo-seed/src/cli.ts) | 确定宿主与包路径，固定组合调用和资源计划，呈现结果与退出码 |
-| [Foundation](../packages/repo-seed/src/README.zh.md) | 六组共享文档表达、宿主访问、OKF、i18n、配置化检查与接入交付，公共结果连接操作 |
+| [Foundation](#foundation) | 六组共享文档表达、宿主访问、OKF、i18n、配置化检查与接入交付，公共结果连接操作 |
 | [Wiki](../packages/repo-seed/src/modules/wiki/README.zh.md) 与 [Notes](../packages/repo-seed/src/modules/notes/README.zh.md) | 维护模块政策、文件范围和专属资源，调用 foundation |
 | [检查执行器](../packages/repo-seed/src/foundation/checks/run.ts) | 独立执行传入函数，保留问题诊断与实际覆盖 |
 | [接入交付](../packages/repo-seed/src/foundation/adoption/materials.ts)与[初始化](../packages/repo-seed/src/foundation/adoption/write.ts) | 适配安装后的链接，应用选定计划并保留宿主已有文件 |
@@ -31,11 +32,32 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 
 [资源树](../packages/repo-seed/assets)是交付规则与模板的可编辑源，不包含任何宿主已经完成的知识正文。安装和普通检查不注册 Git driver，注册遵循其显式流程。
 
+<a id="foundation"></a>
+
+## Foundation
+
+Foundation 分为六组。普通函数接收明确输入，导入各组不会触发检查或宿主写入。
+
+| 归属 | 职责 |
+|---|---|
+| [formats](../packages/repo-seed/src/foundation/formats) | Markdown、YAML、Frontmatter、调用方提供的 Schema、链接与文档 ID |
+| [workspace](../packages/repo-seed/src/foundation/workspace) | 宿主路径、文件发现、配置读取及共享 Git 访问 |
+| [okf](../packages/repo-seed/src/foundation/okf) | 知识格式的字段、正文、保留文件及其专属 remark 管线 |
+| [i18n](../packages/repo-seed/src/foundation/i18n/README.zh.md) | 配对、已审查快照、确认、简报与合并 |
+| [checks](../packages/repo-seed/src/foundation/checks/README.zh.md) | 配置化项目检查、Skills 元数据、原生 Markdownlint 与中立结果聚合 |
+| [adoption](../packages/repo-seed/src/foundation/adoption) | 交付树读取、安装链接适配、文件计划及缺失文件写入 |
+
+[公共结果](../packages/repo-seed/src/foundation/result.ts)是交换约定。仓库依赖检查约束向内导入与无环关系。Formats 解释传入内容而不读取宿主；workspace 读取选定输入，不拥有 Wiki 约束或 i18n 快照政策；adoption 调用 i18n 保留文本布局地适配记录。
+
+[包定位](../packages/repo-seed/src/package-path.ts)向 adoption 提供明确的包根。
+
+运行设置归宿主 .agents/repo-seed-config.yml。[配置读取](../packages/repo-seed/src/foundation/workspace/config.ts)负责文件访问，各消费能力校验自己的分区。CLI 使用 Wiki 拥有的字段组合根校验，并选择初始化默认值。
+
 <a id="flow"></a>
 
 ## 操作流程
 
-CLI 只解析一次标志并选择明确请求。`--` 后的字面参数保持为路径，只读操作不能因再次解释标志而变成确认或 apply。Foundation 各组通过普通导入调用，完整依赖规则归领域决定。
+CLI 只解析一次标志，由[请求选择](../packages/repo-seed/src/cli-requests.ts)提供类型明确的操作。`--` 后的字面参数保持为路径，只读操作不能因再次解释标志而变成确认或 apply。Foundation 各组通过普通导入调用，完整依赖规则归领域决定。
 
 CLI 解析选定宿主并调用请求的操作。初始化读取宿主配置，组合选定资源，校验计划目标并创建缺失文件。Lint 读取声明的检查和各领域范围，聚合诊断与实际执行覆盖，不修改宿主正文。
 
