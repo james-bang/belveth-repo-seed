@@ -47,7 +47,7 @@ Foundation 分为六组。普通函数接收明确输入，导入各组不会触
 | [checks](../src/foundation/checks/) | 配置化项目检查、Skills 元数据、原生 Markdownlint 与中立结果聚合 |
 | [adoption](../src/foundation/adoption) | 交付树读取、安装链接适配、文件计划及缺失文件写入 |
 
-[公共结果](../src/foundation/result.ts)是交换约定。仓库依赖检查约束向内导入与无环关系。Formats 解释传入内容而不读取宿主；workspace 读取选定输入，不拥有 Wiki 约束或 i18n 快照政策；adoption 调用 i18n 保留文本布局地适配记录。
+[公共结果](../src/foundation/result.ts)是交换约定。仓库依赖检查约束向内导入与无环关系。Formats 解释传入内容而不读取宿主；workspace 读取选定输入，不拥有 Wiki 约束或 i18n 快照政策；adoption 调用 i18n 保留文本布局地适配记录。Notes 不导入 i18n 代码，拥有主记录、不解释内容的附件与不可变封存。i18n 拥有配对格式，不理解 Notes 生命周期；应用层显式组合两者。
 
 [包定位](../src/package-path.ts)向 adoption 提供明确的包根。
 
@@ -61,7 +61,7 @@ CLI 只解析一次标志，由[请求选择](../src/cli-requests.ts)提供类�
 
 CLI 解析选定宿主并调用请求的操作。初始化读取宿主配置，组合选定资源，校验计划目标并创建缺失文件。Lint 读取声明的检查和各领域范围，聚合诊断与实际执行覆盖，不修改宿主正文。
 
-i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象及快照 refs。简报读取最后确认版本与当前正文，其显式 apply 模式可以更新符合条件的代码围栏变化，确认仍是独立操作。Notes 封存按可信变更前提交登记归档哈希。机械检查通过不代表翻译忠实或 Wiki 内容有用。
+i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象及快照 refs。简报读取最后确认版本与当前正文，其显式 apply 模式可以更新符合条件的代码围栏变化，确认仍是独立操作。新 Notes 归档由[应用组合](../src/seal-notes.ts)按原 implemented 记录路径匹配 i18n 范围，检查选定配对的字节与相关 Note 元数据，再按可信变更前提交调用封存。目标归档 ignore 不能绕过准备检查；冻结记录只用不可变封存保护，不重新验证译文。封存后记录组不能再增加附件。机械检查通过不代表翻译忠实或 Wiki 内容有用。
 
 <a id="repository"></a>
 
@@ -71,7 +71,7 @@ i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象�
 
 根 docs 描述本项目，包内 assets 定义其他项目可以采用的内容。仅根 .agents/references 和 .agents/skills 通过相对目录软链接指向 assets/references 和 assets/skills。共享规则在实际源路径编辑并导航。根 docs/i18n 范围只选择这些路径一次，cached 检查也使用相同路径。根 .agents/repo-seed-config.yml 保留实际设置，assets/repo-seed-config.yml 是默认模板。实际 Notes 和冻结归档状态仍是 .agents/notes 下的实文件；共享 Notes 规则归 assets/references/notes。
 
-Agent 与工具共用选定的[术语](../assets/references/i18n/terminology.md)及[模板](../assets/references/i18n/translation-prompt.md)。只读翻译输入别名必须解析到项目内，配置与资源写入继续拒绝软链接。其他宿主获得适配链接的普通文件副本。交付资源校验器在临时宿主检查这些副本；工作区验收另行检查开发别名与已提交 clone 恢复。
+Agent 与工具共用选定的[术语](../assets/references/i18n/terminology.md)及[模板](../assets/references/i18n/translation-prompt.md)。只读翻译输入别名必须解析到项目内，配置与资源写入继续拒绝软链接。其他宿主按能力获得适配链接的普通文件副本：Notes 规则及其归档 Skill、i18n 参考及其手动 Skill，加上公共方法。未选参考的可选链接指向安装包，选定的运行时输入绝不回退。默认 i18n 范围覆盖 README/docs，各宿主显式加入需要配对的 Notes 记录。停更译文附件不要求 i18n；重新启用时先检查并审阅漂移，再确认。交付资源校验器在临时宿主检查这些副本；工作区验收另行检查开发别名与已提交 clone 恢复。
 
 [Foundation 领域决定](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.zh.md)定义六组归属与依赖方向。[统一 CLI 决定](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)拥有命令组合。
 

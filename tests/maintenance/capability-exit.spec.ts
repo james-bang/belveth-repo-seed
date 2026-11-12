@@ -110,7 +110,7 @@ test('retained dependencies are rejected with a chain instead of being added aut
 test.each(['proposed', 'implemented', 'rejected'])('actual %s fragments cannot be hidden by host scan configuration', lifecycle => {
   const f = fixture()
   f.write('.agents/repo-seed-config.yml', JSON.stringify({ i18n: { include: ['docs/**'], ignore: ['.agents/notes/**'], excluded: [] } }))
-  for (const suffix of ['md', 'zh.md', 'i18n.yaml']) {
+  for (const suffix of ['md', 'zh.md', 'i18n.yaml', 'diagram.svg', 'evidence.json']) {
     const path = `.agents/notes/${lifecycle}/process/2026-09-20-fragment.${suffix}`
     f.write(path, 'Remaining record fragment.\n')
     expect(f.verify().join('\n')).toContain(`${path}: active Agent Note artifact requires retained notes and foundation`)
@@ -125,13 +125,13 @@ test('active English Notes can retain Notes without i18n', () => {
   expect(f.verify(protectedSet)).toEqual([])
 })
 
-test.each(['zh.md', 'i18n.yaml'])('active %s residue prevents i18n exit regardless of host filters', suffix => {
+test.each(['zh.md', 'i18n.yaml'])('active %s attachments do not impose i18n when Notes and foundation remain', suffix => {
   const f = fixture()
   const stem = '.agents/notes/implemented/process/2026-09-20-active'
   f.write(stem + '.md', '# Agent Note: Active\n\nStatus: implemented\n')
   f.write(stem + '.' + suffix, 'Retained bilingual material.\n')
   f.write('.agents/repo-seed-config.yml', JSON.stringify({ i18n: { include: [], ignore: ['.agents/notes/**'], excluded: [] } }))
-  expect(f.verify(protectedSet).join('\n')).toContain(`${stem}.${suffix}: active bilingual Agent Note artifact requires retained i18n`)
+  expect(f.verify(protectedSet)).toEqual([])
   expect(f.verify([...protectedSet, 'i18n'])).toEqual([])
   rmSync(join(f.root, stem + '.' + suffix))
   expect(f.verify(protectedSet)).toEqual([])

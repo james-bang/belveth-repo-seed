@@ -2,6 +2,7 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { noteRecordFiles } from '../../src/modules/notes/record-files.ts'
 import { AGENT_NOTE_CLASSES } from '../../src/modules/notes/agent-note-tree.ts'
 import {
   extendArchiveManifest,
@@ -52,11 +53,14 @@ export function verifyCapabilityExit(hostRoot: string, retain: string[], base: s
     for (const entry of readdirSync(resolve(host, directory), { withFileTypes: true })) {
       const path = `${directory}/${entry.name}`
       if (entry.isDirectory()) discoverActive(path, false)
-      else if (/\.(?:md|i18n\.yaml)$/.test(entry.name)
-        && !(lifecycleRoot && ['AGENTS.md', 'CLAUDE.md'].includes(entry.name))) active.push(path)
+      else if (!(lifecycleRoot && ['AGENTS.md', 'CLAUDE.md'].includes(entry.name))) {
+        if (!entry.isFile()) errors.push(`${path}: active Note artifacts must be regular files`)
+        else active.push(path)
+      }
     }
   }
   for (const lifecycle of ['proposed', 'implemented', 'rejected']) discoverActive(`.agents/notes/${lifecycle}`, true)
+  errors.push(...noteRecordFiles(active).errors)
 
   const artifacts = new Map<string, Buffer>()
   function discoverArchive(directory: string): void {
@@ -118,11 +122,6 @@ export function verifyCapabilityExit(hostRoot: string, retain: string[], base: s
       errors.push(`${path}: active Agent Note artifact requires retained notes and foundation; missing ${missingProtection.join(', ')}`)
     }
     if (frozen) errors.push(`${archivePath}: current or baseline ${base} frozen history requires retained notes and foundation; missing ${missingProtection.join(', ')}`)
-  }
-  if (!selected.has('i18n')) {
-    for (const path of active.filter(path => /\.(?:zh\.md|i18n\.yaml)$/.test(path)).sort()) {
-      errors.push(`${path}: active bilingual Agent Note artifact requires retained i18n; commit the confirmed pair and complete its English-only conversion before exit`)
-    }
   }
   return [...new Set(errors)]
 }
