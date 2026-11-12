@@ -90,7 +90,7 @@ npx --no-install repo-seed lint
 
 Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。初始化创建缺失资源，保留已有配置、指令、正文及 Git 历史。宿主指令需要显式审查合并；init 不覆盖定制文件，也不修复其中的链接。
 
-共享文档方法交付到 .agents/references 和 .agents/skills 下。仅选定 Notes 时复制 Notes 参考及其归档 Skill；仅选定 i18n 时复制 i18n 参考及其手动 Skill。新宿主材料只在能力被选中时包含其专属说明及链接。选择变化时须显式审查并刷新采用副本；init 保留已有文件。正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
+共享文档方法交付到 .agents/references 和 .agents/skills 下。仅选定 Notes 时复制 Notes 参考及其归档 Skill；仅选定 i18n 时复制 i18n 参考及其手动 Skill。新宿主材料只在能力被选中时包含其专属说明及链接。选择变化时须显式审查并刷新采用副本；init 保留已有文件。 更新已有 Skill 时，用新版本在临时宿主初始化相同能力组合，对照新交付副本与宿主副本，合入审过的变更并运行宿主检查。正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
 
 单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)操作。
 

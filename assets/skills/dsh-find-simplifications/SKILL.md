@@ -35,6 +35,8 @@ A strong simplification removes, folds, or demotes something real and has clear 
 
 Thin candidates are not enough for an Agent Note: deleting one typo, running `knip` once, removing an intentionally documented backend/adapter, or flagging "this looks complex" without call-site proof.
 
+Three zero-call results can warrant different decisions. Propose removing a private alias after checking manifests, dynamic loading and exports. Keep a module named in a manifest when the startup loader imports that entry. Keep a public registration API documented for downstream plugins; removing that supported entry requires a compatibility decision even if this checkout has no caller.
+
 ### Audit runtime consistency checks
 
 Keep a checker when it compares independently produced observations that can diverge, such as distinct event producers, persisted history, or independently mutable data, even if inputs are also validated synchronously. Empty installers and checks that only inspect service presence, metadata, fixed examples, or the result of the same mutation they claim to verify do not establish such a relationship. Move useful load or unit checks to their appropriate tests. When removing a checker, remove unused exports, build entries, dependencies, and checker-only tests, and record the component-specific reason in its documentation.

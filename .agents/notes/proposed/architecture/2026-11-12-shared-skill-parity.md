@@ -109,6 +109,10 @@ Package format adoption uses an explicit host map from English README paths to t
 
 Code review and pre-push now use one read-only change-scope command. NUL-delimited Git paths, fatal UTF-8 decoding, explicit submodule visibility and merge-base rejection are shared across both callers. Local layers identify the checkout HEAD separately. This keeps host CI evidence tied to the reviewed commit.
 
+Two independent agents read the DSH checkout and an initialized docs-only installation respectively. On the same seven prompts they preserved the permission and denial guarantees, retained issue and incident evidence, distinguished private, dynamic and downstream consumers, deferred UI changes outside scope and identified both early stream release and duplicate append on retry. Both used agent-experience for bounded log retrieval. The 11 identical recall probes found the change story and incident quote in a small corpus; only the README needed rewriting. This is one blind comparison, without prompt-token measurements.
+
+In an installed i18n host, an edited source comment and both fenced excerpts matched byte for byte. Pair checking exited 1 before confirmation; both recorded hashes then matched git hash-object and the same check exited 0.
+
 ## Delivery order
 
 | Batch | Work | Evidence before proceeding |

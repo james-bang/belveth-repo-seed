@@ -136,6 +136,8 @@ Keep the consequence of order, a surprising scope rule, or a security boundary. 
 
 **Balanced decision:** Keep the current sentence unless a link or surrounding contract already lists the failure categories. The shorter version loses the consequence and distinctions without improving structure.
 
+For permission checks, retain both ordering and the outcome on failure. “Export requires permission” omits when the check runs and what survives denial. “Check export permission before opening the file. Denial leaves the existing file intact” preserves those facts. When a README quotes a button label, copy the current spelling from its owner. When asked to change button text, check the visible label and accessible name in their rendered scenario. In a localized product, also check the strings supplied by the existing localization owner.
+
 ## Model-visible text follows ownership
 
 **Over-trimmed:** “The tool returns errors when a call fails.”

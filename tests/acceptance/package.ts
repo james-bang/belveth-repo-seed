@@ -165,6 +165,7 @@ try {
   minimalRun('quick-start dry run', ['init', '--dry-run'])
   assert.ok(!existsSync(join(minimal, 'docs')))
   minimalRun('quick-start seed', ['init'])
+  assert.ok(readdirSync(join(minimal, '.agents/skills')).includes('agent-experience'))
   assert.deepEqual(readFileSync(join(minimal, '.agents/skills/agent-experience/SKILL.md')),
     readFileSync(join(seed, 'assets/skills/agent-experience/SKILL.md')), 'init delivers the agent-experience source bytes')
   assert.ok(!existsSync(join(minimal, 'docs')), 'shared rules must leave host docs to the project')
@@ -194,6 +195,20 @@ try {
   assert.ok(located.diagnostics.some((d: {file: string; code: string}) => d.file === 'README.md' && d.code === 'target'))
   writeFileSync(join(minimal, 'README.md'), existingReadme)
   minimalRun('quick-start repaired document', ['lint', 'README.md'])
+  const skillPath = '.agents/skills/dsh-find-simplifications/SKILL.md'
+  const deliveredSkill = readFileSync(join(minimal, skillPath), 'utf8')
+  const updatedParagraph = deliveredSkill.split('\n').find(line => line.startsWith('Three zero-call results'))!
+  assert.ok(updatedParagraph)
+  const localParagraph = 'Consult the local SDK owners before retiring a public registration API.'
+  const oldSkill = deliveredSkill.replace(updatedParagraph, localParagraph)
+  put(minimal, skillPath, oldSkill)
+  minimalRun('repeat init preserves an existing host Skill', ['init'])
+  assert.equal(readFileSync(join(minimal, skillPath), 'utf8'), oldSkill)
+  // Reconcile the reviewed addition from the fresh installation with the host's local rule.
+  put(minimal, skillPath, oldSkill.replace(localParagraph, localParagraph + '\n\n' + updatedParagraph))
+  minimalRun('lint the refreshed host Skill', ['lint', skillPath])
+  const refreshedSkill = readFileSync(join(minimal, skillPath), 'utf8')
+  assert.ok(refreshedSkill.includes(localParagraph) && refreshedSkill.includes(updatedParagraph))
   const localRules = '# Host documentation rules\n\nKeep local instructions.\n'
   put(minimal, 'docs/AGENTS.md', localRules)
   minimalRun('quick-start repeat seed', ['init'])
