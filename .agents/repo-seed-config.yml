@@ -13,6 +13,7 @@ docs:
     - .agents/notes/**/*.md
     - packages/repo-seed/README*.md
     - packages/repo-seed/AGENTS.md
+    - packages/repo-seed/assets/README*.md
     - packages/repo-seed/assets/foundation/**/*.md
     - packages/repo-seed/assets/modules/notes/**/*.md
     - packages/repo-seed/src/**/*.md

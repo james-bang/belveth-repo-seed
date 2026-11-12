@@ -101,7 +101,7 @@ Agent 与工具通过统一配置的 i18n.terminology 选择术语，通过可�
 
 ### 维护包内资源
 
-共享 Skills、参考材料和统一配置模板在 assets/foundation 维护，初始化时映射到 .agents/skills、.agents/references 和 .agents/repo-seed-config.yml。Notes 规则在 assets/modules/notes 维护，选中后交付到 .agents/notes。codebase-wiki Pack 在 assets/modules/wiki 维护，交付到 content.dir。调整包内布局不会搬迁已有宿主文件。
+[资源入口](assets/README.zh.md)说明 foundation/modules 的归属、宿主交付位置及维护检查。
 
 框架契约由 [assets/foundation/references/okf.md](assets/foundation/references/okf.md) 维护。内置 Pack 是 `assets/modules/wiki/` 下的普通文件树，以 [.belveth/SCHEMA.md](assets/modules/wiki/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
 

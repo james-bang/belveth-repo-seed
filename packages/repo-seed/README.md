@@ -101,7 +101,7 @@ Hosts upgrading from docs/i18n delivery must review the old package’s exact ma
 
 ### Maintain packaged resources
 
-Shared Skills, references and the unified configuration template are maintained in assets/foundation. Initialization maps them to .agents/skills, .agents/references and .agents/repo-seed-config.yml. Notes rules are maintained in assets/modules/notes and delivered to .agents/notes when selected. The codebase-wiki Pack is maintained in assets/modules/wiki and delivered beneath content.dir. Editing package layout does not relocate existing host files.
+The [resource overview](assets/README.md) describes foundation/modules ownership, host destinations and maintenance checks.
 
 The framework contract is maintained in [assets/foundation/references/okf.md](assets/foundation/references/okf.md). The built-in Pack is an ordinary tree at `assets/modules/wiki/`, starting at its [.belveth/SCHEMA.md](assets/modules/wiki/.belveth/SCHEMA.md). Edit its linked procedures and directory contracts, short descriptions under `.belveth/frontmatter.yml`, and starter templates under `.belveth/templates/`. Pack-relative paths map to `content.dir`; init copies exact bytes, including hidden resources, without a content registry or template engine. Repackage the CLI to distribute edits; existing project files remain unchanged when init runs again.
 
