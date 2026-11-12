@@ -8,7 +8,7 @@ description: "查找长期保留的工程验收证据，了解其范围与保存
 
 ## 摘要
 
-查找 BelVeth 选定工程改动需要长期保留的命令、结果和验证边界。当前说明归[项目文档](../README.zh.md)，决定理由归 [Agent Notes](../../.agents/notes/README.zh.md)，来源引入历史从[来源引入入口](source-import/README.zh.md)查阅。
+查找 BelVeth 选定工程改动需要长期保留的命令、结果和验证边界。当前说明归[项目文档](../README.zh.md)，决定理由归 [Agent Notes](../../.agents/notes/)，来源引入历史从[来源引入入口](source-import/README.zh.md)查阅。
 
 ## 目录
 

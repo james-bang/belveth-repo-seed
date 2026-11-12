@@ -12,7 +12,7 @@ seed 需要持久保存决定理由，并在退出活动维护时防止历史被
 
 ## 决定
 
-Notes 保留原版生命周期、六类主题与双语三件套。[项目入口](../../../../AGENTS.md)启用非琐碎改动记录要求并指定新决定归属；[Notes 规则](../../../../packages/repo-seed/assets/notes/README.zh.md#when-to-write-one)定义停止新增后保留既有维护及归档保护。专项检查纳入 test:docs。本地归档检查对照 HEAD；CI 通过 DSH_ARCHIVE_BASE_REF 传入 pull request 基线或推送前提交。事件基线缺失或不可读取时失败，不退回待检查提交。
+Notes 保留原版生命周期、六类主题与双语三件套。[项目入口](../../../../AGENTS.md)启用非琐碎改动记录要求并指定新决定归属；[Notes 规则](../../../../packages/repo-seed/assets/references/notes/README.zh.md#when-to-write-one)定义停止新增后保留既有维护及归档保护。专项检查纳入 test:docs。本地归档检查对照 HEAD；CI 通过 DSH_ARCHIVE_BASE_REF 传入 pull request 基线或推送前提交。事件基线缺失或不可读取时失败，不退回待检查提交。
 
 空归档类别可以不存在，因为 Git 不保存空目录。已有文件仍完整校验类别、三件套、元数据和封存。来源历史保留在固定 Git 快照中；活动记录描述 seed 自身。[来源引入入口](../../../../docs/records/source-import/README.zh.md)链接历史设计与现行决定归属。
 

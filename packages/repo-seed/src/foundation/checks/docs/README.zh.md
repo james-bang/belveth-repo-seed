@@ -32,7 +32,7 @@ repo-seed docs budgets
 
 <a id="internals"></a>
 
-只有[条件引用](conditional-links.ts)列出的专用 skill 精确链接，才可在对应可选模块入口不存在时缺少目标。入口或目标存在后照常检查目标和锚点。这用于独立交付的可选材料，不解析 Markdown 采用声明，也不豁免普通 skill 链接。
+Notes 指导材料随公共参考交付。即使宿主未采用 Notes 记录，Skills 的相对链接也必须有效；不再按能力豁免缺失链接。
 
 ## 实现与验证
 

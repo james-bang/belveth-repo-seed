@@ -65,15 +65,15 @@ try {
   const materials = materialFixture(join(workspace, 'materials'))
   const toolPackage = { name: 'legacy-notes-host', private: true, type: 'module', devDependencies: { '@belveth/repo-seed': `file:${tarball}` }, scripts: {} as Record<string, string> }
   mkdirSync(root)
-  for (const name of ['.agents/repo-seed-config.yml', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', '.agents/references/i18n', '.agents/skills/dsh-translate-docs']) {
+  for (const name of ['.agents/repo-seed-config.yml', '.agents/skills/dsh-doc', '.agents/skills/dsh-prose-standard', '.agents/skills/dsh-trim-cot-leakage', '.agents/skills/dsh-archive-agent-notes', '.agents/references/notes', '.agents/references/i18n', '.agents/skills/dsh-translate-docs']) {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(materials, name), join(root, name), { recursive: true })
   }
-  for (const name of ['.agents/references/documentation-standard.md', '.agents/references/documentation-standard.zh.md', '.agents/references/documentation-standard.i18n.yaml', '.agents/notes/AGENTS.md', '.agents/notes/README.md', '.agents/notes/README.zh.md', '.agents/notes/README.i18n.yaml', '.agents/notes/implemented/AGENTS.md', '.agents/notes/archived/AGENTS.md', 'LICENSE', 'NOTICE']) {
+  for (const name of ['.agents/references/documentation-standard.md', '.agents/references/documentation-standard.zh.md', '.agents/references/documentation-standard.i18n.yaml', '.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md', '.agents/notes/archived/AGENTS.md', 'LICENSE', 'NOTICE']) {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(materials, name), join(root, name))
   }
-  write('AGENTS.md', `# Notes fixture rules\n\nUse [documentation rules](.agents/references/documentation-standard.md) and [Notes](.agents/notes/README.md). ${bilingual ? 'Use [i18n](.agents/references/i18n/maintenance.md) for the configured active Notes scope.' : 'Maintain active Notes in English only.'} Run the documentation aggregate and tool checks from [package.json](package.json).\n`)
+  write('AGENTS.md', `# Notes fixture rules\n\nUse [documentation rules](.agents/references/documentation-standard.md) and [Notes](.agents/references/notes/README.md). ${bilingual ? 'Use [i18n](.agents/references/i18n/maintenance.md) for the configured active Notes scope.' : 'Maintain active Notes in English only.'} Run the documentation aggregate and tool checks from [package.json](package.json).\n`)
   write('README.md', '# Notes fixture\n\nUse [project rules](AGENTS.md). This is isolated lifecycle evidence.\n')
   write('.gitignore', 'node_modules/\n.artifacts/\n')
   write(archiveManifest, '{"version":1,"files":{}}\n')
@@ -190,9 +190,9 @@ try {
   cli(bilingual ? 'seal complete triplet' : 'seal English-only lifecycle archive', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF])
   command('frozen outgoing links and wrap skipped', 'test:docs')
   const sealed = commit('sealed fixture')
-  const guide = '.agents/notes/README.md'
+  const guide = '.agents/references/notes/README.md'
   mutate(guide, () => {
-    write(guide, read(guide) + '\n[History](../../' + archived + '.md)\n')
+    write(guide, read(guide) + '\n[History](../../../' + archived + '.md)\n')
     cli('active link into archive resolves', ['lint'])
     write(guide, read(guide).replace(archived + '.md', archived + '.md#missing-anchor'))
     cli('invalid inbound archive anchor rejected', ['lint'], 1, 'missing-anchor')

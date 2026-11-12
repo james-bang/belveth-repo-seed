@@ -12,11 +12,11 @@ Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE]
 - 文档组织与事实核对：[dsh-doc](packages/repo-seed/assets/skills/dsh-doc/SKILL.md)。
 - 文字完整性与审查：[dsh-prose-standard](packages/repo-seed/assets/skills/dsh-prose-standard/SKILL.md)。
 - 会话残留清理：[dsh-trim-cot-leakage](packages/repo-seed/assets/skills/dsh-trim-cot-leakage/SKILL.md)。
-- 非琐碎改动在同一变更中新增或更新相关 [Agent Note](packages/repo-seed/assets/notes/README.md)，按 [Notes 入口](packages/repo-seed/assets/notes/AGENTS.md)检查替代关系；`.agents/notes/archived/` 是永久冻结区，不编辑正文或出站链接；保留入站引用检查和专属封存验证。
+- 非琐碎改动在同一变更中新增或更新相关 [Agent Note](packages/repo-seed/assets/references/notes/README.md)，按 [Notes 入口](packages/repo-seed/assets/references/notes/README.md)检查替代关系；`.agents/notes/archived/` 是永久冻结区，不编辑正文或出站链接；保留入站引用检查和专属封存验证。
 
 ## 本仓库采用的文档能力
 
-- 决定记录遵循 [Notes](packages/repo-seed/assets/notes/README.md)。
+- 决定记录遵循 [Notes](packages/repo-seed/assets/references/notes/README.md)。
 - 本仓库活动文档及 Notes 维护中英文，遵循 [i18n](.agents/references/i18n/maintenance.md)，范围由下述清单声明。
 
 - 检查范围由[统一配置](.agents/repo-seed-config.yml)的 docs 与 i18n 分区声明；宿主业务事实与命令由目标项目自己的入口绑定。

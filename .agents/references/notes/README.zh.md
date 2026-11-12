@@ -2,9 +2,9 @@
 
 [English](README.md) | 中文
 
-这里存放一类设计文档。**Agent Note** 记录影响本代码库的决策或提案：代码和文档无法承载的*为什么*以及*放弃了什么*。本文件规定 Agent Note 存放在哪里、何时需要写一份，以及[文件内格式](#the-file-format)。
+**Agent Note** 记录影响本代码库的决策或提案：代码和文档无法承载的*为什么*以及*放弃了什么*。本参考规定 Agent Note 存放在哪里、何时需要写一份，以及[文件内格式](#the-file-format)。
 
-Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)绑定检查并选择需要的双语范围。纯英文 Notes 是完整记录；双语 Notes 按项目选定的 i18n 规则维护英文、中文及 sidecar 三件套。接入时保留宿主既有记录和归档清单字节；只有尚无清单的新宿主从空状态开始。归档路径使用历史 ignore，保留入站链接及封存检查。
+Notes 可以只组合公共文档基础采用。[项目入口](../../../AGENTS.md)绑定检查并选择需要的双语范围。纯英文 Notes 是完整记录；双语 Notes 按项目选定的 i18n 规则维护英文、中文及 sidecar 三件套。接入时保留宿主既有记录和归档清单字节；只有尚无清单的新宿主从空状态开始。归档路径使用历史 ignore，保留入站链接及封存检查。
 
 <a id="language-maintenance"></a>
 
@@ -27,19 +27,19 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
 
 - **生命周期**（顶层文件夹）是 Agent Note 的状态，Agent Note 随状态变化在文件夹之间移动：
   - **`proposed/`**：实施前评审的提案；尚未构建（或仅部分构建）。
-  - **`implemented/`**：决策已交付。文件记录做了什么决定、否决了什么，并**与实际交付的内容保持同步**：当代码后续移动文件、重命名包或更改键名/默认值时，Agent Note 在同一个变更中同步更新（仅限事实——路径、名称、结构——而非决策本身）。见 [implemented/AGENTS.md](implemented/AGENTS.md)。
+  - **`implemented/`**：决策已交付。文件记录做了什么决定、否决了什么，并**与实际交付的内容保持同步**：当代码后续移动文件、重命名包或更改键名/默认值时，Agent Note 在同一个变更中同步更新（仅限事实——路径、名称、结构——而非决策本身）。见 [implemented/AGENTS.md](implemented.md)。
   - **`rejected/`**：提案经过讨论后被否决。仅当其决策依据仍能避免一种诱人且影响重大的错误时保留；否则删除该 Note 及其全部文件。
 - **类别**（嵌套文件夹）是决策的*种类*——见下方[分类](#classification)。
 
 文件名中的日期是该主题**首次提出**的时间（以 git 历史为准）。Agent Note 之间的交叉引用使用相对 Markdown 链接（`[topic](../../../../implemented/architecture/2026-…-….md)`），从不使用纯文字或编号，这样既可机械检查，也能在文件夹间移动时保持有效。
 
-活跃生命周期目录树就是工作清单：浏览其生命周期/类别文件夹，或搜索仓库即可。请勿添加集中式 `INDEX.md`：它重复路径、日期和标题事实，让无关的新增和移动争用同一文件。重新生成索引不能消除争用；按需渲染器增加命令，却没有超越目录浏览的收益；手写索引还会遗漏或排序错误。读者使用目录树或搜索，而非单一时间顺序页面。未来指导价值较低的已实施记录会移至下文所述、单独冻结的 [`archived/`](archived/AGENTS.md) 目录树。
+活跃生命周期目录树就是工作清单：浏览其生命周期/类别文件夹，或搜索仓库即可。请勿添加集中式 `INDEX.md`：它重复路径、日期和标题事实，让无关的新增和移动争用同一文件。重新生成索引不能消除争用；按需渲染器增加命令，却没有超越目录浏览的收益；手写索引还会遗漏或排序错误。读者使用目录树或搜索，而非单一时间顺序页面。未来指导价值较低的已实施记录会移至下文所述、单独冻结的 [`archived/`](archiving.md) 目录树。
 
 <a id="classification"></a>
 
 ## 分类
 
-每份 Agent Note 属于 [`agent-note-tree.ts`](../../src/modules/notes/agent-note-tree.ts) 中封闭集合里的一个路径编码类别；分类门禁拒绝其他文件夹。新增类别需要同时更新规范集合与本节。
+每份 Agent Note 属于 [`agent-note-tree.ts`](../../../node_modules/@belveth/repo-seed/src/modules/notes/agent-note-tree.ts) 中封闭集合里的一个路径编码类别；分类门禁拒绝其他文件夹。新增类别需要同时更新规范集合与本节。
 
 | 类别 | 覆盖范围 |
 |---|---|
@@ -54,11 +54,11 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
 
 ## 归档与删除
 
-当一份 implemented Agent Note 记录的交付决策已经完整落地，且其决策依据不太可能再指导未来工作时，将其归档。如果其中的备选方案、归属边界、否定性保证、持久化语义或协议语义、安全规则，或者重新引入条件仍有价值，则继续作为活跃记录保留。绝不归档 proposed Agent Note：过时的提案应转为 rejected。仅当 rejected Agent Note 仍能避免一种可能发生的错误时保留；否则一并删除英文文件及已有的中文对侧文件和伴随记录。请使用经过校准的 [`dsh-archive-agent-notes`](../skills/dsh-archive-agent-notes/SKILL.md) 工作流，不要根据字数、存续时间或目标配额来判断。
+当一份 implemented Agent Note 记录的交付决策已经完整落地，且其决策依据不太可能再指导未来工作时，将其归档。如果其中的备选方案、归属边界、否定性保证、持久化语义或协议语义、安全规则，或者重新引入条件仍有价值，则继续作为活跃记录保留。绝不归档 proposed Agent Note：过时的提案应转为 rejected。仅当 rejected Agent Note 仍能避免一种可能发生的错误时保留；否则一并删除英文文件及已有的中文对侧文件和伴随记录。请使用经过校准的 [`dsh-archive-agent-notes`](../../skills/dsh-archive-agent-notes/SKILL.md) 工作流，不要根据字数、存续时间或目标配额来判断。
 
 归档路径编码为 `archived/{class}/yyyy-mm-dd-topic-title.md`；其中有意省略 `implemented`，因为只有 implemented Note 可以进入归档。移动英文文件或完整双语三件套，保留 `Status: implemented`，并在该状态行下插入 `Archived: YYYY-MM-DD`。双语 Notes 的两份正文使用相同日期，再机械重记 sidecar。修复或删除活动入站链接。归档时只允许这些内容变更；需要显式切换语言时，先在活动状态完成。
 
-封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../src/modules/notes/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、英文单文件或完整三件套、归档元数据、适用的伴随记录 hash，以及仅追加的冻结内容 manifest（元数据清单）。冻结历史保留证据，同时避免活跃规则的事实、翻译和链接维护成本。继续执行普通检查或允许事实刷新会重建这种负担，并模糊历史真实性；删除所有已完成记录则会抹掉有用证据。调查历史时显式搜索归档，不将其当作活跃决策清单。
+封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../../node_modules/@belveth/repo-seed/src/modules/notes/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、英文单文件或完整三件套、归档元数据、适用的伴随记录 hash，以及仅追加的冻结内容 manifest（元数据清单）。冻结历史保留证据，同时避免活跃规则的事实、翻译和链接维护成本。继续执行普通检查或允许事实刷新会重建这种负担，并模糊历史真实性；删除所有已完成记录则会抹掉有用证据。调查历史时显式搜索归档，不将其当作活跃决策清单。
 
 <a id="when-to-write-one"></a>
 
@@ -66,7 +66,9 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
 
 项目入口启用 Notes 记录新决定时，每个非平凡变更都必须在同一 PR（Pull Request）中新增或更新至少一份 Agent Note。如果变更修改了行为、架构、跨文件或跨包约定、流程或工具、测试策略、磁盘存储格式、协议格式（wire format）或配置格式，或者维护者可能合理重新审视的其他决策，就属于非平凡变更。对未来重大工作的提案从 `proposed/` 开始；已经做出的决策从 `implemented/` 开始。选择与决策匹配的类别文件夹（见[分类](#classification)）。
 
-更新已经拥有该决策的 Agent Note 即可满足规则；不要创建重复记录。只有不涉及行为、约定、结构、流程或理由变化的纯机械性或局部编辑才可豁免。Agent Note 永远不会被编辑为一个*不同的决策*：将新决定写入项目入口指定的归属，并与旧记录互相链接。仍启用新增 Notes 时，该归属为新 Agent Note；合并遵循下方规则。停止新增后，编辑 `implemented/` Agent Note 以跟踪其现有决策的所在位置仍然必需；见 [implemented/AGENTS.md](implemented/AGENTS.md)。
+每新增一份 Agent Note，均须检查替代关系。搜索涉及同一决定或机制的活动记录，通过[归档流程](../../skills/dsh-archive-agent-notes/SKILL.md)区分完全与部分替代，在同一变更归档符合条件的已实现记录，并交叉链接保留部分替代记录。
+
+更新已经拥有该决策的 Agent Note 即可满足规则；不要创建重复记录。只有不涉及行为、约定、结构、流程或理由变化的纯机械性或局部编辑才可豁免。Agent Note 永远不会被编辑为一个*不同的决策*：将新决定写入项目入口指定的归属，并与旧记录互相链接。仍启用新增 Notes 时，该归属为新 Agent Note；合并遵循下方规则。停止新增后，编辑 `implemented/` Agent Note 以跟踪其现有决策的所在位置仍然必需；见 [implemented/AGENTS.md](implemented.md)。
 
 被完全取代的 implemented Agent Note 可以合并到当前持有该决策的 Agent Note 中，并删除原文件。删除前，当前记录必须保存所有独有的决策依据、备选方案、影响、必需的验证和明确指出的覆盖缺口；修复所有入站链接；并在同一变更中删除已有的中文对侧文件和一致性记录。仅部分被取代的记录不符合此条件：保留两个记录并让它们互相链接，同时更新所有仍然适用的事实。合并不得将旧文件改写成与其相反的决策，也不得让 git 历史成为决策依据的唯一副本。Notes 之外的其他记录格式不符合本规则对合并归属的要求。
 
@@ -88,7 +90,7 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../AGENTS.md)�
 
 ## 文件格式
 
-每份活跃 Agent Note 遵循统一的文件内格式，由 `repo-seed lint`（[`verify-agent-note-format`](../../src/modules/notes/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
+每份活跃 Agent Note 遵循统一的文件内格式，由 `repo-seed lint`（[`verify-agent-note-format`](../../../node_modules/@belveth/repo-seed/src/modules/notes/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
 
 ### 头部块
 
@@ -135,7 +137,7 @@ Status: <status>
 ## Consequences
 ```
 
-`## Decision` 以现在时态描述已交付的现实，整个文件按 [implemented/AGENTS.md](implemented/AGENTS.md) 的要求与之保持同步。`## Consequences` 记录权衡的代价**与**收益。提案阶段的标题在此属于规格用语，门禁会拒绝它们：`## Proposal`、`## Plan`、`## Migration plan` 和 `## Acceptance criteria` 不得出现在 implemented Agent Note 中（原因见 [slop 检查清单](../references/documentation-standard.zh.md)）。`## Testing`、`## Deferred` 或 `## Related` 章节在陈述现在时态的事实时是允许的。
+`## Decision` 以现在时态描述已交付的现实，整个文件按 [implemented/AGENTS.md](implemented.md) 的要求与之保持同步。`## Consequences` 记录权衡的代价**与**收益。提案阶段的标题在此属于规格用语，门禁会拒绝它们：`## Proposal`、`## Plan`、`## Migration plan` 和 `## Acceptance criteria` 不得出现在 implemented Agent Note 中（原因见 [slop 检查清单](../documentation-standard.zh.md)）。`## Testing`、`## Deferred` 或 `## Related` 章节在陈述现在时态的事实时是允许的。
 
 #### `rejected/`
 
@@ -149,8 +151,8 @@ Status: <status>
 
 ### 在生命周期之间移动
 
-将文件在生命周期文件夹之间移动意味着在同一个变更中更新 `Status:` 行并满足目标文件夹的骨架要求——否则门禁会失败。具体而言，`proposed/` → `implemented/` 将 `## Proposal` 改写为现在时态的 `## Decision`，将 `## Acceptance criteria` 和 `## Risks` 折入 `## Consequences`（或折入一个现在时态的 `## Testing`/`## Verification` 章节，用于描述现在锁定该行为的内容），并用实际交付的内容替换计划——也就是将 [implemented/AGENTS.md](implemented/AGENTS.md) 所要求的改写变成可机械检查的规则。`proposed/` → `rejected/` 仅在 `Status:` 行添加原因并冻结文件。
+将文件在生命周期文件夹之间移动意味着在同一个变更中更新 `Status:` 行并满足目标文件夹的骨架要求——否则门禁会失败。具体而言，`proposed/` → `implemented/` 将 `## Proposal` 改写为现在时态的 `## Decision`，将 `## Acceptance criteria` 和 `## Risks` 折入 `## Consequences`（或折入一个现在时态的 `## Testing`/`## Verification` 章节，用于描述现在锁定该行为的内容），并用实际交付的内容替换计划——也就是将 [implemented/AGENTS.md](implemented.md) 所要求的改写变成可机械检查的规则。`proposed/` → `rejected/` 仅在 `Status:` 行添加原因并冻结文件。
 
 ### 中文对侧文件
 
-`.zh.md` 对侧文件按[项目入口](../../AGENTS.md)选定的双语规则逐章节与英文保持相同结构；机器检查的头部标记（`# Agent Note: ` 和 `Status:` 行）保持英文原样不翻译。格式门禁检查英文文件，目录门禁检查伴随文件完整性，可选的配对门禁检查同步。
+`.zh.md` 对侧文件按[项目入口](../../../AGENTS.md)选定的双语规则逐章节与英文保持相同结构；机器检查的头部标记（`# Agent Note: ` 和 `Status:` 行）保持英文原样不翻译。格式门禁检查英文文件，目录门禁检查伴随文件完整性，可选的配对门禁检查同步。

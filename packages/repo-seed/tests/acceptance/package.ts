@@ -273,7 +273,8 @@ try {
   assert.ok(partial.diagnostics.some((d: {message:string}) => d.message.includes('missing-target.md')))
   assert.ok(partial.failures.length > 0)
   assert.ok(!readdirSync(pkg).includes('migration'))
-  assert.ok(!readdirSync(join(pkg, 'assets/notes')).includes('proposed'))
+  assert.ok(!existsSync(join(pkg, 'assets/notes')))
+  assert.ok(existsSync(join(pkg, 'assets/references/notes/README.md')))
   assert.ok(!existsSync(join(host, 'scripts')), 'legacy checks must not require a host scripts directory')
   {
     const installed = pkg

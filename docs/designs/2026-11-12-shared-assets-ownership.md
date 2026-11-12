@@ -11,7 +11,7 @@ English | [中文](2026-11-12-shared-assets-ownership.zh.md)
 Flatten packaged assets, place Notes guidance under references/notes, and let this repository read shared references and Skills through two relative directory symlinks. Host configuration, actual Notes and sealed history remain real project-owned files. Other projects continue receiving regular copied resources.
 
 - Date: 2026-11-12.
-- Status: approved; batches 0 and 1 validated; Notes separation and shared aliases pending.
+- Status: approved; batches 0–2 validated; shared aliases and final acceptance pending.
 - Baseline: 5fc0973; the working tree was clean before this task.
 - Decision owner: [shared-ownership proposal](../../.agents/notes/proposed/architecture/2026-11-12-shared-assets-ownership.md).
 
@@ -33,7 +33,7 @@ Shared rules have one editable source. Root Notes entries contain links and host
 
 ## Reading and safety
 
-Shared source Markdown resolves relative links from its physical authored location; copied installation material receives host-relative links through the existing delivery conversion. Link and pairing checks must agree on that distinction, inspect each physical shared pair once and preserve explicit host scope. Agents discover the existing Skill names and are directed to canonical shared sources for relative navigation.
+Shared source Markdown resolves relative links from its physical authored location; copied installation material receives host-relative links through the existing delivery conversion. This repository selects physical shared source paths in docs/i18n scope and active document links, so worktree and cached checks inspect each shared pair once without changing the general Markdown resolver. Copied hosts keep their own explicit scope. Agents discover the existing Skill names and are directed to canonical shared sources for relative navigation.
 
 Only selected read-only translation inputs may traverse symlinks whose final real path remains inside the selected project. Configuration loading and resource writes retain their current symlink rejection. Outside-project targets, dangling links and cycles fail; init must not write through the shared aliases. Package source trees remain regular files and do not gain symlinks.
 

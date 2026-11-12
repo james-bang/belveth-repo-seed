@@ -49,7 +49,7 @@ The earlier 891 originals, patches and result files are read at 511e68a, not fro
 
 The [full topic index](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2FREADME.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/README.md") preserves the four groups covering documentation methods, capability adoption and exit, OpenKnowledge/CLI delivery, and repository organization. Its recorded paths describe that snapshot. Read designs for intended scope and reports for actual results and limitations.
 
-The [per-design audit](decision-audit.json) maps all 21 retired designs to current decision owners, preserved choices and evidence limits. The [execution record](acceptance.md) records the retirement checks. Current reasons remain in [Agent Notes](../../../.agents/notes/README.md), including the [unified CLI decision](../../../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.md), rather than only in Git history.
+The [per-design audit](decision-audit.json) maps all 21 retired designs to current decision owners, preserved choices and evidence limits. The [execution record](acceptance.md) records the retirement checks. Current reasons remain in [Agent Notes](../../../.agents/notes/), including the [unified CLI decision](../../../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.md), rather than only in Git history.
 
 <a id="design-status"></a>
 

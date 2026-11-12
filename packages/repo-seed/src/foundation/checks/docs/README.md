@@ -32,7 +32,7 @@ Budget checks use the same configuration’s `docs.budgets` map for listed files
 
 <a id="internals"></a>
 
-Only the exact specialist links listed in [conditional references](conditional-links.ts) may have absent targets when their corresponding optional module entry is absent. Once that entry or target exists, normal target and anchor checks apply. This handles separately delivered optional materials; it does not parse adoption from Markdown or exempt ordinary skill links.
+Shared Notes guidance is delivered with the public references. Relative links from Skills must resolve even when a host has not adopted Notes records; no capability-specific missing-link exemption applies.
 
 ## Implementation and validation
 

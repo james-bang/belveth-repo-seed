@@ -8,7 +8,7 @@ description: "查找包内资源、宿主交付位置与维护检查。"
 
 ## 摘要
 
-本目录维护随 Repo Seed 分发的规则、参考材料、Skills 和起始文件。参考材料、Skills、Notes 规则与 Wiki 起始文件按用途直接分目录。[包使用说明](../README.zh.md)维护安装、配置与迁移步骤。
+本目录维护随 Repo Seed 分发的规则、参考材料、Skills 和起始文件。references 和 skills 保存共享规则，wiki 保存起始内容。[包使用说明](../README.zh.md)维护安装、配置与迁移步骤。
 
 ## 目录
 
@@ -24,10 +24,10 @@ description: "查找包内资源、宿主交付位置与维护检查。"
 | [repo-seed-config.yml](repo-seed-config.yml) | .agents/repo-seed-config.yml | 默认配置模板 |
 | [references](references/) | .agents/references/ | 共享文档、OKF 与 i18n 参考 |
 | [skills](skills/) | .agents/skills/ | 共享任务方法 |
-| [notes](notes/) | .agents/notes/ | 选定的 Notes 规则与空归档默认值 |
+| [references/notes](references/notes/) | .agents/references/notes/ | Notes 格式与生命周期规则 |
 | [wiki](wiki/) | 配置的 content.dir | codebase-wiki 契约、流程与起始页面 |
 
-源文件归属与交付选择分别决定。Wiki 选择交付共享 OKF 规范。共享 Skills 和 i18n 参考随采用的文档方法提供，宿主配置定义其实际双语正文范围。初始化创建缺失文件，保留宿主已有文件和配置。
+源文件归属与交付选择分别决定。Wiki 选择交付共享 OKF 规范。共享 Skills 和 i18n 参考随采用的文档方法提供，宿主配置定义其实际双语正文范围。初始化创建缺失文件，保留宿主已有文件和配置。Notes 模块为新宿主创建简短读取入口及初始归档状态；实际记录与封存归宿主。
 
 本 README 是包内资源的维护入口。运行时实现归 [src](../src/)，项目说明与决定归属遵循[项目入口](../AGENTS.md)。
 

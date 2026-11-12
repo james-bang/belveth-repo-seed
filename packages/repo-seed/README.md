@@ -99,6 +99,12 @@ Hosts upgrading from docs/i18n delivery must review the old package’s exact ma
 4. Run the host documentation aggregate, named-pair checks, a brief for an edited active pair, and i18n check-prompt. Confirm only reviewed pairs. Compare custom input effects; these commands do not call a model or prove translation fidelity.
 5. Remove only exact old delivery files with accounted-for consumers. Preserve other docs/i18n content, business documents, frozen Notes, Git registration and snapshot refs. If the migration is incomplete, restore only its own changes or retain the previous usable version.
 
+<a id="notes-guidance-migration"></a>
+
+### Update adopted Notes guidance
+
+Existing hosts upgrading from .agents/notes/README.md must review the new shared guide at .agents/references/notes/README.md and its implemented.md and archiving.md companions. Install the shared files, update active entry and Skill links, remap moved docs/i18n paths while retaining the host content scope and single-language guidance exclusions, and merge project-specific instructions into the host entry before removing the old README triplet. Keep actual records, configuration choices, existing archived/AGENTS.md and all archive files and manifest bytes. Never repair outbound links in frozen history. Initialization preserves existing files and cannot perform this review for the host; an existing Notes tree with a missing manifest must restore its state before init. Run the host documentation, Notes and selected bilingual checks after migration.
+
 ### Maintain packaged resources
 
 The [resource overview](assets/README.md) describes resource ownership by purpose, host destinations and maintenance checks.

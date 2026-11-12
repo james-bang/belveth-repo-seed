@@ -1,6 +1,6 @@
 /**
  * Shared structural source of truth for the Agent Note tree. Lifecycle and class
- * sets are closed under `.agents/notes/README.md`; importing this module is pure.
+ * sets are closed under `.agents/references/notes/README.md`; importing this module is pure.
  */
 
 import { globSync, readdirSync } from 'node:fs'

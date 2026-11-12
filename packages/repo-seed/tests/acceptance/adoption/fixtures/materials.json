@@ -8,7 +8,8 @@
       ".agents/references/documentation-standard.i18n.yaml",
       ".agents/skills",
       ".agents/repo-seed-config.yml",
-      ".agents/references/i18n"
+      ".agents/references/i18n",
+      ".agents/references/notes"
     ]
   },
   "modules": {
@@ -21,9 +22,6 @@
     "notes": {
       "files": [
         ".agents/notes/AGENTS.md",
-        ".agents/notes/README.md",
-        ".agents/notes/README.zh.md",
-        ".agents/notes/README.i18n.yaml",
         ".agents/notes/implemented/AGENTS.md",
         ".agents/notes/archived/AGENTS.md",
         ".agents/notes/archived/manifest.json"

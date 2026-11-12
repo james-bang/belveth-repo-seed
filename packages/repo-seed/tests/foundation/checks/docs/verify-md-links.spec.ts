@@ -12,22 +12,18 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { anchorCache, findViolations } from '../../../../src/foundation/checks/docs/verify-md-links.ts'
 
-it('limits absent optional links to exact specialist references and checks adopted targets', () => {
-  const root = mkdtempSync(join(tmpdir(), 'conditional-links-'))
+it('requires shared Notes references even before Notes records are adopted', () => {
+  const root = mkdtempSync(join(tmpdir(), 'shared-note-links-'))
   roots.push(root)
   const source = join(root, '.agents/skills/dsh-archive-agent-notes/SKILL.md')
   mkdirSync(join(root, '.agents/skills/dsh-archive-agent-notes'), { recursive: true })
-  writeFileSync(source, '[Notes](../../notes/README.md#missing)\n\n[Archive](../../notes/archived/AGENTS.md)\n')
-  expect(findViolations(source, anchorCache(), root)).toEqual([])
-  writeFileSync(source, '[Unknown](../../notes/unknown.md)\n')
-  expect(findViolations(source, anchorCache(), root)).toHaveLength(1)
-  writeFileSync(source, '[Notes](../../notes/README.md#missing)\n\n[Archive](../../notes/archived/AGENTS.md)\n')
-  mkdirSync(join(root, '.agents/notes'), { recursive: true })
-  writeFileSync(join(root, '.agents/notes/README.md'), '# Notes\n')
+  writeFileSync(source, '[Notes](../../references/notes/README.md#missing)\n\n[Archive](../../references/notes/archiving.md)\n')
+  expect(findViolations(source, anchorCache(), root).map(item => item.reason)).toEqual(['target', 'target'])
+  mkdirSync(join(root, '.agents/references/notes'), { recursive: true })
+  writeFileSync(join(root, '.agents/references/notes/README.md'), '# Notes\n')
   expect(findViolations(source, anchorCache(), root).map(item => item.reason)).toEqual(['anchor', 'target'])
-  const ordinary = join(root, '.agents/skills/dsh-archive-agent-notes/other.md')
-  writeFileSync(ordinary, '[Missing](../../notes/archived/AGENTS.md)\n')
-  expect(findViolations(ordinary, anchorCache(), root)).toHaveLength(1)
+  writeFileSync(source, '[Unknown](../../references/notes/unknown.md)\n')
+  expect(findViolations(source, anchorCache(), root)).toHaveLength(1)
 })
 
 const roots: string[] = []

@@ -2,9 +2,9 @@
 
 English | [中文](README.zh.md)
 
-One kind of design doc lives here. An **Agent Note** records a decision or proposal that affects this codebase — the *why* and *what we gave up*, the parts code and docs can't carry. This file defines where Agent Notes live, when to write one, and [the in-file format](#the-file-format).
+An **Agent Note** records a decision or proposal that affects this codebase — the *why* and *what we gave up*, the parts code and docs can't carry. This reference defines where Agent Notes live, when to write one, and [the in-file format](#the-file-format).
 
-Notes can be adopted with the public documentation foundation alone. The [project entry](../../AGENTS.md) binds checks and selects any bilingual scope. English-only Notes are complete records; bilingual Notes use an English/Chinese/sidecar triplet under the project-selected i18n rules. Preserve existing host records and archive-manifest bytes during adoption; only a new host without a manifest starts empty. Keep archive paths in historical ignore with inbound-link and seal checks.
+Notes can be adopted with the public documentation foundation alone. The [project entry](../../../AGENTS.md) binds checks and selects any bilingual scope. English-only Notes are complete records; bilingual Notes use an English/Chinese/sidecar triplet under the project-selected i18n rules. Preserve existing host records and archive-manifest bytes during adoption; only a new host without a manifest starts empty. Keep archive paths in historical ignore with inbound-link and seal checks.
 
 <a id="language-maintenance"></a>
 
@@ -27,19 +27,19 @@ Every Agent Note has two axes, both encoded in its **path** — `{lifecycle}/{cl
 
 - **Lifecycle** (the top-level folder) is the Agent Note's status, and an Agent Note moves between folders as that status changes:
   - **`proposed/`** — proposals reviewed before implementation; not yet built (or only partly).
-  - **`implemented/`** — the decision shipped. The file records what was decided and what was rejected, and is **kept current with what actually shipped**: when the code later moves a file, renames a package, or changes a key/default, the Agent Note is updated in the same change to match (facts only — paths, names, structure — not the decision itself). See [implemented/AGENTS.md](implemented/AGENTS.md).
+  - **`implemented/`** — the decision shipped. The file records what was decided and what was rejected, and is **kept current with what actually shipped**: when the code later moves a file, renames a package, or changes a key/default, the Agent Note is updated in the same change to match (facts only — paths, names, structure — not the decision itself). See [implemented-record guidance](implemented.md).
   - **`rejected/`** — the proposal was considered and declined. Keep it only while its rationale prevents a tempting, meaningful mistake; otherwise delete the Note and all its files.
 - **Class** (the nested folder) is the *kind* of decision — see [Classification](#classification) below.
 
 The date in the filename is when the topic was **first proposed** (per git history). Cross-references between Agent Notes use relative markdown links (`[topic](../../../../implemented/architecture/2026-…-….md)`) — never bare prose or numbers — so they are mechanically checkable and survive moves between folders.
 
-The active lifecycle tree is the working inventory: browse its lifecycle/class folders or search the repository. Do not add a centralized `INDEX.md`: it duplicates path, date, and title facts and makes unrelated additions and moves contend on one file. Regenerating an index does not remove that contention; an on-demand renderer adds a command without improving on tree navigation, and a handwritten index also risks omission and ordering errors. Readers use the tree or search rather than a single chronological page. Low-future-value implemented records move to the separate frozen [`archived/`](archived/AGENTS.md) tree described below.
+The active lifecycle tree is the working inventory: browse its lifecycle/class folders or search the repository. Do not add a centralized `INDEX.md`: it duplicates path, date, and title facts and makes unrelated additions and moves contend on one file. Regenerating an index does not remove that contention; an on-demand renderer adds a command without improving on tree navigation, and a handwritten index also risks omission and ordering errors. Readers use the tree or search rather than a single chronological page. Low-future-value implemented records move to the separate frozen [`archived/`](archiving.md) tree described below.
 
 <a id="classification"></a>
 
 ## Classification
 
-Each Agent Note belongs to one path-encoded class from the closed set in [`agent-note-tree.ts`](../../src/modules/notes/agent-note-tree.ts); the classification gate rejects other folders. Adding a class requires updating the canonical set and this section.
+Each Agent Note belongs to one path-encoded class from the closed set in [`agent-note-tree.ts`](../../../src/modules/notes/agent-note-tree.ts); the classification gate rejects other folders. Adding a class requires updating the canonical set and this section.
 
 | Class | What it covers |
 |---|---|
@@ -54,11 +54,11 @@ The `architecture` / `process` line: **architecture** is about the source we shi
 
 ## Archiving and deletion
 
-Archive an implemented Agent Note when the shipped decision is complete and its rationale is unlikely to guide future work. Keep it active when its alternatives, ownership boundary, negative guarantee, durable or wire semantics, security rule, or reintroduction condition remains useful. Never archive a proposed note: reject an obsolete proposal. Keep a rejected note only while it prevents a plausible mistake; otherwise delete the English file and any Chinese counterpart and sidecar together. Use the calibrated [`dsh-archive-agent-notes`](../skills/dsh-archive-agent-notes/SKILL.md) workflow rather than word count, age, or a target quota.
+Archive an implemented Agent Note when the shipped decision is complete and its rationale is unlikely to guide future work. Keep it active when its alternatives, ownership boundary, negative guarantee, durable or wire semantics, security rule, or reintroduction condition remains useful. Never archive a proposed note: reject an obsolete proposal. Keep a rejected note only while it prevents a plausible mistake; otherwise delete the English file and any Chinese counterpart and sidecar together. Use the calibrated [`dsh-archive-agent-notes`](../../skills/dsh-archive-agent-notes/SKILL.md) workflow rather than word count, age, or a target quota.
 
 The archive is path-encoded as `archived/{class}/yyyy-mm-dd-topic-title.md`; `implemented` is deliberately absent because only implemented notes can enter it. Move the English file, or the complete bilingual triplet, retain `Status: implemented`, and insert `Archived: YYYY-MM-DD` immediately below that status. For bilingual notes, use the same date in both files and mechanically re-record the sidecar. Repair or delete active inbound links. These are the only permitted content changes during archival; first complete any explicit language transition while the note is active.
 
-Once sealed, every archived file is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../src/modules/notes/verify-archived-agent-notes.ts) enforces the closed class tree, English single files or complete triplets, archive metadata, applicable sidecar hashes, and the append-only frozen-content manifest. Frozen history preserves evidence without the factual, translation, and link maintenance cost of active guidance. Continuing ordinary checks or allowing factual refreshes would recreate that burden and blur historical truth; deleting every completed note would erase useful evidence. Search the archive explicitly when investigating history rather than treating it as the active decision inventory.
+Once sealed, every archived file is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../../src/modules/notes/verify-archived-agent-notes.ts) enforces the closed class tree, English single files or complete triplets, archive metadata, applicable sidecar hashes, and the append-only frozen-content manifest. Frozen history preserves evidence without the factual, translation, and link maintenance cost of active guidance. Continuing ordinary checks or allowing factual refreshes would recreate that burden and blur historical truth; deleting every completed note would erase useful evidence. Search the archive explicitly when investigating history rather than treating it as the active decision inventory.
 
 <a id="when-to-write-one"></a>
 
@@ -66,7 +66,9 @@ Once sealed, every archived file is permanently frozen. Do not edit, translate, 
 
 When the project entry enables Notes for new decisions, every non-trivial change MUST add or update at least one Agent Note in the same PR. A change is non-trivial when it alters behavior, architecture, a contract shared across files or packages, process or tooling, testing strategy, an on-disk, wire, or configuration format, or another decision a maintainer may reasonably revisit. A proposal for substantial future work starts in `proposed/`; a decision already made starts in `implemented/`. Pick the class folder that matches the decision (see [Classification](#classification)).
 
-Updating the Agent Note that already owns the decision satisfies the rule; do not create a duplicate. Only a purely mechanical or local edit with no change to behavior, contracts, structure, process, or rationale is exempt. An Agent Note is never edited into a *different decision*: record the new decision in the owner selected by the project entry, and cross-link it with the old note. While new Notes are enabled, that owner is a new Agent Note; consolidation follows the rule below. Editing an `implemented/` Agent Note to track where its existing decision lives remains required after new-note creation stops; see [implemented/AGENTS.md](implemented/AGENTS.md).
+Every new Agent Note triggers a supersession check. Search active records covering the same decision or mechanism, classify full and partial supersessions with the [archive workflow](../../skills/dsh-archive-agent-notes/SKILL.md), archive qualifying implemented records in the same change and retain partial supersessions with cross-links.
+
+Updating the Agent Note that already owns the decision satisfies the rule; do not create a duplicate. Only a purely mechanical or local edit with no change to behavior, contracts, structure, process, or rationale is exempt. An Agent Note is never edited into a *different decision*: record the new decision in the owner selected by the project entry, and cross-link it with the old note. While new Notes are enabled, that owner is a new Agent Note; consolidation follows the rule below. Editing an `implemented/` Agent Note to track where its existing decision lives remains required after new-note creation stops; see [implemented/AGENTS.md](implemented.md).
 
 An implemented Agent Note that is fully superseded may be consolidated into the current owning Agent Note and deleted. Before deletion, the owner must preserve every unique rationale, alternative, consequence, required verification, and named coverage gap; repair every inbound link; and delete any Chinese counterpart and consistency record in the same change. Partial supersession does not qualify: keep both notes cross-linked and update every fact that remains current. Consolidation must not rewrite the old file into its opposite or rely on git history as the only copy of rationale. A different record format outside Notes does not qualify as a consolidation owner under this rule.
 
@@ -88,7 +90,7 @@ Full Notes exit requires no active records, no current archived artifacts, no cu
 
 ## The file format
 
-Every active Agent Note follows one in-file format, enforced by `repo-seed lint` ([`verify-agent-note-format`](../../src/modules/notes/verify-agent-note-format.ts), part of `test:docs`). Canonical headers and lifecycle sections prevent copied templates and lifecycle moves from leaving mixed formats; header-only normalization would leave body ambiguity, while a rigid complete template would erase necessary technical sections. Folder-checked status and the title prefix keep files self-describing outside the tree; filename dates and Git history carry chronology. A single README keeps the contract discoverable, and mechanical checks enforce what conventions alone can miss. Archived notes retain the format they had when sealed plus the archive-date line above.
+Every active Agent Note follows one in-file format, enforced by `repo-seed lint` ([`verify-agent-note-format`](../../../src/modules/notes/verify-agent-note-format.ts), part of `test:docs`). Canonical headers and lifecycle sections prevent copied templates and lifecycle moves from leaving mixed formats; header-only normalization would leave body ambiguity, while a rigid complete template would erase necessary technical sections. Folder-checked status and the title prefix keep files self-describing outside the tree; filename dates and Git history carry chronology. A single README keeps the contract discoverable, and mechanical checks enforce what conventions alone can miss. Archived notes retain the format they had when sealed plus the archive-date line above.
 
 ### The header block
 
@@ -135,7 +137,7 @@ Every Agent Note opens its body with `## Problem` — the motivation, written to
 ## Consequences
 ```
 
-`## Decision` describes shipped reality in the present tense, and the whole file is kept current with it per [implemented/AGENTS.md](implemented/AGENTS.md). `## Consequences` records what the trade-off cost **and** bought. Proposal-era headings are spec-speak here and the gate rejects them: `## Proposal`, `## Plan`, `## Migration plan`, and `## Acceptance criteria` may not appear in an implemented Agent Note (the [slop checklist](../references/documentation-standard.md) names why). A `## Testing`, `## Deferred`, or `## Related` section is fine where it states present-tense fact.
+`## Decision` describes shipped reality in the present tense, and the whole file is kept current with it per [implemented/AGENTS.md](implemented.md). `## Consequences` records what the trade-off cost **and** bought. Proposal-era headings are spec-speak here and the gate rejects them: `## Proposal`, `## Plan`, `## Migration plan`, and `## Acceptance criteria` may not appear in an implemented Agent Note (the [slop checklist](../documentation-standard.md) names why). A `## Testing`, `## Deferred`, or `## Related` section is fine where it states present-tense fact.
 
 #### `rejected/`
 
@@ -149,8 +151,8 @@ Alternatives are recorded, never invented. Every active Note follows this format
 
 ### Moving between lifecycles
 
-Moving a file between lifecycle folders means updating the `Status:` line and re-satisfying that folder's skeleton in the same change — the gate fails the move otherwise. Concretely, `proposed/` → `implemented/` rewrites `## Proposal` into a present-tense `## Decision`, folds `## Acceptance criteria` and `## Risks` into `## Consequences` (or a present-tense `## Testing`/`## Verification` section for what now pins the behavior), and drops plans in favor of what shipped — the rewrite [implemented/AGENTS.md](implemented/AGENTS.md) requires, made mechanical. `proposed/` → `rejected/` only adds the reason to the `Status:` line and freezes the file.
+Moving a file between lifecycle folders means updating the `Status:` line and re-satisfying that folder's skeleton in the same change — the gate fails the move otherwise. Concretely, `proposed/` → `implemented/` rewrites `## Proposal` into a present-tense `## Decision`, folds `## Acceptance criteria` and `## Risks` into `## Consequences` (or a present-tense `## Testing`/`## Verification` section for what now pins the behavior), and drops plans in favor of what shipped — the rewrite [implemented/AGENTS.md](implemented.md) requires, made mechanical. `proposed/` → `rejected/` only adds the reason to the `Status:` line and freezes the file.
 
 ### Chinese counterparts
 
-A `.zh.md` counterpart mirrors its English sibling’s structure section-for-section under the bilingual rules selected in the [project entry](../../AGENTS.md); the machine-checked header tokens (`# Agent Note: ` and the `Status:` line) stay in English verbatim. The format gate checks the English file; the tree gate checks companion completeness and the optional pairing gate checks synchronization.
+A `.zh.md` counterpart mirrors its English sibling’s structure section-for-section under the bilingual rules selected in the [project entry](../../../AGENTS.md); the machine-checked header tokens (`# Agent Note: ` and the `Status:` line) stay in English verbatim. The format gate checks the English file; the tree gate checks companion completeness and the optional pairing gate checks synchronization.

@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Find the commands, outcomes and verification limits retained for selected BelVeth engineering changes. Current explanations belong in [project documentation](../README.md), decision rationale in [Agent Notes](../../.agents/notes/README.md), and source-import history is read through the [source-import entrance](source-import/README.md).
+Find the commands, outcomes and verification limits retained for selected BelVeth engineering changes. Current explanations belong in [project documentation](../README.md), decision rationale in [Agent Notes](../../.agents/notes/), and source-import history is read through the [source-import entrance](source-import/README.md).
 
 ## Table of Contents
 

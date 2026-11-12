@@ -26,6 +26,8 @@ Execute batches 0–3 with independent Fresh Review and scoped commits. Preserve
 
 Batch 1 flattened the assets tree and preserved all 63 installed resource paths and bytes against the pre-task source. Documentation, type checks, 155 Node tests, 273 domain tests and actual package acceptance passed with no skips; independent review findings about fixture paths and stale ownership prose were resolved.
 
+Batch 2 moved shared Notes guidance, reduced host entries and rejected initialization over missing current or committed archive state. Documentation, types, 158 Node tests, 273 domain tests, both Notes language workflows and full adoption acceptance passed. All 12 adoption and 66 lifecycle identities match the baseline. Review corrected archived-link depth, host migration scope and navigation to actual decisions; no frozen files changed.
+
 ## Risks
 
 Relative links resolve differently at source and host paths. Read-only alias support must not permit writes or external reads. Existing adopted customizations require semantic comparison before replacement. Filesystem checks do not establish actual Agent compliance; platform evidence is limited to the exercised environment.

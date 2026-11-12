@@ -99,6 +99,12 @@ Agent 与工具通过统一配置的 i18n.terminology 选择术语，通过可�
 4. 运行宿主文档聚合、点名配对检查、已编辑活动配对的简报及 i18n check-prompt；只确认已审查配对，对比定制输入效果。这些命令不调用模型，也不证明翻译忠实度。
 5. 只移除消费方已经承接的精确旧交付文件，保留 docs/i18n 下其他内容、业务正文、冻结 Notes、Git 注册及快照 refs；迁移未完成时，只恢复本次改动或保留原可用版本。
 
+<a id="notes-guidance-migration"></a>
+
+### 更新采用的 Notes 规则
+
+从 .agents/notes/README.md 升级的既有宿主须审查 .agents/references/notes/README.md 及其 implemented.md、archiving.md 配套规则。接入共享文件，更新活动入口和 Skill 链接，重映射搬迁的 docs/i18n 路径并保留宿主正文范围及单语规则排除，再将项目专属指令合入宿主入口，再移除旧 README 三件套。保留实际记录、配置选择、既有 archived/AGENTS.md 以及全部归档文件和清单字节。禁止修复冻结历史的出站链接。初始化保留既有文件，不能代替宿主完成此审查；已有 Notes 树缺失清单时，必须先恢复状态再执行 init。迁移后运行宿主文档、Notes 及选定双语检查。
+
 ### 维护包内资源
 
 [资源入口](assets/README.zh.md)说明 按用途划分的资源归属、宿主交付位置及维护检查。

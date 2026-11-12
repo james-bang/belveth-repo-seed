@@ -13,7 +13,6 @@ export function readMaterials(packageRoot: string): Map<string, Buffer> {
   const roots = [
     { source: join(assets, 'references'), destination: '.agents/references' },
     { source: join(assets, 'skills'), destination: '.agents/skills' },
-    { source: join(assets, 'notes'), destination: '.agents/notes' },
   ];
   files.set('.agents/repo-seed-config.yml', readFileSync(join(assets, 'repo-seed-config.yml')));
   const sources = new Map<string, string>();

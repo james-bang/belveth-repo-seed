@@ -42,11 +42,11 @@ test('resource relocation preserves URL suffixes, directory links and local frag
   const { root, write } = host(t);
   write('assets/repo-seed-config.yml', 'checks: [docs]\n');
   mkdirSync(join(root, 'assets/skills'), { recursive: true });
-  write('assets/references/guide.md', '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](../notes/README.md?view=cli#format)\n');
-  write('assets/notes/README.md', '# Notes\n\n[Guide](../references/guide.md#guide)\n');
+  write('assets/references/guide.md', '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](notes/README.md?view=cli#format)\n');
+  write('assets/references/notes/README.md', '# Notes\n\n[Guide](../guide.md#guide)\n');
   const files = readMaterials(root);
-  assert.equal(files.get('.agents/references/guide.md')!.toString(), '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](../notes/README.md?view=cli#format)\n');
-  assert.equal(files.get('.agents/notes/README.md')!.toString(), '# Notes\n\n[Guide](../references/guide.md#guide)\n');
+  assert.equal(files.get('.agents/references/guide.md')!.toString(), '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](notes/README.md?view=cli#format)\n');
+  assert.equal(files.get('.agents/references/notes/README.md')!.toString(), '# Notes\n\n[Guide](../guide.md#guide)\n');
 });
 
 test('finite check selection rejects unknown, empty and incomplete Wiki configuration', t => {
@@ -134,4 +134,45 @@ test('specialized read-only pairing works without Wiki configuration while write
   assert.equal(run('i18n', 'check', '--cached').code, 2);
   assert.equal(run('notes', 'seal').code, 2);
   assert.equal(run('i18n', 'check-prompt').code, 2);
+});
+
+test('Notes init creates reading entries and preserves existing archive state', t => {
+  const { root, write, run } = host(t);
+  write('.agents/repo-seed-config.yml', 'checks: [docs, notes]\n');
+  assert.equal(run('init').code, 0);
+  assert.ok(existsSync(join(root, '.agents/references/notes/README.md')));
+  assert.ok(!existsSync(join(root, '.agents/notes/README.md')));
+  assert.match(readFileSync(join(root, '.agents/notes/AGENTS.md'), 'utf8'), /references\/notes\/README.md/);
+  const manifest = '.agents/notes/archived/manifest.json';
+  write(manifest, '{"version":1,"files":{"architecture/retained.md":"retained-seal"}}\n');
+  const before = readFileSync(join(root, manifest));
+  assert.equal(run('init').code, 0);
+  assert.deepEqual(readFileSync(join(root, manifest)), before);
+});
+
+test('Notes init rejects a missing manifest in an existing tree before writing resources', t => {
+  const { root, write, run } = host(t);
+  write('.agents/repo-seed-config.yml', 'checks: [docs, notes]\n');
+  write('.agents/notes/archived/architecture/retained.md', '# Retained history\n');
+  const result = run('init');
+  assert.equal(result.code, 2);
+  assert.match(JSON.stringify(result.result), /restore and verify/);
+  assert.ok(!existsSync(join(root, '.agents/references')));
+  assert.ok(!existsSync(join(root, '.agents/notes/archived/manifest.json')));
+  assert.equal(readFileSync(join(root, '.agents/notes/archived/architecture/retained.md'), 'utf8'), '# Retained history\n');
+});
+
+test('Notes init rejects removal of a committed tree even when its working directory is gone', t => {
+  const { root, write, run } = host(t);
+  write('.agents/repo-seed-config.yml', 'checks: [docs, notes]\n');
+  write('.agents/notes/archived/manifest.json', '{"version":1,"files":{}}\n');
+  for (const args of [['init', '--quiet'], ['add', '.'], ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Existing Notes']]) {
+    const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+  }
+  rmSync(join(root, '.agents/notes'), { recursive: true });
+  const result = run('init');
+  assert.equal(result.code, 2);
+  assert.match(JSON.stringify(result.result), /restore and verify/);
+  assert.ok(!existsSync(join(root, '.agents/notes')));
 });

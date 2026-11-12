@@ -54,17 +54,13 @@ function seed(root: string, options: { pack?: string; dryRun?: boolean }): Resul
     const { config, fresh } = loadConfig(root, options.pack);
     const packageRoot = packagePath('');
     const materials = config.checks.some(check => check !== 'wiki') ? readMaterials(packageRoot) : new Map<string, Buffer>();
-    const notes = noteResources(materials);
-    const common = new Map([...materials].filter(([path]) => !notes.has(path)));
+    const notes = config.checks.includes('notes') ? noteResources(root) : new Map<string, Buffer>();
     const wiki = config.checks.includes('wiki') ? wikiResources(packageRoot, config.content!.dir) : undefined;
-    const foundation = foundationResources(config, fresh, common, wiki?.documentPatterns ?? []);
+    const foundation = foundationResources(config, fresh, materials, wiki?.documentPatterns ?? []);
     const resources = new Map<string, string | Buffer>([[CONFIG_PATH, foundation.get(CONFIG_PATH)!]]);
     for (const [path, bytes] of wiki?.files ?? []) resources.set(path, bytes);
-    for (const [path] of materials) {
-      if (path === CONFIG_PATH) continue;
-      const bytes = notes.has(path) ? config.checks.includes('notes') ? notes.get(path) : undefined : foundation.get(path);
-      if (bytes !== undefined) resources.set(path, bytes);
-    }
+    for (const [path, bytes] of foundation) if (path !== CONFIG_PATH) resources.set(path, bytes);
+    for (const [path, bytes] of notes) resources.set(path, bytes);
     return resources;
   }, options.dryRun);
 }

@@ -3,7 +3,7 @@ import { checkResult, type Result } from '../../foundation/result.ts'
 /**
  * Enforce Agent Note headers, lifecycle-specific sections, and alternatives. Classification and filenames belong to the sibling tree gate;
  * translation structure belongs to the pairing gate. Exact format and
- * required sections live in `.agents/notes/README.md`.
+ * required sections live in `.agents/references/notes/README.md`.
  */
 
 import { readFileSync } from 'node:fs'
@@ -70,7 +70,7 @@ for (const note of notes) {
     }
   }
 
-  if (!h2s.some(row => row.text === '## Alternatives considered')) fail('missing-section', 'missing `## Alternatives considered` — see .agents/notes/README.md § The file format')
+  if (!h2s.some(row => row.text === '## Alternatives considered')) fail('missing-section', 'missing `## Alternatives considered` — see .agents/references/notes/README.md § The file format')
 }
 
 const result = checkResult('note-format', notes.filter(note => !selected || selected.includes(`.agents/notes/${note.rel}`)).map(note => `.agents/notes/${note.rel}`), errors)

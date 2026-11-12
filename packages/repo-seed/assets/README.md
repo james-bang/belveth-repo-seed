@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-This directory owns the rules, references, Skills and starter files distributed with Repo Seed. References, Skills, Notes guidance and Wiki starter files have direct directories. The [package guide](../README.md) owns installation, configuration and migration procedures.
+This directory owns the rules, references, Skills and starter files distributed with Repo Seed. References and Skills hold shared rules; Wiki contains starter content. The [package guide](../README.md) owns installation, configuration and migration procedures.
 
 ## Contents
 
@@ -24,10 +24,10 @@ This directory owns the rules, references, Skills and starter files distributed 
 | [repo-seed-config.yml](repo-seed-config.yml) | .agents/repo-seed-config.yml | Default configuration template |
 | [references](references/) | .agents/references/ | Shared documentation, OKF and i18n references |
 | [skills](skills/) | .agents/skills/ | Shared task methods |
-| [notes](notes/) | .agents/notes/ | Selected Notes rules and empty archive defaults |
+| [references/notes](references/notes/) | .agents/references/notes/ | Notes format and lifecycle guidance |
 | [wiki](wiki/) | Configured content.dir | codebase-wiki contracts, procedures and starter pages |
 
-Source ownership and delivery selection are separate decisions. Wiki selects the shared OKF reference. Shared Skills and i18n references remain available with the adopted documentation methods; the host configuration defines its actual bilingual content scope. Initialization creates missing files and preserves existing host files and configuration.
+Source ownership and delivery selection are separate decisions. Wiki selects the shared OKF reference. Shared Skills and i18n references remain available with the adopted documentation methods; the host configuration defines its actual bilingual content scope. Initialization creates missing files and preserves existing host files and configuration. The Notes module creates small reading entries and initial archive state for a new host; actual records and seals belong to that host.
 
 This README is the package's resource maintenance entry. Runtime implementation belongs in [src](../src/); project explanations and decisions follow the [project entry](../AGENTS.md).
 

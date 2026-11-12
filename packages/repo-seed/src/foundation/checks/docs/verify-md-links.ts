@@ -14,7 +14,6 @@ import { dirname, relative, resolve } from 'node:path'
 import type { Nodes } from 'mdast'
 import { parseMarkdown, visitMarkdown } from '../../formats/markdown.ts'
 import { markdownFiles } from './markdown-scope.ts'
-import { conditionalSkillLinks } from './conditional-links.ts'
 
 
 
@@ -71,8 +70,6 @@ export function findViolations(
     const target = pathPart(url)
     const resolved = target === '' ? absPath : resolve(dir, target)
     if (!existsSync(resolved)) {
-      const conditional = conditionalSkillLinks[file]
-      if (conditional?.targets.includes(relative(scanRoot, resolved)) && !existsSync(resolve(scanRoot, conditional.entry))) return
       out.push({ file, line: node.position?.start.line ?? 0, url, reason: 'target' })
       return
     }

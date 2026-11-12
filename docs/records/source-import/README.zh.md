@@ -49,7 +49,7 @@ tar -xf "$archive_dir/source-import.tar" -C "$archive_dir"
 
 [完整主题索引](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2FREADME.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/README.md")保留文档方法、能力接入与退出、OpenKnowledge/CLI 交付、仓库整理四组导航。其记录路径描述对应快照。设计说明预期范围，报告说明实际结果及覆盖限制。
 
-[逐设计核对](decision-audit.json)将 21 份退役设计对应到现行决定归属、保留取舍与证据边界。[执行记录](acceptance.zh.md)维护本次退役检查。当前理由继续保留在 [Agent Notes](../../../.agents/notes/README.zh.md)，包括[统一 CLI 决定](../../../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)，不只留在 Git 历史。
+[逐设计核对](decision-audit.json)将 21 份退役设计对应到现行决定归属、保留取舍与证据边界。[执行记录](acceptance.zh.md)维护本次退役检查。当前理由继续保留在 [Agent Notes](../../../.agents/notes/)，包括[统一 CLI 决定](../../../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)，不只留在 Git 历史。
 
 <a id="design-status"></a>
 

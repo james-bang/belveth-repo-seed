@@ -26,7 +26,7 @@ Status: implemented
 
 [退出流程](../../../../scripts/maintenance/README.zh.md#exit)分别盘点交付文件与宿主产物、指定持续维护归属、检查前提、更新宿主路由及引用、恢复所属注册，并仅删除明确审查过的无用材料。普通内容、真实工程事实、业务行为、历史和归属声明在退出后保留。调整失败时只恢复本次文件及配置，再验证原组合。保留集合描述必需材料和保护，不代表全部保留工作流都继续新增内容。
 
-[停止新增 Notes](../../../../packages/repo-seed/assets/notes/README.zh.md#stop-creating-notes)将新决定转交指定宿主归属，既有事实、生命周期和双语义务继续成立。外部决定不授权删除旧三件套，也不允许把旧决定改写成相反决定。原未来价值与替代规则继续适用；冻结历史保留字节、路径、三件套、仅追加封存、可信基线、入站链接及实际执行的验证。
+[停止新增 Notes](../../../../packages/repo-seed/assets/references/notes/README.zh.md#stop-creating-notes)将新决定转交指定宿主归属，既有事实、生命周期和双语义务继续成立。外部决定不授权删除旧三件套，也不允许把旧决定改写成相反决定。原未来价值与替代规则继续适用；冻结历史保留字节、路径、三件套、仅追加封存、可信基线、入站链接及实际执行的验证。
 
 [i18n 退出](../../../../packages/repo-seed/assets/references/i18n/maintenance.zh.md#leave-and-rejoin)分别处理活动范围、入站语言目标及 Git 合并属性，保留普通文档、译文、最后确认的 sidecar、历史及恢复 refs。重新采用先发现相对已记录基线的变化，再审查、同步并确认选定配对。不能假设普通 clone 会传递本地 snapshot refs 或 Git 注册。
 
