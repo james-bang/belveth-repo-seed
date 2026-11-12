@@ -5,7 +5,7 @@ Probes for [the taxonomy](../SKILL.md#taxonomy). Every hit needs semantic judgme
 ## Invocation rules
 
 - Add `--hidden --glob '!.git/**'` so `.agents/` is searched; ripgrep skips dot-directories by default including any in-scope decision records.
-- Exclusions go last so a later include cannot re-admit them: `--glob '!vendor/**' --glob '!node_modules/**' --glob '!.agents/skills/dsh-trim-cot-leakage/**'` (the skill's own files quote leaked wording as calibration), plus project-declared protected paths and recorded fixture and snapshot directories in scope. Decision records may quote suspect text as evidence; distinguish quotation from active instruction.
+- Run the probes from the repository root. After all inclusion globs, add `--glob '!vendor/**' --glob '!node_modules/**' --glob '!.agents/skills/dsh-trim-cot-leakage/**'`. In the repo-seed checkout, also add `--glob '!assets/skills/dsh-trim-cot-leakage/**'` to exclude the source files containing the calibration examples. Also exclude project-declared protected paths and any recorded fixture and snapshot directories in scope. Decision records may quote suspect text as evidence. Distinguish quotation from active instruction.
 - Natural-language lines carry `-i` so sentence-initial capitals hit ("This PR adds…", "Probably fine…"); the first line, which matches code patterns, stays case-sensitive — `-i` would turn `\bT\d\b` and `\bP-I\b` into noise.
 - Bound complete phrases. `\bthis PR\b` must match "this PR adds" without matching "this project", "this process", or "this provider".
 - A zero-hit pattern proves nothing until it matches a known positive, and a noisy pattern proves nothing until it rejects a near-miss negative. Calibrate both before trusting a corpus result.
