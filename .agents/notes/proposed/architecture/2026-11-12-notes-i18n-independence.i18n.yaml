@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm .agents/notes/proposed/architecture/2026-11-12-notes-i18n-independence.md
+2026-11-12-notes-i18n-independence.md: b3b424c85d8f0cc1aa2c4cca6dfd2b6034c90aeb
+2026-11-12-notes-i18n-independence.zh.md: 98587df986594c1e01cbf5f2899c2b1d036adcff
