@@ -99,7 +99,7 @@ Agent 与工具通过统一配置的 i18n.terminology 选择术语，通过可�
 
 ### 维护包内资源
 
-框架契约由 [assets/common/SCHEMA.md](assets/common/SCHEMA.md) 维护。内置 Pack 是 `assets/packs/codebase-wiki/` 下的普通文件树，以 [.belveth/SCHEMA.md](assets/packs/codebase-wiki/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
+框架契约由 [assets/.agents/references/okf.md](assets/.agents/references/okf.md) 维护。内置 Pack 是 `assets/packs/codebase-wiki/` 下的普通文件树，以 [.belveth/SCHEMA.md](assets/packs/codebase-wiki/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
 
 <a id="configure-checks"></a>
 
@@ -129,7 +129,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 唯一的 [.agents/repo-seed-config.yml 模板](assets/.agents/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
 
-迁移时，将 `.agents/config/config.yml` 根字段、旧 Markdown 范围的 include/ignore 与预算表合入 `docs`，旧配对清单合入 `i18n`。保留全部列表、路径、限额、例外、术语及 Schema 映射。先预览 YAML 转换，在隔离宿主用新 CLI 验证，再同批建立新文件并移除四份旧输入。旧 YAML 或 JSON 输入会触发明确迁移错误，没有回退或第二来源。保留无关的 `.agents/config/SCHEMA.md` 与 Schema 文件，旧目录仅在变空后移除。根 `.belveth/` 宿主将同样的值归入新文件，公共契约归 `.agents/config/SCHEMA.md`，先审查目标冲突。Wiki 内部 `.belveth/` 资源及根 `.belvethignore` 保持位置。
+迁移时，将 `.agents/config/config.yml` 根字段、旧 Markdown 范围的 include/ignore 与预算表合入 `docs`，旧配对清单合入 `i18n`。保留全部列表、路径、限额、例外、术语及 Schema 映射。先预览 YAML 转换，在隔离宿主用新 CLI 验证，再同批建立新文件并移除四份旧输入。旧 YAML 或 JSON 输入会触发明确迁移错误，没有回退或第二来源。保留本地 Schema 文件。已有 Wiki 将 `.agents/config/SCHEMA.md` 与旧版安装包比对。先用 `repo-seed init --dry-run` 预览，再运行 `repo-seed init` 并打开完整的 `.agents/references/okf.md`。合入定制规则，更新已采用的 Pack 契约、入口片段及宿主链接。核对这些入口并运行 `repo-seed lint` 后再退役旧副本。旧目录仅在变空后移除。根 `.belveth/` 宿主将同样的值归入新文件，公共契约归 `.agents/references/okf.md`，先审查目标冲突。Wiki 内部 `.belveth/` 资源及根 `.belvethignore` 保持位置。
 
 共享文件归 foundation。退出或重新采用 i18n 只修改其分区与检查选择，保留 `docs` 和其他宿主设置。配对 sidecar、snapshot refs、实际 Notes 及封存清单继续作为独立数据。
 

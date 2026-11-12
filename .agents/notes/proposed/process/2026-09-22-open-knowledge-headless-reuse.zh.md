@@ -22,7 +22,7 @@ Agent 需要可复用的文档结构和可执行检查，以普通文件和 Git 
 
 以 `codebase-wiki` 为首个完整领域 Pack。将 Reference、Guide 中有价值的写作要求融入对应页面，Notes 与 Postmortem 保留独立记录职责，i18n 与链接检查作为可选的跨文档能力接入。保留既有事实归属和历史，不因计划建立新框架就复制全部旧脚本或删除仍被消费的实现。
 
-使用 `.agents/config/` 保存项目配置与本地 Schema，公共契约归 `.agents/config/SCHEMA.md`。目录元数据、模板、Pack 专属 Markdown 契约及关联流程保留在内容内部的 `.belveth/` 目录。两个命令共同读取 `.agents/config/config.yml`：`content.dir` 选择纳入管理的知识，`plugins` 映射选择已交付能力及其设置。OKF 是知识文档的框架基础约束，配置与维护资源保持各自格式。
+提案中的配置布局使用 `.agents/config/`。已实施的配置和 `.agents/references/okf.md` 共享 OKF 规范见 [CLI 契约](../../../../packages/repo-seed/README.zh.md#configuration-layout)。目录元数据、模板、Pack 专属 Markdown 契约及关联流程保留在内容内部的 `.belveth/` 目录。两个命令共同读取 `.agents/config/config.yml`：`content.dir` 选择纳入管理的知识，`plugins` 映射选择已交付能力及其设置。OKF 是知识文档的框架基础约束，配置与维护资源保持各自格式。
 
 seed 创建缺失资源，保留已有配置、文档、方法和旧 Skill 目录，不安装 Wiki/OKF Skills；固定组合中的共享文档 Skills 按所选检查交付。lint 保持只读，通过退出码 `0`、`1`、`2` 区分完整检查且无诊断、文档问题和未完成执行。范围为空或检查失败不能通过。JSON Schema 表达选定的确定性约束，Markdown 写作契约中的有效要求继续作为作者与审查者的方法。
 

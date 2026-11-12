@@ -99,8 +99,8 @@ function checkResourceLinks(root: string, resources: string[]): number {
       const local = relative(root, target)
       assert.ok(local !== '..' && !local.startsWith('../'), `${location}: target escapes the project`)
       assert.ok(existsSync(target), `${location}: missing target`)
-      if (file !== join(root, '.agents/config/SCHEMA.md')) {
-        assert.notEqual(target, join(root, '.agents/config/SCHEMA.md'), `${location}: locate the public contract from the project root, not a fixed relative path`)
+      if (file !== join(root, '.agents/references/okf.md')) {
+        assert.notEqual(target, join(root, '.agents/references/okf.md'), `${location}: locate the public contract from the project root, not a fixed relative path`)
       }
       const hash = url.indexOf('#')
       if (hash !== -1 && target.endsWith('.md')) {
@@ -312,7 +312,7 @@ try {
       const preview = wikiRun(root, 'init', '--pack', 'codebase-wiki', '--dry-run')
       assert.equal(preview.code, 0); assert.deepEqual(snapshot(root), initial)
       const seeded = wikiRun(root, 'init', '--pack', 'codebase-wiki'); assert.equal(seeded.code, 0)
-      const resources = ['.agents/config/SCHEMA.md', ...packFiles.map(file => join(contentDir, file))]
+      const resources = ['.agents/references/okf.md', ...packFiles.map(file => join(contentDir, file))]
       const entryFiles = ['.agents/README.md', '.agents/README.zh.md', '.agents/README.i18n.yaml']
       const expected = ['.agents/repo-seed-config.yml', ...resources].sort()
       assert.deepEqual(files(root), expected)
@@ -323,7 +323,7 @@ try {
       assert.equal(existsSync(join(root, '.agents/notes')), false)
       for (const file of entryFiles) assert.equal(existsSync(join(root, file)), false, file)
       assert.equal(existsSync(join(root, 'AGENTS.md')), false)
-      assert.deepEqual(readFileSync(join(root, '.agents/config/SCHEMA.md')), readFileSync(join(installed, 'assets/common/SCHEMA.md')))
+      assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(join(installed, 'assets/.agents/references/okf.md')))
       for (const file of packFiles) assert.deepEqual(readFileSync(join(root, contentDir, file)), readFileSync(join(pack, file)), file)
       const links = checkResourceLinks(root, resources)
       const clean = wikiRun(root, 'lint'); assert.equal(clean.code, 0); assert.equal(clean.result.fileCount, 2)
@@ -343,7 +343,8 @@ try {
     }
     for (const [file, body] of [
       ['wiki/OVERVIEW.md', '# User edited\n'],
-      ['.agents/config/SCHEMA.md', '# User public contract\n'],
+      ['.agents/config/SCHEMA.md', '# Previously installed custom OKF rules\n'],
+      ['.agents/references/okf.md', '# User public contract\n'],
       ['wiki/.belveth/SCHEMA.md', '# User Pack contract\n'],
       ['wiki/.belveth/entrance-snippet.md', '# User entrance instructions\n'],
       ['wiki/.belveth/generate.md', '# User generation method\n'],

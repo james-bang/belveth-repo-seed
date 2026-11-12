@@ -64,7 +64,8 @@ test('old root configuration and contracts reject lint, dry-run and init before 
         const before = snapshot(); const failed = run(...args);
         assert.equal(failed.code, 2);
         assert.match(failed.result.failures[0].message, /Root \.belveth\/ is retired/);
-        assert.match(failed.result.failures[0].message, /\.agents\/config\//);
+        assert.ok(failed.result.failures[0].message.includes('.agents/repo-seed-config.yml'));
+        assert.ok(failed.result.failures[0].message.includes('.agents/references/okf.md'));
         assert.deepEqual(snapshot(), before);
       }
     }

@@ -3,12 +3,14 @@ import { readPack } from './read-tree.ts';
 import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from '../formats/markdown.ts';
 import { adaptTranslationPairingRecord } from '../i18n/translation-pairing-record.ts';
 
+export const OKF_REFERENCE = '.agents/references/okf.md';
+
 /** Adapt package-owned source links to installed code without maintaining a generated materials tree. */
 export function readMaterials(packageRoot: string): Map<string, Buffer> {
   const files = new Map<string, Buffer>();
   const assets = join(packageRoot, 'assets');
   for (const directory of ['docs', '.agents']) {
-    for (const [path, bytes] of readPack(join(assets, directory))) files.set(join(directory, path), bytes);
+    for (const [path, bytes] of readPack(join(assets, directory), join(assets, OKF_REFERENCE))) files.set(join(directory, path), bytes);
   }
   for (const [path, bytes] of files) {
     if (!path.endsWith('.md')) continue;

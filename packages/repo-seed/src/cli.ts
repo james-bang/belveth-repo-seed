@@ -38,7 +38,7 @@ const schema = z.object({
 type Config = z.infer<typeof schema>;
 function loadConfig(root: string, pack?: string): { config: Config; fresh: boolean } {
   if (present(projectPath(root, '.belveth'))) {
-    throw new Error('Root .belveth/ is retired; move its runtime configuration to .agents/repo-seed-config.yml and shared contract to .agents/config/SCHEMA.md before running repo-seed; preserve existing settings and review destination conflicts. Wiki-local .belveth/ resources stay with their content.');
+    throw new Error('Root .belveth/ is retired; move its runtime configuration to .agents/repo-seed-config.yml and shared contract to .agents/references/okf.md before running repo-seed; preserve existing settings and review destination conflicts. Wiki-local .belveth/ resources stay with their content.');
   }
   const input = readConfiguration(root);
   const fresh = input === undefined;

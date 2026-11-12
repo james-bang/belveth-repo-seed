@@ -50,7 +50,7 @@ test('public-only seed delivers rules without Wiki configuration or OKF resource
   write('.agents/repo-seed-config.yml', 'checks: [docs]\n');
   assert.equal(run('init').code, 0);
   assert.ok(existsSync(join(root, 'docs/AGENTS.md')));
-  assert.ok(!existsSync(join(root, '.agents/config/SCHEMA.md')));
+  assert.ok(!existsSync(join(root, '.agents/references/okf.md')));
   assert.ok(!existsSync(join(root, 'wiki')));
   assert.ok(!existsSync(join(root, '.agents/notes')));
   assert.ok(!existsSync(join(root, 'AGENTS.md')));

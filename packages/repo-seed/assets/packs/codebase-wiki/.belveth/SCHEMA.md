@@ -20,7 +20,7 @@ Describe the surrounding codebase with source-grounded Markdown, useful diagrams
 
 ## Public contract and task routes
 
-For metadata, provenance, reading judgment and lint exit meanings, read the public contract at `<project-root>/.agents/config/SCHEMA.md`. Resolve `project-root` from the project whose `.agents/repo-seed-config.yml` selected this content directory. The public contract is relative to that project root, not this directory or a fixed number of `../` hops. This location also applies when `content.dir` is nested or uses a name other than `wiki`.
+For metadata, provenance, reading judgment and lint exit meanings, read the public contract at `<project-root>/.agents/references/okf.md`. Resolve `project-root` from the project whose `.agents/repo-seed-config.yml` selected this content directory. The public contract is relative to that project root, not this directory or a fixed number of `../` hops. This location also applies when `content.dir` is nested or uses a name other than `wiki`.
 
 Read only what the task needs; filenames and hidden directories do not cause agents to load contracts automatically.
 

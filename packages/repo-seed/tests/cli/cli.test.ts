@@ -44,7 +44,7 @@ test('dry-run checks resources without creating paths; seed preserves edited con
   assert.equal(existsSync(join(root, '.agents/skills')), false);
   assert.equal(existsSync(join(root, '.agents/notes')), false);
   put(root, 'wiki/OVERVIEW.md', 'hand-written\n');
-  put(root, '.agents/config/SCHEMA.md', 'custom public rules\n');
+  put(root, '.agents/references/okf.md', 'custom public rules\n');
   put(root, 'wiki/.belveth/SCHEMA.md', 'custom Pack rules\n');
   put(root, 'wiki/.belveth/refresh.md', 'custom refresh method\n');
   put(root, '.agents/skills/codebase-wiki/SKILL.md', 'custom method\n');
@@ -66,10 +66,10 @@ test('seed validates all target conflicts before writing', () => {
   assert.equal(run(root, 'init', '--pack', 'codebase-wiki').code, 2); assert.deepEqual(snapshot(root), before);
 });
 test('public contract target conflicts fail before writing project files', () => {
-  const root = host(); mkdirSync(join(root, '.agents/config/SCHEMA.md'), { recursive: true });
+  const root = host(); mkdirSync(join(root, '.agents/references/okf.md'), { recursive: true });
   const before = snapshot(root);
   const out = run(root, 'init', '--pack', 'codebase-wiki');
-  assert.equal(out.code, 2); assert.match(out.result.failures[0].message, /Expected file: .agents\/config\/SCHEMA.md/);
+  assert.equal(out.code, 2); assert.match(out.result.failures[0].message, /Expected file: .agents\/references\/okf\.md/);
   assert.deepEqual(snapshot(root), before);
 });
 test('project escape and dangling symlinks are rejected without outside writes', () => {
@@ -185,13 +185,13 @@ test('editing packaged assets changes new seed output without rebuilding; conten
   put(isolated, 'package.json', '{"type":"module"}'); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   const root = host(); put(root, '.agents/repo-seed-config.yml', 'content:\n  dir: knowledge\npack: codebase-wiki\n');
   const pack = join(isolated, 'assets/packs/codebase-wiki'); const edited = '---\ntype: Overview\n---\n\n# Custom initial page\n';
-  const common = join(isolated, 'assets/common/SCHEMA.md'); const publicContract = '# Custom public contract\r\n';
+  const common = join(isolated, 'assets/.agents/references/okf.md'); const publicContract = '# Custom public contract\r\n';
   writeFileSync(common, publicContract);
   put(pack, 'OVERVIEW.md', edited); put(pack, 'new-section/.belveth/templates/new-page.md', 'new template\n');
   const cli = join(isolated, 'dist/cli.js');
   const execution = spawnSync('node', [cli, 'init', '--project', root, '--json'], { cwd: tmpdir(), encoding: 'utf8' });
   assert.equal(execution.status, 0, execution.stdout + execution.stderr);
-  assert.equal(readFileSync(join(root, '.agents/config/SCHEMA.md'), 'utf8'), publicContract);
+  assert.equal(readFileSync(join(root, '.agents/references/okf.md'), 'utf8'), publicContract);
   assert.equal(readFileSync(join(root, 'knowledge/OVERVIEW.md'), 'utf8'), edited);
   assert.equal(readFileSync(join(root, 'knowledge/new-section/.belveth/templates/new-page.md'), 'utf8'), 'new template\n');
   await t.test('unreadable assets fail preflight without writes', { skip: permissionSkip }, () => {
@@ -356,13 +356,18 @@ test('hidden explicit files remain excluded and Markdownlint cascade reaches the
 
 test('seed plans independent public and Pack resources, preserves config and restores a missing contract', () => {
   const root = host(); config(root); const original = readFileSync(join(root, '.agents/repo-seed-config.yml'));
+  const oldContract = '.agents/config/SCHEMA.md';
+  put(root, oldContract, '# Host OKF customizations\n');
   const plan = run(root, 'init', '--dry-run'); assert.equal(plan.code, 0);
+  assert.ok(!existsSync(join(root, '.agents/references/okf.md')));
   const resources = [...readPack(resolve('assets/packs/codebase-wiki')).keys()].map(path => join('wiki', path));
   assert.ok(plan.result.entries.every((e: any) => e.kind === 'file'));
-  assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/repo-seed-config.yml', '.agents/config/SCHEMA.md', ...resources].sort());
+  assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/repo-seed-config.yml', '.agents/references/okf.md', ...resources].sort());
   assert.equal(run(root, 'init').code, 0); assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), original);
-  rmSync(join(root, '.agents/config/SCHEMA.md')); assert.equal(run(root, 'init').code, 0);
-  assert.deepEqual(readFileSync(join(root, '.agents/config/SCHEMA.md')), readFileSync(resolve('assets/common/SCHEMA.md')));
+  assert.equal(readFileSync(join(root, oldContract), 'utf8'), '# Host OKF customizations\n');
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/.agents/references/okf.md')));
+  rmSync(join(root, '.agents/references/okf.md')); assert.equal(run(root, 'init').code, 0);
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/.agents/references/okf.md')));
   assert.equal(existsSync(join(root, '.belveth')), false);
   assert.equal(existsSync(join(root, '.agents/skills')), false);
   assert.equal(existsSync(join(root, '.agents/notes')), false);
@@ -443,7 +448,7 @@ test('a public contract write failure reports its path and the next seed retries
   await build({ entryPoints: [resolve('src/cli.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
     name: 'test-public-contract-write-failure', setup(builder) {
       builder.onLoad({ filter: /\/write\.ts$/ }, args => ({
-        contents: readFileSync(args.path, 'utf8').replace("try { writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }", "try { if (entry.path === '.agents/config/SCHEMA.md') throw new Error('injected write failure'); writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }"),
+        contents: readFileSync(args.path, 'utf8').replace("try { writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }", "try { if (entry.path === '.agents/references/okf.md') throw new Error('injected write failure'); writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }"),
         loader: 'ts', resolveDir: dirname(args.path),
       }));
     },
@@ -451,11 +456,11 @@ test('a public contract write failure reports its path and the next seed retries
   const root = host();
   const out = spawnSync(process.execPath, [cli, '--project', root, '--json', 'init', '--pack', 'codebase-wiki'], { encoding: 'utf8' });
   assert.equal(out.status, 2); const result = JSON.parse(out.stdout);
-  assert.deepEqual(result.failures, [{ message: 'injected write failure', path: '.agents/config/SCHEMA.md', base: 'project' }]);
+  assert.deepEqual(result.failures, [{ message: 'injected write failure', path: '.agents/references/okf.md', base: 'project' }]);
   assert.ok(result.entries.some((e: any) => e.action === 'created'));
-  assert.ok(result.entries.some((e: any) => e.path === '.agents/config/SCHEMA.md' && e.action === 'create'));
-  assert.equal(existsSync(join(root, '.agents/config/SCHEMA.md')), false);
+  assert.ok(result.entries.some((e: any) => e.path === '.agents/references/okf.md' && e.action === 'create'));
+  assert.equal(existsSync(join(root, '.agents/references/okf.md')), false);
   assert.equal(existsSync(join(root, 'wiki')), false);
   assert.equal(run(root, 'init').code, 0);
-  assert.deepEqual(readFileSync(join(root, '.agents/config/SCHEMA.md')), readFileSync(resolve('assets/common/SCHEMA.md')));
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/.agents/references/okf.md')));
 });
