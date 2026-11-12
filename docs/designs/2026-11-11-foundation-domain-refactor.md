@@ -101,7 +101,7 @@ With the following caller-supplied constraint, title must be a string, so that d
 
 YAML parsing interprets data, Frontmatter adaptation preserves boundaries and field positions, Schema validation executes supplied constraints, and OKF or host configuration chooses those constraints. [OKF field rules](../../packages/repo-seed/src/foundation/okf/frontmatter/registry.ts) and custom schemas loaded by Wiki share this execution capability; each owner retains its rule values.
 
-Use the target name `formats/frontmatter-schema.ts`, without a broad schema directory or expanding it to all configuration validation. Existing root configuration and docs/i18n section validation retain their separate semantics; strict bilingual sidecars do not switch to general YAML validation. [okf.md](../../packages/repo-seed/assets/.agents/references/okf.md) is a format contract for people and agents, not executable JSON Schema.
+Use the target name `formats/frontmatter-schema.ts`, without a broad schema directory or expanding it to all configuration validation. Existing root configuration and docs/i18n section validation retain their separate semantics; strict bilingual sidecars do not switch to general YAML validation. [okf.md](../../packages/repo-seed/assets/foundation/references/okf.md) is a format contract for people and agents, not executable JSON Schema.
 
 Preserve current draft-06, draft-07, 2019-09, 2020-12, default-dialect, reference and compile-failure behavior. This work does not extend schema sources or dialects. Preserve field positions and diagnostic severity under existing checks.
 

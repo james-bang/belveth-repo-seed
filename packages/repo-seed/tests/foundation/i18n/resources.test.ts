@@ -62,7 +62,7 @@ test('explicit missing, external or symlinked terminology fails instead of using
 
 test('prompt snapshots consume configured template and terminology instead of stale defaults', t => {
   const { root, invoke } = fixture(t);
-  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md'), 'utf8');
+  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/foundation/references/i18n/translation-prompt.md'), 'utf8');
   writeFileSync(join(root, 'rules/prompt.md'), template.replace('# Translation Prompt', '# Translation Prompt\n\nSELECTED_PROMPT_MARKER'));
   mkdirSync(join(root, '.agents/references/i18n'), { recursive: true });
   writeFileSync(join(root, '.agents/references/i18n/translation-prompt.md'), 'STALE_DEFAULT_PROMPT');
@@ -82,9 +82,9 @@ test('prompt snapshots consume configured template and terminology instead of st
 test('prompt selection rejects invalid or inaccessible explicit files without fallback', t => {
   const { root, invoke } = fixture(t);
   mkdirSync(join(root, '.agents/references/i18n'), { recursive: true });
-  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md'));
+  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/foundation/references/i18n/translation-prompt.md'));
   writeFileSync(join(root, '.agents/references/i18n/translation-prompt.md'), template);
-  symlinkSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md'), join(root, 'linked-prompt.md'));
+  symlinkSync(resolve(import.meta.dirname, '../../../assets/foundation/references/i18n/translation-prompt.md'), join(root, 'linked-prompt.md'));
   for (const [prompt, expected] of [['missing.md', /ENOENT/], ['../outside.md', /Path outside project/], [join(root, 'rules/prompt.md'), /i18n.prompt/], ['linked-prompt.md', /Symlink is not supported/], ['', /i18n.prompt/], [7, /i18n.prompt/]] as const) {
     writeHostConfig(root, { i18n: { include: ['docs/*.md'], ignore: [], excluded: [], terminology: 'rules/terms.md', prompt } });
     const result = invoke('check-prompt', '--json');
@@ -104,7 +104,7 @@ test('brief does not open an unrelated missing template', t => {
 
 test('unreadable selected terminology and template fail explicitly', { skip: permissionSkip }, t => {
   const { root, invoke } = fixture(t);
-  writeFileSync(join(root, 'rules/prompt.md'), readFileSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md')));
+  writeFileSync(join(root, 'rules/prompt.md'), readFileSync(resolve(import.meta.dirname, '../../../assets/foundation/references/i18n/translation-prompt.md')));
   writeHostConfig(root, { i18n: { include: ['docs/*.md'], ignore: [], excluded: [], terminology: 'rules/terms.md', prompt: 'rules/prompt.md' } });
   for (const file of ['rules/terms.md', 'rules/prompt.md']) {
     chmodSync(join(root, file), 0o000);
@@ -132,7 +132,7 @@ test('prompt contract failures identify the selected input files', t => {
 test('legacy inputs remain usable only when explicitly selected', t => {
   const { root, invoke, refs } = fixture(t);
   mkdirSync(join(root, 'docs/i18n'), { recursive: true });
-  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md'), 'utf8');
+  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/foundation/references/i18n/translation-prompt.md'), 'utf8');
   writeFileSync(join(root, 'docs/i18n/translation-prompt.md'), template.replace('# Translation Prompt', '# Translation Prompt\n\nLEGACY_SELECTED_TEMPLATE'));
   writeFileSync(join(root, 'docs/i18n/terminology.md'), '| English | 中文 |\n|---|---|\n| UniqueDirectory | 保留旧术语标记 |\n');
   writeHostConfig(root, { i18n: { include: ['docs/guide.md'], ignore: [], excluded: [], terminology: 'docs/i18n/terminology.md', prompt: 'docs/i18n/translation-prompt.md' } });
@@ -156,7 +156,7 @@ test('legacy inputs remain usable only when explicitly selected', t => {
 test('init and explicit relocation preserve custom inputs, host comments and recovery records', t => {
   const { root, invoke, refs } = fixture(t);
   mkdirSync(join(root, 'docs/i18n'), { recursive: true });
-  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n/translation-prompt.md'), 'utf8');
+  const template = readFileSync(resolve(import.meta.dirname, '../../../assets/foundation/references/i18n/translation-prompt.md'), 'utf8');
   writeFileSync(join(root, 'docs/i18n/translation-prompt.md'), template.replace('# Translation Prompt', '# Translation Prompt\n\nMIGRATED_CUSTOM_TEMPLATE'));
   writeFileSync(join(root, 'docs/i18n/terminology.md'), '| English | 中文 |\n|---|---|\n| UniqueDirectory | 迁移术语标记 |\n');
   writeFileSync(join(root, 'docs/i18n/host-owned.md'), '# Host-owned reading\n\nKeep this unrelated document.\n');

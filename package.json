@@ -9,7 +9,7 @@
   "packageManager": "pnpm@11.7.0",
   "scripts": {
     "build:cli": "pnpm --filter @belveth/repo-seed build",
-    "test:docs": "node packages/repo-seed/dist/cli.js lint && node packages/repo-seed/dist/cli.js --project packages/repo-seed/assets i18n check-prompt && pnpm run verify-resources",
+    "test:docs": "node packages/repo-seed/dist/cli.js lint && pnpm run verify-resources",
     "lint": "tsc --noEmit --project scripts/maintenance/tsconfig.json && pnpm --filter @belveth/repo-seed lint",
     "test:tools": "pnpm --filter @belveth/repo-seed test",
     "verify-resources": "tsx scripts/maintenance/verify-resources.ts",

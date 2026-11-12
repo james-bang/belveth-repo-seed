@@ -16,7 +16,7 @@ Formats 拥有通用语法、Frontmatter 边界及原文位置、链接、文档
 
 Workspace 拥有宿主路径、发现、配置读取及共享 Git 对象/索引访问。Wiki 拥有字段 Schema 和内容路径约束；CLI 按原字段顺序组合根校验，并选择初始化默认值。未选择 Wiki 时，已提供的无效根字段仍失败；显式 i18n 操作只读取自己需要的分区。i18n 拥有快照 refs 命名、保留、确认时机及合并专属输入选择，通用对象写入不固定 refs。
 
-Adoption 拥有交付树读取、安装链接适配、共享配置计划及缺失文件写入。它调用 i18n 的纯配对记录适配，保留注释、字段顺序与空行。模块保留资源选择。初始化在写入前规划完整目标，保留宿主已有文件/配置，并保留写入竞态及失败行为。Wiki 和 Notes 资源分别归 assets/modules/wiki 和 assets/modules/notes，安装目标仍为配置的内容目录和 .agents/notes。共享资源保留各自选定的宿主落点。
+Adoption 拥有交付树读取、安装链接适配、共享配置计划及缺失文件写入。它调用 i18n 的纯配对记录适配，保留注释、字段顺序与空行。模块保留资源选择。初始化在写入前规划完整目标，保留宿主已有文件/配置，并保留写入竞态及失败行为。Wiki 和 Notes 资源分别归 assets/modules/wiki 和 assets/modules/notes，安装目标仍为配置的内容目录和 .agents/notes。共享 Skills、参考材料和配置模板归 assets/foundation，安装时分别映射到 .agents/skills、.agents/references 和 .agents/repo-seed-config.yml，OKF 仍由 Wiki 选择交付。
 
 允许导入为 formats 到 result，workspace/OKF 到 formats，i18n/checks 到 workspace/formats，adoption 到 i18n/workspace/formats；各组都可使用 result。运行时及类型导入保持无环。中立执行器聚合传入回调，不导入选定政策或模块。CLI 请求选择与入口相邻，使其可以直接测试而无须导入进程入口；它不转发领域操作。随包交付的 i18n Git driver 仍是外部协议适配器。
 

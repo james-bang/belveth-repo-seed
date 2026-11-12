@@ -10,7 +10,7 @@ Status: implemented
 
 ## 决定
 
-[已实施设计](../../../../docs/designs/2026-11-11-i18n-resource-ownership.zh.md)将九份材料统一归入 assets/.agents/references/i18n，并按相同宿主相对位置交付。README 三件套命名为 maintenance，术语、translation-prompt 与 style-samples 保留单文件格式。Foundation/i18n 维护可执行行为和固定检查样例；宿主配置以精确的项目相对路径选择术语与可选模板，缺省读取交付的共享文件。输入缺失或非法时失败，不探测包内或旧路径；brief 只读术语，check-prompt 读二者，纯渲染器接收调用方文本。
+[已实施设计](../../../../docs/designs/2026-11-11-i18n-resource-ownership.zh.md)将九份材料统一归入 assets/foundation/references/i18n，并交付到宿主 .agents/references/i18n。README 三件套命名为 maintenance，术语、translation-prompt 与 style-samples 保留单文件格式。Foundation/i18n 维护可执行行为和固定检查样例；宿主配置以精确的项目相对路径选择术语与可选模板，缺省读取交付的共享文件。输入缺失或非法时失败，不探测包内或旧路径；brief 只读术语，check-prompt 读二者，纯渲染器接收调用方文本。
 
 各现有 Skill 按任务声明读取方式：日常双语文档读取维护约定、规则和选定术语，按需读取语体样例；显式整篇翻译还读取选定模板，简报更新优先使用内联工作集。其他 Skill 读取适用参考，不隐式调用翻译。保留两个调用开关及本地 OpenAI 保护，不新增 Skill、模型服务、资源注册表或仅供包内使用的输入树。
 

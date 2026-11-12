@@ -73,7 +73,7 @@ test('shared YAML syntax errors identify the same authoritative file for each co
 test('prompt validation has no runtime-configuration prerequisite', t => {
   const { root, run } = host(t);
   mkdirSync(join(root, '.agents/references/i18n'), { recursive: true });
-  for (const file of ['translation-prompt.md', 'terminology.md']) cpSync(resolve(import.meta.dirname, '../../../assets/.agents/references/i18n', file), join(root, '.agents/references/i18n', file));
+  for (const file of ['translation-prompt.md', 'terminology.md']) cpSync(resolve(import.meta.dirname, '../../../assets/foundation/references/i18n', file), join(root, '.agents/references/i18n', file));
   assert.equal(existsSync(join(root, configPath)), false);
   assert.equal(run('i18n', 'check-prompt').code, 0);
 });

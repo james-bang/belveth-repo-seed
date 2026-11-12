@@ -21,7 +21,7 @@ description: "通过原生 Markdownlint 配置、OKF 规则和选定 Schema 校�
 
 checks 包含 wiki 时执行 Wiki 领域。正文位于配置的 content.dir 下，项目忽略规则同时约束扫描与显式目标。隐藏资源、node_modules、符号链接和 Skill 目录不进入知识扫描。无效配置或空选定范围属于执行失败。
 
-项目级规则检查选定文件集合。每份 Markdown 文档接受 Frontmatter 语法、[OKF 规则](../../../assets/.agents/references/okf.md)与适用的项目 Schema 检查，随后执行 Markdownlint。语法问题阻止该文档依赖元数据的检查，Markdownlint 仍独立执行。最近的原生 Markdownlint 配置由 [markdown-config.ts](../../foundation/checks/markdownlint/config.ts)解析，继承受项目边界约束，可执行配置被拒绝。
+项目级规则检查选定文件集合。每份 Markdown 文档接受 Frontmatter 语法、[OKF 规则](../../../assets/foundation/references/okf.md)与适用的项目 Schema 检查，随后执行 Markdownlint。语法问题阻止该文档依赖元数据的检查，Markdownlint 仍独立执行。最近的原生 Markdownlint 配置由 [markdown-config.ts](../../foundation/checks/markdownlint/config.ts)解析，继承受项目边界约束，可执行配置被拒绝。
 
 [lint.ts](lint.ts)通过共享[结果契约](../../foundation/result.ts)返回文档问题、执行失败与实际覆盖。CLI 退出码 0、1、2 分别表示干净完成、发现问题和执行失败。公开诊断使用相对项目根的文件路径及从一开始的行列位置。规则匹配仍使用相对内容根的名称，执行失败保留其声明的路径基准。检查保留宿主正文。
 

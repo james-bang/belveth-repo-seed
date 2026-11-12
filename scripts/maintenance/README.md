@@ -49,7 +49,7 @@ The maintainer performs exits explicitly; the seed preflight only reads the host
    pnpm run check:exit --host /absolute/host/root --retain foundation,i18n --base <trusted-full-commit-sha>
    ```
 
-4. After preflight passes, update host task routing and valid inbound references, then adjust scanning and composed commands. Handle [i18n scope or capability exit](../../packages/repo-seed/assets/.agents/references/i18n/maintenance.md#leave-and-rejoin) separately. Restore registrations through their owning procedure before removing unused tools. Remove only reviewed, explicitly listed delivered files with no retained consumer; never recursively delete a content directory.
+4. After preflight passes, update host task routing and valid inbound references, then adjust scanning and composed commands. Handle [i18n scope or capability exit](../../packages/repo-seed/assets/foundation/references/i18n/maintenance.md#leave-and-rejoin) separately. Restore registrations through their owning procedure before removing unused tools. Remove only reviewed, explicitly listed delivered files with no retained consumer; never recursively delete a content directory.
 5. Run the remaining documentation checks and actual business tasks. Exercise a relevant violation through the real aggregate for each continuing protection, then restore the valid input and rerun. Checker files and a successful empty command do not prove protection. Compare retained content, history, configuration and unrelated work with the recorded state.
 6. If an adjustment fails, retain its diagnostics, restore only this change's files, routes and configuration values, and validate the original combination. Do not reset the whole host or overwrite unrelated work. Resolve a configuration conflict or unfinished merge before retrying.
 
@@ -67,7 +67,7 @@ List the tasks, inputs, outputs, failure behavior, content maintenance and histo
 
 Replacing a supplied writing method requires a host-owned convention for audience, prerequisites, operations, results, recovery and maintenance. Adapt retained documents, repair their references and execute their tasks and rejection/recovery paths before withdrawing unused material. A same-named file, successful empty checker or unowned document does not establish replacement.
 
-Notes and i18n substitutes must preserve their complete consumer obligations, data and historical protection under their [Notes](../../packages/repo-seed/assets/modules/notes/README.md) and [i18n](../../packages/repo-seed/assets/.agents/references/i18n/maintenance.md) rules. Retain the original capability when that evidence is missing. These procedures do not certify arbitrary third-party implementations or provide an installer, uninstaller or automatic language/package pruning.
+Notes and i18n substitutes must preserve their complete consumer obligations, data and historical protection under their [Notes](../../packages/repo-seed/assets/modules/notes/README.md) and [i18n](../../packages/repo-seed/assets/foundation/references/i18n/maintenance.md) rules. Retain the original capability when that evidence is missing. These procedures do not certify arbitrary third-party implementations or provide an installer, uninstaller or automatic language/package pruning.
 
 ## Dev Note
 

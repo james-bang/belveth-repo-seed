@@ -42,7 +42,7 @@ pnpm run test:docs
 
 ## 维护文档
 
-规则在 `packages/repo-seed/assets` 编辑，工具在 `packages/repo-seed/src` 编辑。根指令直接链接包内资源。项目当前架构和产品设计见[项目文档](docs/README.zh.md)。`docs/` 项目正文与 `packages/repo-seed/assets/` 交付规则分别维护。根项目输入选择采用的共享术语及模板，包源提示词检查显式选择 assets。根 Skills 和 Notes 规则是采用副本，源文件变化后手动审查并同步。实际 Notes 与冻结归档保留根目录归属。遵循 [i18n](packages/repo-seed/assets/.agents/references/i18n/maintenance.zh.md)，只确认已审查配对：
+规则在 `packages/repo-seed/assets` 编辑，工具在 `packages/repo-seed/src` 编辑。根指令直接链接包内资源。项目当前架构和产品设计见[项目文档](docs/README.zh.md)。`docs/` 项目正文与 `packages/repo-seed/assets/` 交付规则分别维护。根项目输入选择采用的共享术语及模板，包源提示词检查使用按交付路径组装的临时宿主。根 Skills 和 Notes 规则是采用副本，源文件变化后手动审查并同步。实际 Notes 与冻结归档保留根目录归属。遵循 [i18n](packages/repo-seed/assets/foundation/references/i18n/maintenance.zh.md)，只确认已审查配对：
 
 ```sh
 pnpm exec repo-seed i18n confirm README.md

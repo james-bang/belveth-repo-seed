@@ -22,7 +22,7 @@ test('resource adaptation preserves every literal code example', () => {
   for (const [path, bytes] of readMaterials(resolve(import.meta.dirname, '../..'))) {
     if (!path.endsWith('.md')) continue;
     const sourcePath = path.startsWith('.agents/notes/')
-      ? path.replace('.agents/notes/', 'modules/notes/') : path;
+      ? path.replace('.agents/notes/', 'modules/notes/') : path.replace('.agents/', 'foundation/');
     const source = readFileSync(resolve(import.meta.dirname, '../../assets', sourcePath), 'utf8');
     assert.deepEqual(literals(bytes.toString()), literals(source), path);
   }
@@ -41,8 +41,8 @@ function host(t: { after: (fn: () => void) => void }) {
 
 test('resource relocation preserves URL suffixes, directory links and local fragments', t => {
   const { root, write } = host(t);
-  write('assets/.agents/references/guide.md', '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](../../modules/notes/README.md?view=cli#format)\n');
-  write('assets/modules/notes/README.md', '# Notes\n\n[Guide](../../.agents/references/guide.md#guide)\n');
+  write('assets/foundation/references/guide.md', '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](../../modules/notes/README.md?view=cli#format)\n');
+  write('assets/modules/notes/README.md', '# Notes\n\n[Guide](../../foundation/references/guide.md#guide)\n');
   const files = readMaterials(root);
   assert.equal(files.get('.agents/references/guide.md')!.toString(), '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](../notes/README.md?view=cli#format)\n');
   assert.equal(files.get('.agents/notes/README.md')!.toString(), '# Notes\n\n[Guide](../references/guide.md#guide)\n');

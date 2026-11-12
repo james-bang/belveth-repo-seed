@@ -75,7 +75,7 @@ npx --no-install repo-seed lint
 
 Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。已有 `@belveth/cli` 宿主需要更新依赖和源码链接，将 `bv seed` 改为 `repo-seed init`，其他 `bv` 调用改为 `repo-seed`。已注册的 Git driver 按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)更新。审查并合并已采用的指令与 Skills，保留宿主定制；init 保留已有文件，不修复其中的链接。新命令、源码链接和宿主检查可用后，再移除旧依赖。现有配置、配对记录、Notes 封存和 Git 历史保留原归属。旧命令与旧子命令不提供转发别名。
 
-共享文档标准交付到 .agents/references/documentation-standard.md。共享 i18n 规则、术语及模板从 assets/.agents/references/i18n 交付到宿主 .agents/references/i18n，与共享 Skills 并列，不因双语范围选择而删减。已有配置缺少 checks 时仍只选择 Wiki；重复 init 保留已有文件，不合并范围、术语或定制模板。
+共享文档标准交付到 .agents/references/documentation-standard.md。共享 i18n 规则、术语及模板从 assets/foundation/references/i18n 交付到宿主 .agents/references/i18n，与共享 Skills 并列，不因双语范围选择而删减。已有配置缺少 checks 时仍只选择 Wiki；重复 init 保留已有文件，不合并范围、术语或定制模板。
 
 从 docs/AGENTS 三件套升级时，保留宿主已有指令、译文和配对历史。先运行 `repo-seed init --dry-run`，再运行 `repo-seed init` 交付缺失的参考文件。对照旧副本审阅新标准，把项目专属规则留在 docs/AGENTS.md，让根 AGENTS.md、已采用的 Skills、Notes 和其他可编辑链接指向共享标准。迁移适用的 docs.budgets 条目，并核对保留和移动的配对是否处于预期 i18n 范围。运行 `repo-seed lint` 并检查选定配对后，再退役已被承接的副本。
 
@@ -101,7 +101,9 @@ Agent 与工具通过统一配置的 i18n.terminology 选择术语，通过可�
 
 ### 维护包内资源
 
-框架契约由 [assets/.agents/references/okf.md](assets/.agents/references/okf.md) 维护。内置 Pack 是 `assets/modules/wiki/` 下的普通文件树，以 [.belveth/SCHEMA.md](assets/modules/wiki/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
+共享 Skills、参考材料和统一配置模板在 assets/foundation 维护，初始化时映射到 .agents/skills、.agents/references 和 .agents/repo-seed-config.yml。Notes 规则在 assets/modules/notes 维护，选中后交付到 .agents/notes。codebase-wiki Pack 在 assets/modules/wiki 维护，交付到 content.dir。调整包内布局不会搬迁已有宿主文件。
+
+框架契约由 [assets/foundation/references/okf.md](assets/foundation/references/okf.md) 维护。内置 Pack 是 `assets/modules/wiki/` 下的普通文件树，以 [.belveth/SCHEMA.md](assets/modules/wiki/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
 
 <a id="configure-checks"></a>
 
@@ -129,7 +131,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 ### 共享运行配置
 
-唯一的 [.agents/repo-seed-config.yml 模板](assets/.agents/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
+唯一的 [.agents/repo-seed-config.yml 模板](assets/foundation/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
 
 迁移时，将 `.agents/config/config.yml` 根字段、旧 Markdown 范围的 include/ignore 与预算表合入 `docs`，旧配对清单合入 `i18n`。保留全部列表、路径、限额、例外、术语及 Schema 映射。先预览 YAML 转换，在隔离宿主用新 CLI 验证，再同批建立新文件并移除四份旧输入。旧 YAML 或 JSON 输入会触发明确迁移错误，没有回退或第二来源。保留本地 Schema 文件。已有 Wiki 将 `.agents/config/SCHEMA.md` 与旧版安装包比对。先用 `repo-seed init --dry-run` 预览，再运行 `repo-seed init` 并打开完整的 `.agents/references/okf.md`。合入定制规则，更新已采用的 Pack 契约、入口片段及宿主链接。核对这些入口并运行 `repo-seed lint` 后再退役旧副本。旧目录仅在变空后移除。根 `.belveth/` 宿主将同样的值归入新文件，公共契约归 `.agents/references/okf.md`，先审查目标冲突。Wiki 内部 `.belveth/` 资源及根 `.belvethignore` 保持位置。
 

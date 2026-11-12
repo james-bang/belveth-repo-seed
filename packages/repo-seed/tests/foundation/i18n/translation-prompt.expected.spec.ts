@@ -1,20 +1,24 @@
 /** Runnable keyless snapshot for the assembled translation request and consumed response. */
 
+import { materialFixture } from '../../acceptance/adoption/package-install.ts'
+import { rmSync } from 'node:fs'
 import { execFile } from 'node:child_process'
 import { access, mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 
 const execFileAsync = promisify(execFile)
 const root = resolve(import.meta.dirname, '../../..')
+const project = materialFixture()
+afterAll(() => rmSync(project, { recursive: true, force: true }))
 const expected = join(root, 'tests/foundation/i18n/snapshots/translation-prompt-v4/request-response.expected.json')
 const refreshing = process.env.DSH_SNAPSHOT === 'record' || process.env.DSH_SNAPSHOT === 'refresh'
 
 describe('translation prompt runnable snapshot', () => {
   it('assembles the reviewed examples and consumes a recorded new-pair response', async () => {
     const { stdout, stderr } = await execFileAsync(process.execPath, [
-      join(root, 'dist/cli.js'), '--project', join(root, 'assets'), 'i18n', 'check-prompt',
+      join(root, 'dist/cli.js'), '--project', project, 'i18n', 'check-prompt',
       '--snapshot',
     ], { cwd: root, maxBuffer: 4 * 1024 * 1024 })
     expect(stderr).toBe('')

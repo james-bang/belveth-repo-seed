@@ -14,7 +14,7 @@ Wiki 与 Legacy 分包重复维护安装、路由和交付状态。固定组合�
 
 资源在 [assets](../../../../packages/repo-seed/assets) 保留唯一可编辑源。seed 创建缺失文件、适配真实资源链接，并保留已有宿主文件。根指令显式合并；安装和检查不注册 Git 设置。仓库专用资源验证检查实际交付，退出预检保留历史保护，无须通用依赖遍历。
 
-只有启用 Wiki 时才交付 [OKF 参考规范](../../../../packages/repo-seed/assets/.agents/references/okf.md)，宿主相对路径为 .agents/references/okf.md。无论 Wiki 位于何处，Pack 都引导读者从项目根找到这份规范。本地 JSON Schema 仍是 lint 的独立输入。
+只有启用 Wiki 时才交付 [OKF 参考规范](../../../../packages/repo-seed/assets/foundation/references/okf.md)，宿主相对路径为 .agents/references/okf.md。无论 Wiki 位于何处，Pack 都引导读者从项目根找到这份规范。本地 JSON Schema 仍是 lint 的独立输入。
 
 Pack 资源使用相对路径直接对应生成内容树的普通 Markdown/YAML 文件；seed 使用普通数据和函数，不引入映射清单、模板引擎或自定义 Pack 接口。[CLI 契约](../../../../packages/repo-seed/README.zh.md)和 [Pack 契约](../../../../packages/repo-seed/assets/modules/wiki/.belveth/SCHEMA.md)维护当前配置、静态规则与手动入口接入。通用插件仍为提案。选择性上游行为测试、本地契约测试与独立安装包检查提供不同证据；[测试映射](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-tests-20260923%2Fupstream-cases.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-tests-20260923/upstream-cases.md")记录保留与排除的案例。权限相关跳过属于未覆盖，机械检查不能证明 Agent 工作流完成或内容质量。
 

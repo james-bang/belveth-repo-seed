@@ -119,7 +119,7 @@ i18n:
 
 共享文件归 foundation。退出 i18n 时，先处理双语义务，再调整其分区与相应检查选择，不得删除整个文件或其他能力设置。接入清单、条件链接及实际退出/重新采用验收按分区归属维护，不再用文件存在推断已采用 i18n。暂存检查读取索引中的统一配置；合并保持现有索引/工作区选择，选中配置未解决或无效时失败，不借用另一输入平面。
 
-交付默认值由 `assets/.agents/repo-seed-config.yml` 一份模板维护，替代三份 JSON 模板。初始化只组合一次该模板与选定宿主/模块值，不先生成根配置再被普通材料复制覆盖。重复初始化保留既有宿主配置，局部接入/退出只调整相关分区。不新增第二份材料清单或模板引擎。
+交付默认值由 `assets/foundation/repo-seed-config.yml` 一份模板维护，替代三份 JSON 模板。初始化只组合一次该模板与选定宿主/模块值，不先生成根配置再被普通材料复制覆盖。重复初始化保留既有宿主配置，局部接入/退出只调整相关分区。不新增第二份材料清单或模板引擎。
 
 配置值与格式契约、生命周期证据分开。文档配对 sidecar、快照 refs、实际 Notes、冻结归档及封存清单保留既有位置和格式；它们是数据，不内联到此文件。旧 `.agents/config/` 目录仅在变空后删除；保留 Wiki 格式契约等无关材料。示例不改变本仓库当前声明的双语义务。
 
@@ -226,7 +226,7 @@ YAML 语法错误仍阻止该文档的 OKF 与 Schema 检查，Markdownlint 仍�
 
 ### 安装与资源
 
-包名、`repo-seed` 命令、`dist/cli.js`、Node 版本要求和单包交付方式保持不变。以基线 `assets/` 的 116 份资源核对范围，三份旧配置模板由一份统一模板承接，新的 `.agents/repo-seed-config.yml` 成为其唯一生成目标。其他宿主交付位置保持稳定，只调整明确列入范围的配置、迁移链接及对应双语记录，无关资源正文保持字节；[通用契约](../../packages/repo-seed/assets/.agents/references/okf.md)、Wiki Pack 与 docs/.agents 的宿主映射无需跟随代码镜像重排。资源 AST 链接适配和交付版本 sidecar 计算保持原语义，不引入第二份材料清单或模板引擎。
+包名、`repo-seed` 命令、`dist/cli.js`、Node 版本要求和单包交付方式保持不变。以基线 `assets/` 的 116 份资源核对范围，三份旧配置模板由一份统一模板承接，新的 `.agents/repo-seed-config.yml` 成为其唯一生成目标。其他宿主交付位置保持稳定，只调整明确列入范围的配置、迁移链接及对应双语记录，无关资源正文保持字节；[通用契约](../../packages/repo-seed/assets/foundation/references/okf.md)、Wiki Pack 与 docs/.agents 的宿主映射无需跟随代码镜像重排。资源 AST 链接适配和交付版本 sidecar 计算保持原语义，不引入第二份材料清单或模板引擎。
 
 合并 launcher 归 `src/foundation/i18n/merge-translation-pairing-driver.sh`，通过稳定安装位置定位 `../../../dist/cli.js`，保留运行时不可用时的既有冲突行为。Git 注册可以直接指定该文件，因此不需要包级 bin 目录、新增交付分组或 npm 命令。这个 shell 进程入口可以启动 bundle CLI；TypeScript 实现仍遵循源码导入方向，并接收显式包路径。i18n 源码及说明的正式链接指向 `src/foundation/i18n/`，八份运行样例移至 `src/foundation/i18n/examples/translation-prompt/` 并保持字节；提示词预期 JSON 不变。纯测试继续不随包安装，真实 tarball 必须匹配当前对应源码和资源。
 

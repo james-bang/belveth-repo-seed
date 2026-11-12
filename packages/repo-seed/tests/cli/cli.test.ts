@@ -185,7 +185,7 @@ test('editing packaged assets changes new seed output without rebuilding; conten
   put(isolated, 'package.json', '{"type":"module"}'); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   const root = host(); put(root, '.agents/repo-seed-config.yml', 'content:\n  dir: knowledge\npack: codebase-wiki\n');
   const pack = join(isolated, 'assets/modules/wiki'); const edited = '---\ntype: Overview\n---\n\n# Custom initial page\n';
-  const common = join(isolated, 'assets/.agents/references/okf.md'); const publicContract = '# Custom public contract\r\n';
+  const common = join(isolated, 'assets/foundation/references/okf.md'); const publicContract = '# Custom public contract\r\n';
   writeFileSync(common, publicContract);
   put(pack, 'OVERVIEW.md', edited); put(pack, 'new-section/.belveth/templates/new-page.md', 'new template\n');
   const cli = join(isolated, 'dist/cli.js');
@@ -365,9 +365,9 @@ test('seed plans independent public and Pack resources, preserves config and res
   assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/repo-seed-config.yml', '.agents/references/okf.md', ...resources].sort());
   assert.equal(run(root, 'init').code, 0); assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), original);
   assert.equal(readFileSync(join(root, oldContract), 'utf8'), '# Host OKF customizations\n');
-  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/.agents/references/okf.md')));
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/foundation/references/okf.md')));
   rmSync(join(root, '.agents/references/okf.md')); assert.equal(run(root, 'init').code, 0);
-  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/.agents/references/okf.md')));
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/foundation/references/okf.md')));
   assert.equal(existsSync(join(root, '.belveth')), false);
   assert.equal(existsSync(join(root, '.agents/skills')), false);
   assert.equal(existsSync(join(root, '.agents/notes')), false);
@@ -462,5 +462,5 @@ test('a public contract write failure reports its path and the next seed retries
   assert.equal(existsSync(join(root, '.agents/references/okf.md')), false);
   assert.equal(existsSync(join(root, 'wiki')), false);
   assert.equal(run(root, 'init').code, 0);
-  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/.agents/references/okf.md')));
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/foundation/references/okf.md')));
 });

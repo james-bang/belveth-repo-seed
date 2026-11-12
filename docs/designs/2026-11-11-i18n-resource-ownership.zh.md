@@ -8,7 +8,7 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 
 ## 摘要
 
-将现有九个 i18n 材料文件统一归入 assets/.agents/references/i18n，包含术语及 translation-prompt.md；宿主接入后位于 .agents/references/i18n。Agent 与工具通过同一配置选择同一份宿主文件，各 Skill 明确何时读哪些材料。模板兼有共享参考与可执行渲染契约用途，不迁入 src。
+将现有九个 i18n 材料文件统一归入 assets/foundation/references/i18n，包含术语及 translation-prompt.md；宿主接入后位于 .agents/references/i18n。Agent 与工具通过同一配置选择同一份宿主文件，各 Skill 明确何时读哪些材料。模板兼有共享参考与可执行渲染契约用途，不迁入 src。
 
 - 日期：2026-11-11。
 - 状态：implemented。0～5 批按 PDCA、独立 Fresh Review 及范围提交执行，未过滤完整验收八项全部通过。
@@ -52,7 +52,7 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 | 上游说明及历史决定 | [配对约定](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/docs/i18n/README.md)链接模板，[冻结的协议决定](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/notes/archived/process/2026-07-23-translation-prompt-v4-contract.md)解释校准及兼容 | 共享参考归属需要覆盖多个读者 |
 | 上游检查器及测试 | [检查器](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/scripts/verify-translation-prompt.ts)读取文件，doc-sync 执行它，测试覆盖渲染及预录响应 | 模板是持续受检查的输入，不是无人引用文件 |
 | Repo Seed 工具 | [brief](../../packages/repo-seed/src/foundation/i18n/gen-translation-brief.ts)选择术语，[check-prompt](../../packages/repo-seed/src/foundation/i18n/verify-translation-prompt.ts)读取选定术语及模板，[解析器](../../packages/repo-seed/src/foundation/i18n/translation-pairing.ts)支持 terminology 和可选 prompt | Agent 与工具共用配置中的精确宿主路径 |
-| Repo Seed Agent 流程 | [已采用 Skill 源文件](../../packages/repo-seed/assets/.agents/skills/dsh-translate-docs/SKILL.md)同样将模板列入整篇翻译来源 | 修复该阅读入口，保留显式调用边界 |
+| Repo Seed Agent 流程 | [已采用 Skill 源文件](../../packages/repo-seed/assets/foundation/skills/dsh-translate-docs/SKILL.md)同样将模板列入整篇翻译来源 | 修复该阅读入口，保留显式调用边界 |
 
 上游历史提交记录六篇 cookbook（[3d0ad3db3e](https://github.com/deepseek-ai/deepseek-harness/commit/3d0ad3db3e4002c565f7d592a152429e306843f7)）、五篇核心文档（[ec47f2e40f](https://github.com/deepseek-ai/deepseek-harness/commit/ec47f2e40fdfbff3809ad1db874f9d5df9db33c4)）及 146 组 RFC 配对（[2565133af3](https://github.com/deepseek-ai/deepseek-harness/commit/2565133af3840bfe6dae4b7284eb796718d02171)）由进仓流水线产出。当前检查到的仓库保留渲染/检查/测试消费方，未发现持续维护的模型调用翻译入口。这些事实应分别表述，都不能据此说模板未被使用。
 
@@ -65,7 +65,7 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 ```text
 packages/repo-seed/
 ├─ assets/
-│  └─ .agents/
+│  └─ foundation/
 │     ├─ skills/
 │     │  └─ existing Skills
 │     └─ references/
@@ -151,7 +151,7 @@ Agent 与工具遵循同一选择，不让 Agent 读宿主副本而 CLI 偷读�
 
 文件访问复用既有项目路径校验。已提供的坏配置失败；空路径、绝对路径、越界、经过符号链接以及选定文件缺失/不可读均失败，不回退。brief 不读取提示词正文，也不要求其文件存在；check/confirm/merge 不读取二者正文。仅当内容范围会覆盖不应配对的定制输入时，才按精确路径豁免。
 
-check-prompt 仍可独立校验契约，执行它不代表采用 i18n。没有 i18n 分区时，可校验显式项目根下的默认参考文件，缺文件明确报错；校验包源材料时，显式将包 assets 选为项目根，与本仓库已有检查入口一致。不探测 node_modules、其他安装版本或旧 docs/i18n，保留宿主其他配置及注释。
+check-prompt 仍可独立校验契约，执行它不代表采用 i18n。没有 i18n 分区时，可校验显式项目根下的默认参考文件，缺文件明确报错；校验包源材料时，在按安装路径组装的临时宿主中执行，参考文件查找遵循实际交付路径。不探测 node_modules、其他安装版本或旧 docs/i18n，保留宿主其他配置及注释。
 
 <a id="tools"></a>
 
@@ -173,7 +173,7 @@ check-prompt 仍可独立校验契约，执行它不代表采用 i18n。没有 i
 
 ## 交付、链接与语言范围
 
-现有[材料读取器](../../packages/repo-seed/src/foundation/adoption/materials.ts)已经遍历 assets/.agents，九个参考文件可直接复用交付树。init 将其与共享 Skills、所选模块材料一起交付，停止创建宿主 docs/i18n，不默认创建定制目录；保留已有文件保护，init 不成为升级命令或自动宿主 AGENTS 编辑器。
+现有[材料读取器](../../packages/repo-seed/src/foundation/adoption/materials.ts)已经遍历 assets/foundation，九个参考文件可直接复用交付树。init 将其与共享 Skills、所选模块材料一起交付，停止创建宿主 docs/i18n，不默认创建定制目录；保留已有文件保护，init 不成为升级命令或自动宿主 AGENTS 编辑器。
 
 同批更新源文件及采用副本的相对链接，覆盖 Skill 默认入口、maintenance 导航、模板说明、工具 README 和活动入站链接。默认输入均交付到宿主，无需为仅包内存在的 i18n 文件新增链接分流；指向执行源码的链接仍按既有安装包适配，并用真实安装验证。保留语言、query/fragment 及源码 offset 语义，适配 sidecar 对应适配后的字节。
 
@@ -238,7 +238,7 @@ check-prompt 仍可独立校验契约，执行它不代表采用 i18n。没有 i
 |---|---|
 | 阅读入口 | 各适用 Skill 直接链接独立参考，整篇翻译明确读模板，简报更新不要求全量语料 |
 | 调用边界 | frontmatter 两个开关及本地 OpenAI 政策保留，读取参考不串联手动 Skill |
-| 默认输入 | 新接入宿主只有一份选定术语/模板，Agent 指令与 CLI 解析相同路径，包材料检查显式选择 assets |
+| 默认输入 | 新接入宿主只有一份选定术语/模板，Agent 指令与 CLI 解析相同路径，包材料检查使用组装后的宿主路径 |
 | 定制输入 | 用独有术语/模板标记证明实际消费配置文件，未选默认副本不影响输出，输入缺失失败 |
 | 提示词行为 | 默认渲染请求/预录响应逐字节不变，定制另设用例，不增加模型调用 |
 | 交付/范围 | 九文件、适配 sidecar/链接通过真实打包及嵌套根验证，单语项目不增加内容配对义务 |

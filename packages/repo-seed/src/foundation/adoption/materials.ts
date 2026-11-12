@@ -10,12 +10,12 @@ export function readMaterials(packageRoot: string): Map<string, Buffer> {
   const files = new Map<string, Buffer>();
   const assets = join(packageRoot, 'assets');
   const roots = [
-    { source: join(assets, '.agents'), destination: '.agents' },
+    { source: join(assets, 'foundation'), destination: '.agents' },
     { source: join(assets, 'modules/notes'), destination: '.agents/notes' },
   ];
   const sources = new Map<string, string>();
   for (const tree of roots) {
-    for (const [path, bytes] of readPack(tree.source, join(assets, OKF_REFERENCE))) {
+    for (const [path, bytes] of readPack(tree.source, join(assets, 'foundation/references/okf.md'))) {
       const destination = join(tree.destination, path);
       files.set(destination, bytes);
       sources.set(destination, join(tree.source, path));

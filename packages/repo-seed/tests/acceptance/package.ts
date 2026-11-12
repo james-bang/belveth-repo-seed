@@ -144,13 +144,13 @@ try {
   assert.ok(existsSync(join(pkg, 'src/modules/notes/verify-archived-agent-notes.ts')))
   assert.ok(existsSync(join(pkg, 'src/foundation/i18n/merge-translation-pairing-driver.sh')))
   assert.ok(!existsSync(join(pkg, 'src/upstream')))
-  for (const directory of ['assets/common', 'assets/docs']) assert.ok(!existsSync(join(pkg, directory)), `retired asset directory shipped: ${directory}`)
+  for (const directory of ['assets/common', 'assets/docs', 'assets/.agents', 'assets/packs']) assert.ok(!existsSync(join(pkg, directory)), `retired asset directory shipped: ${directory}`)
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(pkg, 'src/markdown-config.ts')))
   for (const old of ['seed.ts', 'lint.ts', 'resources.ts', 'pack.ts', 'operations']) assert.ok(!existsSync(join(pkg, 'src', old)));
   for (const current of ['foundation/adoption/write.ts', 'foundation/adoption/materials.ts', 'foundation/checks/run.ts', 'modules/wiki/resources.ts', 'modules/notes/resources.ts']) assert.ok(existsSync(join(pkg, 'src', current)));
   assert.ok(existsSync(join(pkg, 'licenses/DSH-MIT.txt')))
-  assert.ok(existsSync(join(pkg, 'assets/.agents/repo-seed-config.yml')))
+  assert.ok(existsSync(join(pkg, 'assets/foundation/repo-seed-config.yml')))
   const before = inventory(pkg)
   const minimal = join(directory, 'existing documents')
   mkdirSync(minimal)
@@ -282,8 +282,8 @@ try {
       assert.ok(target.startsWith(`${installer}/`), `Dependency escapes installation: ${target}`)
     }
     assert.equal(existsSync(join(installed, 'assets/skills')), false)
-    assert.equal(existsSync(join(installed, 'assets/.agents/skills/codebase-wiki')), false)
-    assert.equal(existsSync(join(installed, 'assets/.agents/skills/okf')), false)
+    assert.equal(existsSync(join(installed, 'assets/foundation/skills/codebase-wiki')), false)
+    assert.equal(existsSync(join(installed, 'assets/foundation/skills/okf')), false)
     wikiChecks.push('real tarball and dependencies installed without workspace links; all asset paths and bytes match')
     const executable = join(installer, 'node_modules/.bin/repo-seed')
     function wikiRun(root: string, ...args: string[]): { code: number | null; result: Result } {
@@ -327,7 +327,7 @@ try {
       assert.equal(existsSync(join(root, '.agents/notes')), false)
       for (const file of entryFiles) assert.equal(existsSync(join(root, file)), false, file)
       assert.equal(existsSync(join(root, 'AGENTS.md')), false)
-      assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(join(installed, 'assets/.agents/references/okf.md')))
+      assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(join(installed, 'assets/foundation/references/okf.md')))
       for (const file of packFiles) assert.deepEqual(readFileSync(join(root, contentDir, file)), readFileSync(join(pack, file)), file)
       const links = checkResourceLinks(root, resources)
       const clean = wikiRun(root, 'lint'); assert.equal(clean.code, 0); assert.equal(clean.result.fileCount, 2)

@@ -8,7 +8,7 @@ English | [中文](2026-11-11-i18n-resource-ownership.zh.md)
 
 ## Summary
 
-Put all nine existing i18n material files in assets/.agents/references/i18n, including terminology and translation-prompt.md. Adopted hosts receive them at .agents/references/i18n. Agents and tools select the same host files through one configuration; each Skill states when to read which material. The template remains shared reference material with an executable rendering contract and is not moved into src.
+Put all nine existing i18n material files in assets/foundation/references/i18n, including terminology and translation-prompt.md. Adopted hosts receive them at .agents/references/i18n. Agents and tools select the same host files through one configuration; each Skill states when to read which material. The template remains shared reference material with an executable rendering contract and is not moved into src.
 
 - Date: 2026-11-11.
 - Status: implemented. Batches 0–5 follow PDCA, independent Fresh Review and scoped commits. Unfiltered complete acceptance passed all eight checks.
@@ -52,7 +52,7 @@ The upstream basis is `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`. Its current tr
 | Upstream documentation and historical decisions | The [pairing contract](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/docs/i18n/README.md) links the template; [the archived protocol decision](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/notes/archived/process/2026-07-23-translation-prompt-v4-contract.md) explains calibration and compatibility | Shared reference ownership covers multiple readers |
 | Upstream checker and tests | [The checker](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/scripts/verify-translation-prompt.ts) reads the file; doc-sync runs it; tests exercise rendering and recorded responses | The template is an actively checked input, not an unreferenced file |
 | Repo Seed tools | [brief](../../packages/repo-seed/src/foundation/i18n/gen-translation-brief.ts) selects terminology; [check-prompt](../../packages/repo-seed/src/foundation/i18n/verify-translation-prompt.ts) reads selected terminology and template; [the parser](../../packages/repo-seed/src/foundation/i18n/translation-pairing.ts) accepts terminology and optional prompt | Agent and tool inputs share exact configured host paths |
-| Repo Seed Agent workflow | [The adopted Skill source](../../packages/repo-seed/assets/.agents/skills/dsh-translate-docs/SKILL.md) also lists the template in its whole-document sources | Update that reference; keep the manual invocation boundary |
+| Repo Seed Agent workflow | [The adopted Skill source](../../packages/repo-seed/assets/foundation/skills/dsh-translate-docs/SKILL.md) also lists the template in its whole-document sources | Update that reference; keep the manual invocation boundary |
 
 Historical upstream commits record six cookbook translations ([3d0ad3db3e](https://github.com/deepseek-ai/deepseek-harness/commit/3d0ad3db3e4002c565f7d592a152429e306843f7)), five core documents ([ec47f2e40f](https://github.com/deepseek-ai/deepseek-harness/commit/ec47f2e40fdfbff3809ad1db874f9d5df9db33c4)) and 146 RFC pairs ([2565133af3](https://github.com/deepseek-ai/deepseek-harness/commit/2565133af3840bfe6dae4b7284eb796718d02171)) produced through the committed pipeline. The current inspected repositories retain renderer/checker/test consumers; no maintained model-calling translation entry was found. These are different claims and neither makes the template unused.
 
@@ -65,7 +65,7 @@ The asset tree owns shared material sources. The host tree owns its adopted copi
 ```text
 packages/repo-seed/
 ├─ assets/
-│  └─ .agents/
+│  └─ foundation/
 │     ├─ skills/
 │     │  └─ existing Skills
 │     └─ references/
@@ -151,7 +151,7 @@ Agents and tools use this same selection. They never read a host copy for the Ag
 
 Use existing project-path validation at file access. Invalid supplied configuration fails; empty/absolute/escaping/symlink-traversing paths and missing/unreadable selected files fail without fallback. brief does not read the prompt body or require its file to exist. check/confirm/merge do not read either body. Exclude non-pairable custom inputs by exact path only if the selected content scope would otherwise include them.
 
-check-prompt remains a standalone contract check and does not itself adopt i18n. With no i18n section, it can check the default reference files under the explicitly selected project root; missing files are an explicit error. Package-source validation explicitly selects package assets as the project, matching the existing repository check entry. Do not probe node_modules, another installed version or the old docs/i18n path. Preserve other host settings and comments.
+check-prompt remains a standalone contract check and does not itself adopt i18n. With no i18n section, it can check the default reference files under the explicitly selected project root; missing files are an explicit error. Package-source validation uses a temporary host assembled from the package assets, so reference lookup follows actual installation paths. Do not probe node_modules, another installed version or the old docs/i18n path. Preserve other host settings and comments.
 
 <a id="tools"></a>
 
@@ -173,7 +173,7 @@ Preserve the template body fence, placeholders, three-section response protocol,
 
 ## Delivery, links and language scope
 
-The existing [material reader](../../packages/repo-seed/src/foundation/adoption/materials.ts) already traverses assets/.agents, so all nine reference files can use the existing delivery tree. init supplies them alongside shared Skills and selected module material, stops creating host docs/i18n, and does not create a customization directory by default. Keep existing-file preservation; init is not an upgrade command or an automatic host-AGENTS editor.
+The existing [material reader](../../packages/repo-seed/src/foundation/adoption/materials.ts) already traverses assets/foundation, so all nine reference files can use the existing delivery tree. init supplies them alongside shared Skills and selected module material, stops creating host docs/i18n, and does not create a customization directory by default. Keep existing-file preservation; init is not an upgrade command or an automatic host-AGENTS editor.
 
 Update source and adopted-copy relative links in the same change, including Skill default references, maintenance navigation, template prose, tool READMEs and active inbound links. All default input files are delivered locally, avoiding a separate package-only i18n link branch. Cross-links to executable source still follow existing installed-package adaptation and must be verified in real installs. Preserve locales, query/fragment suffixes and source-offset semantics; adapted sidecars describe adapted bytes.
 
@@ -238,7 +238,7 @@ Repair affected existing cases and docs in the owning batch; do not leave broken
 |---|---|
 | Reading entry | Each applicable Skill links directly to neutral references; template reading is explicit in whole-document translation; briefed updates do not require the full corpus |
 | Invocation | Both frontmatter flags and local OpenAI policy remain; reference reading does not chain into the manual Skill |
-| Default inputs | A fresh adopted host has one selected terminology/template copy; Agent instructions and CLI resolve the same paths; root assets checks use explicit assets selection |
+| Default inputs | A fresh adopted host has one selected terminology/template copy; Agent instructions and CLI resolve the same paths; package-material checks use assembled host paths |
 | Custom inputs | A distinct term/template marker demonstrates the configured file is actually consumed; stale unselected defaults cannot affect output; missing inputs fail |
 | Prompt behavior | Default rendered request/recorded response remain byte-identical; custom changes use separate cases; no model call is introduced |
 | Delivery/scope | Nine files and adapted sidecars/links survive real packaging and nested roots; monolingual projects acquire no content pairing obligation |

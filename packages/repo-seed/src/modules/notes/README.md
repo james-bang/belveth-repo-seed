@@ -28,7 +28,7 @@ repo-seed lint
 
 Include these checks in the host’s documentation aggregate. Classification validates lifecycle/class paths and complete file sets; format checks English headers and sections. Optional i18n checks selected pairs. Archive verification accepts an English file or a complete bilingual triplet and checks metadata and seals. Checks report violations and exit nonzero; they do not repair records.
 
-After reviewing and moving an implemented Note, add its archive date. For a bilingual Note, use the same date in both files and mechanically record the two blob hashes. `repo-seed notes seal --base <commit>` validates all existing seals before appending new ones to [manifest.json](../../../assets/modules/notes/archived/manifest.json). It never overwrites a changed seal. Missing classes need no placeholder directories; files in present classes still undergo full validation. Ordinary pairing confirmation excludes archives; follow the [archive workflow](../../../assets/.agents/skills/dsh-archive-agent-notes/SKILL.md) and never change a sealed artifact.
+After reviewing and moving an implemented Note, add its archive date. For a bilingual Note, use the same date in both files and mechanically record the two blob hashes. `repo-seed notes seal --base <commit>` validates all existing seals before appending new ones to [manifest.json](../../../assets/modules/notes/archived/manifest.json). It never overwrites a changed seal. Missing classes need no placeholder directories; files in present classes still undergo full validation. Ordinary pairing confirmation excludes archives; follow the [archive workflow](../../../assets/foundation/skills/dsh-archive-agent-notes/SKILL.md) and never change a sealed artifact.
 
 <a id="baseline"></a>
 

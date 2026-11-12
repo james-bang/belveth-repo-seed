@@ -101,7 +101,7 @@ title: 123
 
 职责交接为：YAML 解析解释数据，Frontmatter 适配保留正文边界和字段位置，Schema 校验器执行传入约束，OKF 或宿主配置决定采用哪些约束。[OKF 字段规则](../../packages/repo-seed/src/foundation/okf/frontmatter/registry.ts)和 Wiki 加载的自定义 Schema 共用该执行能力，规则值分别留在各自所有者。
 
-目标命名采用 `formats/frontmatter-schema.ts`，不单设宽泛 schema 目录，也不把所有配置验证纳入它。统一配置的现有根字段校验与 docs/i18n 分区校验保留各自语义；严格双语 sidecar 也不改用普通 YAML 校验。[okf.md](../../packages/repo-seed/assets/.agents/references/okf.md)是供人和 Agent 阅读的格式契约，不能代替可执行的 JSON Schema。
+目标命名采用 `formats/frontmatter-schema.ts`，不单设宽泛 schema 目录，也不把所有配置验证纳入它。统一配置的现有根字段校验与 docs/i18n 分区校验保留各自语义；严格双语 sidecar 也不改用普通 YAML 校验。[okf.md](../../packages/repo-seed/assets/foundation/references/okf.md)是供人和 Agent 阅读的格式契约，不能代替可执行的 JSON Schema。
 
 保留当前支持的 draft-06、draft-07、2019-09、2020-12、默认方言、引用及编译失败行为，不在本轮扩展 Schema 来源或方言。字段位置和诊断严重度按现有验证保留。
 

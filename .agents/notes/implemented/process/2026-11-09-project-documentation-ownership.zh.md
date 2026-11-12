@@ -14,7 +14,7 @@ Status: implemented
 
 [根 docs](../../../../docs/README.zh.md)是实际目录，维护 BelVeth 已实现的架构与产品设计。[CLI 资源](../../../../packages/repo-seed/assets)继续作为交付规则与模板的可编辑源。[来源引入入口](../../../../docs/records/source-import/README.zh.md)链接两份保留的历史设计与分版本 Git 证据；[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护该存储边界。[MVP 设计](../../../../docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)保留原文、设计已验收状态及实施边界，导航跟随新位置。既有中文单语格式具有明确配对例外。[MVP 提案](../../proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)仍为 proposed。
 
-统一配置通过 i18n.terminology 和 i18n.prompt 显式选择采用副本的术语及模板输入；未覆盖时，Agent 与工具读取 .agents/references/i18n/terminology.md 和 .agents/references/i18n/translation-prompt.md。简报只读选定术语，提示词检查读取二者。显式指定的缺失、外部或符号链接路径失败，不改读其他文件；输入选择不改变 seed 目标。仓库独立的交付检查选择包内资源作为项目。[共享 i18n 资源决定](../architecture/2026-11-11-i18n-resource-ownership.zh.md)维护这些输入/默认路径条款及迁移，本决定继续维护项目与交付归属。
+统一配置通过 i18n.terminology 和 i18n.prompt 显式选择采用副本的术语及模板输入；未覆盖时，Agent 与工具读取 .agents/references/i18n/terminology.md 和 .agents/references/i18n/translation-prompt.md。简报只读选定术语，提示词检查读取二者。显式指定的缺失、外部或符号链接路径失败，不改读其他文件；输入选择不改变 seed 目标。仓库独立的交付检查将包资源组装到宿主路径后检查该临时目录。[共享 i18n 资源决定](../architecture/2026-11-11-i18n-resource-ownership.zh.md)维护这些输入/默认路径条款及迁移，本决定继续维护项目与交付归属。
 
 共享文档标准交付到 .agents/references/documentation-standard.md，宿主可在 docs/AGENTS.md 维护本项目的子目录指令。宿主根入口链接共享标准并说明本地规则。
 
