@@ -2,6 +2,7 @@ import { reportContext, writeReport } from './report.ts'
 import { writeDocsConfig } from '../helpers/config.ts';
 /** Exercise real public commands in a copied repository, including committed recovery and rejecting violations. */
 import assert from 'node:assert/strict'
+import { parse as parseYaml } from 'yaml'
 import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -46,6 +47,13 @@ const mutate = (path: string, body: () => void): void => {
 let complete = false
 let baselineRevision = ''
 try {
+  assert.ok(!existsSync(join(seed, 'packages')), 'the product must live at the repository root')
+  const rootPackage = JSON.parse(readFileSync(join(seed, 'package.json'), 'utf8'))
+  assert.equal(rootPackage.name, '@belveth/repo-seed')
+  assert.ok(!rootPackage.dependencies[rootPackage.name] && !rootPackage.devDependencies[rootPackage.name], 'root package cannot depend on itself')
+  const lock = parseYaml(readFileSync(join(seed, 'pnpm-lock.yaml'), 'utf8'))
+  assert.deepEqual(Object.keys(lock.importers), ['.'])
+  assert.deepEqual(parseYaml(readFileSync(join(seed, 'pnpm-workspace.yaml'), 'utf8')), { allowBuilds: { esbuild: true } })
   assert.ok(!existsSync(join(seed, '.belveth')), 'root tool configuration must live in .agents/config')
   assert.ok(existsSync(join(seed, '.agents/repo-seed-config.yml')))
   for (const name of ['README.md', 'README.zh.md', 'README.i18n.yaml']) assert.ok(!existsSync(join(seed, '.agents', name)), name)
@@ -54,6 +62,8 @@ try {
   for (const name of ['docs', '.agents', '.github', 'src', 'assets', 'tests', 'licenses', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
   for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.gitignore', 'build.mjs', 'tsconfig.json', 'vitest.config.ts']) cpSync(join(seed, name), join(root, name))
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
+  const projects = JSON.parse(run('independent checkout discovers one root package', 'pnpm', ['-r', 'list', '--depth', '-1', '--json']))
+  assert.deepEqual(projects.map((pkg: { name: string; path: string }) => [pkg.name, pkg.path]), [['@belveth/repo-seed', root]])
   pnpm('build independent CLI', 'build:cli')
   run('initialize independent Git database', 'git', ['init', '--quiet', '--initial-branch=main'])
   run('import retained migration archive', 'git', ['fetch', '--quiet', '--no-tags', seed, archiveRevision])

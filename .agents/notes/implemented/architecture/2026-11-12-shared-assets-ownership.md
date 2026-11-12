@@ -18,6 +18,8 @@ Root docs/i18n scope and active navigation select physical source paths once. Wo
 
 This partially refines the [package ownership](2026-09-23-legacy-package.md), [i18n input](2026-11-11-i18n-resource-ownership.md), [foundation domain](2026-11-11-foundation-domain-boundaries.md) and [project-document ownership](../process/2026-11-09-project-documentation-ownership.md) decisions. Their independent package, host-content, scope, lifecycle, recovery and dependency contracts remain active; no older Note is fully superseded, deleted or archived by this change.
 
+The [single-root package decision](2026-11-12-single-root-package.md) owns the checkout location, root manifest and publication boundary. This record retains its independent product, host-data and recovery rationale.
+
 ## Alternatives considered
 
 **Whole-root symlink:** mixes actual configuration and records with shipped defaults. **Generated tracked shared copies:** requires synchronization despite the repository owning the editable package tree. **Moving records into assets:** ships project evidence to unrelated hosts. **General link and pairing alias resolution:** adds worktree/index path rules where explicit source scope already gives one identity. Two shared directory aliases preserve the host-data boundary with less machinery.

@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-09-23-legacy-package.md
-2026-09-23-legacy-package.md: e74d520b9d054e87d97648765605f60416b9f6d2
-2026-09-23-legacy-package.zh.md: 7d7886034c94ac15ffff3027b5569b4b79f9b6b1
+2026-09-23-legacy-package.md: 102f2d92ea89934d928c7dcc2ba3b19a5c8fa614
+2026-09-23-legacy-package.zh.md: 786b77c1123d545e0d1f5b24c27e619d476c1378

@@ -29,6 +29,8 @@ The implemented [shared i18n material design](designs/2026-11-11-i18n-resource-o
 
 The implemented [shared-asset ownership design](designs/2026-11-12-shared-assets-ownership.md) flattens packaged resources, separates Notes guidance from records and gives this repository one physical shared source through two directory aliases. Host configuration and frozen history retain their ownership.
 
+The implemented [single-root package design](designs/2026-11-12-single-root-package.md) consolidates source, assets and tests at the repository root, preserves installed package paths and separates publication from project-only data.
+
 Current rationale lives in [Agent Notes](../.agents/notes/). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [repository README](../README.md) owns development commands.
 
 Use [engineering acceptance records](records/README.md) for retained evidence about repository changes and their verification limits.

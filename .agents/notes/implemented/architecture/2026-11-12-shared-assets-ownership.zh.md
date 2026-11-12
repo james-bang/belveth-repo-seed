@@ -18,6 +18,8 @@ Status: implemented
 
 本决定部分细化[包归属](2026-09-23-legacy-package.zh.md)、[i18n 输入](2026-11-11-i18n-resource-ownership.zh.md)、[Foundation 领域](2026-11-11-foundation-domain-boundaries.zh.md)及[项目文档归属](../process/2026-11-09-project-documentation-ownership.zh.md)决定。其独立打包、宿主正文、范围、生命周期、恢复与依赖契约继续活动；本次没有完全替代、删除或归档旧 Note。
 
+[单一根包决定](2026-11-12-single-root-package.zh.md)维护检出位置、根清单及发布边界，本记录继续保留其独立的产品、宿主数据及恢复理由。
+
 ## Alternatives considered
 
 **整个根目录软链接：**混合实际配置、记录与交付默认值。**生成并跟踪共享副本：**本仓库已拥有可编辑包源树，却仍需同步。**记录迁入 assets：**向无关宿主交付项目证据。**通用链接及配对别名解析：**显式源范围已提供唯一身份，却又增加工作树/索引路径规则。两个共享目录别名以更少机制保留宿主数据边界。

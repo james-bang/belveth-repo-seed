@@ -67,6 +67,8 @@ i18n confirmation writes the pair's sidecar and stores reviewed text in the host
 
 ## This repository's documents
 
+The repository root is the @belveth/repo-seed package. One package manifest and one lockfile importer own build and dependencies; one TypeScript project includes src, tests and maintenance scripts. The publication allowlist includes runtime source, assets and license material while excluding root project AGENTS, docs, scripts, tests and actual .agents data. pnpm-workspace.yaml retains only the esbuild installation policy, and independent checkout acceptance verifies that pnpm discovers exactly one package.
+
 Root docs describes this project; package assets defines what other projects can adopt. Only root .agents/references and .agents/skills are relative directory symlinks to assets/references and assets/skills. Edit and navigate shared rules at their physical source paths. Root docs/i18n scope selects those paths once, including in cached checks. Root .agents/repo-seed-config.yml retains actual settings, while assets/repo-seed-config.yml is a default template. Actual Notes and frozen archive state remain real files under .agents/notes; shared Notes guidance belongs to assets/references/notes.
 
 Agents and tools use the same selected [terminology](../assets/references/i18n/terminology.md) and [template](../assets/references/i18n/translation-prompt.md). Read-only translation input aliases must resolve inside the project; configuration and resource writes continue rejecting symlinks. Other hosts receive regular copied resources with adapted links. The delivered-resource verifier checks those copies in a temporary host; workspace acceptance checks the development aliases and committed clone recovery separately.

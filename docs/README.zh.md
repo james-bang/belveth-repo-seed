@@ -29,6 +29,8 @@ description: "理解 Repo Seed 已实现的架构，并查找产品设计。"
 
 已实施的[共享资源归属设计](designs/2026-11-12-shared-assets-ownership.zh.md)平铺包内资源，分开 Notes 规则与记录，通过两个目录别名让本仓库只维护一个实际共享源。宿主配置与冻结历史保留其归属。
 
+已实施的[单一根包设计](designs/2026-11-12-single-root-package.zh.md)将源码、资源与测试收拢到仓库根，保留安装包路径，并分开发布内容与项目自有数据。
+
 当前理由归入 [Agent Notes](../.agents/notes/)。[来源引入历史](records/source-import/README.zh.md)保留来源引入和分版本证据。[仓库 README](../README.zh.md)维护开发命令。
 
 通过[工程验收记录](records/README.zh.md)查找仓库改动需要长期保留的证据及其验证边界。

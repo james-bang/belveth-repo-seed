@@ -84,7 +84,7 @@ function snapshot(host: LifecycleHost, retained: string[]): LifecycleSnapshot {
 
 export function preflight(host: LifecycleHost, retain: string[], base: string, expected = 0, diagnostic?: string): void {
   const before = hostState(host)
-  host.run(host.seed, 'read-only exit preflight', [process.execPath, '--import', 'tsx', '../../scripts/maintenance/verify-capabilities.ts', '--host', host.root, '--retain', retain.join(','), '--base', base], expected, diagnostic)
+  host.run(host.seed, 'read-only exit preflight', [process.execPath, '--import', 'tsx', 'scripts/maintenance/verify-capabilities.ts', '--host', host.root, '--retain', retain.join(','), '--base', base], expected, diagnostic)
   assert.equal(hostState(host), before, 'exit preflight wrote host files, index, refs or config')
 }
 

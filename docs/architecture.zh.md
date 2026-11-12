@@ -67,6 +67,8 @@ i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象�
 
 ## 本仓库文档
 
+仓库根目录就是 @belveth/repo-seed 包。唯一包清单及锁文件 importer 维护构建与依赖，唯一 TypeScript 项目纳入 src、tests 和维护脚本。发布白名单包含运行源码、资源与许可材料，排除根项目 AGENTS、docs、scripts、tests 及实际 .agents 数据。pnpm-workspace.yaml 仅保留 esbuild 安装政策，独立检出验收确认 pnpm 恰好发现一个包。
+
 根 docs 描述本项目，包内 assets 定义其他项目可以采用的内容。仅根 .agents/references 和 .agents/skills 通过相对目录软链接指向 assets/references 和 assets/skills。共享规则在实际源路径编辑并导航。根 docs/i18n 范围只选择这些路径一次，cached 检查也使用相同路径。根 .agents/repo-seed-config.yml 保留实际设置，assets/repo-seed-config.yml 是默认模板。实际 Notes 和冻结归档状态仍是 .agents/notes 下的实文件；共享 Notes 规则归 assets/references/notes。
 
 Agent 与工具共用选定的[术语](../assets/references/i18n/terminology.md)及[模板](../assets/references/i18n/translation-prompt.md)。只读翻译输入别名必须解析到项目内，配置与资源写入继续拒绝软链接。其他宿主获得适配链接的普通文件副本。交付资源校验器在临时宿主检查这些副本；工作区验收另行检查开发别名与已提交 clone 恢复。

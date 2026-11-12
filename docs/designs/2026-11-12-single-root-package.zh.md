@@ -11,9 +11,9 @@ description: "将 Repo Seed 收拢到仓库根，保留宿主数据、来源署�
 仓库直接成为唯一的 @belveth/repo-seed 包。源码、资源、测试、构建设置及来源许可从 packages/repo-seed 迁入根目录。repo-seed 命令与宿主安装目标保持不变。实际 Notes、项目配置与冻结历史留在现有根路径。
 
 - 日期：2026-11-12。
-- 状态：已批准；原子根迁移已验证，完整恢复验收待完成。
+- 状态：已实施；第 0～2 批已完成 PDCA、独立审查及范围检查。
 - 基线：9df0c5d；工作区与暂存区干净。
-- 归属：[根包提案](../../.agents/notes/proposed/architecture/2026-11-12-single-root-package.zh.md)。
+- 归属：[根包决定](../../.agents/notes/implemented/architecture/2026-11-12-single-root-package.zh.md)。
 
 ## 目录
 
