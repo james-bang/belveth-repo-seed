@@ -4,15 +4,19 @@ English | [中文](README.zh.md)
 
 An **Agent Note** records a decision or proposal that affects this codebase — the *why* and *what we gave up*, the parts code and docs can't carry. This reference defines where Agent Notes live, when to write one, and [the in-file format](#the-file-format).
 
-Notes can be adopted with the public documentation foundation alone. The [project entry](../../../AGENTS.md) binds checks and selects any bilingual scope under the [i18n contract](../i18n/maintenance.md). Notes records are complete without i18n. Preserve existing host records and archive-manifest bytes during adoption; only a new host without a manifest starts empty. Keep archive paths in historical ignore with inbound-link and seal checks.
+Notes can be adopted with the public documentation foundation alone. The [project entry](../../../AGENTS.md) binds checks and selects any bilingual scope. Notes records are complete without i18n. Preserve existing host records and archive-manifest bytes during adoption; only a new host without a manifest starts empty. Keep archive paths in historical ignore with inbound-link and seal checks.
 
 <a id="language-maintenance"></a>
 
 ## Language maintenance
 
-Notes requires a primary `yyyy-mm-dd-topic.md` (with no dots in the topic) and treats all same-stem attachments as opaque files. Outside bilingual scope, the primary owns current content; within selected scope, apply the [i18n pairing contract](../i18n/maintenance.md#the-pairing-contract). Missing companions do not change the project's declared scope.
+Notes requires a primary `yyyy-mm-dd-topic.md` (with no dots in the topic) and treats all same-stem attachments as opaque files. Outside bilingual scope, the primary owns current content.
 
-The shared [withdrawal and reentry procedure](../i18n/maintenance.md#leave-and-rejoin) owns language-scope changes, recovery and review. Such changes do not alter Note lifecycles, attachment ownership or [frozen-history protection](archiving.md). Retained inactive attachments do not require i18n or promise synchronization. Stopping new-note creation alone does not change language policy.
+<!-- repo-seed:if i18n -->
+Within selected scope, apply the [i18n pairing contract](../i18n/maintenance.md#the-pairing-contract). Missing companions do not change the project's declared scope. The shared [withdrawal and reentry procedure](../i18n/maintenance.md#leave-and-rejoin) owns language-scope changes, recovery and review.
+<!-- repo-seed:endif -->
+
+Changing language scope does not alter Note lifecycles, attachment ownership or [frozen-history protection](archiving.md). Retained inactive attachments do not require i18n or promise synchronization. Stopping new-note creation alone does not change language policy.
 
 ## Layout and naming
 

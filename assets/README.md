@@ -27,7 +27,21 @@ This directory owns the rules, references, Skills and starter files distributed 
 | [references/notes](references/notes/) | .agents/references/notes/ | Notes format and lifecycle guidance |
 | [wiki](wiki/) | Configured content.dir | codebase-wiki contracts, procedures and starter pages |
 
-Source ownership and delivery selection are separate decisions. Unselected capability directories are skipped before traversal and validation; selected trees retain the reader's regular-file and no-symlink checks. Wiki selects the shared OKF reference. Shared documentation methods are common resources. Only a selected Notes capability copies `references/notes/` and its archive Skill; only selected i18n copies `references/i18n/` and the manual translation Skill. Optional navigation to an unselected capability resolves into the complete installed package. Runtime terminology/template inputs must exist at their selected host paths, without fallback. The host configuration defines its actual bilingual content scope; Notes record paths require explicit inclusion. Initialization creates missing files and preserves existing host files and configuration. The Notes module creates small reading entries and initial archive state for a new host; actual records and seals belong to that host.
+Source ownership and delivery selection are separate decisions. Unselected capability directories are skipped before traversal and validation; selected trees retain the reader's regular-file and no-symlink checks. Wiki selects the shared OKF reference. Shared documentation methods are common resources. Only a selected Notes capability copies `references/notes/` and its archive Skill; only selected i18n copies `references/i18n/` and the manual translation Skill. Capability-specific instructions and navigation are projected from the selected checks before link adaptation. Visible links into an unselected capability fail delivery instead of falling back to package references. Runtime terminology/template inputs must exist at their selected host paths, without fallback. The host configuration defines its actual bilingual content scope; Notes record paths require explicit inclusion. Initialization creates missing files and preserves existing host files and configuration. The Notes module creates small reading entries and initial archive state for a new host; actual records and seals belong to that host.
+
+<a id="conditional-guidance"></a>
+
+### Conditional guidance
+
+Shared source materials retain optional instructions inside standalone, unindented `repo-seed:if` / `repo-seed:endif` HTML comments. The condition is `notes` or `i18n`, matching the host's check selection; sections cannot nest. Keep each section self-contained, including reference-style link definitions. For example:
+
+```markdown
+<!-- repo-seed:if i18n -->
+Read the [bilingual maintenance contract](references/i18n/maintenance.md).
+<!-- repo-seed:endif -->
+```
+
+Delivery removes disabled sections and strips enabled markers before adapting active links and pairing records. Code examples remain literal. Invalid markers or visible links into an unselected capability fail before host writes; selected links retain ordinary target and anchor checks. When changing selection, review and refresh adopted copies without overwriting host customizations; init preserves existing files. Runtime inputs and archived records are outside this projection.
 
 This README is the package's resource maintenance entry. Runtime implementation belongs in [src](../src/); repository-specific explanations and decisions belong to the source checkout under docs/ and .agents/notes/.
 

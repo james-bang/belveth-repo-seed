@@ -4,15 +4,19 @@
 
 **Agent Note** 记录影响本代码库的决策或提案：代码和文档无法承载的*为什么*以及*放弃了什么*。本参考规定 Agent Note 存放在哪里、何时需要写一份，以及[文件内格式](#the-file-format)。
 
-Notes 可以只组合公共文档基础采用。[项目入口](../../../AGENTS.md)绑定检查，并按 [i18n 契约](../i18n/maintenance.zh.md)选择需要的双语范围。不启用 i18n 的 Notes 也是完整记录。接入时保留宿主既有记录和归档清单字节；只有尚无清单的新宿主从空状态开始。归档路径使用历史 ignore，保留入站链接及封存检查。
+Notes 可以只组合公共文档基础采用。[项目入口](../../../AGENTS.md)绑定检查并选择需要的双语范围。不启用 i18n 的 Notes 也是完整记录。接入时保留宿主既有记录和归档清单字节；只有尚无清单的新宿主从空状态开始。归档路径使用历史 ignore，保留入站链接及封存检查。
 
 <a id="language-maintenance"></a>
 
 ## 语言维护
 
-Notes 要求存在主记录 `yyyy-mm-dd-topic.md`（主题不含点号），把所有同名前缀附件视为不解释内容的文件。双语范围外由主记录承担当前内容；选定范围内应用 [i18n 配对契约](../i18n/maintenance.zh.md#the-pairing-contract)。缺少伴随文件不会改变项目声明的范围。
+Notes 要求存在主记录 `yyyy-mm-dd-topic.md`（主题不含点号），把所有同名前缀附件视为不解释内容的文件。双语范围外由主记录承担当前内容。
 
-共享的[退出与重新采用流程](../i18n/maintenance.zh.md#leave-and-rejoin)拥有语言范围变更、恢复与审查规则。这些变更不改变 Note 生命周期、附件归属或[冻结历史保护](archiving.md)。保留的停更附件不要求 i18n，也不承诺同步。停止新增 Notes 本身不改变语言政策。
+<!-- repo-seed:if i18n -->
+选定范围内应用 [i18n 配对契约](../i18n/maintenance.zh.md#the-pairing-contract)。缺少伴随文件不会改变项目声明的范围。共享的[退出与重新采用流程](../i18n/maintenance.zh.md#leave-and-rejoin)拥有语言范围变更、恢复与审查规则。
+<!-- repo-seed:endif -->
+
+变更语言范围不改变 Note 生命周期、附件归属或[冻结历史保护](archiving.md)。保留的停更附件不要求 i18n，也不承诺同步。停止新增 Notes 本身不改变语言政策。
 
 ## 布局与命名
 

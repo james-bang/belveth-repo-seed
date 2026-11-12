@@ -12,6 +12,97 @@ import { parseMarkdown, visitMarkdown } from '../../src/foundation/formats/markd
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
 
+for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
+  test(`host lint needs only selected capability references: ${capabilities.join(', ') || 'docs'}`, t => {
+    const { root: workspace, write } = host(t);
+    const root = join(workspace, 'host'), tool = join(workspace, 'tool');
+    mkdirSync(tool);
+    const manifest = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../package.json'), 'utf8'));
+    for (const path of [...manifest.files, 'package.json']) cpSync(resolve(import.meta.dirname, '../..', path), join(tool, path), { recursive: true });
+    symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(tool, 'node_modules'), 'dir');
+    mkdirSync(join(root, 'node_modules/@belveth'), { recursive: true });
+    symlinkSync(tool, join(root, 'node_modules/@belveth/repo-seed'), 'dir');
+    const defaults = parse(readFileSync(join(tool, 'assets/repo-seed-config.yml'), 'utf8'));
+    writeHostConfig(root, { checks: ['docs', ...capabilities], docs: defaults.docs, ...(capabilities.includes('i18n') ? { i18n: defaults.i18n } : {}) });
+    write('host/AGENTS.md', '# Host rules\n\nUse selected capabilities.\n');
+    write('host/.gitignore', 'node_modules/\n');
+    for (const args of [['init', '--quiet'], ['add', '.'], ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Baseline']]) {
+      const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+      assert.equal(result.status, 0, result.stderr);
+    }
+    for (const [capability, skill] of [['notes', 'dsh-archive-agent-notes'], ['i18n', 'dsh-translate-docs']] as const) {
+      if (capabilities.includes(capability)) continue;
+      for (const path of [`references/${capability}`, `skills/${skill}`]) rmSync(join(tool, 'assets', path), { recursive: true });
+    }
+    const run = (...args: string[]) => {
+      const result = spawnSync(process.execPath, [join(tool, 'dist/cli.js'), '--project', root, '--json', ...args], { encoding: 'utf8' });
+      assert.ifError(result.error);
+      return { code: result.status, result: JSON.parse(result.stdout) };
+    };
+    const initialized = run('init');
+    assert.equal(initialized.code, 0, JSON.stringify(initialized.result));
+    const checked = run('lint');
+    assert.equal(checked.code, 0, JSON.stringify(checked.result));
+    write('host/AGENTS.md', '# Host rules\n\n[Broken](missing-host-rule.md)\n');
+    const broken = run('lint');
+    assert.equal(broken.code, 1);
+    assert.ok(broken.result.diagnostics.some((d: { file: string; code: string }) => d.file === 'AGENTS.md' && d.code === 'target'));
+    write('host/AGENTS.md', '# Host rules\n\nUse selected capabilities.\n');
+    for (const capability of capabilities) {
+      const name = capability === 'notes' ? 'README.md' : 'maintenance.md';
+      const path = join(root, '.agents/references', capability, name), bytes = readFileSync(path);
+      rmSync(path);
+      const missing = run('lint');
+      assert.equal(missing.code, 1);
+      assert.ok(missing.result.diagnostics.some((d: { source: string; code: string; message: string }) => d.source === 'md-links' && d.code === 'target' && d.message.includes(name)));
+      writeFileSync(path, bytes);
+    }
+  });
+}
+
+test('conditional material sections preserve code and active reference-style navigation', t => {
+  const { root, write } = host(t);
+  write('assets/repo-seed-config.yml', 'checks: [docs]\n');
+  mkdirSync(join(root, 'assets/skills'), { recursive: true });
+  const literal = '<!-- repo-seed:if notes -->\n[Literal](missing.md)\n<!-- repo-seed:endif -->';
+  const indented = literal.split('\n').map(line => '    ' + line).join('\n');
+  const source = '# Guide\n\n<!-- repo-seed:if i18n -->\n[Bilingual][rules]\n\n[rules]: i18n/rules.md?view=host#contract\n<!-- repo-seed:endif -->\n\n```md\n' + literal + '\n```\n\n' + indented + '\n\nInline `<!-- repo-seed:if i18n -->`.\n';
+  write('assets/references/guide.md', source);
+  write('assets/references/i18n/rules.md', '# Contract\n');
+  const inactive = readMaterials(root, ['docs']).get('.agents/references/guide.md')!.toString();
+  assert.ok(!inactive.includes('[Bilingual]'));
+  assert.ok(!inactive.includes('[rules]:'));
+  assert.ok(inactive.includes(literal));
+  assert.ok(inactive.includes(indented));
+  assert.ok(inactive.includes('Inline `<!-- repo-seed:if i18n -->`.'));
+  const active = readMaterials(root, ['docs', 'i18n']).get('.agents/references/guide.md')!.toString();
+  assert.ok(active.includes('[Bilingual][rules]'));
+  assert.ok(active.includes('[rules]: i18n/rules.md?view=host#contract'));
+  assert.ok(active.includes(literal));
+  assert.ok(active.includes(indented));
+  assert.ok(!active.includes('\n<!-- repo-seed:if i18n -->\n'));
+  write('assets/references/guide.md', '# Guide\n\n[Ungated](i18n/rules.md)\n');
+  assert.throws(() => readMaterials(root, ['docs']), /link to unselected capability.*capability section/);
+});
+
+for (const [body, error] of [
+  ['<!-- repo-seed:endif -->\n', /no opening marker/],
+  ['<!-- repo-seed:if i18n -->\n', /missing its closing marker/],
+  ['<!-- repo-seed:if typo -->\n', /unsupported capability marker/],
+  ['<!-- repo-seed:if notes -->\n\n<!-- repo-seed:if i18n -->\n', /nested capability sections/],
+  ['Text <!-- repo-seed:if i18n -->\n', /standalone, unindented lines/],
+  [' <!-- repo-seed:if i18n -->\n\nOptional instructions.\n\n <!-- repo-seed:endif -->\n', /standalone, unindented lines/],
+  ['   <!-- repo-seed:if i18n -->\n\nOptional instructions.\n\n   <!-- repo-seed:endif -->\n', /standalone, unindented lines/],
+] as const) {
+  test(`malformed material condition fails before delivery: ${error.source}`, t => {
+    const { root, write } = host(t);
+    write('assets/repo-seed-config.yml', 'checks: [docs]\n');
+    mkdirSync(join(root, 'assets/skills'), { recursive: true });
+    write('assets/references/guide.md', body);
+    assert.throws(() => readMaterials(root, ['docs']), error);
+  });
+}
+
 for (const [selected, unselected, skill] of [
   ['notes', 'i18n', 'dsh-translate-docs'],
   ['i18n', 'notes', 'dsh-archive-agent-notes'],

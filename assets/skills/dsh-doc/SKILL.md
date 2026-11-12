@@ -5,7 +5,9 @@ description: Create, restructure, review, audit, or migrate project Markdown doc
 
 # Project documentation
 
+<!-- repo-seed:if i18n -->
 For content in the project’s selected bilingual scope, read the [maintenance contract](../../references/i18n/maintenance.md), [translation rules](../../references/i18n/translation-rules.md) and selected terminology. Use [style samples](../../references/i18n/style-samples.md) for new pairs or uncertain register. Ordinary maintenance does not load the template, generate briefs or invoke the manual translation Skill.
+<!-- repo-seed:endif -->
 
 ## Summary
 

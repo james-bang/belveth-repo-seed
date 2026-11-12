@@ -9,7 +9,9 @@ Reduce the active decision corpus without erasing history that can still guide w
 
 Apply this workflow only when the project adopts Notes or retains Notes history. Availability of this skill does not adopt Notes or require a new record. If Notes is not adopted and no history remains, stop this workflow and use the project's existing decision owner. The module links below are conditional on that applicability; a required but missing Notes entry is a configuration gap. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
 
+<!-- repo-seed:if i18n -->
 When project configuration selects active Note paths for i18n, read the applicable [maintenance contract](../../references/i18n/maintenance.md), [translation rules](../../references/i18n/translation-rules.md) and selected terminology after the Notes owner. Retained translation attachments alone do not enable i18n. Do not load the template by default, translate frozen records or repair their outbound links.
+<!-- repo-seed:endif -->
 
 ## Read the contracts
 

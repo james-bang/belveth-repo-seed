@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-12-conditional-host-navigation.md
+2026-11-12-conditional-host-navigation.md: f7fb0e5cc6d8e70cb28a3a655614c3a76de96ef1
+2026-11-12-conditional-host-navigation.zh.md: a929504a72899128c4b1672571b2ee2a68bf6a0a

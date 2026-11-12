@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm assets/references/i18n/maintenance.md
-maintenance.md: c352011597b77a62680e27d34acf7d2ef0937ed2
-maintenance.zh.md: 7990e5766fa521e1295c32cfe46e1303e7086f6a
+maintenance.md: 3d95889ee78e094f3c067e6094185ced9a003778
+maintenance.zh.md: cdb285892ae511b00adcfa1fdc837702a58067eb

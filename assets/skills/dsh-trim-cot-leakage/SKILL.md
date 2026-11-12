@@ -7,7 +7,9 @@ description: Use when auditing or fixing prose that reads like a leaked reasonin
 
 Chain-of-thought leakage is prose whose vantage is the authoring session rather than the repository: it cites artifacts only that session could see, narrates the change instead of the state, or argues with a reviewer who has left. The fix is never deletion alone when a passage carries factual clauses — restate each so it stands at HEAD, then delete the transcript around it; a passage carrying none (an audit code, control-flow narration) is deleted outright. **REQUIRED BACKGROUND:** [dsh-prose-standard](../dsh-prose-standard/SKILL.md) owns the complete-proposition rule this skill applies; citations must resolve without a private conversation because future maintainers need to verify both the fact and its authority. It is guidance, not a script.
 
+<!-- repo-seed:if i18n -->
 When a bilingual edit affects meaning or terminology, consult the shared [translation rules](../../references/i18n/translation-rules.md) and selected inputs under the [maintenance contract](../../references/i18n/maintenance.md). Do not load the machine template merely because the target is Markdown.
+<!-- repo-seed:endif -->
 
 ## The one test
 

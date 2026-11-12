@@ -11,7 +11,9 @@ Treat `contract`, `boundary`, `shape`, `surface`, `seam`, `gate`, and `vocabular
 
 Comments describe non-obvious contracts or rationale that code cannot express; they do not restate what code already implies.
 
+<!-- repo-seed:if i18n -->
 When reviewing or editing selected bilingual content, apply the [maintenance contract](../../references/i18n/maintenance.md), [translation rules](../../references/i18n/translation-rules.md) and selected terminology; consult [style samples](../../references/i18n/style-samples.md) for register. Read a template only when it is itself in the authorized scope; do not orchestrate translation from a prose review.
+<!-- repo-seed:endif -->
 
 ## Inputs and exclusions
 
