@@ -73,7 +73,7 @@ i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象�
 
 Agent 与工具共用选定的[术语](../assets/references/i18n/terminology.md)及[模板](../assets/references/i18n/translation-prompt.md)。只读翻译输入别名必须解析到项目内，配置与资源写入继续拒绝软链接。其他宿主按能力获得适配链接的普通文件副本：Notes 规则及其归档 Skill、i18n 参考及其手动 Skill，加上公共方法。未选参考的可选链接指向安装包，选定的运行时输入绝不回退。默认 i18n 范围覆盖 README/docs，各宿主显式加入需要配对的 Notes 记录。停更译文附件不要求 i18n；重新启用时先检查并审阅漂移，再确认。交付资源校验器在临时宿主检查这些副本；工作区验收另行检查开发别名与已提交 clone 恢复。
 
-[Foundation 领域决定](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.zh.md)定义六组归属与依赖方向。[统一 CLI 决定](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)拥有命令组合。
+[Notes/i18n 独立决定](../.agents/notes/implemented/architecture/2026-11-12-notes-i18n-independence.zh.md)拥有记录分组、归档准备与独立生命周期。[Foundation 领域决定](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.zh.md)定义六组归属与依赖方向。[统一 CLI 决定](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)拥有命令组合。
 
 [根 AGENTS.md](../AGENTS.md) 统一维护全局指令、任务方法与检查要求；.agents/repo-seed-config.yml 选择检查，同一文件的 docs/i18n 分区分别维护文档与双语范围并独立校验。CLI 读取这些项目相对设置。Wiki 内部契约跟随内容，项目说明与工程证据继续归 docs。
 

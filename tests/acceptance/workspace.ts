@@ -202,12 +202,12 @@ try {
     write('docs/acceptance/workflow.md', en3 + '\nA paragraph split\nacross physical lines.\n')
     pnpm('hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
-  mutate('src/foundation/checks/README.md', () => {
-    write('src/foundation/checks/README.md', original('src/foundation/checks/README.md') + '\n[Broken](missing-script-doc.md)\n')
+  mutate('scripts/maintenance/README.md', () => {
+    write('scripts/maintenance/README.md', original('scripts/maintenance/README.md') + '\n[Broken](missing-script-doc.md)\n')
     pnpm('nested script README broken link rejected by aggregate', 'test:docs', [], 1, 'missing-script-doc.md')
   })
-  mutate('src/foundation/checks/README.md', () => {
-    write('src/foundation/checks/README.md', original('src/foundation/checks/README.md') + '\nA script paragraph split\nacross physical lines.\n')
+  mutate('scripts/maintenance/README.md', () => {
+    write('scripts/maintenance/README.md', original('scripts/maintenance/README.md') + '\nA script paragraph split\nacross physical lines.\n')
     pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
   const referenceAlias = join(root, '.agents/references')

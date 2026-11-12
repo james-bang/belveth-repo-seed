@@ -10,6 +10,8 @@ Coupling every Note to continued translation prevents hosts from maintaining Eng
 
 ## Decision
 
+The [independence decision](../architecture/2026-11-12-notes-i18n-independence.md) owns current record grouping, archive preparation and retained-attachment exit. The withdrawal and triplet-only archive choices below record the superseded decision. Independent single-language adoption, equal authority during selected bilingual maintenance, trusted history and review requirements remain binding.
+
 The [design](../../../../docs/records/source-import/README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_22-02-Notes%E4%B8%8Ei18n%E8%A7%A3%E8%80%A6%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_22-02-Notes与i18n解耦设计.md") permits Notes with the public foundation alone. English is authoritative for monolingual Notes; bilingual Notes retain equal authority. The project explicitly selects bilingual scope, and missing files do not trigger a language-mode change.
 
 Before leaving bilingual maintenance, synchronize and commit the active triplets. Remove their Chinese files and sidecars from the worktree, repair links, and maintain the English Notes. Preserve the confirmed translations in reachable Git history. Readoption creates reviewed pairs from current English content before restoring equal authority.
