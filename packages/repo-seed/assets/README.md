@@ -35,7 +35,7 @@ This README is the package's resource maintenance entry. Runtime implementation 
 
 ## Maintenance
 
-Update source links, host-path adaptation and affected bilingual records together. Review the adopted root Skills and Notes rules when changing their package sources. Actual host Notes and frozen records follow their own lifecycle.
+Update source links, host-path adaptation and affected bilingual records together. This repository reads references and Skills through root directory symlinks; edit the package source. Other hosts review adopted copies during upgrades. Notes entries bind shared guidance without copying its body. Actual host Notes and frozen records follow their own lifecycle.
 
 From the repository root, run `pnpm run test:docs` to check documentation and the assembled resources, including installed links, pairing and the selected translation prompt. Run `pnpm run test:acceptance:package` to verify the real tarball, installed resource bytes, host destinations and existing-file protection. Changes to executable delivery code also follow the [package validation requirements](../README.md#validation).
 

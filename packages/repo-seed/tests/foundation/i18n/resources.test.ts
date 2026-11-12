@@ -45,12 +45,11 @@ test('brief uses configured terminology while docs contains only project content
   assert.doesNotMatch(bothSides.stdout, /docs\/i18n\/(?:terminology|translation-rules)\.md/);
 });
 
-test('explicit missing, external or symlinked terminology fails instead of using a default', t => {
+test('explicit missing or external terminology fails instead of using a default', t => {
   const { root, configure, invoke } = fixture(t);
   mkdirSync(join(root, '.agents/references/i18n'), { recursive: true });
   writeFileSync(join(root, '.agents/references/i18n/terminology.md'), '# Default terminology\n');
-  symlinkSync(join(root, 'rules'), join(root, 'linked'), 'dir');
-  for (const [path, expected] of [['missing.md', /ENOENT/], ['../outside.md', /Path outside project/], [join(root, 'rules/terms.md'), /project-relative file path/], ['linked/terms.md', /Symlink is not supported/]] as const) {
+  for (const [path, expected] of [['missing.md', /ENOENT/], ['../outside.md', /Path outside project/], [join(root, 'rules/terms.md'), /project-relative file path/]] as const) {
     configure(path);
     const result = invoke('brief', 'docs/guide.md', '--json');
     assert.equal(result.status, 2, result.stdout + result.stderr);
@@ -85,7 +84,7 @@ test('prompt selection rejects invalid or inaccessible explicit files without fa
   const template = readFileSync(resolve(import.meta.dirname, '../../../assets/references/i18n/translation-prompt.md'));
   writeFileSync(join(root, '.agents/references/i18n/translation-prompt.md'), template);
   symlinkSync(resolve(import.meta.dirname, '../../../assets/references/i18n/translation-prompt.md'), join(root, 'linked-prompt.md'));
-  for (const [prompt, expected] of [['missing.md', /ENOENT/], ['../outside.md', /Path outside project/], [join(root, 'rules/prompt.md'), /i18n.prompt/], ['linked-prompt.md', /Symlink is not supported/], ['', /i18n.prompt/], [7, /i18n.prompt/]] as const) {
+  for (const [prompt, expected] of [['missing.md', /ENOENT/], ['../outside.md', /Path outside project/], [join(root, 'rules/prompt.md'), /i18n.prompt/], ['linked-prompt.md', /Path outside project/], ['', /i18n.prompt/], [7, /i18n.prompt/]] as const) {
     writeHostConfig(root, { i18n: { include: ['docs/*.md'], ignore: [], excluded: [], terminology: 'rules/terms.md', prompt } });
     const result = invoke('check-prompt', '--json');
     assert.equal(result.status, 2, result.stdout + result.stderr);
@@ -185,4 +184,40 @@ test('init and explicit relocation preserve custom inputs, host comments and rec
   assert.equal(readFileSync(join(root, 'docs/i18n/host-owned.md'), 'utf8'), '# Host-owned reading\n\nKeep this unrelated document.\n');
   assert.deepEqual(readFileSync(join(root, 'docs/guide.i18n.yaml')), record);
   assert.equal(refs(), beforeRefs);
+});
+
+test('confined directory aliases supply the selected terminology and template without writes', t => {
+  const { root, invoke, refs } = fixture(t);
+  writeFileSync(join(root, 'rules/prompt.md'), readFileSync(resolve(import.meta.dirname, '../../../assets/references/i18n/translation-prompt.md')));
+  symlinkSync('rules', join(root, 'shared'), 'dir');
+  writeHostConfig(root, { i18n: { include: ['docs/*.md'], ignore: [], excluded: [], terminology: 'shared/terms.md', prompt: 'shared/prompt.md' } });
+  const before = refs();
+  const terms = readFileSync(join(root, 'rules/terms.md'));
+  const prompt = readFileSync(join(root, 'rules/prompt.md'));
+  const brief = invoke('brief', 'docs/guide.md');
+  assert.equal(brief.status, 0, brief.stderr);
+  assert.match(brief.stdout, /唯一术语标记/);
+  const checked = invoke('check-prompt', '--snapshot');
+  assert.equal(checked.status, 0, checked.stderr);
+  assert.match(checked.stdout, /唯一术语标记/);
+  assert.deepEqual(readFileSync(join(root, 'rules/terms.md')), terms);
+  assert.deepEqual(readFileSync(join(root, 'rules/prompt.md')), prompt);
+  assert.equal(refs(), before);
+});
+
+test('outside-project, dangling and cyclic input aliases fail explicitly', t => {
+  const { root, configure, invoke } = fixture(t);
+  const outside = mkdtempSync(join(tmpdir(), 'bv-outside-terms-'));
+  t.after(() => rmSync(outside, { recursive: true, force: true }));
+  writeFileSync(join(outside, 'terms.md'), '# External terminology\n');
+  symlinkSync(outside, join(root, 'outside'), 'dir');
+  symlinkSync('absent.md', join(root, 'dangling.md'));
+  symlinkSync('cycle.md', join(root, 'cycle.md'));
+  for (const [path, expected] of [['outside/terms.md', /Path outside project/], ['dangling.md', /ENOENT/], ['cycle.md', /ELOOP/]] as const) {
+    configure(path);
+    const result = invoke('brief', 'docs/guide.md', '--json');
+    assert.equal(result.status, 2, result.stdout + result.stderr);
+    assert.match(result.stdout, expected);
+  }
+  assert.equal(readFileSync(join(outside, 'terms.md'), 'utf8'), '# External terminology\n');
 });

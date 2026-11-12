@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { collectSkillInvocationMetadataViolations } from '../../../src/foundation/checks/skills.ts'
+import { collectSkillInvocationMetadataViolations, checkSkillMetadata } from '../../../src/foundation/checks/skills.ts'
 
 const roots: string[] = []
 
@@ -50,4 +50,16 @@ describe('cross-product skill invocation metadata gate', () => {
       '.agents/skills/codex-only: Claude Code manual-only=false but Codex manual-only=true',
     ])
   })
+})
+
+it('checks invocation policy for a canonical source selected through the root Skills alias', () => {
+  const root = fixtureRoot()
+  writeSkill(root, 'manual-skill', 'disable-model-invocation: true\n')
+  mkdirSync(join(root, 'assets'))
+  renameSync(join(root, '.agents/skills'), join(root, 'assets/skills'))
+  symlinkSync('../assets/skills', join(root, '.agents/skills'), 'dir')
+  const result = checkSkillMetadata(root, ['assets/skills/manual-skill/SKILL.md'])
+  expect(result.status).toBe('findings')
+  expect(result.files).toEqual(['assets/skills/manual-skill/SKILL.md', 'assets/skills/manual-skill/agents/openai.yaml'])
+  expect(result.diagnostics?.[0]?.message).toContain('manual-only')
 })

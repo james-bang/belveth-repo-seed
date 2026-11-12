@@ -28,6 +28,8 @@ Repo Seed 是 BelVeth 品牌下的仓库协作产品，通过 [repo-seed 命令]
 
 ## 开发本仓库
 
+本仓库通过两个相对目录软链接读取共享参考和 Skills。直接编辑 packages/repo-seed/assets，并从实际源位置导航链接。配置与实际 Notes 仍是 .agents 下的项目自有文件，下游安装采用普通副本。clone 验收在实际执行平台检查这些别名。
+
 使用 Node.js 24 和 pnpm 11.7.0：
 
 ```sh
@@ -42,7 +44,7 @@ pnpm run test:docs
 
 ## 维护文档
 
-规则在 `packages/repo-seed/assets` 编辑，工具在 `packages/repo-seed/src` 编辑。根指令直接链接包内资源。项目当前架构和产品设计见[项目文档](docs/README.zh.md)。`docs/` 项目正文与 `packages/repo-seed/assets/` 交付规则分别维护。根项目输入选择采用的共享术语及模板，包源提示词检查使用按交付路径组装的临时宿主。根 Skills 和 Notes 规则是采用副本，源文件变化后手动审查并同步。实际 Notes 与冻结归档保留根目录归属。遵循 [i18n](packages/repo-seed/assets/references/i18n/maintenance.zh.md)，只确认已审查配对：
+规则在 `packages/repo-seed/assets` 编辑，工具在 `packages/repo-seed/src` 编辑。根指令直接链接包内资源。项目当前架构和产品设计见[项目文档](docs/README.zh.md)。`docs/` 项目正文与 `packages/repo-seed/assets/` 交付规则分别维护。根项目输入选择共享源的术语及模板，包源提示词检查使用按交付路径组装的临时宿主。根 references 和 Skills 是源目录的别名，Notes 入口链接共享规则。直接编辑源文件，不维护另一份副本。实际 Notes 与冻结归档保留根目录归属。遵循 [i18n](packages/repo-seed/assets/references/i18n/maintenance.zh.md)，只确认已审查配对：
 
 ```sh
 pnpm exec repo-seed i18n confirm README.md

@@ -11,9 +11,9 @@ description: "维护唯一共享规则源，分离宿主配置、Notes 记录与
 平铺包内 assets，将 Notes 指导材料归入 references/notes，本仓库通过两个相对目录软链接读取共享参考和 Skills。宿主配置、实际 Notes 与封存历史继续作为项目自有的实体文件。其他项目仍获得普通文件副本。
 
 - 日期：2026-11-12。
-- 状态：已批准；第 0～2 批已验证，共享别名及完整验收待完成。
+- 状态：已实施；第 0～3 批已通过 PDCA、独立 Fresh Review 与范围验证。
 - 基线：5fc0973；本任务开始前工作区干净。
-- 决定归属：[共享归属提案](../../.agents/notes/proposed/architecture/2026-11-12-shared-assets-ownership.zh.md)。
+- 决定归属：[共享归属决定](../../.agents/notes/implemented/architecture/2026-11-12-shared-assets-ownership.zh.md)。
 
 ## 目录
 
@@ -21,6 +21,7 @@ description: "维护唯一共享规则源，分离宿主配置、Notes 记录与
 - [读取与安全](#reading-and-safety)
 - [迁移](#migration)
 - [批次与 PDCA](#batches-and-pdca)
+- [验收结果](#verification)
 - [验收边界](#acceptance-limits)
 
 <a id="ownership"></a>
@@ -61,6 +62,12 @@ description: "维护唯一共享规则源，分离宿主配置、Notes 记录与
 | 1 | 将 foundation/ 和 modules/ 平铺为 references/、skills/、notes/、wiki/ 及根默认配置；更新活动引用 | 文档、类型及工具检查；真实包验收；在适用处比较未变的交付资源身份及字节 |
 | 2 | 将 Notes 规则迁入 references/notes，精简宿主入口，仅初始化缺失归档状态，更新 Skills 与迁移说明 | Notes 格式、目录与封存回归；单语/双语生命周期及接入验收；冻结历史对照 |
 | 3 | 根 references/ 和 skills/ 副本改为相对软链接，适配只读输入与链接处理，更新当前文档与决定 | 未过滤完整 test:all、真实 clone 别名与恢复、复制包验收、无效输入对照、受保护文件与 refs、最终独立审查及提交 |
+
+<a id="verification"></a>
+
+## 验收结果
+
+未过滤 test:all 八项全部通过，包含 161 项 Node 测试、274 项领域测试，零跳过。全部 12 个接入与 66 个生命周期身份与基线一致。Linux 普通 clone、已提交软链接模式、cached 源配对、共享输入读取、拒绝对照及真实复制包安装均通过。受保护文件、原有快照 refs 及实际 Note 路径均保留，详细结果归决定记录。最终文档与 cached 检查覆盖收口记录改动。
 
 <a id="acceptance-limits"></a>
 

@@ -65,18 +65,17 @@ The asset tree owns shared material sources. The host tree owns its adopted copi
 ```text
 packages/repo-seed/
 ├─ assets/
-│  └─ foundation/
-│     ├─ skills/
-│     │  └─ existing Skills
-│     └─ references/
-│        ├─ documentation-standard.{md,zh.md,i18n.yaml}
-│        ├─ okf.md
-│        └─ i18n/
-│           ├─ maintenance.{md,zh.md,i18n.yaml}
-│           ├─ translation-rules.{md,zh.md,i18n.yaml}
-│           ├─ terminology.md
-│           ├─ translation-prompt.md
-│           └─ style-samples.md
+│  ├─ skills/
+│  │  └─ existing Skills
+│  └─ references/
+│     ├─ documentation-standard.{md,zh.md,i18n.yaml}
+│     ├─ okf.md
+│     └─ i18n/
+│        ├─ maintenance.{md,zh.md,i18n.yaml}
+│        ├─ translation-rules.{md,zh.md,i18n.yaml}
+│        ├─ terminology.md
+│        ├─ translation-prompt.md
+│        └─ style-samples.md
 └─ src/foundation/i18n/
    ├─ translation-prompt.ts
    ├─ verify-translation-prompt.ts
@@ -149,7 +148,7 @@ Optional terminology and prompt overrides go inside that same section:
 
 Agents and tools use this same selection. They never read a host copy for the Agent and a hidden package default for the CLI. Each explicit file replaces its complete default; no implicit terminology merge or layered configuration is introduced. In-place customization of an adopted default remains possible and must not be overwritten. A separately maintained custom path is preferable when a project wants to distinguish its policy from package-supplied material.
 
-Use existing project-path validation at file access. Invalid supplied configuration fails; empty/absolute/escaping/symlink-traversing paths and missing/unreadable selected files fail without fallback. brief does not read the prompt body or require its file to exist. check/confirm/merge do not read either body. Exclude non-pairable custom inputs by exact path only if the selected content scope would otherwise include them.
+Read-only inputs use lexical and resolved project confinement as refined by the [shared-ownership design](2026-11-12-shared-assets-ownership.md). Invalid supplied configuration fails; empty/absolute/escaping paths, external/dangling/cyclic symlinks and missing/unreadable selected files fail without fallback. Internal read-only aliases are allowed; configuration and resource writes remain strict. brief does not read the prompt body or require its file to exist. check/confirm/merge do not read either body. Exclude non-pairable custom inputs by exact path only if the selected content scope would otherwise include them.
 
 check-prompt remains a standalone contract check and does not itself adopt i18n. With no i18n section, it can check the default reference files under the explicitly selected project root; missing files are an explicit error. Package-source validation uses a temporary host assembled from the package assets, so reference lookup follows actual installation paths. Do not probe node_modules, another installed version or the old docs/i18n path. Preserve other host settings and comments.
 
@@ -173,11 +172,11 @@ Preserve the template body fence, placeholders, three-section response protocol,
 
 ## Delivery, links and language scope
 
-The existing [material reader](../../packages/repo-seed/src/foundation/adoption/materials.ts) already traverses assets/foundation, so all nine reference files can use the existing delivery tree. init supplies them alongside shared Skills and selected module material, stops creating host docs/i18n, and does not create a customization directory by default. Keep existing-file preservation; init is not an upgrade command or an automatic host-AGENTS editor.
+The existing [material reader](../../packages/repo-seed/src/foundation/adoption/materials.ts) traverses assets/references and assets/skills and reads assets/repo-seed-config.yml, so all nine reference files use the shared delivery tree. init supplies them alongside shared Skills and selected module material, stops creating host docs/i18n, and does not create a customization directory by default. Keep existing-file preservation; init is not an upgrade command or an automatic host-AGENTS editor.
 
 Update source and adopted-copy relative links in the same change, including Skill default references, maintenance navigation, template prose, tool READMEs and active inbound links. All default input files are delivered locally, avoiding a separate package-only i18n link branch. Cross-links to executable source still follow existing installed-package adaptation and must be verified in real installs. Preserve locales, query/fragment suffixes and source-offset semantics; adapted sidecars describe adapted bytes.
 
-Add shared references to ordinary Markdown/link checks without adding all references to the default host bilingual scope. Package maintainers own the two shared triplets’ translations; this repository explicitly pairs both asset and adopted copies and excludes terminology, translation-prompt and style-samples as single-file formats. Remove obsolete docs/i18n exclusions and the old delivery branch. A host that deliberately expands its scope must declare its own exact exceptions.
+Add shared references to ordinary Markdown/link checks without adding all references to the default host bilingual scope. Package maintainers own the two shared triplets’ translations; this repository pairs the physical asset sources once through its source scope; root shared directory aliases read those same files. Terminology, translation-prompt and style-samples remain excluded single-file formats. Remove obsolete docs/i18n exclusions and the old delivery branch. A host that deliberately expands its scope must declare its own exact exceptions.
 
 A monolingual host receives nine method/reference files without adopting translation duties. A host-owned edit to any supplied file remains customization requiring review during updates. Shared rules remain available after i18n exit; do not treat the reference directory as exclusively owned by the optional checker.
 

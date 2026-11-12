@@ -1,6 +1,6 @@
-/** Check the actual delivered tree, shared documentation and i18n resources, without a parallel ownership registry. */
+/** Check the actual delivered tree, shared documentation and i18n resources, and the repository shared aliases. */
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, lstatSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { readMaterials } from '../../packages/repo-seed/src/foundation/adoption/materials.ts'
@@ -9,6 +9,17 @@ import { checkTranslationPrompt } from '../../packages/repo-seed/src/foundation/
 import { checkPairing } from '../../packages/repo-seed/src/foundation/i18n/verify-translation-pairing.ts'
 
 const packageRoot = resolve(import.meta.dirname, '../../packages/repo-seed')
+const repository = resolve(packageRoot, '../..')
+for (const path of ['.agents', '.agents/notes']) {
+  assert.ok(lstatSync(join(repository, path)).isDirectory(), `${path} must remain a real host directory`)
+}
+assert.ok(lstatSync(join(repository, '.agents/repo-seed-config.yml')).isFile(), 'Host configuration must remain a regular file')
+for (const name of ['references', 'skills']) {
+  const alias = join(repository, '.agents', name)
+  assert.ok(lstatSync(alias).isSymbolicLink(), `Shared alias .agents/${name} must be a symlink`)
+  assert.equal(readlinkSync(alias), `../packages/repo-seed/assets/${name}`, `Shared alias .agents/${name} has the wrong target`)
+  assert.equal(realpathSync(alias), join(packageRoot, 'assets', name), `Shared alias .agents/${name} must resolve to its source`)
+}
 const root = mkdtempSync(join(tmpdir(), 'bv-resource-check-'))
 try {
   for (const [path, bytes] of readMaterials(packageRoot)) {

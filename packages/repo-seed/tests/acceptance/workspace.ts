@@ -3,7 +3,7 @@ import { writeDocsConfig } from '../helpers/config.ts';
 /** Exercise real public commands in a copied repository, including committed recovery and rejecting violations. */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { markdownFiles } from '../../src/foundation/checks/docs/markdown-scope.ts'
@@ -77,6 +77,18 @@ try {
   run('commit reviewed pair', 'git', ['commit', '--quiet', '-m', 'Confirm bilingual example'])
   run('clone committed source without local snapshot refs', 'git', ['clone', '--no-local', root, join(workspace, 'clone')])
   root = join(workspace, 'clone')
+  assert.ok(!lstatSync(join(root, '.agents')).isSymbolicLink())
+  assert.ok(!lstatSync(join(root, '.agents/notes')).isSymbolicLink())
+  assert.ok(!lstatSync(join(root, '.agents/repo-seed-config.yml')).isSymbolicLink())
+  for (const name of ['references', 'skills']) {
+    const alias = join(root, '.agents', name)
+    assert.ok(lstatSync(alias).isSymbolicLink())
+    assert.equal(readlinkSync(alias), `../packages/repo-seed/assets/${name}`)
+    assert.equal(realpathSync(alias), join(root, 'packages/repo-seed/assets', name))
+  }
+  const aliases = run('ordinary clone retains committed shared aliases', 'git', ['ls-tree', 'HEAD', '--', '.agents/references', '.agents/skills'])
+  assert.equal(aliases.trim().split('\n').length, 2)
+  assert.ok(aliases.trim().split('\n').every(line => line.startsWith('120000 blob ')))
   assert.ok(lstatSync(join(root, 'docs')).isDirectory())
   assert.ok(!lstatSync(join(root, 'docs')).isSymbolicLink())
   assert.ok(existsSync(join(root, 'scripts/maintenance/verify-capabilities.ts')))
@@ -104,6 +116,11 @@ try {
   pnpm('build CLI in fresh clone', 'build:cli')
   run('built clone exposes Repo Seed', process.execPath, ['packages/repo-seed/dist/cli.js', '--help'], 0, 'Usage: repo-seed')
   run('built clone exposes init', process.execPath, ['packages/repo-seed/dist/cli.js', 'init', '--help'], 0, '--dry-run')
+  cli('fresh clone reads shared translation inputs', ['i18n', 'check-prompt'])
+  cli('cached shared source pair is checked after clone', ['i18n', 'check', '--cached', 'packages/repo-seed/assets/references/notes/README.md'])
+  const sharedBeforeInit = original('packages/repo-seed/assets/references/notes/README.md')
+  cli('init cannot write through shared aliases', ['init'], 2, 'Symlink is not supported')
+  assert.equal(original('packages/repo-seed/assets/references/notes/README.md'), sharedBeforeInit)
   for (const revision of archiveRevisions) run(`retained archive survives an ordinary clone: ${revision}`, 'git', ['merge-base', '--is-ancestor', revision, 'HEAD'])
   const historicalTargets = new Set<string>()
   for (const file of markdownFiles(root)) {
@@ -180,6 +197,24 @@ try {
     write('packages/repo-seed/src/foundation/checks/README.md', original('packages/repo-seed/src/foundation/checks/README.md') + '\nA script paragraph split\nacross physical lines.\n')
     pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
+  const referenceAlias = join(root, '.agents/references')
+  rmSync(referenceAlias)
+  symlinkSync('../packages/repo-seed/assets/wiki', referenceAlias, 'dir')
+  try {
+    pnpm('daily resource check rejects a wrong shared alias', 'verify-resources', [], 1, 'Shared alias')
+  } finally {
+    rmSync(referenceAlias)
+    symlinkSync('../packages/repo-seed/assets/references', referenceAlias, 'dir')
+  }
+  const sharedGuide = 'packages/repo-seed/assets/references/notes/README.md'
+  mutate(sharedGuide, () => {
+    write(sharedGuide, original(sharedGuide) + '\n[Broken](missing-shared-reference.md)\n')
+    pnpm('shared source links are checked through the aggregate', 'test:docs', [], 1, 'missing-shared-reference.md')
+  })
+  mutate(sharedGuide, () => {
+    write(sharedGuide, original(sharedGuide) + '\nUnconfirmed shared guidance.\n')
+    cli('shared source pairing drift is rejected', ['i18n', 'check', sharedGuide], 1, 'out-of-sync')
+  })
   const migrationDesign = 'docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md'
   mutate(migrationDesign, () => {
     write(migrationDesign, original(migrationDesign) + '\n[Broken](missing-migration-design.md)\n')
@@ -209,6 +244,7 @@ try {
   mutate('.agents/skills/dsh-translate-docs/agents/openai.yaml', () => {
     write('.agents/skills/dsh-translate-docs/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: true\n')
     pnpm('manual-only mismatch rejected by aggregate', 'test:docs', [], 1, 'manual-only')
+    cli('canonical Skill scope retains invocation policy checking', ['lint', 'packages/repo-seed/assets/skills/dsh-translate-docs'], 1, 'manual-only')
   })
   mutate('docs/acceptance/workflow.i18n.yaml', () => {
     write('docs/acceptance/workflow.i18n.yaml', original('docs/acceptance/workflow.i18n.yaml').replace(/workflow.md: [a-f0-9]{40}/, `workflow.md: ${'1'.repeat(40)}`))

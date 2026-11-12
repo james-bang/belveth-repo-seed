@@ -8,8 +8,6 @@ docs:
     - README.zh.md
     - AGENTS.md
     - docs/**/*.md
-    - .agents/skills/**/*.md
-    - .agents/references/**/*.md
     - .agents/notes/**/*.md
     - packages/repo-seed/README*.md
     - packages/repo-seed/AGENTS.md
@@ -36,9 +34,6 @@ i18n:
     - packages/repo-seed/assets/references/notes/**/*.md
     - packages/repo-seed/assets/references/documentation-standard.md
     - packages/repo-seed/assets/references/i18n/*.md
-    - .agents/references/i18n/*.md
-    - .agents/references/notes/README.md
-    - .agents/references/documentation-standard.md
     - packages/repo-seed/src/foundation/i18n/merge-setup.md
   ignore:
     - .agents/notes/archived/**
@@ -56,9 +51,6 @@ i18n:
     - docs/AGENTS.md
     - .agents/notes/AGENTS.md
     - .agents/notes/implemented/AGENTS.md
-    - .agents/references/i18n/style-samples.md
-    - .agents/references/i18n/terminology.md
-    - .agents/references/i18n/translation-prompt.md
     - packages/repo-seed/assets/references/i18n/style-samples.md
     - packages/repo-seed/assets/references/i18n/terminology.md
     - packages/repo-seed/assets/references/i18n/translation-prompt.md

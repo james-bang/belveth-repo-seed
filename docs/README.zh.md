@@ -27,6 +27,8 @@ description: "理解 Repo Seed 已实现的架构，并查找产品设计。"
 
 已实施的[共享 i18n 材料方案](designs/2026-11-11-i18n-resource-ownership.zh.md)统一九份参考材料，让 Skills 与工具读取同一份选定宿主输入；其决定记录迁移证据、完整验收状态及验证限制。
 
+已实施的[共享资源归属设计](designs/2026-11-12-shared-assets-ownership.zh.md)平铺包内资源，分开 Notes 规则与记录，通过两个目录别名让本仓库只维护一个实际共享源。宿主配置与冻结历史保留其归属。
+
 当前理由归入 [Agent Notes](../.agents/notes/)。[来源引入历史](records/source-import/README.zh.md)保留来源引入和分版本证据。[仓库 README](../README.zh.md)维护开发命令。
 
 通过[工程验收记录](records/README.zh.md)查找仓库改动需要长期保留的证据及其验证边界。

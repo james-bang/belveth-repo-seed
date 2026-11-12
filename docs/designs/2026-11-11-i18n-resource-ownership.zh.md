@@ -65,18 +65,17 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 ```text
 packages/repo-seed/
 ├─ assets/
-│  └─ foundation/
-│     ├─ skills/
-│     │  └─ existing Skills
-│     └─ references/
-│        ├─ documentation-standard.{md,zh.md,i18n.yaml}
-│        ├─ okf.md
-│        └─ i18n/
-│           ├─ maintenance.{md,zh.md,i18n.yaml}
-│           ├─ translation-rules.{md,zh.md,i18n.yaml}
-│           ├─ terminology.md
-│           ├─ translation-prompt.md
-│           └─ style-samples.md
+│  ├─ skills/
+│  │  └─ existing Skills
+│  └─ references/
+│     ├─ documentation-standard.{md,zh.md,i18n.yaml}
+│     ├─ okf.md
+│     └─ i18n/
+│        ├─ maintenance.{md,zh.md,i18n.yaml}
+│        ├─ translation-rules.{md,zh.md,i18n.yaml}
+│        ├─ terminology.md
+│        ├─ translation-prompt.md
+│        └─ style-samples.md
 └─ src/foundation/i18n/
    ├─ translation-prompt.ts
    ├─ verify-translation-prompt.ts
@@ -149,7 +148,7 @@ i18n:
 
 Agent 与工具遵循同一选择，不让 Agent 读宿主副本而 CLI 偷读另一份包默认值。显式文件完整替换对应默认文件，不隐式合并术语或叠加配置。宿主仍可原位定制已采用默认文件，不能覆盖这些改动；希望区分项目政策与包材料时，建议使用独立定制路径。
 
-文件访问复用既有项目路径校验。已提供的坏配置失败；空路径、绝对路径、越界、经过符号链接以及选定文件缺失/不可读均失败，不回退。brief 不读取提示词正文，也不要求其文件存在；check/confirm/merge 不读取二者正文。仅当内容范围会覆盖不应配对的定制输入时，才按精确路径豁免。
+只读输入按[共享归属设计](2026-11-12-shared-assets-ownership.zh.md)细化为逻辑路径及实际路径均限制在项目内。已提供的坏配置失败；空路径、绝对路径、越界、项目外/悬空/循环符号链接及选定文件缺失/不可读均失败，不回退。允许项目内只读别名，配置与资源写入仍保持严格。brief 不读取提示词正文，也不要求其文件存在；check/confirm/merge 不读取二者正文。仅当内容范围会覆盖不应配对的定制输入时，才按精确路径豁免。
 
 check-prompt 仍可独立校验契约，执行它不代表采用 i18n。没有 i18n 分区时，可校验显式项目根下的默认参考文件，缺文件明确报错；校验包源材料时，在按安装路径组装的临时宿主中执行，参考文件查找遵循实际交付路径。不探测 node_modules、其他安装版本或旧 docs/i18n，保留宿主其他配置及注释。
 
@@ -173,11 +172,11 @@ check-prompt 仍可独立校验契约，执行它不代表采用 i18n。没有 i
 
 ## 交付、链接与语言范围
 
-现有[材料读取器](../../packages/repo-seed/src/foundation/adoption/materials.ts)已经遍历 assets/foundation，九个参考文件可直接复用交付树。init 将其与共享 Skills、所选模块材料一起交付，停止创建宿主 docs/i18n，不默认创建定制目录；保留已有文件保护，init 不成为升级命令或自动宿主 AGENTS 编辑器。
+现有[材料读取器](../../packages/repo-seed/src/foundation/adoption/materials.ts)遍历 assets/references、assets/skills 并读取 assets/repo-seed-config.yml，九个参考文件复用共享交付树。init 将其与共享 Skills、所选模块材料一起交付，停止创建宿主 docs/i18n，不默认创建定制目录；保留已有文件保护，init 不成为升级命令或自动宿主 AGENTS 编辑器。
 
 同批更新源文件及采用副本的相对链接，覆盖 Skill 默认入口、maintenance 导航、模板说明、工具 README 和活动入站链接。默认输入均交付到宿主，无需为仅包内存在的 i18n 文件新增链接分流；指向执行源码的链接仍按既有安装包适配，并用真实安装验证。保留语言、query/fragment 及源码 offset 语义，适配 sidecar 对应适配后的字节。
 
-共享参考纳入普通 Markdown/链接检查，但不将全部参考纳入宿主默认双语范围。包维护者负责两个共享三件套的译文，本仓库显式配对资产及采用副本，并将 terminology、translation-prompt、style-samples 作为单文件格式豁免。删除失效的 docs/i18n 豁免及旧交付分支；宿主若主动扩大范围，应声明自己的精确例外。
+共享参考纳入普通 Markdown/链接检查，但不将全部参考纳入宿主默认双语范围。包维护者负责两个共享三件套的译文，本仓库通过源范围只配对实际资源源文件一次，根共享目录别名读取同一批文件；terminology、translation-prompt、style-samples 继续作为单文件格式豁免。删除失效的 docs/i18n 豁免及旧交付分支；宿主若主动扩大范围，应声明自己的精确例外。
 
 单语宿主会得到九个方法/参考文件，但不增加翻译义务。对任一交付文件的宿主修改都属于更新时需要审查的定制；退出 i18n 后共享规则继续可用，不能把参考目录当作可选检查器独占的资源。
 

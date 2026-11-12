@@ -26,6 +26,8 @@ This decision refines the internal placement of the [implemented foundation deci
 
 The [shared i18n resource decision](2026-11-11-i18n-resource-ownership.md) refines material placement and configured terminology/template selection without replacing these foundation guarantees.
 
+The [shared-ownership decision](2026-11-12-shared-assets-ownership.md) owns this repository's physical shared sources, Notes guidance separation and confined read-only aliases. Other hosts retain their own adopted files and configuration; the independent contracts in this record remain active.
+
 ## Alternatives considered
 
 **Flatten paths, discovery and hashing:** removes one directory but hides their common responsibility for accessing selected host content. Workspace gives that responsibility an owner without a generic repository framework.

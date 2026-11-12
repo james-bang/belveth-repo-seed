@@ -4,7 +4,7 @@ Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE]
 
 # 项目入口
 
-可执行工具由 `packages/repo-seed/src` 维护，可复用规则由 `packages/repo-seed/assets` 维护；根 `.agents/skills` 和 Notes 规则是本仓库手动接入的材料副本，更新时审查并同步源文件。实际 Notes 与冻结归档保留根目录归属。
+可执行工具由 `packages/repo-seed/src` 维护，可复用规则由 `packages/repo-seed/assets` 维护；根 `.agents/skills` 与 `.agents/references` 是指向包内源目录的相对软链接，规则只在源文件维护。阅读及编辑共享材料时，以实际源位置解析相对链接；宿主配置仍读取根 `.agents/repo-seed-config.yml`。实际 Notes 与冻结归档保留根目录归属，活动 Notes 入口只链接共享规则。
 
 本仓库提供文档规则、共享写作方法和双语维护工具。根 AGENTS.md 统一维护任务方法、事实归属与检查要求。先读 [README](README.md) 的运行命令，再读取适用的[文档规则](packages/repo-seed/assets/references/documentation-standard.md)。
 
@@ -17,10 +17,10 @@ Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE]
 ## 本仓库采用的文档能力
 
 - 决定记录遵循 [Notes](packages/repo-seed/assets/references/notes/README.md)。
-- 本仓库活动文档及 Notes 维护中英文，遵循 [i18n](.agents/references/i18n/maintenance.md)，范围由下述清单声明。
+- 本仓库活动文档及 Notes 维护中英文，遵循 [i18n](packages/repo-seed/assets/references/i18n/maintenance.md)，范围由下述清单声明。
 
 - 检查范围由[统一配置](.agents/repo-seed-config.yml)的 docs 与 i18n 分区声明；宿主业务事实与命令由目标项目自己的入口绑定。
-- 日常双语更新按 [i18n 规则](.agents/references/i18n/maintenance.md) 执行；扩展翻译 skill 仅在用户显式调用时使用。
+- 日常双语更新按 [i18n 规则](packages/repo-seed/assets/references/i18n/maintenance.md) 执行；扩展翻译 skill 仅在用户显式调用时使用。
 - 本项目当前说明、产品设计与正式工程验收归 [docs/](docs/README.zh.md)，遵循[项目文档规则](docs/AGENTS.md)。来源历史从[来源引入记录](docs/records/source-import/README.zh.md)查阅；新的来源引入单独记录版本、许可、适配及实际验收。对外交付规则归 `packages/repo-seed/assets/`。
 - 文档改动运行 `pnpm run test:docs`；工具改动还运行 `pnpm run lint` 和 `pnpm run test:tools`。第一批外层验收使用 `pnpm run test:acceptance:workspace`，Notes 生命周期验收使用 `pnpm run test:acceptance:notes`。
 

@@ -25,7 +25,7 @@ description: "检查交付资源及指定宿主的退出前提。"
 
 从仓库根目录运行 `pnpm run lint`，先使用本目录的 [TypeScript 配置](tsconfig.json)检查维护工具，再使用 CLI 包的配置检查 CLI。
 
-[verify-resources.ts](verify-resources.ts) 从唯一的 [assets](../../packages/repo-seed/assets) 源树生成临时宿主，校验全部交付链接和双语结构。安装验收另外对比 tarball 资源字节并运行真实 CLI。资源树本身描述交付文件，不维护第二套模块归属或依赖图。运行时与静态资源必须完整，历史退出保护由 [capability-exit.ts](capability-exit.ts) 独立维护。
+[verify-resources.ts](verify-resources.ts) 先检查根共享别名指向源、宿主配置与 Notes 保留实文件，再从唯一的 [assets](../../packages/repo-seed/assets) 源树生成临时宿主，校验全部交付链接和双语结构。安装验收另外对比 tarball 资源字节并运行真实 CLI。资源树本身描述交付文件，不维护第二套模块归属或依赖图。运行时与静态资源必须完整，历史退出保护由 [capability-exit.ts](capability-exit.ts) 独立维护。
 
 <a id="history"></a>
 

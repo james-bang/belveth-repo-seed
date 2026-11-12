@@ -41,7 +41,7 @@
 
 门禁的限制很明确：**门禁通过意味着这组文档在当前内容上的一致性得到了确认，不代表确认本身正确可靠。** 它检查记录的 hash 与 Markdown 结构；它无法判断两侧是否在说同样的话，也无法判断措辞是否准确、术语是否得当、行文是否自然；这部分约定由评审者把关，见 [translation-rules.md](translation-rules.zh.md)。重新记录了 hash 但另一侧翻得潦草的配对能通过门禁；它不得通过评审。
 
-从统一配置的 i18n.terminology 选择术语，从 i18n.prompt 选择模板，路径相对于项目根。缺省分别使用 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md。Agent、简报及提示词检查使用相同选定输入；存在覆盖时，下文默认链接只作导航。显式文件完整替换默认值，缺失、越界或经过符号链接时失败。简报不读取模板正文，输入选择不改变 seed 目标。
+从统一配置的 i18n.terminology 选择术语，从 i18n.prompt 选择模板，路径相对于项目根。缺省分别使用 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md。Agent、简报及提示词检查使用相同选定输入；存在覆盖时，下文默认链接只作导航。显式文件完整替换默认值，仅在解析后的文件仍处于项目内时允许经过符号链接；缺失、不可读、越界、悬空及循环输入均失败。配置加载与资源写入仍拒绝符号链接。简报不读取模板正文，输入选择不改变 seed 目标。
 
 ## 范围与排除
 

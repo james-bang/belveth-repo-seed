@@ -46,7 +46,7 @@ repo-seed i18n confirm <pair>
 
 [gen-translation-brief.ts](gen-translation-brief.ts)加载确认正文，通过 [translation-brief.ts](translation-brief.ts)生成简报。[translation-links.ts](translation-links.ts)检查链接目标语言，并为比较规范化目标。[repo-seed-config.yml](../../../assets/repo-seed-config.yml) 的 `i18n` 分区定义 `include`、`ignore` glob 及显式 `excluded` 例外。纳入规则匹配英文基准路径，三个文件共用该范围。`ignore` 跳过活动维护但允许已有三件套；`excluded` 禁止译文与 sidecar。范围变更须按配对约定审查。
 
-i18n 分区可通过 terminology 与 prompt 指定项目相对输入。Agent、简报及提示词检查共用选定术语，整篇参考及提示词检查使用选定模板。默认路径为 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md；显式输入完整替换默认值，缺失、越界或经过符号链接时失败。brief 不读提示词。check-prompt 可在无配置时校验默认文件，已提供的坏配置仍失败；仓库检查通过 --project 显式选择包 assets。
+i18n 分区可通过 terminology 与 prompt 指定项目相对输入。Agent、简报及提示词检查共用选定术语，整篇参考及提示词检查使用选定模板。默认路径为 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md；显式输入完整替换默认值，仅在解析后的文件仍处于项目内时允许经过符号链接；缺失、不可读、越界、悬空及循环输入均失败。配置加载与资源写入仍拒绝符号链接。brief 不读提示词。check-prompt 可在无配置时校验默认文件，已提供的坏配置仍失败；仓库检查通过 --project 显式选择包 assets。
 
 <a id="validation"></a>
 

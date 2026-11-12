@@ -4,8 +4,9 @@ import { checkResult, type Result } from '../result.ts'
  * @module src/foundation/checks/skills
  */
 
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs'
+import { join, relative, resolve, sep } from 'node:path'
+import { inside } from '../workspace/paths.ts'
 import { load } from 'js-yaml'
 
 
@@ -109,7 +110,9 @@ export function collectSkillInvocationMetadataViolations(root: string): string[]
 }
 
 export function checkSkillMetadata(root: string, selected?: string[]): Result {
-  const names = skillDirectories(root).filter(name => !selected || selected.some(path => path.startsWith(`.agents/skills/${name}/`)))
-  const errors = collectSkillInvocationMetadataViolations(root).filter(error => names.some(name => error.startsWith(`.agents/skills/${name}`)))
-  return checkResult('skill-metadata', names.flatMap(name => [`.agents/skills/${name}/SKILL.md`, `.agents/skills/${name}/agents/openai.yaml`]), errors)
+  const directories = skillDirectories(root).map(name => ({ name, path: realpathSync(resolve(root, '.agents/skills', name)) }))
+  const files = selected?.map(path => realpathSync(resolve(root, path)))
+  const chosen = directories.filter(directory => !files || files.some(file => inside(directory.path, file)))
+  const errors = collectSkillInvocationMetadataViolations(root).filter(error => chosen.some(({ name }) => error.startsWith(`.agents/skills/${name}`)))
+  return checkResult('skill-metadata', chosen.flatMap(({ path }) => ['SKILL.md', 'agents/openai.yaml'].map(name => relative(root, join(path, name)).split(sep).join('/'))), errors)
 }

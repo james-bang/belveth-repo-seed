@@ -28,6 +28,8 @@ Start with the [host-local quick start](packages/repo-seed/README.md): install t
 
 ## Develop this repository
 
+This repository reads shared references and Skills through two relative directory symlinks. Edit packages/repo-seed/assets directly and navigate its links from that physical source. Configuration and actual Notes remain project-owned files under .agents; downstream installations use regular copies. Clone acceptance exercises the aliases on the executed platform.
+
 Use Node.js 24 and pnpm 11.7.0:
 
 ```sh
@@ -42,7 +44,7 @@ pnpm run test:docs
 
 ## Maintain documents
 
-Edit rules in `packages/repo-seed/assets`, tools in `packages/repo-seed/src`. Root instructions link directly to package resources. Read [project documentation](docs/README.md) for the implemented architecture and product designs. Project documents in `docs/` and delivered rules in `packages/repo-seed/assets/` have separate owners. Root Agent inputs select the adopted shared terminology and template; package-source prompt checks use a temporary host assembled from the delivered assets. Root Skills and Notes rules are adopted copies; manually review and synchronize them after source changes. Actual Notes and frozen archives remain at the root. Follow [i18n](packages/repo-seed/assets/references/i18n/maintenance.md) and confirm only reviewed pairs:
+Edit rules in `packages/repo-seed/assets`, tools in `packages/repo-seed/src`. Root instructions link directly to package resources. Read [project documentation](docs/README.md) for the implemented architecture and product designs. Project documents in `docs/` and delivered rules in `packages/repo-seed/assets/` have separate owners. Root Agent inputs select the shared source terminology and template; package-source prompt checks use a temporary host assembled from the delivered assets. Root references and Skills are directory aliases to those sources; Notes entries link the shared guidance. Edit the source rather than maintaining another copy. Actual Notes and frozen archives remain at the root. Follow [i18n](packages/repo-seed/assets/references/i18n/maintenance.md) and confirm only reviewed pairs:
 
 ```sh
 pnpm exec repo-seed i18n confirm README.md

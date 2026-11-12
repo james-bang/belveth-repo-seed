@@ -67,7 +67,9 @@ i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象�
 
 ## 本仓库文档
 
-根 docs 描述本项目，包内 assets 定义其他项目可以采用的内容。统一配置为 Agent 与工具显式选择采用副本的[术语](../.agents/references/i18n/terminology.md)及[模板](../.agents/references/i18n/translation-prompt.md)；交付资源校验器在按宿主路径组装的临时目录中检查提示词。这些绑定使本仓库可以维护自身文档，无须建立指向交付规则的目录别名。
+根 docs 描述本项目，包内 assets 定义其他项目可以采用的内容。仅根 .agents/references 和 .agents/skills 通过相对目录软链接指向 assets/references 和 assets/skills。共享规则在实际源路径编辑并导航。根 docs/i18n 范围只选择这些路径一次，cached 检查也使用相同路径。根 .agents/repo-seed-config.yml 保留实际设置，assets/repo-seed-config.yml 是默认模板。实际 Notes 和冻结归档状态仍是 .agents/notes 下的实文件；共享 Notes 规则归 assets/references/notes。
+
+Agent 与工具共用选定的[术语](../packages/repo-seed/assets/references/i18n/terminology.md)及[模板](../packages/repo-seed/assets/references/i18n/translation-prompt.md)。只读翻译输入别名必须解析到项目内，配置与资源写入继续拒绝软链接。其他宿主获得适配链接的普通文件副本。交付资源校验器在临时宿主检查这些副本；工作区验收另行检查开发别名与已提交 clone 恢复。
 
 [Foundation 领域决定](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.zh.md)定义六组归属与依赖方向。[统一 CLI 决定](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)拥有命令组合。[MVP 提案](../.agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)继续将实质 Wiki 正文与维护索引作为独立验收工作。
 

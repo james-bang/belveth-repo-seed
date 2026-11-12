@@ -11,9 +11,9 @@ English | [中文](2026-11-12-shared-assets-ownership.zh.md)
 Flatten packaged assets, place Notes guidance under references/notes, and let this repository read shared references and Skills through two relative directory symlinks. Host configuration, actual Notes and sealed history remain real project-owned files. Other projects continue receiving regular copied resources.
 
 - Date: 2026-11-12.
-- Status: approved; batches 0–2 validated; shared aliases and final acceptance pending.
+- Status: implemented; batches 0–3 passed PDCA, independent Fresh Review and scoped validation.
 - Baseline: 5fc0973; the working tree was clean before this task.
-- Decision owner: [shared-ownership proposal](../../.agents/notes/proposed/architecture/2026-11-12-shared-assets-ownership.md).
+- Decision owner: [shared-ownership decision](../../.agents/notes/implemented/architecture/2026-11-12-shared-assets-ownership.md).
 
 ## Table of Contents
 
@@ -21,6 +21,7 @@ Flatten packaged assets, place Notes guidance under references/notes, and let th
 - [Reading and safety](#reading-and-safety)
 - [Migration](#migration)
 - [Batches and PDCA](#batches-and-pdca)
+- [Verification](#verification)
 - [Acceptance limits](#acceptance-limits)
 
 ## Ownership
@@ -53,6 +54,10 @@ Each batch defines its scope, implements it, executes the relevant checks, recei
 | 1 | Flatten foundation/ and modules/ into references/, skills/, notes/, wiki/ and root default configuration; update active references | Documentation, type and tool checks; real package acceptance; compare unchanged installed resource identities and bytes where applicable |
 | 2 | Move Notes guidance into references/notes; reduce host entries; initialize only missing archive state; update Skills and migration guidance | Notes format, tree and seal regressions; English/bilingual lifecycle and adoption acceptance; protected-history comparison |
 | 3 | Replace root references/ and skills/ copies with relative symlinks; adapt read-only input and link handling; update current documentation and decision | Full unfiltered test:all, real clone aliases and recovery, copied-package acceptance, invalid-input controls, protected files and refs, final independent review and commit |
+
+## Verification
+
+The unfiltered test:all passed all eight checks with 161 Node tests, 274 domain tests and zero skips. All 12 adoption and 66 lifecycle identities match the baseline. Linux ordinary clone, committed symlink modes, cached source pairs, shared input reads, rejection controls and real copied-package installation passed. Protected files, original snapshot refs and actual Note paths are preserved; details belong to the decision record. Final documentation and cached checks cover the closing record edits.
 
 ## Acceptance limits
 

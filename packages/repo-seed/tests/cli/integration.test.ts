@@ -1,7 +1,7 @@
 import { writeDocsConfig, writeHostConfig } from '../helpers/config.ts';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
@@ -175,4 +175,20 @@ test('Notes init rejects removal of a committed tree even when its working direc
   assert.equal(result.code, 2);
   assert.match(JSON.stringify(result.result), /restore and verify/);
   assert.ok(!existsSync(join(root, '.agents/notes')));
+});
+
+test('shared read aliases do not allow initialization writes or linked configuration', t => {
+  const { root, write, run } = host(t);
+  write('.agents/repo-seed-config.yml', 'checks: [docs]\n');
+  mkdirSync(join(root, 'shared'));
+  symlinkSync('../shared', join(root, '.agents/references'), 'dir');
+  const init = run('init');
+  assert.equal(init.code, 2);
+  assert.match(JSON.stringify(init.result), /Symlink is not supported/);
+  assert.deepEqual(readdirSync(join(root, 'shared')), []);
+  renameSync(join(root, '.agents/repo-seed-config.yml'), join(root, 'actual-config.yml'));
+  symlinkSync('../actual-config.yml', join(root, '.agents/repo-seed-config.yml'));
+  const lint = run('lint');
+  assert.equal(lint.code, 2);
+  assert.match(JSON.stringify(lint.result), /Symlink is not supported/);
 });

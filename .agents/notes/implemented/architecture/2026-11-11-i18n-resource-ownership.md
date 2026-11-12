@@ -14,9 +14,11 @@ The [implemented design](../../../../docs/designs/2026-11-11-i18n-resource-owner
 
 Each existing Skill declares task-based reading. Routine bilingual documentation reads maintenance, rules and selected terminology, with style samples as needed. Explicit whole-document translation also reads the selected template; briefed updates prioritize their inline working set. Other Skills read applicable references without implicitly invoking translation. Both invocation flags and local OpenAI protection remain. No new Skill, model service, resource registry or package-only input tree is needed.
 
-init supplies shared references without adding them to a host's content pairing scope or overwriting existing files/configuration. Ordinary docs/link checks include them. This repository explicitly pairs both source and adopted maintenance/rule triplets; their three single-file formats remain excluded. Shared references survive i18n exit. Migration instructions preserve customized inputs through explicit fields, account for old delivery files individually and retain unrelated content, comments, records, Git registration and recovery refs.
+init supplies shared references without adding them to a host's content pairing scope or overwriting existing files/configuration. Ordinary docs/link checks include them. This repository pairs the physical maintenance/rule source triplets once; root aliases read the same files and the three single-file formats remain excluded. Shared references survive i18n exit. Migration instructions preserve customized inputs through explicit fields, account for old delivery files individually and retain unrelated content, comments, records, Git registration and recovery refs.
 
 Generic English UI sentence case and same-change migration guidance are adapted from dsh-prose-standard and dsh-create-upgrade-guide at upstream fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159. The existing [MIT source notice](../../../../packages/repo-seed/licenses/DSH-NOTICE.txt) remains unchanged. DSH UI APIs, fixed guide/version trees, persistence/release requirements, section hashes and implemented-Note deletion policy are not adopted.
+
+The [shared-ownership decision](2026-11-12-shared-assets-ownership.md) owns this repository's physical shared sources, Notes guidance separation and confined read-only aliases. Other hosts retain their own adopted files and configuration; the independent contracts in this record remain active.
 
 ## Alternatives considered
 
