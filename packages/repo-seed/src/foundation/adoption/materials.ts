@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { readPack } from './read-tree.ts';
 import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from '../formats/markdown.ts';
@@ -10,12 +11,14 @@ export function readMaterials(packageRoot: string): Map<string, Buffer> {
   const files = new Map<string, Buffer>();
   const assets = join(packageRoot, 'assets');
   const roots = [
-    { source: join(assets, 'foundation'), destination: '.agents' },
-    { source: join(assets, 'modules/notes'), destination: '.agents/notes' },
+    { source: join(assets, 'references'), destination: '.agents/references' },
+    { source: join(assets, 'skills'), destination: '.agents/skills' },
+    { source: join(assets, 'notes'), destination: '.agents/notes' },
   ];
+  files.set('.agents/repo-seed-config.yml', readFileSync(join(assets, 'repo-seed-config.yml')));
   const sources = new Map<string, string>();
   for (const tree of roots) {
-    for (const [path, bytes] of readPack(tree.source, join(assets, 'foundation/references/okf.md'))) {
+    for (const [path, bytes] of readPack(tree.source, join(assets, 'references/okf.md'))) {
       const destination = join(tree.destination, path);
       files.set(destination, bytes);
       sources.set(destination, join(tree.source, path));

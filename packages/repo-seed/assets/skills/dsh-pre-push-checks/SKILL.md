@@ -9,7 +9,7 @@ When the diff changes the selected template, terminology or rendering/input-sele
 
 ## Project context
 
-Read the [project entry](../../../../AGENTS.md), affected-directory instructions, and affected source or configuration. Follow the entry’s links to actual architecture, contributor setup, test commands and decision owners; no fixed fact-template paths are required. Resolve actual commands, default branch, installed hooks, coverage thresholds, and architecture from those owners. An unfilled template is missing evidence; report the gap instead of inventing a project fact.
+Read the [project entry](../../../AGENTS.md), affected-directory instructions, and affected source or configuration. Follow the entry’s links to actual architecture, contributor setup, test commands and decision owners; no fixed fact-template paths are required. Resolve actual commands, default branch, installed hooks, coverage thresholds, and architecture from those owners. An unfilled template is missing evidence; report the gap instead of inventing a project fact.
 
 Resolve applicable documentation maintenance, language scope, decision format and lifecycle from the project entry. Read and execute only the rules and checks selected there. Do not create a new decision system or require an unselected capability. Report missing architecture facts, check commands or decision ownership explicitly before relying on them. Preserve rationale, alternatives, compatibility obligations and verification gaps in the existing decision owner. Documentation checks and business checks provide separate evidence.
 

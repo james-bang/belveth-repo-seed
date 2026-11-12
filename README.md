@@ -42,7 +42,7 @@ pnpm run test:docs
 
 ## Maintain documents
 
-Edit rules in `packages/repo-seed/assets`, tools in `packages/repo-seed/src`. Root instructions link directly to package resources. Read [project documentation](docs/README.md) for the implemented architecture and product designs. Project documents in `docs/` and delivered rules in `packages/repo-seed/assets/` have separate owners. Root Agent inputs select the adopted shared terminology and template; package-source prompt checks use a temporary host assembled from the delivered assets. Root Skills and Notes rules are adopted copies; manually review and synchronize them after source changes. Actual Notes and frozen archives remain at the root. Follow [i18n](packages/repo-seed/assets/foundation/references/i18n/maintenance.md) and confirm only reviewed pairs:
+Edit rules in `packages/repo-seed/assets`, tools in `packages/repo-seed/src`. Root instructions link directly to package resources. Read [project documentation](docs/README.md) for the implemented architecture and product designs. Project documents in `docs/` and delivered rules in `packages/repo-seed/assets/` have separate owners. Root Agent inputs select the adopted shared terminology and template; package-source prompt checks use a temporary host assembled from the delivered assets. Root Skills and Notes rules are adopted copies; manually review and synchronize them after source changes. Actual Notes and frozen archives remain at the root. Follow [i18n](packages/repo-seed/assets/references/i18n/maintenance.md) and confirm only reviewed pairs:
 
 ```sh
 pnpm exec repo-seed i18n confirm README.md

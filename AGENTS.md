@@ -6,17 +6,17 @@ Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE]
 
 可执行工具由 `packages/repo-seed/src` 维护，可复用规则由 `packages/repo-seed/assets` 维护；根 `.agents/skills` 和 Notes 规则是本仓库手动接入的材料副本，更新时审查并同步源文件。实际 Notes 与冻结归档保留根目录归属。
 
-本仓库提供文档规则、共享写作方法和双语维护工具。根 AGENTS.md 统一维护任务方法、事实归属与检查要求。先读 [README](README.md) 的运行命令，再读取适用的[文档规则](packages/repo-seed/assets/foundation/references/documentation-standard.md)。
+本仓库提供文档规则、共享写作方法和双语维护工具。根 AGENTS.md 统一维护任务方法、事实归属与检查要求。先读 [README](README.md) 的运行命令，再读取适用的[文档规则](packages/repo-seed/assets/references/documentation-standard.md)。
 
 - 修改工具与测试：先读 [项目架构](docs/architecture.zh.md)、[测试入口](packages/repo-seed/tests/README.zh.md)及受影响目录指令。
-- 文档组织与事实核对：[dsh-doc](packages/repo-seed/assets/foundation/skills/dsh-doc/SKILL.md)。
-- 文字完整性与审查：[dsh-prose-standard](packages/repo-seed/assets/foundation/skills/dsh-prose-standard/SKILL.md)。
-- 会话残留清理：[dsh-trim-cot-leakage](packages/repo-seed/assets/foundation/skills/dsh-trim-cot-leakage/SKILL.md)。
-- 非琐碎改动在同一变更中新增或更新相关 [Agent Note](packages/repo-seed/assets/modules/notes/README.md)，按 [Notes 入口](packages/repo-seed/assets/modules/notes/AGENTS.md)检查替代关系；`.agents/notes/archived/` 是永久冻结区，不编辑正文或出站链接；保留入站引用检查和专属封存验证。
+- 文档组织与事实核对：[dsh-doc](packages/repo-seed/assets/skills/dsh-doc/SKILL.md)。
+- 文字完整性与审查：[dsh-prose-standard](packages/repo-seed/assets/skills/dsh-prose-standard/SKILL.md)。
+- 会话残留清理：[dsh-trim-cot-leakage](packages/repo-seed/assets/skills/dsh-trim-cot-leakage/SKILL.md)。
+- 非琐碎改动在同一变更中新增或更新相关 [Agent Note](packages/repo-seed/assets/notes/README.md)，按 [Notes 入口](packages/repo-seed/assets/notes/AGENTS.md)检查替代关系；`.agents/notes/archived/` 是永久冻结区，不编辑正文或出站链接；保留入站引用检查和专属封存验证。
 
 ## 本仓库采用的文档能力
 
-- 决定记录遵循 [Notes](packages/repo-seed/assets/modules/notes/README.md)。
+- 决定记录遵循 [Notes](packages/repo-seed/assets/notes/README.md)。
 - 本仓库活动文档及 Notes 维护中英文，遵循 [i18n](.agents/references/i18n/maintenance.md)，范围由下述清单声明。
 
 - 检查范围由[统一配置](.agents/repo-seed-config.yml)的 docs 与 i18n 分区声明；宿主业务事实与命令由目标项目自己的入口绑定。
@@ -24,4 +24,4 @@ Legacy 来源为 `deepseek-harness`（DSH），采用版本与许可见 [NOTICE]
 - 本项目当前说明、产品设计与正式工程验收归 [docs/](docs/README.zh.md)，遵循[项目文档规则](docs/AGENTS.md)。来源历史从[来源引入记录](docs/records/source-import/README.zh.md)查阅；新的来源引入单独记录版本、许可、适配及实际验收。对外交付规则归 `packages/repo-seed/assets/`。
 - 文档改动运行 `pnpm run test:docs`；工具改动还运行 `pnpm run lint` 和 `pnpm run test:tools`。第一批外层验收使用 `pnpm run test:acceptance:workspace`，Notes 生命周期验收使用 `pnpm run test:acceptance:notes`。
 
-- 首次接入的配置说明见[接入说明](README.zh.md#adopt-modules)；开发方法见 [精简分析](packages/repo-seed/assets/foundation/skills/dsh-find-simplifications/SKILL.md)、[验证选择](packages/repo-seed/assets/foundation/skills/dsh-pre-push-checks/SKILL.md)及[代码审查](packages/repo-seed/assets/foundation/skills/dsh-code-review/SKILL.md)。历史材料按[迁移留档入口](docs/records/source-import/README.zh.md#archive)读取，seed 完整自检使用 `pnpm run test:all`；业务检查由宿主项目定义。
+- 首次接入的配置说明见[接入说明](README.zh.md#adopt-modules)；开发方法见 [精简分析](packages/repo-seed/assets/skills/dsh-find-simplifications/SKILL.md)、[验证选择](packages/repo-seed/assets/skills/dsh-pre-push-checks/SKILL.md)及[代码审查](packages/repo-seed/assets/skills/dsh-code-review/SKILL.md)。历史材料按[迁移留档入口](docs/records/source-import/README.zh.md#archive)读取，seed 完整自检使用 `pnpm run test:all`；业务检查由宿主项目定义。

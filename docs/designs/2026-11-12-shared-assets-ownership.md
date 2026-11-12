@@ -11,7 +11,7 @@ English | [中文](2026-11-12-shared-assets-ownership.zh.md)
 Flatten packaged assets, place Notes guidance under references/notes, and let this repository read shared references and Skills through two relative directory symlinks. Host configuration, actual Notes and sealed history remain real project-owned files. Other projects continue receiving regular copied resources.
 
 - Date: 2026-11-12.
-- Status: approved; implementation and validation pending.
+- Status: approved; batches 0 and 1 validated; Notes separation and shared aliases pending.
 - Baseline: 5fc0973; the working tree was clean before this task.
 - Decision owner: [shared-ownership proposal](../../.agents/notes/proposed/architecture/2026-11-12-shared-assets-ownership.md).
 

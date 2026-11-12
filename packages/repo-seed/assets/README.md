@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-This directory owns the rules, references, Skills and starter files distributed with Repo Seed. Maintain shared capabilities in foundation and module-specific resources in modules. The [package guide](../README.md) owns installation, configuration and migration procedures.
+This directory owns the rules, references, Skills and starter files distributed with Repo Seed. References, Skills, Notes guidance and Wiki starter files have direct directories. The [package guide](../README.md) owns installation, configuration and migration procedures.
 
 ## Contents
 
@@ -21,11 +21,11 @@ This directory owns the rules, references, Skills and starter files distributed 
 
 | Source | Host destination | Use |
 |---|---|---|
-| [foundation/repo-seed-config.yml](foundation/repo-seed-config.yml) | .agents/repo-seed-config.yml | Default configuration template |
-| [foundation/references](foundation/references/) | .agents/references/ | Shared documentation, OKF and i18n references |
-| [foundation/skills](foundation/skills/) | .agents/skills/ | Shared task methods |
-| [modules/notes](modules/notes/) | .agents/notes/ | Selected Notes rules and empty archive defaults |
-| [modules/wiki](modules/wiki/) | Configured content.dir | codebase-wiki contracts, procedures and starter pages |
+| [repo-seed-config.yml](repo-seed-config.yml) | .agents/repo-seed-config.yml | Default configuration template |
+| [references](references/) | .agents/references/ | Shared documentation, OKF and i18n references |
+| [skills](skills/) | .agents/skills/ | Shared task methods |
+| [notes](notes/) | .agents/notes/ | Selected Notes rules and empty archive defaults |
+| [wiki](wiki/) | Configured content.dir | codebase-wiki contracts, procedures and starter pages |
 
 Source ownership and delivery selection are separate decisions. Wiki selects the shared OKF reference. Shared Skills and i18n references remain available with the adopted documentation methods; the host configuration defines its actual bilingual content scope. Initialization creates missing files and preserves existing host files and configuration.
 

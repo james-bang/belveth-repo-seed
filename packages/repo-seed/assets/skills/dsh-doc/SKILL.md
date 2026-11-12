@@ -84,7 +84,7 @@ Do not apply a universal word limit to exhaustive references. Measure entry-path
 
 ## Audit the corpus
 
-Read, do not re-summarize, [documentation standard](../../references/documentation-standard.md) for hierarchy, tutorial/reference forms, taxonomy, budgets, and the slop checklist, and [root AGENTS.md](../../../../AGENTS.md) for the project’s selected task rules, decision owner, and protected material. Apply the declared exclusions to discovery, review, and edits; frozen history is not an evolving prose target.
+Read, do not re-summarize, [documentation standard](../../references/documentation-standard.md) for hierarchy, tutorial/reference forms, taxonomy, budgets, and the slop checklist, and [root AGENTS.md](../../../AGENTS.md) for the project’s selected task rules, decision owner, and protected material. Apply the declared exclusions to discovery, review, and edits; frozen history is not an evolving prose target.
 
 Apply the standard's authoring order to every human-facing document in scope (formats owned elsewhere keep their own structure): locate the document and state its own subject; set the permitted detail level and move deeper explanations to owning descendants with links; classify tutorial or reference from intended use, not path; for a tutorial, order concepts by prerequisite and difficulty; split substantial mixed forms. Then check placement constraints: generated catalogs are never hand-edited; a move is atomic with every inbound link repaired in the same change.
 

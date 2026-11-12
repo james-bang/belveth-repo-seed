@@ -11,7 +11,7 @@ description: "维护唯一共享规则源，分离宿主配置、Notes 记录与
 平铺包内 assets，将 Notes 指导材料归入 references/notes，本仓库通过两个相对目录软链接读取共享参考和 Skills。宿主配置、实际 Notes 与封存历史继续作为项目自有的实体文件。其他项目仍获得普通文件副本。
 
 - 日期：2026-11-12。
-- 状态：已批准；实施与验证待完成。
+- 状态：已批准；第 0、1 批已验证，Notes 分离与共享别名待实施。
 - 基线：5fc0973；本任务开始前工作区干净。
 - 决定归属：[共享归属提案](../../.agents/notes/proposed/architecture/2026-11-12-shared-assets-ownership.zh.md)。
 

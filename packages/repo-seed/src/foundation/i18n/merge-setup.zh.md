@@ -57,7 +57,7 @@ git config --local merge.dsh-translation-pairing.driver "sh node_modules/@belvet
 
 ## 缩小合并范围
 
-让属性归属与[活动双语范围](../../../assets/foundation/references/i18n/maintenance.zh.md#leave-and-rejoin)保持一致。如果宽泛的 `*.i18n.yaml` 规则由本次采用拥有，将其替换为仅选择活动 sidecar 的模式。保留其他属性与策略。例如，仅 Guide 目录仍活跃时，宿主拥有的规则为：
+让属性归属与[活动双语范围](../../../assets/references/i18n/maintenance.zh.md#leave-and-rejoin)保持一致。如果宽泛的 `*.i18n.yaml` 规则由本次采用拥有，将其替换为仅选择活动 sidecar 的模式。保留其他属性与策略。例如，仅 Guide 目录仍活跃时，宿主拥有的规则为：
 
 ```text
 docs/guide/**/*.i18n.yaml merge=dsh-translation-pairing

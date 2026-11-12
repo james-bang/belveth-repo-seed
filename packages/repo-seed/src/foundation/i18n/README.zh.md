@@ -20,7 +20,7 @@ description: "检查双语文档，确认已审查内容，并对照最后确认
 
 ## 维护流程
 
-范围、翻译审查及 Git 恢复的持久性要求由[配对规则](../../../assets/foundation/references/i18n/maintenance.zh.md)维护。从仓库根目录运行稳定工具入口（或宿主定义的别名），将 `<pair>` 替换为范围内文档路径：
+范围、翻译审查及 Git 恢复的持久性要求由[配对规则](../../../assets/references/i18n/maintenance.zh.md)维护。从仓库根目录运行稳定工具入口（或宿主定义的别名），将 `<pair>` 替换为范围内文档路径：
 
 ```sh
 repo-seed i18n check <pair>
@@ -44,7 +44,7 @@ repo-seed i18n confirm <pair>
 
 [verify-translation-pairing.ts](verify-translation-pairing.ts)编排检查与确认。[translation-pairing.ts](translation-pairing.ts)负责范围和结构比较，[translation-pairing-record.ts](translation-pairing-record.ts)负责记录路径与解析，[translation-pairing-git.ts](translation-pairing-git.ts)负责快照保留与合并输入选择。[Workspace Git 访问](../workspace/git.ts)读取索引/对象字节，写入对象时不登记配对 refs。
 
-[gen-translation-brief.ts](gen-translation-brief.ts)加载确认正文，通过 [translation-brief.ts](translation-brief.ts)生成简报。[translation-links.ts](translation-links.ts)检查链接目标语言，并为比较规范化目标。[repo-seed-config.yml](../../../assets/foundation/repo-seed-config.yml) 的 `i18n` 分区定义 `include`、`ignore` glob 及显式 `excluded` 例外。纳入规则匹配英文基准路径，三个文件共用该范围。`ignore` 跳过活动维护但允许已有三件套；`excluded` 禁止译文与 sidecar。范围变更须按配对约定审查。
+[gen-translation-brief.ts](gen-translation-brief.ts)加载确认正文，通过 [translation-brief.ts](translation-brief.ts)生成简报。[translation-links.ts](translation-links.ts)检查链接目标语言，并为比较规范化目标。[repo-seed-config.yml](../../../assets/repo-seed-config.yml) 的 `i18n` 分区定义 `include`、`ignore` glob 及显式 `excluded` 例外。纳入规则匹配英文基准路径，三个文件共用该范围。`ignore` 跳过活动维护但允许已有三件套；`excluded` 禁止译文与 sidecar。范围变更须按配对约定审查。
 
 i18n 分区可通过 terminology 与 prompt 指定项目相对输入。Agent、简报及提示词检查共用选定术语，整篇参考及提示词检查使用选定模板。默认路径为 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md；显式输入完整替换默认值，缺失、越界或经过符号链接时失败。brief 不读提示词。check-prompt 可在无配置时校验默认文件，已提供的坏配置仍失败；仓库检查通过 --project 显式选择包 assets。
 

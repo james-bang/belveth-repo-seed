@@ -8,7 +8,7 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 
 ## 摘要
 
-将现有九个 i18n 材料文件统一归入 assets/foundation/references/i18n，包含术语及 translation-prompt.md；宿主接入后位于 .agents/references/i18n。Agent 与工具通过同一配置选择同一份宿主文件，各 Skill 明确何时读哪些材料。模板兼有共享参考与可执行渲染契约用途，不迁入 src。
+将现有九个 i18n 材料文件统一归入 assets/references/i18n，包含术语及 translation-prompt.md；宿主接入后位于 .agents/references/i18n。Agent 与工具通过同一配置选择同一份宿主文件，各 Skill 明确何时读哪些材料。模板兼有共享参考与可执行渲染契约用途，不迁入 src。
 
 - 日期：2026-11-11。
 - 状态：implemented。0～5 批按 PDCA、独立 Fresh Review 及范围提交执行，未过滤完整验收八项全部通过。
@@ -52,7 +52,7 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 | 上游说明及历史决定 | [配对约定](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/docs/i18n/README.md)链接模板，[冻结的协议决定](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/notes/archived/process/2026-07-23-translation-prompt-v4-contract.md)解释校准及兼容 | 共享参考归属需要覆盖多个读者 |
 | 上游检查器及测试 | [检查器](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/scripts/verify-translation-prompt.ts)读取文件，doc-sync 执行它，测试覆盖渲染及预录响应 | 模板是持续受检查的输入，不是无人引用文件 |
 | Repo Seed 工具 | [brief](../../packages/repo-seed/src/foundation/i18n/gen-translation-brief.ts)选择术语，[check-prompt](../../packages/repo-seed/src/foundation/i18n/verify-translation-prompt.ts)读取选定术语及模板，[解析器](../../packages/repo-seed/src/foundation/i18n/translation-pairing.ts)支持 terminology 和可选 prompt | Agent 与工具共用配置中的精确宿主路径 |
-| Repo Seed Agent 流程 | [已采用 Skill 源文件](../../packages/repo-seed/assets/foundation/skills/dsh-translate-docs/SKILL.md)同样将模板列入整篇翻译来源 | 修复该阅读入口，保留显式调用边界 |
+| Repo Seed Agent 流程 | [已采用 Skill 源文件](../../packages/repo-seed/assets/skills/dsh-translate-docs/SKILL.md)同样将模板列入整篇翻译来源 | 修复该阅读入口，保留显式调用边界 |
 
 上游历史提交记录六篇 cookbook（[3d0ad3db3e](https://github.com/deepseek-ai/deepseek-harness/commit/3d0ad3db3e4002c565f7d592a152429e306843f7)）、五篇核心文档（[ec47f2e40f](https://github.com/deepseek-ai/deepseek-harness/commit/ec47f2e40fdfbff3809ad1db874f9d5df9db33c4)）及 146 组 RFC 配对（[2565133af3](https://github.com/deepseek-ai/deepseek-harness/commit/2565133af3840bfe6dae4b7284eb796718d02171)）由进仓流水线产出。当前检查到的仓库保留渲染/检查/测试消费方，未发现持续维护的模型调用翻译入口。这些事实应分别表述，都不能据此说模板未被使用。
 

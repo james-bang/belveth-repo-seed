@@ -1,6 +1,6 @@
 # Repo Seed project documentation
 
-This directory owns Repo Seed's current explanations, product designs and selected engineering acceptance records; start at the [README](README.md). Follow the [shared documentation standard](../packages/repo-seed/assets/foundation/references/documentation-standard.md). Edit rules and templates delivered to other projects only in packages/repo-seed/assets.
+This directory owns Repo Seed's current explanations, product designs and selected engineering acceptance records; start at the [README](README.md). Follow the [shared documentation standard](../packages/repo-seed/assets/references/documentation-standard.md). Edit rules and templates delivered to other projects only in packages/repo-seed/assets.
 
 - Ground current explanations in source and executed results, and maintain the bilingual scope declared at the root. Installation and command contracts belong to the [CLI README](../packages/repo-seed/README.md).
 - Product designs belong in designs. Preserve their date, status, basis and acceptance limits; design approval does not prove implementation. The existing Chinese MVP design and the two retained historical source-import designs keep their format through explicit pairing exemptions; new documents follow the root language scope.

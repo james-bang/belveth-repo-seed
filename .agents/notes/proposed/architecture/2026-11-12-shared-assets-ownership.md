@@ -22,6 +22,10 @@ This refines the adopted-copy mechanism in the [package decision](../../implemen
 
 Execute batches 0–3 with independent Fresh Review and scoped commits. Preserve protected files and snapshot refs; check real installed copies, shared aliases, clone recovery and rejection of invalid reads/writes. Final tool and documentation checks must pass without narrowing lifecycle or bilingual coverage.
 
+## Verification
+
+Batch 1 flattened the assets tree and preserved all 63 installed resource paths and bytes against the pre-task source. Documentation, type checks, 155 Node tests, 273 domain tests and actual package acceptance passed with no skips; independent review findings about fixture paths and stale ownership prose were resolved.
+
 ## Risks
 
 Relative links resolve differently at source and host paths. Read-only alias support must not permit writes or external reads. Existing adopted customizations require semantic comparison before replacement. Filesystem checks do not establish actual Agent compliance; platform evidence is limited to the exercised environment.

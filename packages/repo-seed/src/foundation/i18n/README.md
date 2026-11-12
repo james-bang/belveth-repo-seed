@@ -20,7 +20,7 @@ Check paired documents, confirm reviewed content, and inspect changes against th
 
 ## Maintenance flow
 
-Follow the [pairing rules](../../../assets/foundation/references/i18n/maintenance.md) for scope, translation review, and durable Git recovery. From the repository root, replace `<pair>` with an in-scope document path and run the stable tool entry point (or its host-defined alias):
+Follow the [pairing rules](../../../assets/references/i18n/maintenance.md) for scope, translation review, and durable Git recovery. From the repository root, replace `<pair>` with an in-scope document path and run the stable tool entry point (or its host-defined alias):
 
 ```sh
 repo-seed i18n check <pair>
@@ -44,7 +44,7 @@ Diagnostics name the affected source, translation or consistency-record file. Li
 
 [verify-translation-pairing.ts](verify-translation-pairing.ts) coordinates checking and confirmation. [translation-pairing.ts](translation-pairing.ts) owns scope and structural comparison, [translation-pairing-record.ts](translation-pairing-record.ts) owns record paths and parsing, and [translation-pairing-git.ts](translation-pairing-git.ts) owns snapshot retention and merge-input selection. [Workspace Git access](../workspace/git.ts) reads index/object bytes and writes objects without assigning pairing refs.
 
-[gen-translation-brief.ts](gen-translation-brief.ts) loads confirmed text and renders a brief through [translation-brief.ts](translation-brief.ts). [translation-links.ts](translation-links.ts) checks link locales and normalizes targets for comparison. The `i18n` section of [repo-seed-config.yml](../../../assets/foundation/repo-seed-config.yml) defines `include` and `ignore` globs plus explicit `excluded` exceptions. Includes match English anchor paths; all three artifacts share that scope. `ignore` skips active maintenance while allowing existing triplets; `excluded` forbids a translation and sidecar. Review scope changes under the pairing contract.
+[gen-translation-brief.ts](gen-translation-brief.ts) loads confirmed text and renders a brief through [translation-brief.ts](translation-brief.ts). [translation-links.ts](translation-links.ts) checks link locales and normalizes targets for comparison. The `i18n` section of [repo-seed-config.yml](../../../assets/repo-seed-config.yml) defines `include` and `ignore` globs plus explicit `excluded` exceptions. Includes match English anchor paths; all three artifacts share that scope. `ignore` skips active maintenance while allowing existing triplets; `excluded` forbids a translation and sidecar. Review scope changes under the pairing contract.
 
 The i18n section may set project-relative terminology and prompt paths. Agents, briefs and prompt checks use the same selected terminology; whole-document reference and prompt checks use the selected template. Defaults are .agents/references/i18n/terminology.md and .agents/references/i18n/translation-prompt.md. Explicit inputs replace defaults completely and fail if missing, outside the project or reached through symlinks. brief does not read the prompt. check-prompt can validate default files without configuration; supplied invalid configuration fails. Repository checks explicitly select package assets with --project.
 

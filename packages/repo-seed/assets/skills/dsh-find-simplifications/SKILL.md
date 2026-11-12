@@ -9,7 +9,7 @@ For i18n materials or consumers in scope, follow the [maintenance contract](../.
 
 ## Project context
 
-Read root and affected-directory `AGENTS.md`. Follow the [project entry](../../../../AGENTS.md) to its actual architecture, contributor setup, test commands and decision owners; these may be existing project files at any location. Verify current consumers, supported platforms, compatibility promises, release status, and the project's recorded rationale before proposing removal. An unfilled template is missing evidence, not permission to assume a pre-release policy or discard compatibility.
+Read root and affected-directory `AGENTS.md`. Follow the [project entry](../../../AGENTS.md) to its actual architecture, contributor setup, test commands and decision owners; these may be existing project files at any location. Verify current consumers, supported platforms, compatibility promises, release status, and the project's recorded rationale before proposing removal. An unfilled template is missing evidence, not permission to assume a pre-release policy or discard compatibility.
 
 Resolve applicable documentation maintenance, language scope, decision format and lifecycle from the project entry. Read and execute only the rules and checks selected there. Do not create a new decision system or require an unselected capability. Report missing architecture facts, check commands or decision ownership explicitly before relying on them. Preserve rationale, alternatives, compatibility obligations and verification gaps in the existing decision owner. Documentation checks and business checks provide separate evidence.
 

@@ -8,7 +8,7 @@ description: "检查 Agent Notes，并封存不可改写的英文或双语归档
 
 ## 摘要
 
-验证提案与决定记录，追加归档封存，并发现冻结历史被改写。[Notes 规则](../../../assets/modules/notes/README.zh.md)维护生命周期政策与语义审查要求。
+验证提案与决定记录，追加归档封存，并发现冻结历史被改写。[Notes 规则](../../../assets/notes/README.zh.md)维护生命周期政策与语义审查要求。
 
 ## 目录
 
@@ -28,7 +28,7 @@ repo-seed lint
 
 将这些检查纳入宿主文档聚合命令。分类检查生命周期、类别路径与文件组合完整性；格式检查英文头部与章节。可选 i18n 检查选定配对。归档接受英文单文件或完整双语三件套，并检查元数据与封存。检查报告违规并返回非零状态，不修复记录。
 
-审查并移动已实现 Note 后，添加归档日期。双语 Note 的两侧使用相同日期，再机械记录两侧 blob 哈希。`repo-seed notes seal --base <commit>` 先验证所有既有封存，再向 [manifest.json](../../../assets/modules/notes/archived/manifest.json)追加新条目，不覆盖被修改的封存。没有记录的类别无需占位目录；已有类别中的文件仍完整校验。普通配对确认排除归档；遵循[归档流程](../../../assets/foundation/skills/dsh-archive-agent-notes/SKILL.md)，禁止修改已封存产物。
+审查并移动已实现 Note 后，添加归档日期。双语 Note 的两侧使用相同日期，再机械记录两侧 blob 哈希。`repo-seed notes seal --base <commit>` 先验证所有既有封存，再向 [manifest.json](../../../assets/notes/archived/manifest.json)追加新条目，不覆盖被修改的封存。没有记录的类别无需占位目录；已有类别中的文件仍完整校验。普通配对确认排除归档；遵循[归档流程](../../../assets/skills/dsh-archive-agent-notes/SKILL.md)，禁止修改已封存产物。
 
 <a id="baseline"></a>
 

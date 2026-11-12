@@ -39,9 +39,9 @@ description: "在独立宿主中验证模块接入、替换、退出与恢复。
 
 ### 宿主验证
 
-宿主接入 i18n 的验收遵循[配对规则](../../../assets/foundation/references/i18n/maintenance.zh.md)与[工具流程](../../../src/foundation/i18n/README.zh.md#workflow)：审查并确认每份选定配对、提交可恢复内容，演练单侧修改及其翻译简报，同步并确认配对，通过记录的 Git blob 恢复原文，并验证组合式配对合并。证明缺少对应正文及基线不可用时会失败，而声明范围之外的单语内容不要求配对。已确认哈希不能替代语义审查。
+宿主接入 i18n 的验收遵循[配对规则](../../../assets/references/i18n/maintenance.zh.md)与[工具流程](../../../src/foundation/i18n/README.zh.md#workflow)：审查并确认每份选定配对、提交可恢复内容，演练单侧修改及其翻译简报，同步并确认配对，通过记录的 Git blob 恢复原文，并验证组合式配对合并。证明缺少对应正文及基线不可用时会失败，而声明范围之外的单语内容不要求配对。已确认哈希不能替代语义审查。
 
-宿主接入 Notes 的验收遵循 [Notes 生命周期](../../../assets/modules/notes/README.zh.md)与[归档基线](../../../src/modules/notes/README.zh.md#baseline)规则。演练 proposed 到 implemented 的改写、完全与部分替代、rejected 记录的保留或删除，以及符合条件的归档。证明冻结正文、配套文件、位置和封存哈希变更会被拒绝，包括以可信变更前基线拒绝正文与清单同步伪造。仅通过生命周期检查不能证明能力移除后仍保留持续义务。
+宿主接入 Notes 的验收遵循 [Notes 生命周期](../../../assets/notes/README.zh.md)与[归档基线](../../../src/modules/notes/README.zh.md#baseline)规则。演练 proposed 到 implemented 的改写、完全与部分替代、rejected 记录的保留或删除，以及符合条件的归档。证明冻结正文、配套文件、位置和封存哈希变更会被拒绝，包括以可信变更前基线拒绝正文与清单同步伪造。仅通过生命周期检查不能证明能力移除后仍保留持续义务。
 
 ## 开发备注
 
