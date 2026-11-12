@@ -48,7 +48,7 @@ The i18n tarballs contain separately retained uncommitted work, so their recorde
 
 ## Cleanup and limits
 
-The cleanup copied selected evidence and verified its hashes before removing named task directories and obsolete individual files. Current fixed-name reports and eight check logs remain under packages/repo-seed/.artifacts. Root licensing, frozen Notes, runtime examples, golden snapshots and original translation snapshot refs were checked separately.
+The cleanup copied selected evidence and verified its hashes before removing named task directories and obsolete individual files. Current fixed-name reports and eight check logs remain under .artifacts. Root licensing, frozen Notes, runtime examples, golden snapshots and original translation snapshot refs were checked separately.
 
 The [cleanup manifest](cleanup.json) records the measured reduction. Reporting regressions and scripted acceptance establish local software behavior. Historical evidence keeps its original coverage and validation limits; source commit and dirty status alone do not identify every uncommitted byte. Process interruption can leave a temporary directory, and each fixed report retains its own execution identity.
 

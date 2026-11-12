@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm docs/designs/2026-11-12-single-root-package.md
-2026-11-12-single-root-package.md: c082f46fd22bf2b0b24c4d3368cb6178d9067016
-2026-11-12-single-root-package.zh.md: 18b4486e694bba12009578c03464fe29f676370e
+2026-11-12-single-root-package.md: 0d57e19a0143bbc197639ea13dd09752f7854b78
+2026-11-12-single-root-package.zh.md: 2fa97ae8b9f87021fe7d9d085facab601c45df51

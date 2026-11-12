@@ -23,14 +23,14 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 
 | 组件 | 职责 |
 |---|---|
-| [CLI](../packages/repo-seed/src/cli.ts) | 确定宿主与包路径，固定组合调用和资源计划，呈现结果与退出码 |
+| [CLI](../src/cli.ts) | 确定宿主与包路径，固定组合调用和资源计划，呈现结果与退出码 |
 | [Foundation](#foundation) | 六组共享文档表达、宿主访问、OKF、i18n、配置化检查与接入交付，公共结果连接操作 |
-| [Wiki](../packages/repo-seed/src/modules/wiki/README.zh.md) 与 [Notes](../packages/repo-seed/src/modules/notes/README.zh.md) | 维护模块政策、文件范围和专属资源，调用 foundation |
-| [检查执行器](../packages/repo-seed/src/foundation/checks/run.ts) | 独立执行传入函数，保留问题诊断与实际覆盖 |
-| [接入交付](../packages/repo-seed/src/foundation/adoption/materials.ts)与[初始化](../packages/repo-seed/src/foundation/adoption/write.ts) | 适配安装后的链接，应用选定计划并保留宿主已有文件 |
+| [Wiki](../src/modules/wiki/README.zh.md) 与 [Notes](../src/modules/notes/README.zh.md) | 维护模块政策、文件范围和专属资源，调用 foundation |
+| [检查执行器](../src/foundation/checks/run.ts) | 独立执行传入函数，保留问题诊断与实际覆盖 |
+| [接入交付](../src/foundation/adoption/materials.ts)与[初始化](../src/foundation/adoption/write.ts) | 适配安装后的链接，应用选定计划并保留宿主已有文件 |
 | 宿主文件与 Git | 保留编写内容、已审配对快照和受保护 Notes 历史 |
 
-[资源树](../packages/repo-seed/assets)是交付规则与模板的可编辑源，不包含任何宿主已经完成的知识正文。安装和普通检查不注册 Git driver，注册遵循其显式流程。
+[资源树](../assets)是交付规则与模板的可编辑源，不包含任何宿主已经完成的知识正文。安装和普通检查不注册 Git driver，注册遵循其显式流程。
 
 <a id="foundation"></a>
 
@@ -40,24 +40,24 @@ Foundation 分为六组。普通函数接收明确输入，导入各组不会触
 
 | 归属 | 职责 |
 |---|---|
-| [formats](../packages/repo-seed/src/foundation/formats) | Markdown、YAML、Frontmatter、调用方提供的 Schema、链接与文档 ID |
-| [workspace](../packages/repo-seed/src/foundation/workspace) | 宿主路径、文件发现、配置读取及共享 Git 访问 |
-| [okf](../packages/repo-seed/src/foundation/okf) | 知识格式的字段、正文、保留文件及其专属 remark 管线 |
-| [i18n](../packages/repo-seed/src/foundation/i18n/README.zh.md) | 配对、已审查快照、确认、简报与合并 |
-| [checks](../packages/repo-seed/src/foundation/checks/README.zh.md) | 配置化项目检查、Skills 元数据、原生 Markdownlint 与中立结果聚合 |
-| [adoption](../packages/repo-seed/src/foundation/adoption) | 交付树读取、安装链接适配、文件计划及缺失文件写入 |
+| [formats](../src/foundation/formats) | Markdown、YAML、Frontmatter、调用方提供的 Schema、链接与文档 ID |
+| [workspace](../src/foundation/workspace) | 宿主路径、文件发现、配置读取及共享 Git 访问 |
+| [okf](../src/foundation/okf) | 知识格式的字段、正文、保留文件及其专属 remark 管线 |
+| [i18n](../src/foundation/i18n/README.zh.md) | 配对、已审查快照、确认、简报与合并 |
+| [checks](../src/foundation/checks/README.zh.md) | 配置化项目检查、Skills 元数据、原生 Markdownlint 与中立结果聚合 |
+| [adoption](../src/foundation/adoption) | 交付树读取、安装链接适配、文件计划及缺失文件写入 |
 
-[公共结果](../packages/repo-seed/src/foundation/result.ts)是交换约定。仓库依赖检查约束向内导入与无环关系。Formats 解释传入内容而不读取宿主；workspace 读取选定输入，不拥有 Wiki 约束或 i18n 快照政策；adoption 调用 i18n 保留文本布局地适配记录。
+[公共结果](../src/foundation/result.ts)是交换约定。仓库依赖检查约束向内导入与无环关系。Formats 解释传入内容而不读取宿主；workspace 读取选定输入，不拥有 Wiki 约束或 i18n 快照政策；adoption 调用 i18n 保留文本布局地适配记录。
 
-[包定位](../packages/repo-seed/src/package-path.ts)向 adoption 提供明确的包根。
+[包定位](../src/package-path.ts)向 adoption 提供明确的包根。
 
-运行设置归宿主 .agents/repo-seed-config.yml。[配置读取](../packages/repo-seed/src/foundation/workspace/config.ts)负责文件访问，各消费能力校验自己的分区。CLI 使用 Wiki 拥有的字段组合根校验，并选择初始化默认值。
+运行设置归宿主 .agents/repo-seed-config.yml。[配置读取](../src/foundation/workspace/config.ts)负责文件访问，各消费能力校验自己的分区。CLI 使用 Wiki 拥有的字段组合根校验，并选择初始化默认值。
 
 <a id="flow"></a>
 
 ## 操作流程
 
-CLI 只解析一次标志，由[请求选择](../packages/repo-seed/src/cli-requests.ts)提供类型明确的操作。`--` 后的字面参数保持为路径，只读操作不能因再次解释标志而变成确认或 apply。Foundation 各组通过普通导入调用，完整依赖规则归领域决定。
+CLI 只解析一次标志，由[请求选择](../src/cli-requests.ts)提供类型明确的操作。`--` 后的字面参数保持为路径，只读操作不能因再次解释标志而变成确认或 apply。Foundation 各组通过普通导入调用，完整依赖规则归领域决定。
 
 CLI 解析选定宿主并调用请求的操作。初始化读取宿主配置，组合选定资源，校验计划目标并创建缺失文件。Lint 读取声明的检查和各领域范围，聚合诊断与实际执行覆盖，不修改宿主正文。
 
@@ -69,7 +69,7 @@ i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象�
 
 根 docs 描述本项目，包内 assets 定义其他项目可以采用的内容。仅根 .agents/references 和 .agents/skills 通过相对目录软链接指向 assets/references 和 assets/skills。共享规则在实际源路径编辑并导航。根 docs/i18n 范围只选择这些路径一次，cached 检查也使用相同路径。根 .agents/repo-seed-config.yml 保留实际设置，assets/repo-seed-config.yml 是默认模板。实际 Notes 和冻结归档状态仍是 .agents/notes 下的实文件；共享 Notes 规则归 assets/references/notes。
 
-Agent 与工具共用选定的[术语](../packages/repo-seed/assets/references/i18n/terminology.md)及[模板](../packages/repo-seed/assets/references/i18n/translation-prompt.md)。只读翻译输入别名必须解析到项目内，配置与资源写入继续拒绝软链接。其他宿主获得适配链接的普通文件副本。交付资源校验器在临时宿主检查这些副本；工作区验收另行检查开发别名与已提交 clone 恢复。
+Agent 与工具共用选定的[术语](../assets/references/i18n/terminology.md)及[模板](../assets/references/i18n/translation-prompt.md)。只读翻译输入别名必须解析到项目内，配置与资源写入继续拒绝软链接。其他宿主获得适配链接的普通文件副本。交付资源校验器在临时宿主检查这些副本；工作区验收另行检查开发别名与已提交 clone 恢复。
 
 [Foundation 领域决定](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.zh.md)定义六组归属与依赖方向。[统一 CLI 决定](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)拥有命令组合。[MVP 提案](../.agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.zh.md)继续将实质 Wiki 正文与维护索引作为独立验收工作。
 

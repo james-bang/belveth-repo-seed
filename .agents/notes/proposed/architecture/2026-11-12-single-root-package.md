@@ -22,6 +22,10 @@ This partially refines the [package decision](../../implemented/architecture/202
 
 Execute batches 0–2 with independent review and scoped commits. Verify root install/build, all relevant tool and documentation checks, installed regular resources, ordinary clone recovery, unchanged scenario identities, original snapshot refs and frozen/notice bytes through mapped license locations.
 
+## Verification
+
+Batch 1 moved runtime source without changing its bytes and preserved all 61 shared/Wiki delivery paths and bytes. Root pnpm 11.7.0 frozen install, build, types, 161 Node tests, 274 domain tests and real package acceptance passed with no skips. The installed README links resolve and repository-owned material is excluded. Recursive package discovery reports only the root product. Review restored raw historical cleanup evidence and updated stale active responsibility facts.
+
 ## Risks
 
 Root and package README, AGENTS and license files have different responsibilities despite matching filenames. Root test:all can recurse if child delegation survives. Installation policy must remain effective without package registration; ignored reports must survive moving their directory. Executed platform evidence does not establish real Agent behavior or untested platform support.

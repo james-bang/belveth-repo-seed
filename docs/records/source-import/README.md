@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Use this entrance to read the source, adaptation and acceptance evidence for BelVeth's completed imports. Current development starts at the [project documentation](../../README.md) and [CLI contract](../../../packages/repo-seed/README.md). The [closure decision](../../../.agents/notes/implemented/process/2026-11-09-source-import-closure.md) records the source cutoff; the [documentation-home decision](../../../.agents/notes/implemented/process/2026-11-10-source-import-documentation-home.md) defines current storage.
+Use this entrance to read the source, adaptation and acceptance evidence for BelVeth's completed imports. Current development starts at the [project documentation](../../README.md) and [CLI contract](../../../README.md). The [closure decision](../../../.agents/notes/implemented/process/2026-11-09-source-import-closure.md) records the source cutoff; the [documentation-home decision](../../../.agents/notes/implemented/process/2026-11-10-source-import-documentation-home.md) defines current storage.
 
 ## Table of Contents
 
@@ -66,13 +66,13 @@ The two retained Chinese designs preserve their original dates, status and body;
 
 ## Document ownership
 
-This directory owns the history entrance, two retained designs and the retirement evidence. The [historical ledger](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json"), [adaptation log](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md") and [completed designs](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed") retain their original bytes in Git. Project explanations and product designs belong to [docs](../../README.md); delivered rules and templates belong to [CLI assets](../../../packages/repo-seed/assets/).
+This directory owns the history entrance, two retained designs and the retirement evidence. The [historical ledger](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json"), [adaptation log](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md") and [completed designs](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed") retain their original bytes in Git. Project explanations and product designs belong to [docs](../../README.md); delivered rules and templates belong to [CLI assets](../../../assets/).
 
 <a id="ownership"></a>
 
 ## Preservation and new imports
 
-Source licenses, NOTICE and attribution remain delivered obligations. The current Node.js 24 CLI and reproducibility of old Node.js 22/MIT packages have separate support boundaries; removing historical files does not terminate an unknown support commitment. [Notes archive verification](../../../packages/repo-seed/src/modules/notes/README.md) retains its trusted baseline and permanent frozen-history protection.
+Source licenses, NOTICE and attribution remain delivered obligations. The current Node.js 24 CLI and reproducibility of old Node.js 22/MIT packages have separate support boundaries; removing historical files does not terminate an unknown support commitment. [Notes archive verification](../../../src/modules/notes/README.md) retains its trusted baseline and permanent frozen-history protection.
 
 New formal evidence follows [engineering record rules](../README.md); routine output stays in ignored .artifacts directories. A deliberate new upstream import records source version, license, adaptation and actual acceptance separately, without refreshing old ledgers or recreating the root migration directory.
 

@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-10-agent-collaboration-config.md
-2026-11-10-agent-collaboration-config.md: 2104abe67a4942238bb248cc0b68dcb6555719cc
-2026-11-10-agent-collaboration-config.zh.md: 8898c671c86662d70f4ca51cd3f17ca421928626
+2026-11-10-agent-collaboration-config.md: 4c9e6784501e1f68b41f714d67d6006b7ddb2326
+2026-11-10-agent-collaboration-config.zh.md: fafe85a47eab58ec555f484d3402a995b45da798

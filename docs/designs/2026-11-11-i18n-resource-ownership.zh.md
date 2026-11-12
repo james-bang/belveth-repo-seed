@@ -44,15 +44,15 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 
 ## 已核实的当前消费方
 
-上游依据为 `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`。已检查其当前受版本控制文件及调用方；历史用途依据 Git 记录，未重演历史模型请求。[既有 NOTICE](../../packages/repo-seed/licenses/DSH-NOTICE.txt)继续拥有来源署名。
+上游依据为 `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`。已检查其当前受版本控制文件及调用方；历史用途依据 Git 记录，未重演历史模型请求。[既有 NOTICE](../../licenses/DSH-NOTICE.txt)继续拥有来源署名。
 
 | 消费方 | 当前证据 | 对设计的约束 |
 |---|---|---|
 | 上游扩展翻译 Skill | 整篇翻译要求先读列出的来源，包含[模板](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/skills/dsh-translate-docs/SKILL.md)，同时注明 Agent 不渲染它 | 同时保留明确的 Agent 阅读入口与程序消费入口 |
 | 上游说明及历史决定 | [配对约定](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/docs/i18n/README.md)链接模板，[冻结的协议决定](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/notes/archived/process/2026-07-23-translation-prompt-v4-contract.md)解释校准及兼容 | 共享参考归属需要覆盖多个读者 |
 | 上游检查器及测试 | [检查器](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/scripts/verify-translation-prompt.ts)读取文件，doc-sync 执行它，测试覆盖渲染及预录响应 | 模板是持续受检查的输入，不是无人引用文件 |
-| Repo Seed 工具 | [brief](../../packages/repo-seed/src/foundation/i18n/gen-translation-brief.ts)选择术语，[check-prompt](../../packages/repo-seed/src/foundation/i18n/verify-translation-prompt.ts)读取选定术语及模板，[解析器](../../packages/repo-seed/src/foundation/i18n/translation-pairing.ts)支持 terminology 和可选 prompt | Agent 与工具共用配置中的精确宿主路径 |
-| Repo Seed Agent 流程 | [已采用 Skill 源文件](../../packages/repo-seed/assets/skills/dsh-translate-docs/SKILL.md)同样将模板列入整篇翻译来源 | 修复该阅读入口，保留显式调用边界 |
+| Repo Seed 工具 | [brief](../../src/foundation/i18n/gen-translation-brief.ts)选择术语，[check-prompt](../../src/foundation/i18n/verify-translation-prompt.ts)读取选定术语及模板，[解析器](../../src/foundation/i18n/translation-pairing.ts)支持 terminology 和可选 prompt | Agent 与工具共用配置中的精确宿主路径 |
+| Repo Seed Agent 流程 | [已采用 Skill 源文件](../../assets/skills/dsh-translate-docs/SKILL.md)同样将模板列入整篇翻译来源 | 修复该阅读入口，保留显式调用边界 |
 
 上游历史提交记录六篇 cookbook（[3d0ad3db3e](https://github.com/deepseek-ai/deepseek-harness/commit/3d0ad3db3e4002c565f7d592a152429e306843f7)）、五篇核心文档（[ec47f2e40f](https://github.com/deepseek-ai/deepseek-harness/commit/ec47f2e40fdfbff3809ad1db874f9d5df9db33c4)）及 146 组 RFC 配对（[2565133af3](https://github.com/deepseek-ai/deepseek-harness/commit/2565133af3840bfe6dae4b7284eb796718d02171)）由进仓流水线产出。当前检查到的仓库保留渲染/检查/测试消费方，未发现持续维护的模型调用翻译入口。这些事实应分别表述，都不能据此说模板未被使用。
 
@@ -63,7 +63,7 @@ description: "统一共享 i18n 材料，按实际消费关系定义各 Skill、
 资产树维护共享材料源文件，宿主树维护采用副本及有意定制；Skills 维护任务流程，foundation/i18n 维护可执行行为。同一个文件可以同时被 Agent 与解析器读取，不需要在同一宿主维护两份输入或两套归属。
 
 ```text
-packages/repo-seed/
+
 ├─ assets/
 │  ├─ skills/
 │  │  └─ existing Skills
@@ -172,7 +172,7 @@ check-prompt 仍可独立校验契约，执行它不代表采用 i18n。没有 i
 
 ## 交付、链接与语言范围
 
-现有[材料读取器](../../packages/repo-seed/src/foundation/adoption/materials.ts)遍历 assets/references、assets/skills 并读取 assets/repo-seed-config.yml，九个参考文件复用共享交付树。init 将其与共享 Skills、所选模块材料一起交付，停止创建宿主 docs/i18n，不默认创建定制目录；保留已有文件保护，init 不成为升级命令或自动宿主 AGENTS 编辑器。
+现有[材料读取器](../../src/foundation/adoption/materials.ts)遍历 assets/references、assets/skills 并读取 assets/repo-seed-config.yml，九个参考文件复用共享交付树。init 将其与共享 Skills、所选模块材料一起交付，停止创建宿主 docs/i18n，不默认创建定制目录；保留已有文件保护，init 不成为升级命令或自动宿主 AGENTS 编辑器。
 
 同批更新源文件及采用副本的相对链接，覆盖 Skill 默认入口、maintenance 导航、模板说明、工具 README 和活动入站链接。默认输入均交付到宿主，无需为仅包内存在的 i18n 文件新增链接分流；指向执行源码的链接仍按既有安装包适配，并用真实安装验证。保留语言、query/fragment 及源码 offset 语义，适配 sidecar 对应适配后的字节。
 

@@ -28,7 +28,7 @@ Flatten packaged assets, place Notes guidance under references/notes, and let th
 
 The target assets tree contains references/, skills/, wiki/, repo-seed-config.yml and the asset README triplet. References/notes owns format, classification, implemented-record maintenance and archival guidance. Executable enforcement stays in src/modules/notes. A small Notes entry binds that shared guidance to the host record tree; initial archive state is created only for a new Notes host with no records or prior seals. Missing manifests on existing record trees remain errors.
 
-The root .agents directory remains real. Only .agents/references and .agents/skills point to ../packages/repo-seed/assets/references and ../packages/repo-seed/assets/skills. The root configuration keeps its actual scope and input choices; the packaged configuration remains a default template. Proposed, implemented, rejected and archived records stay under .agents/notes. All existing archive files, including AGENTS.md and manifest.json, retain their paths and bytes.
+The root .agents directory remains real. Only .agents/references and .agents/skills point to ../assets/references and ../assets/skills. The root configuration keeps its actual scope and input choices; the packaged configuration remains a default template. Proposed, implemented, rejected and archived records stay under .agents/notes. All existing archive files, including AGENTS.md and manifest.json, retain their paths and bytes.
 
 Shared rules have one editable source. Root Notes entries contain links and host bindings rather than another copy of the rules. Existing archived instructions remain historical evidence. The Wiki starter tree still installs at content.dir, not under the shared reference directory.
 

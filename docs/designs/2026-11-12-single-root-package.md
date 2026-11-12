@@ -11,7 +11,7 @@ English | [中文](2026-11-12-single-root-package.zh.md)
 The repository becomes the single @belveth/repo-seed package. Source, assets, tests, build settings and source licenses move from packages/repo-seed to the root. The repo-seed command and installed host destinations remain unchanged. Actual Notes, project configuration and frozen history stay at their existing root paths.
 
 - Date: 2026-11-12.
-- Status: approved; implementation pending.
+- Status: approved; atomic root migration validated; complete recovery acceptance pending.
 - Baseline: 9df0c5d; the worktree and index were clean.
 - Owner: [root-package proposal](../../.agents/notes/proposed/architecture/2026-11-12-single-root-package.md).
 

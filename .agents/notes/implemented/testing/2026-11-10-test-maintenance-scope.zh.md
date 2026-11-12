@@ -12,17 +12,17 @@ Status: implemented
 
 ## 决定
 
-[配置测试](../../../../packages/repo-seed/tests/foundation/checks/markdownlint/markdown-config.test.ts)调用 Wiki lint 实际使用的原生解析入口，移除测试专属的发现包装函数。相同的损坏 JSON 与缺失继承样例合并案例，保留结果、问题数量及解析器或文件系统细节断言。
+[配置测试](../../../../tests/foundation/checks/markdownlint/markdown-config.test.ts)调用 Wiki lint 实际使用的原生解析入口，移除测试专属的发现包装函数。相同的损坏 JSON 与缺失继承样例合并案例，保留结果、问题数量及解析器或文件系统细节断言。
 
 旧根目录拒绝检查选取配置、契约和嵌套 legacy 清单代表。每个代表保留仅旧位置、新旧并存，lint、初始化与预览模式，迁移诊断及宿主未变化断言。生产规则拒绝旧根目录本身，不检查其内部文件名。
 
-[接入验收](../../../../packages/repo-seed/tests/acceptance/adoption/acceptance.ts)保留全部 26 组新旧宿主交付组合及资源、范围、宿主保护和正常聚合断言。公共链接、换行、预算与禁用链接检查器负例归新旧 public 和 full 宿主；公共配对漂移与禁用配对检查器负例归新旧 full 宿主。模块自身的范围负例、归档控制及已选内容、Notes 和 i18n 生命周期场景保留独立覆盖。
+[接入验收](../../../../tests/acceptance/adoption/acceptance.ts)保留全部 26 组新旧宿主交付组合及资源、范围、宿主保护和正常聚合断言。公共链接、换行、预算与禁用链接检查器负例归新旧 public 和 full 宿主；公共配对漂移与禁用配对检查器负例归新旧 full 宿主。模块自身的范围负例、归档控制及已选内容、Notes 和 i18n 生命周期场景保留独立覆盖。
 
 验收使用实际安装的公开 CLI，不注册逐项检查的旧 npm 脚本，也不导入安装包中的 TypeScript 文件。归档只读验证仍用 `lint`；封存使用 `notes seal` 并显式指定可信基线。负对照禁用安装后的 bundle 或移除对应检查声明，随后恢复声明并要求公开 JSON 结果包含该项诊断。交付源码清单继续保护源码交付，不再测试 bundle 是否导入 TypeScript。
 
-日期与历史标记等窄范围断言归 [Note 格式单测](../../../../packages/repo-seed/tests/modules/notes/format.spec.ts)，将格式契约与改名样例产生的配对漂移和链接问题分开。独立 Notes 验收继续维护真实历史、封存、伪造与 clone 场景。
+日期与历史标记等窄范围断言归 [Note 格式单测](../../../../tests/modules/notes/format.spec.ts)，将格式契约与改名样例产生的配对漂移和链接问题分开。独立 Notes 验收继续维护真实历史、封存、伪造与 clone 场景。
 
-[命令测试](../../../../packages/repo-seed/tests/cli/)维护 CLI 配置、诊断及跨领域行为。[验收目录](../../../../packages/repo-seed/tests/acceptance/)维护包安装、整仓恢复及接入子树。两类包验收场景共用 tarball、依赖安装和交付字节比较；宿主内快速接入安装仍是独立场景。交付源码、宿主边界、提示词输出、Wiki 专用契约、三种内容根与文件保留继续维护各自断言。统一包报告记录两类场景，失败时保留样例。
+[命令测试](../../../../tests/cli/)维护 CLI 配置、诊断及跨领域行为。[验收目录](../../../../tests/acceptance/)维护包安装、整仓恢复及接入子树。两类包验收场景共用 tarball、依赖安装和交付字节比较；宿主内快速接入安装仍是独立场景。交付源码、宿主边界、提示词输出、Wiki 专用契约、三种内容根与文件保留继续维护各自断言。统一包报告记录两类场景，失败时保留样例。
 
 根目录与包内 `test:all` 使用一个仓库总入口，包含构建、文档、类型、工具、整仓、Notes、接入及包安装检查。逐项日志和 `passed`、`failed`、`uncovered` 报告保留。权限跳过或缺少 Node 汇总属于未覆盖并退出 2，失败退出 1。隔离子进程测试验证这些报告状态，不覆盖真实运行报告。该安排部分替代[测试与维护目录决定](../process/2026-11-09-test-and-maintenance-layout.zh.md)的安装入口和总检查编排，其独立场景与保护理由继续有效。
 

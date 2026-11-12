@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Read the implemented architecture before changing Repo Seed, and use product designs to understand proposed work and its acceptance boundaries. This directory describes Repo Seed itself. Rules and templates for other projects are maintained in [CLI assets](../packages/repo-seed/assets).
+Read the implemented architecture before changing Repo Seed, and use product designs to understand proposed work and its acceptance boundaries. This directory describes Repo Seed itself. Rules and templates for other projects are maintained in [CLI assets](../assets).
 
 ## Table of Contents
 
@@ -19,7 +19,7 @@ Read the implemented architecture before changing Repo Seed, and use product des
 
 ## Reading path
 
-Start with the [CLI guide](../packages/repo-seed/README.md) for installation and commands, then read [architecture](architecture.md) for responsibilities and file ownership. The [MVP design](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md) defines a product target; its accepted design status does not establish implementation or complete Wiki acceptance.
+Start with the [CLI guide](../README.md) for installation and commands, then read [architecture](architecture.md) for responsibilities and file ownership. The [MVP design](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md) defines a product target; its accepted design status does not establish implementation or complete Wiki acceptance.
 
 The [document-foundation refactor design](designs/2026-11-11-document-foundation-refactor.md) defines foundation for formats, bilingual maintenance, configured checks and delivery, with Wiki/Notes under modules, explicit host configuration, migration boundaries and implementation batches; the refactor is implemented, with verification and remaining product boundaries recorded in its decision.
 
@@ -42,7 +42,7 @@ Use [engineering acceptance records](records/README.md) for retained evidence ab
 | Repo Seed's current architecture and product designs | This directory |
 | Selected engineering acceptance records | [records](records/README.md) |
 | Installed CLI usage and public commands | The CLI README |
-| Rules and templates delivered to other projects | packages/repo-seed/assets |
+| Rules and templates delivered to other projects | assets |
 | Current decision rationale | Root Agent Notes |
 | Source snapshots and migration evidence | [Migration Git archive](records/source-import/README.md#archive) |
 

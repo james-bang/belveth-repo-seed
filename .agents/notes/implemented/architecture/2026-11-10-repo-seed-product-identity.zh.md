@@ -10,9 +10,9 @@ BelVeth 是拥有多个产品的品牌。以品牌通用 CLI 命名包、以品�
 
 ## 决定
 
-产品名为 BelVeth Repo Seed，包名为 `@belveth/repo-seed`，可执行命令为 `repo-seed`，包目录为 [packages/repo-seed](../../../../packages/repo-seed/)，初始化使用 `repo-seed init`。仓库继续名为 belveth-repo-seed。内部 CLI 与 seed 实现文件名描述各自职责，保留原名。
+产品名为 BelVeth Repo Seed，包名为 `@belveth/repo-seed`，可执行命令为 `repo-seed`，包目录为 [packages/repo-seed](../../../../)，初始化使用 `repo-seed init`。仓库继续名为 belveth-repo-seed。内部 CLI 与 seed 实现文件名描述各自职责，保留原名。
 
-新包不提供 bv 可执行入口或 seed 子命令别名。[包指南](../../../../packages/repo-seed/README.zh.md)维护安装、当前命令与宿主迁移。工作区选择器、锁文件 importer、源码链接适配、交付指令和验收一起使用产品名称。已有宿主更新依赖、命令绑定、已采用的源码链接及显式 Git driver 路径；init 保留已有文件，不迁移其中的自定义指令或链接。
+新包不提供 bv 可执行入口或 seed 子命令别名。[包指南](../../../../README.zh.md)维护安装、当前命令与宿主迁移。工作区选择器、锁文件 importer、源码链接适配、交付指令和验收一起使用产品名称。已有宿主更新依赖、命令绑定、已采用的源码链接及显式 Git driver 路径；init 保留已有文件，不迁移其中的自定义指令或链接。
 
 配置、Wiki 内部 .belveth 资源、配对格式、Git driver 配置键和封存记录保留既有约定。许可与署名字节、已封存 Notes、记录的 JSON 和压缩日志保持不变。历史设计与验收正文保留当时记录的名称、命令、日期和限制，只修复指向已归位当前文件的链接。新的验证不改写旧证据。
 

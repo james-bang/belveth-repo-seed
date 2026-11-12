@@ -8,7 +8,7 @@ description: "理解 Repo Seed 已实现的架构，并查找产品设计。"
 
 ## 摘要
 
-修改 Repo Seed 前先了解已实现的架构，再通过产品设计理解拟议工作及其验收边界。本目录描述 Repo Seed 自身。供其他项目采用的规则与模板在 [CLI（命令行界面）资源](../packages/repo-seed/assets)维护。
+修改 Repo Seed 前先了解已实现的架构，再通过产品设计理解拟议工作及其验收边界。本目录描述 Repo Seed 自身。供其他项目采用的规则与模板在 [CLI（命令行界面）资源](../assets)维护。
 
 ## 目录
 
@@ -19,7 +19,7 @@ description: "理解 Repo Seed 已实现的架构，并查找产品设计。"
 
 ## 阅读路径
 
-先通过 [CLI 指南](../packages/repo-seed/README.zh.md)了解安装与命令，再读[架构](architecture.zh.md)理解职责与文件归属。[MVP 设计](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)定义产品目标，其设计已验收状态不代表实施或完整 Wiki 验收已经完成。
+先通过 [CLI 指南](../README.zh.md)了解安装与命令，再读[架构](architecture.zh.md)理解职责与文件归属。[MVP 设计](designs/2026_10_16-01-BelVeth-MVP知识维护设计.md)定义产品目标，其设计已验收状态不代表实施或完整 Wiki 验收已经完成。
 
 [文档基础重构设计](designs/2026-11-11-document-foundation-refactor.zh.md)定义格式、双语、配置化检查与交付的 foundation，Wiki/Notes 归 modules，并明确宿主配置、迁移边界及实施批次；重构已实施，验证及剩余产品边界归其决定记录。
 
@@ -42,7 +42,7 @@ description: "理解 Repo Seed 已实现的架构，并查找产品设计。"
 | Repo Seed 当前架构与产品设计 | 本目录 |
 | 选定的工程验收记录 | [records](records/README.zh.md) |
 | 安装后的 CLI 用法与公开命令 | CLI README |
-| 交付给其他项目的规则与模板 | packages/repo-seed/assets |
+| 交付给其他项目的规则与模板 | assets |
 | 当前决定理由 | 根 Agent Notes |
 | 来源快照与迁移证据 | [迁移 Git 留档](records/source-import/README.zh.md#archive) |
 

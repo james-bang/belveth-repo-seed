@@ -14,9 +14,9 @@ Grouping real-repository checks with independent host acceptance obscures which 
 
 ## Decision
 
-scripts/maintenance owns module delivery checks and read-only exit preflight, with their unit tests in packages/repo-seed/tests/maintenance. packages/repo-seed/tests/acceptance/adoption owns isolated adoption and lifecycle acceptance, fixtures and host helpers. Both directories remain seed-only and explicitly excluded from delivery; delivered materials must not depend on them, including through canonical symlink targets.
+scripts/maintenance owns module delivery checks and read-only exit preflight, with their unit tests in tests/maintenance. tests/acceptance/adoption owns isolated adoption and lifecycle acceptance, fixtures and host helpers. Both directories remain seed-only and explicitly excluded from delivery; delivered materials must not depend on them, including through canonical symlink targets.
 
-packages/repo-seed/src/foundation/markdown owns Markdown parsing and anchors; foundation/checks/docs owns configured document policies and conditional links; foundation/repository owns file discovery. Pure domain tests and the i18n cleanup helper belong to packages/repo-seed/tests under the [test-source separation decision](2026-11-10-test-source-separation.md). Markdown and repository runtime utilities remain delivered; pure test support remains repository-only. Callers import directly across responsibility directories. Conditional-link rules remain available to host Markdown checks without delivering the seed module inventory.
+src/foundation/formats owns Markdown parsing and anchors; foundation/checks/docs owns configured document policies and link checks; foundation/workspace/files owns file discovery. Pure domain tests and the i18n cleanup helper belong to tests under the [test-source separation decision](2026-11-10-test-source-separation.md). Markdown and repository runtime utilities remain delivered; pure test support remains repository-only. Callers import directly across responsibility directories. Shared Notes references remain available even without adopted records, so links must resolve without a capability-specific missing-link exemption, following the [shared-source decision](../architecture/2026-11-12-shared-assets-ownership.md).
 
 Public command names, arguments, acceptance result locations and behavior remain unchanged. Source paths use responsibility directories without forwarding wrappers. Managed scope and type checking include the adoption directory, with separate acceptance execution. Documentation, bilingual pairing, lifecycle removal, clean-clone fixtures and source provenance use the same file ownership. The [full design](../../../../docs/records/source-import/README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_22-04-%E8%84%9A%E6%9C%AC%E8%81%8C%E8%B4%A3%E5%BD%92%E4%BD%8D%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_22-04-脚本职责归位设计.md") owns the migration mapping and execution requirements.
 
@@ -32,7 +32,7 @@ The [document-foundation decision](../architecture/2026-11-11-document-foundatio
 
 **Rename shared to utils or common, or put repository files at the scripts root:** these choices still leave responsibility unclear. Reuse and file count do not determine ownership.
 
-**Put conditional-link rules in modules.json:** host checks need those rules but do not receive the seed inventory. Adding a generation or configuration-delivery mechanism exceeds this refactor.
+**Put host document policy in modules.json:** host checks need independent policies but do not receive the seed inventory. Shared Notes references make missing-link exemptions unnecessary; adding a generation or configuration-delivery mechanism would not improve that boundary.
 
 **Create global test helpers:** the cleanup helper currently serves only i18n tests. Keeping it beside its consumers avoids an unnecessary shared layer.
 

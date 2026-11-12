@@ -30,7 +30,7 @@ description: "维护唯一共享规则源，分离宿主配置、Notes 记录与
 
 目标 assets 树包含 references/、skills/、wiki/、repo-seed-config.yml 和资源 README 三件套。references/notes 维护格式、分类、已实现记录维护及归档规则。可执行校验继续归 src/modules/notes。简短 Notes 入口将共享规则绑定到宿主记录树；初始归档状态仅为没有记录或既有封存的新 Notes 宿主创建。已有记录树缺失清单仍报错。
 
-根 .agents 继续是实目录。仅 .agents/references 和 .agents/skills 指向 ../packages/repo-seed/assets/references 与 ../packages/repo-seed/assets/skills。根配置保留实际范围与输入选择；包内配置继续是默认模板。proposed、implemented、rejected 和 archived 记录留在 .agents/notes。全部现有归档文件，包括 AGENTS.md 和 manifest.json，保留路径与字节。
+根 .agents 继续是实目录。仅 .agents/references 和 .agents/skills 指向 ../assets/references 与 ../assets/skills。根配置保留实际范围与输入选择；包内配置继续是默认模板。proposed、implemented、rejected 和 archived 记录留在 .agents/notes。全部现有归档文件，包括 AGENTS.md 和 manifest.json，保留路径与字节。
 
 共享规则只有一个可编辑源。根 Notes 入口只含链接和宿主绑定，不再复制整份规则。现有归档指令继续作为历史证据。Wiki 起始树仍交付到 content.dir，不归共享参考目录。
 

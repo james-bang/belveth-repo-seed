@@ -44,15 +44,15 @@ This design reorganizes existing materials and makes their consumers explicit. I
 
 ## Verified current consumers
 
-The upstream basis is `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`. Its current tracked files and call sites were inspected; historical usage is supported by Git records, not by replaying historical model requests. The [existing notice](../../packages/repo-seed/licenses/DSH-NOTICE.txt) remains the attribution owner.
+The upstream basis is `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`. Its current tracked files and call sites were inspected; historical usage is supported by Git records, not by replaying historical model requests. The [existing notice](../../licenses/DSH-NOTICE.txt) remains the attribution owner.
 
 | Consumer | Current evidence | Design implication |
 |---|---|---|
 | Upstream extended translation Skill | The whole-document path reads listed sources, including the [template](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/skills/dsh-translate-docs/SKILL.md); it says Agents do not render it | Preserve an explicit Agent reading path as well as programmatic consumption |
 | Upstream documentation and historical decisions | The [pairing contract](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/docs/i18n/README.md) links the template; [the archived protocol decision](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/notes/archived/process/2026-07-23-translation-prompt-v4-contract.md) explains calibration and compatibility | Shared reference ownership covers multiple readers |
 | Upstream checker and tests | [The checker](https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/scripts/verify-translation-prompt.ts) reads the file; doc-sync runs it; tests exercise rendering and recorded responses | The template is an actively checked input, not an unreferenced file |
-| Repo Seed tools | [brief](../../packages/repo-seed/src/foundation/i18n/gen-translation-brief.ts) selects terminology; [check-prompt](../../packages/repo-seed/src/foundation/i18n/verify-translation-prompt.ts) reads selected terminology and template; [the parser](../../packages/repo-seed/src/foundation/i18n/translation-pairing.ts) accepts terminology and optional prompt | Agent and tool inputs share exact configured host paths |
-| Repo Seed Agent workflow | [The adopted Skill source](../../packages/repo-seed/assets/skills/dsh-translate-docs/SKILL.md) also lists the template in its whole-document sources | Update that reference; keep the manual invocation boundary |
+| Repo Seed tools | [brief](../../src/foundation/i18n/gen-translation-brief.ts) selects terminology; [check-prompt](../../src/foundation/i18n/verify-translation-prompt.ts) reads selected terminology and template; [the parser](../../src/foundation/i18n/translation-pairing.ts) accepts terminology and optional prompt | Agent and tool inputs share exact configured host paths |
+| Repo Seed Agent workflow | [The adopted Skill source](../../assets/skills/dsh-translate-docs/SKILL.md) also lists the template in its whole-document sources | Update that reference; keep the manual invocation boundary |
 
 Historical upstream commits record six cookbook translations ([3d0ad3db3e](https://github.com/deepseek-ai/deepseek-harness/commit/3d0ad3db3e4002c565f7d592a152429e306843f7)), five core documents ([ec47f2e40f](https://github.com/deepseek-ai/deepseek-harness/commit/ec47f2e40fdfbff3809ad1db874f9d5df9db33c4)) and 146 RFC pairs ([2565133af3](https://github.com/deepseek-ai/deepseek-harness/commit/2565133af3840bfe6dae4b7284eb796718d02171)) produced through the committed pipeline. The current inspected repositories retain renderer/checker/test consumers; no maintained model-calling translation entry was found. These are different claims and neither makes the template unused.
 
@@ -63,7 +63,7 @@ Historical upstream commits record six cookbook translations ([3d0ad3db3e](https
 The asset tree owns shared material sources. The host tree owns its adopted copies and deliberate customization. Skills own task flow; foundation/i18n owns executable behavior. A file can be read by an Agent and a parser without requiring two copies or two owners in the same host.
 
 ```text
-packages/repo-seed/
+
 ├─ assets/
 │  ├─ skills/
 │  │  └─ existing Skills
@@ -172,7 +172,7 @@ Preserve the template body fence, placeholders, three-section response protocol,
 
 ## Delivery, links and language scope
 
-The existing [material reader](../../packages/repo-seed/src/foundation/adoption/materials.ts) traverses assets/references and assets/skills and reads assets/repo-seed-config.yml, so all nine reference files use the shared delivery tree. init supplies them alongside shared Skills and selected module material, stops creating host docs/i18n, and does not create a customization directory by default. Keep existing-file preservation; init is not an upgrade command or an automatic host-AGENTS editor.
+The existing [material reader](../../src/foundation/adoption/materials.ts) traverses assets/references and assets/skills and reads assets/repo-seed-config.yml, so all nine reference files use the shared delivery tree. init supplies them alongside shared Skills and selected module material, stops creating host docs/i18n, and does not create a customization directory by default. Keep existing-file preservation; init is not an upgrade command or an automatic host-AGENTS editor.
 
 Update source and adopted-copy relative links in the same change, including Skill default references, maintenance navigation, template prose, tool READMEs and active inbound links. All default input files are delivered locally, avoiding a separate package-only i18n link branch. Cross-links to executable source still follow existing installed-package adaptation and must be verified in real installs. Preserve locales, query/fragment suffixes and source-offset semantics; adapted sidecars describe adapted bytes.
 

@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-11-10-migration-evidence-retirement.md
-2026-11-10-migration-evidence-retirement.md: 5d4e936f881f83f85c180ee50a36b89eac410c4c
-2026-11-10-migration-evidence-retirement.zh.md: ecdb0aec03fad5448c219a9a3dffc802e3da0af8
+2026-11-10-migration-evidence-retirement.md: c80264052a41bbd6f014e76a0504606fa4da1e44
+2026-11-10-migration-evidence-retirement.zh.md: 7a2406705d5af31b93f54d32d1a063365a829235

@@ -26,7 +26,7 @@ Status: implemented
 
 ## 验证
 
-[核心测试](../../../../packages/repo-seed/tests/modules/notes/archived-agent-notes.spec.ts)、[退出测试](../../../../packages/repo-seed/tests/maintenance/capability-exit.spec.ts)及[独立宿主流程](../../../../packages/repo-seed/tests/acceptance/adoption/acceptance.ts)覆盖纯英文 Notes、双语完整性、退出与重新采用、混合归档及可信基线保护。[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes-i18n-decoupling%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md")维护实际结果和覆盖边界；测试源码本身不能证明运行通过。
+[核心测试](../../../../tests/modules/notes/archived-agent-notes.spec.ts)、[退出测试](../../../../tests/maintenance/capability-exit.spec.ts)及[独立宿主流程](../../../../tests/acceptance/adoption/acceptance.ts)覆盖纯英文 Notes、双语完整性、退出与重新采用、混合归档及可信基线保护。[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes-i18n-decoupling%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md")维护实际结果和覆盖边界；测试源码本身不能证明运行通过。
 
 ## 影响
 

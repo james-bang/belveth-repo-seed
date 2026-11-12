@@ -10,7 +10,7 @@ __pycache__/
 *.pyo
 
 # Built executable
-packages/repo-seed/dist/
+dist/
 
 # Local upstream reference repositories
 /externals/

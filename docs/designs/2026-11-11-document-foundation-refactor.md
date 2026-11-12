@@ -14,7 +14,7 @@ Maintainers use this plan to collect document formats, cross-cutting i18n, docum
 - Status: implemented; batches 0–8 and unfiltered combined acceptance are complete. Verification and limits belong to the [implemented decision](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.md).
 - Source baseline: `c474ff0da5b59c6c30a7f00ac8ae7ef3318440e1`.
 - Decision owner: [shared document foundation decision](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.md).
-- Current implementation: [architecture](../architecture.md) and [package contract](../../packages/repo-seed/README.md); product goals remain in the [MVP design](2026_10_16-01-BelVeth-MVP知识维护设计.md).
+- Current implementation: [architecture](../architecture.md) and [package contract](../../README.md); product goals remain in the [MVP design](2026_10_16-01-BelVeth-MVP知识维护设计.md).
 
 Subsequent internal ownership follows the implemented [six-domain design](2026-11-11-foundation-domain-refactor.md); this record retains its original source baseline and migration plan.
 
@@ -151,7 +151,7 @@ Range contraction does not delete or reconfirm content, remove snapshot refs or 
 The source separates foundation capabilities from product modules. Foundation retains the seven format/support groups and adds configured checks, Skills metadata, configuration and resources. No separate root checks, skills, operations or i18n implementation remains. File names below are targets, not claims that the migration has shipped.
 
 ```text
-packages/repo-seed/
+
 ├─ assets/                           existing host rules and templates
 └─ src/
    ├─ foundation/
@@ -178,13 +178,13 @@ packages/repo-seed/
 
 | Current owner | Target and treatment |
 |---|---|
-| [markdown/markdown.ts](../../packages/repo-seed/src/foundation/formats/markdown.ts) | Move to `foundation/markdown/parse.ts`, preserving parsing results and source offsets |
-| [markdown/verify-md-links.ts](../../packages/repo-seed/src/foundation/checks/docs/verify-md-links.ts) | Keep configured checking in `foundation/checks/docs/`; extract existing pure anchors, slugs and link structure into `foundation/markdown/links.ts`, retaining source order and positions |
+| [markdown/markdown.ts](../../src/foundation/formats/markdown.ts) | Move to `foundation/markdown/parse.ts`, preserving parsing results and source offsets |
+| [markdown/verify-md-links.ts](../../src/foundation/checks/docs/verify-md-links.ts) | Keep configured checking in `foundation/checks/docs/`; extract existing pure anchors, slugs and link structure into `foundation/markdown/links.ts`, retaining source order and positions |
 | `markdown/markdown-scope.ts`, `conditional-links.ts`, `verify-md-wrap.ts`, `verify-doc-budgets.ts` | Move to `foundation/checks/docs/`; retain existing manifest semantics, exemptions, ceilings and per-check caches |
-| [repository/repo-files.ts](../../packages/repo-seed/src/foundation/workspace/files.ts) | Move to `foundation/repository/files.ts` without replacing existing glob semantics |
+| [repository/repo-files.ts](../../src/foundation/workspace/files.ts) | Move to `foundation/repository/files.ts` without replacing existing glob semantics |
 | The four current runtime configuration files | Consolidate into `.agents/repo-seed-config.yml` with `docs` and `i18n` sections in the dedicated format-migration batch; update all readers, templates, inventories, conditional links and active instructions |
-| Pure path functions and `yamlData` in [config.ts](../../packages/repo-seed/src/modules/wiki/config.ts) | Move to `foundation/repository/paths.ts` and `foundation/yaml/parse.ts`; move configuration schema, compatible defaults and retired-root rejection into `foundation/config/` |
-| [result.ts](../../packages/repo-seed/src/foundation/result.ts) and generic diagnostic types | Move to `foundation/diagnostics/result.ts` and `types.ts`, updating all consumers while retaining public results and distinct internal/public positions |
+| Pure path functions and `yamlData` in [config.ts](../../src/modules/wiki/config.ts) | Move to `foundation/repository/paths.ts` and `foundation/yaml/parse.ts`; move configuration schema, compatible defaults and retired-root rejection into `foundation/config/` |
+| [result.ts](../../src/foundation/result.ts) and generic diagnostic types | Move to `foundation/diagnostics/result.ts` and `types.ts`, updating all consumers while retaining public results and distinct internal/public positions |
 | i18n/Notes `gitBlobHash` and resources' cross-domain hash import | Consolidate in `foundation/repository/git-blob.ts`; snapshot refs remain in the i18n protocol, while archive SHA-256 remains Notes-owned |
 | i18n pairing, record, links, units, terminology, brief, prompt, Git and merge implementations | Move reusable behavior into `foundation/i18n/`; retain strict sidecars, snapshot refs and explicit write semantics as part of this capability |
 | Host-manifest reads, terminology defaults and packaged prompt-example inputs inside existing i18n tools | Load the selected scope through foundation config/i18n using an explicit project root; the CLI parses options and supplies package paths. No separate operations file remains |
@@ -195,8 +195,8 @@ packages/repo-seed/
 | Wiki `frontmatter.ts`, `frontmatter-validate.ts`, `applies-to.ts`, `doc-extensions.ts` | Place boundaries in `markdown/frontmatter.ts`, validation in `schema/validate.ts`, document-ID matching in `markdown/document-id.ts`, and extensions in `markdown/extensions.ts`; put YAML syntax/field locations in `yaml/positions.ts`, preserving differing parser constraints |
 | Wiki `markdown-config.ts`, `markdownlint-runner.ts` | Move to `foundation/markdown/lint/config.ts` and `run.ts`; keep defaults in `modules/wiki/default-config.ts` |
 | Wiki `okf-*`, `okf-frontmatter/`, `okf-project/`, `rules/`, `reserved-docs.ts` | Move to `foundation/okf/`, retaining IDs, fixed arrays, scopes and execution failures |
-| [wiki/types.ts](../../packages/repo-seed/src/foundation/formats/diagnostics.ts) | Split diagnostics, Markdownlint, Schema and OKF types by actual consumers; do not promote old presentation types into a public API |
-| [wiki/lint.ts](../../packages/repo-seed/src/modules/wiki/lint.ts) and remaining Wiki-specific source/docs | Move to `modules/wiki/`; retain scope, defaults and orchestration while consuming foundation |
+| [wiki/types.ts](../../src/foundation/formats/diagnostics.ts) | Split diagnostics, Markdownlint, Schema and OKF types by actual consumers; do not promote old presentation types into a public API |
+| [wiki/lint.ts](../../src/modules/wiki/lint.ts) and remaining Wiki-specific source/docs | Move to `modules/wiki/`; retain scope, defaults and orchestration while consuming foundation |
 | Existing Notes source and module docs | Move to `modules/notes/`; retain protocols and trusted-baseline checks. Actual Notes, archives and seal manifests do not move |
 | Tests | Shared and policy tests follow `tests/foundation/`; Wiki/Notes tests follow `tests/modules/wiki/` and `tests/modules/notes/`. Outer acceptance retains its existing responsibility |
 
@@ -210,9 +210,9 @@ Every move updates imports, direct consumers, embedded-script URLs, active docum
 
 ### Parsing compatibility
 
-[General Markdown parsing](../../packages/repo-seed/src/foundation/formats/markdown.ts) uses `fromMarkdown + GFM`; the [OKF runner](../../packages/repo-seed/src/foundation/okf/run.ts) uses `unified + GFM + YAML Frontmatter`. The same Frontmatter can produce different nodes, headings and links in those pipelines. Retain both semantic entries in this refactor; do not introduce a universal document object or switch every consumer to one parser.
+[General Markdown parsing](../../src/foundation/formats/markdown.ts) uses `fromMarkdown + GFM`; the [OKF runner](../../src/foundation/okf/run.ts) uses `unified + GFM + YAML Frontmatter`. The same Frontmatter can produce different nodes, headings and links in those pipelines. Retain both semantic entries in this refactor; do not introduce a universal document object or switch every consumer to one parser.
 
-Configuration YAML reading, Frontmatter syntax checks and field locations retain their error policies and options. In particular, [i18n sidecars](../../packages/repo-seed/src/foundation/i18n/translation-pairing-record.ts) retain the strict protocol of two Markdown filenames and two 40-character hashes; generic YAML parsing must not replace it. Notes status and sections keep their own text-format checks.
+Configuration YAML reading, Frontmatter syntax checks and field locations retain their error policies and options. In particular, [i18n sidecars](../../src/foundation/i18n/translation-pairing-record.ts) retain the strict protocol of two Markdown filenames and two 40-character hashes; generic YAML parsing must not replace it. Notes status and sections keep their own text-format checks.
 
 Built-in OKF fields continue to ship as code, while Markdown contracts remain instructions for people and agents. `.agents/config/okf` in `okf-frontmatter/paths.ts` is currently an internal input label, not a host directory to create. The refactor introduces no Schema generator; removing unused labels or exports requires separate targeted evidence and is excluded from placement batches.
 
@@ -226,13 +226,13 @@ Read-only operations preserve content, index, refs and Git configuration. Explic
 
 ### Installation and resources
 
-Keep the package identity, `repo-seed`, `dist/cli.js`, Node requirement and single-package delivery. Use the 116 baseline `assets/` resources to audit scope. The three old configuration templates are replaced by one unified template, and the new `.agents/repo-seed-config.yml` becomes its sole generated destination. Other host-delivered locations stay stable; only scoped configuration changes, relocated links and corresponding bilingual records change, while unrelated resource bodies remain byte-identical. The scoped diff must identify every such change. The [shared contract](../../packages/repo-seed/assets/references/okf.md), Wiki Pack and docs/.agents host mapping need not mirror code layout. Preserve AST-based resource link adaptation and delivered-version sidecar calculation without another material inventory or template engine.
+Keep the package identity, `repo-seed`, `dist/cli.js`, Node requirement and single-package delivery. Use the 116 baseline `assets/` resources to audit scope. The three old configuration templates are replaced by one unified template, and the new `.agents/repo-seed-config.yml` becomes its sole generated destination. Other host-delivered locations stay stable; only scoped configuration changes, relocated links and corresponding bilingual records change, while unrelated resource bodies remain byte-identical. The scoped diff must identify every such change. The [shared contract](../../assets/references/okf.md), Wiki Pack and docs/.agents host mapping need not mirror code layout. Preserve AST-based resource link adaptation and delivered-version sidecar calculation without another material inventory or template engine.
 
 The merge launcher belongs at `src/foundation/i18n/merge-translation-pairing-driver.sh`; its stable installed location resolves `../../../dist/cli.js` and retains the existing unavailable-runtime conflict behavior. Git registration can name that file directly, so no package-level bin directory, added file group or npm command is needed. This shell process entry may launch the bundled CLI; the TypeScript implementation still obeys the source-import direction and receives package paths explicitly. Canonical i18n source/docs links target `src/foundation/i18n/`, and the eight runtime examples move to `src/foundation/i18n/examples/translation-prompt/` with their bytes unchanged. Golden prompt JSON remains unchanged. Pure tests remain outside the installed package, and real tarball installation must match current corresponding source and resources.
 
 This is an explicit installed-path migration. Existing Git configuration can contain the old shell path, and previously delivered Markdown can link to old source paths. Update shipped setup instructions and templates, test both a fresh installation and an upgrade from the baseline package, and document how an existing host changes its own registration and refreshes affected links. Preserve unrelated Git configuration and attributes; package initialization must not silently rewrite them. Keep the old installed version until its host registration is migrated. CLI names, driver keys, pairing records, snapshot refs and seal formats do not change. The final design does not promise compatibility for old deep source paths or retain `src/i18n/` indefinitely; an unresolved known registration must be reported as a migration gap.
 
-[package-path.ts](../../packages/repo-seed/src/package-path.ts) serves source and bundle execution and remains at the src root. The CLI supplies its resolved package/assets paths to foundation. Move seed behavior into `foundation/resources/` and replace seed's current `import.meta.url` asset lookup with that explicit input; do not change relative parent counts after moving the file or make foundation import the root anchor. Public CLI entries remain compatible; the known source/launcher paths identified above require migration. Unknown deep imports of internal source files have no compatibility promise. Resource links into the former `src/notes/` and `src/wiki/` homes must also follow the new `src/modules/` homes wherever they remain valid.
+[package-path.ts](../../src/package-path.ts) serves source and bundle execution and remains at the src root. The CLI supplies its resolved package/assets paths to foundation. Move seed behavior into `foundation/resources/` and replace seed's current `import.meta.url` asset lookup with that explicit input; do not change relative parent counts after moving the file or make foundation import the root anchor. Public CLI entries remain compatible; the known source/launcher paths identified above require migration. Unknown deep imports of internal source files have no compatibility promise. Resource links into the former `src/notes/` and `src/wiki/` homes must also follow the new `src/modules/` homes wherever they remain valid.
 
 Preserve license attribution, sealed Note bytes/locations/manifests, confirmed Git objects/refs and historical citations' commit/original-path/fragment. Source history retains its existing archive revisions without refreshed import hashes or restored working copies. Frozen Notes keep historical source links unchanged; their targets are read at the corresponding Git revision rather than restored as current-source copies.
 
@@ -246,7 +246,7 @@ Use preparation stage 0 followed by eight implementation batches. Each batch mus
 
 Record the current HEAD, design-content hash, staged/unstaged/untracked work and the scope of preserved user edits. Do not require a clean checkout or hide those edits through a reset or stash. Record the actual environment and save a baseline tarball, installed source/resource inventory, representative positive/negative CLI diagnostics and the four current configuration inputs. Preserve hashes for attribution, frozen Notes/manifests and runtime-example bodies, plus confirmed objects, snapshot refs and the trusted archive baseline.
 
-Prior reports can establish baseline behavior only when their source, configuration and environment match; they cannot validate later code. Refresh missing baseline evidence with focused checks rather than automatically running the full suite. Record whether preserved edits participate in a run. Keep routine evidence under `packages/repo-seed/.artifacts/`. Selected historical results follow the [engineering record](../records/local-validation/acceptance.md#history). Create no empty interfaces, directories or process-only commits for preparation.
+Prior reports can establish baseline behavior only when their source, configuration and environment match; they cannot validate later code. Refresh missing baseline evidence with focused checks rather than automatically running the full suite. Record whether preserved edits participate in a run. Keep routine evidence under `.artifacts/`. Selected historical results follow the [engineering record](../records/local-validation/acceptance.md#history). Create no empty interfaces, directories or process-only commits for preparation.
 
 ### The PDCA cycle for every batch
 

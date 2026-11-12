@@ -9,20 +9,19 @@ docs:
     - AGENTS.md
     - docs/**/*.md
     - .agents/notes/**/*.md
-    - packages/repo-seed/README*.md
-    - packages/repo-seed/AGENTS.md
-    - packages/repo-seed/assets/README*.md
-    - packages/repo-seed/assets/references/**/*.md
-    - packages/repo-seed/assets/skills/**/*.md
-    - packages/repo-seed/assets/references/notes/**/*.md
-    - packages/repo-seed/src/**/*.md
+    - README*.md
+    - assets/README*.md
+    - assets/references/**/*.md
+    - assets/skills/**/*.md
+    - assets/references/notes/**/*.md
+    - src/**/*.md
     - scripts/maintenance/**/*.md
-    - packages/repo-seed/tests/**/*.md
+    - tests/**/*.md
   ignore:
     - .agents/notes/archived/**
   budgets:
     AGENTS.md: 1950
-    packages/repo-seed/assets/references/documentation-standard.md: 1320
+    assets/references/documentation-standard.md: 1320
 i18n:
   include:
     - "**/[Rr][Ee][Aa][Dd][Mm][Ee].md"
@@ -31,10 +30,10 @@ i18n:
     - "[Ss][Aa][Ff][Ee][Tt][Yy].md"
     - .agents/notes/**/*.md
     - docs/**/*.md
-    - packages/repo-seed/assets/references/notes/**/*.md
-    - packages/repo-seed/assets/references/documentation-standard.md
-    - packages/repo-seed/assets/references/i18n/*.md
-    - packages/repo-seed/src/foundation/i18n/merge-setup.md
+    - assets/references/notes/**/*.md
+    - assets/references/documentation-standard.md
+    - assets/references/i18n/*.md
+    - src/foundation/i18n/merge-setup.md
   ignore:
     - .agents/notes/archived/**
     - "**/node_modules/**"
@@ -51,11 +50,11 @@ i18n:
     - docs/AGENTS.md
     - .agents/notes/AGENTS.md
     - .agents/notes/implemented/AGENTS.md
-    - packages/repo-seed/assets/references/i18n/style-samples.md
-    - packages/repo-seed/assets/references/i18n/terminology.md
-    - packages/repo-seed/assets/references/i18n/translation-prompt.md
-    - packages/repo-seed/assets/references/notes/implemented.md
-    - packages/repo-seed/assets/references/notes/archiving.md
+    - assets/references/i18n/style-samples.md
+    - assets/references/i18n/terminology.md
+    - assets/references/i18n/translation-prompt.md
+    - assets/references/notes/implemented.md
+    - assets/references/notes/archiving.md
     - docs/designs/2026_10_16-01-BelVeth-MVP知识维护设计.md
     - docs/records/source-import/designs/2026_09_22-01-Markdown模块引入与渐进式披露设计.md
     - docs/records/source-import/designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md

@@ -75,7 +75,7 @@ Adoption calls pure record adaptation owned by i18n. i18n accesses workspace, wh
 
 ## What Schema means
 
-Schema here validates Markdown Frontmatter structure. A caller supplies JSON Schema; the validator checks required fields, types, enums and other constraints in the leading YAML data and returns source positions. The existing [Schema implementation](../../packages/repo-seed/src/foundation/formats/frontmatter-schema.ts) and [field positions](../../packages/repo-seed/src/foundation/formats/frontmatter.ts) provide this behavior, using Ajv for JSON Schema validation.
+Schema here validates Markdown Frontmatter structure. A caller supplies JSON Schema; the validator checks required fields, types, enums and other constraints in the leading YAML data and returns source positions. The existing [Schema implementation](../../src/foundation/formats/frontmatter-schema.ts) and [field positions](../../src/foundation/formats/frontmatter.ts) provide this behavior, using Ajv for JSON Schema validation.
 
 For example, this Markdown contains valid YAML:
 
@@ -99,9 +99,9 @@ With the following caller-supplied constraint, title must be a string, so that d
 }
 ```
 
-YAML parsing interprets data, Frontmatter adaptation preserves boundaries and field positions, Schema validation executes supplied constraints, and OKF or host configuration chooses those constraints. [OKF field rules](../../packages/repo-seed/src/foundation/okf/frontmatter/registry.ts) and custom schemas loaded by Wiki share this execution capability; each owner retains its rule values.
+YAML parsing interprets data, Frontmatter adaptation preserves boundaries and field positions, Schema validation executes supplied constraints, and OKF or host configuration chooses those constraints. [OKF field rules](../../src/foundation/okf/frontmatter/registry.ts) and custom schemas loaded by Wiki share this execution capability; each owner retains its rule values.
 
-Use the target name `formats/frontmatter-schema.ts`, without a broad schema directory or expanding it to all configuration validation. Existing root configuration and docs/i18n section validation retain their separate semantics; strict bilingual sidecars do not switch to general YAML validation. [okf.md](../../packages/repo-seed/assets/references/okf.md) is a format contract for people and agents, not executable JSON Schema.
+Use the target name `formats/frontmatter-schema.ts`, without a broad schema directory or expanding it to all configuration validation. Existing root configuration and docs/i18n section validation retain their separate semantics; strict bilingual sidecars do not switch to general YAML validation. [okf.md](../../assets/references/okf.md) is a format contract for people and agents, not executable JSON Schema.
 
 Preserve current draft-06, draft-07, 2019-09, 2020-12, default-dialect, reference and compile-failure behavior. This work does not extend schema sources or dialects. Preserve field positions and diagnostic severity under existing checks.
 
@@ -175,11 +175,11 @@ All 54 baseline foundation TypeScript files have a primary owner, alongside 12 d
 | Four resources files | adoption | Preserve material/write flow and call i18n record adaptation |
 | Two diagnostics files | result and formats | Separate common results and format diagnostics while preserving coordinate conversion |
 
-Wiki supplies validation for content, pack, schema mappings and content-directory constraints mixed into [root configuration loading](../../packages/repo-seed/src/cli.ts); the caller composes initialization defaults. CLI root-configuration composition must preserve existing field structure and validation triggers, including invalid supplied root fields when Wiki is unselected. Explicit i18n operations still read only their required section. Relocation must not make previously rejected inputs pass silently.
+Wiki supplies validation for content, pack, schema mappings and content-directory constraints mixed into [root configuration loading](../../src/cli.ts); the caller composes initialization defaults. CLI root-configuration composition must preserve existing field structure and validation triggers, including invalid supplied root fields when Wiki is unselected. Explicit i18n operations still read only their required section. Relocation must not make previously rejected inputs pass silently.
 
-i18n owns bilingual sidecar updates mixed into [material adaptation](../../packages/repo-seed/src/foundation/adoption/materials.ts); adoption calls that pure operation. Preserve comments, field ordering and newlines. Canonical rerendering cannot substitute for byte-equivalence checks.
+i18n owns bilingual sidecar updates mixed into [material adaptation](../../src/foundation/adoption/materials.ts); adoption calls that pure operation. Preserve comments, field ordering and newlines. Canonical rerendering cannot substitute for byte-equivalence checks.
 
-storeGitBlob in the [pairing Git helpers](../../packages/repo-seed/src/foundation/i18n/translation-pairing-git.ts) both writes objects and pins snapshot refs, so it cannot move wholesale into workspace. Workspace can provide object IDs and general index/object access; i18n retains snapshot naming, pinning and confirmation timing. The merge workflow still chooses its specific inputs.
+storeGitBlob in the [pairing Git helpers](../../src/foundation/i18n/translation-pairing-git.ts) both writes objects and pins snapshot refs, so it cannot move wholesale into workspace. Workspace can provide object IDs and general index/object access; i18n retains snapshot naming, pinning and confirmation timing. The merge workflow still chooses its specific inputs.
 
 Parse command-line arguments once. Literal arguments after `--` remain paths: a read-only check must not reinterpret `--write` as confirmation. The baseline duplicated flag parsing and could write a sidecar and refs through that input; explicit requests close this violation of the read-only contract. The CLI converts options into explicit requests, and domain operations no longer accept reconstructed flag arrays. Add no operations forwarding layer. Update known static/type imports, dynamic paths, file URLs, documentation links, shell paths and fault-injection strings in the same batch.
 

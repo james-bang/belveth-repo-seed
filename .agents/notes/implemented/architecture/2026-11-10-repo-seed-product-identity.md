@@ -10,9 +10,9 @@ BelVeth is a brand with multiple products. A package named after its generic CLI
 
 ## Decision
 
-The product is BelVeth Repo Seed. Its package is `@belveth/repo-seed`, its executable is `repo-seed`, its package directory is [packages/repo-seed](../../../../packages/repo-seed/), and initialization is `repo-seed init`. The repository retains the name belveth-repo-seed. Internal CLI and seed implementation filenames describe their responsibilities and remain unchanged.
+The product is BelVeth Repo Seed. Its package is `@belveth/repo-seed`, its executable is `repo-seed`, its package directory is [packages/repo-seed](../../../../), and initialization is `repo-seed init`. The repository retains the name belveth-repo-seed. Internal CLI and seed implementation filenames describe their responsibilities and remain unchanged.
 
-The new package exposes no bv executable or seed subcommand alias. The [package guide](../../../../packages/repo-seed/README.md) owns installation, current commands and host migration. Workspace selectors, lockfile importers, source-link adaptation, delivered instructions and acceptance use the product identity together. Existing hosts update their dependency, command bindings, adopted source links and explicit Git-driver path; init preserves existing files and does not migrate their custom instructions or links.
+The new package exposes no bv executable or seed subcommand alias. The [package guide](../../../../README.md) owns installation, current commands and host migration. Workspace selectors, lockfile importers, source-link adaptation, delivered instructions and acceptance use the product identity together. Existing hosts update their dependency, command bindings, adopted source links and explicit Git-driver path; init preserves existing files and does not migrate their custom instructions or links.
 
 Configuration, Wiki-local .belveth resources, pairing formats, Git-driver keys and archive seals keep their existing contracts. License and attribution bytes, sealed Notes, recorded JSON and compressed logs remain unchanged. Historical designs and acceptance narratives retain their recorded names, commands, dates and limits; only links to relocated current files are repaired. New validation does not rewrite old evidence.
 

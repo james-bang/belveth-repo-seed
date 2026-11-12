@@ -12,7 +12,7 @@ seed 需要持久保存决定理由，并在退出活动维护时防止历史被
 
 ## 决定
 
-Notes 保留原版生命周期、六类主题与双语三件套。[项目入口](../../../../AGENTS.md)启用非琐碎改动记录要求并指定新决定归属；[Notes 规则](../../../../packages/repo-seed/assets/references/notes/README.zh.md#when-to-write-one)定义停止新增后保留既有维护及归档保护。专项检查纳入 test:docs。本地归档检查对照 HEAD；CI 通过 DSH_ARCHIVE_BASE_REF 传入 pull request 基线或推送前提交。事件基线缺失或不可读取时失败，不退回待检查提交。
+Notes 保留原版生命周期、六类主题与双语三件套。[项目入口](../../../../AGENTS.md)启用非琐碎改动记录要求并指定新决定归属；[Notes 规则](../../../../assets/references/notes/README.zh.md#when-to-write-one)定义停止新增后保留既有维护及归档保护。专项检查纳入 test:docs。本地归档检查对照 HEAD；CI 通过 DSH_ARCHIVE_BASE_REF 传入 pull request 基线或推送前提交。事件基线缺失或不可读取时失败，不退回待检查提交。
 
 空归档类别可以不存在，因为 Git 不保存空目录。已有文件仍完整校验类别、三件套、元数据和封存。来源历史保留在固定 Git 快照中；活动记录描述 seed 自身。[来源引入入口](../../../../docs/records/source-import/README.zh.md)链接历史设计与现行决定归属。
 
@@ -28,4 +28,4 @@ Notes 保留原版生命周期、六类主题与双语三件套。[项目入口]
 
 ## 验证
 
-[Notes 验收流程](../../../../packages/repo-seed/tests/acceptance/adoption/notes-acceptance.ts)验证独立克隆、状态变化、仅追加封存、非法基线和已提交的正文加清单篡改。[迁移报告](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes%2Fnotes-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes/notes-acceptance.md")记录实际结果与平台边界。[已验收设计](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_15-02-%E7%AC%AC%E4%BA%8C%E6%89%B9Notes%E8%BF%81%E7%A7%BB%E5%86%85%E5%AE%B9%E4%B8%8E%E9%AA%8C%E6%94%B6%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md")维护完整迁移范围。
+[Notes 验收流程](../../../../tests/acceptance/adoption/notes-acceptance.ts)验证独立克隆、状态变化、仅追加封存、非法基线和已提交的正文加清单篡改。[迁移报告](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes%2Fnotes-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes/notes-acceptance.md")记录实际结果与平台边界。[已验收设计](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_15-02-%E7%AC%AC%E4%BA%8C%E6%89%B9Notes%E8%BF%81%E7%A7%BB%E5%86%85%E5%AE%B9%E4%B8%8E%E9%AA%8C%E6%94%B6%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_15-02-第二批Notes迁移内容与验收设计.md")维护完整迁移范围。

@@ -75,7 +75,7 @@ adoption 调用 i18n 的纯记录适配能力。i18n 访问 workspace，workspac
 
 ## Schema 是什么
 
-本项目中的 Schema 能力是 Markdown Frontmatter 的结构校验器：调用方提供 JSON Schema，校验器检查文档顶部 YAML 数据的必填字段、类型、枚举等约束，并返回原文位置。它由现有 [Schema 实现](../../packages/repo-seed/src/foundation/formats/frontmatter-schema.ts)和[字段定位](../../packages/repo-seed/src/foundation/formats/frontmatter.ts)承接，使用 Ajv 执行 JSON Schema 校验。
+本项目中的 Schema 能力是 Markdown Frontmatter 的结构校验器：调用方提供 JSON Schema，校验器检查文档顶部 YAML 数据的必填字段、类型、枚举等约束，并返回原文位置。它由现有 [Schema 实现](../../src/foundation/formats/frontmatter-schema.ts)和[字段定位](../../src/foundation/formats/frontmatter.ts)承接，使用 Ajv 执行 JSON Schema 校验。
 
 例如，下面的 Markdown 含有合法 YAML：
 
@@ -99,9 +99,9 @@ title: 123
 }
 ```
 
-职责交接为：YAML 解析解释数据，Frontmatter 适配保留正文边界和字段位置，Schema 校验器执行传入约束，OKF 或宿主配置决定采用哪些约束。[OKF 字段规则](../../packages/repo-seed/src/foundation/okf/frontmatter/registry.ts)和 Wiki 加载的自定义 Schema 共用该执行能力，规则值分别留在各自所有者。
+职责交接为：YAML 解析解释数据，Frontmatter 适配保留正文边界和字段位置，Schema 校验器执行传入约束，OKF 或宿主配置决定采用哪些约束。[OKF 字段规则](../../src/foundation/okf/frontmatter/registry.ts)和 Wiki 加载的自定义 Schema 共用该执行能力，规则值分别留在各自所有者。
 
-目标命名采用 `formats/frontmatter-schema.ts`，不单设宽泛 schema 目录，也不把所有配置验证纳入它。统一配置的现有根字段校验与 docs/i18n 分区校验保留各自语义；严格双语 sidecar 也不改用普通 YAML 校验。[okf.md](../../packages/repo-seed/assets/references/okf.md)是供人和 Agent 阅读的格式契约，不能代替可执行的 JSON Schema。
+目标命名采用 `formats/frontmatter-schema.ts`，不单设宽泛 schema 目录，也不把所有配置验证纳入它。统一配置的现有根字段校验与 docs/i18n 分区校验保留各自语义；严格双语 sidecar 也不改用普通 YAML 校验。[okf.md](../../assets/references/okf.md)是供人和 Agent 阅读的格式契约，不能代替可执行的 JSON Schema。
 
 保留当前支持的 draft-06、draft-07、2019-09、2020-12、默认方言、引用及编译失败行为，不在本轮扩展 Schema 来源或方言。字段位置和诊断严重度按现有验证保留。
 
@@ -175,11 +175,11 @@ adoption 区分包材料读取、安装路径适配、计划组合和宿主写�
 | resources 的 4 个文件 | adoption | 保留材料与写入流程，调用 i18n 的记录适配 |
 | diagnostics 的 2 个文件 | result 与 formats | 公共结果和格式诊断分别归属，保持坐标转换 |
 
-[根配置加载](../../packages/repo-seed/src/cli.ts)中的 content、pack、Schema 映射及内容目录限制由 Wiki 提供校验；初始化默认值由调用方组合。CLI 的根配置组合校验必须保留现有字段结构和触发条件，包括未选 Wiki 时已经提供的无效根字段；显式 i18n 操作继续只读取自己需要的分区。搬移校验不能让原先失败的输入静默通过。
+[根配置加载](../../src/cli.ts)中的 content、pack、Schema 映射及内容目录限制由 Wiki 提供校验；初始化默认值由调用方组合。CLI 的根配置组合校验必须保留现有字段结构和触发条件，包括未选 Wiki 时已经提供的无效根字段；显式 i18n 操作继续只读取自己需要的分区。搬移校验不能让原先失败的输入静默通过。
 
-[材料适配](../../packages/repo-seed/src/foundation/adoption/materials.ts)中的双语 sidecar 更新由 i18n 拥有，adoption 调用该纯操作。保留原有注释、字段顺序与换行；不能用规范化重渲染代替逐字节等价验证。
+[材料适配](../../src/foundation/adoption/materials.ts)中的双语 sidecar 更新由 i18n 拥有，adoption 调用该纯操作。保留原有注释、字段顺序与换行；不能用规范化重渲染代替逐字节等价验证。
 
-[Git 配对工具](../../packages/repo-seed/src/foundation/i18n/translation-pairing-git.ts)中的 storeGitBlob 同时写对象和固定快照引用，不能整体搬入 workspace。对象标识与通用索引/对象访问可由 workspace 提供，快照引用的命名、固定和确认时机仍归 i18n，合并专属输入选择仍由合并流程决定。
+[Git 配对工具](../../src/foundation/i18n/translation-pairing-git.ts)中的 storeGitBlob 同时写对象和固定快照引用，不能整体搬入 workspace。对象标识与通用索引/对象访问可由 workspace 提供，快照引用的命名、固定和确认时机仍归 i18n，合并专属输入选择仍由合并流程决定。
 
 命令行参数只解析一次。`--` 后的字面参数保持为路径，只读检查不能把 `--write` 再解释为确认；基线的二次标志解析会通过该输入写入 sidecar 和 refs，明确请求修复这一只读契约缺口。CLI 将选项转换为明确请求，领域操作不再接收拼回的标志数组；不新增 operations 转发层。已知静态导入、类型导入、动态路径、file URL、文档链接、shell 路径及故障注入字符串均纳入同批更新。
 

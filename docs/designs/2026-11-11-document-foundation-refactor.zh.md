@@ -14,7 +14,7 @@ description: "设计 foundation 基础能力、宿主配置及 Wiki/Notes 模块
 - 状态：implemented；第 0–8 批及未过滤组合验收已完成，验证及边界见[已实施决定](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.zh.md)。
 - 源码基线：`c474ff0da5b59c6c30a7f00ac8ae7ef3318440e1`。
 - 决定归属：[共享文档基础决定](../../.agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.zh.md)。
-- 当前实现：[架构说明](../architecture.zh.md)与[包契约](../../packages/repo-seed/README.zh.md)；产品目标沿用 [MVP 设计](2026_10_16-01-BelVeth-MVP知识维护设计.md)。
+- 当前实现：[架构说明](../architecture.zh.md)与[包契约](../../README.zh.md)；产品目标沿用 [MVP 设计](2026_10_16-01-BelVeth-MVP知识维护设计.md)。
 
 后续内部归属遵循已实施的[六领域设计](2026-11-11-foundation-domain-refactor.zh.md)；本记录保留原源码基线与迁移方案。
 
@@ -151,7 +151,7 @@ i18n 是上层模块可独立使用的基础能力。Wiki 使用它，不要求 
 源码区分基础能力与产品模块。foundation 保留格式/支撑七组，补入可配置检查、Skills 元数据、配置和资源；根下不再另放 checks、skills、operations 或 i18n 实现。下列文件名是迁移目标，不表示已实施。
 
 ```text
-packages/repo-seed/
+
 ├─ assets/                           existing host rules and templates
 └─ src/
    ├─ foundation/
@@ -178,13 +178,13 @@ packages/repo-seed/
 
 | 当前归属 | 目标与处理 |
 |---|---|
-| [markdown/markdown.ts](../../packages/repo-seed/src/foundation/formats/markdown.ts) | 移至 `foundation/markdown/parse.ts`，先保留解析结果和所有原文 offsets |
-| [markdown/verify-md-links.ts](../../packages/repo-seed/src/foundation/checks/docs/verify-md-links.ts) | 配置化检查归 `foundation/checks/docs/`；现有纯锚点、slug 和链接结构能力提取到 `foundation/markdown/links.ts`，保留原文顺序与位置 |
+| [markdown/markdown.ts](../../src/foundation/formats/markdown.ts) | 移至 `foundation/markdown/parse.ts`，先保留解析结果和所有原文 offsets |
+| [markdown/verify-md-links.ts](../../src/foundation/checks/docs/verify-md-links.ts) | 配置化检查归 `foundation/checks/docs/`；现有纯锚点、slug 和链接结构能力提取到 `foundation/markdown/links.ts`，保留原文顺序与位置 |
 | `markdown/markdown-scope.ts`、`conditional-links.ts`、`verify-md-wrap.ts`、`verify-doc-budgets.ts` | 移至 `foundation/checks/docs/`；保留既有清单语义、豁免、限额及单次检查缓存 |
-| [repository/repo-files.ts](../../packages/repo-seed/src/foundation/workspace/files.ts) | 移至 `foundation/repository/files.ts`，不替换现有 glob 语义 |
+| [repository/repo-files.ts](../../src/foundation/workspace/files.ts) | 移至 `foundation/repository/files.ts`，不替换现有 glob 语义 |
 | 当前四份运行配置 | 在独立格式迁移批次合入 `.agents/repo-seed-config.yml` 的根字段及 `docs`、`i18n` 分区，同步所有读取器、模板、接入清单、条件链接和活动指令 |
-| [config.ts](../../packages/repo-seed/src/modules/wiki/config.ts) 的纯路径函数与 `yamlData` | 分别移至 `foundation/repository/paths.ts` 和 `foundation/yaml/parse.ts`；配置 schema、兼容默认选择及旧根迁移拒绝归 `foundation/config/` |
-| [result.ts](../../packages/repo-seed/src/foundation/result.ts) 及通用诊断类型 | 移至 `foundation/diagnostics/result.ts` 与 `types.ts`，同步全部调用者，保留公开结果及内部/外部位置的区别 |
+| [config.ts](../../src/modules/wiki/config.ts) 的纯路径函数与 `yamlData` | 分别移至 `foundation/repository/paths.ts` 和 `foundation/yaml/parse.ts`；配置 schema、兼容默认选择及旧根迁移拒绝归 `foundation/config/` |
+| [result.ts](../../src/foundation/result.ts) 及通用诊断类型 | 移至 `foundation/diagnostics/result.ts` 与 `types.ts`，同步全部调用者，保留公开结果及内部/外部位置的区别 |
 | i18n 与 Notes 的 `gitBlobHash`，及 resources 的跨域哈希导入 | 合为 `foundation/repository/git-blob.ts`；Git snapshot refs 仍归 i18n 协议，归档 SHA-256 仍归 Notes |
 | i18n 的配对、记录、链接、分块、术语、简报、提示词、Git 和合并实现 | 可复用行为移入 `foundation/i18n/`；严格 sidecar、快照 refs 和显式写入语义是这项能力的组成部分 |
 | 现有 i18n 工具内的宿主清单读取、术语默认路径及包内提示词样例输入 | 基于显式项目根，通过基础配置/i18n 加载选定范围；CLI 解析选项并提供包路径，不再单设 operations 文件 |
@@ -195,8 +195,8 @@ packages/repo-seed/
 | Wiki 的 `frontmatter.ts`、`frontmatter-validate.ts`、`applies-to.ts`、`doc-extensions.ts` | 边界切分归 `markdown/frontmatter.ts`，校验归 `schema/validate.ts`，文档 ID 匹配归 `markdown/document-id.ts`，扩展名归 `markdown/extensions.ts`；YAML 语法与字段定位归 `yaml/positions.ts`，保留不同解析约束 |
 | Wiki 的 `markdown-config.ts`、`markdownlint-runner.ts` | 移至 `foundation/markdown/lint/config.ts` 与 `run.ts`；`modules/wiki/default-config.ts` 保留默认政策 |
 | Wiki 的 `okf-*`、`okf-frontmatter/`、`okf-project/`、`rules/`、`reserved-docs.ts` | 移入 `foundation/okf/`，保持规则 ID、固定数组、作用范围和执行错误 |
-| [wiki/types.ts](../../packages/repo-seed/src/foundation/formats/diagnostics.ts) | 按实际消费者拆分诊断、Markdownlint、Schema 和 OKF 类型；不把旧展示类型升级成公共 API |
-| [wiki/lint.ts](../../packages/repo-seed/src/modules/wiki/lint.ts) 及剩余 Wiki 专有源码/说明 | 移至 `modules/wiki/`，保留范围、默认政策和编排，复用 foundation |
+| [wiki/types.ts](../../src/foundation/formats/diagnostics.ts) | 按实际消费者拆分诊断、Markdownlint、Schema 和 OKF 类型；不把旧展示类型升级成公共 API |
+| [wiki/lint.ts](../../src/modules/wiki/lint.ts) 及剩余 Wiki 专有源码/说明 | 移至 `modules/wiki/`，保留范围、默认政策和编排，复用 foundation |
 | 现有 Notes 源码与模块说明 | 移至 `modules/notes/`，保留协议和可信基线检查；实际 Notes、归档及封存清单不移动 |
 | 测试 | 共享及政策测试归 `tests/foundation/`，Wiki/Notes 测试归 `tests/modules/wiki/` 和 `tests/modules/notes/`，外层验收保留原职责 |
 
@@ -210,9 +210,9 @@ packages/repo-seed/
 
 ### 解析兼容
 
-[通用 Markdown 解析](../../packages/repo-seed/src/foundation/formats/markdown.ts)使用 `fromMarkdown + GFM`；[OKF 执行器](../../packages/repo-seed/src/foundation/okf/run.ts)使用 `unified + GFM + YAML Frontmatter`。相同 Frontmatter 在两条管线中可以产生不同节点、标题和链接。此次保留两种语义入口，不建立全局文档对象，也不让所有调用方切换到其中一种解析方式。
+[通用 Markdown 解析](../../src/foundation/formats/markdown.ts)使用 `fromMarkdown + GFM`；[OKF 执行器](../../src/foundation/okf/run.ts)使用 `unified + GFM + YAML Frontmatter`。相同 Frontmatter 在两条管线中可以产生不同节点、标题和链接。此次保留两种语义入口，不建立全局文档对象，也不让所有调用方切换到其中一种解析方式。
 
-YAML 的配置读取、Frontmatter 语法检查和字段定位保持原有错误策略与选项。特别是 [i18n sidecar](../../packages/repo-seed/src/foundation/i18n/translation-pairing-record.ts)继续使用严格的两份 Markdown 文件名与两个 40 位哈希协议，不能替换为通用 YAML 解析。Notes 状态和章节继续按自身文本格式检查。
+YAML 的配置读取、Frontmatter 语法检查和字段定位保持原有错误策略与选项。特别是 [i18n sidecar](../../src/foundation/i18n/translation-pairing-record.ts)继续使用严格的两份 Markdown 文件名与两个 40 位哈希协议，不能替换为通用 YAML 解析。Notes 状态和章节继续按自身文本格式检查。
 
 OKF 内置字段定义继续随代码交付，Markdown 契约继续供人和 Agent 阅读。`okf-frontmatter/paths.ts` 中的 `.agents/config/okf` 当前只是内部输入标签，不代表要创建的宿主目录。重构不引入额外 Schema 生成器；无消费标签或导出的删除另做定向证明，不混入位置迁移。
 
@@ -226,13 +226,13 @@ YAML 语法错误仍阻止该文档的 OKF 与 Schema 检查，Markdownlint 仍�
 
 ### 安装与资源
 
-包名、`repo-seed` 命令、`dist/cli.js`、Node 版本要求和单包交付方式保持不变。以基线 `assets/` 的 116 份资源核对范围，三份旧配置模板由一份统一模板承接，新的 `.agents/repo-seed-config.yml` 成为其唯一生成目标。其他宿主交付位置保持稳定，只调整明确列入范围的配置、迁移链接及对应双语记录，无关资源正文保持字节；[通用契约](../../packages/repo-seed/assets/references/okf.md)、Wiki Pack 与 docs/.agents 的宿主映射无需跟随代码镜像重排。资源 AST 链接适配和交付版本 sidecar 计算保持原语义，不引入第二份材料清单或模板引擎。
+包名、`repo-seed` 命令、`dist/cli.js`、Node 版本要求和单包交付方式保持不变。以基线 `assets/` 的 116 份资源核对范围，三份旧配置模板由一份统一模板承接，新的 `.agents/repo-seed-config.yml` 成为其唯一生成目标。其他宿主交付位置保持稳定，只调整明确列入范围的配置、迁移链接及对应双语记录，无关资源正文保持字节；[通用契约](../../assets/references/okf.md)、Wiki Pack 与 docs/.agents 的宿主映射无需跟随代码镜像重排。资源 AST 链接适配和交付版本 sidecar 计算保持原语义，不引入第二份材料清单或模板引擎。
 
 合并 launcher 归 `src/foundation/i18n/merge-translation-pairing-driver.sh`，通过稳定安装位置定位 `../../../dist/cli.js`，保留运行时不可用时的既有冲突行为。Git 注册可以直接指定该文件，因此不需要包级 bin 目录、新增交付分组或 npm 命令。这个 shell 进程入口可以启动 bundle CLI；TypeScript 实现仍遵循源码导入方向，并接收显式包路径。i18n 源码及说明的正式链接指向 `src/foundation/i18n/`，八份运行样例移至 `src/foundation/i18n/examples/translation-prompt/` 并保持字节；提示词预期 JSON 不变。纯测试继续不随包安装，真实 tarball 必须匹配当前对应源码和资源。
 
 这是一项显式安装路径迁移。已有 Git 配置可能写入旧 shell 路径，已交付 Markdown 可能链接旧源码。更新随包配置说明与模板，在新安装及基线包升级中验证，并说明既有宿主如何自行迁移注册、刷新受影响的链接。保留无关 Git 配置与属性，初始化不静默改写它们；宿主完成注册迁移前保留旧安装版本。CLI 名称、driver 配置键、配对记录、快照 refs 和封存格式不变。最终设计不承诺旧深层源码路径兼容，也不无限保留 `src/i18n/`；已知注册尚未迁移时必须如实报告缺口。
 
-[package-path.ts](../../packages/repo-seed/src/package-path.ts)同时服务源码与 bundle，保留在 src 根。CLI 将它解析出的包/资源路径传给 foundation。seed 行为归 `foundation/resources/`，把当前基于 `import.meta.url` 的资源定位改为接收这个显式输入；不得在搬动文件后调整相对父级数量，也不得让基础层导入根定位锚点。公开 CLI 入口保持兼容，上文明示的已知源码/launcher 路径需要迁移；未知内部源码深层导入不在兼容承诺内。原先指向 `src/notes/`、`src/wiki/` 且仍有效的资源链接也须承接到 `src/modules/` 新归属。
+[package-path.ts](../../src/package-path.ts)同时服务源码与 bundle，保留在 src 根。CLI 将它解析出的包/资源路径传给 foundation。seed 行为归 `foundation/resources/`，把当前基于 `import.meta.url` 的资源定位改为接收这个显式输入；不得在搬动文件后调整相对父级数量，也不得让基础层导入根定位锚点。公开 CLI 入口保持兼容，上文明示的已知源码/launcher 路径需要迁移；未知内部源码深层导入不在兼容承诺内。原先指向 `src/notes/`、`src/wiki/` 且仍有效的资源链接也须承接到 `src/modules/` 新归属。
 
 许可署名、已封存 Notes 的字节和位置、manifest、已有确认对象与 refs、历史引用的提交/原路径/锚点均保留。来源历史继续使用既有留档提交，不刷新迁移哈希或恢复旧副本。冻结 Notes 的历史源码链接保持原样，目标按对应 Git 版本读取，不恢复为当前源码副本。
 
@@ -246,7 +246,7 @@ YAML 语法错误仍阻止该文档的 OKF 与 Schema 检查，Markdownlint 仍�
 
 记录当前 HEAD、设计内容哈希、暂存/未暂存/未跟踪内容及保留用户改动的范围，不要求清空工作树，也不通过 reset 或 stash 隐藏已有改动。记录实际环境，保存基线 tarball、安装源码/资源清单、代表性正负 CLI 诊断及四份现有配置输入。保护署名、冻结 Notes/清单和运行样例正文的哈希，以及确认对象、快照 refs 和可信归档基线。
 
-既有报告只在源码、配置与环境匹配时作为基线证据，不能验证后续代码。缺少基线证据时补最小相关检查，不机械重跑全套。记录保留编辑是否参与该次运行。例行证据归 `packages/repo-seed/.artifacts/`，选定历史结果归[工程记录](../records/local-validation/acceptance.zh.md#history)；准备阶段不创建空接口、空目录或纯流程提交。
+既有报告只在源码、配置与环境匹配时作为基线证据，不能验证后续代码。缺少基线证据时补最小相关检查，不机械重跑全套。记录保留编辑是否参与该次运行。例行证据归 `.artifacts/`，选定历史结果归[工程记录](../records/local-validation/acceptance.zh.md#history)；准备阶段不创建空接口、空目录或纯流程提交。
 
 ### 每批的 PDCA 闭环
 

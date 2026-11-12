@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-10-repo-seed-product-identity.md
-2026-11-10-repo-seed-product-identity.md: 47142e2a2691e9111416fa0f3b82f5b38ec76642
-2026-11-10-repo-seed-product-identity.zh.md: 8930ff16129ad9f81879fb9989e708009ead8382
+2026-11-10-repo-seed-product-identity.md: 268b9e18417ec2b14b57f0b984043816ce986a39
+2026-11-10-repo-seed-product-identity.zh.md: 10d281415debcd5040aa5e2e7d97e962acaccda6

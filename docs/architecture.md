@@ -23,14 +23,14 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 
 | Component | Responsibility |
 |---|---|
-| [CLI](../packages/repo-seed/src/cli.ts) | Resolve the host and package paths, compose fixed calls and resource plans, present results and exit codes |
+| [CLI](../src/cli.ts) | Resolve the host and package paths, compose fixed calls and resource plans, present results and exit codes |
 | [Foundation](#foundation) | Six groups share formats, host access, OKF, i18n, configured checks and adoption; common results connect operations |
-| [Wiki](../packages/repo-seed/src/modules/wiki/README.md) and [Notes](../packages/repo-seed/src/modules/notes/README.md) | Own module policy, file scope and module-specific resources; consume foundation |
-| [Check runner](../packages/repo-seed/src/foundation/checks/run.ts) | Execute supplied functions independently, preserving findings and actual coverage |
-| [Adoption](../packages/repo-seed/src/foundation/adoption/materials.ts) and [initialization](../packages/repo-seed/src/foundation/adoption/write.ts) | Adapt installed links and apply the selected plan while preserving existing host files |
+| [Wiki](../src/modules/wiki/README.md) and [Notes](../src/modules/notes/README.md) | Own module policy, file scope and module-specific resources; consume foundation |
+| [Check runner](../src/foundation/checks/run.ts) | Execute supplied functions independently, preserving findings and actual coverage |
+| [Adoption](../src/foundation/adoption/materials.ts) and [initialization](../src/foundation/adoption/write.ts) | Adapt installed links and apply the selected plan while preserving existing host files |
 | Host files and Git | Retain authored content, reviewed pair snapshots and protected Notes history |
 
-The [assets tree](../packages/repo-seed/assets) is the editable source of delivered rules and templates. It contains no host's completed knowledge. Installation and ordinary checks do not register Git drivers; registration follows its explicit procedure.
+The [assets tree](../assets) is the editable source of delivered rules and templates. It contains no host's completed knowledge. Installation and ordinary checks do not register Git drivers; registration follows its explicit procedure.
 
 <a id="foundation"></a>
 
@@ -40,24 +40,24 @@ Foundation has six groups. Ordinary functions receive explicit inputs; importing
 
 | Group | Responsibility |
 |---|---|
-| [formats](../packages/repo-seed/src/foundation/formats) | Markdown, YAML, Frontmatter, caller-supplied Schema, links and document IDs |
-| [workspace](../packages/repo-seed/src/foundation/workspace) | Host paths, file discovery, configuration reading and shared Git access |
-| [okf](../packages/repo-seed/src/foundation/okf) | Knowledge-format fields, bodies, reserved files and its own remark pipeline |
-| [i18n](../packages/repo-seed/src/foundation/i18n/README.md) | Pairing, reviewed snapshots, confirmation, briefing and merge |
-| [checks](../packages/repo-seed/src/foundation/checks/README.md) | Configured project checks, Skills metadata, native Markdownlint and neutral result aggregation |
-| [adoption](../packages/repo-seed/src/foundation/adoption) | Package-tree reading, installed-link adaptation, file planning and missing-file writes |
+| [formats](../src/foundation/formats) | Markdown, YAML, Frontmatter, caller-supplied Schema, links and document IDs |
+| [workspace](../src/foundation/workspace) | Host paths, file discovery, configuration reading and shared Git access |
+| [okf](../src/foundation/okf) | Knowledge-format fields, bodies, reserved files and its own remark pipeline |
+| [i18n](../src/foundation/i18n/README.md) | Pairing, reviewed snapshots, confirmation, briefing and merge |
+| [checks](../src/foundation/checks/README.md) | Configured project checks, Skills metadata, native Markdownlint and neutral result aggregation |
+| [adoption](../src/foundation/adoption) | Package-tree reading, installed-link adaptation, file planning and missing-file writes |
 
-[Common results](../packages/repo-seed/src/foundation/result.ts) are an exchange contract. Repository dependency checks enforce inward imports and an acyclic graph. Formats interprets supplied content without reading a host. Workspace reads selected inputs without owning Wiki constraints or i18n snapshot policy. Adoption calls i18n for text-preserving record adaptation.
+[Common results](../src/foundation/result.ts) are an exchange contract. Repository dependency checks enforce inward imports and an acyclic graph. Formats interprets supplied content without reading a host. Workspace reads selected inputs without owning Wiki constraints or i18n snapshot policy. Adoption calls i18n for text-preserving record adaptation.
 
-[Package location](../packages/repo-seed/src/package-path.ts) supplies an explicit package root to adoption.
+[Package location](../src/package-path.ts) supplies an explicit package root to adoption.
 
-Runtime settings belong to the host .agents/repo-seed-config.yml. [Configuration reading](../packages/repo-seed/src/foundation/workspace/config.ts) owns file access; each consumer validates its section. The CLI composes root validation with Wiki-owned fields and selects initialization defaults.
+Runtime settings belong to the host .agents/repo-seed-config.yml. [Configuration reading](../src/foundation/workspace/config.ts) owns file access; each consumer validates its section. The CLI composes root validation with Wiki-owned fields and selects initialization defaults.
 
 <a id="flow"></a>
 
 ## Operation flow
 
-The CLI parses flags once; [request selection](../packages/repo-seed/src/cli-requests.ts) supplies typed operations. Literal arguments after `--` remain paths; read-only operations cannot become confirmation or apply through a second flag parse. Foundation groups use ordinary imports, with the detailed dependency rules in the domain decision.
+The CLI parses flags once; [request selection](../src/cli-requests.ts) supplies typed operations. Literal arguments after `--` remain paths; read-only operations cannot become confirmation or apply through a second flag parse. Foundation groups use ordinary imports, with the detailed dependency rules in the domain decision.
 
 The CLI resolves the selected host and calls the requested operation. Initialization reads host configuration, combines selected resources, validates planned destinations and creates missing files. Lint reads declared checks and each domain's scope, then combines diagnostics and execution coverage without modifying host content.
 
@@ -69,7 +69,7 @@ i18n confirmation writes the pair's sidecar and stores reviewed text in the host
 
 Root docs describes this project; package assets defines what other projects can adopt. Only root .agents/references and .agents/skills are relative directory symlinks to assets/references and assets/skills. Edit and navigate shared rules at their physical source paths. Root docs/i18n scope selects those paths once, including in cached checks. Root .agents/repo-seed-config.yml retains actual settings, while assets/repo-seed-config.yml is a default template. Actual Notes and frozen archive state remain real files under .agents/notes; shared Notes guidance belongs to assets/references/notes.
 
-Agents and tools use the same selected [terminology](../packages/repo-seed/assets/references/i18n/terminology.md) and [template](../packages/repo-seed/assets/references/i18n/translation-prompt.md). Read-only translation input aliases must resolve inside the project; configuration and resource writes continue rejecting symlinks. Other hosts receive regular copied resources with adapted links. The delivered-resource verifier checks those copies in a temporary host; workspace acceptance checks the development aliases and committed clone recovery separately.
+Agents and tools use the same selected [terminology](../assets/references/i18n/terminology.md) and [template](../assets/references/i18n/translation-prompt.md). Read-only translation input aliases must resolve inside the project; configuration and resource writes continue rejecting symlinks. Other hosts receive regular copied resources with adapted links. The delivered-resource verifier checks those copies in a temporary host; workspace acceptance checks the development aliases and committed clone recovery separately.
 
 The [foundation domain decision](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.md) defines six-group ownership and import direction. The [unified CLI decision](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.md) owns command composition. The [MVP proposal](../.agents/notes/proposed/architecture/2026-10-16-belveth-mvp-integration.md) retains substantive Wiki content and the maintenance index as separate acceptance work.
 

@@ -1,29 +1,78 @@
 {
-  "name": "belveth-repo-seed",
-  "private": true,
+  "name": "@belveth/repo-seed",
+  "version": "0.1.0",
+  "description": "Repository collaboration rules, Skills, project knowledge scaffolding and maintenance checks",
   "type": "module",
-  "description": "A foundation for AI agent collaboration, with shared practices and lasting project knowledge.",
+  "license": "GPL-3.0-or-later",
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@11.7.0",
+  "bin": {
+    "repo-seed": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "assets",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "README.zh.md",
+    "build.mjs",
+    "tsconfig.json",
+    "licenses"
+  ],
   "scripts": {
-    "build:cli": "pnpm --filter @belveth/repo-seed build",
-    "test:docs": "node packages/repo-seed/dist/cli.js lint && pnpm run verify-resources",
-    "lint": "tsc --noEmit --project scripts/maintenance/tsconfig.json && pnpm --filter @belveth/repo-seed lint",
-    "test:tools": "pnpm --filter @belveth/repo-seed test",
+    "build": "node build.mjs",
+    "lint": "tsc --noEmit",
+    "test": "pnpm run build && node --import tsx --test --test-reporter=tap \"tests/**/*.test.ts\" && pnpm run test:domains",
+    "prepack": "pnpm run build",
+    "test:all": "node tests/acceptance/all.mjs",
+    "test:domains": "vitest run",
+    "test:acceptance:adoption": "tsx tests/acceptance/adoption/acceptance.ts",
+    "test:acceptance:notes": "tsx tests/acceptance/adoption/notes-acceptance.ts && LEGACY_NOTES_LANGUAGE=en tsx tests/acceptance/adoption/notes-acceptance.ts",
+    "test:acceptance:workspace": "tsx tests/acceptance/workspace.ts",
+    "test:acceptance:package": "tsx tests/acceptance/package.ts",
+    "build:cli": "pnpm run build",
+    "test:tools": "pnpm run test",
+    "test:docs": "node dist/cli.js lint && pnpm run verify-resources",
     "verify-resources": "tsx scripts/maintenance/verify-resources.ts",
-    "check:exit": "tsx scripts/maintenance/verify-capabilities.ts",
-    "test:acceptance:notes": "pnpm --filter @belveth/repo-seed test:acceptance:notes",
-    "test:acceptance:adoption": "pnpm --filter @belveth/repo-seed test:acceptance:adoption",
-    "test:all": "node packages/repo-seed/tests/acceptance/all.mjs",
-    "test:acceptance:workspace": "pnpm --filter @belveth/repo-seed test:acceptance:workspace",
-    "test:acceptance:package": "pnpm --filter @belveth/repo-seed test:acceptance:package"
+    "check:exit": "tsx scripts/maintenance/verify-capabilities.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.18.0",
+    "ajv-formats": "^3.0.1",
+    "markdownlint": "^0.41.0",
+    "mdast-util-to-string": "^4.0.0",
+    "picomatch": "^4.0.5",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5",
+    "unified-lint-rule": "^3.0.0",
+    "unist-util-visit": "^5.1.0",
+    "vfile": "^6.0.0",
+    "yaml": "^2.7.1",
+    "zod": "^4.3.6",
+    "commander": "^14.0.0",
+    "ignore": "^5.3.2",
+    "jsonc-parser": "^3.3.1",
+    "js-yaml": "^4.2.0",
+    "mdast-util-from-markdown": "^2.0.3",
+    "mdast-util-gfm": "^3.1.0",
+    "micromark-extension-gfm": "^3.0.0"
   },
   "devDependencies": {
-    "@types/node": "^22.20.0",
-    "tsx": "^4.22.4",
     "typescript": "^6.0.3",
-    "@belveth/repo-seed": "workspace:*"
-  }
+    "tsx": "^4.22.4",
+    "esbuild": "^0.25.0",
+    "@types/node": "^24.0.0",
+    "@types/mdast": "^4.0.4",
+    "@types/picomatch": "^4.0.2",
+    "@types/unist": "^3.0.3",
+    "vfile-message": "^4.0.3",
+    "vitest": "^4.1.8",
+    "@types/js-yaml": "^4.0.9"
+  },
+  "packageManager": "pnpm@11.7.0"
 }

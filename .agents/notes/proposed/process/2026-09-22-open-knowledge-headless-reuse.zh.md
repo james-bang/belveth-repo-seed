@@ -16,19 +16,19 @@ Agent 需要可复用的文档结构和可执行检查，以普通文件和 Git 
 
 按[设计](../../../../docs/records/source-import/designs/2026_09_22-03-OpenKnowledge无服务知识库借鉴设计.md)从 OpenKnowledge 抽取统一框架，将现有 seed 能力选择性地适配为插件。源码调查、写作、刷新判断和证据审查继续由 Agent 工作流承担。使用原生文件工具和 Git，不依赖项目服务。
 
-在 `packages/repo-seed/` 下使用一个可独立安装的 npm 包交付 `repo-seed init` 和 `repo-seed lint`。可执行名称为 `repo-seed`；仓库继续命名为 `belveth-repo-seed`，包名为 `@belveth/repo-seed`。保留选定的解析与校验库及固定来源基线；[源码与依赖分析](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md")记录核对过的上游实现。
+在 `` 下使用一个可独立安装的 npm 包交付 `repo-seed init` 和 `repo-seed lint`。可执行名称为 `repo-seed`；仓库继续命名为 `belveth-repo-seed`，包名为 `@belveth/repo-seed`。保留选定的解析与校验库及固定来源基线；[源码与依赖分析](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-source-map.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-source-map.md")记录核对过的上游实现。
 
 插件随 CLI 交付，可以分别提供骨架、方法和检查。框架负责配置、内容范围、扫描、解析和诊断输出，插件负责领域要求。同时支持单文档和多文档检查。Pack 资源用于初始化，lint 消费适用检查，不从模板或 Skill 自然语言推导规则。不引入动态插件市场或另一套公共 JavaScript SDK。
 
 以 `codebase-wiki` 为首个完整领域 Pack。将 Reference、Guide 中有价值的写作要求融入对应页面，Notes 与 Postmortem 保留独立记录职责，i18n 与链接检查作为可选的跨文档能力接入。保留既有事实归属和历史，不因计划建立新框架就复制全部旧脚本或删除仍被消费的实现。
 
-提案中的配置布局使用 `.agents/config/`。已实施的配置和 `.agents/references/okf.md` 共享 OKF 规范见 [CLI 契约](../../../../packages/repo-seed/README.zh.md#configuration-layout)。目录元数据、模板、Pack 专属 Markdown 契约及关联流程保留在内容内部的 `.belveth/` 目录。两个命令共同读取 `.agents/config/config.yml`：`content.dir` 选择纳入管理的知识，`plugins` 映射选择已交付能力及其设置。OKF 是知识文档的框架基础约束，配置与维护资源保持各自格式。
+提案中的配置布局使用 `.agents/config/`。已实施的配置和 `.agents/references/okf.md` 共享 OKF 规范见 [CLI 契约](../../../../README.zh.md#configuration-layout)。目录元数据、模板、Pack 专属 Markdown 契约及关联流程保留在内容内部的 `.belveth/` 目录。两个命令共同读取 `.agents/config/config.yml`：`content.dir` 选择纳入管理的知识，`plugins` 映射选择已交付能力及其设置。OKF 是知识文档的框架基础约束，配置与维护资源保持各自格式。
 
 seed 创建缺失资源，保留已有配置、文档、方法和旧 Skill 目录，不安装 Wiki/OKF Skills；固定组合中的共享文档 Skills 按所选检查交付。lint 保持只读，通过退出码 `0`、`1`、`2` 区分完整检查且无诊断、文档问题和未完成执行。范围为空或检查失败不能通过。JSON Schema 表达选定的确定性约束，Markdown 写作契约中的有效要求继续作为作者与审查者的方法。
 
 [模块组合决定](../../implemented/process/2026-09-22-markdown-module-composition.zh.md)仍描述当前已实现系统。本提案调整未来的启用与运行机制，保留事实归属、独立采用和历史保护。[写作契约决定](../../implemented/process/2026-09-16-module-writing-contracts.zh.md)继续提供明确写作方法的理由。此处不宣称后续整合已实施、已完成决定替代或归档。
 
-CLI 位于 `packages/repo-seed/`，原始安装与生成/刷新证据见[首阶段报告](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-acceptance-20260923%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-acceptance-20260923/acceptance.md")。[统一 CLI 决定](../../implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)已用固定组合接入文档、Notes 和 i18n；本提案保留为通用插件模型的未来方向，不代表插件接口已交付。
+CLI 位于 ``，原始安装与生成/刷新证据见[首阶段报告](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-acceptance-20260923%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-acceptance-20260923/acceptance.md")。[统一 CLI 决定](../../implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)已用固定组合接入文档、Notes 和 i18n；本提案保留为通用插件模型的未来方向，不代表插件接口已交付。
 
 [内置 Pack 文件树设计](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_23-02-%E5%86%85%E7%BD%AEPack%E6%96%87%E4%BB%B6%E6%A0%91%E8%A7%A3%E8%80%A6%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_23-02-内置Pack文件树解耦设计.md")将代码中的目录说明、模板和根文档迁为普通 Markdown／YAML 文件，路径直接对应生成内容树。seed 将文件字节复制到 `content.dir` 下，保留已有文件的行为不变。该调整已实施，见[验收记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fpack-tree-20260923%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/pack-tree-20260923/acceptance.md")；本地自定义 Pack、升级、模板引擎与 AGENTS.md 入口不在范围内。
 

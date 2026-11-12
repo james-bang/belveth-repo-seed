@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-22-script-responsibility-layout.md
-2026-09-22-script-responsibility-layout.md: a596be58653dadcf626f054d22595969cac1887b
-2026-09-22-script-responsibility-layout.zh.md: d2fbc8fe0ee263de2ea730fd834e2eae7741120a
+2026-09-22-script-responsibility-layout.md: 1897fd604439f3dcfde054e67971931269107a0d
+2026-09-22-script-responsibility-layout.zh.md: 18d421a7a5cf75c11e2a0eeec490c039c87c572c

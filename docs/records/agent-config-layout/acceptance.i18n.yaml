@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm docs/records/agent-config-layout/acceptance.md
-acceptance.md: b9c1b21f68fd3efd855f9d2fce666ec7fe284b9a
-acceptance.zh.md: 22a90529ee25b9acc56da2e6596ab32f5c29df40
+acceptance.md: 5d8f8f757870a48c09a05a3dd7ca42a6c626f628
+acceptance.zh.md: f7befe99e4fef0f43e4b1ed35fad9ee69895b88e

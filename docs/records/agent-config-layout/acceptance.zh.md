@@ -18,7 +18,7 @@ description: "项目协作入口与根配置迁移的执行证据。"
 
 将四份仓库设置与三份交付清单迁入 .agents/config，保留文件名与独立领域格式。增加本仓库及宿主的双语协作入口，接通根指令与 Pack 接入路径。CLI 补齐缺失的宿主入口，保留已有导航，根指令仍须显式接入。Wiki 内部契约与模板、根 .belvethignore、项目文档与工程记录继续遵循原归属。
 
-同步修改 CLI 配置、Markdown 范围与预算、双语检查与简报、暂存读取、合并驱动范围及包与资源样例。seed 与 lint 拒绝残留根 .belveth 的布局，不回退旧配置；宿主按[迁移流程](../../../packages/repo-seed/README.zh.md#configuration-layout)移动实际设置并审查冲突。
+同步修改 CLI 配置、Markdown 范围与预算、双语检查与简报、暂存读取、合并驱动范围及包与资源样例。seed 与 lint 拒绝残留根 .belveth 的布局，不回退旧配置；宿主按[迁移流程](../../../README.zh.md#configuration-layout)移动实际设置并审查冲突。
 
 ## Check
 

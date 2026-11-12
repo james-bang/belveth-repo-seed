@@ -7,21 +7,6 @@ settings:
 importers:
 
   .:
-    devDependencies:
-      '@belveth/repo-seed':
-        specifier: workspace:*
-        version: link:packages/repo-seed
-      '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.2
-      tsx:
-        specifier: ^4.22.4
-        version: 4.23.13
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
-
-  packages/repo-seed:
     dependencies:
       ajv:
         specifier: ^8.18.0
