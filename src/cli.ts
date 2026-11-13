@@ -2,7 +2,7 @@ import { changeScope } from './foundation/workspace/change-scope.ts';
 import { pairingRequest, type PairingOptions } from './cli-requests.ts';
 import { wikiConfigSchema, DEFAULT_WIKI_CONFIG, validateWikiPaths } from './modules/wiki/config.ts';
 import { z } from 'zod';
-import { CONFIG_PATH, readConfiguration } from './foundation/workspace/config.ts';
+import { CONFIG_PATH, configuredAncestor, readConfiguration } from './foundation/workspace/config.ts';
 import { readMaterials } from './foundation/adoption/materials.ts';
 import { foundationResources } from './foundation/adoption/plan.ts';
 import { applyResources } from './foundation/adoption/write.ts';
@@ -18,7 +18,7 @@ import { Command, CommanderError } from 'commander';
 import { spawnSync } from 'node:child_process';
 import { lstatSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { inside, projectRoot, projectPath } from './foundation/workspace/paths.ts';
+import { commandArgument, inside, projectRoot, projectPath } from './foundation/workspace/paths.ts';
 import { checkPairing, pairingChecks } from './foundation/i18n/verify-translation-pairing.ts';
 import { translationBrief } from './foundation/i18n/gen-translation-brief.ts';
 import { mergePairing, type PairingMergeRequest } from './foundation/i18n/merge-translation-pairing.ts';
@@ -27,8 +27,9 @@ import { sealNotes } from './seal-notes.ts';
 import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
 import { checkResult, message, type Result } from './foundation/result.ts';
 
+const checkSelection = z.array(z.enum(['docs', 'wiki', 'notes', 'i18n'])).min(1);
 const schema = z.object({
-  checks: z.array(z.enum(['docs', 'wiki', 'notes', 'i18n'])).min(1).default(['wiki']),
+  checks: checkSelection.default(['wiki']),
   content: wikiConfigSchema.shape.content,
   pack: wikiConfigSchema.shape.pack,
   docs: z.unknown().optional(),
@@ -38,19 +39,38 @@ const schema = z.object({
   if (config.checks.includes('wiki') && (!config.content || !config.pack)) context.addIssue({ code: 'custom', message: 'Wiki checks require content.dir and pack' });
 });
 type Config = z.infer<typeof schema>;
-function loadConfig(root: string, pack?: string): { config: Config; fresh: boolean } {
+function projectHint(root: string): string {
+  const parent = configuredAncestor(root);
+  return parent ? `Existing project at ${parent}; run from it or use --project ${commandArgument(parent)}.`
+    : 'Start with repo-seed init for docs; choose --pack codebase-wiki for docs and Wiki.';
+}
+function loadConfig(root: string, pack?: string, requestedChecks?: string, initialize = false): { config: Config; fresh: boolean } {
   const input = readConfiguration(root);
   const fresh = input === undefined;
-  if (fresh && pack !== 'codebase-wiki') throw new Error(`No configuration at ${CONFIG_PATH}; initialize with repo-seed init --pack codebase-wiki`);
-  const config: Config = fresh ? { checks: ['docs', 'wiki', 'notes', 'i18n'], ...DEFAULT_WIKI_CONFIG } : schema.parse(input);
-  if (pack !== undefined && pack !== config.pack) throw new Error(`Pack conflicts with configuration: ${pack}`);
+  const selection = requestedChecks === undefined ? undefined
+    : [...new Set(checkSelection.parse(requestedChecks.split(',').map(value => value.trim())))];
+  if (fresh && !initialize) throw new Error(`No configuration at ${CONFIG_PATH}. ${projectHint(root)}`);
+  let config: Config;
+  if (fresh) {
+    const checks = selection ?? (pack === undefined ? ['docs'] : ['docs', 'wiki']);
+    if (checks.includes('wiki') && pack !== 'codebase-wiki') throw new Error('Wiki selection requires --pack codebase-wiki');
+    if (pack !== undefined && !checks.includes('wiki')) throw new Error('A Pack requires wiki in --checks');
+    config = schema.parse({ checks, ...(checks.includes('wiki') ? DEFAULT_WIKI_CONFIG : {}) });
+  } else {
+    config = schema.parse(input);
+    if (selection && (selection.length !== new Set(config.checks).size || selection.some(check => !config.checks.includes(check)))) {
+      throw new Error(`${CONFIG_PATH}: --checks conflicts with existing selection; review and edit the configuration before init`);
+    }
+  }
+  if (pack !== undefined && (pack !== config.pack || !config.checks.includes('wiki'))) throw new Error(`Pack conflicts with configuration: ${pack}`);
   validateWikiPaths(root, config);
   return { config, fresh };
 }
 
-function seed(root: string, options: { pack?: string; dryRun?: boolean }): Result {
+function seed(root: string, options: { pack?: string; checks?: string; dryRun?: boolean }, implicitProject: boolean): Result {
   return applyResources(root, () => {
-    const { config, fresh } = loadConfig(root, options.pack);
+    const { config, fresh } = loadConfig(root, options.pack, options.checks, true);
+    if (fresh && implicitProject && configuredAncestor(root)) throw new Error(projectHint(root));
     const packageRoot = packagePath('');
     const materials = config.checks.some(check => check !== 'wiki') ? readMaterials(packageRoot, config.checks) : new Map<string, Buffer>();
     const notes = config.checks.includes('notes') ? noteResources(root) : new Map<string, Buffer>();
@@ -139,13 +159,14 @@ function rootOf(command: Command, git = false): string {
 }
 const program = new Command().name('repo-seed').description('Initialize and maintain project knowledge').version('0.1.0')
   .option('--project <dir>', 'Project directory', process.cwd()).option('--json', 'Output one JSON result')
-  .exitOverride().configureOutput({ writeErr: () => {} });
-program.command('init').option('--pack <name>', 'Starter pack').option('--dry-run', 'Plan without writing')
-  .action((options, command) => output(seed(rootOf(command), options)));
+  .exitOverride().configureOutput({ writeErr: () => {} })
+  .addHelpText('after', '\nStart with init for existing docs, or init --pack codebase-wiki for docs and Wiki.\nChoose Notes or i18n explicitly with init --checks docs,notes or docs,i18n.');
+program.command('init').description('Adopt selected rules and create missing resources').option('--checks <names>', 'Comma-separated docs,wiki,notes,i18n for first adoption').option('--pack <name>', 'Starter pack').option('--dry-run', 'Plan without writing')
+  .action((options, command) => output(seed(rootOf(command), options, command.getOptionValueSourceWithGlobals('project') !== 'cli')));
 program.command('change-scope').description('Report the committed range and local Git layers as JSON')
   .requiredOption('--base <ref>', 'Verified review base').option('--head <ref>', 'Verified review head', 'HEAD')
   .action((options, command) => console.log(JSON.stringify(changeScope(rootOf(command), options.base, options.head), null, 2)));
-program.command('lint').argument('[path]', 'Project-relative file or directory').option('--base <commit>', 'Trusted pre-change archive baseline')
+program.command('lint').description('Check the configured host documents and knowledge').argument('[path]', 'Project-relative file or directory').option('--base <commit>', 'Trusted pre-change archive baseline')
   .action((path, options, command) => output(lint(rootOf(command), path, options.base)));
 const i18n = program.command('i18n').description('Maintain reviewed bilingual pairs');
 i18n.command('check').argument('[pairs...]', 'Pair files').option('--cached', 'Check exact staged bytes').option('--list', 'List corpus state without failing for drift')
@@ -190,7 +211,7 @@ program.command('notes').command('seal').requiredOption('--base <commit>', 'Trus
 program.command('docs').command('budgets').option('--list', 'Report word usage without failing for excess')
   .action((options, command) => output(checkBudgets(rootOf(command), options.list)));
 try {
-  if (process.argv.length === 2) throw new Error('Specify a command; see repo-seed --help');
+  if (process.argv.length === 2) program.help();
   program.parse();
 } catch (error) {
   if (!(error instanceof CommanderError && error.exitCode === 0)) output({ status: 'failed', failures: [{ message: message(error) }] });

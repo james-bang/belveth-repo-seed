@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { present, projectPath } from './paths.ts';
 import { yamlData } from '../formats/yaml.ts';
 
@@ -21,4 +22,15 @@ export function requireConfiguration(root: string, read?: Reader): Record<string
   const config = readConfiguration(root, read);
   if (config === undefined) throw new Error(`${CONFIG_PATH} is missing from the selected content plane`);
   return config;
+}
+
+/** Locate the nearest configured ancestor for an explicit diagnostic, without changing the target. */
+export function configuredAncestor(root: string): string | undefined {
+  let current = dirname(root);
+  while (current !== root) {
+    if (present(resolve(current, CONFIG_PATH))) return current;
+    root = current;
+    current = dirname(current);
+  }
+  return undefined;
 }

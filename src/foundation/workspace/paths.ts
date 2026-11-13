@@ -29,3 +29,8 @@ export function projectRoot(input: string): string {
   if (!lstatSync(root).isDirectory()) throw new Error(`Expected project directory: ${input}`);
   return root;
 }
+
+/** Quote one argument for the host's POSIX shell or PowerShell command examples. */
+export function commandArgument(value: string): string {
+  return "'" + value.replaceAll("'", process.platform === 'win32' ? "''" : "'\"'\"'") + "'";
+}

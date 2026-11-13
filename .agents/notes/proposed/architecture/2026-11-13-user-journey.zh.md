@@ -14,6 +14,10 @@ Status: proposed
 
 此提案拟改变无配置 init 的默认值。[统一 CLI 决定](../../implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)继续维护固定组合及已有配置行为；[共享归属](../../implemented/architecture/2026-11-12-shared-assets-ownership.zh.md)和 [Skill 对齐](../../implemented/architecture/2026-11-12-shared-skill-parity.zh.md)继续维护宿主定制与数据保护。提案获准实施时更新受影响的现行事实。
 
+## 交付进展
+
+首批实现使首次 init 默认选择 docs，Pack 标志选择 docs 和 Wiki，其他组合通过 --checks 显式选择。已有配置继续决定采用范围。缺配置诊断指出配置所在的祖先目录，并保留原目标；隐式嵌套初始化在写入前停止。空参数帮助成功退出。
+
 ## 考虑过的替代方案
 
 **仅教授完整手工步骤。** 保留当前行为，但首次提示仍有分歧，副本比较仍需建立临时宿主。**init 直接替换采用文件。** 会丢失未登记的定制，也混淆包默认值与宿主内容。**记录每次采用基线并自动三方升级。** 需要新的持久归属、迁移和冲突语义；按当前投影字节比较，可用更少状态支持审阅升级。

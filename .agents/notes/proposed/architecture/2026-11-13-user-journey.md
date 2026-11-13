@@ -14,6 +14,10 @@ The [product design](../../../../docs/designs/2026-11-13-user-journey.md) owns i
 
 This proposes changing unconfigured init defaults. The [unified CLI decision](../../implemented/architecture/2026-11-09-unified-knowledge-cli.md) continues to own the fixed composition and existing configuration behavior. The [shared ownership](../../implemented/architecture/2026-11-12-shared-assets-ownership.md) and [Skill alignment](../../implemented/architecture/2026-11-12-shared-skill-parity.md) decisions continue to own host customization and data protection. Update affected current facts when implementing an approved proposal.
 
+## Delivery
+
+The first implementation batch makes fresh init default to docs, with docs and Wiki selected by the Pack flag and explicit --checks for other combinations. Existing configuration remains authoritative. Missing-config diagnostics identify a configured ancestor without changing the target; implicit nested initialization stops before writes. Argument-free help exits successfully.
+
 ## Alternatives considered
 
 **Teach the complete manual recipe alone.** It preserves existing behavior but leaves the contradictory starting hint and temporary-host comparison burden. **Replace adopted files during init.** This loses untracked customization and confuses package defaults with host content. **Track every adoption base and perform automatic three-way upgrades.** This requires new persistent ownership, migration and conflict semantics; current projected-byte comparison supports reviewed updates with less state.

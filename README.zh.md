@@ -25,33 +25,13 @@ description: "开发 BelVeth Repo Seed，为仓库接入协作规则并维护项
 
 把工具安装到宿主项目，让交付的 Skills 和源码链接一起可用。以下路径增加文档检查，无须先建设 Wiki、翻译业务文档或建立 Git 历史。它适用于尚未接入 Repo Seed 的宿主；已有配置应保留并审查，不要覆盖。
 
-在本源码工作区安装依赖后，构建本地安装包：
-
-```sh
-mkdir -p /tmp/belveth-package
-pnpm pack --pack-destination /tmp/belveth-package
-```
-
-在宿主项目根目录安装该包，并创建配置目录：
+向维护者取得 tarball，在宿主项目根目录安装：
 
 ```sh
 npm install --save-dev /tmp/belveth-package/belveth-repo-seed-0.1.0.tgz
-mkdir -p .agents
 ```
 
-创建 `.agents/repo-seed-config.yml`，选择文档检查：
-
-```yaml
-checks: [docs]
-docs:
-  include: ["README*.md", "AGENTS.md", "docs/**/*.md", ".agents/skills/**/*.md", ".agents/references/**/*.md", ".agents/notes/**/*.md"]
-  ignore: [".agents/notes/archived/**"]
-  budgets:
-    AGENTS.md: 1950
-    .agents/references/documentation-standard.md: 1320
-```
-
-预览并创建缺失的规则和共享 Skills：
+首次初始化选择 docs。预览并创建其资源：
 
 ```sh
 npx --no-install repo-seed init --dry-run
@@ -76,11 +56,25 @@ npx --no-install repo-seed lint
 
 通过时输出 `passed`；发现问题时报告相对项目根的文件路径和问题。修正报告中的内容后重跑。已有 Markdown 可能需要修正链接或段落，才能符合采用的规则。让 Agent 使用 `dsh-doc`，对照变更的源码维护受影响文档；CLI 检查不证明事实准确。审查采用的文件后再提交，并将 `node_modules/` 排除在宿主版本控制之外。
 
+### 选择文档范围
+
+默认 docs 范围可用于首次采用。需要定制时，审阅并编辑生成的配置。手动配置可使用下列选择，保留已有的无关字段。
+
+```yaml
+checks: [docs]
+docs:
+  include: ["README*.md", "AGENTS.md", "docs/**/*.md", ".agents/skills/**/*.md", ".agents/references/**/*.md", ".agents/notes/**/*.md"]
+  ignore: [".agents/notes/archived/**"]
+  budgets:
+    AGENTS.md: 1950
+    .agents/references/documentation-standard.md: 1320
+```
+
 ### 增加 Wiki、Notes 和双语维护
 
 新宿主采用完整组合时，检查 Notes 前必须已有可信 Git 提交。全新 Git 仓库先建立初始基线，再接入资源；已有项目可以使用现有可信历史。仅运行 `git init` 不会创建 `HEAD`。
 
-尚无 Repo Seed 配置时，`npx --no-install repo-seed init --pack codebase-wiki` 选择 `docs`、`wiki`、`notes` 和 `i18n`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `init --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
+尚无 Repo Seed 配置时，`npx --no-install repo-seed init --pack codebase-wiki` 选择 docs 和 wiki。完整组合通过 `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki` 显式选择。单语 Notes 使用 `--checks docs,notes`，双语维护使用 `--checks docs,i18n`，仅 Wiki 使用 `--checks wiki --pack codebase-wiki`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `init --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
 
 按所选 Pack 的[入口片段](assets/wiki/.belveth/entrance-snippet.md)，将 Wiki 和其他已选规则合入根 AGENTS.md。片段交付在 `<content.dir>/.belveth/entrance-snippet.md`；CLI 不合并根指令，也不生成 Wiki 正文。
 
@@ -116,7 +110,9 @@ schemas:
 
 保存到 `.agents/repo-seed-config.yml`。没有领域约束时省略 `schemas`。匹配模式针对内容相对路径，不含扩展名；Schema 文件相对项目根。多个匹配 Schema 共同生效。支持单文件内引用，不加载网络或跨文件引用。
 
-项目默认使用调用目录，不向上查找。其他路径相对项目根。`content.dir` 必须解析为项目内且位于工具资源之外的非根子目录。解析到项目根的值（包括 `.` 或 `docs/..`）会退出 2。新项目 init 必须指定 `--pack codebase-wiki`；Pack 与配置冲突时报错。lint 必须有配置，可指定项目相对的文件或目录。只运行声明的检查；未知检查、空集合或缺少必需配置均失败。局部配对检查展开完整配对，归档完整性仍全局检查。未选择 Wiki 时无须 content 或 pack。
+项目默认目标为调用目录，祖先配置只用于诊断提示。其他路径相对项目根。`content.dir` 必须解析为项目内且位于工具资源之外的非根子目录。解析到项目根的值（包括 `.` 或 `docs/..`）会退出 2。首次 init 默认选择 docs，`--checks` 以逗号分隔选择 docs、wiki、notes 和 i18n。新 Wiki 选择需要 `--pack codebase-wiki`。已有选择归配置所有，冲突 flags 在写入前失败。lint 必须有配置，可指定项目相对的文件或目录。只运行声明的检查；未知检查、空集合或缺少必需配置均失败。局部配对检查展开完整配对，归档完整性仍全局检查。未选择 Wiki 时无须 content 或 pack。
+
+调用目录缺配置而祖先已有配置时，init 和缺配置诊断会指出已有项目。按提示使用 --project 或回到该目录。显式 --project 目标允许有意建立独立的嵌套项目。
 
 Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项目内 `.gitignore` 和根目录 `.belvethignore` 同时约束扫描及显式目标。隐藏的契约、流程、目录说明和模板属于工具资源，不参与知识 lint。排除隐藏目录、`node_modules`、符号链接及 Skill 目录；显式符号链接被拒绝。MDX 作为 OKF 文档问题报告，空范围属于执行失败。
 
@@ -214,6 +210,8 @@ pnpm run test:docs
 源码检出在 docs/ 维护项目架构与设计，在 .agents/notes/ 维护实际决定，在 scripts/maintenance/ 维护工具。这些仓库专用目录及根 AGENTS.md 均排除发布。根 references 和 Skills 是指向 assets 的相对别名，直接编辑实际共享源。宿主实际配置和冻结 Notes 保留自身路径。
 
 <a id="maintain-documents"></a>
+
+维护者安装工作区依赖后，可通过 `pnpm pack --pack-destination /tmp/belveth-package` 构建安装 tarball。
 
 ### 维护本仓库
 

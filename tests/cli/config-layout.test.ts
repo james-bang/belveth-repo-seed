@@ -29,10 +29,10 @@ function host(t: TestContext) {
 
 test('fresh seed delivers one configuration and preserves all customized sections on repeat', t => {
   const { root, run } = host(t);
-  const planned = run('init', '--pack', 'codebase-wiki', '--dry-run');
+  const planned = run('init', '--checks', 'docs,wiki,notes,i18n', '--pack', 'codebase-wiki', '--dry-run');
   assert.equal(planned.code, 0);
   assert.equal(planned.result.entries.filter((entry: {path: string}) => entry.path === '.agents/repo-seed-config.yml').length, 1);
-  assert.equal(run('init', '--pack', 'codebase-wiki').code, 0);
+  assert.equal(run('init', '--checks', 'docs,wiki,notes,i18n', '--pack', 'codebase-wiki').code, 0);
   assert.equal(existsSync(join(root, '.belveth')), false);
   const config = readHostConfig(root);
   assert.ok(config.docs.include.includes('wiki/**/*.md'));

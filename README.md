@@ -25,33 +25,13 @@ Use `repo-seed` to initialize a Wiki, check documents, and maintain Notes and bi
 
 Install the tool in the host project so the delivered Skills and source links resolve together. The following path adds documentation checks without requiring a Wiki, bilingual business documents or Git history. It is for a host that has not adopted Repo Seed; preserve and review any existing configuration instead of replacing it.
 
-In this source workspace, after installing its dependencies, build the local package:
-
-```sh
-mkdir -p /tmp/belveth-package
-pnpm pack --pack-destination /tmp/belveth-package
-```
-
-In the host project root, install that package and create the configuration directory:
+Obtain the tarball from the maintainer. In the host project root, install it:
 
 ```sh
 npm install --save-dev /tmp/belveth-package/belveth-repo-seed-0.1.0.tgz
-mkdir -p .agents
 ```
 
-Create `.agents/repo-seed-config.yml` with this selection:
-
-```yaml
-checks: [docs]
-docs:
-  include: ["README*.md", "AGENTS.md", "docs/**/*.md", ".agents/skills/**/*.md", ".agents/references/**/*.md", ".agents/notes/**/*.md"]
-  ignore: [".agents/notes/archived/**"]
-  budgets:
-    AGENTS.md: 1950
-    .agents/references/documentation-standard.md: 1320
-```
-
-Preview and create the missing rules and shared Skills:
+First initialization selects docs. Preview and create its resources:
 
 ```sh
 npx --no-install repo-seed init --dry-run
@@ -76,11 +56,25 @@ npx --no-install repo-seed lint
 
 A successful check reports `passed`; findings name the project-relative file and problem. Fix the reported content, then repeat the command. Existing Markdown may need link or paragraph corrections to meet the adopted rules. Ask the Agent to inspect the changed source and maintain affected documents using `dsh-doc`; CLI checks do not establish factual accuracy. Review the adopted files before committing them, and exclude `node_modules/` from the host's version control.
 
+### Choose document scope
+
+The default docs scope is suitable for first adoption. To customize it, review and edit the generated configuration. A manual configuration can use the following selection; retain unrelated existing fields.
+
+```yaml
+checks: [docs]
+docs:
+  include: ["README*.md", "AGENTS.md", "docs/**/*.md", ".agents/skills/**/*.md", ".agents/references/**/*.md", ".agents/notes/**/*.md"]
+  ignore: [".agents/notes/archived/**"]
+  budgets:
+    AGENTS.md: 1950
+    .agents/references/documentation-standard.md: 1320
+```
+
 ### Add Wiki, Notes and bilingual maintenance
 
 For a new host adopting the complete combination, ensure a trusted Git commit exists before checking Notes. In a new Git repository, establish an initial baseline before adopting resources; an existing project can use its existing trusted history. `git init` alone does not create `HEAD`.
 
-With no Repo Seed configuration, `npx --no-install repo-seed init --pack codebase-wiki` selects `docs`, `wiki`, `notes` and `i18n`. To extend an existing selection, review and merge the [configuration](#configure-checks), preview with `init --dry-run`, then init the missing resources. Existing files and configuration remain unchanged.
+With no Repo Seed configuration, `npx --no-install repo-seed init --pack codebase-wiki` selects docs and wiki. Select the full combination explicitly with `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki`. Use `--checks docs,notes` for monolingual Notes, `--checks docs,i18n` for bilingual maintenance, or `--checks wiki --pack codebase-wiki` for Wiki only. To extend an existing selection, review and merge the [configuration](#configure-checks), preview with `init --dry-run`, then init the missing resources. Existing files and configuration remain unchanged.
 
 Follow the selected Pack's [entrance snippet](assets/wiki/.belveth/entrance-snippet.md), delivered at `<content.dir>/.belveth/entrance-snippet.md`, to merge the Wiki and other selected rules into root AGENTS.md. The CLI does not merge root instructions or generate Wiki content.
 
@@ -116,7 +110,9 @@ schemas:
 
 Save this as `.agents/repo-seed-config.yml`. Omit `schemas` when no domain constraint is needed. Patterns match content-relative paths without extensions; Schema files are project-relative. Multiple matching schemas apply together. Schema references within one file work; network and cross-file references are not loaded.
 
-The project defaults to the invocation directory, without upward discovery. Other paths are project-relative. `content.dir` must resolve to a non-root subdirectory inside the project, outside tool resources. A value resolving to the project root, including `.` or `docs/..`, fails with exit 2. Init requires `--pack codebase-wiki` for a new project; a conflicting Pack is an error. Lint requires configuration and accepts an optional project-relative file or directory. Only declared checks run; unknown checks, an empty selection or missing required configuration fail. Local pairing checks expand the whole pair; archive integrity remains global. Unselected Wiki checks require neither content nor pack.
+The default project is the invocation directory; ancestor configuration is used only for diagnostics. Other paths are project-relative. `content.dir` must resolve to a non-root subdirectory inside the project, outside tool resources. A value resolving to the project root, including `.` or `docs/..`, fails with exit 2. First init defaults to docs; `--checks` selects a comma-separated set of docs, wiki, notes and i18n. A new Wiki selection requires `--pack codebase-wiki`. Existing selections remain configuration-owned; conflicting flags fail before writes. Lint requires configuration and accepts an optional project-relative file or directory. Only declared checks run; unknown checks, an empty selection or missing required configuration fail. Local pairing checks expand the whole pair; archive integrity remains global. Unselected Wiki checks require neither content nor pack.
+
+When the invocation directory has no configuration but an ancestor does, init and missing-config diagnostics identify the existing project. Use the shown --project command or return to that directory. An explicit --project target permits an intentional independent nested project.
 
 The Wiki check applies OKF, matching project schemas and Markdown format rules. Project `.gitignore` files and root `.belvethignore` govern both scans and explicit targets. Hidden contracts, procedures, descriptions and templates are tool resources, excluded from knowledge lint. Hidden directories, `node_modules`, symlinks and Skill directories are excluded; explicit symlinks are rejected. MDX is reported as an OKF finding. Empty scope is execution failure.
 
@@ -214,6 +210,8 @@ After building, invoke the source CLI with node dist/cli.js; installed hosts use
 The source checkout owns current project architecture under docs/, actual decisions under .agents/notes/ and maintenance tools under scripts/maintenance/. These repository-only directories and root AGENTS.md are excluded from the published package. Root references and Skills are relative aliases into assets; edit shared material at its physical source. Actual host configuration and frozen Notes retain their own paths.
 
 <a id="maintain-documents"></a>
+
+Maintainers can build an installation tarball with `pnpm pack --pack-destination /tmp/belveth-package` after installing workspace dependencies.
 
 ### Maintain this repository
 
