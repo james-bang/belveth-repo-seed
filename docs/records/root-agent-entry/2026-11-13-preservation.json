@@ -1,0 +1,26 @@
+{
+  "baseline": "fc64ced",
+  "comparison": "Exact bytes against approved starting design commit",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "equalToBaseline": true
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "1b47052b4daaf726c1fc59cd831d34fead04f9e5730af813b463b6edcd677f28",
+      "equalToBaseline": true
+    },
+    {
+      "path": ".agents/notes/archived/AGENTS.md",
+      "sha256": "51f7c79197bb8386348fded2da941a33b6c3f38e176b39dc93ca26eece6cbf22",
+      "equalToBaseline": true
+    },
+    {
+      "path": ".agents/notes/archived/manifest.json",
+      "sha256": "a60477c75697e970a7828b56ae9a9b148b74cb342e21d276e0bbf762efe08e3e",
+      "equalToBaseline": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm docs/designs/2026-11-13-root-agent-entry.md
-2026-11-13-root-agent-entry.md: 967efe49b4fe18d34f0e4d74c2f33eeeb9f454ea
-2026-11-13-root-agent-entry.zh.md: 7c9e6f7c4c39b26941e46b9f9288deab3a21047a
+#   repo-seed i18n confirm docs/records/root-agent-entry/acceptance.md
+acceptance.md: 0a90c1869ff70f25ed9662a0bbcdf3d6bb5ec7c6
+acceptance.zh.md: 705bed8236626b135424cde7369d6e34e606b3a6

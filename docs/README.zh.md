@@ -27,7 +27,7 @@ description: "理解 Repo Seed 当前架构，查找命令、决定与工程证�
 
 [接入决定](../.agents/notes/implemented/architecture/2026-11-13-user-journey.zh.md)解释首次默认值、交接及副本审阅升级；[验收记录](records/user-journey/acceptance.zh.md)保留安装宿主证据及其边界。
 
-[根指令合入提案](designs/2026-11-13-root-agent-entry.zh.md)设计首次自动合入、内容保留、重复执行及失败恢复。入口规划及 CLI 集成已交付，最终安装宿主恢复验收仍待完成。
+[根指令合入决定](../.agents/notes/implemented/architecture/2026-11-13-root-agent-entry.zh.md)解释首次自动合入、内容保留、重复执行及失败恢复；[验收记录](records/root-agent-entry/acceptance.zh.md)保留真实安装、中断及 Agent 阅读证据。
 
 <a id="ownership"></a>
 

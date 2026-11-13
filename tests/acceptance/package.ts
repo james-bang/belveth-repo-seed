@@ -24,7 +24,7 @@ const source = reportContext(seed)
 const directory = mkdtempSync(join(tmpdir(), 'bv-install-'))
 const host = join(directory, 'host with spaces')
 const installer = join(directory, 'tools')
-const results: { label: string; status: number | null; output: string }[] = []
+const results: { label: string; status: number | null; output: string; signal?: NodeJS.Signals | null }[] = []
 const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' }
 let complete = false
 let tarballSha256 = ''
@@ -175,6 +175,63 @@ try {
   const hostRules = readFileSync(join(minimal, 'AGENTS.md'), 'utf8')
   assert.ok(hostRules.startsWith(originalHostRules) && hostRules.includes(entry))
   minimalRun('quick-start first lint', ['lint'])
+  for (const phase of ['configuration', 'resource', 'temporary', 'published', 'published-new']) {
+    const interrupted = join(directory, `interrupted ${phase}`)
+    mkdirSync(interrupted)
+    const rootPolicy = '\uFEFF# Existing policy\r\n\r\nKeep host content.'
+    if (phase !== 'published-new') put(interrupted, 'AGENTS.md', rootPolicy)
+    const foreignTemporary = '.repo-seed-agent-entry.aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.tmp'
+    put(interrupted, foreignTemporary, 'Unrelated file')
+    const beforeNames = new Set(readdirSync(interrupted))
+    const configPath = join(interrupted, '.agents/repo-seed-config.yml')
+    const failed = '.agents/skills/agent-experience/SKILL.md'
+    assert.ok(!existsSync(configPath) && !existsSync(join(interrupted, failed)))
+    const child = spawnSync(process.execPath, ['--require', join(seed, 'tests/acceptance/fixtures/root-entry-interruption.cjs'), cli, '--project', interrupted, '--json', 'init'], {
+      cwd: interrupted, env: { ...env, SEED_ENTRY_ROOT: interrupted, SEED_ENTRY_PHASE: phase }, encoding: 'utf8',
+    })
+    if (child.error) throw child.error
+    results.push({ label: `installed init killed during ${phase}`, status: child.status, signal: child.signal, output: child.stdout + child.stderr })
+    assert.equal(child.signal, 'SIGKILL', child.stdout + child.stderr)
+    const lock = join(interrupted, '.repo-seed-agent-entry.lock')
+    assert.ok(existsSync(lock))
+    const published = phase.startsWith('published')
+    const rootBytes = readFileSync(join(interrupted, 'AGENTS.md'))
+    if (published) assert.ok(rootBytes.toString().includes('<!-- repo-seed:entry:end -->'))
+    else assert.deepEqual(rootBytes, Buffer.from(rootPolicy))
+    if (phase === 'configuration') {
+      run('partial configuration blocks comparison before recovery', interrupted, [process.execPath, cli, '--project', interrupted, 'resources', 'diff'], 2)
+      assert.deepEqual(readFileSync(configPath), Buffer.from('checks: [docs]\n').subarray(0, 5))
+      rmSync(configPath)
+    }
+    if (phase === 'resource') {
+      assert.deepEqual(readFileSync(join(interrupted, failed)), readFileSync(join(pkg, 'assets/skills/agent-experience/SKILL.md')).subarray(0, 5))
+      const compared = JSON.parse(run('partial resource differs before inspected repair', interrupted, [process.execPath, cli, '--project', interrupted, '--json', 'resources', 'diff', failed]))
+      assert.equal(compared.resources.entries.length, 1)
+      assert.equal(compared.resources.entries[0].path, failed)
+      assert.equal(compared.resources.entries[0].state, 'different')
+      rmSync(join(interrupted, failed))
+    }
+    run('abandoned lock blocks actual retry', interrupted, [process.execPath, cli, '--project', interrupted, 'init'], 2, 'EEXIST')
+    rmSync(lock)
+    const operationTemporaries = readdirSync(interrupted).filter(name => !beforeNames.has(name) && /^\.repo-seed-agent-entry\.[\da-f-]{36}\.tmp$/.test(name))
+    assert.equal(operationTemporaries.length, phase === 'temporary' || phase === 'published-new' ? 1 : 0)
+    if (operationTemporaries.length === 1) {
+      const temporary = join(interrupted, operationTemporaries[0]!)
+      assert.deepEqual(readFileSync(temporary), phase === 'temporary' ? Buffer.from(rootPolicy).subarray(0, 5) : rootBytes)
+      rmSync(temporary)
+    }
+    run('preview after inspected interruption recovery', interrupted, [process.execPath, cli, '--project', interrupted, 'init', '--dry-run'])
+    const recovered = JSON.parse(run('retry installed init after inspected recovery', interrupted, [process.execPath, cli, '--project', interrupted, '--json', 'init']))
+    assert.equal(recovered.agentEntry.written, !published)
+    assert.deepEqual(parseYaml(readFileSync(configPath, 'utf8')).checks, ['docs'])
+    const final = readFileSync(join(interrupted, 'AGENTS.md'))
+    if (phase !== 'published-new') assert.deepEqual(final.subarray(0, Buffer.byteLength(rootPolicy)), Buffer.from(rootPolicy))
+    const repeated = JSON.parse(run('repeat recovered installed init', interrupted, [process.execPath, cli, '--project', interrupted, '--json', 'init']))
+    assert.equal(repeated.agentEntry.action, 'preserve'); assert.equal(repeated.agentEntry.written, false)
+    assert.deepEqual(readFileSync(join(interrupted, 'AGENTS.md')), final)
+    assert.equal(readFileSync(join(interrupted, foreignTemporary), 'utf8'), 'Unrelated file')
+    assert.deepEqual(readdirSync(interrupted).filter(name => name.startsWith('.repo-seed-agent-entry')), [foreignTemporary])
+  }
   const compared = JSON.parse(minimalRun('installed static resources match current projection', ['resources', 'diff', '--json']))
   assert.ok(compared.resources.entries.every((entry: {state: string}) => entry.state === 'same'))
   const customized = '.agents/skills/dsh-doc/SKILL.md'

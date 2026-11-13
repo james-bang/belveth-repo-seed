@@ -12,11 +12,11 @@ Wiki 与 Legacy 分包重复维护安装、路由和交付状态。固定组合�
 
 `@belveth/repo-seed` 提供 `repo-seed init`、聚合 `repo-seed lint`、配对确认和归档封存，以及专项 i18n 与预算操作。每项规则只有一份实现，并接收明确宿主根目录。有限的 `checks` 字段选择内置领域，宿主设置按[基础能力决定](2026-11-11-document-foundation-refactor.zh.md)使用 `.agents/repo-seed-config.yml` 的 `docs` 与 `i18n` 分区。省略 `checks` 时选择 Wiki。Notes 仍可独立于 i18n 使用。
 
-资源在 [assets](../../../../assets) 保留唯一可编辑源。seed 创建缺失文件、适配真实资源链接，并保留已有宿主文件。根指令显式合并；安装和检查不注册 Git 设置。仓库专用资源验证检查实际交付，退出预检保留历史保护，无须通用依赖遍历。
+资源在 [assets](../../../../assets) 保留唯一可编辑源。seed 创建缺失文件、适配真实资源链接，并保留已有宿主文件。[根指令合入决定](2026-11-13-root-agent-entry.zh.md)允许首次创建或有边界地追加，保留原字节，并提供显式手工退出与差异审阅；安装和检查不注册 Git 设置。仓库专用资源验证检查实际交付，退出预检保留历史保护，无须通用依赖遍历。
 
 只有启用 Wiki 时才交付 [OKF 参考规范](../../../../assets/references/okf.md)，宿主相对路径为 .agents/references/okf.md。无论 Wiki 位于何处，Pack 都引导读者从项目根找到这份规范。本地 JSON Schema 仍是 lint 的独立输入。
 
-Pack 资源使用相对路径直接对应生成内容树的普通 Markdown/YAML 文件；seed 使用普通数据和函数，不引入映射清单、模板引擎或自定义 Pack 接口。[CLI 契约](../../../../README.zh.md)和 [Pack 契约](../../../../assets/wiki/.belveth/SCHEMA.md)维护当前配置、静态规则与手动入口接入。不提供通用插件接口。选择性上游行为测试、本地契约测试与独立安装包检查提供不同证据；[测试映射](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-tests-20260923%2Fupstream-cases.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-tests-20260923/upstream-cases.md")记录保留与排除的案例。权限相关跳过属于未覆盖，机械检查不能证明 Agent 工作流完成或内容质量。
+Pack 资源使用相对路径直接对应生成内容树的普通 Markdown/YAML 文件；seed 使用普通数据和函数，不引入映射清单、模板引擎或自定义 Pack 接口。[CLI 契约](../../../../README.zh.md)和 [Pack 契约](../../../../assets/wiki/.belveth/SCHEMA.md)维护当前配置、静态规则与入口接入。不提供通用插件接口。选择性上游行为测试、本地契约测试与独立安装包检查提供不同证据；[测试映射](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-tests-20260923%2Fupstream-cases.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-tests-20260923/upstream-cases.md")记录保留与排除的案例。权限相关跳过属于未覆盖，机械检查不能证明 Agent 工作流完成或内容质量。
 
 本决定替代 [Legacy 包装](2026-09-23-legacy-package.zh.md)、[维护归属](../process/2026-09-21-capability-maintenance-ownership.zh.md)和[能力组合](../process/2026-09-17-pluggable-capabilities.zh.md)决定中有关独立路由、包构建、生成材料和通用登记表的条款。安装工具边界、来源声明、宿主归属和安全退出的理由仍有效。没有整篇记录被完全替代；冻结记录保持不变。
 

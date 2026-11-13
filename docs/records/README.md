@@ -30,6 +30,7 @@ Each topic keeps its report beside the evidence needed to assess that report.
 | CLI test-source and delivery boundaries | [Acceptance](test-source-layout/acceptance.md) |
 | Collaboration entry and configuration ownership | [Acceptance](agent-config-layout/acceptance.md) |
 | Task-oriented adoption and copy upgrades | [Acceptance](user-journey/acceptance.md) |
+| Preserved first root instruction integration | [Acceptance](root-agent-entry/acceptance.md) |
 
 <a id="format"></a>
 

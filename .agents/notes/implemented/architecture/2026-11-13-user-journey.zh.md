@@ -18,7 +18,7 @@ Resources diff 对比所选静态副本及当前包投影，复用能力区块�
 
 [CLI 指南](../../../../README.zh.md)维护操作。本决定细化[统一 CLI 决定](2026-11-09-unified-knowledge-cli.zh.md)中的首次默认值，在[共享归属](2026-11-12-shared-assets-ownership.zh.md)下扩展只读比较，并为 [Skill 对齐](2026-11-12-shared-skill-parity.zh.md)提供审阅刷新入口。它们的固定组合、宿主归属、语义方法及历史保护继续有效，没有整篇记录被完全替代或归档。已批准设计保留在 Git 的 `298ccb6:docs/designs/2026-11-13-user-journey.md`。
 
-[根指令提案](../../proposed/architecture/2026-11-13-root-agent-entry.zh.md)研究保留原文及明确恢复的首次自动合入，其首次合入实现细化根交接，本记录的资源副本及历史保护继续有效。
+[根指令合入决定](2026-11-13-root-agent-entry.zh.md)维护首次自动合入、原文保留及明确恢复。它替代仅限手工的首次根交接，本记录继续维护资源副本升级、其他交接任务及历史保护。
 
 ## 考虑过的替代方案
 

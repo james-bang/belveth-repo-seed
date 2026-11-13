@@ -18,7 +18,7 @@ Resources diff compares selected static copies with the current package projecti
 
 The [CLI guide](../../../../README.md) owns operations. This refines first-use defaults in the [unified CLI decision](2026-11-09-unified-knowledge-cli.md), extends read-only comparison under [shared ownership](2026-11-12-shared-assets-ownership.md), and supplies a reviewed refresh route for [Skill alignment](2026-11-12-shared-skill-parity.md). Their fixed composition, host ownership, semantic methods and history protections remain active; none is fully superseded or archived. The approved design remains in Git at `298ccb6:docs/designs/2026-11-13-user-journey.md`.
 
-The [root instruction proposal](../../proposed/architecture/2026-11-13-root-agent-entry.md) explores automatic first integration with preservation and explicit recovery. Its first-integration implementation refines the root handoff while this record's resource-copy and history protections remain active.
+The [root integration decision](2026-11-13-root-agent-entry.md) owns automatic first integration, preservation and explicit recovery. It supersedes the manual-only first-root handoff; this record retains resource-copy upgrades, other handoff tasks and history protections.
 
 ## Alternatives considered
 
