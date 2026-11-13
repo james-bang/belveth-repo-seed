@@ -24,7 +24,7 @@ Status: implemented
 | dsh-translate-docs | 仅启用 i18n 的宿主收到手动 Skill 和调用策略。安装验收检查策略文件存在；通用元数据检查只扫描已有的策略文件。宿主沿用整文件 Git blob 和固定的快照。可预览单侧围栏变动，显式应用，再单独审阅确认。 |
 | dsh-archive-agent-notes | 没有剩余约束的局部 UI 记录可归档，兼容决定及仍能防错的驳回决定可保留活动状态。整合删除已实现记录时，另一条 Note 须吸收独有内容并处理入链。可信封印只追加新组；原路径不在 i18n 范围时支持单语组。 |
 
-[包文档和迁移指南检查](../../../../src/foundation/checks/docs/run.ts)从普通 lint 聚合运行，仅对宿主采用的格式生效。宿主可保留原目录并逐页启用。再次 init 保留宿主编辑；用相同能力组合的新安装作对照，审阅后合并差异。[配置及升级操作](../../../../README.zh.md#document-checks)
+[包文档和迁移指南检查](../../../../src/foundation/checks/docs/run.ts)从普通 lint 聚合运行，仅对宿主采用的格式生效。宿主可保留原目录并逐页启用。再次 init 保留宿主编辑。[按任务接入决定](2026-11-13-user-journey.zh.md)提供 resources diff，对照当前投影并审阅合并。[副本升级操作](../../../../README.zh.md#upgrade-copies)
 
 DSH 的持久化文档有三个不同的产物。变更记录关联兼容决定、前序记录及快照。发布比较需要标签链和可重建的 schema 差异。历史格式参考需要版本化根类型及全部可达类型。Repo Seed 没有 DSH Session 读取器、发布目录或网站投影。采用方按自身生成器、版本和消费方绑定检查，声明兼容前须通过真实入口读取受支持旧数据。文档站所有者检查来源选页、双语路由、构建结果、图片、锚点及未公开内容。[审查规则](../../../../assets/skills/dsh-doc/references/review.md#persisted-format-changes) · [网站发布](../../../../assets/skills/dsh-doc/references/website-sync.md)
 

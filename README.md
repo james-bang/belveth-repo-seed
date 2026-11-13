@@ -90,6 +90,8 @@ Shared documentation methods are delivered under .agents/references and .agents/
 
 A separate tools-directory installation can execute the CLI with `--project`, but delivered source links address host node_modules/@belveth/repo-seed. Adapt those links and check them explicitly, or use host-local installation for the quick start. Installation, init and lint do not register Git drivers; use the [merge-driver procedure](src/foundation/i18n/merge-setup.md) when needed.
 
+<a id="upgrade-copies"></a>
+
 ### Review and upgrade adopted copies
 
 Install the intended package version through the host's package manager, then review the current projection:
@@ -99,7 +101,7 @@ npx --no-install repo-seed resources diff
 npx --no-install repo-seed resources diff .agents/skills/dsh-doc/SKILL.md
 ```
 
-The summary lists missing and different resources; --json includes every status with source and target paths. A named static resource shows a unified host-to-package diff. Comparison is read-only and exits 0 even when bytes differ; invalid paths, configuration or reads exit 2 and retain completed results.
+The summary lists missing and different resources; --json includes every status with source and target paths. A named static resource shows a unified host-to-package diff. The diff includes host customizations; select individual changes to preserve them. Comparison is read-only and exits 0 even when bytes differ; invalid paths, configuration or reads exit 2 and retain completed results.
 
 For a missing resource, preview init and create the missing files. For a different resource, merge reviewed changes into the host copy while retaining customization. Review bilingual documents and their sidecars together, following the selected pairing rules. Run host checks and review Git changes before committing. Repeat resources diff to verify the result; intentional customization can remain different.
 

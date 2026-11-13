@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm docs/designs/2026-11-13-user-journey.md
-2026-11-13-user-journey.md: 3758ef6cd53910bda72b549c147c719f1028c404
-2026-11-13-user-journey.zh.md: f59e5ce88d5fdd789dc4e0d55559666b3892be48
+#   repo-seed i18n confirm docs/records/user-journey/acceptance.md
+acceptance.md: c0d92a067aca10b07c45352d139c396809112a98
+acceptance.zh.md: 616110631a22fc9a9e1bab2b15331dca65e51789

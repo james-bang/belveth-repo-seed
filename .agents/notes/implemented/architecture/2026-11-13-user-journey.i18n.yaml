@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-13-user-journey.md
+2026-11-13-user-journey.md: 7b3fb6745727b4e3713e730f89e95d2d6ede7914
+2026-11-13-user-journey.zh.md: 4e9c5d62278c6e353a01f63e92c2738f2d4c7069

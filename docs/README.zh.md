@@ -25,7 +25,7 @@ description: "理解 Repo Seed 当前架构，查找命令、决定与工程证�
 
 通过[工程验收记录](records/README.zh.md)查找仓库改动需要长期保留的证据及其验证边界。
 
-[用户旅程优化提案](designs/2026-11-13-user-journey.zh.md)设计首次接入、初始化后的交接及采用副本的审阅升级。文中命令与输出处于提案阶段，当前行为见上方 CLI 指南。
+[接入决定](../.agents/notes/implemented/architecture/2026-11-13-user-journey.zh.md)解释首次默认值、交接及副本审阅升级；[验收记录](records/user-journey/acceptance.zh.md)保留安装宿主证据及其边界。
 
 <a id="ownership"></a>
 
@@ -33,7 +33,7 @@ description: "理解 Repo Seed 当前架构，查找命令、决定与工程证�
 
 | 内容 | 归属 |
 |---|---|
-| Repo Seed 当前架构与产品设计 | 本目录 |
+| Repo Seed 当前架构 | 本目录 |
 | 选定的工程验收记录 | [records](records/README.zh.md) |
 | 安装后的 CLI 用法与公开命令 | CLI README |
 | 交付给其他项目的规则与模板 | assets |

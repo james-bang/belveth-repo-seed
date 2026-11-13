@@ -90,6 +90,8 @@ Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，
 
 单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)操作。
 
+<a id="upgrade-copies"></a>
+
 ### 审阅并升级采用副本
 
 通过宿主的包管理流程安装目标版本，再审阅当前投影：
@@ -99,7 +101,7 @@ npx --no-install repo-seed resources diff
 npx --no-install repo-seed resources diff .agents/skills/dsh-doc/SKILL.md
 ```
 
-摘要列出 missing 和 different 资源；--json 包含全部状态及源、目标路径。点名静态资源时显示从宿主到包的统一差异。比较只读，字节不同时仍退出 0；路径、配置或读取无效时退出 2，并保留已完成的结果。
+摘要列出 missing 和 different 资源；--json 包含全部状态及源、目标路径。点名静态资源时显示从宿主到包的统一差异。差异也包含宿主定制，应逐项选择要合入的变化以保留定制。比较只读，字节不同时仍退出 0；路径、配置或读取无效时退出 2，并保留已完成的结果。
 
 missing 资源先预览 init，再创建缺失文件。different 资源由人审阅合入宿主副本，保留定制。双文及其 sidecar 一起审阅，遵循选定的配对规则。运行宿主检查并审阅 Git 变更后再提交。重跑 resources diff 验证结果；有意定制可保留 different。
 

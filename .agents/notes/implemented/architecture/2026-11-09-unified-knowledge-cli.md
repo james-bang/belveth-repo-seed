@@ -26,6 +26,8 @@ The [prerelease cleanup decision](../simplification/2026-11-12-prerelease-cleanu
 
 The [product identity decision](2026-11-10-repo-seed-product-identity.md) owns the Repo Seed name, package and init command. This record continues to own fixed composition, domain selection, host boundaries and the alternatives above.
 
+The [task-oriented adoption decision](2026-11-13-user-journey.md) owns fresh-init defaults, explicit check selection, actionable handoff and read-only resource comparison. Existing configurations retain the omitted-checks Wiki interpretation; fixed composition and host data ownership remain governed here.
+
 ## Alternatives considered
 
 **Keep two packages behind one command:** preserves duplicate build, release and resource state without an identified independent maintenance requirement.

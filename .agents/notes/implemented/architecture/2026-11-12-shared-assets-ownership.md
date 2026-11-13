@@ -20,6 +20,8 @@ This partially refines the [package ownership](2026-09-23-legacy-package.md), [i
 
 The [single-root package decision](2026-11-12-single-root-package.md) owns the checkout location, root manifest and publication boundary. This record retains its independent product, host-data and recovery rationale.
 
+The [task-oriented adoption decision](2026-11-13-user-journey.md) adds current-package comparison for copied static resources, including confined read-only aliases. It retains configuration and write-path restrictions, host customization and actual lifecycle data ownership; this record continues to own the source aliases and data separation.
+
 ## Alternatives considered
 
 **Whole-root symlink:** mixes actual configuration and records with shipped defaults. **Generated tracked shared copies:** requires synchronization despite the repository owning the editable package tree. **Moving records into assets:** ships project evidence to unrelated hosts. **General link and pairing alias resolution:** adds worktree/index path rules where explicit source scope already gives one identity. Two shared directory aliases preserve the host-data boundary with less machinery.

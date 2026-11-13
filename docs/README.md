@@ -25,7 +25,7 @@ Current rationale lives in [Agent Notes](../.agents/notes/). [Source-import hist
 
 Use [engineering acceptance records](records/README.md) for retained evidence about repository changes and their verification limits.
 
-The [user journey proposal](designs/2026-11-13-user-journey.md) designs first adoption, post-init handoff and reviewed upgrades of adopted copies. Its commands and outputs are proposed; the CLI guide above describes current behavior.
+The [adoption decision](../.agents/notes/implemented/architecture/2026-11-13-user-journey.md) explains first-use defaults, handoff and reviewed copy upgrades; the [acceptance record](records/user-journey/acceptance.md) retains installed-host evidence and its limits.
 
 <a id="ownership"></a>
 
