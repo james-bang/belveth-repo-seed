@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-12-shared-skill-parity.md
-2026-11-12-shared-skill-parity.md: b38c92ed8be232bf2b051969c359e0fa64f7821a
-2026-11-12-shared-skill-parity.zh.md: 67a01c0987fcba3206e8cfaa3198cf3a55e448b4
+2026-11-12-shared-skill-parity.md: 4dba5c3a90019173770f2b229702432a96a15f50
+2026-11-12-shared-skill-parity.zh.md: 5e0d082527781e5ef77deadca4958b0f52cc1a74

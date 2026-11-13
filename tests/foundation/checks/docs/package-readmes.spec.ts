@@ -39,3 +39,12 @@ it('allows group maps to use their own navigation and localized headings', () =>
   writeFileSync(join(root, 'README.md'), group.replace('## Summary', '## About'));
   expect(checkPackageReadmes(root, declared, ['README.md']).status).toBe('findings');
 });
+
+it('rejects a repeated Summary even when the first is short', () => {
+  const repeated = page.replace('## Table of Contents', '## Summary\n\n' + 'word '.repeat(101) + '\n\n## Table of Contents');
+  expect(findings(repeated)).toContain('Duplicate Summary heading');
+  writeFileSync(join(root, 'README.zh.md'), repeated.replaceAll('## Summary', '## 概述').replace('## Table of Contents', '## 目录').replace('### Dev Note', '### 开发备注'));
+  const chinese = checkPackageReadmes(root, { 'README.md': 'package-library' }, ['README.zh.md'], join(root, 'README.zh.md'));
+  expect(chinese.diagnostics!.map(d => d.message)).toContain('Duplicate 概述 heading');
+  expect(findings(page.replace('Parser.', 'Parser.\n\n```md\n## Summary\n```'))).toEqual([]);
+});

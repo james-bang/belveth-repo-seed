@@ -1,3 +1,4 @@
+import { projectPath } from '../workspace/paths.ts'
 import { requireConfiguration } from '../workspace/config.ts'
 import { readTranslationInput } from './inputs.ts'
 import { checkResult, type Result } from '../result.ts'
@@ -233,7 +234,7 @@ function applyMechanical(counterpartPath: string, sourceCurrent: string, result:
   if (errors.length > 0) {
     throw new Error(`gen-translation-brief: computed mechanical update for ${counterpartPath} violates the pair structure: ${errors.join('; ')}`)
   }
-  writeFileSync(join(root, counterpartPath), result)
+  writeFileSync(projectPath(root, counterpartPath), result)
   output.push(`gen-translation-brief: applied code-fence splice to ${counterpartPath}; review the diff, then record the pair.`)
 }
 
@@ -270,7 +271,8 @@ if (requested.length > 0) {
 } else {
   const discovered = new Set<string>()
   for (const file of translationScopeFiles(root, manifest)) {
-    if (file.endsWith('.i18n.yaml')) discovered.add(pairAnchorOfArgument(file))
+    const anchor = pairAnchorOfArgument(file)
+    if (!isExcluded(anchor)) discovered.add(anchor)
   }
   anchors = [...discovered].sort()
 }

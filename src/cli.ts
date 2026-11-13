@@ -17,7 +17,8 @@ import { packagePath } from './package-path.ts';
 import { Command, CommanderError } from 'commander';
 import { spawnSync } from 'node:child_process';
 import { lstatSync, realpathSync } from 'node:fs';
-import { projectRoot, projectPath } from './foundation/workspace/paths.ts';
+import { resolve } from 'node:path';
+import { inside, projectRoot, projectPath } from './foundation/workspace/paths.ts';
 import { checkPairing, pairingChecks } from './foundation/i18n/verify-translation-pairing.ts';
 import { translationBrief } from './foundation/i18n/gen-translation-brief.ts';
 import { mergePairing, type PairingMergeRequest } from './foundation/i18n/merge-translation-pairing.ts';
@@ -108,6 +109,26 @@ function rootOf(command: Command, git = false): string {
   const globals = command.optsWithGlobals();
   json = globals.json ?? false;
   const root = projectRoot(globals.project);
+  // This standalone CLI owns its process environment. Git merge drivers retain
+  // Git's temporary index and object context. Ordinary operations use the
+  // selected worktree's context, retaining its index.lock during commit hooks.
+  const repositoryContext = ['GIT_DIR', 'GIT_COMMON_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY',
+    'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_SHALLOW_FILE', 'GIT_GRAFT_FILE', 'GIT_REPLACE_REF_BASE', 'GIT_NO_REPLACE_OBJECTS',
+    'GIT_PREFIX', 'GIT_IMPLICIT_WORK_TREE'];
+  if (command.name() !== 'merge' && (git || repositoryContext.some(key => process.env[key] !== undefined))) {
+    const index = process.env.GIT_INDEX_FILE;
+    const local = spawnSync('git', ['rev-parse', '--local-env-vars'], { encoding: 'utf8' });
+    if (local.error) throw local.error;
+    if (local.status !== 0) throw new Error(local.stderr.trim());
+    for (const key of local.stdout.trim().split('\n')) delete process.env[key];
+    if (index !== undefined) {
+      const directory = spawnSync('git', ['-C', root, 'rev-parse', '--absolute-git-dir'], { encoding: 'utf8' });
+      if (directory.error) throw directory.error;
+      if (directory.status === 0 && inside(directory.stdout.trim(), resolve(root, index))) {
+        process.env.GIT_INDEX_FILE = index;
+      }
+    }
+  }
   if (git) {
     const result = spawnSync('git', ['-C', root, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' });
     if (result.error) throw result.error;

@@ -27,6 +27,7 @@ function readmeFindings(file: string, kind: string, source: string): Diagnostic[
   for (const label of required) {
     const index = headings.findIndex(h => (h.depth === 2 || (label === devNote && h.depth === 3)) && toString(h) === label);
     if (index === -1) { add(`Missing ${label} heading`); continue; }
+    if (label === summary && headings.slice(index + 1).some(h => h.depth === 2 && toString(h) === summary)) add(`Duplicate ${summary} heading`);
     if (label === summary && !chinese) {
       const heading = headings[index]!;
       const next = headings.slice(index + 1).find(h => h.depth <= 2);

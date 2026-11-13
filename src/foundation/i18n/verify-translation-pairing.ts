@@ -1,4 +1,4 @@
-import { inside } from '../workspace/paths.ts';
+import { inside, projectPath } from '../workspace/paths.ts';
 import { requireConfiguration } from '../workspace/config.ts'
 import type { Diagnostic } from '../result.ts';
 import { checkResult, type Result } from '../result.ts'
@@ -138,6 +138,7 @@ if (writeMode) {
       }
       continue
     }
+    const recordPath = projectPath(root, meta)
     const sourceContent = readRepositoryFile(source)
     const zhContent = readRepositoryFile(zh)
     if (sourceContent === undefined || zhContent === undefined) throw new Error(`${source}: complete pair became unreadable`)
@@ -149,7 +150,7 @@ if (writeMode) {
       zhHash: storeGitBlob(root, zhContent),
     })
     if (existsSync(join(root, meta)) && readFileSync(join(root, meta), 'utf8') === record) continue
-    writeFileSync(join(root, meta), record)
+    writeFileSync(recordPath, record)
     output.push(`verify-translation-pairing: recorded ${meta}`)
     written++
   }
