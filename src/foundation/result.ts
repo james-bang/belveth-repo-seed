@@ -4,6 +4,13 @@ export interface InitGuidance {
   rootInstructions: { path: string; snippet: string };
   nextSteps: string[];
 }
+export interface ResourceComparison {
+  project: string;
+  version: string;
+  checks: readonly string[];
+  entries: { path: string; source: string; target: string; state: 'same' | 'missing' | 'different'; diff?: string }[];
+  customInputs: { kind: string; path: string }[];
+}
 
 export interface Diagnostic {
   file: string;
@@ -28,6 +35,7 @@ export interface Result {
   output?: string[];
   entries?: { path: string; action: 'create' | 'preserve' | 'created'; kind: 'file' }[];
   guidance?: InitGuidance;
+  resources?: ResourceComparison;
 }
 
 /** Preserve domain diagnostics and actual coverage without printing from checks. */

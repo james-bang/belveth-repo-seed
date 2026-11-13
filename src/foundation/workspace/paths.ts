@@ -1,5 +1,5 @@
 import { lstatSync, realpathSync } from 'node:fs';
-import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
 export function present(path: string) {
   try { return lstatSync(path); } catch (error) {
@@ -28,6 +28,19 @@ export function projectRoot(input: string): string {
   const root = realpathSync(resolve(input));
   if (!lstatSync(root).isDirectory()) throw new Error(`Expected project directory: ${input}`);
   return root;
+}
+
+/** Validate existing ancestors for read-only access; missing leaves remain addressable. */
+export function readOnlyProjectPath(root: string, input: string): string {
+  const target = resolve(root, input);
+  if (!inside(root, target)) throw new Error(`Path outside project: ${input}`);
+  let current = root;
+  for (const part of relative(root, target).split(sep)) {
+    current = join(current, part);
+    if (!present(current)) break;
+    if (!inside(root, realpathSync(current))) throw new Error(`Path outside project: ${input}`);
+  }
+  return target;
 }
 
 /** Quote one argument for the host's POSIX shell or PowerShell command examples. */

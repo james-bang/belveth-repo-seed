@@ -61,6 +61,8 @@ The CLI parses flags once; [request selection](../src/cli-requests.ts) supplies 
 
 The CLI resolves the selected host and calls the requested operation. Initialization reads host configuration, combines selected resources, validates planned destinations and creates missing files. Lint reads declared checks and each domain's scope, then combines diagnostics and execution coverage without modifying host content.
 
+Initialization returns capability-specific root instruction snippets and remaining tasks through [handoff guidance](../src/foundation/adoption/guidance.ts). [Resource comparison](../src/foundation/adoption/diff.ts) reads projected materials and static Wiki resources without preparing actual Notes state. It allows confined read-only aliases, preserves host files and retains completed results on read failure; current two-way differences require human review.
+
 i18n confirmation writes the pair's sidecar and stores reviewed text in the host's Git objects and snapshot refs. Briefing reads the last confirmation and current text; its explicit apply mode can update eligible code-fence changes, and confirmation remains a separate action. For new Note archives, [application composition](../src/seal-notes.ts) matches the original implemented-record path against i18n scope, validates selected pair buffers and related Note metadata, then invokes sealing against the trusted pre-change commit. Destination archive ignores cannot bypass preparation; frozen records use immutable seals without translation revalidation. Record groups cannot gain attachments after sealing. A passing mechanical check does not establish translation fidelity or useful Wiki content.
 
 <a id="repository"></a>

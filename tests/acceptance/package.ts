@@ -173,6 +173,15 @@ try {
   const hostRules = '# Host instructions\n\nPreserve the project rules.\n\n' + entry + '\n'
   writeFileSync(join(minimal, 'AGENTS.md'), hostRules)
   minimalRun('quick-start first lint', ['lint'])
+  const compared = JSON.parse(minimalRun('installed static resources match current projection', ['resources', 'diff', '--json']))
+  assert.ok(compared.resources.entries.every((entry: {state: string}) => entry.state === 'same'))
+  const customized = '.agents/skills/dsh-doc/SKILL.md'
+  const original = readFileSync(join(minimal, customized))
+  writeFileSync(join(minimal, customized), original.toString() + '\nHost customization.\n')
+  const reviewBefore = inventory(join(minimal, '.agents'))
+  minimalRun('installed diff shows customization with a unified patch', ['resources', 'diff', customized], 0, '-Host customization.')
+  assert.deepEqual(inventory(join(minimal, '.agents')), reviewBefore)
+  writeFileSync(join(minimal, customized), original)
   const packagePage = 'packages/parser/README.md'
   writeDocsConfig(minimal, { include: ['README.md', packagePage, '.agents/**/*.md', 'AGENTS.md'], packageReadmes: { [packagePage]: 'package-library' } })
   const packageBody = '---\ndescription: Parser\nkind: package-library\n---\n# Parser\n\n## Summary\n\nWORDS\n\n## Table of Contents\n\n### Dev Note\n'

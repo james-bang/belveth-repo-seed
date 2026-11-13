@@ -86,9 +86,26 @@ The default bilingual scope includes README files and `docs/`; add active Notes 
 
 Repo Seed is a BelVeth product, installed as `@belveth/repo-seed` and invoked with `repo-seed`. Initialization creates missing resources and preserves existing configuration, instructions, content and Git history. Review and merge host instructions explicitly; init does not overwrite custom files or repair their links.
 
-Shared documentation methods are delivered under .agents/references and .agents/skills. Notes references and its archive Skill are copied only when Notes is selected; i18n references and its manual Skill only when i18n is selected. New host materials contain capability-specific instructions and links only when that capability is selected. When selection changes, review and refresh adopted copies explicitly; init preserves existing files. To update an existing Skill, initialize a temporary host with the same capability selection using the new package, compare the delivered copy with the host copy, merge the reviewed changes and run the host checks. Bilingual content scope is selected separately. Agents and tools use the exact terminology/template paths selected by i18n.terminology and i18n.prompt, or the delivered defaults when omitted. Explicit files replace defaults without fallback. See [i18n configuration](#i18n-tools).
+Shared documentation methods are delivered under .agents/references and .agents/skills. Notes references and its archive Skill are copied only when Notes is selected; i18n references and its manual Skill only when i18n is selected. New host materials contain capability-specific instructions and links only when that capability is selected. When selection changes, review and refresh adopted copies explicitly; init preserves existing files. Use resources diff below to review projected copies from the current package. Bilingual content scope is selected separately. Agents and tools use the exact terminology/template paths selected by i18n.terminology and i18n.prompt, or the delivered defaults when omitted. Explicit files replace defaults without fallback. See [i18n configuration](#i18n-tools).
 
 A separate tools-directory installation can execute the CLI with `--project`, but delivered source links address host node_modules/@belveth/repo-seed. Adapt those links and check them explicitly, or use host-local installation for the quick start. Installation, init and lint do not register Git drivers; use the [merge-driver procedure](src/foundation/i18n/merge-setup.md) when needed.
+
+### Review and upgrade adopted copies
+
+Install the intended package version through the host's package manager, then review the current projection:
+
+```sh
+npx --no-install repo-seed resources diff
+npx --no-install repo-seed resources diff .agents/skills/dsh-doc/SKILL.md
+```
+
+The summary lists missing and different resources; --json includes every status with source and target paths. A named static resource shows a unified host-to-package diff. Comparison is read-only and exits 0 even when bytes differ; invalid paths, configuration or reads exit 2 and retain completed results.
+
+For a missing resource, preview init and create the missing files. For a different resource, merge reviewed changes into the host copy while retaining customization. Review bilingual documents and their sidecars together, following the selected pairing rules. Run host checks and review Git changes before committing. Repeat resources diff to verify the result; intentional customization can remain different.
+
+When extending capabilities, first review and edit checks and the required configuration sections, then compare resources before init. For example, enabling i18n changes the expected dsh-doc guidance while adding missing bilingual references. Init creates missing resources and preserves the old dsh-doc copy, so merge its reviewed differences explicitly.
+
+The comparison covers selected shared methods and Wiki .belveth resources, including OKF. It excludes host configuration, root/Notes instructions, Wiki content, actual Notes, archives and Git data. Default terminology and prompt files remain comparable; alternative custom inputs are only identified by their configured paths. A difference can come from host edits, package changes or capability projection changes. The current package cannot identify old removed or renamed files or explain their ownership; use actual adoption history and inbound references for those decisions. This command does not merge, overwrite or delete files.
 
 ### Maintain packaged resources
 

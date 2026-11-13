@@ -6,6 +6,8 @@ import { CONFIG_PATH, configuredAncestor, readConfiguration } from './foundation
 import { readMaterials } from './foundation/adoption/materials.ts';
 import { foundationResources } from './foundation/adoption/plan.ts';
 import { initializationGuidance } from './foundation/adoption/guidance.ts';
+import { resourceDifferences } from './foundation/adoption/diff.ts';
+import { parseTranslationPairingManifest } from './foundation/i18n/translation-pairing.ts';
 import { yamlData } from './foundation/formats/yaml.ts';
 import { applyResources } from './foundation/adoption/write.ts';
 import { runChecks } from './foundation/checks/run.ts';
@@ -19,7 +21,7 @@ import { packagePath } from './package-path.ts';
 import { Command, CommanderError } from 'commander';
 import { spawnSync } from 'node:child_process';
 import { lstatSync, realpathSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { commandArgument, inside, projectRoot, projectPath } from './foundation/workspace/paths.ts';
 import { checkPairing, pairingChecks } from './foundation/i18n/verify-translation-pairing.ts';
 import { translationBrief } from './foundation/i18n/gen-translation-brief.ts';
@@ -46,7 +48,8 @@ function projectHint(root: string): string {
   return parent ? `Existing project at ${parent}; run from it or use --project ${commandArgument(parent)}.`
     : 'Start with repo-seed init for docs; choose --pack codebase-wiki for docs and Wiki.';
 }
-function loadConfig(root: string, pack?: string, requestedChecks?: string, initialize = false): { config: Config; fresh: boolean } {
+function loadConfig(root: string, options: { pack?: string; checks?: string; initialize?: boolean; readOnly?: boolean } = {}): { config: Config; fresh: boolean } {
+  const { pack, checks: requestedChecks, initialize = false, readOnly = false } = options;
   const input = readConfiguration(root);
   const fresh = input === undefined;
   const selection = requestedChecks === undefined ? undefined
@@ -65,14 +68,14 @@ function loadConfig(root: string, pack?: string, requestedChecks?: string, initi
     }
   }
   if (pack !== undefined && (pack !== config.pack || !config.checks.includes('wiki'))) throw new Error(`Pack conflicts with configuration: ${pack}`);
-  validateWikiPaths(root, config);
+  validateWikiPaths(root, config, readOnly);
   return { config, fresh };
 }
 
 function seed(root: string, options: { pack?: string; checks?: string; dryRun?: boolean }, implicitProject: boolean): Result {
   let guidance: InitGuidance | undefined;
   const result = applyResources(root, () => {
-    const { config, fresh } = loadConfig(root, options.pack, options.checks, true);
+    const { config, fresh } = loadConfig(root, { pack: options.pack, checks: options.checks, initialize: true });
     if (fresh && implicitProject && configuredAncestor(root)) throw new Error(projectHint(root));
     const packageRoot = packagePath('');
     const materials = config.checks.some(check => check !== 'wiki') ? readMaterials(packageRoot, config.checks) : new Map<string, Buffer>();
@@ -109,6 +112,34 @@ function lint(root: string, requested?: string, base?: string): Result {
     });
     return runChecks(operations);
   }]);
+}
+
+function resourcesDiff(root: string, requested?: string): Result {
+  const { config } = loadConfig(root, { readOnly: true });
+  const packageRoot = packagePath('');
+  return resourceDifferences(root, packageRoot, config.checks, () => {
+    const sources = new Map<string, string>();
+    const files = config.checks.some(check => check !== 'wiki') ? readMaterials(packageRoot, config.checks, sources) : new Map<string, Buffer>();
+    files.delete(CONFIG_PATH);
+    const customInputs: { kind: string; path: string }[] = [];
+    if (config.checks.includes('i18n')) {
+      const inputs = parseTranslationPairingManifest(config.i18n);
+      for (const kind of ['terminology', 'prompt'] as const) {
+        if (inputs[kind] === undefined) continue;
+        const defaultPath = `.agents/references/i18n/${kind === 'prompt' ? 'translation-prompt' : kind}.md`;
+        if (resolve(root, inputs[kind]) !== resolve(root, defaultPath)) customInputs.push({ kind, path: inputs[kind] });
+      }
+    }
+    if (config.checks.includes('wiki')) {
+      for (const [path, bytes] of wikiResources(packageRoot, config.content!.dir).files) {
+        const packPath = relative(config.content!.dir, path);
+        if (path !== '.agents/references/okf.md' && !packPath.split(sep).includes('.belveth')) continue;
+        files.set(path, bytes);
+        sources.set(path, join(packageRoot, path === '.agents/references/okf.md' ? 'assets/references/okf.md' : join('assets/wiki', packPath)));
+      }
+    }
+    return { files, sources, customInputs };
+  }, requested);
 }
 
 function pairing(root: string, mode: 'check' | 'confirm', pairs: string[], options: PairingOptions): Result {
@@ -188,6 +219,8 @@ program.command('change-scope').description('Report the committed range and loca
   .action((options, command) => console.log(JSON.stringify(changeScope(rootOf(command), options.base, options.head), null, 2)));
 program.command('lint').description('Check the configured host documents and knowledge').argument('[path]', 'Project-relative file or directory').option('--base <commit>', 'Trusted pre-change archive baseline')
   .action((path, options, command) => output(lint(rootOf(command), path, options.base), false, true));
+program.command('resources').description('Review adopted static resources').command('diff').description('Read-only comparison with the current package projection').argument('[path]', 'Known project-relative resource file')
+  .action((path, _options, command) => output(resourcesDiff(rootOf(command), path)));
 const i18n = program.command('i18n').description('Maintain reviewed bilingual pairs');
 i18n.command('check').argument('[pairs...]', 'Pair files').option('--cached', 'Check exact staged bytes').option('--list', 'List corpus state without failing for drift')
   .action((pairs, options, command) => output(pairing(rootOf(command, options.cached), 'check', pairs, options), true));

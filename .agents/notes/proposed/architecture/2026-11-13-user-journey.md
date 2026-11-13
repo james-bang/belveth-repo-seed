@@ -20,6 +20,8 @@ The first implementation batch makes fresh init default to docs, with docs and W
 
 The second batch adds capability-specific root instruction snippets and ordered follow-up tasks to text and JSON init results. Dry-run distinguishes planned resources; failure output retains actual created paths. Lint reports executed checks. Root instructions remain a manual merge, and delivery does not claim Agent discovery or content review.
 
+The third batch compares selected static resources with the current package projection through resources diff. It reuses material projection, link adaptation and pairing hashes; Wiki comparison selects .belveth and OKF without initializing Notes state. Confined read-only aliases are permitted while init retains its write restrictions. Results preserve custom inputs and completed comparisons on read failure; differences are review work and do not change the successful exit code.
+
 ## Alternatives considered
 
 **Teach the complete manual recipe alone.** It preserves existing behavior but leaves the contradictory starting hint and temporary-host comparison burden. **Replace adopted files during init.** This loses untracked customization and confuses package defaults with host content. **Track every adoption base and perform automatic three-way upgrades.** This requires new persistent ownership, migration and conflict semantics; current projected-byte comparison supports reviewed updates with less state.

@@ -86,9 +86,26 @@ docs:
 
 Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。初始化创建缺失资源，保留已有配置、指令、正文及 Git 历史。宿主指令需要显式审查合并；init 不覆盖定制文件，也不修复其中的链接。
 
-共享文档方法交付到 .agents/references 和 .agents/skills 下。仅选定 Notes 时复制 Notes 参考及其归档 Skill；仅选定 i18n 时复制 i18n 参考及其手动 Skill。新宿主材料只在能力被选中时包含其专属说明及链接。选择变化时须显式审查并刷新采用副本；init 保留已有文件。 更新已有 Skill 时，用新版本在临时宿主初始化相同能力组合，对照新交付副本与宿主副本，合入审过的变更并运行宿主检查。正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
+共享文档方法交付到 .agents/references 和 .agents/skills 下。仅选定 Notes 时复制 Notes 参考及其归档 Skill；仅选定 i18n 时复制 i18n 参考及其手动 Skill。新宿主材料只在能力被选中时包含其专属说明及链接。选择变化时须显式审查并刷新采用副本；init 保留已有文件。使用下述 resources diff 审阅当前包的投影副本。正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
 
 单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)操作。
+
+### 审阅并升级采用副本
+
+通过宿主的包管理流程安装目标版本，再审阅当前投影：
+
+```sh
+npx --no-install repo-seed resources diff
+npx --no-install repo-seed resources diff .agents/skills/dsh-doc/SKILL.md
+```
+
+摘要列出 missing 和 different 资源；--json 包含全部状态及源、目标路径。点名静态资源时显示从宿主到包的统一差异。比较只读，字节不同时仍退出 0；路径、配置或读取无效时退出 2，并保留已完成的结果。
+
+missing 资源先预览 init，再创建缺失文件。different 资源由人审阅合入宿主副本，保留定制。双文及其 sidecar 一起审阅，遵循选定的配对规则。运行宿主检查并审阅 Git 变更后再提交。重跑 resources diff 验证结果；有意定制可保留 different。
+
+扩展能力时，先审阅并编辑 checks 及必需配置分区，再于 init 前比较资源。例如启用 i18n 会改变 dsh-doc 的预期指导，并增加缺失的双语参考。init 创建缺失资源，保留旧 dsh-doc 副本，因此需显式合入审过的差异。
+
+比较覆盖所选共享方法、Wiki 的 .belveth 资源及 OKF，排除宿主配置、根/Notes 指令、Wiki 正文、实际 Notes、归档和 Git 数据。默认术语及提示词文件可比较；其他位置的定制输入仅提示其配置路径。差异可能来自宿主编辑、包变化或能力投影变化。当前包无法识别旧的已删除或改名文件，也不能解释其归属；此类决定应核对实际采用历史和入站引用。命令不合并、覆盖或删除文件。
 
 ### 维护包内资源
 

@@ -1,5 +1,5 @@
 import { dirname, join, relative, sep } from 'node:path';
-import { present, projectPath } from '../../foundation/workspace/paths.ts';
+import { present, projectPath, readOnlyProjectPath } from '../../foundation/workspace/paths.ts';
 import { z } from 'zod';
 
 const nonempty = z.string().trim().min(1);
@@ -11,12 +11,13 @@ export const wikiConfigSchema = z.object({
 export type WikiConfig = z.infer<typeof wikiConfigSchema>;
 export const DEFAULT_WIKI_CONFIG: WikiConfig = { content: { dir: 'wiki' }, pack: 'codebase-wiki', schemas: [] };
 
-export function validateWikiPaths(root: string, config: WikiConfig): void {
+export function validateWikiPaths(root: string, config: WikiConfig, readOnly = false): void {
+  const selectedPath = readOnly ? readOnlyProjectPath : projectPath;
   if (!config.content) {
-    for (const mapping of config.schemas) projectPath(root, mapping.file);
+    for (const mapping of config.schemas) selectedPath(root, mapping.file);
     return;
   }
-  const content = projectPath(root, config.content.dir);
+  const content = selectedPath(root, config.content.dir);
   if (content === root) {
     throw new Error('content.dir must be a non-root directory inside the project; move knowledge content into a subdirectory and update .agents/repo-seed-config.yml');
   }
@@ -29,5 +30,5 @@ export function validateWikiPaths(root: string, config: WikiConfig): void {
     if (current === root) break;
     current = dirname(current);
   }
-  for (const mapping of config.schemas) projectPath(root, mapping.file);
+  for (const mapping of config.schemas) selectedPath(root, mapping.file);
 }
