@@ -47,7 +47,7 @@ test('dry-run checks resources without creating paths; seed preserves edited con
   const edited = snapshot(root); assert.equal(run(root, 'init').code, 0); assert.deepEqual(snapshot(root), edited);
 });
 test('configuration selection, invalid data and unsupported arguments fail with one JSON result', () => {
-  const root = host(); assert.equal(run(root, 'init').code, 0);
+  const root = host(); assert.equal(run(root, 'init', '--no-agent-entry').code, 0);
   init(root); assert.equal(run(root, 'init', '--pack', 'other').code, 2);
   const before = snapshot(root);
   const removedOption = run(root, 'init', '--skills-dir', 'methods');
@@ -390,8 +390,8 @@ test('seed path constraints preserve existing content and reject external, null 
   for (const content of ['knowledge', 'docs/knowledge', 'second']) {
     put(local, '.agents/repo-seed-config.yml', `content:\n  dir: ${content}\npack: codebase-wiki\n`);
     put(local, join(content, '.keep'), 'preserved');
-    assert.equal(run(local, 'init').code, 0); assert.equal(readFileSync(join(local, content, '.keep'), 'utf8'), 'preserved');
-    assert.equal(run(local, 'init').code, 0);
+    assert.equal(run(local, 'init', '--no-agent-entry').code, 0); assert.equal(readFileSync(join(local, content, '.keep'), 'utf8'), 'preserved');
+    assert.equal(run(local, 'init', '--no-agent-entry').code, 0);
     assert.equal(run(local, 'lint').code, 0);
   }
   for (const content of ['knowledge', 'docs/knowledge', 'second']) assert.equal(readFileSync(join(local, content, 'OVERVIEW.md'), 'utf8'), readFileSync(resolve('assets/wiki/OVERVIEW.md'), 'utf8'));
@@ -462,7 +462,8 @@ test('a public contract write failure reports its path and the next seed retries
   assert.match(text.stdout, /Resource delivery: 1 created, 0 preserved/);
   assert.match(text.stdout, /created\t.agents\/repo-seed-config.yml/);
   assert.match(text.stdout, /Delivery is incomplete/);
-  assert.doesNotMatch(text.stdout, /Next steps:|Root instructions/);
+  assert.doesNotMatch(text.stdout, /Next steps:/);
+  assert.match(text.stdout, /Root instructions: not written/);
   assert.equal(run(root, 'init').code, 0);
   assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/references/okf.md')));
 });

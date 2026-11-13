@@ -8,7 +8,7 @@ English | [中文](2026-11-13-root-agent-entry.zh.md)
 
 ## Summary
 
-This proposal lets a host maintainer preview and append selected Repo Seed instructions during init, preserving existing root content. Matching entries remain unchanged; different or ambiguous entries require review. Status: proposed. New flags, result fields, output and filesystem behavior below are design targets, not implemented operations. The [CLI guide](../../README.md) owns shipped behavior; the [decision proposal](../../.agents/notes/proposed/architecture/2026-11-13-root-agent-entry.md) owns alternatives and its relation to current decisions.
+This proposal lets a host maintainer preview and append selected Repo Seed instructions during init, preserving existing root content. Matching entries remain unchanged; different or ambiguous entries require review. Status: implementation in progress. Entry planning and CLI integration are delivered; final installed-host recovery acceptance remains pending. The sections below define the required behavior. The [CLI guide](../../README.md) owns shipped behavior; the [decision proposal](../../.agents/notes/proposed/architecture/2026-11-13-root-agent-entry.md) owns alternatives and its relation to current decisions.
 
 ## Table of Contents
 

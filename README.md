@@ -40,9 +40,9 @@ npx --no-install repo-seed init
 
 Keep task methods, factual owners and actual check commands in root AGENTS.md.
 
-Init reports the selected checks, created and preserved counts, a root instruction snippet and ordered next steps. Dry-run reports planned resources without writing. Existing AGENTS.md requires a manual merge; resource delivery does not establish that an Agent has loaded the rules.
+Init reports selected checks, resource counts and the root instruction action. Dry-run shows the root diff without writing. Init creates AGENTS.md or appends a bounded entry while preserving its original bytes. Matching entries remain unchanged; different or ambiguous entries require review. Confirm that your Agent actually reads the instructions.
 
-Merge the following paragraphs into host AGENTS.md, creating it when absent and retaining existing instructions. This is the explicit connection between installed methods and the Agent's work:
+The generated entry contains the following paragraphs. Review them within the host policies; use init --no-agent-entry when another process owns root integration and merge these paragraphs manually:
 
 ```markdown
 Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed `dsh-doc` skill for document maintenance.
@@ -78,17 +78,27 @@ For a new host adopting the complete combination, ensure a trusted Git commit ex
 
 With no Repo Seed configuration, `npx --no-install repo-seed init --pack codebase-wiki` selects docs and wiki. Select the full combination explicitly with `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki`. Use `--checks docs,notes` for monolingual Notes, `--checks docs,i18n` for bilingual maintenance, or `--checks wiki --pack codebase-wiki` for Wiki only. To extend an existing selection, review and merge the [configuration](#configure-checks), preview with `init --dry-run`, then init the missing resources. Existing files and configuration remain unchanged.
 
-Follow the selected Pack's [entrance snippet](assets/wiki/.belveth/entrance-snippet.md), delivered at `<content.dir>/.belveth/entrance-snippet.md`, to merge the Wiki and other selected rules into root AGENTS.md. The CLI does not merge root instructions or generate Wiki content.
+Init adapts the selected Wiki entrance to content.dir and adds selected capability instructions to root AGENTS.md. The [entrance guide](assets/wiki/.belveth/entrance-snippet.md), delivered at `<content.dir>/.belveth/entrance-snippet.md`, supports review and manual opt-out. The CLI does not generate Wiki content.
 
 The default bilingual scope includes README files and `docs/`; add active Notes paths explicitly when they need bilingual maintenance. Preserve the host's language policy: deliberately leave unadopted monolingual documents outside the new scope, or translate, review and confirm named pairs. Changing scope does not discard existing confirmation or frozen-history obligations. Run `npx --no-install repo-seed lint` and, when adopting translation prompts, `npx --no-install repo-seed i18n check-prompt` before committing the adopted resources.
 
 ### Installation behavior
 
-Repo Seed is a BelVeth product, installed as `@belveth/repo-seed` and invoked with `repo-seed`. Initialization creates missing resources and preserves existing configuration, instructions, content and Git history. Review and merge host instructions explicitly; init does not overwrite custom files or repair their links.
+Repo Seed is a BelVeth product, installed as `@belveth/repo-seed` and invoked with `repo-seed`. Initialization creates missing resources and preserves existing configuration, instructions, content and Git history. Init only appends first root instructions; it preserves existing blocks and requires review of differences. Use --no-agent-entry for resource-only delivery. Custom resource files and their links remain host-owned.
 
 Shared documentation methods are delivered under .agents/references and .agents/skills. Notes references and its archive Skill are copied only when Notes is selected; i18n references and its manual Skill only when i18n is selected. New host materials contain capability-specific instructions and links only when that capability is selected. When selection changes, review and refresh adopted copies explicitly; init preserves existing files. Use resources diff below to review projected copies from the current package. Bilingual content scope is selected separately. Agents and tools use the exact terminology/template paths selected by i18n.terminology and i18n.prompt, or the delivered defaults when omitted. Explicit files replace defaults without fallback. See [i18n configuration](#i18n-tools).
 
 A separate tools-directory installation can execute the CLI with `--project`, but delivered source links address host node_modules/@belveth/repo-seed. Adapt those links and check them explicitly, or use host-local installation for the quick start. Installation, init and lint do not register Git drivers; use the [merge-driver procedure](src/foundation/i18n/merge-setup.md) when needed.
+
+<a id="root-instructions"></a>
+
+### Root instructions and retry
+
+Init recognizes one exact marked entry or one complete matching manual snippet. Code examples do not count. Known routes from unselected capabilities and old Wiki locations require review, as do modified or duplicate entries. Root comparisons belong to init --dry-run; resources diff excludes root instructions. A root that is actively paired or retains AGENTS.zh.md / AGENTS.i18n.yaml cannot be changed automatically. Opt out explicitly and maintain the complete pair; init does not translate or confirm it.
+
+Run apply in an exclusive editing window. A project-local .repo-seed-agent-entry.lock serializes cooperating init processes, with input rechecks before writes. It does not lock arbitrary editors. Root publication preserves original bytes and permissions and leaves a complete old or new file; this does not promise whole-operation rollback or power-loss durability.
+
+On failure, exit 2 retains actual resource entries and agentEntry.written. Resources may already exist; an interrupted resource write may contain incomplete bytes. Inspect the named failure first. If configuration is incomplete, restore the intended selection and host settings before using resources diff. Review and repair only verified incomplete output from the failed operation, retaining customization. If operation files remain, confirm no init is running before removing identified abandoned locks or temporary files; preview and retry. Do not infer completion from the mere presence of a resource. --no-agent-entry skips root inspection and retains manual guidance; all resource validation still applies.
 
 <a id="upgrade-copies"></a>
 
@@ -147,7 +157,7 @@ The single [.agents/repo-seed-config.yml template](assets/repo-seed-config.yml) 
 
 The shared file belongs to foundation. Exiting or readopting i18n changes only its section and check selection, preserving docs and other host settings. Pairing sidecars, snapshot refs, actual Notes and archive manifests remain separate data.
 
-Root AGENTS.md owns task methods, fact sources and actual check commands. Adopted documentation and Skills must point to the selected resources. Initialization preserves existing files and does not merge root instructions or repair links. These settings are interpreted by Repo Seed, not a universal Agent configuration standard.
+Root AGENTS.md owns task methods, fact sources and actual check commands. Adopted documentation and Skills must point to the selected resources. Initialization preserves resource copies and appends only a first root instruction entry; existing entries require review when different. These settings are interpreted by Repo Seed, not a universal Agent configuration standard.
 
 Run `repo-seed init --dry-run` to review resource writes, then run `repo-seed lint`. With i18n selected, check the named pairs using `repo-seed i18n check <pair>`. The staged form `repo-seed i18n check --cached <pair>` reads configuration and pairs from the index; ordinary clones recover committed confirmation text through Git history. Git driver registration is explicit and follows the [merge-driver procedure](src/foundation/i18n/merge-setup.md). Wiki-only initialization delivers its configuration, shared contract and Pack without Skills, Notes or shared documentation rules.
 

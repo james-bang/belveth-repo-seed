@@ -27,7 +27,7 @@ Use [engineering acceptance records](records/README.md) for retained evidence ab
 
 The [adoption decision](../.agents/notes/implemented/architecture/2026-11-13-user-journey.md) explains first-use defaults, handoff and reviewed copy upgrades; the [acceptance record](records/user-journey/acceptance.md) retains installed-host evidence and its limits.
 
-The [root instruction proposal](designs/2026-11-13-root-agent-entry.md) designs automatic first integration, preservation, repeated execution and failure recovery. Its behavior is proposed; current init still requires manual integration.
+The [root instruction proposal](designs/2026-11-13-root-agent-entry.md) designs automatic first integration, preservation, repeated execution and failure recovery. Entry planning and CLI integration are delivered; final installed-host recovery acceptance remains pending.
 
 <a id="ownership"></a>
 

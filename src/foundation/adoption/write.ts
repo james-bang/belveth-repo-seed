@@ -3,7 +3,7 @@ import { dirname } from 'node:path';
 import { present, projectPath } from '../workspace/paths.ts';
 import { message, type Result } from '../result.ts';
 
-export function applyResources(root: string, plan: () => Map<string, string | Buffer>, dryRun = false): Result {
+export function applyResources(root: string, plan: () => Map<string, string | Buffer>, dryRun = false, beforeWrite?: () => void): Result {
   const result: Result = { status: 'passed', dryRun, entries: [], failures: [] };
   let active: string | undefined;
   try {
@@ -14,6 +14,7 @@ export function applyResources(root: string, plan: () => Map<string, string | Bu
       result.entries!.push({ path, kind: 'file', action: stat ? 'preserve' : 'create' });
     }
     if (dryRun) return result;
+    beforeWrite?.();
     for (const entry of result.entries!) {
       active = entry.path;
       if (entry.action === 'preserve') continue;

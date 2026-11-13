@@ -63,6 +63,8 @@ CLI 解析选定宿主并调用请求的操作。初始化读取宿主配置，�
 
 初始化通过[交接指导](../src/foundation/adoption/guidance.ts)返回按能力选择的根指令片段与剩余任务。[资源比较](../src/foundation/adoption/diff.ts)读取投影材料和 Wiki 静态资源，不准备实际 Notes 状态。它允许项目内只读别名，保留宿主文件，读取失败时保留已完成结果；当前双边差异仍需人工审阅。
 
+根合入由 [root-integration](../src/foundation/adoption/root-integration.ts)维护：预检查入口计划，串行化协作 init 调用，先交付资源，再发布完整根文件。保留原字节及匹配入口，差异要求审阅，也可显式退出自动接入。根发布保证不使资源写入变成事务。
+
 i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象及快照 refs。简报读取最后确认版本与当前正文，其显式 apply 模式可以更新符合条件的代码围栏变化，确认仍是独立操作。新 Notes 归档由[应用组合](../src/seal-notes.ts)按原 implemented 记录路径匹配 i18n 范围，检查选定配对的字节与相关 Note 元数据，再按可信变更前提交调用封存。目标归档 ignore 不能绕过准备检查；冻结记录只用不可变封存保护，不重新验证译文。封存后记录组不能再增加附件。机械检查通过不代表翻译忠实或 Wiki 内容有用。
 
 <a id="repository"></a>

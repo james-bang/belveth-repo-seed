@@ -42,7 +42,8 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     for (const [capability, marker] of [['docs', 'documentation rules'], ['wiki', 'Wiki overview'], ['notes', 'Notes rules'], ['i18n', 'bilingual maintenance']]) {
       assert.equal(snippet.includes(marker), checks.includes(capability!), marker);
     }
-    assert.equal(existsSync(join(root, 'AGENTS.md')), false);
+    assert.equal(delivered.result.agentEntry.written, true);
+    assert.ok(readFileSync(join(root, 'AGENTS.md'), 'utf8').includes(snippet));
     const configuration = readFileSync(join(root, '.agents/repo-seed-config.yml'));
     assert.deepEqual(parse(configuration.toString()).checks, checks);
     assert.equal(existsSync(join(root, 'wiki')), checks.includes('wiki'));
@@ -50,6 +51,7 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     assert.equal(existsSync(join(root, '.agents/skills/dsh-translate-docs')), checks.includes('i18n'));
     assert.equal(run(['init', ...args]).code, 0);
     assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), configuration);
+    if (checks.length === 2 && checks.includes('docs') && checks.includes('wiki')) assert.equal(run(['lint', 'AGENTS.md']).code, 0);
   }
 });
 
@@ -65,9 +67,9 @@ test('handoff previews delivery, preserves root instructions and exposes actual 
   const initialized = invokeText('init');
   assert.equal(initialized.status, 0);
   assert.match(initialized.stdout, /Resource delivery: \d+ created, 0 preserved/);
-  assert.match(initialized.stdout, /review and merge manually/);
+  assert.match(initialized.stdout, /Root instructions: appended/);
   assert.doesNotMatch(initialized.stdout, /^created\t/m);
-  assert.equal(readFileSync(join(root, 'AGENTS.md'), 'utf8'), '# Host instructions\n\nKeep this policy.\n');
+  assert.ok(readFileSync(join(root, 'AGENTS.md'), 'utf8').startsWith('# Host instructions\n\nKeep this policy.\n'));
   assert.match(invokeText('init').stdout, /Resource delivery: 0 created, \d+ preserved/);
   const checked = run(['lint']);
   assert.equal(checked.code, 0);

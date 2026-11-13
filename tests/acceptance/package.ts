@@ -160,6 +160,8 @@ try {
   run('install quick-start package in the host', minimal, ['npm', 'install', '--save-dev', '--no-audit', '--no-fund', tarball])
   const existingReadme = '# Existing project\n\nExisting single-language documentation.\n'
   writeFileSync(join(minimal, 'README.md'), existingReadme)
+  const originalHostRules = '# Host instructions\n\nPreserve the project rules.\n'
+  writeFileSync(join(minimal, 'AGENTS.md'), originalHostRules)
   const minimalRun = (label: string, args: string[], expected = 0, diagnostic?: string) => run(label, minimal, ['npx', '--no-install', 'repo-seed', ...args], expected, diagnostic)
   minimalRun('quick-start dry run', ['init', '--dry-run'])
   assert.ok(!existsSync(join(minimal, 'docs')))
@@ -170,8 +172,8 @@ try {
   assert.ok(!existsSync(join(minimal, 'docs')), 'shared rules must leave host docs to the project')
   const entry = readFileSync(join(pkg, 'README.md'), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
   assert.ok(entry, 'quick start must contain the host instruction block')
-  const hostRules = '# Host instructions\n\nPreserve the project rules.\n\n' + entry + '\n'
-  writeFileSync(join(minimal, 'AGENTS.md'), hostRules)
+  const hostRules = readFileSync(join(minimal, 'AGENTS.md'), 'utf8')
+  assert.ok(hostRules.startsWith(originalHostRules) && hostRules.includes(entry))
   minimalRun('quick-start first lint', ['lint'])
   const compared = JSON.parse(minimalRun('installed static resources match current projection', ['resources', 'diff', '--json']))
   assert.ok(compared.resources.entries.every((entry: {state: string}) => entry.state === 'same'))
@@ -279,8 +281,7 @@ try {
   fullRun('default seed dry run', ['init', '--checks', 'docs,wiki,notes,i18n', '--pack', 'codebase-wiki', '--dry-run'])
   assert.deepEqual(inventory(full), beforeDry)
   fullRun('explicit full selection installs fixed resources', ['init', '--checks', 'docs,wiki,notes,i18n', '--pack', 'codebase-wiki'])
-  assert.ok(!existsSync(join(full, 'AGENTS.md')), 'seed must not author the project entry')
-  writeFileSync(join(full, 'AGENTS.md'), '# Host rules\n\nUse [documentation rules](.agents/references/documentation-standard.md).\n')
+  assert.match(readFileSync(join(full, 'AGENTS.md'), 'utf8'), /repo-seed:entry:start/)
   writeFileSync(join(full, '.gitignore'), 'node_modules/\n')
   run('initialize full host', full, ['git', 'init', '-b', 'main'])
   run('full host author', full, ['git', 'config', 'user.name', 'CLI acceptance'])
@@ -372,19 +373,19 @@ try {
       const resources = ['.agents/references/okf.md', ...packFiles.map(file => join(contentDir, file))]
       const entryFiles = ['.agents/README.md', '.agents/README.zh.md', '.agents/README.i18n.yaml']
       const expected = ['.agents/repo-seed-config.yml', ...resources].sort()
-      assert.deepEqual(files(root), expected)
+      assert.deepEqual(files(root), [...expected, 'AGENTS.md'].sort())
       assert.deepEqual(seeded.result.entries!.map(e => e.path).sort(), expected)
       assert.ok(seeded.result.entries!.every(e => e.kind === 'file' && e.action === (e.path === '.agents/repo-seed-config.yml' ? 'preserve' : 'created')))
       assert.equal(existsSync(join(root, '.belveth')), false)
       assert.equal(existsSync(join(root, '.agents/skills')), false)
       assert.equal(existsSync(join(root, '.agents/notes')), false)
       for (const file of entryFiles) assert.equal(existsSync(join(root, file)), false, file)
-      assert.equal(existsSync(join(root, 'AGENTS.md')), false)
+      assert.equal(seeded.result.agentEntry!.written, true)
       assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(join(installed, 'assets/references/okf.md')))
       for (const file of packFiles) assert.deepEqual(readFileSync(join(root, contentDir, file)), readFileSync(join(pack, file)), file)
       const links = checkResourceLinks(root, resources)
       const clean = wikiRun(root, 'lint'); assert.equal(clean.code, 0); assert.equal(clean.result.fileCount, 2)
-      wikiChecks.push(`${contentDir}: exact common and Pack paths/bytes, no Skills or root instructions, dry-run unchanged, ${links} local resource links/anchors resolve, hidden rules excluded from lint`)
+      wikiChecks.push(`${contentDir}: exact common and Pack paths/bytes, no Skills, automatic root instructions, dry-run unchanged, ${links} local resource links/anchors resolve, hidden rules excluded from lint`)
       const hostRules = '# Host instructions\n\nKeep project-specific rules.\n'
       const merged = `${hostRules}\n${blocks[0].value.replaceAll('wiki/', `${contentDir}/`)}\n`
       put(root, 'AGENTS.md', merged)
@@ -415,8 +416,8 @@ try {
       ['AGENTS.md', '# User root instructions\n'],
     ]) put(host, file, body)
     const before = snapshot(host)
-    assert.equal(wikiRun(host, 'init', '--dry-run').code, 0); assert.deepEqual(snapshot(host), before)
-    const repeated = wikiRun(host, 'init'); assert.equal(repeated.code, 0)
+    assert.equal(wikiRun(host, 'init', '--no-agent-entry', '--dry-run').code, 0); assert.deepEqual(snapshot(host), before)
+    const repeated = wikiRun(host, 'init', '--no-agent-entry'); assert.equal(repeated.code, 0)
     assert.ok(repeated.result.entries!.every(e => e.kind === 'file' && e.action === 'preserve'))
     assert.deepEqual(snapshot(host), before)
     assert.equal(wikiRun(host, 'init', '--skills-dir', 'custom-skills').code, 2)

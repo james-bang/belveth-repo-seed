@@ -7,9 +7,9 @@ import { readMaterials } from './foundation/adoption/materials.ts';
 import { foundationResources } from './foundation/adoption/plan.ts';
 import { initializationGuidance } from './foundation/adoption/guidance.ts';
 import { resourceDifferences } from './foundation/adoption/diff.ts';
-import { parseTranslationPairingManifest } from './foundation/i18n/translation-pairing.ts';
+import { isTranslationPairingManifestExcluded, isTranslationScopeFile, parseTranslationPairingManifest } from './foundation/i18n/translation-pairing.ts';
 import { yamlData } from './foundation/formats/yaml.ts';
-import { applyResources } from './foundation/adoption/write.ts';
+import { configurationBytes, integrateRootResources, readRootEntry } from './foundation/adoption/root-integration.ts';
 import { runChecks } from './foundation/checks/run.ts';
 import { documentChecks } from './foundation/checks/docs/run.ts';
 import { wikiChecks } from './modules/wiki/lint.ts';
@@ -72,9 +72,10 @@ function loadConfig(root: string, options: { pack?: string; checks?: string; ini
   return { config, fresh };
 }
 
-function seed(root: string, options: { pack?: string; checks?: string; dryRun?: boolean }, implicitProject: boolean): Result {
+function seed(root: string, options: { pack?: string; checks?: string; dryRun?: boolean; agentEntry?: boolean }, implicitProject: boolean): Result {
   let guidance: InitGuidance | undefined;
-  const result = applyResources(root, () => {
+  const result = integrateRootResources(root, () => {
+    const configurationBefore = configurationBytes(root);
     const { config, fresh } = loadConfig(root, { pack: options.pack, checks: options.checks, initialize: true });
     if (fresh && implicitProject && configuredAncestor(root)) throw new Error(projectHint(root));
     const packageRoot = packagePath('');
@@ -86,8 +87,16 @@ function seed(root: string, options: { pack?: string; checks?: string; dryRun?: 
     for (const [path, bytes] of wiki?.files ?? []) resources.set(path, bytes);
     for (const [path, bytes] of foundation) if (path !== CONFIG_PATH) resources.set(path, bytes);
     for (const [path, bytes] of notes) resources.set(path, bytes);
-    guidance = initializationGuidance(root, packageRoot, fresh ? yamlData(foundation.get(CONFIG_PATH)!.toString(), CONFIG_PATH) as Config : config);
-    return resources;
+    const effective = fresh ? yamlData(foundation.get(CONFIG_PATH)!.toString(), CONFIG_PATH) as Config : config;
+    guidance = initializationGuidance(root, packageRoot, effective);
+    let paired = false;
+    if (options.agentEntry !== false && config.checks.includes('i18n')) {
+      const manifest = parseTranslationPairingManifest(effective.i18n);
+      paired = isTranslationScopeFile('AGENTS.md', manifest) && !isTranslationPairingManifestExcluded('AGENTS.md', manifest);
+    }
+    const entry = readRootEntry(root, guidance.rootInstructions.snippet, paired, options.agentEntry === false);
+    if (options.agentEntry !== false) guidance.nextSteps[1] = 'Confirm that your Agent reads AGENTS.md and follows its selected methods within the host policies.';
+    return { files: resources, root: entry, configurationBefore };
   }, options.dryRun);
   if (guidance) result.guidance = guidance;
   return result;
@@ -159,11 +168,19 @@ function output(result: Result, errorsToStderr = false, coverage = false) {
       }
       const count = (action: string) => result.entries!.filter(entry => entry.action === action).length;
       console.log(`${result.dryRun ? 'Preview (no files written)' : 'Resource delivery'}: ${count('created')} created, ${count('preserve')} preserved, ${count('create')} ${result.dryRun ? 'planned' : 'pending'}`);
+      if (result.agentEntry) {
+        const entry = result.agentEntry;
+        const action = entry.written ? entry.action === 'create' ? 'created' : 'appended'
+          : ['create', 'append'].includes(entry.action) ? result.dryRun ? `would ${entry.action}` : `not written (planned ${entry.action})` : entry.action;
+        console.log(`Root instructions: ${action} (${entry.path})${entry.reason ? '; ' + entry.reason : ''}`);
+        if (entry.diff && (result.dryRun || entry.action === 'review')) console.log(entry.diff);
+      }
       if (result.status === 'failed') {
         for (const entry of result.entries.filter(entry => entry.action === 'created')) console.log(`created\t${entry.path}`);
         console.log('Resolve the error and retry init. Delivery is incomplete.');
       } else if (result.guidance) {
-        console.log(`\nRoot instructions (${result.guidance.rootInstructions.path}; review and merge manually):\n\n${result.guidance.rootInstructions.snippet}\n\n${result.dryRun ? 'After creating resources, next steps' : 'Next steps'}:`);
+        if (!result.agentEntry || result.agentEntry.action === 'skip') console.log(`\nRoot instructions (${result.guidance.rootInstructions.path}; review and merge manually):\n\n${result.guidance.rootInstructions.snippet}`);
+        console.log(`\n${result.dryRun ? 'After creating resources, next steps' : 'Next steps'}:`);
         result.guidance.nextSteps.forEach((step, index) => console.log(`${index + 1}. ${step}`));
       }
     }
@@ -212,7 +229,7 @@ const program = new Command().name('repo-seed').description('Initialize and main
   .option('--project <dir>', 'Project directory', process.cwd()).option('--json', 'Output one JSON result')
   .exitOverride().configureOutput({ writeErr: () => {} })
   .addHelpText('after', '\nStart with init for existing docs, or init --pack codebase-wiki for docs and Wiki.\nChoose Notes or i18n explicitly with init --checks docs,notes or docs,i18n.');
-program.command('init').description('Adopt selected rules and create missing resources').option('--checks <names>', 'Comma-separated docs,wiki,notes,i18n for first adoption').option('--pack <name>', 'Starter pack').option('--dry-run', 'Plan without writing')
+program.command('init').description('Adopt resources and append root instructions while preserving host content').option('--checks <names>', 'Comma-separated docs,wiki,notes,i18n for first adoption').option('--pack <name>', 'Starter pack').option('--dry-run', 'Plan without writing').option('--no-agent-entry', 'Deliver resources only; retain manual root integration')
   .action((options, command) => output(seed(rootOf(command), options, command.getOptionValueSourceWithGlobals('project') !== 'cli')));
 program.command('change-scope').description('Report the committed range and local Git layers as JSON')
   .requiredOption('--base <ref>', 'Verified review base').option('--head <ref>', 'Verified review head', 'HEAD')

@@ -72,7 +72,8 @@ test('capability expansion compares retained projection and newly selected mater
   assert.equal(state('.agents/skills/dsh-doc/SKILL.md'), 'different');
   assert.equal(state('.agents/references/i18n/maintenance.md'), 'missing');
   assert.deepEqual(snapshot(root), before);
-  assert.equal(run(['init']).code, 0);
+  assert.equal(run(['init']).code, 2, 'changed root instructions require review');
+  assert.equal(run(['init', '--no-agent-entry']).code, 0);
   const retained = run(['resources', 'diff', '.agents/skills/dsh-doc/SKILL.md']);
   assert.equal(retained.result.resources.entries[0].state, 'different');
 });

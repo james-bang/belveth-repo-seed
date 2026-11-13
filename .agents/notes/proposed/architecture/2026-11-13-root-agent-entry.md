@@ -16,7 +16,7 @@ This proposal would refine only the manual-integration clause of the [user journ
 
 ## Delivery
 
-The first batch adds a read-only entry planner and historical-route recognition beside the snippet owner. It classifies exact marked/manual entries, keeps original bytes outside an append, and rejects ambiguous, paired or swallowed entries. The CLI still uses manual root integration until the orchestration batch.
+The first batch adds a read-only entry planner and historical-route recognition beside the snippet owner. It classifies exact marked/manual entries, keeps original bytes outside an append, and rejects ambiguous, paired or swallowed entries. CLI integration now defaults to bounded root integration, with an explicit resource-only opt-out. Locking, input rechecks, complete root publication and actual partial-failure reporting have focused recovery tests; final installed-host interruption acceptance remains pending.
 
 ## Alternatives considered
 

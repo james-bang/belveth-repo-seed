@@ -114,7 +114,7 @@ for (const [selected, unselected, skill] of [
     for (const directory of ['dist', 'assets']) cpSync(resolve(import.meta.dirname, '../..', directory), join(tool, directory), { recursive: true });
     cpSync(resolve(import.meta.dirname, '../../package.json'), join(tool, 'package.json'));
     symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(tool, 'node_modules'), 'dir');
-    writeHostConfig(root, { checks: [selected] });
+    writeHostConfig(root, { checks: [selected], ...(selected === 'i18n' ? { i18n: parse(readFileSync(join(tool, 'assets/repo-seed-config.yml'), 'utf8')).i18n } : {}) });
     const run = (...args: string[]) => {
       const result = spawnSync(process.execPath, [join(tool, 'dist/cli.js'), '--project', root, '--json', 'init', ...args], { encoding: 'utf8' });
       assert.ifError(result.error);
@@ -204,7 +204,7 @@ test('public-only seed delivers rules without Wiki configuration or OKF resource
   assert.ok(!existsSync(join(root, '.agents/references/okf.md')));
   assert.ok(!existsSync(join(root, 'wiki')));
   assert.ok(!existsSync(join(root, '.agents/notes')));
-  assert.ok(!existsSync(join(root, 'AGENTS.md')));
+  assert.match(readFileSync(join(root, 'AGENTS.md'), 'utf8'), /documentation rules/);
 });
 
 test('public document checking needs no Wiki or Git and reports unique actual files', t => {

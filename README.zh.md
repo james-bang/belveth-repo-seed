@@ -40,9 +40,9 @@ npx --no-install repo-seed init
 
 任务方法、事实归属与实际检查命令统一保留在根 AGENTS.md。
 
-init 输出所选检查、创建与保留数量、根指令片段和有序下一步。dry-run 只报告计划资源，不写文件。已有 AGENTS.md 需人工合入；资源交付不证明 Agent 已加载规则。
+init 输出所选检查、资源数量及根指令动作。dry-run 显示根差异，不写文件。init 创建 AGENTS.md，或在保留原字节的前提下追加有边界的入口。匹配入口保持不变，不同或不明确的入口要求先审阅。仍需确认 Agent 实际读取指令。
 
-将以下段落合入宿主 AGENTS.md；不存在时创建，已有指令保留。这一步把安装的方法接入 Agent 的实际工作：
+生成的入口包含以下段落，需结合宿主政策审阅。其他流程负责根接入时，使用 init --no-agent-entry，并手工合入这些段落：
 
 ```markdown
 Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed `dsh-doc` skill for document maintenance.
@@ -78,17 +78,27 @@ docs:
 
 尚无 Repo Seed 配置时，`npx --no-install repo-seed init --pack codebase-wiki` 选择 docs 和 wiki。完整组合通过 `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki` 显式选择。单语 Notes 使用 `--checks docs,notes`，双语维护使用 `--checks docs,i18n`，仅 Wiki 使用 `--checks wiki --pack codebase-wiki`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `init --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
 
-按所选 Pack 的[入口片段](assets/wiki/.belveth/entrance-snippet.md)，将 Wiki 和其他已选规则合入根 AGENTS.md。片段交付在 `<content.dir>/.belveth/entrance-snippet.md`；CLI 不合并根指令，也不生成 Wiki 正文。
+init 按 content.dir 适配所选 Wiki 入口，并向根 AGENTS.md 添加所选能力指令。[入口指南](assets/wiki/.belveth/entrance-snippet.md)交付在 `<content.dir>/.belveth/entrance-snippet.md`，支持审阅及退出自动接入后的手工操作。CLI 不生成 Wiki 正文。
 
 默认双语范围包含 README 文件和 `docs/`；需要双语维护的活动 Notes 路径应显式加入。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `npx --no-install repo-seed lint`，采用翻译提示词时另运行 `npx --no-install repo-seed i18n check-prompt`。
 
 ### 安装行为
 
-Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。初始化创建缺失资源，保留已有配置、指令、正文及 Git 历史。宿主指令需要显式审查合并；init 不覆盖定制文件，也不修复其中的链接。
+Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。初始化创建缺失资源，保留已有配置、指令、正文及 Git 历史。init 仅追加首次根指令，保留已有区块并对差异要求审阅。使用 --no-agent-entry 可仅交付资源。定制资源文件及其链接仍归宿主。
 
 共享文档方法交付到 .agents/references 和 .agents/skills 下。仅选定 Notes 时复制 Notes 参考及其归档 Skill；仅选定 i18n 时复制 i18n 参考及其手动 Skill。新宿主材料只在能力被选中时包含其专属说明及链接。选择变化时须显式审查并刷新采用副本；init 保留已有文件。使用下述 resources diff 审阅当前包的投影副本。正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
 
 单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)操作。
+
+<a id="root-instructions"></a>
+
+### 根指令与重试
+
+init 识别一个精确匹配的标记入口，或一个完整匹配的手工片段，代码示例不算。未选能力及旧 Wiki 位置的已知入口、被改动或重复的入口均要求审阅。根比较归 init --dry-run，resources diff 排除根指令。根处于活动配对范围，或保留 AGENTS.zh.md / AGENTS.i18n.yaml 时，不能自动改动。请显式退出自动接入并维护完整配对，init 不翻译或确认它。
+
+执行时需有独占编辑窗口。项目内 .repo-seed-agent-entry.lock 串行化协作 init 进程，并在写入前复核输入，不锁住任意编辑器。根发布保留原字节及权限，留下完整旧文件或新文件，不承诺整批回滚或断电持久性。
+
+失败退出 2，保留实际资源 entries 及 agentEntry.written。资源可能已存在，中断的资源写入也可能只有部分字节。先检查点名失败；配置不完整时，先恢复原定选择及宿主设置，再使用 resources diff。仅审阅并修复核实属于失败操作的不完整产物，保留定制。若遗留操作文件，先确认没有 init 正在运行，再删除确认已中断的锁或临时文件，随后预览并重试。不能仅凭资源存在就认定完整。--no-agent-entry 跳过根检查并保留手工指导，全部资源校验仍适用。
 
 <a id="upgrade-copies"></a>
 
@@ -147,7 +157,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 共享文件归 foundation。退出或重新采用 i18n 只修改其分区与检查选择，保留 docs 和其他宿主设置。配对 sidecar、snapshot refs、实际 Notes 及封存清单继续作为独立数据。
 
-根 AGENTS.md 维护任务方法、事实来源与实际检查命令。采用的文档与 Skills 必须指向选定资源。初始化保留已有文件，不合并根指令，也不修复链接。这些设置由 Repo Seed 解释，不是所有 Agent 通用的配置标准。
+根 AGENTS.md 维护任务方法、事实来源与实际检查命令。采用的文档与 Skills 必须指向选定资源。初始化保留资源副本，仅追加首次根指令入口，已有入口不同时须先审阅。这些设置由 Repo Seed 解释，不是所有 Agent 通用的配置标准。
 
 运行 `repo-seed init --dry-run` 审查资源写入，再运行 `repo-seed lint`。选择 i18n 时，使用 `repo-seed i18n check <pair>` 检查点名配对。暂存形式 `repo-seed i18n check --cached <pair>` 从索引读取配置与配对；普通 clone 通过 Git 历史恢复已提交的确认正文。Git driver 注册需要显式执行，遵循[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)。仅选择 Wiki 的初始化交付其配置、共享契约与 Pack，不交付 Skills、Notes 或共享文档规则。
 
