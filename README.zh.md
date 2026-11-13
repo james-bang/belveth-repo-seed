@@ -40,6 +40,8 @@ npx --no-install repo-seed init
 
 任务方法、事实归属与实际检查命令统一保留在根 AGENTS.md。
 
+init 输出所选检查、创建与保留数量、根指令片段和有序下一步。dry-run 只报告计划资源，不写文件。已有 AGENTS.md 需人工合入；资源交付不证明 Agent 已加载规则。
+
 将以下段落合入宿主 AGENTS.md；不存在时创建，已有指令保留。这一步把安装的方法接入 Agent 的实际工作：
 
 ```markdown

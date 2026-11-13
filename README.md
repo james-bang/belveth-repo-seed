@@ -40,6 +40,8 @@ npx --no-install repo-seed init
 
 Keep task methods, factual owners and actual check commands in root AGENTS.md.
 
+Init reports the selected checks, created and preserved counts, a root instruction snippet and ordered next steps. Dry-run reports planned resources without writing. Existing AGENTS.md requires a manual merge; resource delivery does not establish that an Agent has loaded the rules.
+
 Merge the following paragraphs into host AGENTS.md, creating it when absent and retaining existing instructions. This is the explicit connection between installed methods and the Agent's work:
 
 ```markdown

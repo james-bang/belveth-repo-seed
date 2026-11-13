@@ -456,6 +456,13 @@ test('a public contract write failure reports its path and the next seed retries
   assert.ok(result.entries.some((e: any) => e.path === '.agents/references/okf.md' && e.action === 'create'));
   assert.equal(existsSync(join(root, '.agents/references/okf.md')), false);
   assert.equal(existsSync(join(root, 'wiki')), false);
+  const textRoot = host();
+  const text = spawnSync(process.execPath, [cli, '--project', textRoot, 'init', '--pack', 'codebase-wiki'], { encoding: 'utf8' });
+  assert.equal(text.status, 2);
+  assert.match(text.stdout, /Resource delivery: 1 created, 0 preserved/);
+  assert.match(text.stdout, /created\t.agents\/repo-seed-config.yml/);
+  assert.match(text.stdout, /Delivery is incomplete/);
+  assert.doesNotMatch(text.stdout, /Next steps:|Root instructions/);
   assert.equal(run(root, 'init').code, 0);
   assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/references/okf.md')));
 });

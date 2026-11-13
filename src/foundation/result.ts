@@ -1,3 +1,10 @@
+export interface InitGuidance {
+  project: string;
+  checks: readonly string[];
+  rootInstructions: { path: string; snippet: string };
+  nextSteps: string[];
+}
+
 export interface Diagnostic {
   file: string;
   line: number;
@@ -20,6 +27,7 @@ export interface Result {
   files?: string[];
   output?: string[];
   entries?: { path: string; action: 'create' | 'preserve' | 'created'; kind: 'file' }[];
+  guidance?: InitGuidance;
 }
 
 /** Preserve domain diagnostics and actual coverage without printing from checks. */

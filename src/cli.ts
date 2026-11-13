@@ -5,6 +5,8 @@ import { z } from 'zod';
 import { CONFIG_PATH, configuredAncestor, readConfiguration } from './foundation/workspace/config.ts';
 import { readMaterials } from './foundation/adoption/materials.ts';
 import { foundationResources } from './foundation/adoption/plan.ts';
+import { initializationGuidance } from './foundation/adoption/guidance.ts';
+import { yamlData } from './foundation/formats/yaml.ts';
 import { applyResources } from './foundation/adoption/write.ts';
 import { runChecks } from './foundation/checks/run.ts';
 import { documentChecks } from './foundation/checks/docs/run.ts';
@@ -25,7 +27,7 @@ import { mergePairing, type PairingMergeRequest } from './foundation/i18n/merge-
 import { checkTranslationPrompt } from './foundation/i18n/verify-translation-prompt.ts';
 import { sealNotes } from './seal-notes.ts';
 import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
-import { checkResult, message, type Result } from './foundation/result.ts';
+import { checkResult, message, type InitGuidance, type Result } from './foundation/result.ts';
 
 const checkSelection = z.array(z.enum(['docs', 'wiki', 'notes', 'i18n'])).min(1);
 const schema = z.object({
@@ -68,7 +70,8 @@ function loadConfig(root: string, pack?: string, requestedChecks?: string, initi
 }
 
 function seed(root: string, options: { pack?: string; checks?: string; dryRun?: boolean }, implicitProject: boolean): Result {
-  return applyResources(root, () => {
+  let guidance: InitGuidance | undefined;
+  const result = applyResources(root, () => {
     const { config, fresh } = loadConfig(root, options.pack, options.checks, true);
     if (fresh && implicitProject && configuredAncestor(root)) throw new Error(projectHint(root));
     const packageRoot = packagePath('');
@@ -80,8 +83,11 @@ function seed(root: string, options: { pack?: string; checks?: string; dryRun?: 
     for (const [path, bytes] of wiki?.files ?? []) resources.set(path, bytes);
     for (const [path, bytes] of foundation) if (path !== CONFIG_PATH) resources.set(path, bytes);
     for (const [path, bytes] of notes) resources.set(path, bytes);
+    guidance = initializationGuidance(root, packageRoot, fresh ? yamlData(foundation.get(CONFIG_PATH)!.toString(), CONFIG_PATH) as Config : config);
     return resources;
   }, options.dryRun);
+  if (guidance) result.guidance = guidance;
+  return result;
 }
 
 function lint(root: string, requested?: string, base?: string): Result {
@@ -113,10 +119,24 @@ function pairing(root: string, mode: 'check' | 'confirm', pairs: string[], optio
 }
 
 let json = process.argv.includes('--json');
-function output(result: Result, errorsToStderr = false) {
+function output(result: Result, errorsToStderr = false, coverage = false) {
   if (json) console.log(JSON.stringify(result));
   else {
-    for (const item of result.entries ?? []) console.log(`${item.action}\t${item.path}`);
+    if (result.entries) {
+      if (result.guidance) {
+        console.log(`Project: ${result.guidance.project}\nSelected checks: ${result.guidance.checks.join(', ')}`);
+      }
+      const count = (action: string) => result.entries!.filter(entry => entry.action === action).length;
+      console.log(`${result.dryRun ? 'Preview (no files written)' : 'Resource delivery'}: ${count('created')} created, ${count('preserve')} preserved, ${count('create')} ${result.dryRun ? 'planned' : 'pending'}`);
+      if (result.status === 'failed') {
+        for (const entry of result.entries.filter(entry => entry.action === 'created')) console.log(`created\t${entry.path}`);
+        console.log('Resolve the error and retry init. Delivery is incomplete.');
+      } else if (result.guidance) {
+        console.log(`\nRoot instructions (${result.guidance.rootInstructions.path}; review and merge manually):\n\n${result.guidance.rootInstructions.snippet}\n\n${result.dryRun ? 'After creating resources, next steps' : 'Next steps'}:`);
+        result.guidance.nextSteps.forEach((step, index) => console.log(`${index + 1}. ${step}`));
+      }
+    }
+    if (coverage && result.ran) console.log(`Checks run: ${result.ran.length ? result.ran.join(', ') : 'none'}`);
     for (const line of result.output ?? []) console.log(line);
     const diagnosticOutput = errorsToStderr ? console.error : console.log;
     for (const diagnostic of result.diagnostics ?? []) diagnosticOutput(`${diagnostic.file}:${diagnostic.line}:${diagnostic.column} ${diagnostic.source}/${diagnostic.code}: ${diagnostic.message}`);
@@ -167,7 +187,7 @@ program.command('change-scope').description('Report the committed range and loca
   .requiredOption('--base <ref>', 'Verified review base').option('--head <ref>', 'Verified review head', 'HEAD')
   .action((options, command) => console.log(JSON.stringify(changeScope(rootOf(command), options.base, options.head), null, 2)));
 program.command('lint').description('Check the configured host documents and knowledge').argument('[path]', 'Project-relative file or directory').option('--base <commit>', 'Trusted pre-change archive baseline')
-  .action((path, options, command) => output(lint(rootOf(command), path, options.base)));
+  .action((path, options, command) => output(lint(rootOf(command), path, options.base), false, true));
 const i18n = program.command('i18n').description('Maintain reviewed bilingual pairs');
 i18n.command('check').argument('[pairs...]', 'Pair files').option('--cached', 'Check exact staged bytes').option('--list', 'List corpus state without failing for drift')
   .action((pairs, options, command) => output(pairing(rootOf(command, options.cached), 'check', pairs, options), true));

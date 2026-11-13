@@ -18,6 +18,8 @@ This proposes changing unconfigured init defaults. The [unified CLI decision](..
 
 The first implementation batch makes fresh init default to docs, with docs and Wiki selected by the Pack flag and explicit --checks for other combinations. Existing configuration remains authoritative. Missing-config diagnostics identify a configured ancestor without changing the target; implicit nested initialization stops before writes. Argument-free help exits successfully.
 
+The second batch adds capability-specific root instruction snippets and ordered follow-up tasks to text and JSON init results. Dry-run distinguishes planned resources; failure output retains actual created paths. Lint reports executed checks. Root instructions remain a manual merge, and delivery does not claim Agent discovery or content review.
+
 ## Alternatives considered
 
 **Teach the complete manual recipe alone.** It preserves existing behavior but leaves the contradictory starting hint and temporary-host comparison burden. **Replace adopted files during init.** This loses untracked customization and confuses package defaults with host content. **Track every adoption base and perform automatic three-way upgrades.** This requires new persistent ownership, migration and conflict semantics; current projected-byte comparison supports reviewed updates with less state.

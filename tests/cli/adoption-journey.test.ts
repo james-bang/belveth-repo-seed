@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { permissionSkip } from './permissions.ts';
 import { parse } from 'yaml';
+import { parseMarkdown, visitMarkdown } from '../../src/foundation/formats/markdown.ts';
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
 function host(t: TestContext) {
@@ -33,7 +34,15 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     const preview = run(['init', ...args, '--dry-run']);
     assert.equal(preview.code, 0, JSON.stringify(preview));
     assert.deepEqual(readdirSync(root), []);
-    assert.equal(run(['init', ...args]).code, 0);
+    const delivered = run(['init', ...args]);
+    assert.equal(delivered.code, 0);
+    assert.deepEqual(delivered.result.guidance.checks, checks);
+    assert.equal(delivered.result.guidance.project, root);
+    const snippet = delivered.result.guidance.rootInstructions.snippet;
+    for (const [capability, marker] of [['docs', 'documentation rules'], ['wiki', 'Wiki overview'], ['notes', 'Notes rules'], ['i18n', 'bilingual maintenance']]) {
+      assert.equal(snippet.includes(marker), checks.includes(capability!), marker);
+    }
+    assert.equal(existsSync(join(root, 'AGENTS.md')), false);
     const configuration = readFileSync(join(root, '.agents/repo-seed-config.yml'));
     assert.deepEqual(parse(configuration.toString()).checks, checks);
     assert.equal(existsSync(join(root, 'wiki')), checks.includes('wiki'));
@@ -42,6 +51,52 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     assert.equal(run(['init', ...args]).code, 0);
     assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), configuration);
   }
+});
+
+test('handoff previews delivery, preserves root instructions and exposes actual lint coverage', t => {
+  const { root, run } = host(t);
+  writeFileSync(join(root, 'AGENTS.md'), '# Host instructions\n\nKeep this policy.\n');
+  const invokeText = (...args: string[]) => spawnSync(process.execPath, [cli, ...args], { cwd: root, encoding: 'utf8' });
+  const preview = invokeText('init', '--dry-run');
+  assert.equal(preview.status, 0);
+  assert.match(preview.stdout, /Preview \(no files written\): 0 created/);
+  assert.match(preview.stdout, /After creating resources, next steps/);
+  assert.equal(existsSync(join(root, '.agents')), false);
+  const initialized = invokeText('init');
+  assert.equal(initialized.status, 0);
+  assert.match(initialized.stdout, /Resource delivery: \d+ created, 0 preserved/);
+  assert.match(initialized.stdout, /review and merge manually/);
+  assert.doesNotMatch(initialized.stdout, /^created\t/m);
+  assert.equal(readFileSync(join(root, 'AGENTS.md'), 'utf8'), '# Host instructions\n\nKeep this policy.\n');
+  assert.match(invokeText('init').stdout, /Resource delivery: 0 created, \d+ preserved/);
+  const checked = run(['lint']);
+  assert.equal(checked.code, 0);
+  assert.ok(checked.result.ran.length > 0);
+  const text = invokeText('lint');
+  assert.equal(text.status, 0);
+  assert.ok(text.stdout.includes(`Checks run: ${checked.result.ran.join(', ')}`));
+  const command = run(['init']).result.guidance.nextSteps[0].split('cd ')[1];
+  if (process.platform !== 'win32') {
+    const changed = spawnSync('sh', ['-c', `cd ${command} && pwd`], { encoding: 'utf8' });
+    assert.equal(changed.status, 0);
+    assert.equal(changed.stdout.trim(), root);
+  }
+});
+
+test('Wiki handoff uses the Pack snippet and resolves a nested content directory with special characters', t => {
+  const { root, run } = host(t);
+  mkdirSync(join(root, '.agents'));
+  const content = "docs/knowledge (a) #1";
+  writeFileSync(join(root, '.agents/repo-seed-config.yml'), `checks: [wiki]\npack: codebase-wiki\ncontent: {dir: ${JSON.stringify(content)}}\n`);
+  const result = run(['init']);
+  assert.equal(result.code, 0, JSON.stringify(result));
+  const guidance = result.result.guidance;
+  const urls: string[] = [];
+  visitMarkdown(parseMarkdown(guidance.rootInstructions.snippet), node => { if (node.type === 'link') urls.push(node.url); });
+  assert.equal(urls.length, 2);
+  for (const url of urls) assert.ok(existsSync(resolve(root, decodeURIComponent(url))), url);
+  assert.match(guidance.nextSteps.join('\n'), /propose the scope and page list before generating or refreshing/);
+  assert.doesNotMatch(guidance.rootInstructions.snippet, /documentation rules|Notes rules|bilingual maintenance/);
 });
 
 test('invalid or conflicting selections fail before writing host resources', t => {
