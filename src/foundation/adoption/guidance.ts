@@ -1,9 +1,17 @@
 import { readFileSync } from 'node:fs';
-import { join, relative, resolve, sep } from 'node:path';
-import { parseMarkdown, visitMarkdown } from '../formats/markdown.ts';
+import { join, posix, relative, resolve, sep } from 'node:path';
+import { isExternalOrAbsoluteMarkdownUrl, parseMarkdown, splitMarkdownUrlTarget, visitMarkdown } from '../formats/markdown.ts';
 import { commandArgument } from '../workspace/paths.ts';
 import { CONFIG_PATH } from '../workspace/config.ts';
 import type { InitGuidance } from '../result.ts';
+
+/** Recognize historical routes independently of the currently selected capabilities. */
+export function isInstructionRoute(url: string): boolean {
+  if (isExternalOrAbsoluteMarkdownUrl(url)) return false;
+  const path = posix.normalize(decodeURIComponent(splitMarkdownUrlTarget(url).path).replaceAll('\\', '/'));
+  return ['.agents/references/documentation-standard.md', '.agents/references/notes/README.md', '.agents/references/i18n/maintenance.md'].includes(path)
+    || /(?:^|\/)\.belveth\/SCHEMA\.md$/.test(path);
+}
 
 /** Handoff describes remaining host work; resource delivery does not activate an Agent. */
 export function initializationGuidance(root: string, packageRoot: string, config: { checks: readonly string[]; content?: { dir: string }; i18n?: unknown }): InitGuidance {

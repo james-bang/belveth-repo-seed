@@ -1,3 +1,10 @@
+export interface AgentEntry {
+  path: 'AGENTS.md';
+  action: 'create' | 'append' | 'preserve' | 'skip' | 'review';
+  written: boolean;
+  diff?: string;
+  reason?: string;
+}
 export interface InitGuidance {
   project: string;
   checks: readonly string[];
@@ -36,6 +43,7 @@ export interface Result {
   entries?: { path: string; action: 'create' | 'preserve' | 'created'; kind: 'file' }[];
   guidance?: InitGuidance;
   resources?: ResourceComparison;
+  agentEntry?: AgentEntry;
 }
 
 /** Preserve domain diagnostics and actual coverage without printing from checks. */

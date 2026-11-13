@@ -94,7 +94,7 @@ npx --no-install repo-seed init
 npx --no-install repo-seed init --no-agent-entry
 ```
 
-Preview shows resource counts, the root action and the full root diff; it creates no resources, directories, locks or temporary files. Healthy previews exit 0. Root conflicts or invalid inputs exit 2 without writes. Applied success reports the actual root action and replaces the manual-merge next step with verifying client discovery and running lint. Resource-only success clearly says root integration was skipped. The output below is illustrative; resource counts depend on the installed package.
+Preview shows resource counts, the root action and the full root diff; it creates no resources, directories, locks or temporary files. Healthy previews exit 0. Root conflicts or invalid inputs exit 2 without writes. Applied success reports the actual root action and replaces the manual-merge next step with verifying client discovery and running lint. Resource-only success clearly says root integration was skipped. Healthy previews and recognized block changes show a full-file diff; ambiguous legacy routes show a labeled entry-excerpt comparison for manual review, not a whole-file patch. The output below is illustrative; resource counts depend on the installed package.
 
 ```text
 Selected checks: docs
