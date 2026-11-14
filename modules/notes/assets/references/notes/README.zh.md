@@ -45,7 +45,7 @@
 
 ## 归档与删除
 
-当一份 implemented Agent Note 记录的交付决策已经完整落地，且其决策依据不太可能再指导未来工作时，将其归档。如果其中的备选方案、归属边界、否定性保证、持久化语义或协议语义、安全规则，或者重新引入条件仍有价值，则继续作为活跃记录保留。绝不归档 proposed Agent Note：过时的提案应转为 rejected。仅当 rejected Agent Note 仍能避免一种可能发生的错误时保留；否则一并删除主记录与所有同名前缀附件。请使用经过校准的 [`dsh-archive-agent-notes`](../../skills/dsh-archive-agent-notes/SKILL.md) 工作流，不要根据字数、存续时间或目标配额来判断。
+当一份 implemented Agent Note 记录的交付决策已经完整落地，且其决策依据不太可能再指导未来工作时，将其归档。如果其中的备选方案、归属边界、否定性保证、持久化语义或协议语义、安全规则，或者重新引入条件仍有价值，则继续作为活跃记录保留。绝不归档 proposed Agent Note：过时的提案应转为 rejected。仅当 rejected Agent Note 仍能避免一种可能发生的错误时保留；否则一并删除主记录与所有同名前缀附件。请使用经过校准的 [`seed-notes-archive`](../../skills/seed-notes-archive/SKILL.md) 工作流，不要根据字数、存续时间或目标配额来判断。
 
 归档路径编码为 `archived/{class}/yyyy-mm-dd-topic-title.md`；其中有意省略 `implemented`，因为只有 implemented Note 可以进入归档。一并移动主记录与所有同名前缀附件，保留 `Status: implemented`，在主记录的该状态行下插入 `Archived: YYYY-MM-DD`。修复或删除活动入站链接。主记录除归档日期外保留原文。
 
@@ -57,7 +57,7 @@
 
 项目入口启用 Notes 记录新决定时，每个非平凡变更都必须在同一 PR（Pull Request）中新增或更新至少一份 Agent Note。如果变更修改了行为、架构、跨文件或跨包约定、流程或工具、测试策略、磁盘存储格式、协议格式（wire format）或配置格式，或者维护者可能合理重新审视的其他决策，就属于非平凡变更。对未来重大工作的提案从 `proposed/` 开始；已经做出的决策从 `implemented/` 开始。选择与决策匹配的类别文件夹（见[分类](#classification)）。
 
-每新增一份 Agent Note，均须检查替代关系。搜索涉及同一决定或机制的活动记录，通过[归档流程](../../skills/dsh-archive-agent-notes/SKILL.md)区分完全与部分替代，在同一变更归档符合条件的已实现记录，并交叉链接保留部分替代记录。
+每新增一份 Agent Note，均须检查替代关系。搜索涉及同一决定或机制的活动记录，通过[归档流程](../../skills/seed-notes-archive/SKILL.md)区分完全与部分替代，在同一变更归档符合条件的已实现记录，并交叉链接保留部分替代记录。
 
 更新已经拥有该决策的 Agent Note 即可满足规则；不要创建重复记录。只有不涉及行为、约定、结构、流程或理由变化的纯机械性或局部编辑才可豁免。Agent Note 永远不会被编辑为一个*不同的决策*：将新决定写入项目入口指定的归属，并与旧记录互相链接。仍启用新增 Notes 时，该归属为新 Agent Note；合并遵循下方规则。停止新增后，编辑 `implemented/` Agent Note 以跟踪其现有决策的所在位置仍然必需；见 [implemented/AGENTS.md](implemented.md)。
 

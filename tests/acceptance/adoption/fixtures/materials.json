@@ -7,20 +7,20 @@
       ".agents/references/documentation-standard.zh.md",
       ".agents/references/documentation-standard.i18n.yaml",
       ".agents/repo-seed-config.yml",
-      ".agents/skills/agent-experience",
-      ".agents/skills/dsh-doc",
-      ".agents/skills/dsh-prose-standard",
-      ".agents/skills/dsh-trim-cot-leakage",
-      ".agents/skills/dsh-code-review",
-      ".agents/skills/dsh-pre-push-checks",
-      ".agents/skills/dsh-find-simplifications"
+      ".agents/skills/seed-design-agent-tools",
+      ".agents/skills/seed-maintain-docs",
+      ".agents/skills/seed-write-prose",
+      ".agents/skills/seed-trim-reasoning",
+      ".agents/skills/seed-review-code",
+      ".agents/skills/seed-verify-push",
+      ".agents/skills/seed-find-simplifications"
     ]
   },
   "modules": {
     "i18n": {
       "files": [
         ".agents/references/i18n",
-        ".agents/skills/dsh-translate-docs"
+        ".agents/skills/seed-translate-docs"
       ],
       "configSections": [
         "i18n"
@@ -29,7 +29,7 @@
     "notes": {
       "files": [
         ".agents/references/notes",
-        ".agents/skills/dsh-archive-agent-notes",
+        ".agents/skills/seed-notes-archive",
         ".agents/notes/AGENTS.md",
         ".agents/notes/implemented/AGENTS.md",
         ".agents/notes/archived/AGENTS.md",

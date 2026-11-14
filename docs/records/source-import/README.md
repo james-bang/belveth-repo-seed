@@ -73,7 +73,7 @@ New formal evidence follows [engineering record rules](../README.md); routine ou
 
 ### 2026-11-12 · agent-experience
 
-The shared [agent-experience Skill](../../../foundation/assets/skills/agent-experience/SKILL.md) comes from `packages/preset/agent-preset/skills/agent-experience/SKILL.md` at deepseek-harness commit `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`. The file retains its original name and contents; import verification compared its bytes against that revision. [NOTICE](../../../NOTICE) includes the upstream MIT license and DeepSeek attribution. In the [package acceptance test](../../../tests/acceptance/package.ts), a host with only `docs` selected installed the tarball and ran `repo-seed init`. Its `.agents/skills/agent-experience/SKILL.md` matched this repository's shared source byte for byte.
+The shared [agent-experience Skill](../../../foundation/assets/skills/seed-design-agent-tools/SKILL.md) comes from `packages/preset/agent-preset/skills/agent-experience/SKILL.md` at deepseek-harness commit `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`. At import, verification compared its original name and bytes against that revision. The current package exposes the method as `seed-design-agent-tools`. [NOTICE](../../../NOTICE) includes the upstream MIT license and DeepSeek attribution. In the [package acceptance test](../../../tests/acceptance/package.ts), a host with only `docs` selected installed the tarball and ran `repo-seed init`. Its `.agents/skills/agent-experience/SKILL.md` matched this repository's shared source byte for byte.
 
 ## Dev Note
 

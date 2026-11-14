@@ -1,5 +1,5 @@
 ---
-name: dsh-code-review
+name: seed-review-code
 description: Use when reviewing a pull request in a repository adopting this seed — orients the reviewer to this codebase's standards (AGENTS.md conventions, defensive patterns, ADRs, quality gates) and the review-specific checks that code alone can't show
 ---
 
@@ -15,19 +15,19 @@ Read the [project entry](../../../../AGENTS.md), affected-directory instructions
 
 Resolve applicable documentation maintenance, language scope, decision format and lifecycle from the project entry. Read and execute only the rules and checks selected there. Do not create a new decision system or require an unselected capability. Report missing architecture facts, check commands or decision ownership explicitly before relying on them. Preserve rationale, alternatives, compatibility obligations and verification gaps in the existing decision owner. Documentation checks and business checks provide separate evidence.
 
-**This skill is guidance, not a complete checklist.** Verify the PR’s live base and exact head and follow the [shared change-scope procedure](../dsh-pre-push-checks/SKILL.md#inspect-the-outgoing-change) before reading the diff and surrounding code. Repeat it after a retarget or merge. Prioritize correctness, lifecycle, security, and broken required behavior over style; a short review with one substantiated blocker is better than a list of nits.
+**This skill is guidance, not a complete checklist.** Verify the PR’s live base and exact head and follow the [shared change-scope procedure](../seed-verify-push/SKILL.md#inspect-the-outgoing-change) before reading the diff and surrounding code. Repeat it after a retarget or merge. Prioritize correctness, lifecycle, security, and broken required behavior over style; a short review with one substantiated blocker is better than a list of nits.
 
 ## Sources of truth
 
 - Root and affected-directory `AGENTS.md` files own repository and component conventions.
 - Current source, interfaces, configuration, and tests establish implemented behavior. Read the project's architecture and decision records for rationale; disagreement with a record calls for a design discussion, not an automatic veto.
-- [Documentation rules](../../references/documentation-standard.md) and [dsh-prose-standard](../dsh-prose-standard/SKILL.md) own placement, required coverage, and editorial judgment.
+- [Documentation rules](../../references/documentation-standard.md) and [seed-write-prose](../seed-write-prose/SKILL.md) own placement, required coverage, and editorial judgment.
 - The project-bound testing instructions, actual CI workflows, and installed hooks establish required checks. Confirm what each executes and for which revision; do not assume a hook or CI covers a missing local check.
 - For content within the project’s declared bilingual scope, use its bound translation and terminology rules. Compare meaning and structure; recorded hashes do not establish semantic fidelity. An optional extended translation skill requires explicit user invocation.
 
 ## Blocking requirements
 
-1. **New prose receives semantic review.** Use [dsh-prose-standard](../dsh-prose-standard/SKILL.md) to critically review every added or changed Markdown passage, JSDoc, comment, prompt, description, diagnostic, and visible string. Verify required coverage, accuracy, placement, and editorial quality against the owning code or behavior; automated checks do not establish those properties.
+1. **New prose receives semantic review.** Use [seed-write-prose](../seed-write-prose/SKILL.md) to critically review every added or changed Markdown passage, JSDoc, comment, prompt, description, diagnostic, and visible string. Verify required coverage, accuracy, placement, and editorial quality against the owning code or behavior; automated checks do not establish those properties.
 2. **Docs match the code.** Config, defaults, errors, wire fields, events, and public behavior update the owning reference or component README and API documentation in the same diff. Comments state non-obvious contracts; flag implementation narration, test walkthroughs, review history, and duplicated rationale for deletion or a link to their one home.
 3. **Public declarations and references match.** Changes to shared interfaces update their owning reference pages and any configured declaration-equivalence or generated-reference checks. Do not require a catalog entry for an internal type without a consumer contract.
 4. **Registrations clean up.** Follow each new registration, callback, subscription, worker, or process from acquisition to release. Require evidence for the cleanup contract, including partial setup, repeated teardown where supported, and shutdown while work is active.

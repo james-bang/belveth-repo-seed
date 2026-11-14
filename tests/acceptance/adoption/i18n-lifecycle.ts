@@ -93,7 +93,7 @@ function scopedLifecycle(original: LifecycleHost): void {
   host.run(host.root, 'register explicitly scoped pairing driver', ['git', 'config', '--local', driverKey, driver])
   host.run(host.root, 'inside scope uses pairing merge policy', ['git', 'check-attr', 'merge', '--', guideMeta], 0, `${guideMeta}: merge: dsh-translation-pairing`)
   host.run(host.root, 'outside scope uses host union policy', ['git', 'check-attr', 'merge', '--', referenceMeta], 0, `${referenceMeta}: merge: union`)
-  host.run(host.root, 'unrelated reference sidecars inherit no pairing driver', ['git', 'check-attr', 'merge', '--', '.agents/skills/dsh-doc/SKILL.i18n.yaml'], 0, 'merge: unspecified')
+  host.run(host.root, 'unrelated reference sidecars inherit no pairing driver', ['git', 'check-attr', 'merge', '--', '.agents/skills/seed-maintain-docs/SKILL.i18n.yaml'], 0, 'merge: unspecified')
   checkpoint(host, 'scoped merge policies')
   host.run(host.root, 'create independent left merge branch', ['git', 'switch', '-c', 'scope-left'])
   const activeChinese = read(host, guideZh)

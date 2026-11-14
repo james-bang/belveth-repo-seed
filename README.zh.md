@@ -45,7 +45,7 @@ init 输出所选检查、资源数量及根指令动作。dry-run 显示根差�
 生成的入口包含以下段落，需结合宿主政策审阅。其他流程负责根接入时，使用 init --no-agent-entry，并手工合入这些段落：
 
 ```markdown
-Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed `dsh-doc` skill for document maintenance.
+Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed `seed-maintain-docs` skill for document maintenance.
 
 Run `npx --no-install repo-seed lint` after documentation changes.
 ```
@@ -56,7 +56,7 @@ Run `npx --no-install repo-seed lint` after documentation changes.
 npx --no-install repo-seed lint
 ```
 
-通过时输出 `passed`；发现问题时报告相对项目根的文件路径和问题。修正报告中的内容后重跑。已有 Markdown 可能需要修正链接或段落，才能符合采用的规则。让 Agent 使用 `dsh-doc`，对照变更的源码维护受影响文档；CLI 检查不证明事实准确。审查采用的文件后再提交，并将 `node_modules/` 排除在宿主版本控制之外。
+通过时输出 `passed`；发现问题时报告相对项目根的文件路径和问题。修正报告中的内容后重跑。已有 Markdown 可能需要修正链接或段落，才能符合采用的规则。让 Agent 使用 `seed-maintain-docs`，对照变更的源码维护受影响文档；CLI 检查不证明事实准确。审查采用的文件后再提交，并将 `node_modules/` 排除在宿主版本控制之外。
 
 ### 选择文档范围
 
@@ -96,6 +96,27 @@ Wiki 的宿主契约仍在 `<content.dir>/.belveth/`。自定义链接若直接�
 
 Notes 的宿主路径仍为 `.agents/notes/`、`.agents/references/notes/` 及已安装的归档 Skill。活动副本里的包源码链接将 `src/modules/notes/module.ts` 改为 `modules/notes/module.ts`，同目录其余实现改到 `modules/notes/src/`。旧包的 `assets/` 或 `foundation/assets/` 下的 Notes 专属规则和 Skill 改到 `modules/notes/assets/` 下相同相对位置。
 
+### 升级已采用的 Skill
+
+下表中的目录均相对宿主 `.agents/skills/`。左列是旧包已交付的名称，右列是新版唯一的发现名称。
+
+| 旧名 | 新名 |
+|---|---|
+| `agent-experience` | `seed-design-agent-tools` |
+| `dsh-doc` | `seed-maintain-docs` |
+| `dsh-prose-standard` | `seed-write-prose` |
+| `dsh-trim-cot-leakage` | `seed-trim-reasoning` |
+| `dsh-code-review` | `seed-review-code` |
+| `dsh-pre-push-checks` | `seed-verify-push` |
+| `dsh-find-simplifications` | `seed-find-simplifications` |
+| `dsh-translate-docs` | `seed-translate-docs` |
+| `dsh-archive-agent-notes` | `seed-notes-archive` |
+
+1. 升级前提交或另存待迁移的目录、包锁及根指令，并用旧包的 `repo-seed resources diff` 记录定制。按宿主所选能力迁移已采用的条目。
+2. 在宿主安装新包。先检查目标目录是否已有独立内容；若有，逐项合并。其余条目用 `git mv .agents/skills/<旧名> .agents/skills/<新名>` 移动完整目录。用 `repo-seed resources diff .agents/skills/<新名>/SKILL.md` 核对差异，将新包的名称、规则和调用合入项目定制。为比较投影字节，可在临时目录用相同配置执行 init。
+3. 搜索旧名，更新活动根指令、Skill 调用、脚本和引用。审阅 `repo-seed init --dry-run` 的根片段，手工更新已有托管区块中的旧指引，保留其外的项目政策。冻结记录保持原字节。冻结入口若仍写有旧名，在上级活动 Notes 指令标明现行 Skill 和 `repo-seed notes seal --base <commit>`，让维护者能找到当前流程。
+4. 再次初始化及比较，核对每个所选 Skill 只有一个活动目录，翻译 Skill 的 `allow_implicit_invocation` 为 false。运行宿主检查并审阅仍保留的差异。验收失败时恢复旧包和此次迁移的文件。
+
 <a id="root-instructions"></a>
 
 ### 根指令与重试
@@ -114,14 +135,14 @@ init 识别一个精确匹配的标记入口，或一个完整匹配的手工片
 
 ```sh
 npx --no-install repo-seed resources diff
-npx --no-install repo-seed resources diff .agents/skills/dsh-doc/SKILL.md
+npx --no-install repo-seed resources diff .agents/skills/seed-maintain-docs/SKILL.md
 ```
 
 摘要列出 missing 和 different 资源；--json 包含全部状态及源、目标路径。点名静态资源时显示从宿主到包的统一差异。差异也包含宿主定制，应逐项选择要合入的变化以保留定制。比较只读，字节不同时仍退出 0；路径、配置或读取无效时退出 2，并保留已完成的结果。
 
 missing 资源先预览 init，再创建缺失文件。different 资源由人审阅合入宿主副本，保留定制。双文及其 sidecar 一起审阅，遵循选定的配对规则。运行宿主检查并审阅 Git 变更后再提交。重跑 resources diff 验证结果；有意定制可保留 different。
 
-扩展能力时，先审阅并编辑 checks 及必需配置分区，再于 init 前比较资源。例如启用 i18n 会改变 dsh-doc 的预期指导，并增加缺失的双语参考。init 创建缺失资源，保留旧 dsh-doc 副本，因此需显式合入审过的差异。
+扩展能力时，先审阅并编辑 checks 及必需配置分区，再于 init 前比较资源。例如启用 i18n 会改变 seed-maintain-docs 的预期指导，并增加缺失的双语参考。init 创建缺失资源，保留旧 seed-maintain-docs 副本，因此需显式合入审过的差异。
 
 比较覆盖所选共享方法、Wiki 的 .belveth 资源及 OKF，排除宿主配置、根/Notes 指令、Wiki 正文、实际 Notes、归档和 Git 数据。默认术语及提示词文件可比较；其他位置的定制输入仅提示其配置路径。差异可能来自宿主编辑、包变化或能力投影变化。当前包无法识别旧的已删除或改名文件，也不能解释其归属；此类决定应核对实际采用历史和入站引用。命令不合并、覆盖或删除文件。
 
@@ -210,7 +231,7 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 ### Notes 与归档基线
 
-[Notes 规则](modules/notes/assets/references/notes/README.zh.md)维护生命周期与语义审查。Notes 检查验证生命周期/分类路径、主记录与不解释内容的同名前缀附件，以及主记录标题/章节；i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循[归档流程](modules/notes/assets/skills/dsh-archive-agent-notes/SKILL.md)。
+[Notes 规则](modules/notes/assets/references/notes/README.zh.md)维护生命周期与语义审查。Notes 检查验证生命周期/分类路径、主记录与不解释内容的同名前缀附件，以及主记录标题/章节；i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循[归档流程](modules/notes/assets/skills/seed-notes-archive/SKILL.md)。
 
 归档验证优先选择 --base，其次为 DSH_ARCHIVE_BASE_REF，仅在本地只读检查时默认使用已提交 HEAD。CI 与封存必须指定可信的变更前提交。空值、零值及不可读基线会失败；不含清单的有效提交代表初始空基线。若正文与清单篡改已提交进 HEAD，需使用更早的可信基线才能识别。接入保留已有归档与清单字节，仅新宿主从空清单开始。封存先校验每个已有封存，再追加新哈希，不覆盖变化的封存。
 

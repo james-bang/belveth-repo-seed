@@ -1,5 +1,5 @@
 ---
-name: dsh-archive-agent-notes
+name: seed-notes-archive
 description: Use when adding, auditing, pruning, archiving, restoring, or reviewing Agent Notes in a repository adopting this method; checks every new note for superseded active records, classifies implemented notes by future decision value, deletes rejected notes that no longer prevent a tempting fallacy, and applies the frozen archived/{kind} record and manifest rules.
 ---
 

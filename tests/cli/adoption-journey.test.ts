@@ -48,7 +48,7 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     assert.deepEqual(parse(configuration.toString()).checks, checks);
     assert.equal(existsSync(join(root, 'wiki')), checks.includes('wiki'));
     assert.equal(existsSync(join(root, '.agents/notes')), checks.includes('notes'));
-    assert.equal(existsSync(join(root, '.agents/skills/dsh-translate-docs')), checks.includes('i18n'));
+    assert.equal(existsSync(join(root, '.agents/skills/seed-translate-docs')), checks.includes('i18n'));
     assert.equal(run(['init', ...args]).code, 0);
     assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), configuration);
     if (checks.length === 2 && checks.includes('docs') && checks.includes('wiki')) assert.equal(run(['lint', 'AGENTS.md']).code, 0);

@@ -12,7 +12,7 @@ import { checkResult, type Result } from '../result.ts'
  * Markdown units, heading sections, whole document — and `--apply` writes
  * the computed counterpart for pairs whose change is code-fence-only.
  * The briefing rules live in `foundation/src/i18n/translation-brief.ts`; the
- * consuming workflow is `.agents/skills/dsh-translate-docs/SKILL.md`.
+ * consuming workflow is `.agents/skills/seed-translate-docs/SKILL.md`.
  */
 
 import { spawnSync } from 'node:child_process'

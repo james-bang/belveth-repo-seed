@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-16-independent-adopted-methods.md
-2026-09-16-independent-adopted-methods.md: 79ccb4af26f04dabd0569017e33741f2139d6182
-2026-09-16-independent-adopted-methods.zh.md: 6ecd1c4b192f4d1b3a93bd248b7bb9650e9d16dd
+2026-09-16-independent-adopted-methods.md: 463bbf4d9ef228ef94ef3889a8f8a3eb74aed495
+2026-09-16-independent-adopted-methods.zh.md: b9947bb770cc30c1fc1e949adf6e560b5b97ea25

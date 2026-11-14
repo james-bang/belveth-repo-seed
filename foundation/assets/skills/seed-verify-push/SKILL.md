@@ -1,5 +1,5 @@
 ---
-name: dsh-pre-push-checks
+name: seed-verify-push
 description: Use before pushing, force-pushing, marking ready for review, or claiming checks pass on a branch of a repository adopting this seed, and immediately after an adopted stack workflow publishes rewritten branches, to select the smallest tests and checks that cover the outgoing or just-published diff without reflexively running the full repository suite.
 ---
 
@@ -36,7 +36,7 @@ Read the resolved base, head and unique merge-base OIDs. Stop if the command fai
 
 ## Select relevant evidence
 
-Use project rules for the required baseline. Every behavior change needs the narrowest available test or purpose-built check that would fail for its regression; broaden checks only for affected shared surfaces. [Code review](../dsh-code-review/SKILL.md#manual-checks) owns the lifecycle and reliability checks for resource-owning, asynchronous, platform-sensitive, or flaky tests. Select restoration, negative-control, concurrent-process, and quiescent-teardown evidence when those risks apply.
+Use project rules for the required baseline. Every behavior change needs the narrowest available test or purpose-built check that would fail for its regression; broaden checks only for affected shared surfaces. [Code review](../seed-review-code/SKILL.md#manual-checks) owns the lifecycle and reliability checks for resource-owning, asynchronous, platform-sensitive, or flaky tests. Select restoration, negative-control, concurrent-process, and quiescent-teardown evidence when those risks apply.
 
 - **Component or script behavior:** run the owning tests; add consumers' tests when a shared contract changes.
 - **Types, mocks, or generated declarations:** when the project uses static types, run its configured type checks. An unbuilt or permissive mock fallback is not strict evidence. Refresh missing or stale generated declarations before diagnosing remaining errors; keep test-only accommodations out of production types and global settings.

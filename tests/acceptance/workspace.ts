@@ -94,7 +94,7 @@ try {
   const aliases = run('ordinary clone retains committed shared aliases', 'git', ['ls-tree', '-r', 'HEAD', '--', '.agents/references', '.agents/skills'])
   assert.ok(aliases.trim().split('\n').every(line => line.startsWith('120000 blob ')))
   assert.equal(realpathSync(join(root, '.agents/references/notes')), join(root, 'modules/notes/assets/references/notes'))
-  assert.equal(realpathSync(join(root, '.agents/skills/dsh-translate-docs')), join(root, 'foundation/assets/skills/dsh-translate-docs'))
+  assert.equal(realpathSync(join(root, '.agents/skills/seed-translate-docs')), join(root, 'foundation/assets/skills/seed-translate-docs'))
   assert.ok(lstatSync(join(root, 'docs')).isDirectory())
   assert.ok(!lstatSync(join(root, 'docs')).isSymbolicLink())
   assert.ok(existsSync(join(root, 'scripts/maintenance/verify-capabilities.ts')))
@@ -249,10 +249,10 @@ try {
     writeDocsConfig(root, { budgets: { 'AGENTS.md': 1 } })
     pnpm('budget overflow rejected by aggregate', 'test:docs', [], 1, 'exceeds')
   })
-  mutate('.agents/skills/dsh-translate-docs/agents/openai.yaml', () => {
-    write('.agents/skills/dsh-translate-docs/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: true\n')
+  mutate('.agents/skills/seed-translate-docs/agents/openai.yaml', () => {
+    write('.agents/skills/seed-translate-docs/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: true\n')
     pnpm('manual-only mismatch rejected by aggregate', 'test:docs', [], 1, 'manual-only')
-    cli('canonical Skill scope retains invocation policy checking', ['lint', 'foundation/assets/skills/dsh-translate-docs'], 1, 'manual-only')
+    cli('canonical Skill scope retains invocation policy checking', ['lint', 'foundation/assets/skills/seed-translate-docs'], 1, 'manual-only')
   })
   mutate('docs/acceptance/workflow.i18n.yaml', () => {
     write('docs/acceptance/workflow.i18n.yaml', original('docs/acceptance/workflow.i18n.yaml').replace(/workflow.md: [a-f0-9]{40}/, `workflow.md: ${'1'.repeat(40)}`))

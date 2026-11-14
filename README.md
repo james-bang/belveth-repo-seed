@@ -45,7 +45,7 @@ Init reports selected checks, resource counts and the root instruction action. D
 The generated entry contains the following paragraphs. Review them within the host policies; use init --no-agent-entry when another process owns root integration and merge these paragraphs manually:
 
 ```markdown
-Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed `dsh-doc` skill for document maintenance.
+Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed `seed-maintain-docs` skill for document maintenance.
 
 Run `npx --no-install repo-seed lint` after documentation changes.
 ```
@@ -56,7 +56,7 @@ Then run the first check:
 npx --no-install repo-seed lint
 ```
 
-A successful check reports `passed`; findings name the project-relative file and problem. Fix the reported content, then repeat the command. Existing Markdown may need link or paragraph corrections to meet the adopted rules. Ask the Agent to inspect the changed source and maintain affected documents using `dsh-doc`; CLI checks do not establish factual accuracy. Review the adopted files before committing them, and exclude `node_modules/` from the host's version control.
+A successful check reports `passed`; findings name the project-relative file and problem. Fix the reported content, then repeat the command. Existing Markdown may need link or paragraph corrections to meet the adopted rules. Ask the Agent to inspect the changed source and maintain affected documents using `seed-maintain-docs`; CLI checks do not establish factual accuracy. Review the adopted files before committing them, and exclude `node_modules/` from the host's version control.
 
 ### Choose document scope
 
@@ -96,6 +96,27 @@ Host Wiki contracts live under `<content.dir>/.belveth/`. For custom links into 
 
 Host Notes retain their record tree, references and archive Skill. In active copies, map installed `src/modules/notes/module.ts` to `modules/notes/module.ts` and other files in that directory to `modules/notes/src/`. Move package links for Notes-specific references and its Skill from `assets/` or `foundation/assets/` to the same relative location under `modules/notes/assets/`.
 
+### Upgrade adopted Skills
+
+Both columns name directories under the host’s `.agents/skills/`. The right column gives the current invocation and discovery name.
+
+| Previous | Current |
+|---|---|
+| `agent-experience` | `seed-design-agent-tools` |
+| `dsh-doc` | `seed-maintain-docs` |
+| `dsh-prose-standard` | `seed-write-prose` |
+| `dsh-trim-cot-leakage` | `seed-trim-reasoning` |
+| `dsh-code-review` | `seed-review-code` |
+| `dsh-pre-push-checks` | `seed-verify-push` |
+| `dsh-find-simplifications` | `seed-find-simplifications` |
+| `dsh-translate-docs` | `seed-translate-docs` |
+| `dsh-archive-agent-notes` | `seed-notes-archive` |
+
+1. Before upgrading, commit or save the adopted directories, lockfile and root instructions. Record customizations with the old package’s `repo-seed resources diff`. Migrate the entries selected by the host.
+2. Install the new package. Inspect existing destinations and reconcile any independent contents. Otherwise move each complete directory with `git mv .agents/skills/<previous> .agents/skills/<current>`. Inspect `repo-seed resources diff .agents/skills/<current>/SKILL.md` and merge the current name, rules and calls with host edits. To obtain projected bytes for comparison, run init in a temporary directory with the same configuration.
+3. Search active host instructions, Skill calls, scripts and references for old names. Review the root snippet from `repo-seed init --dry-run` and update old instructions within the managed block, preserving host policy outside it. Preserve frozen records byte for byte. If a frozen entrance cites old names, route maintainers through the active parent Notes instructions to the current Skill and `repo-seed notes seal --base <commit>`.
+4. Repeat initialization and comparison. Check one active directory per selected Skill and `allow_implicit_invocation: false` for the translation Skill. Run host checks and review remaining differences. Restore the prior package and the migrated files together if validation fails.
+
 <a id="root-instructions"></a>
 
 ### Root instructions and retry
@@ -114,14 +135,14 @@ Install the intended package version through the host's package manager, then re
 
 ```sh
 npx --no-install repo-seed resources diff
-npx --no-install repo-seed resources diff .agents/skills/dsh-doc/SKILL.md
+npx --no-install repo-seed resources diff .agents/skills/seed-maintain-docs/SKILL.md
 ```
 
 The summary lists missing and different resources; --json includes every status with source and target paths. A named static resource shows a unified host-to-package diff. The diff includes host customizations; select individual changes to preserve them. Comparison is read-only and exits 0 even when bytes differ; invalid paths, configuration or reads exit 2 and retain completed results.
 
 For a missing resource, preview init and create the missing files. For a different resource, merge reviewed changes into the host copy while retaining customization. Review bilingual documents and their sidecars together, following the selected pairing rules. Run host checks and review Git changes before committing. Repeat resources diff to verify the result; intentional customization can remain different.
 
-When extending capabilities, first review and edit checks and the required configuration sections, then compare resources before init. For example, enabling i18n changes the expected dsh-doc guidance while adding missing bilingual references. Init creates missing resources and preserves the old dsh-doc copy, so merge its reviewed differences explicitly.
+When extending capabilities, first review and edit checks and the required configuration sections, then compare resources before init. For example, enabling i18n changes the expected seed-maintain-docs guidance while adding missing bilingual references. Init creates missing resources and preserves the old seed-maintain-docs copy, so merge its reviewed differences explicitly.
 
 The comparison covers selected shared methods and Wiki .belveth resources, including OKF. It excludes host configuration, root/Notes instructions, Wiki content, actual Notes, archives and Git data. Default terminology and prompt files remain comparable; alternative custom inputs are only identified by their configured paths. A difference can come from host edits, package changes or capability projection changes. The current package cannot identify old removed or renamed files or explain their ownership; use actual adoption history and inbound references for those decisions. This command does not merge, overwrite or delete files.
 
@@ -210,7 +231,7 @@ Prompt checks read both selected inputs and can validate defaults without config
 
 ### Notes and archive baselines
 
-The [Notes rules](modules/notes/assets/references/notes/README.md) own lifecycle and semantic review. Notes checks validate lifecycle/class paths, primary records with opaque same-stem attachments, and primary headers/sections; i18n independently validates selected pairs. Findings identify project-relative files and original physical lines, excluding fenced examples from section checks. Archives preserve a primary record and all its attachments as one sealed group. Missing classes need no placeholder directories; checks validate files in every present class and never repair records. Follow the [archive workflow](modules/notes/assets/skills/dsh-archive-agent-notes/SKILL.md) before sealing.
+The [Notes rules](modules/notes/assets/references/notes/README.md) own lifecycle and semantic review. Notes checks validate lifecycle/class paths, primary records with opaque same-stem attachments, and primary headers/sections; i18n independently validates selected pairs. Findings identify project-relative files and original physical lines, excluding fenced examples from section checks. Archives preserve a primary record and all its attachments as one sealed group. Missing classes need no placeholder directories; checks validate files in every present class and never repair records. Follow the [archive workflow](modules/notes/assets/skills/seed-notes-archive/SKILL.md) before sealing.
 
 Archive verification selects --base before DSH_ARCHIVE_BASE_REF and defaults to committed HEAD only for local read-only checks. CI and sealing require an explicit trusted pre-change commit. Empty, zero and unreadable baselines fail; a valid commit without a manifest is the empty initial baseline. To detect content and manifest tampering already committed into HEAD, use an earlier trusted baseline. Adoption preserves existing archive and manifest bytes; only a new host starts with an empty manifest. Sealing validates every existing seal before appending new hashes and never overwrites a changed seal.
 

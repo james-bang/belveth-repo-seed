@@ -1,5 +1,5 @@
 ---
-name: dsh-find-simplifications
+name: seed-find-simplifications
 description: 'Use when working in a repository adopting this seed to find non-obvious simplification candidates, remove redundant comments or implementation-heavy documentation, write proposed Agent Notes or inline TODO/FIXME/XXX notes, audit or coalesce superseded Agent Notes, or fold worthwhile simplification ideas from another PR; especially for dead, duplicated, speculative, over-built, added-then-removed, or hand-rolled-where-a-dependency-exists surfaces.'
 ---
 
@@ -57,7 +57,7 @@ Start with the largest production-code deltas. A broad simplification audit that
 
 ## Simplify Prose With The Code
 
-Treat comments and documentation as maintained surface area. Apply [dsh-prose-standard](../dsh-prose-standard/SKILL.md) when a survey includes prose.
+Treat comments and documentation as maintained surface area. Apply [seed-write-prose](../seed-write-prose/SKILL.md) when a survey includes prose.
 
 - Delete comments that restate code or explain behavior owned elsewhere; keep required local contracts.
 - Keep docs at their owning level; omit implementation details and rare cases unless they change a maintained contract.
@@ -132,7 +132,7 @@ Verify and fetch the sibling branch's actual PR base or documented branch point,
 
 ## Validation And PR Hygiene
 
-Run the project's required documentation checks, applicable lint and skill validators, and `git diff --check`. Select additional evidence from the actual outgoing diff using [pre-push checks](../dsh-pre-push-checks/SKILL.md). Confirm installed hook behavior before crediting it with any validation; business checks remain separate from documentation checks.
+Run the project's required documentation checks, applicable lint and skill validators, and `git diff --check`. Select additional evidence from the actual outgoing diff using [pre-push checks](../seed-verify-push/SKILL.md). Confirm installed hook behavior before crediting it with any validation; business checks remain separate from documentation checks.
 
 When opening or updating a PR, summarize:
 

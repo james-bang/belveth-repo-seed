@@ -210,7 +210,7 @@ Notes 提供原活动路径、候选文件组、可信基线信息，以及能�
 | 新记录原路径命中范围 | 缺对侧、确认过期、结构错误或日期不一致，都阻止封存写入。维护者修复点名文件，仍以可信基线重试 |
 | 可信基线已有封存 | 校验成员及哈希，篡改、缺失、事后追加附件都会失败。后来启用 i18n，也不会重开冻结历史的翻译审查 |
 
-现有代码已经把封存前检查放在应用层，但 Notes 的 Skill 和规则还写有双语分支。目标是把这些指令迁出 Notes 交付包，并让维护者从宿主独立的 i18n 入口就能发现相应工作。模块协议因此无需 `supportsI18n` 或语言回调，跨能力组合只出现在发行版封存命令的明确位置。[现有归档 Skill](../../modules/notes/assets/skills/dsh-archive-agent-notes/SKILL.md) · [封存场景](../../tests/cli/seal-notes.test.ts)
+现有代码已经把封存前检查放在应用层，但 Notes 的 Skill 和规则还写有双语分支。目标是把这些指令迁出 Notes 交付包，并让维护者从宿主独立的 i18n 入口就能发现相应工作。模块协议因此无需 `supportsI18n` 或语言回调，跨能力组合只出现在发行版封存命令的明确位置。[现有归档 Skill](../../modules/notes/assets/skills/seed-notes-archive/SKILL.md) · [封存场景](../../tests/cli/seal-notes.test.ts)
 
 <a id="extend"></a>
 

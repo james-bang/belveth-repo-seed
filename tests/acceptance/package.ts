@@ -173,9 +173,9 @@ try {
   minimalRun('quick-start dry run', ['init', '--dry-run'])
   assert.ok(!existsSync(join(minimal, 'docs')))
   minimalRun('quick-start seed', ['init'])
-  assert.ok(readdirSync(join(minimal, '.agents/skills')).includes('agent-experience'))
-  assert.deepEqual(readFileSync(join(minimal, '.agents/skills/agent-experience/SKILL.md')),
-    readFileSync(join(seed, 'foundation/assets/skills/agent-experience/SKILL.md')), 'init delivers the agent-experience source bytes')
+  assert.ok(readdirSync(join(minimal, '.agents/skills')).includes('seed-design-agent-tools'))
+  assert.deepEqual(readFileSync(join(minimal, '.agents/skills/seed-design-agent-tools/SKILL.md')),
+    readFileSync(join(seed, 'foundation/assets/skills/seed-design-agent-tools/SKILL.md')), 'init delivers the seed-design-agent-tools source bytes')
   assert.ok(!existsSync(join(minimal, 'docs')), 'shared rules must leave host docs to the project')
   const entry = readFileSync(join(pkg, 'README.md'), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
   assert.ok(entry, 'quick start must contain the host instruction block')
@@ -191,7 +191,7 @@ try {
     put(interrupted, foreignTemporary, 'Unrelated file')
     const beforeNames = new Set(readdirSync(interrupted))
     const configPath = join(interrupted, '.agents/repo-seed-config.yml')
-    const failed = '.agents/skills/agent-experience/SKILL.md'
+    const failed = '.agents/skills/seed-design-agent-tools/SKILL.md'
     assert.ok(!existsSync(configPath) && !existsSync(join(interrupted, failed)))
     const child = spawnSync(process.execPath, ['--require', join(seed, 'tests/acceptance/fixtures/root-entry-interruption.cjs'), cli, '--project', interrupted, '--json', 'init'], {
       cwd: interrupted, env: { ...env, SEED_ENTRY_ROOT: interrupted, SEED_ENTRY_PHASE: phase }, encoding: 'utf8',
@@ -211,7 +211,7 @@ try {
       rmSync(configPath)
     }
     if (phase === 'resource') {
-      assert.deepEqual(readFileSync(join(interrupted, failed)), readFileSync(join(pkg, 'foundation/assets/skills/agent-experience/SKILL.md')).subarray(0, 5))
+      assert.deepEqual(readFileSync(join(interrupted, failed)), readFileSync(join(pkg, 'foundation/assets/skills/seed-design-agent-tools/SKILL.md')).subarray(0, 5))
       const compared = JSON.parse(run('partial resource differs before inspected repair', interrupted, [process.execPath, cli, '--project', interrupted, '--json', 'resources', 'diff', failed]))
       assert.equal(compared.resources.entries.length, 1)
       assert.equal(compared.resources.entries[0].path, failed)
@@ -241,7 +241,7 @@ try {
   }
   const compared = JSON.parse(minimalRun('installed static resources match current projection', ['resources', 'diff', '--json']))
   assert.ok(compared.resources.entries.every((entry: {state: string}) => entry.state === 'same'))
-  const customized = '.agents/skills/dsh-doc/SKILL.md'
+  const customized = '.agents/skills/seed-maintain-docs/SKILL.md'
   const original = readFileSync(join(minimal, customized))
   writeFileSync(join(minimal, customized), original.toString() + '\nHost customization.\n')
   const reviewBefore = inventory(join(minimal, '.agents'))
@@ -270,7 +270,7 @@ try {
   put(minimal, upgradePage, guide)
   const sharedReference = '.agents/references/documentation-standard.md'
   const sharedBytes = readFileSync(join(minimal, sharedReference))
-  for (const path of ['.agents/references/i18n', '.agents/references/notes', '.agents/skills/dsh-translate-docs', '.agents/skills/dsh-archive-agent-notes']) assert.ok(!existsSync(join(minimal, path)), `unselected resource copied: ${path}`)
+  for (const path of ['.agents/references/i18n', '.agents/references/notes', '.agents/skills/seed-translate-docs', '.agents/skills/seed-notes-archive']) assert.ok(!existsSync(join(minimal, path)), `unselected resource copied: ${path}`)
   writeFileSync(join(minimal, sharedReference), sharedBytes.toString() + '\n[Broken](missing-shared-reference.md)\n')
   const sharedFinding = JSON.parse(minimalRun('quick-start checks shared references without adopting bilingual scope', ['lint', '--json'], 1))
   assert.ok(sharedFinding.diagnostics.some((d: {file: string; code: string}) => d.file === sharedReference && d.code === 'target'))
@@ -282,7 +282,7 @@ try {
   assert.ok(located.diagnostics.some((d: {file: string; code: string}) => d.file === 'README.md' && d.code === 'target'))
   writeFileSync(join(minimal, 'README.md'), existingReadme)
   minimalRun('quick-start repaired document', ['lint', 'README.md'])
-  const skillPath = '.agents/skills/dsh-find-simplifications/SKILL.md'
+  const skillPath = '.agents/skills/seed-find-simplifications/SKILL.md'
   const deliveredSkill = readFileSync(join(minimal, skillPath), 'utf8')
   const updatedParagraph = deliveredSkill.split('\n').find(line => line.startsWith('Three zero-call results'))!
   assert.ok(updatedParagraph)
@@ -357,8 +357,8 @@ try {
   assert.ok(aggregate.ran.includes('note-archive'))
   assert.ok(aggregate.ran.includes('translation-pairing'))
   assert.ok(aggregate.fileCount > 10)
-  const invocationPolicy = '.agents/skills/dsh-translate-docs/agents/openai.yaml'
-  assert.deepEqual(readFileSync(join(full, invocationPolicy)), readFileSync(join(seed, 'foundation/assets/skills/dsh-translate-docs/agents/openai.yaml')))
+  const invocationPolicy = '.agents/skills/seed-translate-docs/agents/openai.yaml'
+  assert.deepEqual(readFileSync(join(full, invocationPolicy)), readFileSync(join(seed, 'foundation/assets/skills/seed-translate-docs/agents/openai.yaml')))
   assert.equal(parseYaml(readFileSync(join(full, invocationPolicy), 'utf8')).policy.allow_implicit_invocation, false)
   const fullInstructions = readFileSync(join(full, 'AGENTS.md'))
   try {

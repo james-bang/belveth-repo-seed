@@ -2,7 +2,7 @@
 
 English | [中文](documentation-standard.zh.md)
 
-This file defines document structure, Markdown tiers, writing rules, and `verify-doc-budgets` ceilings. Use [dsh-doc](../skills/dsh-doc/SKILL.md) for placement and validation, and [dsh-prose-standard](../skills/dsh-prose-standard/SKILL.md) for required coverage and editorial judgment. One home per fact keeps rules consistent; standing instructions link to details so every session need not load the full corpus.
+This file defines document structure, Markdown tiers, writing rules, and `verify-doc-budgets` ceilings. Use [seed-maintain-docs](../skills/seed-maintain-docs/SKILL.md) for placement and validation, and [seed-write-prose](../skills/seed-write-prose/SKILL.md) for required coverage and editorial judgment. One home per fact keeps rules consistent; standing instructions link to details so every session need not load the full corpus.
 
 ## Project applicability
 
@@ -46,7 +46,7 @@ Placement: failure evidence → incident records; rationale → the project deci
 - **Document current state, not change history.** Name live mechanisms, not PRs, commits, stack positions, or "previously/now/no longer". Keep history in commits, PRs, decision records, or incident records. General format prose links to the project’s owning version/status definition instead of duplicating a changing version number; retain numbers for version-specific contracts, examples, or evidence.
 - **One physical line per paragraph** (`verify-md-wrap`): use editor soft-wrap. Code blocks, tables, and list structure keep their formatting; code comments stay under the linter's column limit.
 - **Update the owning reference when its documented interface changes.** Verify excerpts and examples against source using the host language’s tools; public Markdown checks do not supply business code compilation or API generation.
-- **Comments and JSDoc state complete contracts, not reasoning transcripts.** Preserve behavior, failure, timing, ownership, modality, exceptions, consequences, and non-obvious orientation; delete narration, test walkthroughs, review analysis, and code restatement. Keep the local contract and link its rationale. Use [dsh-prose-standard](../skills/dsh-prose-standard/SKILL.md) for details.
+- **Comments and JSDoc state complete contracts, not reasoning transcripts.** Preserve behavior, failure, timing, ownership, modality, exceptions, consequences, and non-obvious orientation; delete narration, test walkthroughs, review analysis, and code restatement. Keep the local contract and link its rationale. Use [seed-write-prose](../skills/seed-write-prose/SKILL.md) for details.
 - Write directly: name actors and facts so a reader can identify who acts and what is verified. Use project-defined terms only with their owning definition. Name the exact check, type, API, operation, or behavior instead of metaphorical "gate", "vocabulary", or "surface".
 
 ## Wordcount Budgets
@@ -63,7 +63,7 @@ Ceilings are guardrails, not reduction targets. At or below target, retain at le
 
 ## The slop checklist
 
-Hunt these in any doc; [dsh-doc](../skills/dsh-doc/SKILL.md) runs this list as an audit:
+Hunt these in any doc; [seed-maintain-docs](../skills/seed-maintain-docs/SKILL.md) runs this list as an audit:
 
 - The same rule stated in more than one home. Grep a distinctive phrase; keep one home and link the rest.
 - Narrated history or war stories: "previously", "now", "no longer", "used to", "renamed", "was moved", PRs, or commits. State the current fact; link its decision or incident record when needed.

@@ -7,7 +7,7 @@ export const notesModule: ModuleDefinition = {
   sharedMethods: true,
   materials: [
     { source: 'modules/notes/assets/references/notes', destination: '.agents/references/notes' },
-    { source: 'modules/notes/assets/skills/dsh-archive-agent-notes', destination: '.agents/skills/dsh-archive-agent-notes' },
+    { source: 'modules/notes/assets/skills/seed-notes-archive', destination: '.agents/skills/seed-notes-archive' },
   ],
   bootstrap: noteResources,
   entry() {

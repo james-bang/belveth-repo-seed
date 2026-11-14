@@ -30,7 +30,7 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
       const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
       assert.equal(result.status, 0, result.stderr);
     }
-    for (const [capability, skill] of [['notes', 'dsh-archive-agent-notes'], ['i18n', 'dsh-translate-docs']] as const) {
+    for (const [capability, skill] of [['notes', 'seed-notes-archive'], ['i18n', 'seed-translate-docs']] as const) {
       if (capabilities.includes(capability)) continue;
       for (const path of [`references/${capability}`, `skills/${skill}`]) rmSync(join(tool, capability === 'notes' ? 'modules/notes/assets' : 'foundation/assets', path), { recursive: true });
     }
@@ -75,7 +75,7 @@ test('conditional material sections preserve code and active reference-style nav
   assert.ok(inactive.includes(literal));
   assert.ok(inactive.includes(indented));
   assert.ok(inactive.includes('Inline `<!-- repo-seed:if i18n -->`.'));
-  mkdirSync(join(root, 'foundation/assets/skills/dsh-translate-docs'), { recursive: true });
+  mkdirSync(join(root, 'foundation/assets/skills/seed-translate-docs'), { recursive: true });
   const active = readMaterials(root, ['docs', 'i18n']).get('.agents/references/guide.md')!.toString();
   assert.ok(active.includes('[Bilingual][rules]'));
   assert.ok(active.includes('[rules]: i18n/rules.md?view=host#contract'));
@@ -105,8 +105,8 @@ for (const [body, error] of [
 }
 
 for (const [selected, unselected, skill] of [
-  ['notes', 'i18n', 'dsh-translate-docs'],
-  ['i18n', 'notes', 'dsh-archive-agent-notes'],
+  ['notes', 'i18n', 'seed-translate-docs'],
+  ['i18n', 'notes', 'seed-notes-archive'],
 ] as const) {
   test(`unselected ${unselected} resource trees cannot block ${selected} adoption`, t => {
     const { root } = host(t);
@@ -194,7 +194,7 @@ test('resource relocation preserves URL suffixes, directory links and local frag
   write('foundation/assets/repo-seed-config.yml', 'checks: [docs]\n');
   write('foundation/assets/skills/example/SKILL.md', '# Example\n');
   write('foundation/assets/references/guide.md', '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](../../../modules/notes/assets/references/notes/README.md?view=cli#format)\n');
-  mkdirSync(join(root, 'modules/notes/assets/skills/dsh-archive-agent-notes'), { recursive: true });
+  mkdirSync(join(root, 'modules/notes/assets/skills/seed-notes-archive'), { recursive: true });
   write('modules/notes/assets/references/notes/README.md', '# Notes\n\n[Guide](../../../../../foundation/assets/references/guide.md#guide)\n');
   const files = readMaterials(root, ['docs', 'notes']);
   assert.equal(files.get('.agents/references/guide.md')!.toString(), '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](notes/README.md?view=cli#format)\n');
@@ -360,13 +360,13 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
     const initialized = run('init');
     assert.equal(initialized.code, 0, JSON.stringify(initialized.result));
     for (const [capability, paths] of [
-      ['notes', ['references/notes', 'skills/dsh-archive-agent-notes', 'notes']],
-      ['i18n', ['references/i18n', 'skills/dsh-translate-docs']],
+      ['notes', ['references/notes', 'skills/seed-notes-archive', 'notes']],
+      ['i18n', ['references/i18n', 'skills/seed-translate-docs']],
     ] as const) {
       for (const path of paths) assert.equal(existsSync(join(root, '.agents', path)), capabilities.includes(capability), path);
     }
     assert.ok(existsSync(join(root, '.agents/references/documentation-standard.md')));
-    assert.ok(existsSync(join(root, '.agents/skills/dsh-doc/SKILL.md')));
+    assert.ok(existsSync(join(root, '.agents/skills/seed-maintain-docs/SKILL.md')));
     const linted = run('lint');
     assert.equal(linted.code, 0, JSON.stringify(linted.result));
     if (capabilities.includes('i18n')) {
@@ -388,7 +388,7 @@ test('Notes-owned instructions are byte-identical across language selections', (
   const pkg = resolve(import.meta.dirname, '../..');
   const single = readMaterials(pkg, ['notes']);
   const bilingual = readMaterials(pkg, ['notes', 'i18n']);
-  const notes = [...single.keys()].filter(path => path.startsWith('.agents/references/notes/') || path.startsWith('.agents/skills/dsh-archive-agent-notes/'));
+  const notes = [...single.keys()].filter(path => path.startsWith('.agents/references/notes/') || path.startsWith('.agents/skills/seed-notes-archive/'));
   assert.ok(notes.length >= 6);
   for (const path of notes) assert.deepEqual(single.get(path), bilingual.get(path), path);
 });

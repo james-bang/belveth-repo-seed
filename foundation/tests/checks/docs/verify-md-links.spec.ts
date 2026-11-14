@@ -15,8 +15,8 @@ import { anchorCache, findViolations } from '../../../src/checks/docs/verify-md-
 it('requires shared Notes references even before Notes records are adopted', () => {
   const root = mkdtempSync(join(tmpdir(), 'shared-note-links-'))
   roots.push(root)
-  const source = join(root, '.agents/skills/dsh-archive-agent-notes/SKILL.md')
-  mkdirSync(join(root, '.agents/skills/dsh-archive-agent-notes'), { recursive: true })
+  const source = join(root, '.agents/skills/seed-notes-archive/SKILL.md')
+  mkdirSync(join(root, '.agents/skills/seed-notes-archive'), { recursive: true })
   writeFileSync(source, '[Notes](../../references/notes/README.md#missing)\n\n[Archive](../../references/notes/archiving.md)\n')
   expect(findViolations(source, anchorCache(), root).map(item => item.reason)).toEqual(['target', 'target'])
   mkdirSync(join(root, '.agents/references/notes'), { recursive: true })

@@ -1,5 +1,5 @@
 ---
-name: dsh-doc
+name: seed-maintain-docs
 description: Create, restructure, review, audit, or migrate project Markdown documentation, package READMEs, and the documentation website using audience-first hierarchy, format-owned metadata, summary/contents navigation, progressive user-to-developer detail, executed-operation fact-checking, and repository validation. Use for new or revised project docs, docs-tree organization, documentation-quality audits and budgets, and website page publishing.
 ---
 
@@ -92,7 +92,7 @@ Read, do not re-summarize, [documentation standard](../../references/documentati
 
 Apply the standard's authoring order to every human-facing document in scope (formats owned elsewhere keep their own structure): locate the document and state its own subject; set the permitted detail level and move deeper explanations to owning descendants with links; classify tutorial or reference from intended use, not path; for a tutorial, order concepts by prerequisite and difficulty; split substantial mixed forms. Then check placement constraints: generated catalogs are never hand-edited; a move is atomic with every inbound link repaired in the same change.
 
-After the structural pass, hunt the slop checklist with the cheapest probes first. Use [dsh-trim-cot-leakage](../dsh-trim-cot-leakage/SKILL.md) for reasoning-transcript leakage, grep distinctive phrases to find duplicated rules, replace hand-written catalogs and status inventories with their authoritative owners, and remove migration plans and future-tense spec language from current-state documentation while retaining proposals and historical evidence in their owning formats. Measure outliers with the `repo-seed docs budgets` command in `--list` mode and a word-count scan; if removing prose changes a promised behavior rather than its explanation, propose the behavior change through the project’s decision owner first. Keep every load-bearing rule, preferably as one to three lines plus a link to its rationale; do not create a new explanation merely to relocate disposable reasoning.
+After the structural pass, hunt the slop checklist with the cheapest probes first. Use [seed-trim-reasoning](../seed-trim-reasoning/SKILL.md) for reasoning-transcript leakage, grep distinctive phrases to find duplicated rules, replace hand-written catalogs and status inventories with their authoritative owners, and remove migration plans and future-tense spec language from current-state documentation while retaining proposals and historical evidence in their owning formats. Measure outliers with the `repo-seed docs budgets` command in `--list` mode and a word-count scan; if removing prose changes a promised behavior rather than its explanation, propose the behavior change through the project’s decision owner first. Keep every load-bearing rule, preferably as one to three lines plus a link to its rationale; do not create a new explanation merely to relocate disposable reasoning.
 
 ## Wordcount budgets
 
@@ -114,7 +114,7 @@ Load only the reference needed for the task. Each reference links directly from 
 
 The README templates in [`templates/`](templates) are optional starting points for verified component shapes. They do not introduce a metadata classifier or package-specific checks.
 
-Use [dsh-prose-standard](../dsh-prose-standard/SKILL.md) for sentence-level contract coverage and editorial judgment. The [neutral example](references/review.md#reference-example) illustrates layered explanation; it is not evidence about any target project.
+Use [seed-write-prose](../seed-write-prose/SKILL.md) for sentence-level contract coverage and editorial judgment. The [neutral example](references/review.md#reference-example) illustrates layered explanation; it is not evidence about any target project.
 
 ## Validation
 

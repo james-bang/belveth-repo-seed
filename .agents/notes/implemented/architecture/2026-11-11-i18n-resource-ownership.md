@@ -16,7 +16,7 @@ Each existing Skill declares task-based reading. Routine bilingual documentation
 
 init supplies shared references without adding them to a host's content pairing scope or overwriting existing files/configuration. Ordinary docs/link checks include them. This repository pairs the physical maintenance/rule source triplets once; root aliases read the same files and the three single-file formats remain excluded. Shared references survive i18n exit. Migration instructions preserve customized inputs through explicit fields, account for old delivery files individually and retain unrelated content, comments, records, Git registration and recovery refs.
 
-Generic English UI sentence case and same-change migration guidance are adapted from dsh-prose-standard and dsh-create-upgrade-guide at upstream fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159. The existing [MIT source notice](../../../../NOTICE) remains unchanged. DSH UI APIs, fixed guide/version trees, persistence/release requirements, section hashes and implemented-Note deletion policy are not adopted.
+Generic English UI sentence case and same-change migration guidance are adapted from seed-write-prose and dsh-create-upgrade-guide at upstream fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159. The existing [MIT source notice](../../../../NOTICE) remains unchanged. DSH UI APIs, fixed guide/version trees, persistence/release requirements, section hashes and implemented-Note deletion policy are not adopted.
 
 The [shared Skill alignment](2026-11-12-shared-skill-parity.md) adds opt-in format checks for upgrade guides at host-owned paths and preserves the confirmation, retention and freeze decisions above.
 
@@ -24,7 +24,7 @@ The [shared-ownership decision](2026-11-12-shared-assets-ownership.md) owns this
 
 ## Alternatives considered
 
-**Keep docs/i18n:** minimizes moves but mixes framework references into business docs. **Own shared material under dsh-doc or dsh-translate-docs:** binds it to one consumer or a manual loading boundary. **Keep inputs only in src or package assets:** makes Agents locate another installed version. **Duplicate runtime and Agent defaults:** allows competing bytes. One delivered reference home serves the actual consumers.
+**Keep docs/i18n:** minimizes moves but mixes framework references into business docs. **Own shared material under seed-maintain-docs or seed-translate-docs:** binds it to one consumer or a manual loading boundary. **Keep inputs only in src or package assets:** makes Agents locate another installed version. **Duplicate runtime and Agent defaults:** allows competing bytes. One delivered reference home serves the actual consumers.
 
 **Add a daily i18n Skill, implicit legacy fallback or automatic model pipeline:** shared access needs none of these. Explicit fields preserve customization while making missing migration visible.
 

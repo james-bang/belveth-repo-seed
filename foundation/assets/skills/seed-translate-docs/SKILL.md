@@ -1,5 +1,5 @@
 ---
-name: dsh-translate-docs
+name: seed-translate-docs
 description: Manually run the extended bilingual-document workflow, including generated briefings, delegated prose translation, whole-document translation, and scoped pairing verification.
 disable-model-invocation: true
 user-invocable: true
@@ -11,7 +11,7 @@ user-invocable: true
 
 The package delivers this Skill when the host selects i18n. Use it only for documents in the selected scope. Report missing adoption, scope or tools; do not silently enable i18n.
 
-Run this extended workflow only when the user explicitly invokes `dsh-translate-docs` by name. Never select or load it for ordinary documentation work, from another skill, or from an inferred translation need; routine translation follows the one-shot, one-pass rule in [.agents/references/i18n/maintenance.md](../../references/i18n/maintenance.md).
+Run this extended workflow only when the user explicitly invokes `seed-translate-docs` by name. Never select or load it for ordinary documentation work, from another skill, or from an inferred translation need; routine translation follows the one-shot, one-pass rule in [.agents/references/i18n/maintenance.md](../../references/i18n/maintenance.md).
 
 Resolve terminology and template inputs through the project’s unified i18n configuration before following default reference links. Explicit i18n.terminology and i18n.prompt paths select the files used by Agents and tools; when omitted, use .agents/references/i18n/terminology.md and .agents/references/i18n/translation-prompt.md. Missing selected files are errors, not a reason to choose another copy.
 
@@ -51,7 +51,7 @@ When translations need to be written from scratch, the orchestrating agent does 
 - **[.agents/references/i18n/translation-rules.md](../../references/i18n/translation-rules.md)** — how to translate: faithfulness, structure preservation, terminology discipline, typography (MUST/SHOULD levels).
 - **[.agents/references/i18n/terminology.md](../../references/i18n/terminology.md)** — the terminology table, binding in both directions. Load it BEFORE translating, not when a term feels uncertain; the terms you don't notice are the ones that drift.
 - **[.agents/references/i18n/translation-prompt.md](../../references/i18n/translation-prompt.md)** — the shared calibrated template, read as a reference in this whole-document path and consumed by the executable renderer. Agents using this skill do not render or inject it as their current system prompt, and write only final Markdown to documents; the terminology table is the only repository file the automated renderer injects, while this skill and `translation-rules.md` remain binding for agent-authored translations.
-- **[dsh-prose-standard](../dsh-prose-standard/SKILL.md)** — required prose coverage and editorial judgment. Apply it to both sides without adding or dropping source propositions.
+- **[seed-write-prose](../seed-write-prose/SKILL.md)** — required prose coverage and editorial judgment. Apply it to both sides without adding or dropping source propositions.
 
 ### Translate
 

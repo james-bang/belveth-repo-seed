@@ -210,7 +210,7 @@ Notes exposes the original active path, candidate group, trusted baseline and a 
 | New group inside the selected scope | A missing counterpart, stale confirmation, invalid structure or mismatched dates stops the write. The maintainer repairs the identified files and retries against the trusted baseline. |
 | Already sealed against the trusted baseline | Verify membership and hashes. Changed, missing or late-added attachments fail. Enabling i18n later does not reopen frozen text for translation review. |
 
-The code already places the preparation check in the application layer. Today the Notes Skill and rules also contain their own bilingual branches. The target removes those instructions from the Notes delivery and makes the host’s independent i18n entry sufficient to discover the work. The public module protocol therefore needs neither `supportsI18n` nor a language callback. The composition remains a small, visible dependency of the shipped seal command. [Current archive Skill](../../modules/notes/assets/skills/dsh-archive-agent-notes/SKILL.md) · [Sealing scenarios](../../tests/cli/seal-notes.test.ts)
+The code already places the preparation check in the application layer. Today the Notes Skill and rules also contain their own bilingual branches. The target removes those instructions from the Notes delivery and makes the host’s independent i18n entry sufficient to discover the work. The public module protocol therefore needs neither `supportsI18n` nor a language callback. The composition remains a small, visible dependency of the shipped seal command. [Current archive Skill](../../modules/notes/assets/skills/seed-notes-archive/SKILL.md) · [Sealing scenarios](../../tests/cli/seal-notes.test.ts)
 
 <a id="extend"></a>
 

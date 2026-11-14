@@ -37,9 +37,9 @@ test('current static resource comparison reports same, missing and different wit
   assert.equal(same.code, 0);
   assert.ok(same.result.resources.entries.length > 10);
   assert.ok(same.result.resources.entries.every((entry: any) => entry.state === 'same' && existsSync(entry.source) && existsSync(entry.target)));
-  const file = '.agents/skills/agent-experience/SKILL.md';
+  const file = '.agents/skills/seed-design-agent-tools/SKILL.md';
   writeFileSync(join(root, file), '# Host customization\n');
-  const missing = '.agents/skills/dsh-doc/SKILL.md';
+  const missing = '.agents/skills/seed-maintain-docs/SKILL.md';
   rmSync(join(root, missing));
   writeFileSync(join(root, '.agents/skills/removed-from-old-package.md'), '# Old package file\n');
   const before = snapshot(root);
@@ -56,7 +56,7 @@ test('current static resource comparison reports same, missing and different wit
   assert.equal(targeted.code, 0);
   assert.match(targeted.result.resources.entries[0].diff, /^--- host\//);
   assert.match(targeted.result.resources.entries[0].diff, /-# Host customization/);
-  assert.match(targeted.result.resources.entries[0].diff, /\+name: agent-experience/);
+  assert.match(targeted.result.resources.entries[0].diff, /\+name: seed-design-agent-tools/);
   assert.deepEqual(snapshot(root), before);
   assert.equal(existsSync(join(root, '.git')), false);
 });
@@ -69,12 +69,12 @@ test('capability expansion compares retained projection and newly selected mater
   const compared = run(['resources', 'diff']);
   assert.equal(compared.code, 0);
   const state = (path: string) => compared.result.resources.entries.find((entry: any) => entry.path === path).state;
-  assert.equal(state('.agents/skills/dsh-doc/SKILL.md'), 'different');
+  assert.equal(state('.agents/skills/seed-maintain-docs/SKILL.md'), 'different');
   assert.equal(state('.agents/references/i18n/maintenance.md'), 'missing');
   assert.deepEqual(snapshot(root), before);
   assert.equal(run(['init']).code, 2, 'changed root instructions require review');
   assert.equal(run(['init', '--no-agent-entry']).code, 0);
-  const retained = run(['resources', 'diff', '.agents/skills/dsh-doc/SKILL.md']);
+  const retained = run(['resources', 'diff', '.agents/skills/seed-maintain-docs/SKILL.md']);
   assert.equal(retained.result.resources.entries[0].state, 'different');
 });
 
@@ -106,7 +106,7 @@ test('confined read aliases compare while external and dangling links fail and r
   symlinkSync('local-wiki', join(root, 'wiki'));
   assert.equal(run(['resources', 'diff']).code, 0);
   assert.equal(run(['init']).code, 2, 'write policy must still reject aliases');
-  const file = '.agents/local-skills/agent-experience/SKILL.md';
+  const file = '.agents/local-skills/seed-design-agent-tools/SKILL.md';
   rmSync(join(root, file)); symlinkSync('/etc/passwd', join(root, file));
   const external = run(['resources', 'diff']);
   assert.equal(external.code, 2);
@@ -120,7 +120,7 @@ test('confined read aliases compare while external and dangling links fail and r
 
 test('read failures retain completed comparisons and never repair host files', { skip: permissionSkip }, t => {
   const { root, run } = host(t);
-  const file = join(root, '.agents/skills/agent-experience/SKILL.md');
+  const file = join(root, '.agents/skills/seed-design-agent-tools/SKILL.md');
   const before = snapshot(root);
   chmodSync(file, 0o000);
   try {

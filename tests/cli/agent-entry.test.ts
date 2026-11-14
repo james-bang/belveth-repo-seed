@@ -62,7 +62,7 @@ test('different root blocks stop before resource repair; explicit opt-out retain
   assert.equal(run('init').code, 0);
   const altered = readFileSync(join(root, 'AGENTS.md'), 'utf8').replace('after documentation changes.', 'only with host approval.');
   write('AGENTS.md', altered);
-  const missing = '.agents/skills/agent-experience/SKILL.md'; rmSync(join(root, missing));
+  const missing = '.agents/skills/seed-design-agent-tools/SKILL.md'; rmSync(join(root, missing));
   const before = snapshot();
   for (const args of [['init', '--dry-run'], ['init']]) {
     const result = run(...args); assert.equal(result.code, 2);

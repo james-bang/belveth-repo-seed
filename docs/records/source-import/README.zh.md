@@ -73,7 +73,7 @@ tar -xf "$archive_dir/source-import.tar" -C "$archive_dir"
 
 ### 2026-11-12 · agent-experience
 
-共享的 [agent-experience Skill](../../../foundation/assets/skills/agent-experience/SKILL.md) 取自 deepseek-harness 提交 `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159` 的 `packages/preset/agent-preset/skills/agent-experience/SKILL.md`，保留原名和原文；引入核对已将其字节与该版本比较。[NOTICE](../../../NOTICE) 收录了上游 MIT 许可和 DeepSeek 署名。[安装包验收](../../../tests/acceptance/package.ts)中，仅选择 `docs` 的宿主安装打包产物并运行 `repo-seed init`，得到的 `.agents/skills/agent-experience/SKILL.md` 与本仓库共享源文件逐字节一致。
+共享的 [agent-experience Skill](../../../foundation/assets/skills/seed-design-agent-tools/SKILL.md) 取自 deepseek-harness 提交 `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159` 的 `packages/preset/agent-preset/skills/agent-experience/SKILL.md`，引入时按原名将原文字节与该版本比较；现以 `seed-design-agent-tools` 交付。[NOTICE](../../../NOTICE) 收录了上游 MIT 许可和 DeepSeek 署名。[安装包验收](../../../tests/acceptance/package.ts)中，仅选择 `docs` 的宿主安装打包产物并运行 `repo-seed init`，得到的 `.agents/skills/agent-experience/SKILL.md` 与本仓库共享源文件逐字节一致。
 
 ## 开发备注
 

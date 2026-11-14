@@ -13,7 +13,7 @@ fs.openSync = (path, ...args) => {
 };
 fs.writeFileSync = (file, bytes, ...args) => {
   const config = phase === 'configuration' && file === join(root, '.agents/repo-seed-config.yml');
-  const resource = phase === 'resource' && file === join(root, '.agents/skills/agent-experience/SKILL.md');
+  const resource = phase === 'resource' && file === join(root, '.agents/skills/seed-design-agent-tools/SKILL.md');
   const temporary = phase === 'temporary' && typeof file === 'number' && file === temporaryDescriptor;
   if (config || resource || temporary) {
     write(file, Buffer.from(bytes).subarray(0, 5), ...args);
