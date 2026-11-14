@@ -78,7 +78,7 @@ docs:
 
 尚无 Repo Seed 配置时，`npx --no-install repo-seed init --pack codebase-wiki` 选择 docs 和 wiki。完整组合通过 `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki` 显式选择。单语 Notes 使用 `--checks docs,notes`，双语维护使用 `--checks docs,i18n`，仅 Wiki 使用 `--checks wiki --pack codebase-wiki`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `init --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
 
-init 按 content.dir 适配所选 Wiki 入口，并向根 AGENTS.md 添加所选能力指令。[入口指南](assets/wiki/.belveth/entrance-snippet.md)交付在 `<content.dir>/.belveth/entrance-snippet.md`，支持审阅及退出自动接入后的手工操作。CLI 不生成 Wiki 正文。
+init 按 content.dir 适配所选 Wiki 入口，并向根 AGENTS.md 添加所选能力指令。[入口指南](foundation/assets/wiki/.belveth/entrance-snippet.md)交付在 `<content.dir>/.belveth/entrance-snippet.md`，支持审阅及退出自动接入后的手工操作。CLI 不生成 Wiki 正文。
 
 默认双语范围包含 README 文件和 `docs/`；需要双语维护的活动 Notes 路径应显式加入。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `npx --no-install repo-seed lint`，采用翻译提示词时另运行 `npx --no-install repo-seed i18n check-prompt`。
 
@@ -88,7 +88,9 @@ Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，
 
 共享文档方法交付到 .agents/references 和 .agents/skills 下。仅选定 Notes 时复制 Notes 参考及其归档 Skill；仅选定 i18n 时复制 i18n 参考及其手动 Skill。新宿主材料只在能力被选中时包含其专属说明及链接。选择变化时须显式审查并刷新采用副本；init 保留已有文件。使用下述 resources diff 审阅当前包的投影副本。正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
 
-单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)操作。
+单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](foundation/src/i18n/merge-setup.zh.md)操作。
+
+升级使用旧布局的宿主前，先提交采用副本和锁文件。用 `git grep -n -F repo-seed/src/foundation/` 定位引用，跳过冻结记录，仅修改活动副本，用 `git config --show-origin --get merge.dsh-translation-pairing.driver` 查已登记的驱动。在同一升级改动中，将命中的包路径从 `repo-seed/src/foundation/` 改为 `repo-seed/foundation/src/`，包括显式登记的驱动。安装后打开新目标，审阅受影响副本的两种语言，点名确认宿主双语范围内的配对。范围外的包副本可用 `resources diff` 核对并采用已审阅内容及其匹配的确认记录，再运行所选检查。验收失败时一起恢复记录的包版本与宿主改动。
 
 <a id="root-instructions"></a>
 
@@ -121,9 +123,9 @@ missing 资源先预览 init，再创建缺失文件。different 资源由人审
 
 ### 维护包内资源
 
-[资源入口](assets/README.zh.md)说明 按用途划分的资源归属、宿主交付位置及维护检查。
+[资源入口](foundation/assets/README.zh.md)说明 按用途划分的资源归属、宿主交付位置及维护检查。
 
-框架契约由 [assets/references/okf.md](assets/references/okf.md) 维护。内置 Pack 是 `assets/wiki/` 下的普通文件树，以 [.belveth/SCHEMA.md](assets/wiki/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
+框架契约由 [foundation/assets/references/okf.md](foundation/assets/references/okf.md) 维护。内置 Pack 是 `foundation/assets/wiki/` 下的普通文件树，以 [.belveth/SCHEMA.md](foundation/assets/wiki/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
 
 <a id="configure-checks"></a>
 
@@ -153,13 +155,13 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 ### 共享运行配置
 
-唯一的 [.agents/repo-seed-config.yml 模板](assets/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。省略 checks 时选择 Wiki。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
+唯一的 [.agents/repo-seed-config.yml 模板](foundation/assets/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。省略 checks 时选择 Wiki。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
 
 共享文件归 foundation。退出或重新采用 i18n 只修改其分区与检查选择，保留 docs 和其他宿主设置。配对 sidecar、snapshot refs、实际 Notes 及封存清单继续作为独立数据。
 
 根 AGENTS.md 维护任务方法、事实来源与实际检查命令。采用的文档与 Skills 必须指向选定资源。初始化保留资源副本，仅追加首次根指令入口，已有入口不同时须先审阅。这些设置由 Repo Seed 解释，不是所有 Agent 通用的配置标准。
 
-运行 `repo-seed init --dry-run` 审查资源写入，再运行 `repo-seed lint`。选择 i18n 时，使用 `repo-seed i18n check <pair>` 检查点名配对。暂存形式 `repo-seed i18n check --cached <pair>` 从索引读取配置与配对；普通 clone 通过 Git 历史恢复已提交的确认正文。Git driver 注册需要显式执行，遵循[合并驱动流程](src/foundation/i18n/merge-setup.zh.md)。仅选择 Wiki 的初始化交付其配置、共享契约与 Pack，不交付 Skills、Notes 或共享文档规则。
+运行 `repo-seed init --dry-run` 审查资源写入，再运行 `repo-seed lint`。选择 i18n 时，使用 `repo-seed i18n check <pair>` 检查点名配对。暂存形式 `repo-seed i18n check --cached <pair>` 从索引读取配置与配对；普通 clone 通过 Git 历史恢复已提交的确认正文。Git driver 注册需要显式执行，遵循[合并驱动流程](foundation/src/i18n/merge-setup.zh.md)。仅选择 Wiki 的初始化交付其配置、共享契约与 Pack，不交付 Skills、Notes 或共享文档规则。
 
 <a id="specialized-operations"></a>
 
@@ -194,17 +196,17 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 ### 双语输入与审查
 
-[配对规则](assets/references/i18n/maintenance.zh.md)维护审查与恢复。i18n.include 匹配英文锚定路径，并选定配对的三个文件。ignore 允许已有三件套退出活动维护；excluded 禁止译文和 sidecar。选定的术语与提示词路径相对项目根，默认值为 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md。显式文件替代默认值，不回退。只读输入只允许遍历项目内的符号链接；缺失、不可读、外部、悬空及循环输入均失败。配置加载与资源写入拒绝符号链接。
+[配对规则](foundation/assets/references/i18n/maintenance.zh.md)维护审查与恢复。i18n.include 匹配英文锚定路径，并选定配对的三个文件。ignore 允许已有三件套退出活动维护；excluded 禁止译文和 sidecar。选定的术语与提示词路径相对项目根，默认值为 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md。显式文件替代默认值，不回退。只读输入只允许遍历项目内的符号链接；缺失、不可读、外部、悬空及循环输入均失败。配置加载与资源写入拒绝符号链接。
 
 任一语言都可先编辑。检查配对，审查并更新对侧，再一起确认两篇文档及其 sidecar。确认将精确的已审正文存入 Git 对象和快照 refs；缺失历史对象属于错误。显式简报要求配对不同步、完整且位于范围内；自动发现也拒绝损坏或不完整的记录。简报读取术语与确认正文，不读取提示词，也不翻译正文。可选 --apply 只写入符合条件的纯代码围栏变化，审查与确认仍是独立步骤。
 
-提示词检查读取两项选定输入，可在无配置时验证默认文件；提供无效配置会失败。检查验证渲染、响应章节及随包样例，不调用模型。[合并设置](src/foundation/i18n/merge-setup.zh.md)维护显式 Git 注册、恢复与撤销。配对诊断标识相关源文、译文或 sidecar；语言链接问题保留原始行号，整对比较使用第 1 行。列表模式不输出文档问题，暂存模式保留文件与索引。结构检查不证明翻译忠实。
+提示词检查读取两项选定输入，可在无配置时验证默认文件；提供无效配置会失败。检查验证渲染、响应章节及随包样例，不调用模型。[合并设置](foundation/src/i18n/merge-setup.zh.md)维护显式 Git 注册、恢复与撤销。配对诊断标识相关源文、译文或 sidecar；语言链接问题保留原始行号，整对比较使用第 1 行。列表模式不输出文档问题，暂存模式保留文件与索引。结构检查不证明翻译忠实。
 
 <a id="notes-archives"></a>
 
 ### Notes 与归档基线
 
-[Notes 规则](assets/references/notes/README.zh.md)维护生命周期与语义审查。Notes 检查验证生命周期/分类路径、主记录与不解释内容的同名前缀附件，以及主记录标题/章节；i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循[归档流程](assets/skills/dsh-archive-agent-notes/SKILL.md)。
+[Notes 规则](foundation/assets/references/notes/README.zh.md)维护生命周期与语义审查。Notes 检查验证生命周期/分类路径、主记录与不解释内容的同名前缀附件，以及主记录标题/章节；i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循[归档流程](foundation/assets/skills/dsh-archive-agent-notes/SKILL.md)。
 
 归档验证优先选择 --base，其次为 DSH_ARCHIVE_BASE_REF，仅在本地只读检查时默认使用已提交 HEAD。CI 与封存必须指定可信的变更前提交。空值、零值及不可读基线会失败；不含清单的有效提交代表初始空基线。若正文与清单篡改已提交进 HEAD，需使用更早的可信基线才能识别。接入保留已有归档与清单字节，仅新宿主从空清单开始。封存先校验每个已有封存，再追加新哈希，不覆盖变化的封存。
 
@@ -216,7 +218,7 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 源码深层路径属于内部实现细节。
 
-包内保留运行源码、CLI 资源和来源声明。仓库测试、其清理辅助脚本与预期快照归开发检出，不随包交付。[翻译提示词样例](src/foundation/i18n/examples/translation-prompt)是安装后提示词检查的输入，继续随包保留。以下开发命令从源码工作区运行。
+包内保留运行源码、CLI 资源和来源声明。仓库测试、其清理辅助脚本与预期快照归开发检出，不随包交付。[翻译提示词样例](foundation/src/i18n/examples/translation-prompt)是安装后提示词检查的输入，继续随包保留。以下开发命令从源码工作区运行。
 
 退出 `0` 表示完成且无问题，`1` 表示文档问题，`2` 表示配置或执行失败；init 不使用 `1`。lint 只读。`--json` 输出单个对象，包含状态、诊断、失败和实际执行范围；诊断行列从一开始。部分完成不能通过。
 
@@ -246,7 +248,7 @@ pnpm run test:docs
 
 ### 维护本仓库
 
-源码文档遵循 assets/references/documentation-standard.md 及 assets/references/i18n/maintenance.md。根 .agents/repo-seed-config.yml 选择本项目实际检查和源范围，assets/repo-seed-config.yml 是宿主默认模板。确认改动配对前审查两种语言。冻结归档正文及出站链接保持不变。
+源码文档遵循 foundation/assets/references/documentation-standard.md 及 foundation/assets/references/i18n/maintenance.md。根 .agents/repo-seed-config.yml 选择本项目实际检查和源范围，foundation/assets/repo-seed-config.yml 是宿主默认模板。确认改动配对前审查两种语言。冻结归档正文及出站链接保持不变。
 
 <a id="checks-and-scope"></a>
 

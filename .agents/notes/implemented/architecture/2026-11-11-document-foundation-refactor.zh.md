@@ -14,7 +14,7 @@ Status: implemented
 
 配置化 i18n 入口直接通过基础层加载输入，不再单设 operations 转发。CLI 解析参数、提供包路径、组合选定普通函数并呈现结果。基础执行器独立执行调用方提供的函数，不导入模块。模块专有资源计划保留自身归属，通用文件适配与初始化归基础层。普通函数足以表达依赖，无须插件注册、服务容器或通用工具目录。导入能力不自动执行检查，也不写文件、Git refs 或配置。普通检查保留宿主正文、索引、refs 和 Git 配置；显式 init、confirm、apply、merge、seal 保留各自约定写入范围及可信归档基线。
 
-保留两种现用 Markdown 解析语义、严格 i18n sidecar、Note 格式和冻结历史行为。依赖共享基础不要求每份文档符合 OKF。已声明配置迁移以外的宿主位置、运行样例正文和公开 CLI 行为保持稳定。源码树只保留 foundation、modules、CLI 及包定位锚点，撤掉旧根 i18n、Wiki、Notes、checks、Skills 和 operations 实现；模块说明/样例随代码归属，shell launcher 随 i18n 能力归 `src/foundation/i18n/merge-translation-pairing-driver.sh`，不另设包级 bin 目录。初始化不得静默改写宿主配置。配置由唯一模板/写入点维护，只读取 .agents/repo-seed-config.yml；文档 sidecar 和冻结账本仍是独立数据。
+保留两种现用 Markdown 解析语义、严格 i18n sidecar、Note 格式和冻结历史行为。依赖共享基础不要求每份文档符合 OKF。已声明配置迁移以外的宿主位置、运行样例正文和公开 CLI 行为保持稳定。源码树只保留 foundation、modules、CLI 及包定位锚点，撤掉旧根 i18n、Wiki、Notes、checks、Skills 和 operations 实现；模块说明/样例随代码归属，shell launcher 随 i18n 能力归 `foundation/src/i18n/merge-translation-pairing-driver.sh`，不另设包级 bin 目录。初始化不得静默改写宿主配置。配置由唯一模板/写入点维护，只读取 .agents/repo-seed-config.yml；文档 sidecar 和冻结账本仍是独立数据。
 
 本决定部分替代 [Wiki 运行时归属](2026-11-10-wiki-runtime-ownership.zh.md)与[脚本职责](../process/2026-09-22-script-responsibility-layout.zh.md)的位置条款。其编排、来源、诊断、直接调用、测试仅留仓库及宿主保护理由继续活动。[统一 CLI](2026-11-09-unified-knowledge-cli.zh.md)与[测试维护](../testing/2026-11-10-test-maintenance-scope.zh.md)的义务继续适用。[Notes/i18n 独立性决定](../process/2026-09-22-notes-i18n-decoupling.zh.md)继续拥有单语 Notes、显式双语退出/重新采用及冻结历史保护。进入基础层使双语维护可复用，不使其变成必选；聚合检查选择不定义或取消内容范围。配置位置与独立文件条款部分替代[领域清单决定](2026-11-09-domain-manifest-layout.zh.md)及[协作配置决定](2026-11-10-agent-collaboration-config.zh.md)。其宿主归属与冻结历史理由继续活动，两份记录均不归档或删除。没有完整替代、归档、删除或拒绝任何既有 Note。
 

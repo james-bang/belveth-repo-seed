@@ -61,7 +61,7 @@ tar -xf "$archive_dir/source-import.tar" -C "$archive_dir"
 
 ## 文档归属
 
-本目录维护历史入口及退役证据。[历史账本](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json")、[适配总账](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md")和[已完成设计](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed")在 Git 保留原始字节。当前项目说明归 [docs](../../README.zh.md)，交付规则和模板归 [CLI 资源](../../../assets/)。
+本目录维护历史入口及退役证据。[历史账本](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json")、[适配总账](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md")和[已完成设计](README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed")在 Git 保留原始字节。当前项目说明归 [docs](../../README.zh.md)，交付规则和模板归 [CLI 资源](../../../foundation/assets/)。
 
 <a id="ownership"></a>
 
@@ -73,7 +73,7 @@ tar -xf "$archive_dir/source-import.tar" -C "$archive_dir"
 
 ### 2026-11-12 · agent-experience
 
-共享的 [agent-experience Skill](../../../assets/skills/agent-experience/SKILL.md) 取自 deepseek-harness 提交 `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159` 的 `packages/preset/agent-preset/skills/agent-experience/SKILL.md`，保留原名和原文；引入核对已将其字节与该版本比较。[NOTICE](../../../NOTICE) 收录了上游 MIT 许可和 DeepSeek 署名。[安装包验收](../../../tests/acceptance/package.ts)中，仅选择 `docs` 的宿主安装打包产物并运行 `repo-seed init`，得到的 `.agents/skills/agent-experience/SKILL.md` 与本仓库共享源文件逐字节一致。
+共享的 [agent-experience Skill](../../../foundation/assets/skills/agent-experience/SKILL.md) 取自 deepseek-harness 提交 `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159` 的 `packages/preset/agent-preset/skills/agent-experience/SKILL.md`，保留原名和原文；引入核对已将其字节与该版本比较。[NOTICE](../../../NOTICE) 收录了上游 MIT 许可和 DeepSeek 署名。[安装包验收](../../../tests/acceptance/package.ts)中，仅选择 `docs` 的宿主安装打包产物并运行 `repo-seed init`，得到的 `.agents/skills/agent-experience/SKILL.md` 与本仓库共享源文件逐字节一致。
 
 ## 开发备注
 

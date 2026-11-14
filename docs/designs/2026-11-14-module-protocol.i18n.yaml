@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm docs/designs/2026-11-14-module-protocol.md
-2026-11-14-module-protocol.md: 5fc4ec36ebcb40e7dd08663f1fd38d024e6dbd58
-2026-11-14-module-protocol.zh.md: 5402f325781b27dee7614a54aec346f4baad231e
+2026-11-14-module-protocol.md: 43f490f9c84d889a529c04def9871fa5c5294310
+2026-11-14-module-protocol.zh.md: d3e9e40050fbae14b71ffd9a0da90fff3b0991e4

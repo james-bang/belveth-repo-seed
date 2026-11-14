@@ -1,4 +1,4 @@
-import { readMaterials } from '../../../src/delivery.ts'
+import { readMaterials } from '../../../cli/delivery.ts'
 import { readHostConfig, writeHostConfig, writeDocsConfig, removeConfigSection } from '../../helpers/config.ts';
 import { parse as parseYaml } from 'yaml';
 /** Exercise independent Notes, bilingual withdrawal, retained obligations and eligible empty exit. */
@@ -19,9 +19,9 @@ const scopeInventory = `
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { relative } from 'node:path';
-import { markdownFiles } from '${new URL('../../../src/foundation/checks/docs/markdown-scope.ts', import.meta.url).href}';
-import { requireConfiguration } from '${new URL('../../../src/foundation/workspace/config.ts', import.meta.url).href}';
-import { isTranslationScopeFile, isTranslationPairingManifestExcluded, pairAnchorOfArgument, parseTranslationPairingManifest } from '${new URL('../../../src/foundation/i18n/translation-pairing.ts', import.meta.url).href}';
+import { markdownFiles } from '${new URL('../../../foundation/src/checks/docs/markdown-scope.ts', import.meta.url).href}';
+import { requireConfiguration } from '${new URL('../../../foundation/src/workspace/config.ts', import.meta.url).href}';
+import { isTranslationScopeFile, isTranslationPairingManifestExcluded, pairAnchorOfArgument, parseTranslationPairingManifest } from '${new URL('../../../foundation/src/i18n/translation-pairing.ts', import.meta.url).href}';
 const manifest = parseTranslationPairingManifest(requireConfiguration(process.cwd()).i18n);
 const markdown = new Set(markdownFiles(process.cwd()).map(file => relative(process.cwd(), file.abs)));
 const records = ['proposed', 'implemented', 'rejected'].flatMap(lifecycle => globSync('.agents/notes/' + lifecycle + '/**/*').filter(path => /\\.(?:md|i18n\\.yaml)$/.test(path) && !/\\/(?:AGENTS|CLAUDE)\\.md$/.test(path)));
@@ -152,7 +152,7 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
   const attributes = '*.py text eol=lf\n'
   host.write(host.root, '.gitattributes', attributes + '.agents/notes/**/*.i18n.yaml merge=dsh-translation-pairing\n')
   const driverKey = 'merge.dsh-translation-pairing.driver'
-  host.run(host.root, 'register owned Notes pairing driver', ['git', 'config', '--local', driverKey, 'sh node_modules/@belveth/repo-seed/src/foundation/i18n/merge-translation-pairing-driver.sh %O %A %B %P'])
+  host.run(host.root, 'register owned Notes pairing driver', ['git', 'config', '--local', driverKey, 'sh node_modules/@belveth/repo-seed/foundation/src/i18n/merge-translation-pairing-driver.sh %O %A %B %P'])
   const baseline = checkpoint(host, 'reviewed confirmed Notes committed before i18n exit')
   const packageBefore = read(host, 'package.json')
   const configBefore = read(host, '.agents/repo-seed-config.yml')
@@ -305,7 +305,7 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
     { checker: 'verify-doc-budgets', rule: 'doc-budgets/invalid', path: 'AGENTS.md', append: '\n' + 'overflow '.repeat(2000) + '\n', diagnostic: 'exceeds the 1950-word ceiling' },
     { checker: 'verify-skill-invocation-metadata', rule: 'skill-metadata/invalid', path: '.agents/skills/dsh-translate-docs/agents/openai.yaml', replace: ['allow_implicit_invocation: false', 'allow_implicit_invocation: true'], diagnostic: 'Claude Code manual-only=true but Codex manual-only=false' },
     { checker: 'verify-translation-pairing', rule: 'translation-pairing/out-of-sync', path: partial + '.md', append: '\nUnconfirmed unilateral maintenance.\n', diagnostic: 'out of sync' },
-    { checker: 'verify-translation-prompt', rule: 'translation-prompt/invalid', path: 'node_modules/@belveth/repo-seed/src/foundation/i18n/examples/translation-prompt/response.txt', replace: ['<final>', '<unexpected>'], diagnostic: 'verify-translation-prompt: translation response: missing or unterminated <final> section' },
+    { checker: 'verify-translation-prompt', rule: 'translation-prompt/invalid', path: 'node_modules/@belveth/repo-seed/foundation/src/i18n/examples/translation-prompt/response.txt', replace: ['<final>', '<unexpected>'], diagnostic: 'verify-translation-prompt: translation response: missing or unterminated <final> section' },
   ]
   for (const item of cases) {
     const original = read(host, item.path)

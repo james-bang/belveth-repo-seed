@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/testing/2026-11-10-test-maintenance-scope.md
-2026-11-10-test-maintenance-scope.md: 5686685d6a2d6554cb04d9b5da33762beb9a2dc2
-2026-11-10-test-maintenance-scope.zh.md: 8a412a1e07ca1ba6fe4ef824579e6055a92e1dbd
+2026-11-10-test-maintenance-scope.md: c414ccd81da1494675a1b66555161a65d4803e39
+2026-11-10-test-maintenance-scope.zh.md: 089feeb45406925cafedeacfbb70cb96b6ac371a

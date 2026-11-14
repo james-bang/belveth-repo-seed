@@ -10,7 +10,7 @@ The package carries Reference, Guide, Testing and Postmortem rule/template bundl
 
 ## Decision
 
-Remove the four bundles from assets/docs, the root adoption instructions, the initialization exclusion and the repository-only delivery/exit fixture. Keep public document rules, all shared Skills, i18n, Notes and the Wiki Pack. Existing host content and installed copies retain their own ownership; this source deletion does not remove host files or change configuration fields, persistent records, driver registration or licensing.
+Remove the four bundles from foundation/assets/docs, the root adoption instructions, the initialization exclusion and the repository-only delivery/exit fixture. Keep public document rules, all shared Skills, i18n, Notes and the Wiki Pack. Existing host content and installed copies retain their own ownership; this source deletion does not remove host files or change configuration fields, persistent records, driver registration or licensing.
 
 Acceptance retains public documents, standalone i18n, single-language and bilingual Notes, the complete retained combination and empty Notes on both new and existing hosts. Host-owned report examples exercise bilingual scope, confirmation, missing pairs, snapshot recovery, explicit driver registration, real merges, withdrawal and readoption without adopting a Guide bundle. Remove retired format/template-generation and format-retirement scenarios. Keep shared-rule exit, binding replacement, business checks, history preservation and effective disabled-checker controls. Real tarball acceptance rejects the four retired directories.
 

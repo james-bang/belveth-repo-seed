@@ -7,8 +7,8 @@ import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { markdownFiles } from '../../src/foundation/checks/docs/markdown-scope.ts'
-import { parseMarkdown, visitMarkdown } from '../../src/foundation/formats/markdown.ts'
+import { markdownFiles } from '../../foundation/src/checks/docs/markdown-scope.ts'
+import { parseMarkdown, visitMarkdown } from '../../foundation/src/formats/markdown.ts'
 
 const seed = resolve(import.meta.dirname, '../..')
 const source = reportContext(seed)
@@ -60,7 +60,7 @@ try {
   for (const name of ['README.md', 'README.zh.md', 'README.i18n.yaml']) assert.ok(!existsSync(join(seed, '.agents', name)), name)
   assert.ok(!existsSync(join(seed, 'migration')), 'source checkout must retire the root migration directory')
   mkdirSync(root)
-  for (const name of ['docs', '.agents', '.github', 'src', 'assets', 'tests', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
+  for (const name of ['docs', '.agents', '.github', 'src', 'foundation', 'cli', 'tests', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
   for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.gitignore', 'build.mjs', 'tsconfig.json', 'vitest.config.ts']) cpSync(join(seed, name), join(root, name))
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
   const projects = JSON.parse(run('independent checkout discovers one root package', 'pnpm', ['-r', 'list', '--depth', '-1', '--json']))
@@ -94,8 +94,8 @@ try {
   for (const name of ['references', 'skills']) {
     const alias = join(root, '.agents', name)
     assert.ok(lstatSync(alias).isSymbolicLink())
-    assert.equal(readlinkSync(alias), `../assets/${name}`)
-    assert.equal(realpathSync(alias), join(root, 'assets', name))
+    assert.equal(readlinkSync(alias), `../foundation/assets/${name}`)
+    assert.equal(realpathSync(alias), join(root, 'foundation/assets', name))
   }
   const aliases = run('ordinary clone retains committed shared aliases', 'git', ['ls-tree', 'HEAD', '--', '.agents/references', '.agents/skills'])
   assert.equal(aliases.trim().split('\n').length, 2)
@@ -113,13 +113,13 @@ try {
   assert.ok(!existsSync(join(root, 'migration/scripts/verify-migration.ts')))
   assert.ok(!existsSync(join(root, 'packages/cli')))
   assert.ok(!existsSync(join(root, 'test')))
-  assert.ok(existsSync(join(root, 'tests/foundation/i18n/translation-pairing.spec.ts')))
-  assert.ok(existsSync(join(root, 'tests/foundation/i18n/test-fixture-cleanup.ts')))
-  assert.ok(existsSync(join(root, 'tests/foundation/i18n/snapshots/translation-prompt-v4/request-response.expected.json')))
-  assert.ok(!existsSync(join(root, 'src/foundation/i18n/translation-pairing.spec.ts')))
-  assert.ok(!existsSync(join(root, 'src/foundation/i18n/test-fixture-cleanup.ts')))
-  assert.ok(!existsSync(join(root, 'src/foundation/i18n/snapshots')))
-  assert.ok(existsSync(join(root, 'src/foundation/i18n/examples/translation-prompt/response.txt')))
+  assert.ok(existsSync(join(root, 'foundation/tests/i18n/translation-pairing.spec.ts')))
+  assert.ok(existsSync(join(root, 'foundation/tests/i18n/test-fixture-cleanup.ts')))
+  assert.ok(existsSync(join(root, 'foundation/tests/i18n/snapshots/translation-prompt-v4/request-response.expected.json')))
+  assert.ok(!existsSync(join(root, 'foundation/src/i18n/translation-pairing.spec.ts')))
+  assert.ok(!existsSync(join(root, 'foundation/src/i18n/test-fixture-cleanup.ts')))
+  assert.ok(!existsSync(join(root, 'foundation/src/i18n/snapshots')))
+  assert.ok(existsSync(join(root, 'foundation/src/i18n/examples/translation-prompt/response.txt')))
   assert.ok(existsSync(join(root, 'src/modules/wiki/lint.ts')))
   assert.ok(!existsSync(join(root, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(root, 'src/upstream/markdown/lint/okf-runner.ts')))
@@ -129,10 +129,10 @@ try {
   run('built clone exposes Repo Seed', process.execPath, ['dist/cli.js', '--help'], 0, 'Usage: repo-seed')
   run('built clone exposes init', process.execPath, ['dist/cli.js', 'init', '--help'], 0, '--dry-run')
   cli('fresh clone reads shared translation inputs', ['i18n', 'check-prompt'])
-  cli('cached shared source pair is checked after clone', ['i18n', 'check', '--cached', 'assets/references/notes/README.md'])
-  const sharedBeforeInit = original('assets/references/notes/README.md')
+  cli('cached shared source pair is checked after clone', ['i18n', 'check', '--cached', 'foundation/assets/references/notes/README.md'])
+  const sharedBeforeInit = original('foundation/assets/references/notes/README.md')
   cli('init cannot write through shared aliases', ['init'], 2, 'Symlink is not supported')
-  assert.equal(original('assets/references/notes/README.md'), sharedBeforeInit)
+  assert.equal(original('foundation/assets/references/notes/README.md'), sharedBeforeInit)
   for (const revision of archiveRevisions) run(`retained archive survives an ordinary clone: ${revision}`, 'git', ['merge-base', '--is-ancestor', revision, 'HEAD'])
   const historicalTargets = new Set<string>()
   for (const file of markdownFiles(root)) {
@@ -172,7 +172,7 @@ try {
   run('set clone email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
   cli('fresh clone source pair is recoverable', ['i18n', 'check', '--cached', 'docs/acceptance/workflow.md'])
   assert.ok(!existsSync(join(root, 'docs/i18n')), 'project documents must not alias delivered rules')
-  assert.ok(existsSync(join(root, 'assets/references/i18n/terminology.md')))
+  assert.ok(existsSync(join(root, 'foundation/assets/references/i18n/terminology.md')))
   const en2 = en.replace('Either language can lead an update.', 'Either language can lead an update; review the counterpart before confirmation.')
   const zh2 = zh.replace('任一语言都可以先修改。', '任一语言都可以先修改；确认前需要审查另一侧。')
   write('docs/acceptance/workflow.md', en2)
@@ -212,14 +212,14 @@ try {
   })
   const referenceAlias = join(root, '.agents/references')
   rmSync(referenceAlias)
-  symlinkSync('../assets/wiki', referenceAlias, 'dir')
+  symlinkSync('../foundation/assets/wiki', referenceAlias, 'dir')
   try {
     pnpm('daily resource check rejects a wrong shared alias', 'verify-resources', [], 1, 'Shared alias')
   } finally {
     rmSync(referenceAlias)
-    symlinkSync('../assets/references', referenceAlias, 'dir')
+    symlinkSync('../foundation/assets/references', referenceAlias, 'dir')
   }
-  const sharedGuide = 'assets/references/notes/README.md'
+  const sharedGuide = 'foundation/assets/references/notes/README.md'
   mutate(sharedGuide, () => {
     write(sharedGuide, original(sharedGuide) + '\n[Broken](missing-shared-reference.md)\n')
     pnpm('shared source links are checked through the aggregate', 'test:docs', [], 1, 'missing-shared-reference.md')
@@ -257,7 +257,7 @@ try {
   mutate('.agents/skills/dsh-translate-docs/agents/openai.yaml', () => {
     write('.agents/skills/dsh-translate-docs/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: true\n')
     pnpm('manual-only mismatch rejected by aggregate', 'test:docs', [], 1, 'manual-only')
-    cli('canonical Skill scope retains invocation policy checking', ['lint', 'assets/skills/dsh-translate-docs'], 1, 'manual-only')
+    cli('canonical Skill scope retains invocation policy checking', ['lint', 'foundation/assets/skills/dsh-translate-docs'], 1, 'manual-only')
   })
   mutate('docs/acceptance/workflow.i18n.yaml', () => {
     write('docs/acceptance/workflow.i18n.yaml', original('docs/acceptance/workflow.i18n.yaml').replace(/workflow.md: [a-f0-9]{40}/, `workflow.md: ${'1'.repeat(40)}`))

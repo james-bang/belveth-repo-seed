@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Read the current architecture before changing Repo Seed; commands, decision rationale and engineering evidence have separate owners. This directory describes Repo Seed itself. Rules and templates for other projects are maintained in [CLI assets](../assets).
+Read the current architecture before changing Repo Seed; commands, decision rationale and engineering evidence have separate owners. This directory describes Repo Seed itself. Rules and templates for other projects are maintained in [CLI assets](../foundation/assets).
 
 ## Table of Contents
 

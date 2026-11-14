@@ -1,21 +1,21 @@
-import { yamlFindings } from '../../foundation/formats/frontmatter.ts';
-import type { Diagnostic } from '../../foundation/result.ts';
+import { yamlFindings } from '../../../foundation/src/formats/frontmatter.ts';
+import type { Diagnostic } from '../../../foundation/src/result.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import ignore, { type Ignore } from 'ignore';
-import { inside, present, projectPath } from '../../foundation/workspace/paths.ts'
+import { inside, present, projectPath } from '../../../foundation/src/workspace/paths.ts'
 import type { WikiConfig } from './config.ts';
-import { resolveNativeMarkdownlintConfig } from '../../foundation/checks/markdownlint/config.ts';
-import { compileAppliesTo } from '../../foundation/formats/document-id.ts';
+import { resolveNativeMarkdownlintConfig } from '../../../foundation/src/checks/markdownlint/config.ts';
+import { compileAppliesTo } from '../../../foundation/src/formats/document-id.ts';
 import { DEFAULT_MARKDOWNLINT_CONFIG } from './default-config.ts';
-import { frontmatterSchemaCompileError, validateFrontmatterSource } from '../../foundation/formats/frontmatter-schema.ts';
-import { runMarkdownlint } from '../../foundation/checks/markdownlint/run.ts';
-import { runOkfFrontmatterRules } from '../../foundation/okf/frontmatter/registry.ts';
-import { runOkfProjectRules } from '../../foundation/okf/project.ts';
-import { selectEnabledOkfRules } from '../../foundation/okf/rules.ts';
-import { runOkfRules } from '../../foundation/okf/run.ts';
-import type { LintDiagnostic } from '../../foundation/formats/diagnostics.ts';
-import { message, type Result } from '../../foundation/result.ts';
+import { frontmatterSchemaCompileError, validateFrontmatterSource } from '../../../foundation/src/formats/frontmatter-schema.ts';
+import { runMarkdownlint } from '../../../foundation/src/checks/markdownlint/run.ts';
+import { runOkfFrontmatterRules } from '../../../foundation/src/okf/frontmatter/registry.ts';
+import { runOkfProjectRules } from '../../../foundation/src/okf/project.ts';
+import { selectEnabledOkfRules } from '../../../foundation/src/okf/rules.ts';
+import { runOkfRules } from '../../../foundation/src/okf/run.ts';
+import type { LintDiagnostic } from '../../../foundation/src/formats/diagnostics.ts';
+import { message, type Result } from '../../../foundation/src/result.ts';
 
 function filesInScope(root: string, content: string): string[] {
   const files: string[] = [];

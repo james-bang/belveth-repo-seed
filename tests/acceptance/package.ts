@@ -7,10 +7,10 @@ import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, realpathSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
-import { anchorCache, findViolations } from '../../src/foundation/checks/docs/verify-md-links.ts'
+import { anchorCache, findViolations } from '../../foundation/src/checks/docs/verify-md-links.ts'
 import { packCli } from './adoption/package-install.ts'
 import type { Code, Root } from 'mdast'
-import type { Result } from '../../src/foundation/result.ts'
+import type { Result } from '../../foundation/src/result.ts'
 import { parse as parseYaml } from 'yaml'
 import { unified } from 'unified'
 import remarkParse from 'remark-parse'
@@ -132,28 +132,31 @@ try {
   for (const path of ['README.md', 'README.zh.md']) assert.deepEqual(findViolations(join(pkg, path), anchorCache(), pkg), [], `Installed README links: ${path}`)
   run('npm-installed executable entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), '--help'], 0, 'lint')
   run('npm-installed init entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), 'init', '--help'], 0, '--dry-run')
-  const packagedSource = inventory(join(pkg, 'src'))
-  assert.ok(Object.keys(packagedSource).every(path => !/\.(spec|test)\.ts$/.test(path)), 'package source contains test-only files')
+  for (const path of ['foundation/src', 'cli', 'src/modules']) {
+    const packagedSource = inventory(join(pkg, path))
+    assert.ok(Object.keys(packagedSource).every(file => !/\.(spec|test)\.ts$/.test(file)), 'test-only file in ' + path)
+    assert.deepEqual(packagedSource, inventory(join(seed, path)), 'packaged source: ' + path)
+  }
+  assert.ok(!existsSync(join(pkg, 'foundation/tests')))
   assert.ok(!existsSync(join(pkg, 'tests')), 'repository tests must not ship')
-  assert.ok(!existsSync(join(pkg, 'src/foundation/i18n/test-fixture-cleanup.ts')), 'test cleanup must not ship')
-  assert.ok(!existsSync(join(pkg, 'src/foundation/i18n/snapshots')), 'golden test snapshots must not ship')
-  assert.deepEqual(inventory(join(pkg, 'assets')), inventory(join(seed, 'assets')), 'tarball omitted or changed a resource')
-  assert.deepEqual(packagedSource, inventory(join(seed, 'src')), 'tarball omitted or changed corresponding source')
+  assert.ok(!existsSync(join(pkg, 'foundation/src/i18n/test-fixture-cleanup.ts')), 'test cleanup must not ship')
+  assert.ok(!existsSync(join(pkg, 'foundation/src/i18n/snapshots')), 'golden test snapshots must not ship')
+  assert.deepEqual(inventory(join(pkg, 'foundation/assets')), inventory(join(seed, 'foundation/assets')), 'tarball omitted or changed a resource')
   assert.ok(existsSync(join(pkg, 'src/modules/wiki/lint.ts')))
-  assert.ok(existsSync(join(pkg, 'src/foundation/okf/run.ts')))
+  assert.ok(existsSync(join(pkg, 'foundation/src/okf/run.ts')))
   assert.ok(!existsSync(join(pkg, 'src/wiki')))
   assert.ok(!existsSync(join(pkg, 'src/i18n')))
   assert.ok(!existsSync(join(pkg, 'src/notes')))
   assert.ok(existsSync(join(pkg, 'src/modules/notes/verify-archived-agent-notes.ts')))
-  assert.ok(existsSync(join(pkg, 'src/foundation/i18n/merge-translation-pairing-driver.sh')))
+  assert.ok(existsSync(join(pkg, 'foundation/src/i18n/merge-translation-pairing-driver.sh')))
   assert.ok(!existsSync(join(pkg, 'src/upstream')))
-  for (const directory of ['assets/common', 'assets/docs', 'assets/.agents', 'assets/packs']) assert.ok(!existsSync(join(pkg, directory)), `retired asset directory shipped: ${directory}`)
+  for (const directory of ['foundation/assets/common', 'foundation/assets/docs', 'foundation/assets/.agents', 'foundation/assets/packs']) assert.ok(!existsSync(join(pkg, directory)), `retired asset directory shipped: ${directory}`)
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(pkg, 'src/markdown-config.ts')))
   for (const old of ['seed.ts', 'lint.ts', 'resources.ts', 'pack.ts', 'operations']) assert.ok(!existsSync(join(pkg, 'src', old)));
-  for (const current of ['foundation/adoption/write.ts', 'foundation/adoption/materials.ts', 'foundation/checks/run.ts', 'modules/wiki/resources.ts', 'modules/notes/resources.ts']) assert.ok(existsSync(join(pkg, 'src', current)));
+  for (const current of ['foundation/src/adoption/write.ts', 'foundation/src/adoption/materials.ts', 'foundation/src/checks/run.ts', 'src/modules/wiki/resources.ts', 'src/modules/notes/resources.ts']) assert.ok(existsSync(join(pkg, current)));
   for (const name of ['LICENSE', 'NOTICE']) assert.deepEqual(readFileSync(join(pkg, name)), readFileSync(join(seed, name)), `Installed attribution: ${name}`)
-  assert.ok(existsSync(join(pkg, 'assets/repo-seed-config.yml')))
+  assert.ok(existsSync(join(pkg, 'foundation/assets/repo-seed-config.yml')))
   const before = inventory(pkg)
   const minimal = join(directory, 'existing documents')
   mkdirSync(minimal)
@@ -168,7 +171,7 @@ try {
   minimalRun('quick-start seed', ['init'])
   assert.ok(readdirSync(join(minimal, '.agents/skills')).includes('agent-experience'))
   assert.deepEqual(readFileSync(join(minimal, '.agents/skills/agent-experience/SKILL.md')),
-    readFileSync(join(seed, 'assets/skills/agent-experience/SKILL.md')), 'init delivers the agent-experience source bytes')
+    readFileSync(join(seed, 'foundation/assets/skills/agent-experience/SKILL.md')), 'init delivers the agent-experience source bytes')
   assert.ok(!existsSync(join(minimal, 'docs')), 'shared rules must leave host docs to the project')
   const entry = readFileSync(join(pkg, 'README.md'), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
   assert.ok(entry, 'quick start must contain the host instruction block')
@@ -204,7 +207,7 @@ try {
       rmSync(configPath)
     }
     if (phase === 'resource') {
-      assert.deepEqual(readFileSync(join(interrupted, failed)), readFileSync(join(pkg, 'assets/skills/agent-experience/SKILL.md')).subarray(0, 5))
+      assert.deepEqual(readFileSync(join(interrupted, failed)), readFileSync(join(pkg, 'foundation/assets/skills/agent-experience/SKILL.md')).subarray(0, 5))
       const compared = JSON.parse(run('partial resource differs before inspected repair', interrupted, [process.execPath, cli, '--project', interrupted, '--json', 'resources', 'diff', failed]))
       assert.equal(compared.resources.entries.length, 1)
       assert.equal(compared.resources.entries[0].path, failed)
@@ -351,7 +354,7 @@ try {
   assert.ok(aggregate.ran.includes('translation-pairing'))
   assert.ok(aggregate.fileCount > 10)
   const invocationPolicy = '.agents/skills/dsh-translate-docs/agents/openai.yaml'
-  assert.deepEqual(readFileSync(join(full, invocationPolicy)), readFileSync(join(seed, 'assets/skills/dsh-translate-docs/agents/openai.yaml')))
+  assert.deepEqual(readFileSync(join(full, invocationPolicy)), readFileSync(join(seed, 'foundation/assets/skills/dsh-translate-docs/agents/openai.yaml')))
   assert.equal(parseYaml(readFileSync(join(full, invocationPolicy), 'utf8')).policy.allow_implicit_invocation, false)
   const fullInstructions = readFileSync(join(full, 'AGENTS.md'))
   try {
@@ -363,7 +366,7 @@ try {
   }
   fullRun('host translation prompt uses installed fixtures', ['i18n', 'check-prompt'])
   const promptSnapshot = fullRun('installed prompt snapshot uses packaged runtime examples', ['i18n', 'check-prompt', '--snapshot'])
-  assert.equal(promptSnapshot, readFileSync(join(seed, 'tests/foundation/i18n/snapshots/translation-prompt-v4/request-response.expected.json'), 'utf8'))
+  assert.equal(promptSnapshot, readFileSync(join(seed, 'foundation/tests/i18n/snapshots/translation-prompt-v4/request-response.expected.json'), 'utf8'))
   fullRun('read-only current corpus status', ['i18n', 'check', '--list'])
   fullRun('explicit archive baseline', ['lint', '--base', 'HEAD'])
   assert.deepEqual(inventory(full), initial, 'read-only checks changed files, index or refs')
@@ -379,8 +382,8 @@ try {
   assert.ok(partial.diagnostics.some((d: {message:string}) => d.message.includes('missing-target.md')))
   assert.ok(partial.failures.length > 0)
   assert.ok(!readdirSync(pkg).includes('migration'))
-  assert.ok(!existsSync(join(pkg, 'assets/notes')))
-  assert.ok(existsSync(join(pkg, 'assets/references/notes/README.md')))
+  assert.ok(!existsSync(join(pkg, 'foundation/assets/notes')))
+  assert.ok(existsSync(join(pkg, 'foundation/assets/references/notes/README.md')))
   assert.ok(!existsSync(join(host, 'scripts')), 'legacy checks must not require a host scripts directory')
   {
     const installed = pkg
@@ -390,11 +393,11 @@ try {
       const target = realpathSync(join(entry.parentPath, entry.name))
       assert.ok(target.startsWith(`${installer}/`), `Dependency escapes installation: ${target}`)
     }
-    assert.equal(existsSync(join(installed, 'assets/skills')), true)
-    assert.equal(existsSync(join(installed, 'assets/foundation')), false)
-    assert.equal(existsSync(join(installed, 'assets/modules')), false)
-    assert.equal(existsSync(join(installed, 'assets/skills/codebase-wiki')), false)
-    assert.equal(existsSync(join(installed, 'assets/skills/okf')), false)
+    assert.equal(existsSync(join(installed, 'foundation/assets/skills')), true)
+    assert.equal(existsSync(join(installed, 'foundation/assets/foundation')), false)
+    assert.equal(existsSync(join(installed, 'foundation/assets/modules')), false)
+    assert.equal(existsSync(join(installed, 'foundation/assets/skills/codebase-wiki')), false)
+    assert.equal(existsSync(join(installed, 'foundation/assets/skills/okf')), false)
     wikiChecks.push('real tarball and dependencies installed without workspace links; all asset paths and bytes match')
     const executable = join(installer, 'node_modules/.bin/repo-seed')
     function wikiRun(root: string, ...args: string[]): { code: number | null; result: Result } {
@@ -405,7 +408,7 @@ try {
       return { code: out.status, result: JSON.parse(out.stdout) }
     }
     const host = join(directory, 'wiki host'); mkdirSync(host)
-    const pack = join(installed, 'assets/wiki')
+    const pack = join(installed, 'foundation/assets/wiki')
     const packFiles = files(pack)
     const requiredRules = ['.belveth/entrance-snippet.md', '.belveth/SCHEMA.md', '.belveth/generate.md', '.belveth/refresh.md', ...['architecture', 'modules', 'flows', 'concepts', 'guides'].map(dir => `${dir}/.belveth/SCHEMA.md`)]
     for (const file of requiredRules) assert.ok(packFiles.includes(file), `Missing Pack contract: ${file}`)
@@ -417,7 +420,7 @@ try {
       const tree = unified().use(remarkParse).parse(readFileSync(join(installed, readme), 'utf8'))
       const links: string[] = []
       visit(tree, 'link', node => links.push(node.url))
-      assert.ok(links.includes(`assets/wiki/${entranceFile}`), `${readme}: missing Pack entrance route`)
+      assert.ok(links.includes(`foundation/assets/wiki/${entranceFile}`), `${readme}: missing Pack entrance route`)
     }
     for (const contentDir of ['wiki', 'knowledge', 'docs/knowledge']) {
       const root = contentDir === 'wiki' ? host : join(directory, contentDir.replaceAll('/', '-'))
@@ -438,7 +441,7 @@ try {
       assert.equal(existsSync(join(root, '.agents/notes')), false)
       for (const file of entryFiles) assert.equal(existsSync(join(root, file)), false, file)
       assert.equal(seeded.result.agentEntry!.written, true)
-      assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(join(installed, 'assets/references/okf.md')))
+      assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(join(installed, 'foundation/assets/references/okf.md')))
       for (const file of packFiles) assert.deepEqual(readFileSync(join(root, contentDir, file)), readFileSync(join(pack, file)), file)
       const links = checkResourceLinks(root, resources)
       const clean = wikiRun(root, 'lint'); assert.equal(clean.code, 0); assert.equal(clean.result.fileCount, 2)

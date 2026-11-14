@@ -12,8 +12,10 @@
   },
   "files": [
     "dist",
-    "src",
-    "assets",
+    "cli",
+    "foundation/src",
+    "src/modules",
+    "foundation/assets",
     "LICENSE",
     "NOTICE",
     "README.md",
@@ -24,7 +26,7 @@
   "scripts": {
     "build": "node build.mjs",
     "lint": "tsc --noEmit",
-    "test": "pnpm run build && node --import tsx --test --test-reporter=tap \"tests/**/*.test.ts\" && pnpm run test:domains",
+    "test": "pnpm run build && node --import tsx --test --test-reporter=tap \"tests/**/*.test.ts\" \"foundation/tests/**/*.test.ts\" && pnpm run test:domains",
     "prepack": "pnpm run build",
     "test:all": "node tests/acceptance/all.mjs",
     "test:domains": "vitest run",

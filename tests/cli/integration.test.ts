@@ -6,9 +6,9 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { gitBlobHash } from '../../src/foundation/workspace/git.ts';
-import { readMaterials } from '../../src/delivery.ts';
-import { parseMarkdown, visitMarkdown } from '../../src/foundation/formats/markdown.ts';
+import { gitBlobHash } from '../../foundation/src/workspace/git.ts';
+import { readMaterials } from '../../cli/delivery.ts';
+import { parseMarkdown, visitMarkdown } from '../../foundation/src/formats/markdown.ts';
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
 
@@ -22,7 +22,7 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
     symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(tool, 'node_modules'), 'dir');
     mkdirSync(join(root, 'node_modules/@belveth'), { recursive: true });
     symlinkSync(tool, join(root, 'node_modules/@belveth/repo-seed'), 'dir');
-    const defaults = parse(readFileSync(join(tool, 'assets/repo-seed-config.yml'), 'utf8'));
+    const defaults = parse(readFileSync(join(tool, 'foundation/assets/repo-seed-config.yml'), 'utf8'));
     writeHostConfig(root, { checks: ['docs', ...capabilities], docs: defaults.docs, ...(capabilities.includes('i18n') ? { i18n: defaults.i18n } : {}) });
     write('host/AGENTS.md', '# Host rules\n\nUse selected capabilities.\n');
     write('host/.gitignore', 'node_modules/\n');
@@ -32,7 +32,7 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
     }
     for (const [capability, skill] of [['notes', 'dsh-archive-agent-notes'], ['i18n', 'dsh-translate-docs']] as const) {
       if (capabilities.includes(capability)) continue;
-      for (const path of [`references/${capability}`, `skills/${skill}`]) rmSync(join(tool, 'assets', path), { recursive: true });
+      for (const path of [`references/${capability}`, `skills/${skill}`]) rmSync(join(tool, 'foundation/assets', path), { recursive: true });
     }
     const run = (...args: string[]) => {
       const result = spawnSync(process.execPath, [join(tool, 'dist/cli.js'), '--project', root, '--json', ...args], { encoding: 'utf8' });
@@ -62,13 +62,13 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
 
 test('conditional material sections preserve code and active reference-style navigation', t => {
   const { root, write } = host(t);
-  write('assets/repo-seed-config.yml', 'checks: [docs]\n');
-  mkdirSync(join(root, 'assets/skills'), { recursive: true });
+  write('foundation/assets/repo-seed-config.yml', 'checks: [docs]\n');
+  mkdirSync(join(root, 'foundation/assets/skills'), { recursive: true });
   const literal = '<!-- repo-seed:if notes -->\n[Literal](missing.md)\n<!-- repo-seed:endif -->';
   const indented = literal.split('\n').map(line => '    ' + line).join('\n');
   const source = '# Guide\n\n<!-- repo-seed:if i18n -->\n[Bilingual][rules]\n\n[rules]: i18n/rules.md?view=host#contract\n<!-- repo-seed:endif -->\n\n```md\n' + literal + '\n```\n\n' + indented + '\n\nInline `<!-- repo-seed:if i18n -->`.\n';
-  write('assets/references/guide.md', source);
-  write('assets/references/i18n/rules.md', '# Contract\n');
+  write('foundation/assets/references/guide.md', source);
+  write('foundation/assets/references/i18n/rules.md', '# Contract\n');
   const inactive = readMaterials(root, ['docs']).get('.agents/references/guide.md')!.toString();
   assert.ok(!inactive.includes('[Bilingual]'));
   assert.ok(!inactive.includes('[rules]:'));
@@ -81,7 +81,7 @@ test('conditional material sections preserve code and active reference-style nav
   assert.ok(active.includes(literal));
   assert.ok(active.includes(indented));
   assert.ok(!active.includes('\n<!-- repo-seed:if i18n -->\n'));
-  write('assets/references/guide.md', '# Guide\n\n[Ungated](i18n/rules.md)\n');
+  write('foundation/assets/references/guide.md', '# Guide\n\n[Ungated](i18n/rules.md)\n');
   assert.throws(() => readMaterials(root, ['docs']), /link to unselected capability.*capability section/);
 });
 
@@ -96,9 +96,9 @@ for (const [body, error] of [
 ] as const) {
   test(`malformed material condition fails before delivery: ${error.source}`, t => {
     const { root, write } = host(t);
-    write('assets/repo-seed-config.yml', 'checks: [docs]\n');
-    mkdirSync(join(root, 'assets/skills'), { recursive: true });
-    write('assets/references/guide.md', body);
+    write('foundation/assets/repo-seed-config.yml', 'checks: [docs]\n');
+    mkdirSync(join(root, 'foundation/assets/skills'), { recursive: true });
+    write('foundation/assets/references/guide.md', body);
     assert.throws(() => readMaterials(root, ['docs']), error);
   });
 }
@@ -111,10 +111,10 @@ for (const [selected, unselected, skill] of [
     const { root } = host(t);
     const tool = join(root, 'tool');
     mkdirSync(tool);
-    for (const directory of ['dist', 'assets']) cpSync(resolve(import.meta.dirname, '../..', directory), join(tool, directory), { recursive: true });
+    for (const directory of ['dist', 'foundation/assets']) cpSync(resolve(import.meta.dirname, '../..', directory), join(tool, directory), { recursive: true });
     cpSync(resolve(import.meta.dirname, '../../package.json'), join(tool, 'package.json'));
     symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(tool, 'node_modules'), 'dir');
-    writeHostConfig(root, { checks: [selected], ...(selected === 'i18n' ? { i18n: parse(readFileSync(join(tool, 'assets/repo-seed-config.yml'), 'utf8')).i18n } : {}) });
+    writeHostConfig(root, { checks: [selected], ...(selected === 'i18n' ? { i18n: parse(readFileSync(join(tool, 'foundation/assets/repo-seed-config.yml'), 'utf8')).i18n } : {}) });
     const run = (...args: string[]) => {
       const result = spawnSync(process.execPath, [join(tool, 'dist/cli.js'), '--project', root, '--json', 'init', ...args], { encoding: 'utf8' });
       assert.ifError(result.error);
@@ -123,7 +123,7 @@ for (const [selected, unselected, skill] of [
     assert.equal(run('--dry-run').code, 0);
     const targets = [`references/${unselected}`, `skills/${skill}`];
     for (const target of targets) {
-      const directory = join(tool, 'assets', target);
+      const directory = join(tool, 'foundation/assets', target);
       for (const nested of [false, true]) {
         const path = nested ? join(directory, 'broken-resource.md') : directory;
         const backup = join(tool, 'withheld-resource');
@@ -141,7 +141,7 @@ for (const [selected, unselected, skill] of [
         if (!nested) renameSync(backup, directory);
       }
     }
-    for (const target of targets) symlinkSync('missing-resource', join(tool, 'assets', target, 'broken-resource.md'), 'file');
+    for (const target of targets) symlinkSync('missing-resource', join(tool, 'foundation/assets', target, 'broken-resource.md'), 'file');
     const initialized = run();
     assert.equal(initialized.code, 0, JSON.stringify(initialized.result));
     assert.ok(existsSync(join(root, '.agents/references', selected)));
@@ -161,7 +161,7 @@ test('resource adaptation preserves every literal code example', () => {
   for (const [path, bytes] of readMaterials(resolve(import.meta.dirname, '../..'), ['docs', 'notes', 'i18n'])) {
     if (!path.endsWith('.md')) continue;
     const sourcePath = path.replace('.agents/', '');
-    const source = readFileSync(resolve(import.meta.dirname, '../../assets', sourcePath), 'utf8');
+    const source = readFileSync(resolve(import.meta.dirname, '../../foundation/assets', sourcePath), 'utf8');
     assert.deepEqual(literals(bytes.toString()), literals(source), path);
   }
 });
@@ -179,10 +179,10 @@ function host(t: { after: (fn: () => void) => void }) {
 
 test('resource relocation preserves URL suffixes, directory links and local fragments', t => {
   const { root, write } = host(t);
-  write('assets/repo-seed-config.yml', 'checks: [docs]\n');
-  write('assets/skills/example/SKILL.md', '# Example\n');
-  write('assets/references/guide.md', '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](notes/README.md?view=cli#format)\n');
-  write('assets/references/notes/README.md', '# Notes\n\n[Guide](../guide.md#guide)\n');
+  write('foundation/assets/repo-seed-config.yml', 'checks: [docs]\n');
+  write('foundation/assets/skills/example/SKILL.md', '# Example\n');
+  write('foundation/assets/references/guide.md', '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](notes/README.md?view=cli#format)\n');
+  write('foundation/assets/references/notes/README.md', '# Notes\n\n[Guide](../guide.md#guide)\n');
   const files = readMaterials(root, ['docs', 'notes', 'i18n']);
   assert.equal(files.get('.agents/references/guide.md')!.toString(), '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](notes/README.md?view=cli#format)\n');
   assert.equal(files.get('.agents/references/notes/README.md')!.toString(), '# Notes\n\n[Guide](../guide.md#guide)\n');
@@ -335,7 +335,7 @@ test('shared read aliases do not allow initialization writes or linked configura
 for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
   test(`adoption copies only selected resources: docs + ${capabilities.join(', ') || 'none'}`, t => {
     const { root, write, run } = host(t);
-    const defaults = parse(readFileSync(resolve(import.meta.dirname, '../../assets/repo-seed-config.yml'), 'utf8'));
+    const defaults = parse(readFileSync(resolve(import.meta.dirname, '../../foundation/assets/repo-seed-config.yml'), 'utf8'));
     writeHostConfig(root, { checks: ['docs', ...capabilities], docs: defaults.docs, ...(capabilities.includes('i18n') ? { i18n: defaults.i18n } : {}) });
     write('AGENTS.md', '# Host rules\n\nUse selected resources.\n');
     for (const args of [['init', '--quiet'], ['add', '.'], ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Baseline']]) {

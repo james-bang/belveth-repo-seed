@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { runGit } from '../../foundation/workspace/git.ts';
+import { runGit } from '../../../foundation/src/workspace/git.ts';
 import { existsSync, readdirSync } from 'node:fs';
-import { projectPath } from '../../foundation/workspace/paths.ts';
+import { projectPath } from '../../../foundation/src/workspace/paths.ts';
 
 /** Bind shared guidance to a host record tree without replacing existing archive state. */
 export function noteResources(root: string): Map<string, Buffer> {

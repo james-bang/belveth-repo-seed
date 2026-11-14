@@ -4,10 +4,10 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, symlinkSync, chmodSync, cpSync, readlinkSync, existsSync } from 'node:fs';
-import { readPack } from '../../src/foundation/adoption/read-tree.ts';
+import { readPack } from '../../foundation/src/adoption/read-tree.ts';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { defineOkfRule, runOkfRules } from '../../src/foundation/okf/run.ts';
+import { defineOkfRule, runOkfRules } from '../../foundation/src/okf/run.ts';
 const roots: string[] = [];
 after(() => { for (const root of roots) rmSync(root, { recursive: true, force: true }); });
 function host() { const root = mkdtempSync(join(tmpdir(), 'bv-test-')); roots.push(root); return root; }
@@ -176,11 +176,11 @@ test('Pack reader preserves hidden paths and exact bytes and rejects missing, un
   assert.throws(() => readPack(pack), /symlinks/);
 });
 test('editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective', async (t) => {
-  const isolated = host(); cpSync(resolve('dist'), join(isolated, 'dist'), { recursive: true }); cpSync(resolve('assets'), join(isolated, 'assets'), { recursive: true });
+  const isolated = host(); cpSync(resolve('dist'), join(isolated, 'dist'), { recursive: true }); cpSync(resolve('foundation/assets'), join(isolated, 'foundation/assets'), { recursive: true });
   put(isolated, 'package.json', '{"type":"module"}'); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   const root = host(); put(root, '.agents/repo-seed-config.yml', 'content:\n  dir: knowledge\npack: codebase-wiki\n');
-  const pack = join(isolated, 'assets/wiki'); const edited = '---\ntype: Overview\n---\n\n# Custom initial page\n';
-  const common = join(isolated, 'assets/references/okf.md'); const publicContract = '# Custom public contract\r\n';
+  const pack = join(isolated, 'foundation/assets/wiki'); const edited = '---\ntype: Overview\n---\n\n# Custom initial page\n';
+  const common = join(isolated, 'foundation/assets/references/okf.md'); const publicContract = '# Custom public contract\r\n';
   writeFileSync(common, publicContract);
   put(pack, 'OVERVIEW.md', edited); put(pack, 'new-section/.belveth/templates/new-page.md', 'new template\n');
   const cli = join(isolated, 'dist/cli.js');
@@ -261,7 +261,7 @@ test('read failure retains prior diagnostics and counts only completed documents
 test('a throwing rule reaches CLI exit 2 with partial results and never becomes a finding', async () => {
   const isolated = host(); const cli = join(isolated, 'cli.mjs');
   symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
-  await build({ entryPoints: [resolve('src/cli.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
+  await build({ entryPoints: [resolve('cli/main.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
     name: 'test-rule-failure', setup(builder) {
       builder.onLoad({ filter: /rules\/no-wiki-links\.ts$/ }, args => ({
         contents: readFileSync(args.path, 'utf8').replace("const source = typeof file.value", "if (file.data.okfDocName === 'b.md') throw new Error('injected rule failure');\n  const source = typeof file.value"),
@@ -355,14 +355,14 @@ test('seed plans independent public and Pack resources, preserves config and res
   put(root, oldContract, '# Host OKF customizations\n');
   const plan = run(root, 'init', '--dry-run'); assert.equal(plan.code, 0);
   assert.ok(!existsSync(join(root, '.agents/references/okf.md')));
-  const resources = [...readPack(resolve('assets/wiki')).keys()].map(path => join('wiki', path));
+  const resources = [...readPack(resolve('foundation/assets/wiki')).keys()].map(path => join('wiki', path));
   assert.ok(plan.result.entries.every((e: any) => e.kind === 'file'));
   assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/repo-seed-config.yml', '.agents/references/okf.md', ...resources].sort());
   assert.equal(run(root, 'init').code, 0); assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), original);
   assert.equal(readFileSync(join(root, oldContract), 'utf8'), '# Host OKF customizations\n');
-  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/references/okf.md')));
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('foundation/assets/references/okf.md')));
   rmSync(join(root, '.agents/references/okf.md')); assert.equal(run(root, 'init').code, 0);
-  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/references/okf.md')));
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('foundation/assets/references/okf.md')));
   assert.equal(existsSync(join(root, '.belveth')), false);
   assert.equal(existsSync(join(root, '.agents/skills')), false);
   assert.equal(existsSync(join(root, '.agents/notes')), false);
@@ -394,7 +394,7 @@ test('seed path constraints preserve existing content and reject external, null 
     assert.equal(run(local, 'init', '--no-agent-entry').code, 0);
     assert.equal(run(local, 'lint').code, 0);
   }
-  for (const content of ['knowledge', 'docs/knowledge', 'second']) assert.equal(readFileSync(join(local, content, 'OVERVIEW.md'), 'utf8'), readFileSync(resolve('assets/wiki/OVERVIEW.md'), 'utf8'));
+  for (const content of ['knowledge', 'docs/knowledge', 'second']) assert.equal(readFileSync(join(local, content, 'OVERVIEW.md'), 'utf8'), readFileSync(resolve('foundation/assets/wiki/OVERVIEW.md'), 'utf8'));
 });
 
 test('resolved project-root content is rejected with migration guidance by seed and lint', () => {
@@ -438,9 +438,10 @@ test('content roots cannot enter directories excluded from knowledge lint', () =
 
 test('a public contract write failure reports its path and the next seed retries', async () => {
   const isolated = host(); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
-  symlinkSync(resolve('assets'), join(isolated, 'assets'), 'dir');
+  mkdirSync(join(isolated, 'foundation'));
+  symlinkSync(resolve('foundation/assets'), join(isolated, 'foundation/assets'), 'dir');
   const cli = join(isolated, 'dist/cli.mjs');
-  await build({ entryPoints: [resolve('src/cli.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
+  await build({ entryPoints: [resolve('cli/main.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
     name: 'test-public-contract-write-failure', setup(builder) {
       builder.onLoad({ filter: /\/write\.ts$/ }, args => ({
         contents: readFileSync(args.path, 'utf8').replace("try { writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }", "try { if (entry.path === '.agents/references/okf.md') throw new Error('injected write failure'); writeFileSync(path, resources.get(entry.path)!, { flag: 'wx' }); }"),
@@ -465,5 +466,5 @@ test('a public contract write failure reports its path and the next seed retries
   assert.doesNotMatch(text.stdout, /Next steps:/);
   assert.match(text.stdout, /Root instructions: not written/);
   assert.equal(run(root, 'init').code, 0);
-  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('assets/references/okf.md')));
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('foundation/assets/references/okf.md')));
 });

@@ -1,5 +1,5 @@
 import { dirname, join, relative, sep } from 'node:path';
-import { present, projectPath, readOnlyProjectPath } from '../../foundation/workspace/paths.ts';
+import { present, projectPath, readOnlyProjectPath } from '../../../foundation/src/workspace/paths.ts';
 import { z } from 'zod';
 
 const nonempty = z.string().trim().min(1);

@@ -16,7 +16,7 @@ Status: implemented
 
 ## Decision
 
-可复用规则和模板由 [CLI 资源源树](../../../../assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../README.zh.md#acceptance-tests)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
+可复用规则和模板由 [CLI 资源源树](../../../../foundation/assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../README.zh.md#acceptance-tests)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
 
 每个可选模块都依赖公共基础。普通内容模块、base-docs 和开发方法没有其他必需能力；Notes 依赖 i18n，并保留双语三件套约定。开发方法绑定真实项目事实及命令，不要求 seed 模板位置。[能力检查](../../../../scripts/maintenance/verify-capabilities.ts)检查唯一归属、已声明依赖闭包、可识别的 TypeScript 与 Markdown 引用及检查交付。foundation 不能依赖上层模块，采用的稳定材料不能依赖迁移记录或未声明的 seed 维护材料。
 
@@ -26,9 +26,9 @@ Status: implemented
 
 [退出流程](../../../../scripts/maintenance/README.zh.md#exit)分别盘点交付文件与宿主产物、指定持续维护归属、检查前提、更新宿主路由及引用、恢复所属注册，并仅删除明确审查过的无用材料。普通内容、真实工程事实、业务行为、历史和归属声明在退出后保留。调整失败时只恢复本次文件及配置，再验证原组合。保留集合描述必需材料和保护，不代表全部保留工作流都继续新增内容。
 
-[停止新增 Notes](../../../../assets/references/notes/README.zh.md#stop-creating-notes)将新决定转交指定宿主归属，既有事实、生命周期和双语义务继续成立。外部决定不授权删除旧三件套，也不允许把旧决定改写成相反决定。原未来价值与替代规则继续适用；冻结历史保留字节、路径、三件套、仅追加封存、可信基线、入站链接及实际执行的验证。
+[停止新增 Notes](../../../../foundation/assets/references/notes/README.zh.md#stop-creating-notes)将新决定转交指定宿主归属，既有事实、生命周期和双语义务继续成立。外部决定不授权删除旧三件套，也不允许把旧决定改写成相反决定。原未来价值与替代规则继续适用；冻结历史保留字节、路径、三件套、仅追加封存、可信基线、入站链接及实际执行的验证。
 
-[i18n 退出](../../../../assets/references/i18n/maintenance.zh.md#leave-and-rejoin)分别处理活动范围、入站语言目标及 Git 合并属性，保留普通文档、译文、最后确认的 sidecar、历史及恢复 refs。重新采用先发现相对已记录基线的变化，再审查、同步并确认选定配对。不能假设普通 clone 会传递本地 snapshot refs 或 Git 注册。
+[i18n 退出](../../../../foundation/assets/references/i18n/maintenance.zh.md#leave-and-rejoin)分别处理活动范围、入站语言目标及 Git 合并属性，保留普通文档、译文、最后确认的 sidecar、历史及恢复 refs。重新采用先发现相对已记录基线的变化，再审查、同步并确认选定配对。不能假设普通 clone 会传递本地 snapshot refs 或 Git 注册。
 
 [替换](../../../../scripts/maintenance/README.zh.md#replace)先验证消费方的任务、输入、输出、失败行为、维护及历史保证，再撤销旧路由。宿主事实或命令绑定可以改变而不改稳定正文。宿主自有 Guide 方法只有在保留指南满足受众、前提、操作、结果、恢复及维护规则，并且真实任务可用时，才构成具体内容替换。包装、同名或成功的空检查器不能证明兼容。
 

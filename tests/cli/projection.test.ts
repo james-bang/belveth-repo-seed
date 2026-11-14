@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { builtins } from '../../src/builtins.ts';
-import { staticProjection } from '../../src/delivery.ts';
+import { builtins } from '../../cli/builtins.ts';
+import { staticProjection } from '../../cli/delivery.ts';
 
 test('projection shares one source and rejects competing targets before delivery', () => {
   const id = 'projection-fixture';

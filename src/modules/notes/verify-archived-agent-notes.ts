@@ -1,7 +1,7 @@
-import { checkResult, type Result } from '../../foundation/result.ts'
+import { checkResult, type Result } from '../../../foundation/src/result.ts'
 /** Verify and append-seal the frozen Agent Note archive. */
 
-import { runGit } from '../../foundation/workspace/git.ts'
+import { runGit } from '../../../foundation/src/workspace/git.ts'
 import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { AGENT_NOTE_CLASSES } from './agent-note-tree.ts'

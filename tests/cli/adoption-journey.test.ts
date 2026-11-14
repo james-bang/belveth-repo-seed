@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { permissionSkip } from './permissions.ts';
 import { parse } from 'yaml';
-import { parseMarkdown, visitMarkdown } from '../../src/foundation/formats/markdown.ts';
+import { parseMarkdown, visitMarkdown } from '../../foundation/src/formats/markdown.ts';
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
 function host(t: TestContext) {

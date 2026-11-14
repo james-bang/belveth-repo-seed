@@ -10,7 +10,7 @@ Status: implemented
 
 ## 决定
 
-Markdown 扫描范围与文档预算归 .agents/repo-seed-config.yml 的 docs 分区；双语范围归 i18n 分区，各自保留独立校验。根实例配置本仓库；[CLI 资源](../../../../assets)维护宿主模板的唯一可编辑源。初始化、验证、简报、暂存检查及配对合并从所选工作树或索引读取统一配置。
+Markdown 扫描范围与文档预算归 .agents/repo-seed-config.yml 的 docs 分区；双语范围归 i18n 分区，各自保留独立校验。根实例配置本仓库；[CLI 资源](../../../../foundation/assets)维护宿主模板的唯一可编辑源。初始化、验证、简报、暂存检查及配对合并从所选工作树或索引读取统一配置。
 
 [接入流程](../../../../README.zh.md#configuration-layout)绑定当前配置与规则。初始化保留已有配置原文，只读取唯一配置路径，不探测旧布局。仅选择 Wiki 的初始化交付配置、共享契约与 Pack，不交付共享文档材料。
 

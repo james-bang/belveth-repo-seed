@@ -61,7 +61,7 @@ The working-tree design collection and two obsolete proposals were retired after
 
 ## Document ownership
 
-This directory owns the history entrance and retirement evidence. The [historical ledger](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json"), [adaptation log](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md") and [completed designs](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed") retain their original bytes in Git. Current project explanations belong to [docs](../../README.md); delivered rules and templates belong to [CLI assets](../../../assets/).
+This directory owns the history entrance and retirement evidence. The [historical ledger](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Ffiles.json#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/files.json"), [adaptation log](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fchanges.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/changes.md") and [completed designs](README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed") retain their original bytes in Git. Current project explanations belong to [docs](../../README.md); delivered rules and templates belong to [CLI assets](../../../foundation/assets/).
 
 <a id="ownership"></a>
 
@@ -73,7 +73,7 @@ New formal evidence follows [engineering record rules](../README.md); routine ou
 
 ### 2026-11-12 · agent-experience
 
-The shared [agent-experience Skill](../../../assets/skills/agent-experience/SKILL.md) comes from `packages/preset/agent-preset/skills/agent-experience/SKILL.md` at deepseek-harness commit `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`. The file retains its original name and contents; import verification compared its bytes against that revision. [NOTICE](../../../NOTICE) includes the upstream MIT license and DeepSeek attribution. In the [package acceptance test](../../../tests/acceptance/package.ts), a host with only `docs` selected installed the tarball and ran `repo-seed init`. Its `.agents/skills/agent-experience/SKILL.md` matched this repository's shared source byte for byte.
+The shared [agent-experience Skill](../../../foundation/assets/skills/agent-experience/SKILL.md) comes from `packages/preset/agent-preset/skills/agent-experience/SKILL.md` at deepseek-harness commit `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`. The file retains its original name and contents; import verification compared its bytes against that revision. [NOTICE](../../../NOTICE) includes the upstream MIT license and DeepSeek attribution. In the [package acceptance test](../../../tests/acceptance/package.ts), a host with only `docs` selected installed the tarball and ran `repo-seed init`. Its `.agents/skills/agent-experience/SKILL.md` matched this repository's shared source byte for byte.
 
 ## Dev Note
 

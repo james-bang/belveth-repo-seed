@@ -136,7 +136,7 @@ Skill 告诉 Agent 何时行动、需要读什么、应调用哪个公开操作�
 
 命名规则和示例用于指导设计。真正改名时，需要列出已发布名称、采用副本、调用处和链接的旧新映射，并把名称迁移与源目录搬迁分开。对定制过 Skill 的宿主，维护者应能比较内容、迁移调用方、保留定制，最终只有一个活动名称可被发现。
 
-多个入口共享的运行逻辑归能力的 `src/`，Skill 需要时调用公开 CLI。仅供某个 Skill 直接执行的脚本可以放在该 Skill 的 `scripts/`，随它交付。`scripts/maintenance/` 用于开发 repo-seed 自身，宿主流程应能仅用安装包完成。Wiki 的 `SCHEMA.md` 指导 Agent 阅读内容目录。确有校验器消费机器可读 Schema 时，模块再交付对应文件。[Wiki 契约](../../assets/wiki/.belveth/SCHEMA.md)
+多个入口共享的运行逻辑归能力的 `src/`，Skill 需要时调用公开 CLI。仅供某个 Skill 直接执行的脚本可以放在该 Skill 的 `scripts/`，随它交付。`scripts/maintenance/` 用于开发 repo-seed 自身，宿主流程应能仅用安装包完成。Wiki 的 `SCHEMA.md` 指导 Agent 阅读内容目录。确有校验器消费机器可读 Schema 时，模块再交付对应文件。[Wiki 契约](../../foundation/assets/wiki/.belveth/SCHEMA.md)
 
 <a id="journey"></a>
 
@@ -170,7 +170,7 @@ flowchart LR
 
 升级时，先安装目标包版本，查看 `resources diff`，对缺失项预览初始化，对已有差异人工审阅合入。双向比较只能说明内容不同，无法归因于宿主或包。已删除、已改名的旧路径不在当前投影中，需要按发行迁移映射处理。有意定制的文件可以继续显示 `different`。改变能力选择时，要审阅既有根入口和链接。归档状态和 Git 历史始终由各自的专门规则校验。
 
-先交付资源，再发布根入口。预检失败时宿主应保持原样。后续写入中断则可能留下已创建或部分写入的资源。应报告路径和根写入结果，维护者只修复确认不完整的文件，再预览并重试。已有 Notes 痕迹的仓库缺归档清单时应从可信历史恢复。只有真正首次采用 Notes 的宿主才可初始化空清单。[根入口发布](../../src/foundation/adoption/root-integration.ts) · [Notes 初始化](../../src/modules/notes/resources.ts)
+先交付资源，再发布根入口。预检失败时宿主应保持原样。后续写入中断则可能留下已创建或部分写入的资源。应报告路径和根写入结果，维护者只修复确认不完整的文件，再预览并重试。已有 Notes 痕迹的仓库缺归档清单时应从可信历史恢复。只有真正首次采用 Notes 的宿主才可初始化空清单。[根入口发布](../../foundation/src/adoption/root-integration.ts) · [Notes 初始化](../../src/modules/notes/resources.ts)
 
 <a id="seal"></a>
 
@@ -202,7 +202,7 @@ sequenceDiagram
 
 先准备文件。Notes 管主记录的生命周期与归档日期、整组迁移和活动入站链接修复。若宿主选择了双语维护，由宿主独立加载的 Foundation 指引负责提醒维护者同步对侧元数据并在审阅后重记配对。被选中的两份正文必须具有同一归档日期。封存命令消费已准备好的字节。翻译、内容取舍与审阅由人或 Agent 完成。
 
-Notes 提供原活动路径、候选文件组、可信基线信息，以及能校验一组相关正文的领域函数。应用层用原路径匹配宿主 i18n 范围，取候选文件的实际字节核验两份正文及其确认记录，再调用 Notes 校验相关正文的归档元数据。因此目标归档目录的忽略规则不能跳过准备检查，仅在当前清单手写一项也不能证明该组属于既有冻结历史。[封存编排](../../src/seal-notes.ts) · [Notes 校验器](../../src/modules/notes/archived-agent-notes.ts)
+Notes 提供原活动路径、候选文件组、可信基线信息，以及能校验一组相关正文的领域函数。应用层用原路径匹配宿主 i18n 范围，取候选文件的实际字节核验两份正文及其确认记录，再调用 Notes 校验相关正文的归档元数据。因此目标归档目录的忽略规则不能跳过准备检查，仅在当前清单手写一项也不能证明该组属于既有冻结历史。[封存编排](../../cli/seal-notes.ts) · [Notes 校验器](../../src/modules/notes/archived-agent-notes.ts)
 
 | 场景 | 应看到的结果 |
 |---|---|
@@ -210,7 +210,7 @@ Notes 提供原活动路径、候选文件组、可信基线信息，以及能�
 | 新记录原路径命中范围 | 缺对侧、确认过期、结构错误或日期不一致，都阻止封存写入。维护者修复点名文件，仍以可信基线重试 |
 | 可信基线已有封存 | 校验成员及哈希，篡改、缺失、事后追加附件都会失败。后来启用 i18n，也不会重开冻结历史的翻译审查 |
 
-现有代码已经把封存前检查放在应用层，但 Notes 的 Skill 和规则还写有双语分支。目标是把这些指令迁出 Notes 交付包，并让维护者从宿主独立的 i18n 入口就能发现相应工作。模块协议因此无需 `supportsI18n` 或语言回调，跨能力组合只出现在发行版封存命令的明确位置。[现有归档 Skill](../../assets/skills/dsh-archive-agent-notes/SKILL.md) · [封存场景](../../tests/cli/seal-notes.test.ts)
+现有代码已经把封存前检查放在应用层，但 Notes 的 Skill 和规则还写有双语分支。目标是把这些指令迁出 Notes 交付包，并让维护者从宿主独立的 i18n 入口就能发现相应工作。模块协议因此无需 `supportsI18n` 或语言回调，跨能力组合只出现在发行版封存命令的明确位置。[现有归档 Skill](../../foundation/assets/skills/dsh-archive-agent-notes/SKILL.md) · [封存场景](../../tests/cli/seal-notes.test.ts)
 
 <a id="extend"></a>
 
@@ -235,7 +235,7 @@ Notes 提供原活动路径、候选文件组、可信基线信息，以及能�
 
 ## 从当前仓库迁移
 
-现有发行版已有 Foundation 分区和 Notes、Wiki 的领域代码。CLI 选择和交接、共享材料发现、包路径及开发仓库的根别名仍编码了具体模块或位置。实施可分批进行，每批保留行为基线、聚焦一项改动、独立审查并单独提交。[当前架构](../architecture.zh.md#responsibilities) · [CLI 选择](../../src/cli.ts) · [材料发现](../../src/foundation/adoption/materials.ts)
+现有发行版已有 Foundation 分区和 Notes、Wiki 的领域代码。CLI 选择和交接、共享材料发现、包路径及开发仓库的根别名仍编码了具体模块或位置。实施可分批进行，每批保留行为基线、聚焦一项改动、独立审查并单独提交。[当前架构](../architecture.zh.md#responsibilities) · [CLI 选择](../../cli/main.ts) · [材料发现](../../foundation/src/adoption/materials.ts)
 
 ### 实施起点与提交方式
 

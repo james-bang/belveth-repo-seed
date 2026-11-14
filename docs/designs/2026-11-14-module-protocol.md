@@ -136,7 +136,7 @@ A Skill tells an agent when to act, what to read and which public operation to r
 
 The convention and examples guide naming. An actual rename requires an old-to-new mapping for shipped names, adopted copies, invocations and links. Stage name changes separately from moving source directories. A host with a customized Skill must be able to compare it, migrate callers, and retain the customization with one discoverable active name.
 
-A reusable runtime operation belongs in the owner’s `src/` and is invoked through the public CLI when a Skill needs it. A script that only one delivered Skill directly executes can live under that Skill’s `scripts/` and travel with it. `scripts/maintenance/` is for developing repo-seed itself. A host workflow must be able to execute using the installed package. Wiki’s `SCHEMA.md` guides an agent reading the content tree. A machine-readable schema belongs in the module when a real validator consumes it. [Wiki contract](../../assets/wiki/.belveth/SCHEMA.md)
+A reusable runtime operation belongs in the owner’s `src/` and is invoked through the public CLI when a Skill needs it. A script that only one delivered Skill directly executes can live under that Skill’s `scripts/` and travel with it. `scripts/maintenance/` is for developing repo-seed itself. A host workflow must be able to execute using the installed package. Wiki’s `SCHEMA.md` guides an agent reading the content tree. A machine-readable schema belongs in the module when a real validator consumes it. [Wiki contract](../../foundation/assets/wiki/.belveth/SCHEMA.md)
 
 <a id="journey"></a>
 
@@ -170,7 +170,7 @@ On first use, the maintainer installs the package in an existing repository, pre
 
 On upgrade, install the chosen package version, inspect `resources diff`, preview missing resources, and merge reviewed differences into local copies. A two-way comparison alone cannot attribute a change to the host or the package. Retired or renamed paths fall outside the current projection and require the release’s migration mapping. An intentionally customized file can continue to show `different`. Scope changes require reviewing existing root guidance and links. Archive state and Git history remain under their domain-specific checks.
 
-Root publication follows resource delivery. A failed preflight leaves the host untouched. A later interruption can leave created or partially written resources. Report the paths and root-write result, recover only files identified as incomplete, then preview and retry. A missing archive manifest in a repository with Notes evidence calls for restoration from trusted history. Only a genuinely new Notes host may initialize an empty manifest. [Root publication](../../src/foundation/adoption/root-integration.ts) · [Notes initialization](../../src/modules/notes/resources.ts)
+Root publication follows resource delivery. A failed preflight leaves the host untouched. A later interruption can leave created or partially written resources. Report the paths and root-write result, recover only files identified as incomplete, then preview and retry. A missing archive manifest in a repository with Notes evidence calls for restoration from trusted history. Only a genuinely new Notes host may initialize an empty manifest. [Root publication](../../foundation/src/adoption/root-integration.ts) · [Notes initialization](../../src/modules/notes/resources.ts)
 
 <a id="seal"></a>
 
@@ -202,7 +202,7 @@ sequenceDiagram
 
 The archive workflow first prepares the files. Notes owns the primary’s lifecycle and archive date, the move with all attachments, and repair of active inbound links. When the host has selected bilingual maintenance, its independently loaded Foundation guidance directs the corresponding metadata edit and re-recording of the pair after review. For a selected pair the dates must agree. The seal command consumes prepared bytes. Translation, editorial approval and content generation remain human or agent work.
 
-Notes exposes the original active path, candidate group, trusted baseline and a domain validator for one or more related record bodies. The application tests the original path against the host’s i18n selection, uses the actual candidate bytes to check both texts and their confirmation, and asks Notes to validate the related archive metadata. Archive exclusions therefore cannot bypass preparation. A local manifest entry alone cannot prove a group is already frozen. [Sealing composition](../../src/seal-notes.ts) · [Notes validator](../../src/modules/notes/archived-agent-notes.ts)
+Notes exposes the original active path, candidate group, trusted baseline and a domain validator for one or more related record bodies. The application tests the original path against the host’s i18n selection, uses the actual candidate bytes to check both texts and their confirmation, and asks Notes to validate the related archive metadata. Archive exclusions therefore cannot bypass preparation. A local manifest entry alone cannot prove a group is already frozen. [Sealing composition](../../cli/seal-notes.ts) · [Notes validator](../../src/modules/notes/archived-agent-notes.ts)
 
 | Case | Required outcome |
 |---|---|
@@ -210,7 +210,7 @@ Notes exposes the original active path, candidate group, trusted baseline and a 
 | New group inside the selected scope | A missing counterpart, stale confirmation, invalid structure or mismatched dates stops the write. The maintainer repairs the identified files and retries against the trusted baseline. |
 | Already sealed against the trusted baseline | Verify membership and hashes. Changed, missing or late-added attachments fail. Enabling i18n later does not reopen frozen text for translation review. |
 
-The code already places the preparation check in the application layer. Today the Notes Skill and rules also contain their own bilingual branches. The target removes those instructions from the Notes delivery and makes the host’s independent i18n entry sufficient to discover the work. The public module protocol therefore needs neither `supportsI18n` nor a language callback. The composition remains a small, visible dependency of the shipped seal command. [Current archive Skill](../../assets/skills/dsh-archive-agent-notes/SKILL.md) · [Sealing scenarios](../../tests/cli/seal-notes.test.ts)
+The code already places the preparation check in the application layer. Today the Notes Skill and rules also contain their own bilingual branches. The target removes those instructions from the Notes delivery and makes the host’s independent i18n entry sufficient to discover the work. The public module protocol therefore needs neither `supportsI18n` nor a language callback. The composition remains a small, visible dependency of the shipped seal command. [Current archive Skill](../../foundation/assets/skills/dsh-archive-agent-notes/SKILL.md) · [Sealing scenarios](../../tests/cli/seal-notes.test.ts)
 
 <a id="extend"></a>
 
@@ -235,7 +235,7 @@ The eight governance topics below test the design’s reach. Notes, Wiki and Fou
 
 ## Migration from the current tree
 
-The current release already has separate Foundation domains and Notes and Wiki code. Central CLI selection and guidance, shared asset discovery, package paths and development aliases still encode their names or locations. The proposed work can ship in batches with a baseline, a focused change, an independent review and an attributable commit per batch. [Current architecture](../architecture.md#responsibilities) · [CLI selection](../../src/cli.ts) · [Material discovery](../../src/foundation/adoption/materials.ts)
+The current release already has separate Foundation domains and Notes and Wiki code. Central CLI selection and guidance, shared asset discovery, package paths and development aliases still encode their names or locations. The proposed work can ship in batches with a baseline, a focused change, an independent review and an attributable commit per batch. [Current architecture](../architecture.md#responsibilities) · [CLI selection](../../cli/main.ts) · [Material discovery](../../foundation/src/adoption/materials.ts)
 
 ### Starting point and commit sequence
 

@@ -10,10 +10,13 @@ docs:
     - docs/**/*.md
     - .agents/notes/**/*.md
     - README*.md
-    - assets/README*.md
-    - assets/references/**/*.md
-    - assets/skills/**/*.md
-    - assets/references/notes/**/*.md
+    - foundation/assets/README*.md
+    - foundation/assets/references/**/*.md
+    - foundation/assets/skills/**/*.md
+    - foundation/assets/references/notes/**/*.md
+    - foundation/src/**/*.md
+    - foundation/tests/**/*.md
+    - cli/**/*.md
     - src/**/*.md
     - scripts/maintenance/**/*.md
     - tests/**/*.md
@@ -21,7 +24,7 @@ docs:
     - .agents/notes/archived/**
   budgets:
     AGENTS.md: 1950
-    assets/references/documentation-standard.md: 1320
+    foundation/assets/references/documentation-standard.md: 1320
 i18n:
   include:
     - "**/[Rr][Ee][Aa][Dd][Mm][Ee].md"
@@ -30,10 +33,10 @@ i18n:
     - "[Ss][Aa][Ff][Ee][Tt][Yy].md"
     - .agents/notes/**/*.md
     - docs/**/*.md
-    - assets/references/notes/**/*.md
-    - assets/references/documentation-standard.md
-    - assets/references/i18n/*.md
-    - src/foundation/i18n/merge-setup.md
+    - foundation/assets/references/notes/**/*.md
+    - foundation/assets/references/documentation-standard.md
+    - foundation/assets/references/i18n/*.md
+    - foundation/src/i18n/merge-setup.md
   ignore:
     - .agents/notes/archived/**
     - "**/node_modules/**"
@@ -50,10 +53,10 @@ i18n:
     - docs/AGENTS.md
     - .agents/notes/AGENTS.md
     - .agents/notes/implemented/AGENTS.md
-    - assets/references/i18n/style-samples.md
-    - assets/references/i18n/terminology.md
-    - assets/references/i18n/translation-prompt.md
-    - assets/references/notes/implemented.md
-    - assets/references/notes/archiving.md
+    - foundation/assets/references/i18n/style-samples.md
+    - foundation/assets/references/i18n/terminology.md
+    - foundation/assets/references/i18n/translation-prompt.md
+    - foundation/assets/references/notes/implemented.md
+    - foundation/assets/references/notes/archiving.md
   terminology: .agents/references/i18n/terminology.md
   prompt: .agents/references/i18n/translation-prompt.md

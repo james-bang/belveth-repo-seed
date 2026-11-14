@@ -12,7 +12,7 @@ Status: implemented
 
 ## 决定
 
-[根 docs](../../../../docs/README.zh.md)是实际目录，维护当前项目架构。[CLI 资源](../../../../assets)继续作为交付规则与模板的可编辑源。[来源引入入口](../../../../docs/records/source-import/README.zh.md)维护分版本 Git 证据；[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护该存储边界。已完成设计及撤回提案归 Git 历史，不再作为活动入口。
+[根 docs](../../../../docs/README.zh.md)是实际目录，维护当前项目架构。[CLI 资源](../../../../foundation/assets)继续作为交付规则与模板的可编辑源。[来源引入入口](../../../../docs/records/source-import/README.zh.md)维护分版本 Git 证据；[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护该存储边界。已完成设计及撤回提案归 Git 历史，不再作为活动入口。
 
 包 README 维护命令、配置及诊断语义，docs/architecture.md 维护内部职责。源码与测试目录不设置 README 页面，根指南维护开发命令、测试发现及验收边界。共享规则与 Skills 链接发布包 README，内部导航指向实际源码目录。Git 集成说明及正式检查样例继续跟随消费方。
 
