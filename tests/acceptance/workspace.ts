@@ -60,7 +60,7 @@ try {
   for (const name of ['README.md', 'README.zh.md', 'README.i18n.yaml']) assert.ok(!existsSync(join(seed, '.agents', name)), name)
   assert.ok(!existsSync(join(seed, 'migration')), 'source checkout must retire the root migration directory')
   mkdirSync(root)
-  for (const name of ['docs', '.agents', '.github', 'src', 'modules', 'foundation', 'cli', 'tests', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
+  for (const name of ['docs', '.agents', '.github', 'modules', 'foundation', 'cli', 'tests', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
   for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.gitignore', 'build.mjs', 'tsconfig.json', 'vitest.config.ts']) cpSync(join(seed, name), join(root, name))
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
   const projects = JSON.parse(run('independent checkout discovers one root package', 'pnpm', ['-r', 'list', '--depth', '-1', '--json']))
@@ -91,15 +91,10 @@ try {
   assert.ok(!lstatSync(join(root, '.agents')).isSymbolicLink())
   assert.ok(!lstatSync(join(root, '.agents/notes')).isSymbolicLink())
   assert.ok(!lstatSync(join(root, '.agents/repo-seed-config.yml')).isSymbolicLink())
-  for (const name of ['references', 'skills']) {
-    const alias = join(root, '.agents', name)
-    assert.ok(lstatSync(alias).isSymbolicLink())
-    assert.equal(readlinkSync(alias), `../foundation/assets/${name}`)
-    assert.equal(realpathSync(alias), join(root, 'foundation/assets', name))
-  }
-  const aliases = run('ordinary clone retains committed shared aliases', 'git', ['ls-tree', 'HEAD', '--', '.agents/references', '.agents/skills'])
-  assert.equal(aliases.trim().split('\n').length, 2)
+  const aliases = run('ordinary clone retains committed shared aliases', 'git', ['ls-tree', '-r', 'HEAD', '--', '.agents/references', '.agents/skills'])
   assert.ok(aliases.trim().split('\n').every(line => line.startsWith('120000 blob ')))
+  assert.equal(realpathSync(join(root, '.agents/references/notes')), join(root, 'modules/notes/assets/references/notes'))
+  assert.equal(realpathSync(join(root, '.agents/skills/dsh-translate-docs')), join(root, 'foundation/assets/skills/dsh-translate-docs'))
   assert.ok(lstatSync(join(root, 'docs')).isDirectory())
   assert.ok(!lstatSync(join(root, 'docs')).isSymbolicLink())
   assert.ok(existsSync(join(root, 'scripts/maintenance/verify-capabilities.ts')))
@@ -129,10 +124,10 @@ try {
   run('built clone exposes Repo Seed', process.execPath, ['dist/cli.js', '--help'], 0, 'Usage: repo-seed')
   run('built clone exposes init', process.execPath, ['dist/cli.js', 'init', '--help'], 0, '--dry-run')
   cli('fresh clone reads shared translation inputs', ['i18n', 'check-prompt'])
-  cli('cached shared source pair is checked after clone', ['i18n', 'check', '--cached', 'foundation/assets/references/notes/README.md'])
-  const sharedBeforeInit = original('foundation/assets/references/notes/README.md')
+  cli('cached shared source pair is checked after clone', ['i18n', 'check', '--cached', 'modules/notes/assets/references/notes/README.md'])
+  const sharedBeforeInit = original('modules/notes/assets/references/notes/README.md')
   cli('init cannot write through shared aliases', ['init'], 2, 'Symlink is not supported')
-  assert.equal(original('foundation/assets/references/notes/README.md'), sharedBeforeInit)
+  assert.equal(original('modules/notes/assets/references/notes/README.md'), sharedBeforeInit)
   for (const revision of archiveRevisions) run(`retained archive survives an ordinary clone: ${revision}`, 'git', ['merge-base', '--is-ancestor', revision, 'HEAD'])
   const historicalTargets = new Set<string>()
   for (const file of markdownFiles(root)) {
@@ -210,16 +205,16 @@ try {
     write('scripts/maintenance/README.md', original('scripts/maintenance/README.md') + '\nA script paragraph split\nacross physical lines.\n')
     pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
-  const referenceAlias = join(root, '.agents/references')
+  const referenceAlias = join(root, '.agents/references/i18n')
   rmSync(referenceAlias)
-  symlinkSync('../foundation/assets/wiki', referenceAlias, 'dir')
+  symlinkSync('../../modules/wiki/assets/pack', referenceAlias, 'dir')
   try {
     pnpm('daily resource check rejects a wrong shared alias', 'verify-resources', [], 1, 'Shared alias')
   } finally {
     rmSync(referenceAlias)
-    symlinkSync('../foundation/assets/references', referenceAlias, 'dir')
+    symlinkSync('../../foundation/assets/references/i18n', referenceAlias, 'dir')
   }
-  const sharedGuide = 'foundation/assets/references/notes/README.md'
+  const sharedGuide = 'modules/notes/assets/references/notes/README.md'
   mutate(sharedGuide, () => {
     write(sharedGuide, original(sharedGuide) + '\n[Broken](missing-shared-reference.md)\n')
     pnpm('shared source links are checked through the aggregate', 'test:docs', [], 1, 'missing-shared-reference.md')

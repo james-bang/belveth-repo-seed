@@ -1,0 +1,1 @@
+../../foundation/assets/references/documentation-standard.zh.md

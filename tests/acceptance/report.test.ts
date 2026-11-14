@@ -30,7 +30,7 @@ for (const [entry, report, workspace] of [
       t.after(() => rmSync(root, { recursive: true, force: true }))
       const acceptance = join(root, 'tests/acceptance')
       cpSync(import.meta.dirname, acceptance, { recursive: true })
-      for (const directory of ['src', 'cli', 'modules']) symlinkSync(resolve(directory), join(root, directory), 'dir')
+      for (const directory of ['cli', 'modules']) symlinkSync(resolve(directory), join(root, directory), 'dir')
       mkdirSync(join(root, 'foundation'))
       symlinkSync(resolve('foundation/src'), join(root, 'foundation/src'), 'dir')
       symlinkSync(resolve(import.meta.dirname, '../helpers'), join(root, 'tests/helpers'), 'dir')

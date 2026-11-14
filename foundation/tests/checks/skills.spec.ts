@@ -63,3 +63,14 @@ it('checks invocation policy for a canonical source selected through the root Sk
   expect(result.files).toEqual(['foundation/assets/skills/manual-skill/SKILL.md', 'foundation/assets/skills/manual-skill/agents/openai.yaml'])
   expect(result.diagnostics?.[0]?.message).toContain('manual-only')
 })
+
+it.each(['.agents/skills', '.agents/skills/manual/agents', '.agents/skills/manual/SKILL.md', '.agents/skills/manual/agents/openai.yaml'])('rejects external and dangling metadata paths at %s', path => {
+  const root = fixtureRoot(), outside = fixtureRoot()
+  writeSkill(root, 'manual', '')
+  const local = join(root, path), target = join(outside, 'resource')
+  renameSync(local, target)
+  symlinkSync(target, local)
+  expect(() => collectSkillInvocationMetadataViolations(root)).toThrow(/outside project/)
+  rmSync(target, { recursive: true })
+  expect(() => collectSkillInvocationMetadataViolations(root)).toThrow(/ENOENT/)
+})

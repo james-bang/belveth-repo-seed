@@ -5,9 +5,9 @@ import { checkResult, type Result } from '../foundation/src/result.ts'
 import { validatePairContent } from '../foundation/src/i18n/pair-content.ts'
 import { translationPairPaths } from '../foundation/src/i18n/translation-pairing-record.ts'
 import { parseTranslationPairingManifest, translationPairSourcePredicate } from '../foundation/src/i18n/translation-pairing.ts'
-import { validateArchiveDocuments } from '../src/modules/notes/archived-agent-notes.ts'
-import { noteRecordFiles } from '../src/modules/notes/record-files.ts'
-import { checkArchive, readArchiveArtifacts, readArchiveBaseline } from '../src/modules/notes/verify-archived-agent-notes.ts'
+import { validateArchiveDocuments } from '../modules/notes/src/archived-agent-notes.ts'
+import { noteRecordFiles } from '../modules/notes/src/record-files.ts'
+import { checkArchive, readArchiveArtifacts, readArchiveBaseline } from '../modules/notes/src/verify-archived-agent-notes.ts'
 
 export function sealNotes(root: string, base: string, config: { checks: string[]; i18n?: unknown }): Result {
   if (!config.checks.includes('i18n')) return checkArchive(root, true, base)

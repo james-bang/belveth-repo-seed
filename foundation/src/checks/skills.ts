@@ -6,7 +6,7 @@ import { checkResult, type Result } from '../result.ts'
 
 import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
-import { inside } from '../workspace/paths.ts'
+import { inside, readOnlyProjectPath } from '../workspace/paths.ts'
 import { load } from 'js-yaml'
 
 
@@ -31,10 +31,10 @@ function parseSkillFrontmatter(source: string): Record<string, unknown> {
 
 /** Find repository skill directories that carry Codex product metadata. */
 function skillDirectories(root: string): string[] {
-  const skillsRoot = resolve(root, '.agents/skills')
+  const skillsRoot = readOnlyProjectPath(root, '.agents/skills')
   if (!existsSync(skillsRoot)) return []
   return readdirSync(skillsRoot, { withFileTypes: true })
-    .filter(entry => entry.isDirectory() && existsSync(resolve(skillsRoot, entry.name, 'agents/openai.yaml')))
+    .filter(entry => (entry.isDirectory() || entry.isSymbolicLink()) && existsSync(readOnlyProjectPath(root, join('.agents/skills', entry.name, 'agents/openai.yaml'))))
     .map(entry => entry.name)
     .sort()
 }
@@ -49,8 +49,8 @@ export function collectSkillInvocationMetadataViolations(root: string): string[]
 
   for (const skill of skillDirectories(root)) {
     const relativeRoot = `.agents/skills/${skill}`
-    const skillFile = resolve(root, relativeRoot, 'SKILL.md')
-    const openaiFile = resolve(root, relativeRoot, 'agents/openai.yaml')
+    const skillFile = readOnlyProjectPath(root, join(relativeRoot, 'SKILL.md'))
+    const openaiFile = readOnlyProjectPath(root, join(relativeRoot, 'agents/openai.yaml'))
     if (!existsSync(skillFile)) {
       violations.push(`${relativeRoot}: agents/openai.yaml has no sibling SKILL.md`)
       continue

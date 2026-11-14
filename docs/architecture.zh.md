@@ -25,7 +25,7 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 |---|---|
 | [CLI](../cli/main.ts) | 确定宿主与包路径，固定组合调用和资源计划，呈现结果与退出码 |
 | [Foundation](#foundation) | 六组共享文档表达、宿主访问、OKF、i18n、配置化检查与接入交付，公共结果连接操作 |
-| [Wiki](../modules/wiki/) 与 [Notes](../src/modules/notes/) | 维护模块政策、文件范围和专属资源，调用 foundation |
+| [Wiki](../modules/wiki/) 与 [Notes](../modules/notes/) | 维护模块政策、文件范围和专属资源，调用 foundation |
 | [检查执行器](../foundation/src/checks/run.ts) | 独立执行传入函数，保留问题诊断与实际覆盖 |
 | [接入交付](../foundation/src/adoption/materials.ts)与[初始化](../foundation/src/adoption/write.ts) | 适配安装后的链接，应用选定计划并保留宿主已有文件 |
 | 宿主文件与 Git | 保留编写内容、已审配对快照和受保护 Notes 历史 |
@@ -71,9 +71,9 @@ i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象�
 
 ## 本仓库文档
 
-仓库根目录就是 @belveth/repo-seed 包。唯一包清单及锁文件 importer 维护构建与依赖，唯一 TypeScript 项目纳入 cli、foundation、modules/wiki、src/modules/notes、tests 和维护脚本。发布白名单包含运行源码、资源与许可材料，排除根项目 AGENTS、docs、scripts、tests 及实际 .agents 数据。pnpm-workspace.yaml 仅保留 esbuild 安装政策，独立检出验收确认 pnpm 恰好发现一个包。
+仓库根目录就是 @belveth/repo-seed 包。唯一包清单及锁文件 importer 维护构建与依赖，唯一 TypeScript 项目纳入 cli、foundation、modules、tests 和维护脚本。发布白名单包含运行源码、资源与许可材料，排除根项目 AGENTS、docs、scripts、tests 及实际 .agents 数据。pnpm-workspace.yaml 仅保留 esbuild 安装政策，独立检出验收确认 pnpm 恰好发现一个包。
 
-根 docs 描述本项目，包内 assets 定义其他项目可以采用的内容。仅根 .agents/references 和 .agents/skills 通过相对目录软链接指向 foundation/assets/references 和 foundation/assets/skills。共享规则在实际源路径编辑并导航。根 docs/i18n 范围只选择这些路径一次，cached 检查也使用相同路径。根 .agents/repo-seed-config.yml 保留实际设置，foundation/assets/repo-seed-config.yml 是默认模板。实际 Notes 和冻结归档状态仍是 .agents/notes 下的实文件；共享 Notes 规则归 foundation/assets/references/notes。
+根 docs 描述本项目，包内 assets 定义其他项目可以采用的内容。根 .agents/references 和 .agents/skills 下的各项通过相对链接指向 Foundation 或所属模块。共享规则在实际源路径编辑并导航。根 docs/i18n 范围只选择这些路径一次，cached 检查也使用相同路径。根 .agents/repo-seed-config.yml 保留实际设置，foundation/assets/repo-seed-config.yml 是默认模板。实际 Notes 和冻结归档状态仍是 .agents/notes 下的实文件；共享 Notes 规则归 modules/notes/assets/references/notes。
 
 Agent 与工具共用选定的[术语](../foundation/assets/references/i18n/terminology.md)及[模板](../foundation/assets/references/i18n/translation-prompt.md)。只读翻译输入别名必须解析到项目内，配置与资源写入继续拒绝软链接。其他宿主按能力获得适配链接的普通文件副本：Notes 规则及其归档 Skill、i18n 参考及其手动 Skill，加上公共方法。接入交付先投影带能力条件的源区块，再适配链接；新交付材料不含指向未选能力的可见链接。保留的链接继续正常校验，选定的运行时输入绝不回退。选择变化时，已有采用副本需要审查刷新。默认 i18n 范围覆盖 README/docs，各宿主显式加入需要配对的 Notes 记录。停更译文附件不要求 i18n；重新启用时先检查并审阅漂移，再确认。交付资源校验器在临时宿主检查这些副本；工作区验收另行检查开发别名与已提交 clone 恢复。
 

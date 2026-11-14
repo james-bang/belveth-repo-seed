@@ -6,7 +6,7 @@ import { initializationGuidance } from '../foundation/src/adoption/guidance.ts';
 import type { HostConfig, ModuleDefinition } from '../foundation/src/module.ts';
 import { documentChecks } from '../foundation/src/checks/docs/run.ts';
 import { pairingChecks } from '../foundation/src/i18n/verify-translation-pairing.ts';
-import { notesModule } from '../src/modules/notes/module.ts';
+import { notesModule } from '../modules/notes/module.ts';
 import { wikiModule } from '../modules/wiki/module.ts';
 
 export const builtins: ModuleDefinition[] = [
@@ -21,7 +21,10 @@ export const builtins: ModuleDefinition[] = [
         context.output(sealNotes(root, options.base, context.config(root)));
       });
   } },
-  { id: 'i18n', sharedMethods: true, materials: ['foundation/assets/references/i18n', 'foundation/assets/skills/dsh-translate-docs'], entry(_root, _pkg, config, command) {
+  { id: 'i18n', sharedMethods: true, materials: [
+    { source: 'foundation/assets/references/i18n', destination: '.agents/references/i18n' },
+    { source: 'foundation/assets/skills/dsh-translate-docs', destination: '.agents/skills/dsh-translate-docs' },
+  ], entry(_root, _pkg, config, command) {
     return { snippet: 'Follow [bilingual maintenance](.agents/references/i18n/maintenance.md) within the scope declared in .agents/repo-seed-config.yml. Review both sides before confirming named pairs.', task: `Review and declare the bilingual scope in ${CONFIG_PATH}: ${JSON.stringify(config.i18n ?? 'i18n section required')}. Preserve intentionally monolingual content outside it. Read the maintenance contract and selected terminology, update and review counterparts, then confirm named pairs with ${command} i18n confirm <pair>. Run ${command} i18n check <pair>; when adopting prompts, also run ${command} i18n check-prompt. The extended translation Skill requires explicit user invocation.` };
   }, checks: (root, _config, target) => pairingChecks(root, target) },
 ];

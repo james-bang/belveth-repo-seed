@@ -3,7 +3,9 @@ import { join, relative } from 'node:path';
 
 /** Read package files, skipping excluded entries and their descendants before access. */
 export function readPack(root: string, excludedPaths: readonly string[] = []): Map<string, Buffer> {
-  if (!lstatSync(root).isDirectory()) throw new Error(`Expected Pack directory: ${root}`);
+  const entry = lstatSync(root);
+  if (entry.isSymbolicLink()) throw new Error(`Pack symlinks are not supported: ${root}`);
+  if (!entry.isDirectory()) throw new Error(`Expected Pack directory: ${root}`);
   const files = new Map<string, Buffer>();
   function walk(dir: string) {
     for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {

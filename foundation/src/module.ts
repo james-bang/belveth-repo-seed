@@ -22,8 +22,8 @@ export interface CommandContext {
 
 export interface ModuleDefinition {
   commands?(program: Command, context: CommandContext): void;
-  /** Package-relative subtrees supplied alongside the shared agent methods. */
-  materials?: string[];
+  /** Package-relative rule trees and their adopted host paths. */
+  materials?: { source: string; destination: string }[];
   assets?(packageRoot: string, config: HostConfig): ResourceProjection;
   bootstrap?(root: string): Map<string, Buffer>;
   entry?(root: string, packageRoot: string, config: HostConfig, command: string): { snippet: string; task: string };

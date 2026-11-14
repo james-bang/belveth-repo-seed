@@ -32,7 +32,7 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
     }
     for (const [capability, skill] of [['notes', 'dsh-archive-agent-notes'], ['i18n', 'dsh-translate-docs']] as const) {
       if (capabilities.includes(capability)) continue;
-      for (const path of [`references/${capability}`, `skills/${skill}`]) rmSync(join(tool, 'foundation/assets', path), { recursive: true });
+      for (const path of [`references/${capability}`, `skills/${skill}`]) rmSync(join(tool, capability === 'notes' ? 'modules/notes/assets' : 'foundation/assets', path), { recursive: true });
     }
     const run = (...args: string[]) => {
       const result = spawnSync(process.execPath, [join(tool, 'dist/cli.js'), '--project', root, '--json', ...args], { encoding: 'utf8' });
@@ -75,6 +75,7 @@ test('conditional material sections preserve code and active reference-style nav
   assert.ok(inactive.includes(literal));
   assert.ok(inactive.includes(indented));
   assert.ok(inactive.includes('Inline `<!-- repo-seed:if i18n -->`.'));
+  mkdirSync(join(root, 'foundation/assets/skills/dsh-translate-docs'), { recursive: true });
   const active = readMaterials(root, ['docs', 'i18n']).get('.agents/references/guide.md')!.toString();
   assert.ok(active.includes('[Bilingual][rules]'));
   assert.ok(active.includes('[rules]: i18n/rules.md?view=host#contract'));
@@ -111,7 +112,7 @@ for (const [selected, unselected, skill] of [
     const { root } = host(t);
     const tool = join(root, 'tool');
     mkdirSync(tool);
-    for (const directory of ['dist', 'foundation/assets']) cpSync(resolve(import.meta.dirname, '../..', directory), join(tool, directory), { recursive: true });
+    for (const directory of ['dist', 'foundation/assets', 'modules/notes/assets']) cpSync(resolve(import.meta.dirname, '../..', directory), join(tool, directory), { recursive: true });
     cpSync(resolve(import.meta.dirname, '../../package.json'), join(tool, 'package.json'));
     symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(tool, 'node_modules'), 'dir');
     writeHostConfig(root, { checks: [selected], ...(selected === 'i18n' ? { i18n: parse(readFileSync(join(tool, 'foundation/assets/repo-seed-config.yml'), 'utf8')).i18n } : {}) });
@@ -123,7 +124,7 @@ for (const [selected, unselected, skill] of [
     assert.equal(run('--dry-run').code, 0);
     const targets = [`references/${unselected}`, `skills/${skill}`];
     for (const target of targets) {
-      const directory = join(tool, 'foundation/assets', target);
+      const directory = join(tool, unselected === 'notes' ? 'modules/notes/assets' : 'foundation/assets', target);
       for (const nested of [false, true]) {
         const path = nested ? join(directory, 'broken-resource.md') : directory;
         const backup = join(tool, 'withheld-resource');
@@ -141,7 +142,7 @@ for (const [selected, unselected, skill] of [
         if (!nested) renameSync(backup, directory);
       }
     }
-    for (const target of targets) symlinkSync('missing-resource', join(tool, 'foundation/assets', target, 'broken-resource.md'), 'file');
+    for (const target of targets) symlinkSync('missing-resource', join(tool, unselected === 'notes' ? 'modules/notes/assets' : 'foundation/assets', target, 'broken-resource.md'), 'file');
     const initialized = run();
     assert.equal(initialized.code, 0, JSON.stringify(initialized.result));
     assert.ok(existsSync(join(root, '.agents/references', selected)));
@@ -149,6 +150,17 @@ for (const [selected, unselected, skill] of [
     assert.ok(!existsSync(join(root, '.agents/skills', skill)));
   });
 }
+
+test('selected Notes material ancestors cannot import files outside the package', t => {
+  const { root, write } = host(t);
+  const pkg = join(root, 'package');
+  cpSync(resolve('foundation/assets'), join(pkg, 'foundation/assets'), { recursive: true });
+  cpSync(resolve('modules/notes/assets/skills'), join(pkg, 'modules/notes/assets/skills'), { recursive: true });
+  write('external/notes/outside.txt', 'outside');
+  symlinkSync(join(root, 'external'), join(pkg, 'modules/notes/assets/references'));
+  assert.ok(readMaterials(pkg, ['docs']).size > 0);
+  assert.throws(() => readMaterials(pkg, ['notes']), /Symlink is not supported/);
+});
 
 test('resource adaptation preserves every literal code example', () => {
   const literals = (body: string) => {
@@ -158,10 +170,10 @@ test('resource adaptation preserves every literal code example', () => {
     });
     return values;
   };
-  for (const [path, bytes] of readMaterials(resolve(import.meta.dirname, '../..'), ['docs', 'notes', 'i18n'])) {
+  const sources = new Map<string, string>();
+  for (const [path, bytes] of readMaterials(resolve(import.meta.dirname, '../..'), ['docs', 'notes', 'i18n'], sources)) {
     if (!path.endsWith('.md')) continue;
-    const sourcePath = path.replace('.agents/', '');
-    const source = readFileSync(resolve(import.meta.dirname, '../../foundation/assets', sourcePath), 'utf8');
+    const source = readFileSync(sources.get(path)!, 'utf8');
     assert.deepEqual(literals(bytes.toString()), literals(source), path);
   }
 });
@@ -181,9 +193,10 @@ test('resource relocation preserves URL suffixes, directory links and local frag
   const { root, write } = host(t);
   write('foundation/assets/repo-seed-config.yml', 'checks: [docs]\n');
   write('foundation/assets/skills/example/SKILL.md', '# Example\n');
-  write('foundation/assets/references/guide.md', '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](notes/README.md?view=cli#format)\n');
-  write('foundation/assets/references/notes/README.md', '# Notes\n\n[Guide](../guide.md#guide)\n');
-  const files = readMaterials(root, ['docs', 'notes', 'i18n']);
+  write('foundation/assets/references/guide.md', '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](../../../modules/notes/assets/references/notes/README.md?view=cli#format)\n');
+  mkdirSync(join(root, 'modules/notes/assets/skills/dsh-archive-agent-notes'), { recursive: true });
+  write('modules/notes/assets/references/notes/README.md', '# Notes\n\n[Guide](../../../../../foundation/assets/references/guide.md#guide)\n');
+  const files = readMaterials(root, ['docs', 'notes']);
   assert.equal(files.get('.agents/references/guide.md')!.toString(), '# Guide\n\n[Local](#guide) [Directory](../skills/) [Notes](notes/README.md?view=cli#format)\n');
   assert.equal(files.get('.agents/references/notes/README.md')!.toString(), '# Notes\n\n[Guide](../guide.md#guide)\n');
 });

@@ -10,9 +10,9 @@ Maintaining shared rules in package assets and root adopted copies creates compe
 
 ## Decision
 
-The [project architecture](../../../../docs/architecture.md) places references/, skills/ and repo-seed-config.yml under foundation/assets. Notes format, classification, implemented-record maintenance and archival guidance belong to references/notes; executable checks remain in src/modules/notes. That module creates small reading entries and initial archive state only for a new host, while an existing tree or trusted baseline with missing state fails before writing resources. The CLI uses one static projection for initial delivery and resource comparison. Only initialization asks modules to prepare host state. A module without a root entry preserves the root file or its absence.
+The [project architecture](../../../../docs/architecture.md) places references/, skills/ and repo-seed-config.yml under foundation/assets. Notes format, classification, implemented-record maintenance and archival guidance belong to references/notes; executable checks remain in modules/notes/src. That module creates small reading entries and initial archive state only for a new host, while an existing tree or trusted baseline with missing state fails before writing resources. The CLI uses one static projection for initial delivery and resource comparison. Only initialization asks modules to prepare host state. A module without a root entry preserves the root file or its absence.
 
-Only root .agents/references and .agents/skills are relative directory symlinks into the package source. Actual configuration, Notes and frozen archive files remain real and host-owned. The 38 former shared files have no substantive customization after location-dependent links and pairing metadata are accounted for. Downstream hosts still receive regular copied resources and review their own customizations during migration.
+Each item in .agents/references and .agents/skills links to its Foundation or module source. Actual configuration, Notes and frozen archive files remain real and host-owned. The 38 former shared files have no substantive customization after location-dependent links and pairing metadata are accounted for. Downstream hosts still receive regular copied resources and review their own customizations during migration.
 
 Root docs/i18n scope and active navigation select physical source paths once. Worktree and cached pairing checks therefore use the same paths without a general Markdown alias resolver. Selected translation inputs may traverse aliases only when their lexical and resolved paths stay inside the project. Configuration loading, initialization and other project-path writes retain symlink rejection. Scoped Skill metadata checks map source paths to discovered Skills and report physical checked paths. Daily resource checks reject changed alias types or targets and protect real host directories and configuration.
 
@@ -26,7 +26,7 @@ Wiki owns its pack, domain code and tests under `modules/wiki/`. Its configured 
 
 ## Alternatives considered
 
-**Whole-root symlink:** mixes actual configuration and records with shipped defaults. **Generated tracked shared copies:** requires synchronization despite the repository owning the editable package tree. **Moving records into assets:** ships project evidence to unrelated hosts. **General link and pairing alias resolution:** adds worktree/index path rules where explicit source scope already gives one identity. Two shared directory aliases preserve the host-data boundary with less machinery.
+**Whole-root symlink:** mixes actual configuration and records with shipped defaults. **Generated tracked shared copies:** requires synchronization despite the repository owning the editable package tree. **Moving records into assets:** ships project evidence to unrelated hosts. **General link and pairing alias resolution:** adds worktree/index path rules where explicit source scope already gives one identity. Per-item aliases preserve the host-data boundary with less machinery.
 
 ## Consequences
 

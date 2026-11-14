@@ -132,13 +132,15 @@ try {
   for (const path of ['README.md', 'README.zh.md']) assert.deepEqual(findViolations(join(pkg, path), anchorCache(), pkg), [], `Installed README links: ${path}`)
   run('npm-installed executable entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), '--help'], 0, 'lint')
   run('npm-installed init entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), 'init', '--help'], 0, '--dry-run')
-  for (const path of ['foundation/src', 'cli', 'src/modules/notes', 'modules/wiki/src', 'modules/wiki/assets']) {
+  for (const path of ['foundation/src', 'cli', 'modules/notes/src', 'modules/notes/assets', 'modules/wiki/src', 'modules/wiki/assets']) {
     const packagedSource = inventory(join(pkg, path))
     assert.ok(Object.keys(packagedSource).every(file => !/\.(spec|test)\.ts$/.test(file)), 'test-only file in ' + path)
     assert.deepEqual(packagedSource, inventory(join(seed, path)), 'packaged source: ' + path)
   }
-  assert.deepEqual(readFileSync(join(pkg, 'modules/wiki/module.ts')), readFileSync(join(seed, 'modules/wiki/module.ts')))
-  assert.ok(!existsSync(join(pkg, 'modules/wiki/tests')))
+  for (const id of ['wiki', 'notes']) {
+    assert.deepEqual(readFileSync(join(pkg, 'modules', id, 'module.ts')), readFileSync(join(seed, 'modules', id, 'module.ts')))
+    assert.ok(!existsSync(join(pkg, 'modules', id, 'tests')))
+  }
   assert.ok(!existsSync(join(pkg, 'foundation/tests')))
   assert.ok(!existsSync(join(pkg, 'tests')), 'repository tests must not ship')
   assert.ok(!existsSync(join(pkg, 'foundation/src/i18n/test-fixture-cleanup.ts')), 'test cleanup must not ship')
@@ -149,14 +151,14 @@ try {
   assert.ok(!existsSync(join(pkg, 'src/wiki')))
   assert.ok(!existsSync(join(pkg, 'src/i18n')))
   assert.ok(!existsSync(join(pkg, 'src/notes')))
-  assert.ok(existsSync(join(pkg, 'src/modules/notes/verify-archived-agent-notes.ts')))
+  assert.ok(existsSync(join(pkg, 'modules/notes/src/verify-archived-agent-notes.ts')))
   assert.ok(existsSync(join(pkg, 'foundation/src/i18n/merge-translation-pairing-driver.sh')))
   assert.ok(!existsSync(join(pkg, 'src/upstream')))
   for (const directory of ['foundation/assets/common', 'foundation/assets/docs', 'foundation/assets/.agents', 'foundation/assets/packs']) assert.ok(!existsSync(join(pkg, directory)), `retired asset directory shipped: ${directory}`)
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(pkg, 'src/markdown-config.ts')))
   for (const old of ['seed.ts', 'lint.ts', 'resources.ts', 'pack.ts', 'operations']) assert.ok(!existsSync(join(pkg, 'src', old)));
-  for (const current of ['foundation/src/adoption/write.ts', 'foundation/src/adoption/materials.ts', 'foundation/src/checks/run.ts', 'modules/wiki/src/resources.ts', 'src/modules/notes/resources.ts']) assert.ok(existsSync(join(pkg, current)));
+  for (const current of ['foundation/src/adoption/write.ts', 'foundation/src/adoption/materials.ts', 'foundation/src/checks/run.ts', 'modules/wiki/src/resources.ts', 'modules/notes/src/resources.ts']) assert.ok(existsSync(join(pkg, current)));
   for (const name of ['LICENSE', 'NOTICE']) assert.deepEqual(readFileSync(join(pkg, name)), readFileSync(join(seed, name)), `Installed attribution: ${name}`)
   assert.ok(existsSync(join(pkg, 'foundation/assets/repo-seed-config.yml')))
   const before = inventory(pkg)
@@ -385,7 +387,7 @@ try {
   assert.ok(partial.failures.length > 0)
   assert.ok(!readdirSync(pkg).includes('migration'))
   assert.ok(!existsSync(join(pkg, 'foundation/assets/notes')))
-  assert.ok(existsSync(join(pkg, 'foundation/assets/references/notes/README.md')))
+  assert.ok(existsSync(join(pkg, 'modules/notes/assets/references/notes/README.md')))
   assert.ok(!existsSync(join(host, 'scripts')), 'legacy checks must not require a host scripts directory')
   {
     const installed = pkg

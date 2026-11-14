@@ -440,9 +440,9 @@ test('content roots cannot enter directories excluded from knowledge lint', () =
 test('a public contract write failure reports its path and the next seed retries', async () => {
   const isolated = host(); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   mkdirSync(join(isolated, 'foundation'));
-  symlinkSync(resolve('foundation/assets'), join(isolated, 'foundation/assets'), 'dir');
+  cpSync(resolve('foundation/assets'), join(isolated, 'foundation/assets'), { recursive: true });
   mkdirSync(join(isolated, 'modules/wiki'), { recursive: true });
-  symlinkSync(resolve('modules/wiki/assets'), join(isolated, 'modules/wiki/assets'), 'dir');
+  cpSync(resolve('modules/wiki/assets'), join(isolated, 'modules/wiki/assets'), { recursive: true });
   const cli = join(isolated, 'dist/cli.mjs');
   await build({ entryPoints: [resolve('cli/main.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
     name: 'test-public-contract-write-failure', setup(builder) {

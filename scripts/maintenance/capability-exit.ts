@@ -2,15 +2,15 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { noteRecordFiles } from '../../src/modules/notes/record-files.ts'
-import { AGENT_NOTE_CLASSES } from '../../src/modules/notes/agent-note-tree.ts'
+import { noteRecordFiles } from '../../modules/notes/src/record-files.ts'
+import { AGENT_NOTE_CLASSES } from '../../modules/notes/src/agent-note-tree.ts'
 import {
   extendArchiveManifest,
   parseArchiveManifest,
   validateArchiveArtifacts,
   validateArchiveManifestExtension,
   type ArchiveManifest,
-} from '../../src/modules/notes/archived-agent-notes.ts'
+} from '../../modules/notes/src/archived-agent-notes.ts'
 
 const archivePath = '.agents/notes/archived'
 const manifestPath = `${archivePath}/manifest.json`

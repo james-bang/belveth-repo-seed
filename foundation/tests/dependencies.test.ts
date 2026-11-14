@@ -26,7 +26,11 @@ const domainOf = (path: string): Domain | undefined => path === 'foundation/modu
 
 test('foundation and modules retain inward imports and an acyclic dependency graph', () => {
   const graph = new Map<string, string[]>();
-  for (const file of [...files(join(root, 'foundation/src')), ...files(join(root, 'src/modules')), ...files(join(root, 'modules/wiki/src')), join(root, 'modules/wiki/module.ts')]) {
+  const sources = files(join(root, 'foundation/src'));
+  for (const module of readdirSync(join(root, 'modules'))) {
+    sources.push(...files(join(root, 'modules', module, 'src')), join(root, 'modules', module, 'module.ts'));
+  }
+  for (const file of sources) {
     const owner = logicalPath(file);
     if (owner.startsWith('foundation/')) assert.ok(domainOf(owner), `Unknown foundation owner: ${owner}`);
     const targets: string[] = [];

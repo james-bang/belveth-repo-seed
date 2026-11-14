@@ -94,6 +94,8 @@ Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，
 
 Wiki 的宿主契约仍在 `<content.dir>/.belveth/`。自定义链接若直接引用包源码，将旧包的 `assets/wiki/` 或 `foundation/assets/wiki/` 改为 `modules/wiki/assets/pack/`，将 `src/modules/wiki/module.ts` 改为 `modules/wiki/module.ts`，同目录下其余实现改到 `modules/wiki/src/`。
 
+Notes 的宿主路径仍为 `.agents/notes/`、`.agents/references/notes/` 及已安装的归档 Skill。活动副本里的包源码链接将 `src/modules/notes/module.ts` 改为 `modules/notes/module.ts`，同目录其余实现改到 `modules/notes/src/`。旧包的 `assets/` 或 `foundation/assets/` 下的 Notes 专属规则和 Skill 改到 `modules/notes/assets/` 下相同相对位置。
+
 <a id="root-instructions"></a>
 
 ### 根指令与重试
@@ -208,7 +210,7 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 ### Notes 与归档基线
 
-[Notes 规则](foundation/assets/references/notes/README.zh.md)维护生命周期与语义审查。Notes 检查验证生命周期/分类路径、主记录与不解释内容的同名前缀附件，以及主记录标题/章节；i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循[归档流程](foundation/assets/skills/dsh-archive-agent-notes/SKILL.md)。
+[Notes 规则](modules/notes/assets/references/notes/README.zh.md)维护生命周期与语义审查。Notes 检查验证生命周期/分类路径、主记录与不解释内容的同名前缀附件，以及主记录标题/章节；i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循[归档流程](modules/notes/assets/skills/dsh-archive-agent-notes/SKILL.md)。
 
 归档验证优先选择 --base，其次为 DSH_ARCHIVE_BASE_REF，仅在本地只读检查时默认使用已提交 HEAD。CI 与封存必须指定可信的变更前提交。空值、零值及不可读基线会失败；不含清单的有效提交代表初始空基线。若正文与清单篡改已提交进 HEAD，需使用更早的可信基线才能识别。接入保留已有归档与清单字节，仅新宿主从空清单开始。封存先校验每个已有封存，再追加新哈希，不覆盖变化的封存。
 
@@ -242,7 +244,7 @@ pnpm run test:docs
 
 构建后使用 node dist/cli.js 调用源码 CLI，安装宿主使用 repo-seed。
 
-源码检出在 docs/ 维护项目架构与设计，在 .agents/notes/ 维护实际决定，在 scripts/maintenance/ 维护工具。这些仓库专用目录及根 AGENTS.md 均排除发布。根 references 和 Skills 是指向 assets 的相对别名，直接编辑实际共享源。宿主实际配置和冻结 Notes 保留自身路径。
+源码检出在 docs/ 维护项目架构与设计，在 .agents/notes/ 维护实际决定，在 scripts/maintenance/ 维护工具。这些仓库专用目录及根 AGENTS.md 均排除发布。根 references 和 Skills 下的各项链接到所属资产，直接编辑实际共享源。宿主实际配置和冻结 Notes 保留自身路径。
 
 <a id="maintain-documents"></a>
 
@@ -262,7 +264,7 @@ pnpm run lint 检查全部源码、测试及维护类型，pnpm run test:tools �
 
 ### 测试归属与报告
 
-测试、样例、权限辅助文件及 golden 输出归源码检出。Node 发现 tests/**/*.test.ts，Vitest 只发现 tests/**/*.spec.ts，TypeScript 同时检查源码、测试及维护工具。测试按 foundation/module 归属组织，跨领域命令测试归 tests/cli，验收归 tests/acceptance。依赖检查约束导入方向，包括没有导入的文件。i18n 清理辅助文件服务其测试消费方，移除样例前先解除别名，没有独立命令。
+测试、样例、权限辅助文件及 golden 输出归源码检出。Node 在 tests、foundation/tests 和 modules/*/tests 中发现 *.test.ts，Vitest 在相同目录中发现 *.spec.ts，TypeScript 同时检查源码、测试及维护工具。测试按 foundation/module 归属组织，跨领域命令测试归 tests/cli，验收归 tests/acceptance。依赖检查约束导入方向，包括没有导入的文件。i18n 清理辅助文件服务其测试消费方，移除样例前先解除别名，没有独立命令。
 
 提示词快照测试将完整 CLI 请求/响应输出与仅留仓库的 golden JSON 比较。随包交付的八份提示词样例是另一组运行输入，由安装后的检查器读取；其路径与字节须保留。打包验收对照安装后的源码/资源，拒绝纯测试材料。整仓验收覆盖独立检出与普通 clone 恢复。
 

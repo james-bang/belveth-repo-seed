@@ -13,11 +13,12 @@ docs:
     - foundation/assets/README*.md
     - foundation/assets/references/**/*.md
     - foundation/assets/skills/**/*.md
-    - foundation/assets/references/notes/**/*.md
+    - modules/notes/assets/references/notes/**/*.md
     - foundation/src/**/*.md
     - foundation/tests/**/*.md
     - cli/**/*.md
-    - src/**/*.md
+    - modules/notes/src/**/*.md
+    - modules/notes/assets/skills/**/*.md
     - modules/wiki/src/**/*.md
     - scripts/maintenance/**/*.md
     - tests/**/*.md
@@ -34,7 +35,7 @@ i18n:
     - "[Ss][Aa][Ff][Ee][Tt][Yy].md"
     - .agents/notes/**/*.md
     - docs/**/*.md
-    - foundation/assets/references/notes/**/*.md
+    - modules/notes/assets/references/notes/**/*.md
     - foundation/assets/references/documentation-standard.md
     - foundation/assets/references/i18n/*.md
     - foundation/src/i18n/merge-setup.md
@@ -57,7 +58,7 @@ i18n:
     - foundation/assets/references/i18n/style-samples.md
     - foundation/assets/references/i18n/terminology.md
     - foundation/assets/references/i18n/translation-prompt.md
-    - foundation/assets/references/notes/implemented.md
-    - foundation/assets/references/notes/archiving.md
+    - modules/notes/assets/references/notes/implemented.md
+    - modules/notes/assets/references/notes/archiving.md
   terminology: .agents/references/i18n/terminology.md
   prompt: .agents/references/i18n/translation-prompt.md

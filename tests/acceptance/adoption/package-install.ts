@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { noteResources } from '../../../src/modules/notes/resources.ts'
+import { noteResources } from '../../../modules/notes/src/resources.ts'
 import { readMaterials } from '../../../cli/delivery.ts'
 
 export function packCli(directory: string): string {

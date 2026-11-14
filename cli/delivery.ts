@@ -7,8 +7,10 @@ import { projectMaterials } from '../foundation/src/adoption/materials.ts';
 import { CONFIG_PATH } from '../foundation/src/workspace/config.ts';
 
 export function readMaterials(packageRoot: string, checks: readonly string[], sources = new Map<string, string>()) {
-  const inactive = builtins.filter(module => !checks.includes(module.id)).flatMap(module => module.materials ?? []);
-  return projectMaterials(packageRoot, checks, inactive, sources);
+  const inactive = builtins.filter(module => !checks.includes(module.id)).flatMap(module => module.materials?.map(tree => tree.source) ?? []);
+  const selected = builtins.filter(module => checks.includes(module.id));
+  const trees = selected.flatMap(module => module.materials ?? []);
+  return projectMaterials(packageRoot, checks, inactive, sources, trees, selected.some(module => module.sharedMethods));
 }
 
 function destination(root: string, path: string): string {
@@ -31,8 +33,7 @@ export function staticProjection(root: string, packageRoot: string, config: Host
   const selected = builtins.filter(module => config.checks.includes(module.id));
   const materialSources = new Map<string, string>();
   const comparable = new Map<string, string>();
-  const shared = selected.some(module => module.sharedMethods);
-  const materials = shared ? readMaterials(packageRoot, config.checks, materialSources) : new Map<string, Buffer>();
+  const materials = readMaterials(packageRoot, config.checks, materialSources);
   const files = new Map<string, Buffer>();
   const documentPatterns: string[] = [];
   function collect(path: string, bytes: Buffer, source?: string) {

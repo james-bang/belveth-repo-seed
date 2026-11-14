@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
-import { extendArchiveManifest } from '../../src/modules/notes/archived-agent-notes.ts'
+import { extendArchiveManifest } from '../../modules/notes/src/archived-agent-notes.ts'
 import { gitBlobHash } from '../../foundation/src/workspace/git.ts'
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js')

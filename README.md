@@ -94,6 +94,8 @@ Before upgrading a host installed from the former layout, commit its adopted cop
 
 Host Wiki contracts live under `<content.dir>/.belveth/`. For custom links into package sources, replace the former `assets/wiki/` or `foundation/assets/wiki/` prefix with `modules/wiki/assets/pack/`. Map `src/modules/wiki/module.ts` to `modules/wiki/module.ts` and other implementation files from that directory to `modules/wiki/src/`.
 
+Host Notes retain their record tree, references and archive Skill. In active copies, map installed `src/modules/notes/module.ts` to `modules/notes/module.ts` and other files in that directory to `modules/notes/src/`. Move package links for Notes-specific references and its Skill from `assets/` or `foundation/assets/` to the same relative location under `modules/notes/assets/`.
+
 <a id="root-instructions"></a>
 
 ### Root instructions and retry
@@ -208,7 +210,7 @@ Prompt checks read both selected inputs and can validate defaults without config
 
 ### Notes and archive baselines
 
-The [Notes rules](foundation/assets/references/notes/README.md) own lifecycle and semantic review. Notes checks validate lifecycle/class paths, primary records with opaque same-stem attachments, and primary headers/sections; i18n independently validates selected pairs. Findings identify project-relative files and original physical lines, excluding fenced examples from section checks. Archives preserve a primary record and all its attachments as one sealed group. Missing classes need no placeholder directories; checks validate files in every present class and never repair records. Follow the [archive workflow](foundation/assets/skills/dsh-archive-agent-notes/SKILL.md) before sealing.
+The [Notes rules](modules/notes/assets/references/notes/README.md) own lifecycle and semantic review. Notes checks validate lifecycle/class paths, primary records with opaque same-stem attachments, and primary headers/sections; i18n independently validates selected pairs. Findings identify project-relative files and original physical lines, excluding fenced examples from section checks. Archives preserve a primary record and all its attachments as one sealed group. Missing classes need no placeholder directories; checks validate files in every present class and never repair records. Follow the [archive workflow](modules/notes/assets/skills/dsh-archive-agent-notes/SKILL.md) before sealing.
 
 Archive verification selects --base before DSH_ARCHIVE_BASE_REF and defaults to committed HEAD only for local read-only checks. CI and sealing require an explicit trusted pre-change commit. Empty, zero and unreadable baselines fail; a valid commit without a manifest is the empty initial baseline. To detect content and manifest tampering already committed into HEAD, use an earlier trusted baseline. Adoption preserves existing archive and manifest bytes; only a new host starts with an empty manifest. Sealing validates every existing seal before appending new hashes and never overwrites a changed seal.
 
@@ -242,7 +244,7 @@ pnpm run test:docs
 
 After building, invoke the source CLI with node dist/cli.js; installed hosts use repo-seed.
 
-The source checkout owns current project architecture under docs/, actual decisions under .agents/notes/ and maintenance tools under scripts/maintenance/. These repository-only directories and root AGENTS.md are excluded from the published package. Root references and Skills are relative aliases into assets; edit shared material at its physical source. Actual host configuration and frozen Notes retain their own paths.
+The source checkout owns current project architecture under docs/, actual decisions under .agents/notes/ and maintenance tools under scripts/maintenance/. These repository-only directories and root AGENTS.md are excluded from the published package. Root reference and Skill entries link to their owning assets; edit shared material at its physical source. Actual host configuration and frozen Notes retain their own paths.
 
 <a id="maintain-documents"></a>
 
@@ -262,7 +264,7 @@ Run pnpm run lint for all source, test and maintenance types, pnpm run test:tool
 
 ### Test ownership and reports
 
-Tests, fixtures, permission helpers and golden output belong to the source checkout. Node discovers tests/**/*.test.ts; Vitest discovers only tests/**/*.spec.ts, and TypeScript checks source, tests and maintenance tools together. Tests follow foundation/module ownership; cross-domain command tests live in tests/cli and acceptance in tests/acceptance. Dependency checks enforce import direction, including files without imports. The i18n cleanup helper serves its test consumers, unlinks aliases before removing fixtures and has no standalone command.
+Tests, fixtures, permission helpers and golden output belong to the source checkout. Node discovers *.test.ts and Vitest discovers *.spec.ts under tests, foundation/tests and modules/*/tests. TypeScript checks source, tests and maintenance tools together. Tests follow foundation/module ownership; cross-domain command tests live in tests/cli and acceptance in tests/acceptance. Dependency checks enforce import direction, including files without imports. The i18n cleanup helper serves its test consumers, unlinks aliases before removing fixtures and has no standalone command.
 
 The prompt snapshot test compares complete CLI request/response output against repository-only golden JSON. The eight packaged prompt examples are separate runtime inputs read by the installed checker; preserve their paths and bytes. Packaging acceptance compares installed source/resources and rejects pure test material. Workspace acceptance covers an independent checkout and ordinary-clone recovery.
 

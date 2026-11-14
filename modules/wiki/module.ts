@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { join, relative, resolve, sep } from 'node:path';
+import { relative, resolve, sep } from 'node:path';
 import { parseMarkdown, visitMarkdown } from '../../foundation/src/formats/markdown.ts';
+import { projectPath } from '../../foundation/src/workspace/paths.ts';
 import { wikiResources } from './src/resources.ts';
 import type { HostConfig, ModuleDefinition } from '../../foundation/src/module.ts';
 import { DEFAULT_WIKI_CONFIG, validateWikiPaths, wikiConfigSchema, type WikiConfig } from './src/config.ts';
@@ -32,7 +33,7 @@ export const wikiModule: ModuleDefinition = {
     return wikiResources(packageRoot, content);
   },
   entry(root, packageRoot, config) {
-    const guide = readFileSync(join(packageRoot, 'modules/wiki/assets/pack/.belveth/entrance-snippet.md'), 'utf8');
+    const guide = readFileSync(projectPath(packageRoot, 'modules/wiki/assets/pack/.belveth/entrance-snippet.md'), 'utf8');
     const blocks: string[] = [];
     visitMarkdown(parseMarkdown(guide), node => { if (node.type === 'code' && node.lang === 'markdown') blocks.push(node.value); });
     if (blocks.length !== 1) throw new Error('Wiki entrance snippet must contain exactly one Markdown block');

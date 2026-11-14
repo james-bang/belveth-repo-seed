@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, expect, test } from 'vitest'
-import { extendArchiveManifest, renderArchiveManifest } from '../../src/modules/notes/archived-agent-notes.ts'
+import { extendArchiveManifest, renderArchiveManifest } from '../../modules/notes/src/archived-agent-notes.ts'
 import { gitBlobHash } from '../../foundation/src/workspace/git.ts'
 import { verifyCapabilityExit } from '../../scripts/maintenance/capability-exit.ts'
 

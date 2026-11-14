@@ -170,7 +170,7 @@ On first use, the maintainer installs the package in an existing repository, pre
 
 On upgrade, install the chosen package version, inspect `resources diff`, preview missing resources, and merge reviewed differences into local copies. A two-way comparison alone cannot attribute a change to the host or the package. Retired or renamed paths fall outside the current projection and require the release’s migration mapping. An intentionally customized file can continue to show `different`. Scope changes require reviewing existing root guidance and links. Archive state and Git history remain under their domain-specific checks.
 
-Root publication follows resource delivery. A failed preflight leaves the host untouched. A later interruption can leave created or partially written resources. Report the paths and root-write result, recover only files identified as incomplete, then preview and retry. A missing archive manifest in a repository with Notes evidence calls for restoration from trusted history. Only a genuinely new Notes host may initialize an empty manifest. [Root publication](../../foundation/src/adoption/root-integration.ts) · [Notes initialization](../../src/modules/notes/resources.ts)
+Root publication follows resource delivery. A failed preflight leaves the host untouched. A later interruption can leave created or partially written resources. Report the paths and root-write result, recover only files identified as incomplete, then preview and retry. A missing archive manifest in a repository with Notes evidence calls for restoration from trusted history. Only a genuinely new Notes host may initialize an empty manifest. [Root publication](../../foundation/src/adoption/root-integration.ts) · [Notes initialization](../../modules/notes/src/resources.ts)
 
 <a id="seal"></a>
 
@@ -202,7 +202,7 @@ sequenceDiagram
 
 The archive workflow first prepares the files. Notes owns the primary’s lifecycle and archive date, the move with all attachments, and repair of active inbound links. When the host has selected bilingual maintenance, its independently loaded Foundation guidance directs the corresponding metadata edit and re-recording of the pair after review. For a selected pair the dates must agree. The seal command consumes prepared bytes. Translation, editorial approval and content generation remain human or agent work.
 
-Notes exposes the original active path, candidate group, trusted baseline and a domain validator for one or more related record bodies. The application tests the original path against the host’s i18n selection, uses the actual candidate bytes to check both texts and their confirmation, and asks Notes to validate the related archive metadata. Archive exclusions therefore cannot bypass preparation. A local manifest entry alone cannot prove a group is already frozen. [Sealing composition](../../cli/seal-notes.ts) · [Notes validator](../../src/modules/notes/archived-agent-notes.ts)
+Notes exposes the original active path, candidate group, trusted baseline and a domain validator for one or more related record bodies. The application tests the original path against the host’s i18n selection, uses the actual candidate bytes to check both texts and their confirmation, and asks Notes to validate the related archive metadata. Archive exclusions therefore cannot bypass preparation. A local manifest entry alone cannot prove a group is already frozen. [Sealing composition](../../cli/seal-notes.ts) · [Notes validator](../../modules/notes/src/archived-agent-notes.ts)
 
 | Case | Required outcome |
 |---|---|
@@ -210,7 +210,7 @@ Notes exposes the original active path, candidate group, trusted baseline and a 
 | New group inside the selected scope | A missing counterpart, stale confirmation, invalid structure or mismatched dates stops the write. The maintainer repairs the identified files and retries against the trusted baseline. |
 | Already sealed against the trusted baseline | Verify membership and hashes. Changed, missing or late-added attachments fail. Enabling i18n later does not reopen frozen text for translation review. |
 
-The code already places the preparation check in the application layer. Today the Notes Skill and rules also contain their own bilingual branches. The target removes those instructions from the Notes delivery and makes the host’s independent i18n entry sufficient to discover the work. The public module protocol therefore needs neither `supportsI18n` nor a language callback. The composition remains a small, visible dependency of the shipped seal command. [Current archive Skill](../../foundation/assets/skills/dsh-archive-agent-notes/SKILL.md) · [Sealing scenarios](../../tests/cli/seal-notes.test.ts)
+The code already places the preparation check in the application layer. Today the Notes Skill and rules also contain their own bilingual branches. The target removes those instructions from the Notes delivery and makes the host’s independent i18n entry sufficient to discover the work. The public module protocol therefore needs neither `supportsI18n` nor a language callback. The composition remains a small, visible dependency of the shipped seal command. [Current archive Skill](../../modules/notes/assets/skills/dsh-archive-agent-notes/SKILL.md) · [Sealing scenarios](../../tests/cli/seal-notes.test.ts)
 
 <a id="extend"></a>
 

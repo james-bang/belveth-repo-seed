@@ -4,7 +4,7 @@
 
 # 项目入口
 
-CLI 编排归 `cli/`，基础能力归 `foundation/src/`，Wiki 归 `modules/wiki/`，Notes 归 `src/modules/notes/`，可复用规则由 `foundation/assets` 维护；根 `.agents/skills` 与 `.agents/references` 是指向包内源目录的相对软链接，规则只在源文件维护。阅读及编辑共享材料时，以实际源位置解析相对链接；宿主配置仍读取根 `.agents/repo-seed-config.yml`。实际 Notes 与冻结归档保留根目录归属，活动 Notes 入口只链接共享规则。
+CLI 编排归 `cli/`，基础能力归 `foundation/src/`，Wiki 归 `modules/wiki/`，Notes 归 `modules/notes/`，可复用规则由 `foundation/assets` 维护；根 `.agents/skills` 与 `.agents/references` 下的各项通过相对软链接指向所属源，规则只在源文件维护。阅读及编辑共享材料时，以实际源位置解析相对链接；宿主配置仍读取根 `.agents/repo-seed-config.yml`。实际 Notes 与冻结归档保留根目录归属，活动 Notes 入口只链接共享规则。
 
 本仓库提供文档规则、共享写作方法和双语维护工具。基础能力的测试与快照归 foundation/tests，CLI 与安装宿主测试归 tests；发布包括运行代码、规则与检查器样例。运行时只操作显式选定宿主，发布白名单排除本项目指令、配置与记录。根 AGENTS.md 统一维护任务方法、事实归属与检查要求。源码检出从根目录以 `node dist/cli.js` 调用 CLI；安装宿主使用 `repo-seed`。先读 [README](README.md) 的运行命令，再读取适用的[文档规则](foundation/assets/references/documentation-standard.md)。
 
@@ -13,11 +13,11 @@ CLI 编排归 `cli/`，基础能力归 `foundation/src/`，Wiki 归 `modules/wik
 - 设计 Skill、面向模型的工具说明与按需读取流程：[agent-experience](foundation/assets/skills/agent-experience/SKILL.md)。
 - 文字完整性与审查：[dsh-prose-standard](foundation/assets/skills/dsh-prose-standard/SKILL.md)。
 - 会话残留清理：[dsh-trim-cot-leakage](foundation/assets/skills/dsh-trim-cot-leakage/SKILL.md)。
-- 非琐碎改动在同一变更中新增或更新相关 [Agent Note](foundation/assets/references/notes/README.md)，按 [Notes 入口](foundation/assets/references/notes/README.md)检查替代关系；`.agents/notes/archived/` 是永久冻结区，不编辑正文或出站链接；保留入站引用检查和专属封存验证。
+- 非琐碎改动在同一变更中新增或更新相关 [Agent Note](modules/notes/assets/references/notes/README.md)，按 [Notes 入口](modules/notes/assets/references/notes/README.md)检查替代关系；`.agents/notes/archived/` 是永久冻结区，不编辑正文或出站链接；保留入站引用检查和专属封存验证。
 
 ## 本仓库采用的文档能力
 
-- 决定记录遵循 [Notes](foundation/assets/references/notes/README.md)。
+- 决定记录遵循 [Notes](modules/notes/assets/references/notes/README.md)。
 - 本仓库活动文档及 Notes 维护中英文，遵循 [i18n](foundation/assets/references/i18n/maintenance.md)，范围由下述清单声明。
 
 - 检查范围由[统一配置](.agents/repo-seed-config.yml)的 docs 与 i18n 分区声明；宿主业务事实与命令由目标项目自己的入口绑定。

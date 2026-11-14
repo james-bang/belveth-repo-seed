@@ -12,7 +12,7 @@ The seed needs durable decision rationale and a way to retire records without si
 
 ## Decision
 
-Notes keep the original lifecycle, six classes and bilingual triplets. The [project entry](../../../../AGENTS.md) enables the requirement to record non-trivial changes and names the owner for new decisions; [Notes rules](../../../../foundation/assets/references/notes/README.md#when-to-write-one) define stopping new records while retaining existing maintenance and archive protection. Their dedicated checks run in test:docs. Local archive checks compare with HEAD; CI supplies the pull request base or push-before commit through DSH_ARCHIVE_BASE_REF. Missing or unreadable event baselines fail rather than falling back to the checked commit.
+Notes keep the original lifecycle, six classes and bilingual triplets. The [project entry](../../../../AGENTS.md) enables the requirement to record non-trivial changes and names the owner for new decisions; [Notes rules](../../../../modules/notes/assets/references/notes/README.md#when-to-write-one) define stopping new records while retaining existing maintenance and archive protection. Their dedicated checks run in test:docs. Local archive checks compare with HEAD; CI supplies the pull request base or push-before commit through DSH_ARCHIVE_BASE_REF. Missing or unreadable event baselines fail rather than falling back to the checked commit.
 
 Empty archive classes may be absent because Git does not store empty directories. Present files still undergo full class, triplet, metadata, and seal validation. Source history remains in pinned Git snapshots; active records describe the seed itself. The [source-import entrance](../../../../docs/records/source-import/README.md) links historical designs and current decision owners.
 

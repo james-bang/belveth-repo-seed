@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { repoPathMatches } from '../../../foundation/src/workspace/files.ts'
-import { extendArchiveManifest, parseArchiveManifest, renderArchiveManifest, validateArchiveArtifacts, validateArchiveManifestExtension, validateArchiveDocuments, type ArchiveManifest } from '../../../src/modules/notes/archived-agent-notes.ts'
+import { extendArchiveManifest, parseArchiveManifest, renderArchiveManifest, validateArchiveArtifacts, validateArchiveManifestExtension, validateArchiveDocuments, type ArchiveManifest } from '../src/archived-agent-notes.ts'
 import { gitBlobHash } from '../../../foundation/src/workspace/git.ts'
 
 function fixture(): Map<string, Buffer> {

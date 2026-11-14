@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
+import { projectPath } from '../workspace/paths.ts';
 import { readPack } from './read-tree.ts';
 import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from '../formats/markdown.ts';
 import { adaptTranslationPairingRecord } from '../i18n/translation-pairing-record.ts';
@@ -36,19 +37,23 @@ function materialContent(source: string, checks: readonly string[], path: string
 }
 
 /** Copy selected materials, project their instructions, then adapt active navigation. */
-export function projectMaterials(packageRoot: string, checks: readonly string[], inactive: string[], sources: Map<string, string>): Map<string, Buffer> {
+export function projectMaterials(packageRoot: string, checks: readonly string[], inactive: string[], sources: Map<string, string>, trees: { source: string; destination: string }[], shared: boolean): Map<string, Buffer> {
   const files = new Map<string, Buffer>();
   const assets = join(packageRoot, 'foundation/assets');
-  const roots = [
+  const sharedTrees = shared ? [
     { source: join(assets, 'references'), destination: '.agents/references' },
     { source: join(assets, 'skills'), destination: '.agents/skills' },
-  ];
+  ] : [];
+  const owned = trees.map(tree => ({ ...tree, source: join(packageRoot, tree.source) }));
+  const roots = [...sharedTrees, ...owned];
   const unselected = inactive.map(path => join(packageRoot, path));
-  const excluded = [join(assets, 'references/okf.md'), ...unselected];
-  files.set('.agents/repo-seed-config.yml', readFileSync(join(assets, 'repo-seed-config.yml')));
+  const excluded = [join(assets, 'references/okf.md'), ...unselected, ...owned.map(tree => tree.source)];
+  if (shared) files.set('.agents/repo-seed-config.yml', readFileSync(projectPath(packageRoot, join(assets, 'repo-seed-config.yml'))));
   for (const tree of roots) {
+    projectPath(packageRoot, dirname(tree.source));
     for (const [path, bytes] of readPack(tree.source, excluded)) {
       const destination = join(tree.destination, path);
+      if (files.has(destination)) throw new Error(`Multiple resources target ${destination}`);
       files.set(destination, bytes);
       sources.set(destination, join(tree.source, path));
     }
@@ -67,7 +72,7 @@ export function projectMaterials(packageRoot: string, checks: readonly string[],
       if (unselected.some(directory => target === directory || target.startsWith(directory + sep))) {
         throw new Error(`${sources.get(path)}: link to unselected capability ${JSON.stringify(url)} must be inside a capability section`);
       }
-      const tree = roots.find(tree => target === tree.source || target.startsWith(tree.source + sep));
+      const tree = roots.findLast(tree => target === tree.source || target.startsWith(tree.source + sep));
       if (!tree && target.startsWith(assets + sep)) return;
       const destination = relative(packageRoot, target).split(sep).join('/').replace(/\.zh\.md$/, '.md');
       const adopted = tree ? join(tree.destination, relative(tree.source, target)) : undefined;

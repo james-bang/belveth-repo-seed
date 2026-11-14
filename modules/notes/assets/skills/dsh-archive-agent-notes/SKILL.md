@@ -10,7 +10,7 @@ Reduce the active decision corpus without erasing history that can still guide w
 Apply this workflow only when the project adopts Notes or retains Notes history. Availability of this skill does not adopt Notes or require a new record. If Notes is not adopted and no history remains, stop this workflow and use the project's existing decision owner. The module links below are conditional on that applicability; a required but missing Notes entry is a configuration gap. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
 
 <!-- repo-seed:if i18n -->
-When project configuration selects active Note paths for i18n, read the applicable [maintenance contract](../../references/i18n/maintenance.md), [translation rules](../../references/i18n/translation-rules.md) and selected terminology after the Notes owner. Retained translation attachments alone do not enable i18n. Do not load the template by default, translate frozen records or repair their outbound links.
+When project configuration selects active Note paths for i18n, read the applicable [maintenance contract](../../../../../foundation/assets/references/i18n/maintenance.md), [translation rules](../../../../../foundation/assets/references/i18n/translation-rules.md) and selected terminology after the Notes owner. Retained translation attachments alone do not enable i18n. Do not load the template by default, translate frozen records or repair their outbound links.
 <!-- repo-seed:endif -->
 
 ## Read the contracts
@@ -73,6 +73,6 @@ After the Note is sealed, never edit, move, translate, reformat, or delete it. A
 
 ## Validate and report
 
-Run the archive verifier’s focused tests and `repo-seed lint`, plus the documentation aggregate, type checks and tool tests bound by the [project entry](../../../../AGENTS.md). Check `git diff --check` and run the [Notes lifecycle workflow](../../../../README.md#notes-archives) when lifecycle or archive behavior changes. Confirm the selected commands cover the actual diff; a missing command or unrun check is a verification gap. No separate development-method skill is required.
+Run the archive verifier’s focused tests and `repo-seed lint`, plus the documentation aggregate, type checks and tool tests bound by the [project entry](../../../../../AGENTS.md). Check `git diff --check` and run the [Notes lifecycle workflow](../../../../../README.md#notes-archives) when lifecycle or archive behavior changes. Confirm the selected commands cover the actual diff; a missing command or unrun check is a verification gap. No separate development-method skill is required.
 
 Report active implemented notes kept, implemented notes archived, rejected notes kept/deleted, proposed notes rejected if any, and every genuinely borderline case with its word count and chosen outcome. Do not claim archived outbound links are valid: the archive verifier intentionally never checks them.

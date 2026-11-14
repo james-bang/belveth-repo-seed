@@ -4,7 +4,7 @@
 
 **Agent Note** 记录影响本代码库的决策或提案：代码和文档无法承载的*为什么*以及*放弃了什么*。本参考规定 Agent Note 存放在哪里、何时需要写一份，以及[文件内格式](#the-file-format)。
 
-Notes 可以只组合公共文档基础采用。[项目入口](../../../../AGENTS.md)绑定检查并选择需要的双语范围。不启用 i18n 的 Notes 也是完整记录。接入时保留宿主既有记录和归档清单字节；只有尚无清单的新宿主从空状态开始。归档路径使用历史 ignore，保留入站链接及封存检查。
+Notes 可以只组合公共文档基础采用。[项目入口](../../../../../AGENTS.md)绑定检查并选择需要的双语范围。不启用 i18n 的 Notes 也是完整记录。接入时保留宿主既有记录和归档清单字节；只有尚无清单的新宿主从空状态开始。归档路径使用历史 ignore，保留入站链接及封存检查。
 
 <a id="language-maintenance"></a>
 
@@ -13,7 +13,7 @@ Notes 可以只组合公共文档基础采用。[项目入口](../../../../AGENT
 Notes 要求存在主记录 `yyyy-mm-dd-topic.md`（主题不含点号），把所有同名前缀附件视为不解释内容的文件。双语范围外由主记录承担当前内容。
 
 <!-- repo-seed:if i18n -->
-选定范围内应用 [i18n 配对契约](../i18n/maintenance.zh.md#the-pairing-contract)。缺少伴随文件不会改变项目声明的范围。共享的[退出与重新采用流程](../i18n/maintenance.zh.md#leave-and-rejoin)拥有语言范围变更、恢复与审查规则。
+选定范围内应用 [i18n 配对契约](../../../../../foundation/assets/references/i18n/maintenance.zh.md#the-pairing-contract)。缺少伴随文件不会改变项目声明的范围。共享的[退出与重新采用流程](../../../../../foundation/assets/references/i18n/maintenance.zh.md#leave-and-rejoin)拥有语言范围变更、恢复与审查规则。
 <!-- repo-seed:endif -->
 
 变更语言范围不改变 Note 生命周期、附件归属或[冻结历史保护](archiving.md)。保留的停更附件不要求 i18n，也不承诺同步。停止新增 Notes 本身不改变语言政策。
@@ -36,7 +36,7 @@ Notes 要求存在主记录 `yyyy-mm-dd-topic.md`（主题不含点号），把�
 
 ## 分类
 
-每份 Agent Note 属于 [`agent-note-tree.ts`](../../../../src/modules/notes/agent-note-tree.ts) 中封闭集合里的一个路径编码类别；分类门禁拒绝其他文件夹。新增类别需要同时更新规范集合与本节。
+每份 Agent Note 属于 [`agent-note-tree.ts`](../../../src/agent-note-tree.ts) 中封闭集合里的一个路径编码类别；分类门禁拒绝其他文件夹。新增类别需要同时更新规范集合与本节。
 
 | 类别 | 覆盖范围 |
 |---|---|
@@ -55,7 +55,7 @@ Notes 要求存在主记录 `yyyy-mm-dd-topic.md`（主题不含点号），把�
 
 归档路径编码为 `archived/{class}/yyyy-mm-dd-topic-title.md`；其中有意省略 `implemented`，因为只有 implemented Note 可以进入归档。一并移动主记录与所有同名前缀附件，保留 `Status: implemented`，在主记录的该状态行下插入 `Archived: YYYY-MM-DD`。若原 implemented 记录路径属于选定 i18n 范围，两份正文使用相同日期，再机械重记 sidecar；CLI 在封存前检查配对及相关 Note 元数据。目标归档路径的 ignore 不会绕过这项准备检查。修复或删除活动入站链接。归档时只允许这些内容变更；需要显式切换语言时，先在活动状态完成。
 
-封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../../../src/modules/notes/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、主记录与不解释内容的附件、主记录归档元数据，以及相对可信变更前提交仅追加的 SHA-256 manifest（元数据清单）。封存记录不能再增加附件；已有冻结配对不重新运行 i18n 检查。冻结历史保留证据，同时避免活跃规则的事实、翻译和链接维护成本。继续执行普通检查或允许事实刷新会重建这种负担，并模糊历史真实性；删除所有已完成记录则会抹掉有用证据。调查历史时显式搜索归档，不将其当作活跃决策清单。
+封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../../src/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、主记录与不解释内容的附件、主记录归档元数据，以及相对可信变更前提交仅追加的 SHA-256 manifest（元数据清单）。封存记录不能再增加附件；已有冻结配对不重新运行 i18n 检查。冻结历史保留证据，同时避免活跃规则的事实、翻译和链接维护成本。继续执行普通检查或允许事实刷新会重建这种负担，并模糊历史真实性；删除所有已完成记录则会抹掉有用证据。调查历史时显式搜索归档，不将其当作活跃决策清单。
 
 <a id="when-to-write-one"></a>
 
@@ -87,7 +87,7 @@ Notes 要求存在主记录 `yyyy-mm-dd-topic.md`（主题不含点号），把�
 
 ## 文件格式
 
-每份活跃 Agent Note 遵循统一的文件内格式，由 `repo-seed lint`（[`verify-agent-note-format`](../../../../src/modules/notes/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
+每份活跃 Agent Note 遵循统一的文件内格式，由 `repo-seed lint`（[`verify-agent-note-format`](../../../src/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
 
 ### 头部块
 
@@ -134,7 +134,7 @@ Status: <status>
 ## Consequences
 ```
 
-`## Decision` 以现在时态描述已交付的现实，整个文件按 [implemented/AGENTS.md](implemented.md) 的要求与之保持同步。`## Consequences` 记录权衡的代价**与**收益。提案阶段的标题在此属于规格用语，门禁会拒绝它们：`## Proposal`、`## Plan`、`## Migration plan` 和 `## Acceptance criteria` 不得出现在 implemented Agent Note 中（原因见 [slop 检查清单](../documentation-standard.zh.md)）。`## Testing`、`## Deferred` 或 `## Related` 章节在陈述现在时态的事实时是允许的。
+`## Decision` 以现在时态描述已交付的现实，整个文件按 [implemented/AGENTS.md](implemented.md) 的要求与之保持同步。`## Consequences` 记录权衡的代价**与**收益。提案阶段的标题在此属于规格用语，门禁会拒绝它们：`## Proposal`、`## Plan`、`## Migration plan` 和 `## Acceptance criteria` 不得出现在 implemented Agent Note 中（原因见 [slop 检查清单](../../../../../foundation/assets/references/documentation-standard.zh.md)）。`## Testing`、`## Deferred` 或 `## Related` 章节在陈述现在时态的事实时是允许的。
 
 #### `rejected/`
 
@@ -152,4 +152,4 @@ Status: <status>
 
 ### 中文对侧文件
 
-被 i18n 选中的 `.zh.md` 对侧文件按[项目入口](../../../../AGENTS.md)选定的双语规则逐章节与英文保持相同结构；机器检查的头部标记（`# Agent Note: ` 和 `Status:` 行）保持英文原样不翻译。格式门禁检查英文文件，目录门禁检查附件归属，选定的 i18n 门禁检查配对完整性与同步。
+被 i18n 选中的 `.zh.md` 对侧文件按[项目入口](../../../../../AGENTS.md)选定的双语规则逐章节与英文保持相同结构；机器检查的头部标记（`# Agent Note: ` 和 `Status:` 行）保持英文原样不翻译。格式门禁检查英文文件，目录门禁检查附件归属，选定的 i18n 门禁检查配对完整性与同步。

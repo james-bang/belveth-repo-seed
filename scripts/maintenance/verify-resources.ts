@@ -1,6 +1,6 @@
 /** Check the actual delivered tree, shared documentation and i18n resources, and the repository shared aliases. */
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, lstatSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, lstatSync, readdirSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { readMaterials } from '../../cli/delivery.ts'
@@ -14,11 +14,17 @@ for (const path of ['.agents', '.agents/notes']) {
   assert.ok(lstatSync(join(repository, path)).isDirectory(), `${path} must remain a real host directory`)
 }
 assert.ok(lstatSync(join(repository, '.agents/repo-seed-config.yml')).isFile(), 'Host configuration must remain a regular file')
-for (const name of ['references', 'skills']) {
-  const alias = join(repository, '.agents', name)
-  assert.ok(lstatSync(alias).isSymbolicLink(), `Shared alias .agents/${name} must be a symlink`)
-  assert.equal(readlinkSync(alias), `../foundation/assets/${name}`, `Shared alias .agents/${name} has the wrong target`)
-  assert.equal(realpathSync(alias), join(packageRoot, 'foundation/assets', name), `Shared alias .agents/${name} must resolve to its source`)
+for (const group of ['references', 'skills']) {
+  const directory = join(repository, '.agents', group)
+  const entries = ['foundation/assets', 'modules/notes/assets'].flatMap(base =>
+    readdirSync(join(repository, base, group)).map(name => ({ name, source: join(base, group, name) })))
+  assert.deepEqual(readdirSync(directory).sort(), entries.map(entry => entry.name).sort(), 'Shared alias inventory')
+  for (const { name, source } of entries) {
+    const alias = join(directory, name)
+    assert.ok(lstatSync(alias).isSymbolicLink(), `Shared alias ${alias} must be a symlink`)
+    assert.equal(readlinkSync(alias), '../../' + source, `Shared alias ${alias} has the wrong target`)
+    assert.equal(realpathSync(alias), join(repository, source))
+  }
 }
 const root = mkdtempSync(join(tmpdir(), 'bv-resource-check-'))
 try {
