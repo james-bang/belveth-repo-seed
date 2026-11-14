@@ -136,7 +136,7 @@ Skill 告诉 Agent 何时行动、需要读什么、应调用哪个公开操作�
 
 命名规则和示例用于指导设计。真正改名时，需要列出已发布名称、采用副本、调用处和链接的旧新映射，并把名称迁移与源目录搬迁分开。对定制过 Skill 的宿主，维护者应能比较内容、迁移调用方、保留定制，最终只有一个活动名称可被发现。
 
-多个入口共享的运行逻辑归能力的 `src/`，Skill 需要时调用公开 CLI。仅供某个 Skill 直接执行的脚本可以放在该 Skill 的 `scripts/`，随它交付。`scripts/maintenance/` 用于开发 repo-seed 自身，宿主流程应能仅用安装包完成。Wiki 的 `SCHEMA.md` 指导 Agent 阅读内容目录。确有校验器消费机器可读 Schema 时，模块再交付对应文件。[Wiki 契约](../../foundation/assets/wiki/.belveth/SCHEMA.md)
+多个入口共享的运行逻辑归能力的 `src/`，Skill 需要时调用公开 CLI。仅供某个 Skill 直接执行的脚本可以放在该 Skill 的 `scripts/`，随它交付。`scripts/maintenance/` 用于开发 repo-seed 自身，宿主流程应能仅用安装包完成。Wiki 的 `SCHEMA.md` 指导 Agent 阅读内容目录。确有校验器消费机器可读 Schema 时，模块再交付对应文件。[Wiki 契约](../../modules/wiki/assets/pack/.belveth/SCHEMA.md)
 
 <a id="journey"></a>
 

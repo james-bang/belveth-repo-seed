@@ -136,7 +136,7 @@ A Skill tells an agent when to act, what to read and which public operation to r
 
 The convention and examples guide naming. An actual rename requires an old-to-new mapping for shipped names, adopted copies, invocations and links. Stage name changes separately from moving source directories. A host with a customized Skill must be able to compare it, migrate callers, and retain the customization with one discoverable active name.
 
-A reusable runtime operation belongs in the owner’s `src/` and is invoked through the public CLI when a Skill needs it. A script that only one delivered Skill directly executes can live under that Skill’s `scripts/` and travel with it. `scripts/maintenance/` is for developing repo-seed itself. A host workflow must be able to execute using the installed package. Wiki’s `SCHEMA.md` guides an agent reading the content tree. A machine-readable schema belongs in the module when a real validator consumes it. [Wiki contract](../../foundation/assets/wiki/.belveth/SCHEMA.md)
+A reusable runtime operation belongs in the owner’s `src/` and is invoked through the public CLI when a Skill needs it. A script that only one delivered Skill directly executes can live under that Skill’s `scripts/` and travel with it. `scripts/maintenance/` is for developing repo-seed itself. A host workflow must be able to execute using the installed package. Wiki’s `SCHEMA.md` guides an agent reading the content tree. A machine-readable schema belongs in the module when a real validator consumes it. [Wiki contract](../../modules/wiki/assets/pack/.belveth/SCHEMA.md)
 
 <a id="journey"></a>
 

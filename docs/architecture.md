@@ -25,7 +25,7 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 |---|---|
 | [CLI](../cli/main.ts) | Resolve the host and package paths, compose fixed calls and resource plans, present results and exit codes |
 | [Foundation](#foundation) | Six groups share formats, host access, OKF, i18n, configured checks and adoption; common results connect operations |
-| [Wiki](../src/modules/wiki/) and [Notes](../src/modules/notes/) | Own module policy, file scope and module-specific resources; consume foundation |
+| [Wiki](../modules/wiki/) and [Notes](../src/modules/notes/) | Own module policy, file scope and module-specific resources; consume foundation |
 | [Check runner](../foundation/src/checks/run.ts) | Execute supplied functions independently, preserving findings and actual coverage |
 | [Adoption](../foundation/src/adoption/materials.ts) and [initialization](../foundation/src/adoption/write.ts) | Adapt installed links and apply the selected plan while preserving existing host files |
 | Host files and Git | Retain authored content, reviewed pair snapshots and protected Notes history |
@@ -71,7 +71,7 @@ i18n confirmation writes the pair's sidecar and stores reviewed text in the host
 
 ## This repository's documents
 
-The repository root is the @belveth/repo-seed package. One package manifest and one lockfile importer own build and dependencies; one TypeScript project covers cli, foundation, src/modules, tests and maintenance scripts. The publication allowlist includes runtime source, assets and license material while excluding root project AGENTS, docs, scripts, tests and actual .agents data. pnpm-workspace.yaml retains only the esbuild installation policy, and independent checkout acceptance verifies that pnpm discovers exactly one package.
+The repository root is the @belveth/repo-seed package. One package manifest and one lockfile importer own build and dependencies; one TypeScript project covers cli, foundation, modules/wiki, src/modules/notes, tests and maintenance scripts. The publication allowlist includes runtime source, assets and license material while excluding root project AGENTS, docs, scripts, tests and actual .agents data. pnpm-workspace.yaml retains only the esbuild installation policy, and independent checkout acceptance verifies that pnpm discovers exactly one package.
 
 Root docs describes this project; package assets defines what other projects can adopt. Only root .agents/references and .agents/skills are relative directory symlinks to foundation/assets/references and foundation/assets/skills. Edit and navigate shared rules at their physical source paths. Root docs/i18n scope selects those paths once, including in cached checks. Root .agents/repo-seed-config.yml retains actual settings, while foundation/assets/repo-seed-config.yml is a default template. Actual Notes and frozen archive state remain real files under .agents/notes; shared Notes guidance belongs to foundation/assets/references/notes.
 

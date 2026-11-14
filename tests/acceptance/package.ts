@@ -132,17 +132,19 @@ try {
   for (const path of ['README.md', 'README.zh.md']) assert.deepEqual(findViolations(join(pkg, path), anchorCache(), pkg), [], `Installed README links: ${path}`)
   run('npm-installed executable entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), '--help'], 0, 'lint')
   run('npm-installed init entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), 'init', '--help'], 0, '--dry-run')
-  for (const path of ['foundation/src', 'cli', 'src/modules']) {
+  for (const path of ['foundation/src', 'cli', 'src/modules/notes', 'modules/wiki/src', 'modules/wiki/assets']) {
     const packagedSource = inventory(join(pkg, path))
     assert.ok(Object.keys(packagedSource).every(file => !/\.(spec|test)\.ts$/.test(file)), 'test-only file in ' + path)
     assert.deepEqual(packagedSource, inventory(join(seed, path)), 'packaged source: ' + path)
   }
+  assert.deepEqual(readFileSync(join(pkg, 'modules/wiki/module.ts')), readFileSync(join(seed, 'modules/wiki/module.ts')))
+  assert.ok(!existsSync(join(pkg, 'modules/wiki/tests')))
   assert.ok(!existsSync(join(pkg, 'foundation/tests')))
   assert.ok(!existsSync(join(pkg, 'tests')), 'repository tests must not ship')
   assert.ok(!existsSync(join(pkg, 'foundation/src/i18n/test-fixture-cleanup.ts')), 'test cleanup must not ship')
   assert.ok(!existsSync(join(pkg, 'foundation/src/i18n/snapshots')), 'golden test snapshots must not ship')
   assert.deepEqual(inventory(join(pkg, 'foundation/assets')), inventory(join(seed, 'foundation/assets')), 'tarball omitted or changed a resource')
-  assert.ok(existsSync(join(pkg, 'src/modules/wiki/lint.ts')))
+  assert.ok(existsSync(join(pkg, 'modules/wiki/src/lint.ts')))
   assert.ok(existsSync(join(pkg, 'foundation/src/okf/run.ts')))
   assert.ok(!existsSync(join(pkg, 'src/wiki')))
   assert.ok(!existsSync(join(pkg, 'src/i18n')))
@@ -154,7 +156,7 @@ try {
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(pkg, 'src/markdown-config.ts')))
   for (const old of ['seed.ts', 'lint.ts', 'resources.ts', 'pack.ts', 'operations']) assert.ok(!existsSync(join(pkg, 'src', old)));
-  for (const current of ['foundation/src/adoption/write.ts', 'foundation/src/adoption/materials.ts', 'foundation/src/checks/run.ts', 'src/modules/wiki/resources.ts', 'src/modules/notes/resources.ts']) assert.ok(existsSync(join(pkg, current)));
+  for (const current of ['foundation/src/adoption/write.ts', 'foundation/src/adoption/materials.ts', 'foundation/src/checks/run.ts', 'modules/wiki/src/resources.ts', 'src/modules/notes/resources.ts']) assert.ok(existsSync(join(pkg, current)));
   for (const name of ['LICENSE', 'NOTICE']) assert.deepEqual(readFileSync(join(pkg, name)), readFileSync(join(seed, name)), `Installed attribution: ${name}`)
   assert.ok(existsSync(join(pkg, 'foundation/assets/repo-seed-config.yml')))
   const before = inventory(pkg)
@@ -408,7 +410,7 @@ try {
       return { code: out.status, result: JSON.parse(out.stdout) }
     }
     const host = join(directory, 'wiki host'); mkdirSync(host)
-    const pack = join(installed, 'foundation/assets/wiki')
+    const pack = join(installed, 'modules/wiki/assets/pack')
     const packFiles = files(pack)
     const requiredRules = ['.belveth/entrance-snippet.md', '.belveth/SCHEMA.md', '.belveth/generate.md', '.belveth/refresh.md', ...['architecture', 'modules', 'flows', 'concepts', 'guides'].map(dir => `${dir}/.belveth/SCHEMA.md`)]
     for (const file of requiredRules) assert.ok(packFiles.includes(file), `Missing Pack contract: ${file}`)
@@ -420,7 +422,7 @@ try {
       const tree = unified().use(remarkParse).parse(readFileSync(join(installed, readme), 'utf8'))
       const links: string[] = []
       visit(tree, 'link', node => links.push(node.url))
-      assert.ok(links.includes(`foundation/assets/wiki/${entranceFile}`), `${readme}: missing Pack entrance route`)
+      assert.ok(links.includes(`modules/wiki/assets/pack/${entranceFile}`), `${readme}: missing Pack entrance route`)
     }
     for (const contentDir of ['wiki', 'knowledge', 'docs/knowledge']) {
       const root = contentDir === 'wiki' ? host : join(directory, contentDir.replaceAll('/', '-'))

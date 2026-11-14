@@ -4,7 +4,7 @@
 
 # 项目入口
 
-CLI 编排归 `cli/`，基础能力归 `foundation/src/`，扩展实现归 `src/modules/`，可复用规则由 `foundation/assets` 维护；根 `.agents/skills` 与 `.agents/references` 是指向包内源目录的相对软链接，规则只在源文件维护。阅读及编辑共享材料时，以实际源位置解析相对链接；宿主配置仍读取根 `.agents/repo-seed-config.yml`。实际 Notes 与冻结归档保留根目录归属，活动 Notes 入口只链接共享规则。
+CLI 编排归 `cli/`，基础能力归 `foundation/src/`，Wiki 归 `modules/wiki/`，Notes 归 `src/modules/notes/`，可复用规则由 `foundation/assets` 维护；根 `.agents/skills` 与 `.agents/references` 是指向包内源目录的相对软链接，规则只在源文件维护。阅读及编辑共享材料时，以实际源位置解析相对链接；宿主配置仍读取根 `.agents/repo-seed-config.yml`。实际 Notes 与冻结归档保留根目录归属，活动 Notes 入口只链接共享规则。
 
 本仓库提供文档规则、共享写作方法和双语维护工具。基础能力的测试与快照归 foundation/tests，CLI 与安装宿主测试归 tests；发布包括运行代码、规则与检查器样例。运行时只操作显式选定宿主，发布白名单排除本项目指令、配置与记录。根 AGENTS.md 统一维护任务方法、事实归属与检查要求。源码检出从根目录以 `node dist/cli.js` 调用 CLI；安装宿主使用 `repo-seed`。先读 [README](README.md) 的运行命令，再读取适用的[文档规则](foundation/assets/references/documentation-standard.md)。
 

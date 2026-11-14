@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
-import { parseMarkdown, visitMarkdown } from '../../../foundation/src/formats/markdown.ts';
-import { wikiResources } from './resources.ts';
-import type { HostConfig, ModuleDefinition } from '../../../foundation/src/module.ts';
-import { DEFAULT_WIKI_CONFIG, validateWikiPaths, wikiConfigSchema, type WikiConfig } from './config.ts';
-import { wikiChecks } from './lint.ts';
+import { parseMarkdown, visitMarkdown } from '../../foundation/src/formats/markdown.ts';
+import { wikiResources } from './src/resources.ts';
+import type { HostConfig, ModuleDefinition } from '../../foundation/src/module.ts';
+import { DEFAULT_WIKI_CONFIG, validateWikiPaths, wikiConfigSchema, type WikiConfig } from './src/config.ts';
+import { wikiChecks } from './src/lint.ts';
 
 /** The configuration loader has parsed the fields declared by this module. */
 export function wikiSettings(config: HostConfig): WikiConfig {
@@ -32,7 +32,7 @@ export const wikiModule: ModuleDefinition = {
     return wikiResources(packageRoot, content);
   },
   entry(root, packageRoot, config) {
-    const guide = readFileSync(join(packageRoot, 'foundation/assets/wiki/.belveth/entrance-snippet.md'), 'utf8');
+    const guide = readFileSync(join(packageRoot, 'modules/wiki/assets/pack/.belveth/entrance-snippet.md'), 'utf8');
     const blocks: string[] = [];
     visitMarkdown(parseMarkdown(guide), node => { if (node.type === 'code' && node.lang === 'markdown') blocks.push(node.value); });
     if (blocks.length !== 1) throw new Error('Wiki entrance snippet must contain exactly one Markdown block');

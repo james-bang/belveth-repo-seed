@@ -18,6 +18,7 @@ docs:
     - foundation/tests/**/*.md
     - cli/**/*.md
     - src/**/*.md
+    - modules/wiki/src/**/*.md
     - scripts/maintenance/**/*.md
     - tests/**/*.md
   ignore:

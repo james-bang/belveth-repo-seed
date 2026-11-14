@@ -78,7 +78,7 @@ docs:
 
 尚无 Repo Seed 配置时，`npx --no-install repo-seed init --pack codebase-wiki` 选择 docs 和 wiki。完整组合通过 `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki` 显式选择。单语 Notes 使用 `--checks docs,notes`，双语维护使用 `--checks docs,i18n`，仅 Wiki 使用 `--checks wiki --pack codebase-wiki`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `init --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
 
-init 按 content.dir 适配所选 Wiki 入口，并向根 AGENTS.md 添加所选能力指令。[入口指南](foundation/assets/wiki/.belveth/entrance-snippet.md)交付在 `<content.dir>/.belveth/entrance-snippet.md`，支持审阅及退出自动接入后的手工操作。CLI 不生成 Wiki 正文。
+init 按 content.dir 适配所选 Wiki 入口，并向根 AGENTS.md 添加所选能力指令。[入口指南](modules/wiki/assets/pack/.belveth/entrance-snippet.md)交付在 `<content.dir>/.belveth/entrance-snippet.md`，支持审阅及退出自动接入后的手工操作。CLI 不生成 Wiki 正文。
 
 默认双语范围包含 README 文件和 `docs/`；需要双语维护的活动 Notes 路径应显式加入。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `npx --no-install repo-seed lint`，采用翻译提示词时另运行 `npx --no-install repo-seed i18n check-prompt`。
 
@@ -90,7 +90,9 @@ Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，
 
 单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](foundation/src/i18n/merge-setup.zh.md)操作。
 
-升级使用旧布局的宿主前，先提交采用副本和锁文件。用 `git grep -n -F repo-seed/src/foundation/` 定位引用，跳过冻结记录，仅修改活动副本，用 `git config --show-origin --get merge.dsh-translation-pairing.driver` 查已登记的驱动。在同一升级改动中，将命中的包路径从 `repo-seed/src/foundation/` 改为 `repo-seed/foundation/src/`，包括显式登记的驱动。安装后打开新目标，审阅受影响副本的两种语言，点名确认宿主双语范围内的配对。范围外的包副本可用 `resources diff` 核对并采用已审阅内容及其匹配的确认记录，再运行所选检查。验收失败时一起恢复记录的包版本与宿主改动。
+升级使用旧布局的宿主前，先提交采用副本和锁文件。用 `git grep -n -F node_modules/@belveth/repo-seed/` 定位引用，跳过冻结记录，仅修改活动副本，用 `git config --show-origin --get merge.dsh-translation-pairing.driver` 查已登记的驱动。在同一升级改动中，将命中的包路径从 `repo-seed/src/foundation/` 改为 `repo-seed/foundation/src/`，包括显式登记的驱动。安装后打开新目标，审阅受影响副本的两种语言，点名确认宿主双语范围内的配对。范围外的包副本可用 `resources diff` 核对并采用已审阅内容及其匹配的确认记录，再运行所选检查。验收失败时一起恢复记录的包版本与宿主改动。
+
+Wiki 的宿主契约仍在 `<content.dir>/.belveth/`。自定义链接若直接引用包源码，将旧包的 `assets/wiki/` 或 `foundation/assets/wiki/` 改为 `modules/wiki/assets/pack/`，将 `src/modules/wiki/module.ts` 改为 `modules/wiki/module.ts`，同目录下其余实现改到 `modules/wiki/src/`。
 
 <a id="root-instructions"></a>
 
@@ -125,7 +127,7 @@ missing 资源先预览 init，再创建缺失文件。different 资源由人审
 
 [资源入口](foundation/assets/README.zh.md)说明 按用途划分的资源归属、宿主交付位置及维护检查。
 
-框架契约由 [foundation/assets/references/okf.md](foundation/assets/references/okf.md) 维护。内置 Pack 是 `foundation/assets/wiki/` 下的普通文件树，以 [.belveth/SCHEMA.md](foundation/assets/wiki/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
+框架契约由 [foundation/assets/references/okf.md](foundation/assets/references/okf.md) 维护。内置 Pack 是 `modules/wiki/assets/pack/` 下的普通文件树，以 [.belveth/SCHEMA.md](modules/wiki/assets/pack/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
 
 <a id="configure-checks"></a>
 

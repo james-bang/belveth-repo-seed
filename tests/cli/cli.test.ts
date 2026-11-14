@@ -177,9 +177,10 @@ test('Pack reader preserves hidden paths and exact bytes and rejects missing, un
 });
 test('editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective', async (t) => {
   const isolated = host(); cpSync(resolve('dist'), join(isolated, 'dist'), { recursive: true }); cpSync(resolve('foundation/assets'), join(isolated, 'foundation/assets'), { recursive: true });
+  cpSync(resolve('modules/wiki/assets'), join(isolated, 'modules/wiki/assets'), { recursive: true });
   put(isolated, 'package.json', '{"type":"module"}'); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   const root = host(); put(root, '.agents/repo-seed-config.yml', 'content:\n  dir: knowledge\npack: codebase-wiki\n');
-  const pack = join(isolated, 'foundation/assets/wiki'); const edited = '---\ntype: Overview\n---\n\n# Custom initial page\n';
+  const pack = join(isolated, 'modules/wiki/assets/pack'); const edited = '---\ntype: Overview\n---\n\n# Custom initial page\n';
   const common = join(isolated, 'foundation/assets/references/okf.md'); const publicContract = '# Custom public contract\r\n';
   writeFileSync(common, publicContract);
   put(pack, 'OVERVIEW.md', edited); put(pack, 'new-section/.belveth/templates/new-page.md', 'new template\n');
@@ -355,7 +356,7 @@ test('seed plans independent public and Pack resources, preserves config and res
   put(root, oldContract, '# Host OKF customizations\n');
   const plan = run(root, 'init', '--dry-run'); assert.equal(plan.code, 0);
   assert.ok(!existsSync(join(root, '.agents/references/okf.md')));
-  const resources = [...readPack(resolve('foundation/assets/wiki')).keys()].map(path => join('wiki', path));
+  const resources = [...readPack(resolve('modules/wiki/assets/pack')).keys()].map(path => join('wiki', path));
   assert.ok(plan.result.entries.every((e: any) => e.kind === 'file'));
   assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/repo-seed-config.yml', '.agents/references/okf.md', ...resources].sort());
   assert.equal(run(root, 'init').code, 0); assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), original);
@@ -394,7 +395,7 @@ test('seed path constraints preserve existing content and reject external, null 
     assert.equal(run(local, 'init', '--no-agent-entry').code, 0);
     assert.equal(run(local, 'lint').code, 0);
   }
-  for (const content of ['knowledge', 'docs/knowledge', 'second']) assert.equal(readFileSync(join(local, content, 'OVERVIEW.md'), 'utf8'), readFileSync(resolve('foundation/assets/wiki/OVERVIEW.md'), 'utf8'));
+  for (const content of ['knowledge', 'docs/knowledge', 'second']) assert.equal(readFileSync(join(local, content, 'OVERVIEW.md'), 'utf8'), readFileSync(resolve('modules/wiki/assets/pack/OVERVIEW.md'), 'utf8'));
 });
 
 test('resolved project-root content is rejected with migration guidance by seed and lint', () => {
@@ -440,6 +441,8 @@ test('a public contract write failure reports its path and the next seed retries
   const isolated = host(); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   mkdirSync(join(isolated, 'foundation'));
   symlinkSync(resolve('foundation/assets'), join(isolated, 'foundation/assets'), 'dir');
+  mkdirSync(join(isolated, 'modules/wiki'), { recursive: true });
+  symlinkSync(resolve('modules/wiki/assets'), join(isolated, 'modules/wiki/assets'), 'dir');
   const cli = join(isolated, 'dist/cli.mjs');
   await build({ entryPoints: [resolve('cli/main.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
     name: 'test-public-contract-write-failure', setup(builder) {

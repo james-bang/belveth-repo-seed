@@ -7,7 +7,7 @@ import type { HostConfig, ModuleDefinition } from '../foundation/src/module.ts';
 import { documentChecks } from '../foundation/src/checks/docs/run.ts';
 import { pairingChecks } from '../foundation/src/i18n/verify-translation-pairing.ts';
 import { notesModule } from '../src/modules/notes/module.ts';
-import { wikiModule } from '../src/modules/wiki/module.ts';
+import { wikiModule } from '../modules/wiki/module.ts';
 
 export const builtins: ModuleDefinition[] = [
   { id: 'docs', sharedMethods: true, entry(_root, _pkg, _config, command) {

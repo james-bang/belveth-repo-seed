@@ -10,7 +10,7 @@ Maintaining shared rules in package assets and root adopted copies creates compe
 
 ## Decision
 
-The [project architecture](../../../../docs/architecture.md) places references/, skills/, wiki/ and repo-seed-config.yml directly under assets. Notes format, classification, implemented-record maintenance and archival guidance belong to references/notes; executable checks remain in src/modules/notes. That module creates small reading entries and initial archive state only for a new host, while an existing tree or trusted baseline with missing state fails before writing resources. The CLI uses one static projection for initial delivery and resource comparison. Only initialization asks modules to prepare host state. A module without a root entry preserves the root file or its absence.
+The [project architecture](../../../../docs/architecture.md) places references/, skills/ and repo-seed-config.yml under foundation/assets. Notes format, classification, implemented-record maintenance and archival guidance belong to references/notes; executable checks remain in src/modules/notes. That module creates small reading entries and initial archive state only for a new host, while an existing tree or trusted baseline with missing state fails before writing resources. The CLI uses one static projection for initial delivery and resource comparison. Only initialization asks modules to prepare host state. A module without a root entry preserves the root file or its absence.
 
 Only root .agents/references and .agents/skills are relative directory symlinks into the package source. Actual configuration, Notes and frozen archive files remain real and host-owned. The 38 former shared files have no substantive customization after location-dependent links and pairing metadata are accounted for. Downstream hosts still receive regular copied resources and review their own customizations during migration.
 
@@ -21,6 +21,8 @@ This partially refines the [package ownership](2026-09-23-legacy-package.md), [i
 The [single-root package decision](2026-11-12-single-root-package.md) owns the checkout location, root manifest and publication boundary. This record retains its independent product, host-data and recovery rationale.
 
 The [task-oriented adoption decision](2026-11-13-user-journey.md) adds current-package comparison for copied static resources, including confined read-only aliases. It retains configuration and write-path restrictions, host customization and actual lifecycle data ownership; this record continues to own the source aliases and data separation.
+
+Wiki owns its pack, domain code and tests under `modules/wiki/`. Its configured content directory determines contract destinations, the host entrance and check scope.
 
 ## Alternatives considered
 

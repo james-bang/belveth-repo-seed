@@ -7,9 +7,9 @@ export function wikiResources(packageRoot: string, content: string) {
   const files = new Map<string, Buffer>();
   files.set(OKF_REFERENCE, readFileSync(join(packageRoot, 'foundation/assets/references/okf.md')));
   const comparable = new Map([[OKF_REFERENCE, join(packageRoot, 'foundation/assets/references/okf.md')]]);
-  for (const [path, body] of readPack(join(packageRoot, 'foundation/assets/wiki'))) {
+  for (const [path, body] of readPack(join(packageRoot, 'modules/wiki/assets/pack'))) {
     files.set(join(content, path), body);
-    if (path.split(sep).includes('.belveth')) comparable.set(join(content, path), join(packageRoot, 'foundation/assets/wiki', path));
+    if (path.split(sep).includes('.belveth')) comparable.set(join(content, path), join(packageRoot, 'modules/wiki/assets/pack', path));
   }
   return { files, comparable, documentPatterns: [`${content}/**/*.md`] };
 }
