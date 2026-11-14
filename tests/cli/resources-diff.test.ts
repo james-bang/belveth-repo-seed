@@ -146,3 +146,13 @@ test('resource patches apply exactly for separated hunks, empty files and missin
   }
   assert.equal(resourcePatch('same.md', 'same', 'same'), '');
 });
+
+test('resource comparisons do not prepare missing Notes state', t => {
+  const { root, run } = host(t, ['--checks', 'docs,notes']);
+  const manifest = join(root, '.agents/notes/archived/manifest.json');
+  rmSync(manifest);
+  assert.equal(run(['resources', 'diff']).code, 0);
+  const invalid = run(['init']);
+  assert.match(JSON.stringify(invalid.result.failures), /restore and verify/);
+  assert.equal(existsSync(manifest), false);
+});

@@ -17,7 +17,7 @@ export function configurationBytes(root: string): Buffer | undefined {
 }
 
 export function readRootEntry(root: string, snippet: string, paired: boolean, skip: boolean): RootFilePlan {
-  if (skip) return planAgentEntry(undefined, snippet, false, true);
+  if (skip || !snippet) return planAgentEntry(undefined, snippet, false, true);
   const path = projectPath(root, ENTRY_PATH), stat = present(path);
   if (stat && !stat.isFile()) throw new Error(`${ENTRY_PATH}: expected a regular file`);
   const before = stat ? readFileSync(path) : undefined;

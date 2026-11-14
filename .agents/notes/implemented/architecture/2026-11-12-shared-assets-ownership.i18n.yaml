@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-12-shared-assets-ownership.md
-2026-11-12-shared-assets-ownership.md: 901c01ee6f76639dc54e3be72a96e22eeceaedec
-2026-11-12-shared-assets-ownership.zh.md: 88e33f388b0c13b0eca1ce3b3bceb30719f01d38
+2026-11-12-shared-assets-ownership.md: 4f9a7a71ac6cf1192f61dfa381bcfd1606835e71
+2026-11-12-shared-assets-ownership.zh.md: d8863946e82a46fab4cb593757c8187dc1998f65

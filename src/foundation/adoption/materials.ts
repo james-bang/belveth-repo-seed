@@ -36,16 +36,14 @@ function materialContent(source: string, checks: readonly string[], path: string
 }
 
 /** Copy selected materials, project their instructions, then adapt active navigation. */
-export function readMaterials(packageRoot: string, checks: readonly string[], sources = new Map<string, string>()): Map<string, Buffer> {
+export function projectMaterials(packageRoot: string, checks: readonly string[], inactive: string[], sources: Map<string, string>): Map<string, Buffer> {
   const files = new Map<string, Buffer>();
   const assets = join(packageRoot, 'assets');
   const roots = [
     { source: join(assets, 'references'), destination: '.agents/references' },
     { source: join(assets, 'skills'), destination: '.agents/skills' },
   ];
-  const unselected: string[] = [];
-  if (!checks.includes('notes')) unselected.push(join(assets, 'references/notes'), join(assets, 'skills/dsh-archive-agent-notes'));
-  if (!checks.includes('i18n')) unselected.push(join(assets, 'references/i18n'), join(assets, 'skills/dsh-translate-docs'));
+  const unselected = inactive.map(path => join(packageRoot, path));
   const excluded = [join(assets, 'references/okf.md'), ...unselected];
   files.set('.agents/repo-seed-config.yml', readFileSync(join(assets, 'repo-seed-config.yml')));
   for (const tree of roots) {

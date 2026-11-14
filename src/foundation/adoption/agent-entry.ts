@@ -2,7 +2,7 @@ import type { Nodes, RootContent } from 'mdast';
 import { parseMarkdown, visitMarkdown } from '../formats/markdown.ts';
 import type { AgentEntry } from '../result.ts';
 import { resourcePatch } from './diff.ts';
-import { isInstructionRoute } from './guidance.ts';
+import { instructionPath, isInstructionRoute } from './guidance.ts';
 
 export const ENTRY_PATH = 'AGENTS.md';
 export const ENTRY_START = '<!-- repo-seed:entry:start -->';
@@ -46,6 +46,7 @@ function markers(source: string): { nodes: RootContent[]; start?: number; end?: 
 export function planAgentEntry(before: Buffer | undefined, snippet: string, paired = false, skip = false): EntryPlan {
   const entry: AgentEntry = { path: ENTRY_PATH, action: 'preserve', written: false };
   const plan: EntryPlan = { entry, before };
+  if (!snippet) { entry.action = 'skip'; entry.reason = 'No root instructions for this selection'; return plan; }
   if (skip) { entry.action = 'skip'; entry.reason = 'Root integration skipped; review and merge instructions manually'; return plan; }
   const review = (reason: string, diff?: string) => {
     entry.action = 'review'; entry.reason = `${ENTRY_PATH}: ${reason}; review the entry or use --no-agent-entry`;
@@ -65,7 +66,7 @@ export function planAgentEntry(before: Buffer | undefined, snippet: string, pair
   const matches: { start: number; end: number }[] = [];
   for (let index = 0; index <= outside.length - wanted.length; index++) {
     const group = outside.slice(index, index + wanted.length);
-    if (group.some(node => node.type !== 'paragraph')) continue;
+    if (group.some((node, position) => node.type !== wanted[position]!.type)) continue;
     const first = offset(group[0]!), last = end(group.at(-1)!);
     if (lf(source.slice(first, last)) === lf(snippet)) matches.push({ start: first, end: last });
   }
@@ -79,6 +80,13 @@ export function planAgentEntry(before: Buffer | undefined, snippet: string, pair
     if (child.type === 'code') return false;
     if (child.type === 'definition' && !definitions.has(child.identifier.toLowerCase())) definitions.set(child.identifier.toLowerCase(), child.url);
   });
+  const selectedRoutes = new Set<string>();
+  visitMarkdown(parseMarkdown(snippet), child => {
+    if (child.type === 'link' || child.type === 'definition') {
+      const path = instructionPath(child.url);
+      if (path && path !== '.') selectedRoutes.add(path);
+    }
+  });
   const legacy = new Set<RootContent>();
   let malformedLink = false;
   for (const node of outside) visitMarkdown(node, child => {
@@ -86,7 +94,7 @@ export function planAgentEntry(before: Buffer | undefined, snippet: string, pair
     if (matches.some(match => offset(child) >= match.start && end(child) <= match.end)) return false;
     const url = child.type === 'link' ? child.url : child.type === 'linkReference' ? definitions.get(child.identifier.toLowerCase()) : undefined;
     if (url !== undefined) {
-      try { if (isInstructionRoute(url)) legacy.add(node); }
+      try { if (isInstructionRoute(url, selectedRoutes)) legacy.add(node); }
       catch (error) { if (!(error instanceof URIError)) throw error; malformedLink = true; }
     }
   });

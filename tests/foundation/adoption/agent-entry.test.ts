@@ -2,10 +2,18 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { resolve } from 'node:path';
 import { instructionBlock, planAgentEntry, ENTRY_START, ENTRY_END } from '../../../src/foundation/adoption/agent-entry.ts';
-import { initializationGuidance } from '../../../src/foundation/adoption/guidance.ts';
+import { hostGuidance as initializationGuidance } from '../../../src/builtins.ts';
 
 const pkg = resolve(import.meta.dirname, '../../..');
 const snippet = (checks: string[] = ['docs'], dir = 'wiki') => initializationGuidance('/tmp/host', pkg, { checks, content: { dir } }).rootInstructions.snippet;
+
+test('a selection without root instructions preserves both absent and existing root files', () => {
+  for (const before of [undefined, Buffer.from('# Custom policy')]) {
+    const result = planAgentEntry(before, '');
+    assert.equal(result.entry.action, 'skip');
+    assert.equal(result.after, undefined);
+  }
+});
 
 test('entry planning creates or appends without changing any original byte', () => {
   for (const original of [undefined, Buffer.alloc(0), Buffer.from('# Host\n\nKeep policy.'), Buffer.from('\uFEFF# 宿主\r\n\r\n保留政策。\nLast line')]) {
@@ -120,4 +128,11 @@ test('malformed local URLs produce a review plan, and reference links use their 
   assert.equal(planAgentEntry(Buffer.from(`[Rules][ref]\n\n[ref]: ${known}\n[ref]: host.md`), snippet()).entry.action, 'review');
   assert.equal(planAgentEntry(Buffer.from(`[Rules][ref]\n\n[ref]: host.md\n[ref]: ${known}`), snippet()).entry.action, 'append');
   assert.equal(planAgentEntry(Buffer.from(`> [ref]: ${known}\n\n[Rules][ref]`), snippet()).entry.action, 'review');
+});
+
+test('module-defined manual entries match lists and detect an edited route', () => {
+  const guide = '- Follow [the guide](.agents/references/sample.md).';
+  assert.equal(planAgentEntry(Buffer.from(guide), guide).entry.action, 'preserve');
+  const edited = 'Review [custom rules](./.agents/references/sample.md#usage).';
+  assert.equal(planAgentEntry(Buffer.from(edited), guide).entry.action, 'review');
 });

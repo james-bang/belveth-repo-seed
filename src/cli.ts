@@ -1,20 +1,16 @@
+import { initialResources, staticProjection } from './delivery.ts';
 import { changeScope } from './foundation/workspace/change-scope.ts';
 import { pairingRequest, type PairingOptions } from './cli-requests.ts';
-import { builtins, capabilities } from './builtins.ts';
+import { builtins, capabilities, hostGuidance } from './builtins.ts';
 import type { HostConfig } from './foundation/module.ts';
-import { wikiSettings } from './modules/wiki/module.ts';
 import { z } from 'zod';
 import { CONFIG_PATH, configuredAncestor, readConfiguration } from './foundation/workspace/config.ts';
-import { readMaterials } from './foundation/adoption/materials.ts';
-import { foundationResources } from './foundation/adoption/plan.ts';
-import { initializationGuidance } from './foundation/adoption/guidance.ts';
+import { initialConfiguration } from './foundation/adoption/plan.ts';
 import { resourceDifferences } from './foundation/adoption/diff.ts';
 import { isTranslationPairingManifestExcluded, isTranslationScopeFile, parseTranslationPairingManifest } from './foundation/i18n/translation-pairing.ts';
 import { yamlData } from './foundation/formats/yaml.ts';
 import { configurationBytes, integrateRootResources, readRootEntry } from './foundation/adoption/root-integration.ts';
 import { runChecks } from './foundation/checks/run.ts';
-import { wikiResources } from './modules/wiki/resources.ts';
-import { noteResources } from './modules/notes/resources.ts';
 
 import { packagePath } from './package-path.ts';
 import { Command, CommanderError } from 'commander';
@@ -26,13 +22,12 @@ import { checkPairing } from './foundation/i18n/verify-translation-pairing.ts';
 import { translationBrief } from './foundation/i18n/gen-translation-brief.ts';
 import { mergePairing, type PairingMergeRequest } from './foundation/i18n/merge-translation-pairing.ts';
 import { checkTranslationPrompt } from './foundation/i18n/verify-translation-prompt.ts';
-import { sealNotes } from './seal-notes.ts';
 import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
 import { checkResult, message, type InitGuidance, type Result } from './foundation/result.ts';
 
 const checkSelection = z.array(z.enum([...capabilities.keys()])).min(1);
 const fields: Record<string, z.ZodType> = Object.assign({}, ...builtins.map(module => module.config?.fields));
-const schema = z.object({ checks: checkSelection.default(['wiki']), ...fields, docs: z.unknown().optional(), i18n: z.unknown().optional() }).strict().superRefine((config, context) => {
+const schema = z.object({ checks: checkSelection.default(capabilities.has('wiki') ? ['wiki'] : ['docs']), ...fields, docs: z.unknown().optional(), i18n: z.unknown().optional() }).strict().superRefine((config, context) => {
   for (const module of builtins) module.config?.refine?.(config, context);
 });
 type Config = HostConfig;
@@ -78,23 +73,18 @@ function seed(root: string, options: { pack?: string; checks?: string; dryRun?: 
     const { config, fresh } = loadConfig(root, { pack: options.pack, checks: options.checks, initialize: true });
     if (fresh && implicitProject && configuredAncestor(root)) throw new Error(projectHint(root));
     const packageRoot = packagePath('');
-    const materials = config.checks.some(check => check !== 'wiki') ? readMaterials(packageRoot, config.checks) : new Map<string, Buffer>();
-    const notes = config.checks.includes('notes') ? noteResources(root) : new Map<string, Buffer>();
-    const wiki = config.checks.includes('wiki') ? wikiResources(packageRoot, wikiSettings(config).content!.dir) : undefined;
-    const foundation = foundationResources({ ...config, schemas: wikiSettings(config).schemas }, fresh, materials, wiki?.documentPatterns ?? []);
-    const resources = new Map<string, string | Buffer>([[CONFIG_PATH, foundation.get(CONFIG_PATH)!]]);
-    for (const [path, bytes] of wiki?.files ?? []) resources.set(path, bytes);
-    for (const [path, bytes] of foundation) if (path !== CONFIG_PATH) resources.set(path, bytes);
-    for (const [path, bytes] of notes) resources.set(path, bytes);
-    const effective = fresh ? yamlData(foundation.get(CONFIG_PATH)!.toString(), CONFIG_PATH) as Config : config;
-    guidance = initializationGuidance(root, packageRoot, { ...effective, content: wikiSettings(effective).content });
+    const projection = staticProjection(root, packageRoot, config);
+    const initial = initialConfiguration(config, fresh, projection.materials, projection.documentPatterns);
+    const resources = initialResources(root, config, projection.files, initial);
+    const effective = fresh ? yamlData(initial, CONFIG_PATH) as Config : config;
+    guidance = hostGuidance(root, packageRoot, effective);
     let paired = false;
     if (options.agentEntry !== false && config.checks.includes('i18n')) {
       const manifest = parseTranslationPairingManifest(effective.i18n);
       paired = isTranslationScopeFile('AGENTS.md', manifest) && !isTranslationPairingManifestExcluded('AGENTS.md', manifest);
     }
     const entry = readRootEntry(root, guidance.rootInstructions.snippet, paired, options.agentEntry === false);
-    if (options.agentEntry !== false) guidance.nextSteps[1] = 'Confirm that your Agent reads AGENTS.md and follows its selected methods within the host policies.';
+    if (options.agentEntry !== false && guidance.rootInstructions.snippet) guidance.nextSteps[1] = 'Confirm that your Agent reads AGENTS.md and follows its selected methods within the host policies.';
     return { files: resources, root: entry, configurationBefore };
   }, options.dryRun);
   if (guidance) result.guidance = guidance;
@@ -126,9 +116,9 @@ function resourcesDiff(root: string, requested?: string): Result {
   const { config } = loadConfig(root, { readOnly: true });
   const packageRoot = packagePath('');
   return resourceDifferences(root, packageRoot, config.checks, () => {
-    const sources = new Map<string, string>();
-    const files = config.checks.some(check => check !== 'wiki') ? readMaterials(packageRoot, config.checks, sources) : new Map<string, Buffer>();
-    files.delete(CONFIG_PATH);
+    const projection = staticProjection(root, packageRoot, config);
+    const sources = projection.comparable;
+    const files = new Map([...sources.keys()].map(path => [path, projection.files.get(path)!]));
     const customInputs: { kind: string; path: string }[] = [];
     if (config.checks.includes('i18n')) {
       const inputs = parseTranslationPairingManifest(config.i18n);
@@ -136,14 +126,6 @@ function resourcesDiff(root: string, requested?: string): Result {
         if (inputs[kind] === undefined) continue;
         const defaultPath = `.agents/references/i18n/${kind === 'prompt' ? 'translation-prompt' : kind}.md`;
         if (resolve(root, inputs[kind]) !== resolve(root, defaultPath)) customInputs.push({ kind, path: inputs[kind] });
-      }
-    }
-    if (config.checks.includes('wiki')) {
-      for (const [path, bytes] of wikiResources(packageRoot, wikiSettings(config).content!.dir).files) {
-        const packPath = relative(wikiSettings(config).content!.dir, path);
-        if (path !== '.agents/references/okf.md' && !packPath.split(sep).includes('.belveth')) continue;
-        files.set(path, bytes);
-        sources.set(path, join(packageRoot, path === '.agents/references/okf.md' ? 'assets/references/okf.md' : join('assets/wiki', packPath)));
       }
     }
     return { files, sources, customInputs };
@@ -178,7 +160,7 @@ function output(result: Result, errorsToStderr = false, coverage = false) {
         for (const entry of result.entries.filter(entry => entry.action === 'created')) console.log(`created\t${entry.path}`);
         console.log('Resolve the error and retry init. Delivery is incomplete.');
       } else if (result.guidance) {
-        if (!result.agentEntry || result.agentEntry.action === 'skip') console.log(`\nRoot instructions (${result.guidance.rootInstructions.path}; review and merge manually):\n\n${result.guidance.rootInstructions.snippet}`);
+        if (result.guidance.rootInstructions.snippet && (!result.agentEntry || result.agentEntry.action === 'skip')) console.log(`\nRoot instructions (${result.guidance.rootInstructions.path}; review and merge manually):\n\n${result.guidance.rootInstructions.snippet}`);
         console.log(`\n${result.dryRun ? 'After creating resources, next steps' : 'Next steps'}:`);
         result.guidance.nextSteps.forEach((step, index) => console.log(`${index + 1}. ${step}`));
       }
@@ -272,11 +254,7 @@ i18n.command('merge').argument('[files...]', 'Git driver: ancestor current other
       process.exitCode = 1;
     }
   });
-program.command('notes').command('seal').requiredOption('--base <commit>', 'Trusted pre-change archive baseline')
-  .action((options, command) => {
-    const root = rootOf(command, true);
-    output(sealNotes(root, options.base, loadConfig(root).config));
-  });
+for (const module of builtins) module.commands?.(program, { rootOf, config: root => loadConfig(root).config, output });
 program.command('docs').command('budgets').option('--list', 'Report word usage without failing for excess')
   .action((options, command) => output(checkBudgets(rootOf(command), options.list)));
 try {

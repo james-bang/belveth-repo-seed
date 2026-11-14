@@ -1,4 +1,4 @@
-import { readMaterials } from '../../../src/foundation/adoption/materials.ts'
+import { readMaterials } from '../../../src/delivery.ts'
 import { readHostConfig, writeHostConfig, writeDocsConfig, removeConfigSection } from '../../helpers/config.ts';
 import { parse as parseYaml } from 'yaml';
 /** Exercise independent Notes, bilingual withdrawal, retained obligations and eligible empty exit. */

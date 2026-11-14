@@ -1,3 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { join, relative, resolve, sep } from 'node:path';
+import { parseMarkdown, visitMarkdown } from '../../foundation/formats/markdown.ts';
+import { wikiResources } from './resources.ts';
 import type { HostConfig, ModuleDefinition } from '../../foundation/module.ts';
 import { DEFAULT_WIKI_CONFIG, validateWikiPaths, wikiConfigSchema, type WikiConfig } from './config.ts';
 import { wikiChecks } from './lint.ts';
@@ -22,6 +26,18 @@ export const wikiModule: ModuleDefinition = {
     validate(root, config, readOnly) {
       validateWikiPaths(root, wikiSettings(config), readOnly);
     },
+  },
+  assets(packageRoot, config) {
+    const content = wikiSettings(config).content!.dir;
+    return wikiResources(packageRoot, content);
+  },
+  entry(root, packageRoot, config) {
+    const guide = readFileSync(join(packageRoot, 'assets/wiki/.belveth/entrance-snippet.md'), 'utf8');
+    const blocks: string[] = [];
+    visitMarkdown(parseMarkdown(guide), node => { if (node.type === 'code' && node.lang === 'markdown') blocks.push(node.value); });
+    if (blocks.length !== 1) throw new Error('Wiki entrance snippet must contain exactly one Markdown block');
+    const content = relative(root, resolve(root, wikiSettings(config).content!.dir)).split(sep).map(part => encodeURIComponent(part).replace(/[!'()*]/g, char => '%' + char.charCodeAt(0).toString(16).toUpperCase())).join('/');
+    return { snippet: blocks[0]!.replaceAll('(wiki/', `(${content}/`), task: `Ask the Agent to read root AGENTS.md and ${wikiSettings(config).content!.dir}/.belveth/SCHEMA.md, investigate source, and propose the scope and page list before generating or refreshing Wiki content. Review navigation and source evidence.` };
   },
   checks: (root, config, target) => wikiChecks(root, wikiSettings(config), target),
 };
