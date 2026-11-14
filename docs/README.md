@@ -21,6 +21,8 @@ Read the current architecture before changing Repo Seed; commands, decision rati
 
 Start with the [CLI guide](../README.md) for installation and commands, then read [architecture](architecture.md) for responsibilities, foundation domains and resource ownership. Completed planning documents remain in Git history.
 
+The [module integration proposal](designs/2026-11-14-module-protocol.md) defines how Foundation, modules and the CLI would deliver code and materials together. It follows Notes sealing through a monolingual and a bilingual host and specifies migration and acceptance.
+
 Current rationale lives in [Agent Notes](../.agents/notes/). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [repository README](../README.md) owns development commands.
 
 Use [engineering acceptance records](records/README.md) for retained evidence about repository changes and their verification limits.

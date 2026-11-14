@@ -21,6 +21,8 @@ description: "理解 Repo Seed 当前架构，查找命令、决定与工程证�
 
 先读 [CLI 指南](../README.zh.md)了解安装与命令，再读[架构](architecture.zh.md)了解职责、foundation 领域及资源归属。已完成的计划文档通过 Git 历史读取。
 
+[模块接入设计稿](designs/2026-11-14-module-protocol.zh.md)约定 Foundation、模块与 CLI 如何协作交付代码和材料，用单语与双语宿主的 Notes 封存说明边界，并给出迁移与验收方式。
+
 当前理由归入 [Agent Notes](../.agents/notes/)。[来源引入历史](records/source-import/README.zh.md)保留来源引入和分版本证据。[仓库 README](../README.zh.md)维护开发命令。
 
 通过[工程验收记录](records/README.zh.md)查找仓库改动需要长期保留的证据及其验证边界。
