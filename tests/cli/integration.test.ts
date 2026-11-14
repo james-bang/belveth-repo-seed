@@ -383,3 +383,12 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
     }
   });
 }
+
+test('Notes-owned instructions are byte-identical across language selections', () => {
+  const pkg = resolve(import.meta.dirname, '../..');
+  const single = readMaterials(pkg, ['notes']);
+  const bilingual = readMaterials(pkg, ['notes', 'i18n']);
+  const notes = [...single.keys()].filter(path => path.startsWith('.agents/references/notes/') || path.startsWith('.agents/skills/dsh-archive-agent-notes/'));
+  assert.ok(notes.length >= 6);
+  for (const path of notes) assert.deepEqual(single.get(path), bilingual.get(path), path);
+});

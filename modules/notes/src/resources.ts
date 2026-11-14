@@ -21,7 +21,7 @@ export function noteResources(root: string): Map<string, Buffer> {
     if (existing) throw new Error(`${manifest} is missing from an existing Notes tree; restore and verify its archive state before init`);
   }
   const entries: [string, string][] = [
-    ['.agents/notes/AGENTS.md', '# Agent Notes\n\nRead the [Notes rules](../references/notes/README.md) before adding or changing records. The project entry owns checks and language scope; actual records stay in this directory. Read [implemented-record guidance](../references/notes/implemented.md) when updating implemented decisions and [archive guidance](../references/notes/archiving.md) before archival. Existing archived files remain frozen.\n'],
+    ['.agents/notes/AGENTS.md', '# Agent Notes\n\nRead the [Notes rules](../references/notes/README.md) before adding or changing records. The project entry owns applicable checks; actual records stay in this directory. Read [implemented-record guidance](../references/notes/implemented.md) when updating implemented decisions and [archive guidance](../references/notes/archiving.md) before archival. Existing archived files remain frozen.\n'],
     ['.agents/notes/implemented/AGENTS.md', '# Implemented Agent Notes\n\nRead the [shared maintenance rules](../../references/notes/implemented.md) and the [Notes format](../../references/notes/README.md#the-file-format) before changing these records.\n'],
     ['.agents/notes/archived/AGENTS.md', '# Archived Agent Notes\n\nThese files are frozen history. Follow the [current archive rules](../../references/notes/archiving.md); never edit, move or delete sealed artifacts.\n'],
     [manifest, '{\n  "version": 1,\n  "files": {}\n}\n'],

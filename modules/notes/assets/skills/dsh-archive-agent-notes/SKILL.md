@@ -9,10 +9,6 @@ Reduce the active decision corpus without erasing history that can still guide w
 
 Apply this workflow only when the project adopts Notes or retains Notes history. Availability of this skill does not adopt Notes or require a new record. If Notes is not adopted and no history remains, stop this workflow and use the project's existing decision owner. The module links below are conditional on that applicability; a required but missing Notes entry is a configuration gap. Use the project's active commands and current decision owners; examples below are hypothetical calibration cases, not project history.
 
-<!-- repo-seed:if i18n -->
-When project configuration selects active Note paths for i18n, read the applicable [maintenance contract](../../../../../foundation/assets/references/i18n/maintenance.md), [translation rules](../../../../../foundation/assets/references/i18n/translation-rules.md) and selected terminology after the Notes owner. Retained translation attachments alone do not enable i18n. Do not load the template by default, translate frozen records or repair their outbound links.
-<!-- repo-seed:endif -->
-
 ## Read the contracts
 
 Read [the Agent Note rules](../../references/notes/README.md), [the archive instructions](../../references/notes/archiving.md), and the applicable active lifecycle instructions before classifying. Use current code, configuration, package docs, generated catalogs, newer Agent Notes, and inbound links to establish whether a rationale still owns or constrains anything.
@@ -21,7 +17,7 @@ Read [the Agent Note rules](../../references/notes/README.md), [the archive inst
 
 Every new Agent Note triggers a scoped audit of active notes covering the same decision, mechanism, or rejected alternative. Classify each full or partial supersession while writing the new note: archive qualifying implemented Notes in the same PR, retain and cross-link partial supersessions or independently useful rationale, reject obsolete proposals, and delete rejected notes that no longer prevent a plausible mistake. Apply the Agent Note consolidation rule when the new owner absorbs every unique proposition; do not defer a known match to a later corpus audit.
 
-When the project entry [stops new-note creation](../../references/notes/README.md#stop-creating-notes), apply the same semantic audit to an external decision that replaces an active Note. Record and cross-link the new decision without rewriting the old Note into its opposite. An external owner does not qualify for the Notes consolidation-and-deletion rule: retain existing Notes with their factual, lifecycle and selected bilingual duties, and archive only those meeting the ordinary future-value criterion. Stopping creation alone never justifies archival; a conclusion-only replacement cannot erase unique compatibility guarantees or named verification gaps.
+When the project entry [stops new-note creation](../../references/notes/README.md#stop-creating-notes), apply the same semantic audit to an external decision that replaces an active Note. Record and cross-link the new decision without rewriting the old Note into its opposite. An external owner does not qualify for the Notes consolidation-and-deletion rule: retain existing Notes with their factual and lifecycle duties, and archive only those meeting the ordinary future-value criterion. Stopping creation alone never justifies archival; a conclusion-only replacement cannot erase unique compatibility guarantees or named verification gaps.
 
 ## Classify by future value
 
@@ -63,11 +59,10 @@ For rejected notes:
 
 ## Archive one implemented Note
 
-1. Check the project’s selected language scope. Complete any [language transition](../../references/notes/README.md#language-maintenance) while the Note is active. Move the primary `yyyy-mm-dd-topic.md` and all same-stem attachments together from `implemented/<kind>/` to `archived/<kind>/`; `implemented` is deliberately absent from the archive path.
-2. Make no body edits. Insert only `Archived: YYYY-MM-DD` immediately below `Status: implemented` in the primary record. Only when i18n selects the original implemented path, insert the same date in its paired document.
-3. If i18n selects the original implemented-record path, re-record the sidecar hashes mechanically for the two metadata-only edits. Unselected attachments remain opaque; retain them with the primary. Do not translate, reformat, update facts, or repair links inside the note.
-4. Search for inbound links from active prose. Redirect them to current authority, retarget them to the archived path only when the historical snapshot is intentionally cited, or delete them. Never verify or repair links out of the archived note.
-5. Use the trusted pre-change commit for all verification. A changed old seal, an added attachment to an already sealed group, or a missing baseline must be resolved before recording new seals. Run `repo-seed notes seal --base <commit>`. The CLI validates any pair selected at the original implemented path and related Note metadata, then proves existing seals against the trusted pre-change commit before adding the new record group. Archive-path ignores cannot bypass preparation; sealed groups cannot acquire attachments. Run the normal verifier afterward.
+1. Read the project entry for any checks that apply to the active record. Retain a trusted pre-change commit. Identify the primary `yyyy-mm-dd-topic.md` and every same-stem attachment.
+2. Insert only `Archived: YYYY-MM-DD` immediately below `Status: implemented` in the primary. Move the complete group from `implemented/<kind>/` to `archived/<kind>/`.
+3. Preserve the record body and attachment membership. Search for inbound links from active prose. Redirect them to current authority, retarget them to the archived path for deliberate historical citations, or delete them. Leave archived outbound links untouched.
+4. Run `repo-seed notes seal --base <commit>` against the trusted pre-change commit. Resolve any failed preparation or changed old seal before adding new hashes. Run the normal verifier afterward.
 
 After the Note is sealed, never edit, move, translate, reformat, or delete it. Archived notes remain valid inbound-link targets but are historical snapshots, not authority for current behavior.
 

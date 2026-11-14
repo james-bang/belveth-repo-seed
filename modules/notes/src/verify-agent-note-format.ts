@@ -2,7 +2,7 @@ import type { Diagnostic } from '../../../foundation/src/result.ts';
 import { checkResult, type Result } from '../../../foundation/src/result.ts'
 /**
  * Enforce Agent Note headers, lifecycle-specific sections, and alternatives. Classification and filenames belong to the sibling tree gate;
- * translation structure belongs to the pairing gate. Exact format and
+ * exact format and
  * required sections live in `.agents/references/notes/README.md`.
  */
 

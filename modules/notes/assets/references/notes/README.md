@@ -4,19 +4,13 @@ English | [中文](README.zh.md)
 
 An **Agent Note** records a decision or proposal that affects this codebase — the *why* and *what we gave up*, the parts code and docs can't carry. This reference defines where Agent Notes live, when to write one, and [the in-file format](#the-file-format).
 
-Notes can be adopted with the public documentation foundation alone. The [project entry](../../../../../AGENTS.md) binds checks and selects any bilingual scope. Notes records are complete without i18n. Preserve existing host records and archive-manifest bytes during adoption; only a new host without a manifest starts empty. Keep archive paths in historical ignore with inbound-link and seal checks.
+Bind host checks in the [project entry](../../../../../AGENTS.md). Preserve existing records and the archive manifest during adoption. Only a new host can initialize an empty manifest.
 
-<a id="language-maintenance"></a>
+<a id="record-files"></a>
 
-## Language maintenance
+## Record files
 
-Notes requires a primary `yyyy-mm-dd-topic.md` (with no dots in the topic) and treats all same-stem attachments as opaque files. Outside bilingual scope, the primary owns current content.
-
-<!-- repo-seed:if i18n -->
-Within selected scope, apply the [i18n pairing contract](../../../../../foundation/assets/references/i18n/maintenance.md#the-pairing-contract). Missing companions do not change the project's declared scope. The shared [withdrawal and reentry procedure](../../../../../foundation/assets/references/i18n/maintenance.md#leave-and-rejoin) owns language-scope changes, recovery and review.
-<!-- repo-seed:endif -->
-
-Changing language scope does not alter Note lifecycles, attachment ownership or [frozen-history protection](archiving.md). Retained inactive attachments do not require i18n or promise synchronization. Stopping new-note creation alone does not change language policy.
+A record has one primary `yyyy-mm-dd-topic.md` with no dots in the topic. All same-stem attachments travel with the primary and are sealed together. Notes protects their membership and bytes.
 
 ## Layout and naming
 
@@ -53,9 +47,9 @@ The `architecture` / `process` line: **architecture** is about the source we shi
 
 Archive an implemented Agent Note when the shipped decision is complete and its rationale is unlikely to guide future work. Keep it active when its alternatives, ownership boundary, negative guarantee, durable or wire semantics, security rule, or reintroduction condition remains useful. Never archive a proposed note: reject an obsolete proposal. Keep a rejected note only while it prevents a plausible mistake; otherwise delete the primary record and all same-stem attachments together. Use the calibrated [`dsh-archive-agent-notes`](../../skills/dsh-archive-agent-notes/SKILL.md) workflow rather than word count, age, or a target quota.
 
-The archive is path-encoded as `archived/{class}/yyyy-mm-dd-topic-title.md`; `implemented` is deliberately absent because only implemented notes can enter it. Move the primary record and all same-stem attachments together, retain `Status: implemented`, and insert `Archived: YYYY-MM-DD` immediately below that status in the primary. If i18n selects the original implemented-record path, use the same date in both documents and mechanically re-record the sidecar; the CLI validates the pair and related Note metadata before sealing. Destination archive ignores do not bypass this preparation. Repair or delete active inbound links. These are the only permitted content changes during archival; first complete any explicit language transition while the note is active.
+The archive is path-encoded as `archived/{class}/yyyy-mm-dd-topic-title.md`; `implemented` is deliberately absent because only implemented notes can enter it. Move the primary record and all same-stem attachments together, retain `Status: implemented`, and insert `Archived: YYYY-MM-DD` immediately below that status in the primary. Repair or delete active inbound links. Preserve the text of the primary record apart from its archive date.
 
-Once sealed, every archived file is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../../src/verify-archived-agent-notes.ts) enforces the closed class tree, primary records with opaque attachments, primary archive metadata, and the append-only SHA-256 manifest against a trusted pre-change commit. Sealed records cannot gain attachments; existing frozen pairs are not revalidated by i18n. Frozen history preserves evidence without the factual, translation, and link maintenance cost of active guidance. Continuing ordinary checks or allowing factual refreshes would recreate that burden and blur historical truth; deleting every completed note would erase useful evidence. Search the archive explicitly when investigating history rather than treating it as the active decision inventory.
+Once sealed, every archived file is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../../src/verify-archived-agent-notes.ts) enforces the closed class tree, primary records with opaque attachments, primary archive metadata, and the append-only SHA-256 manifest against a trusted pre-change commit. Sealed records cannot gain attachments. Frozen history preserves evidence without the factual, translation, and link maintenance cost of active guidance. Continuing ordinary checks or allowing factual refreshes would recreate that burden and blur historical truth; deleting every completed note would erase useful evidence. Search the archive explicitly when investigating history rather than treating it as the active decision inventory.
 
 <a id="when-to-write-one"></a>
 
@@ -75,13 +69,13 @@ A feature-addition note may be consolidated into the later removal note only whe
 
 ## Stop creating Notes
 
-The project entry may explicitly stop new-note creation and name another owner for new decisions. Keep existing active Notes current: maintain implemented facts, follow the proposed/rejected lifecycle, preserve decision rationale, and maintain each affected primary record with its attachments, applying i18n only within the declared bilingual scope. New decisions that reverse or replace an old Note belong in the selected host record with valid references in both directions. Do not rewrite the old decision into its opposite or delete the Note because an external owner exists; even a new record carrying the conclusion does not discharge unique compatibility guarantees or verification gaps in the old Note.
+The project entry may explicitly stop new-note creation and name another owner for new decisions. Keep existing active Notes current: maintain implemented facts, follow the proposed/rejected lifecycle, preserve decision rationale, and maintain each affected primary record with its attachments. New decisions that reverse or replace an old Note belong in the selected host record with valid references in both directions. Do not rewrite the old decision into its opposite or delete the Note because an external owner exists; even a new record carrying the conclusion does not discharge unique compatibility guarantees or verification gaps in the old Note.
 
 Stopping creation is not an archival criterion. Keep partially superseded records and independently useful rationale active; archive only qualifying implemented Notes through the existing workflow. Proposed Notes cannot be archived, and rejected records retain their ordinary keep-or-delete criteria. A host with only frozen history must reach that state through these lifecycle rules, not by moving every record into the archive.
 
-While any active record or frozen history remains, retain Notes and its public-document foundation. Retain i18n while project policy selects active bilingual maintenance; inactive attachments do not require it; frozen bilingual history alone does not require i18n. Frozen files keep their bytes, paths, manifest seals and trusted pre-change baseline; skip their active prose, translation and outbound-link scans, but retain valid inbound-link checks and actually run archive verification. Narrowing a manifest or removing a required aggregate check does not discharge these obligations.
+While any active record or frozen history remains, retain Notes and its public-document foundation. Frozen files keep their bytes, paths, manifest seals and trusted pre-change baseline; skip their active prose, translation and outbound-link scans, but retain valid inbound-link checks and actually run archive verification. Narrowing a manifest or removing a required aggregate check does not discharge these obligations.
 
-Full Notes exit requires no active records, no current archived artifacts, no current or trusted-baseline seals, and no other retained consumer requiring Notes. A reference README or empty archive manifest alone does not prevent exit. Retain host content, decision ownership and notices; assess i18n separately against its remaining consumers. Exit itself does not authorize deleting records, clearing the manifest or discarding frozen history.
+Full Notes exit requires no active records, no current archived artifacts, no current or trusted-baseline seals, and no other retained consumer requiring Notes. A reference README or empty archive manifest alone does not prevent exit. Retain host content, decision ownership and notices. Exit itself does not authorize deleting records, clearing the manifest or discarding frozen history.
 
 <a id="the-file-format"></a>
 
@@ -149,7 +143,3 @@ Alternatives are recorded, never invented. Every active Note follows this format
 ### Moving between lifecycles
 
 Moving a file between lifecycle folders means updating the `Status:` line and re-satisfying that folder's skeleton in the same change — the gate fails the move otherwise. Concretely, `proposed/` → `implemented/` rewrites `## Proposal` into a present-tense `## Decision`, folds `## Acceptance criteria` and `## Risks` into `## Consequences` (or a present-tense `## Testing`/`## Verification` section for what now pins the behavior), and drops plans in favor of what shipped — the rewrite [implemented/AGENTS.md](implemented.md) requires, made mechanical. `proposed/` → `rejected/` only adds the reason to the `Status:` line and freezes the file.
-
-### Chinese counterparts
-
-When selected by i18n, a `.zh.md` counterpart mirrors its English sibling’s structure section-for-section under the bilingual rules selected in the [project entry](../../../../../AGENTS.md); the machine-checked header tokens (`# Agent Note: ` and the `Status:` line) stay in English verbatim. The format gate checks the English file; the tree gate requires attachment ownership, and the selected i18n gate checks pair completeness and synchronization.

@@ -36,7 +36,7 @@ interface AgentNote {
  * Walk the Agent Note tree, enforcing the structure rules. Returns every valid Agent Note
  * plus one error string per violation (unknown lifecycle or class folder, bad
  * depth, bad filename, or orphan attachments). Callers treat a non-empty
- * error list as fatal. Bilingual scope and content consistency belong to i18n.
+ * error list as fatal.
  */
 export function walkAgentNoteTree(root: string): { notes: AgentNote[]; errors: string[] } {
   const notes: AgentNote[] = []

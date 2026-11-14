@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-12-notes-i18n-independence.md
-2026-11-12-notes-i18n-independence.md: d047f244b20efcad7a45a702519181b32527616d
-2026-11-12-notes-i18n-independence.zh.md: f999fea6b5a43edfad93c53443b3a3db7f04ea54
+2026-11-12-notes-i18n-independence.md: 6ad35abc0c3c1e3723aee6972b7c6974ab85dab4
+2026-11-12-notes-i18n-independence.zh.md: ed93ee2a3ad70d018cae173af13672337ac0f7d5

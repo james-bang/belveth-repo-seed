@@ -78,6 +78,16 @@ Keep Git history and `refs/dsh/translation-pairing/snapshots/` as recovery data.
 
 If the change fails, preserve its diagnostics, restore only this operation's files, scope, routing and Git configuration values from the recorded state, retain unrelated work, and verify the original combination. Resolve configuration conflicts or unfinished merges before retrying.
 
+<a id="freezing-pairs"></a>
+
+### Freezing an active pair
+
+When a host moves documents into frozen history, evaluate bilingual scope at the original active path.
+
+<!-- repo-seed:if notes -->
+For a selected Note, review both documents at that location and insert the same `Archived: YYYY-MM-DD` below `Status: implemented` in both, preserving their body text and machine markers. Run `repo-seed i18n confirm <active-primary>` there before moving both documents and their consistency record together. The seal command checks the group and dates against the original scope even if the destination is ignored. Retain out-of-scope attachments as they are. Frozen groups keep their sealed bytes and membership.
+<!-- repo-seed:endif -->
+
 ## Division of labor
 
 Routine counterparts are updated directly by the working agent in one pass after it loads [terminology.md](terminology.md); it does not invoke a translation skill, generate a briefing, run a separate translation-review pass, or delegate to a subagent. The extended [dsh-translate-docs](../../skills/dsh-translate-docs/SKILL.md) workflow retains those heavier mechanisms for explicit user invocation. The gate checks pair completeness, recorded hashes, both language switchers, and its documented structural signature. Review still owns translation quality, terminology, and structural requirements that the signature does not encode. The prompt contract has an executable implementation: [translation-prompt.ts](../../../src/i18n/translation-prompt.ts) renders the committed template (terminology injected; the template carries its own calibrated rules) into either direction and parses the three-section response, while `verify-translation-prompt` exercises both render directions and the checked-in example in the host aggregate; both are available, without a model-calling service.
