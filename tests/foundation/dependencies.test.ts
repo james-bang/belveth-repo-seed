@@ -10,16 +10,16 @@ function files(directory: string): string[] {
     ? files(join(directory, entry.name)) : entry.name.endsWith('.ts') ? [join(directory, entry.name)] : []);
 }
 
-type Domain = 'formats' | 'workspace' | 'okf' | 'i18n' | 'checks' | 'adoption' | 'result';
+type Domain = 'module' | 'formats' | 'workspace' | 'okf' | 'i18n' | 'checks' | 'adoption' | 'result';
 const domains: Record<string, Domain> = {
   formats: 'formats', workspace: 'workspace', okf: 'okf', i18n: 'i18n', checks: 'checks', adoption: 'adoption',
 };
 const allowed: Record<Domain, readonly Domain[]> = {
-  result: [], formats: ['result'], workspace: ['formats', 'result'], okf: ['formats', 'result'],
+  module: ['result'], result: [], formats: ['result'], workspace: ['formats', 'result'], okf: ['formats', 'result'],
   i18n: ['formats', 'workspace', 'result'], checks: ['formats', 'workspace', 'result'],
   adoption: ['formats', 'workspace', 'i18n', 'result'],
 };
-const domainOf = (path: string): Domain | undefined => path === 'foundation/result.ts' ? 'result' : domains[path.split('/')[1]!];
+const domainOf = (path: string): Domain | undefined => path === 'foundation/module.ts' ? 'module' : path === 'foundation/result.ts' ? 'result' : domains[path.split('/')[1]!];
 
 test('foundation and modules retain inward imports and an acyclic dependency graph', () => {
   const graph = new Map<string, string[]>();

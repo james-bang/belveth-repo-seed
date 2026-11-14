@@ -51,7 +51,7 @@ Foundation 分为六组。普通函数接收明确输入，导入各组不会触
 
 [包定位](../src/package-path.ts)向 adoption 提供明确的包根。
 
-运行设置归宿主 .agents/repo-seed-config.yml。[配置读取](../src/foundation/workspace/config.ts)负责文件访问，各消费能力校验自己的分区。CLI 使用 Wiki 拥有的字段组合根校验，并选择初始化默认值。
+运行设置归宿主 .agents/repo-seed-config.yml。[配置读取](../src/foundation/workspace/config.ts)负责文件访问，各消费能力校验自己的分区。[内置能力](../src/builtins.ts)贡献配置字段、首次采用默认值及范围检查。即使未选择 Wiki，显式传入的 Wiki 字段仍由 Wiki 校验。
 
 <a id="flow"></a>
 

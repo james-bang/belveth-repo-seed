@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm docs/architecture.md
-architecture.md: c9e30246c6a7af0383b9eb3e7f5d32fc91666cc1
-architecture.zh.md: 0fb5956d374e7492aefbf768e2b0a48702dba850
+architecture.md: 07792250a3614fc8a7b413a34f1192794a222c15
+architecture.zh.md: 5a0b5cd439642af6b65a55cca126069e45ebe525

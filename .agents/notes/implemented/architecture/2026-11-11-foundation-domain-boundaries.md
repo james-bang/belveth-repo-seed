@@ -10,7 +10,7 @@ Small technical directories alongside larger capabilities obscure shared respons
 
 ## Decision
 
-The [project architecture](../../../../docs/architecture.md#foundation) owns the source responsibility map and dependency overview; the package README owns installation, commands and checks. The [project architecture](../../../../docs/architecture.md#foundation) assigns formats, OKF, i18n and configured checks as capabilities, with workspace and adoption as support. Common results remain a small exchange contract. Ordinary functions and explicit imports compose one package, CLI and host configuration without a registry or service container.
+The [project architecture](../../../../docs/architecture.md#foundation) owns the source responsibility map and dependency overview; the package README owns installation, commands and checks. The [project architecture](../../../../docs/architecture.md#foundation) assigns formats, OKF, i18n and configured checks as capabilities, with workspace and adoption as support. Common results remain a small exchange contract. A static [built-in list](../../../../src/builtins.ts) binds capability IDs, configuration fields and read-only checks. Ordinary functions execute their contributions in the selected order.
 
 Formats owns generic syntax, Frontmatter boundaries and source positions, links, document IDs and caller-supplied JSON Schema validation. OKF retains its field schemas and remark pipeline. Format-native diagnostics retain their zero-based ranges; result owns one-based public diagnostics. Markdownlint configuration discovery and execution belong to checks, avoiding a formats/workspace cycle. The lower document-policy reference retains its own rules and historical inbound links; the checks entry links to it without duplicating policy.
 
@@ -50,6 +50,6 @@ These checks establish software behavior on the tested local Linux/Node 24 envir
 
 ## Consequences
 
-Six owners explain changes without a universal Document object, a module registry or new packages. The dependency check adds a small maintenance cost and cannot by itself detect policy embedded in strings, Git commands, records or initialization defaults; behavioral and installed-package checks remain required.
+Six owners explain changes without a universal Document object or new packages. The dependency check adds a small maintenance cost and cannot by itself detect policy embedded in strings, Git commands, records or initialization defaults; behavioral and installed-package checks remain required.
 
 Internal source moves require known consumers and delivered links to be updated. Unknown deep-import consumers are not assumed absent: compatibility covers public CLI and persistent formats, while adopted source links require explicit review during upgrade. No permanent old-path forwarding layer is maintained. Driver location and host configuration fields remain stable. Separating policy from shared access preserves existing validation timing, input versions, source positions and frozen-history obligations without forcing all file access through one gateway.

@@ -51,7 +51,7 @@ Foundation has six groups. Ordinary functions receive explicit inputs; importing
 
 [Package location](../src/package-path.ts) supplies an explicit package root to adoption.
 
-Runtime settings belong to the host .agents/repo-seed-config.yml. [Configuration reading](../src/foundation/workspace/config.ts) owns file access; each consumer validates its section. The CLI composes root validation with Wiki-owned fields and selects initialization defaults.
+Runtime settings belong to the host .agents/repo-seed-config.yml. [Configuration reading](../src/foundation/workspace/config.ts) owns file access; each consumer validates its section. The [built-in capabilities](../src/builtins.ts) contribute configuration fields, adoption defaults and scoped checks. Wiki owns its field validation even when a supplied field belongs to an unselected Wiki.
 
 <a id="flow"></a>
 

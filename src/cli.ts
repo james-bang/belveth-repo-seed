@@ -1,6 +1,8 @@
 import { changeScope } from './foundation/workspace/change-scope.ts';
 import { pairingRequest, type PairingOptions } from './cli-requests.ts';
-import { wikiConfigSchema, DEFAULT_WIKI_CONFIG, validateWikiPaths } from './modules/wiki/config.ts';
+import { builtins, capabilities } from './builtins.ts';
+import type { HostConfig } from './foundation/module.ts';
+import { wikiSettings } from './modules/wiki/module.ts';
 import { z } from 'zod';
 import { CONFIG_PATH, configuredAncestor, readConfiguration } from './foundation/workspace/config.ts';
 import { readMaterials } from './foundation/adoption/materials.ts';
@@ -11,10 +13,7 @@ import { isTranslationPairingManifestExcluded, isTranslationScopeFile, parseTran
 import { yamlData } from './foundation/formats/yaml.ts';
 import { configurationBytes, integrateRootResources, readRootEntry } from './foundation/adoption/root-integration.ts';
 import { runChecks } from './foundation/checks/run.ts';
-import { documentChecks } from './foundation/checks/docs/run.ts';
-import { wikiChecks } from './modules/wiki/lint.ts';
 import { wikiResources } from './modules/wiki/resources.ts';
-import { noteChecks } from './modules/notes/lint.ts';
 import { noteResources } from './modules/notes/resources.ts';
 
 import { packagePath } from './package-path.ts';
@@ -23,7 +22,7 @@ import { spawnSync } from 'node:child_process';
 import { lstatSync, realpathSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { commandArgument, inside, projectRoot, projectPath } from './foundation/workspace/paths.ts';
-import { checkPairing, pairingChecks } from './foundation/i18n/verify-translation-pairing.ts';
+import { checkPairing } from './foundation/i18n/verify-translation-pairing.ts';
 import { translationBrief } from './foundation/i18n/gen-translation-brief.ts';
 import { mergePairing, type PairingMergeRequest } from './foundation/i18n/merge-translation-pairing.ts';
 import { checkTranslationPrompt } from './foundation/i18n/verify-translation-prompt.ts';
@@ -31,18 +30,12 @@ import { sealNotes } from './seal-notes.ts';
 import { checkBudgets } from './foundation/checks/docs/verify-doc-budgets.ts';
 import { checkResult, message, type InitGuidance, type Result } from './foundation/result.ts';
 
-const checkSelection = z.array(z.enum(['docs', 'wiki', 'notes', 'i18n'])).min(1);
-const schema = z.object({
-  checks: checkSelection.default(['wiki']),
-  content: wikiConfigSchema.shape.content,
-  pack: wikiConfigSchema.shape.pack,
-  docs: z.unknown().optional(),
-  i18n: z.unknown().optional(),
-  schemas: wikiConfigSchema.shape.schemas,
-}).strict().superRefine((config, context) => {
-  if (config.checks.includes('wiki') && (!config.content || !config.pack)) context.addIssue({ code: 'custom', message: 'Wiki checks require content.dir and pack' });
+const checkSelection = z.array(z.enum([...capabilities.keys()])).min(1);
+const fields: Record<string, z.ZodType> = Object.assign({}, ...builtins.map(module => module.config?.fields));
+const schema = z.object({ checks: checkSelection.default(['wiki']), ...fields, docs: z.unknown().optional(), i18n: z.unknown().optional() }).strict().superRefine((config, context) => {
+  for (const module of builtins) module.config?.refine?.(config, context);
 });
-type Config = z.infer<typeof schema>;
+type Config = HostConfig;
 function projectHint(root: string): string {
   const parent = configuredAncestor(root);
   return parent ? `Existing project at ${parent}; run from it or use --project ${commandArgument(parent)}.`
@@ -57,18 +50,24 @@ function loadConfig(root: string, options: { pack?: string; checks?: string; ini
   if (fresh && !initialize) throw new Error(`No configuration at ${CONFIG_PATH}. ${projectHint(root)}`);
   let config: Config;
   if (fresh) {
-    const checks = selection ?? (pack === undefined ? ['docs'] : ['docs', 'wiki']);
-    if (checks.includes('wiki') && pack !== 'codebase-wiki') throw new Error('Wiki selection requires --pack codebase-wiki');
-    if (pack !== undefined && !checks.includes('wiki')) throw new Error('A Pack requires wiki in --checks');
-    config = schema.parse({ checks, ...(checks.includes('wiki') ? DEFAULT_WIKI_CONFIG : {}) });
+    const packModule = pack === undefined ? undefined : builtins.find(module => module.config?.pack === pack);
+    const legacyPackOwner = builtins.find(module => module.config?.pack);
+    const owner = packModule ?? legacyPackOwner;
+    const checks = selection ?? (pack !== undefined && owner ? ['docs', owner.id] : ['docs']);
+    for (const id of checks) {
+      const required = capabilities.get(id)!.config?.pack;
+      if (required && required !== pack) throw new Error(`${id === 'wiki' ? 'Wiki' : id} selection requires --pack ${required}`);
+    }
+    if (pack !== undefined && (!owner || !checks.includes(owner.id))) throw new Error(owner ? `A Pack requires ${owner.id} in --checks` : `Unknown Pack: ${pack}`);
+    config = schema.parse({ checks, ...Object.assign({}, ...checks.map(id => capabilities.get(id)?.config?.defaults)) });
   } else {
     config = schema.parse(input);
     if (selection && (selection.length !== new Set(config.checks).size || selection.some(check => !config.checks.includes(check)))) {
       throw new Error(`${CONFIG_PATH}: --checks conflicts with existing selection; review and edit the configuration before init`);
     }
   }
-  if (pack !== undefined && (pack !== config.pack || !config.checks.includes('wiki'))) throw new Error(`Pack conflicts with configuration: ${pack}`);
-  validateWikiPaths(root, config, readOnly);
+  if (pack !== undefined && (pack !== config.pack || !builtins.some(module => module.config?.pack === pack && config.checks.includes(module.id)))) throw new Error(`Pack conflicts with configuration: ${pack}`);
+  for (const module of builtins) module.config?.validate(root, config, readOnly);
   return { config, fresh };
 }
 
@@ -81,14 +80,14 @@ function seed(root: string, options: { pack?: string; checks?: string; dryRun?: 
     const packageRoot = packagePath('');
     const materials = config.checks.some(check => check !== 'wiki') ? readMaterials(packageRoot, config.checks) : new Map<string, Buffer>();
     const notes = config.checks.includes('notes') ? noteResources(root) : new Map<string, Buffer>();
-    const wiki = config.checks.includes('wiki') ? wikiResources(packageRoot, config.content!.dir) : undefined;
-    const foundation = foundationResources(config, fresh, materials, wiki?.documentPatterns ?? []);
+    const wiki = config.checks.includes('wiki') ? wikiResources(packageRoot, wikiSettings(config).content!.dir) : undefined;
+    const foundation = foundationResources({ ...config, schemas: wikiSettings(config).schemas }, fresh, materials, wiki?.documentPatterns ?? []);
     const resources = new Map<string, string | Buffer>([[CONFIG_PATH, foundation.get(CONFIG_PATH)!]]);
     for (const [path, bytes] of wiki?.files ?? []) resources.set(path, bytes);
     for (const [path, bytes] of foundation) if (path !== CONFIG_PATH) resources.set(path, bytes);
     for (const [path, bytes] of notes) resources.set(path, bytes);
     const effective = fresh ? yamlData(foundation.get(CONFIG_PATH)!.toString(), CONFIG_PATH) as Config : config;
-    guidance = initializationGuidance(root, packageRoot, effective);
+    guidance = initializationGuidance(root, packageRoot, { ...effective, content: wikiSettings(effective).content });
     let paired = false;
     if (options.agentEntry !== false && config.checks.includes('i18n')) {
       const manifest = parseTranslationPairingManifest(effective.i18n);
@@ -109,9 +108,9 @@ function lint(root: string, requested?: string, base?: string): Result {
     if (target) lstatSync(target);
     let applicable = !target;
     const operations = [...new Set(config.checks)].map(check => () => {
-      const selected = check === 'wiki' ? wikiChecks(root, config, target)
-        : check === 'docs' ? documentChecks(root, target)
-        : check === 'notes' ? noteChecks(root, target, base) : pairingChecks(root, target);
+      const select = capabilities.get(check)!.checks;
+      if (!select) return runChecks([]);
+      const selected = select(root, config, target, base);
       applicable ||= selected.applicable;
       return runChecks(selected.operations);
     });
@@ -140,8 +139,8 @@ function resourcesDiff(root: string, requested?: string): Result {
       }
     }
     if (config.checks.includes('wiki')) {
-      for (const [path, bytes] of wikiResources(packageRoot, config.content!.dir).files) {
-        const packPath = relative(config.content!.dir, path);
+      for (const [path, bytes] of wikiResources(packageRoot, wikiSettings(config).content!.dir).files) {
+        const packPath = relative(wikiSettings(config).content!.dir, path);
         if (path !== '.agents/references/okf.md' && !packPath.split(sep).includes('.belveth')) continue;
         files.set(path, bytes);
         sources.set(path, join(packageRoot, path === '.agents/references/okf.md' ? 'assets/references/okf.md' : join('assets/wiki', packPath)));
