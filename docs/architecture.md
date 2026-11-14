@@ -13,6 +13,7 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 ## Table of Contents
 
 - [Responsibilities](#responsibilities)
+- [Module protocol](#module-protocol)
 - [Foundation](#foundation)
 - [Operation flow](#flow)
 - [This repository's documents](#repository)
@@ -31,6 +32,32 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 | Host files and Git | Retain authored content, reviewed pair snapshots and protected Notes history |
 
 The [assets tree](../foundation/assets) is the editable source of delivered rules and templates. It contains no host's completed knowledge. Installation and ordinary checks do not register Git drivers; registration follows its explicit procedure.
+
+<a id="module-protocol"></a>
+
+## Integrate a built-in module
+
+Only `id` is required. A module selects the contributions it implements and owns `module.ts`, runtime code, deliverable assets and domain tests under `modules/<id>/`. Import the definition and add it to the distribution registry. Wiki demonstrates resource projection and Notes demonstrates a record lifecycle. [Module interface](../foundation/src/module.ts) · [Registry](../cli/builtins.ts) · [Wiki](../modules/wiki/module.ts) · [Notes](../modules/notes/module.ts)
+
+```mermaid
+flowchart LR
+    Host["Host checks configuration"] --> CLI["CLI selects registered capabilities"]
+    Module["Module definitions and assets"] --> CLI
+    Foundation["Foundation formats, access and i18n"] --> CLI
+    CLI --> Init["init delivers and hands off"]
+    CLI --> Diff["resources diff compares static copies"]
+    CLI --> Lint["lint runs applicable checks"]
+```
+
+| Contribution | Consumer and boundary |
+|---|---|
+| `id`, `config` | Unique selection name, configuration fields, defaults and host path validation |
+| `assets`, `materials` | Project host files and comparable sources, or map package-owned rule trees to host directories. Configured content paths can contribute to initial docs scope |
+| `sharedMethods` | Select common document methods. Identical projections from the same source can be shared. Competing targets fail before writes |
+| `bootstrap`, `entry` | Prepare host state at adoption and optionally supply root instructions and a next task. An empty entrance preserves the root file state |
+| `checks`, `commands` | Supply scoped checks and dedicated CLI actions. Cross-capability commands are bound by the application |
+
+Shared Foundation Skills use `seed-<verb>-<object>` and module Skills use `seed-<module>-<action>`. Notes owns primary records, attachments and frozen manifests. Hosts select bilingual maintenance by document path. The application coordinates both operations before writing seals. Runtime sources and assets ship in one distribution. Hosts own their adopted copies and data. [Seal command](../cli/commands/notes.ts) · [Host upgrade](../README.md) · [Acceptance record](records/module-protocol/acceptance.md)
 
 <a id="foundation"></a>
 
@@ -65,7 +92,7 @@ Initialization returns capability-specific root instruction snippets and remaini
 
 Root integration is owned by [root-integration](../foundation/src/adoption/root-integration.ts): it preflights entry plans, serializes cooperating init calls, delivers resources first and publishes a complete root file. Existing bytes and matching entries are retained. Review differences or opt out explicitly; the publication guarantee does not make resource writes transactional.
 
-i18n confirmation writes the pair's sidecar and stores reviewed text in the host's Git objects and snapshot refs. Briefing reads the last confirmation and current text; its explicit apply mode can update eligible code-fence changes, and confirmation remains a separate action. For new Note archives, [application composition](../cli/seal-notes.ts) matches the original implemented-record path against i18n scope, validates selected pair buffers and related Note metadata, then invokes sealing against the trusted pre-change commit. Destination archive ignores cannot bypass preparation; frozen records use immutable seals without translation revalidation. Record groups cannot gain attachments after sealing. A passing mechanical check does not establish translation fidelity or useful Wiki content.
+i18n confirmation writes the pair's sidecar and stores reviewed text in the host's Git objects and snapshot refs. Briefing reads the last confirmation and current text; its explicit apply mode can update eligible code-fence changes, and confirmation remains a separate action. For new Note archives, [application composition](../cli/commands/notes.ts) matches the original implemented-record path against i18n scope, validates selected pair buffers and related Note metadata, then invokes sealing against the trusted pre-change commit. Destination archive ignores cannot bypass preparation; frozen records use immutable seals without translation revalidation. Record groups cannot gain attachments after sealing. A passing mechanical check does not establish translation fidelity or useful Wiki content.
 
 <a id="repository"></a>
 

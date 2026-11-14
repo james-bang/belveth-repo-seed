@@ -1,12 +1,12 @@
 import { strict as assert } from 'node:assert';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { test } from 'node:test';
 import ts from 'typescript';
 
 const root = resolve(import.meta.dirname, '../..');
 function logicalPath(file: string) {
-  return relative(root, file).split('\\').join('/').replace(/^foundation\/src\//, 'foundation/').replace(/^src\/modules\//, 'modules/');
+  return relative(root, file).split('\\').join('/').replace(/^foundation\/src\//, 'foundation/');
 }
 function files(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory()
@@ -27,8 +27,11 @@ const domainOf = (path: string): Domain | undefined => path === 'foundation/modu
 test('foundation and modules retain inward imports and an acyclic dependency graph', () => {
   const graph = new Map<string, string[]>();
   const sources = files(join(root, 'foundation/src'));
-  for (const module of readdirSync(join(root, 'modules'))) {
-    sources.push(...files(join(root, 'modules', module, 'src')), join(root, 'modules', module, 'module.ts'));
+  const directory = join(root, 'modules');
+  for (const module of existsSync(directory) ? readdirSync(directory) : []) {
+    const implementation = join(directory, module, 'src');
+    if (existsSync(implementation)) sources.push(...files(implementation));
+    sources.push(join(directory, module, 'module.ts'));
   }
   for (const file of sources) {
     const owner = logicalPath(file);

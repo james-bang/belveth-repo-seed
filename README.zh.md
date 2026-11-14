@@ -74,11 +74,13 @@ docs:
 
 ### 增加 Wiki、Notes 和双语维护
 
+先运行 `repo-seed init --help` 查看此安装包的可选能力。以下 Wiki 和 Notes 命令及包内位置适用于包含对应模块的发行版。
+
 新宿主采用完整组合时，检查 Notes 前必须已有可信 Git 提交。全新 Git 仓库先建立初始基线，再接入资源；已有项目可以使用现有可信历史。仅运行 `git init` 不会创建 `HEAD`。
 
 尚无 Repo Seed 配置时，`npx --no-install repo-seed init --pack codebase-wiki` 选择 docs 和 wiki。完整组合通过 `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki` 显式选择。单语 Notes 使用 `--checks docs,notes`，双语维护使用 `--checks docs,i18n`，仅 Wiki 使用 `--checks wiki --pack codebase-wiki`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `init --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
 
-init 按 content.dir 适配所选 Wiki 入口，并向根 AGENTS.md 添加所选能力指令。[入口指南](modules/wiki/assets/pack/.belveth/entrance-snippet.md)交付在 `<content.dir>/.belveth/entrance-snippet.md`，支持审阅及退出自动接入后的手工操作。CLI 不生成 Wiki 正文。
+init 按 content.dir 适配所选 Wiki 入口，并向根 AGENTS.md 添加所选能力指令。入口指南 (`modules/wiki/assets/pack/.belveth/entrance-snippet.md`)交付在 `<content.dir>/.belveth/entrance-snippet.md`，支持审阅及退出自动接入后的手工操作。CLI 不生成 Wiki 正文。
 
 默认双语范围包含 README 文件和 `docs/`；需要双语维护的活动 Notes 路径应显式加入。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `npx --no-install repo-seed lint`，采用翻译提示词时另运行 `npx --no-install repo-seed i18n check-prompt`。
 
@@ -150,7 +152,7 @@ missing 资源先预览 init，再创建缺失文件。different 资源由人审
 
 [资源入口](foundation/assets/README.zh.md)说明 按用途划分的资源归属、宿主交付位置及维护检查。
 
-框架契约由 [foundation/assets/references/okf.md](foundation/assets/references/okf.md) 维护。内置 Pack 是 `modules/wiki/assets/pack/` 下的普通文件树，以 [.belveth/SCHEMA.md](modules/wiki/assets/pack/.belveth/SCHEMA.md) 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
+框架契约由 [foundation/assets/references/okf.md](foundation/assets/references/okf.md) 维护。内置 Pack 是 `modules/wiki/assets/pack/` 下的普通文件树，以 `modules/wiki/assets/pack/.belveth/SCHEMA.md` 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
 
 <a id="configure-checks"></a>
 
@@ -231,7 +233,7 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 ### Notes 与归档基线
 
-[Notes 规则](modules/notes/assets/references/notes/README.zh.md)维护生命周期与语义审查。Notes 检查验证生命周期/分类路径、主记录与不解释内容的同名前缀附件，以及主记录标题/章节；i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循[归档流程](modules/notes/assets/skills/seed-notes-archive/SKILL.md)。
+`modules/notes/assets/references/notes/README.zh.md`维护生命周期与语义审查。Notes 检查验证生命周期/分类路径、主记录与不解释内容的同名前缀附件，以及主记录标题/章节；i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循`modules/notes/assets/skills/seed-notes-archive/SKILL.md`。
 
 归档验证优先选择 --base，其次为 DSH_ARCHIVE_BASE_REF，仅在本地只读检查时默认使用已提交 HEAD。CI 与封存必须指定可信的变更前提交。空值、零值及不可读基线会失败；不含清单的有效提交代表初始空基线。若正文与清单篡改已提交进 HEAD，需使用更早的可信基线才能识别。接入保留已有归档与清单字节，仅新宿主从空清单开始。封存先校验每个已有封存，再追加新哈希，不覆盖变化的封存。
 
@@ -249,7 +251,7 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 运行 `pnpm run lint` 做类型检查，运行 `pnpm run test:tools` 做规则与 CLI 测试；test 先构建当前源码。`pnpm run test:acceptance:package` 在临时目录打包并安装真实 tarball，再验证安装资源字节与 Markdown 链接、默认和嵌套内容根、文件保护、init 和 lint，不链接工作区依赖。这些检查不证明 Agent 阅读行为或事实质量；它们需要观察实际阅读与维护演练。它需要访问 npm registry 或已有 npm 缓存；安装失败仍报告失败。`pnpm pack --pack-destination <dir>` 生成可分发安装包。
 
-`pnpm run test:all` 转到仓库总入口，串联构建、文档、类型检查、工具回归、整仓恢复、包安装、Notes 与接入验收，将日志和 JSON 结果写入 `.artifacts/`。权限测试要求非 root Linux，其他环境显式跳过相关用例。完整入口区分 `passed`、`failed` 和 `uncovered`，分别退出 0、1、2；权限用例跳过不算完整验收通过。
+`pnpm run test:all` 转到仓库总入口，串联构建、文档、类型检查、工具回归、整仓恢复、包安装、Notes、接入与模块裁剪验收，将日志和 JSON 结果写入 `.artifacts/`。权限测试要求非 root Linux，其他环境显式跳过相关用例。完整入口区分 `passed`、`failed` 和 `uncovered`，分别退出 0、1、2；权限用例跳过不算完整验收通过。
 
 <a id="start"></a>
 

@@ -14,12 +14,9 @@
     "dist",
     "cli",
     "foundation/src",
-    "modules/wiki/module.ts",
-    "modules/wiki/src",
-    "modules/wiki/assets",
-    "modules/notes/module.ts",
-    "modules/notes/src",
-    "modules/notes/assets",
+    "modules/*/module.ts",
+    "modules/*/src/**",
+    "modules/*/assets/**",
     "foundation/assets",
     "LICENSE",
     "NOTICE",
@@ -42,7 +39,8 @@
     "test:tools": "pnpm run test",
     "test:docs": "node dist/cli.js lint && pnpm run verify-resources",
     "verify-resources": "tsx scripts/maintenance/verify-resources.ts",
-    "check:exit": "tsx scripts/maintenance/verify-capabilities.ts"
+    "check:exit": "tsx scripts/maintenance/verify-capabilities.ts",
+    "test:acceptance:modules": "node tests/acceptance/modules.mjs"
   },
   "dependencies": {
     "ajv": "^8.18.0",

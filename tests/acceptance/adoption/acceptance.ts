@@ -4,7 +4,7 @@ import { writeDocsConfig, writeHostConfig, removeConfigSection } from '../../hel
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { cpSync, existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { chmodSync, cpSync, existsSync, globSync, linkSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 
@@ -35,8 +35,18 @@ function run(root: string, label: string, command: string[], expected = 0, diagn
   return output
 }
 function write(root: string, path: string, text: string) {
-  mkdirSync(dirname(join(root, path)), { recursive: true })
-  writeFileSync(join(root, path), text)
+  const target = join(root, path)
+  mkdirSync(dirname(target), { recursive: true })
+  if (path.startsWith('node_modules/')) {
+    // pnpm may hard-link installed files across hosts. Replace only this host's directory entry.
+    const replacement = target + '.acceptance-tmp'
+    const mode = statSync(target).mode & 0o7777
+    writeFileSync(replacement, text, { flag: 'wx', mode })
+    chmodSync(replacement, mode)
+    renameSync(replacement, target)
+    return
+  }
+  writeFileSync(target, text)
 }
 function pair(root: string, path: string, en: string, zh: string) {
   const filename = path.split('/').at(-1)!
@@ -447,12 +457,22 @@ try {
         check(root, 'public broken link rejected', 1, 'missing-adoption-target.md')
         const checker = 'node_modules/@belveth/repo-seed/dist/cli.js'
         const checkerSource = readFileSync(join(root, checker), 'utf8')
+        const linkedChecker = join(root, checker + '.hardlink-witness')
+        linkSync(join(root, checker), linkedChecker)
         try {
-          write(root, checker, disableRule(checkerSource, 'verify-md-links'))
+          const previousMask = process.umask(0o077)
+          try {
+            write(root, checker, disableRule(checkerSource, 'verify-md-links'))
+          } finally {
+            process.umask(previousMask)
+          }
+          assert.equal(readFileSync(linkedChecker, 'utf8'), checkerSource, 'fault injection changed a hard-linked copy of the installed CLI')
+          assert.equal(statSync(join(root, checker)).mode, statSync(linkedChecker).mode, 'replacement changed CLI permissions')
           assert.throws(() => run(root, 'stable disabled link checker negative control', ['pnpm', 'exec', 'repo-seed', 'lint'], 1, 'missing-adoption-target.md'), /stable disabled link checker negative control/)
           results.at(-1)!.negativeControlCaught = true
         } finally {
           write(root, checker, checkerSource)
+          rmSync(linkedChecker)
         }
         write(root, 'README.md', currentReadme + '\nA paragraph\nsplit across lines.\n')
         check(root, 'public hard wrap rejected', 1, 'hard-wrapped')

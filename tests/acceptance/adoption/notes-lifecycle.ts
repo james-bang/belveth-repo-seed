@@ -309,10 +309,13 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
   ]
   for (const item of cases) {
     const original = read(host, item.path)
-    host.write(host.root, item.path, item.replace ? original.replace(item.replace[0], item.replace[1]) : original + item.append)
-    assert.notEqual(read(host, item.path), original, `${item.checker} negative fixture must change bytes`)
-    protection(host, item.checker, item.diagnostic, item.rule)
-    host.write(host.root, item.path, original)
+    try {
+      host.write(host.root, item.path, item.replace ? original.replace(item.replace[0], item.replace[1]) : original + item.append)
+      assert.notEqual(read(host, item.path), original, `${item.checker} negative fixture must change bytes`)
+      protection(host, item.checker, item.diagnostic, item.rule)
+    } finally {
+      host.write(host.root, item.path, original)
+    }
     host.check(host.root, `${item.checker}: restored aggregate`)
   }
   const pairBeforeFormat = suffixes.map(suffix => read(host, partial + suffix))

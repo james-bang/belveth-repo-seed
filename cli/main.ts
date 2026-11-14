@@ -26,15 +26,17 @@ import { checkBudgets } from '../foundation/src/checks/docs/verify-doc-budgets.t
 import { checkResult, message, type InitGuidance, type Result } from '../foundation/src/result.ts';
 
 const checkSelection = z.array(z.enum([...capabilities.keys()])).min(1);
+const legacyWiki = capabilities.get('wiki');
+const startHint = 'Start with repo-seed init for docs' + (legacyWiki ? '; choose --pack codebase-wiki for docs and Wiki.' : '.');
 const fields: Record<string, z.ZodType> = Object.assign({}, ...builtins.map(module => module.config?.fields));
-const schema = z.object({ checks: checkSelection.default(capabilities.has('wiki') ? ['wiki'] : ['docs']), ...fields, docs: z.unknown().optional(), i18n: z.unknown().optional() }).strict().superRefine((config, context) => {
+const schema = z.object({ checks: checkSelection.default(legacyWiki ? ['wiki'] : ['docs']), ...fields, docs: z.unknown().optional(), i18n: z.unknown().optional() }).strict().superRefine((config, context) => {
   for (const module of builtins) module.config?.refine?.(config, context);
 });
 type Config = HostConfig;
 function projectHint(root: string): string {
   const parent = configuredAncestor(root);
   return parent ? `Existing project at ${parent}; run from it or use --project ${commandArgument(parent)}.`
-    : 'Start with repo-seed init for docs; choose --pack codebase-wiki for docs and Wiki.';
+    : startHint;
 }
 function loadConfig(root: string, options: { pack?: string; checks?: string; initialize?: boolean; readOnly?: boolean } = {}): { config: Config; fresh: boolean } {
   const { pack, checks: requestedChecks, initialize = false, readOnly = false } = options;
@@ -46,8 +48,7 @@ function loadConfig(root: string, options: { pack?: string; checks?: string; ini
   let config: Config;
   if (fresh) {
     const packModule = pack === undefined ? undefined : builtins.find(module => module.config?.pack === pack);
-    const legacyPackOwner = builtins.find(module => module.config?.pack);
-    const owner = packModule ?? legacyPackOwner;
+    const owner = packModule ?? legacyWiki;
     const checks = selection ?? (pack !== undefined && owner ? ['docs', owner.id] : ['docs']);
     for (const id of checks) {
       const required = capabilities.get(id)!.config?.pack;
@@ -209,8 +210,9 @@ function rootOf(command: Command, git = false): string {
 const program = new Command().name('repo-seed').description('Initialize and maintain project knowledge').version('0.1.0')
   .option('--project <dir>', 'Project directory', process.cwd()).option('--json', 'Output one JSON result')
   .exitOverride().configureOutput({ writeErr: () => {} })
-  .addHelpText('after', '\nStart with init for existing docs, or init --pack codebase-wiki for docs and Wiki.\nChoose Notes or i18n explicitly with init --checks docs,notes or docs,i18n.');
-program.command('init').description('Adopt resources and append root instructions while preserving host content').option('--checks <names>', 'Comma-separated docs,wiki,notes,i18n for first adoption').option('--pack <name>', 'Starter pack').option('--dry-run', 'Plan without writing').option('--no-agent-entry', 'Deliver resources only; retain manual root integration')
+  .addHelpText('after', '\nStart with init for existing docs.' + (legacyWiki ? ' Use init --pack codebase-wiki for docs and Wiki.' : '')
+    + '\nFor bilingual maintenance use init --checks docs,i18n. Available capabilities: ' + [...capabilities.keys()].join(', ') + '.');
+program.command('init').description('Adopt resources and append root instructions while preserving host content').option('--checks <names>', 'Comma-separated capabilities for first adoption: ' + [...capabilities.keys()].join(',')).option('--pack <name>', 'Starter pack').option('--dry-run', 'Plan without writing').option('--no-agent-entry', 'Deliver resources only; retain manual root integration')
   .action((options, command) => output(seed(rootOf(command), options, command.getOptionValueSourceWithGlobals('project') !== 'cli')));
 program.command('change-scope').description('Report the committed range and local Git layers as JSON')
   .requiredOption('--base <ref>', 'Verified review base').option('--head <ref>', 'Verified review head', 'HEAD')

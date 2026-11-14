@@ -2,7 +2,7 @@ import { writeDocsConfig, writeHostConfig } from '../helpers/config.ts';
 import assert from 'node:assert/strict';
 import { parse } from 'yaml';
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
@@ -18,7 +18,7 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
     const root = join(workspace, 'host'), tool = join(workspace, 'tool');
     mkdirSync(tool);
     const manifest = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../package.json'), 'utf8'));
-    for (const path of [...manifest.files, 'package.json']) cpSync(resolve(import.meta.dirname, '../..', path), join(tool, path), { recursive: true });
+    for (const path of globSync([...manifest.files.map((path: string) => path.replace(/\/\*\*$/, '')), 'package.json'], { cwd: resolve(import.meta.dirname, '../..') })) cpSync(resolve(import.meta.dirname, '../..', path), join(tool, path), { recursive: true });
     symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(tool, 'node_modules'), 'dir');
     mkdirSync(join(root, 'node_modules/@belveth'), { recursive: true });
     symlinkSync(tool, join(root, 'node_modules/@belveth/repo-seed'), 'dir');

@@ -44,7 +44,8 @@ export function projectMaterials(packageRoot: string, checks: readonly string[],
     { source: join(assets, 'references'), destination: '.agents/references' },
     { source: join(assets, 'skills'), destination: '.agents/skills' },
   ] : [];
-  const owned = trees.map(tree => ({ ...tree, source: join(packageRoot, tree.source) }));
+  const owned = trees.map(tree => ({ source: resolve(packageRoot, tree.source), destination: join(tree.destination) }))
+    .filter((tree, index, all) => all.findIndex(other => other.source === tree.source && other.destination === tree.destination) === index);
   const roots = [...sharedTrees, ...owned];
   const unselected = inactive.map(path => join(packageRoot, path));
   const excluded = [join(assets, 'references/okf.md'), ...unselected, ...owned.map(tree => tree.source)];

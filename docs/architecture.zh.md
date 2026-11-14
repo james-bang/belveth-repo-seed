@@ -13,6 +13,7 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 ## 目录
 
 - [职责](#responsibilities)
+- [模块接入协议](#module-protocol)
 - [Foundation](#foundation)
 - [操作流程](#flow)
 - [本仓库文档](#repository)
@@ -31,6 +32,32 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 | 宿主文件与 Git | 保留编写内容、已审配对快照和受保护 Notes 历史 |
 
 [资源树](../foundation/assets)是交付规则与模板的可编辑源，不包含任何宿主已经完成的知识正文。安装和普通检查不注册 Git driver，注册遵循其显式流程。
+
+<a id="module-protocol"></a>
+
+## 接入一个内置模块
+
+只有 `id` 必填，其余贡献按模块实际能力选择。模块在 `modules/<id>/` 拥有 `module.ts`、运行代码、交付材料与领域测试。将定义导入并加入发行清单即可接入。维护者可以从 Wiki 的资源投影或 Notes 的记录生命周期找到实际示例。[模块接口](../foundation/src/module.ts) · [发行清单](../cli/builtins.ts) · [Wiki](../modules/wiki/module.ts) · [Notes](../modules/notes/module.ts)
+
+```mermaid
+flowchart LR
+    Host["Host checks configuration"] --> CLI["CLI selects registered capabilities"]
+    Module["Module definitions and assets"] --> CLI
+    Foundation["Foundation formats, access and i18n"] --> CLI
+    CLI --> Init["init delivers and hands off"]
+    CLI --> Diff["resources diff compares static copies"]
+    CLI --> Lint["lint runs applicable checks"]
+```
+
+| 贡献 | 消费方与边界 |
+|---|---|
+| `id`、`config` | 唯一选择名、配置字段、默认值和宿主路径验证 |
+| `assets`、`materials` | 模块投影声明宿主文件和可比较源；规则树指定包内源与宿主目录。配置化内容路径可以贡献首次 docs 范围 |
+| `sharedMethods` | 采用共享文档方法。相同源的相同投影可以共用，竞争目标在写入前失败 |
+| `bootstrap`、`entry` | 初次采用时准备宿主状态，按需给出根指引和下一项任务。没有入口时保留根文件状态 |
+| `checks`、`commands` | 提供范围内检查及专用 CLI 操作。跨能力命令在应用层绑定 |
+
+Foundation 的共享 Skill 使用 `seed-<verb>-<object>`，模块专属 Skill 使用 `seed-<module>-<action>`。Notes 维护主记录、附件与冻结清单；宿主按正文路径采用双语维护。应用层在写封存前协调两项能力。包内代码与资产由同一发行版交付；宿主采用的副本与数据由宿主维护。[封存命令](../cli/commands/notes.ts) · [宿主升级](../README.zh.md) · [验收记录](records/module-protocol/acceptance.zh.md)
 
 <a id="foundation"></a>
 
@@ -65,7 +92,7 @@ CLI 解析选定宿主并调用请求的操作。初始化读取宿主配置，�
 
 根合入由 [root-integration](../foundation/src/adoption/root-integration.ts)维护：预检查入口计划，串行化协作 init 调用，先交付资源，再发布完整根文件。保留原字节及匹配入口，差异要求审阅，也可显式退出自动接入。根发布保证不使资源写入变成事务。
 
-i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象及快照 refs。简报读取最后确认版本与当前正文，其显式 apply 模式可以更新符合条件的代码围栏变化，确认仍是独立操作。新 Notes 归档由[应用组合](../cli/seal-notes.ts)按原 implemented 记录路径匹配 i18n 范围，检查选定配对的字节与相关 Note 元数据，再按可信变更前提交调用封存。目标归档 ignore 不能绕过准备检查；冻结记录只用不可变封存保护，不重新验证译文。封存后记录组不能再增加附件。机械检查通过不代表翻译忠实或 Wiki 内容有用。
+i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象及快照 refs。简报读取最后确认版本与当前正文，其显式 apply 模式可以更新符合条件的代码围栏变化，确认仍是独立操作。新 Notes 归档由[应用组合](../cli/commands/notes.ts)按原 implemented 记录路径匹配 i18n 范围，检查选定配对的字节与相关 Note 元数据，再按可信变更前提交调用封存。目标归档 ignore 不能绕过准备检查；冻结记录只用不可变封存保护，不重新验证译文。封存后记录组不能再增加附件。机械检查通过不代表翻译忠实或 Wiki 内容有用。
 
 <a id="repository"></a>
 

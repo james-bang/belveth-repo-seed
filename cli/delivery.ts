@@ -7,9 +7,12 @@ import { projectMaterials } from '../foundation/src/adoption/materials.ts';
 import { CONFIG_PATH } from '../foundation/src/workspace/config.ts';
 
 export function readMaterials(packageRoot: string, checks: readonly string[], sources = new Map<string, string>()) {
-  const inactive = builtins.filter(module => !checks.includes(module.id)).flatMap(module => module.materials?.map(tree => tree.source) ?? []);
   const selected = builtins.filter(module => checks.includes(module.id));
   const trees = selected.flatMap(module => module.materials ?? []);
+  const activeSources = new Set(trees.map(tree => resolve(packageRoot, tree.source)));
+  const inactive = builtins.filter(module => !checks.includes(module.id))
+    .flatMap(module => module.materials ?? []).map(tree => tree.source)
+    .filter(source => !activeSources.has(resolve(packageRoot, source)));
   return projectMaterials(packageRoot, checks, inactive, sources, trees, selected.some(module => module.sharedMethods));
 }
 

@@ -1,12 +1,11 @@
 import { resolve } from 'node:path';
 import { CONFIG_PATH } from '../foundation/src/workspace/config.ts';
-import { sealNotes } from './seal-notes.ts';
 import { initializationGuidance } from '../foundation/src/adoption/guidance.ts';
 
 import type { HostConfig, ModuleDefinition } from '../foundation/src/module.ts';
 import { documentChecks } from '../foundation/src/checks/docs/run.ts';
 import { pairingChecks } from '../foundation/src/i18n/verify-translation-pairing.ts';
-import { notesModule } from '../modules/notes/module.ts';
+import { notesModule } from './commands/notes.ts';
 import { wikiModule } from '../modules/wiki/module.ts';
 
 export const builtins: ModuleDefinition[] = [
@@ -14,13 +13,7 @@ export const builtins: ModuleDefinition[] = [
     return { snippet: `Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed \`seed-maintain-docs\` skill for document maintenance.\n\nRun \`${command} lint\` after documentation changes.`, task: 'Ask the Agent to maintain one target document against its source and tests using seed-maintain-docs; review the reported findings.' };
   }, checks: (root, _config, target) => documentChecks(root, target) },
   wikiModule,
-  { ...notesModule, commands(program, context) {
-    program.command('notes').command('seal').requiredOption('--base <commit>', 'Trusted pre-change archive baseline')
-      .action((options, command) => {
-        const root = context.rootOf(command, true);
-        context.output(sealNotes(root, options.base, context.config(root)));
-      });
-  } },
+  notesModule,
   { id: 'i18n', sharedMethods: true, materials: [
     { source: 'foundation/assets/references/i18n', destination: '.agents/references/i18n' },
     { source: 'foundation/assets/skills/seed-translate-docs', destination: '.agents/skills/seed-translate-docs' },

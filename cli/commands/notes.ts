@@ -1,13 +1,15 @@
 /** Compose new-record i18n validation before the Notes archive writes any seals. */
 import { existsSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { checkResult, type Result } from '../foundation/src/result.ts'
-import { validatePairContent } from '../foundation/src/i18n/pair-content.ts'
-import { translationPairPaths } from '../foundation/src/i18n/translation-pairing-record.ts'
-import { parseTranslationPairingManifest, translationPairSourcePredicate } from '../foundation/src/i18n/translation-pairing.ts'
-import { validateArchiveDocuments } from '../modules/notes/src/archived-agent-notes.ts'
-import { noteRecordFiles } from '../modules/notes/src/record-files.ts'
-import { checkArchive, readArchiveArtifacts, readArchiveBaseline } from '../modules/notes/src/verify-archived-agent-notes.ts'
+import type { ModuleDefinition } from '../../foundation/src/module.ts'
+import { notesModule as notes } from '../../modules/notes/module.ts'
+import { checkResult, type Result } from '../../foundation/src/result.ts'
+import { validatePairContent } from '../../foundation/src/i18n/pair-content.ts'
+import { translationPairPaths } from '../../foundation/src/i18n/translation-pairing-record.ts'
+import { parseTranslationPairingManifest, translationPairSourcePredicate } from '../../foundation/src/i18n/translation-pairing.ts'
+import { validateArchiveDocuments } from '../../modules/notes/src/archived-agent-notes.ts'
+import { noteRecordFiles } from '../../modules/notes/src/record-files.ts'
+import { checkArchive, readArchiveArtifacts, readArchiveBaseline } from '../../modules/notes/src/verify-archived-agent-notes.ts'
 
 export function sealNotes(root: string, base: string, config: { checks: string[]; i18n?: unknown }): Result {
   if (!config.checks.includes('i18n')) return checkArchive(root, true, base)
@@ -44,3 +46,14 @@ export function sealNotes(root: string, base: string, config: { checks: string[]
   if (errors.length) return checkResult('note-archive-preparation', checked, errors)
   return checkArchive(root, true, base)
 }
+
+export const notesModule: ModuleDefinition = {
+  ...notes,
+  commands(program, context) {
+    program.command('notes').command('seal').requiredOption('--base <commit>', 'Trusted pre-change archive baseline')
+      .action((options, command) => {
+        const root = context.rootOf(command, true);
+        context.output(sealNotes(root, options.base, context.config(root)));
+      });
+  },
+};

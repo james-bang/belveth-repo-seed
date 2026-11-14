@@ -1,6 +1,5 @@
 checks:
   - docs
-  - notes
   - i18n
 docs:
   include:

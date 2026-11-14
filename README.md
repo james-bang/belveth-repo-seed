@@ -74,11 +74,13 @@ docs:
 
 ### Add Wiki, Notes and bilingual maintenance
 
+Run `repo-seed init --help` to see the capabilities in this installation. The Wiki and Notes commands and package locations below apply to releases that contain the corresponding module.
+
 For a new host adopting the complete combination, ensure a trusted Git commit exists before checking Notes. In a new Git repository, establish an initial baseline before adopting resources; an existing project can use its existing trusted history. `git init` alone does not create `HEAD`.
 
 With no Repo Seed configuration, `npx --no-install repo-seed init --pack codebase-wiki` selects docs and wiki. Select the full combination explicitly with `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki`. Use `--checks docs,notes` for monolingual Notes, `--checks docs,i18n` for bilingual maintenance, or `--checks wiki --pack codebase-wiki` for Wiki only. To extend an existing selection, review and merge the [configuration](#configure-checks), preview with `init --dry-run`, then init the missing resources. Existing files and configuration remain unchanged.
 
-Init adapts the selected Wiki entrance to content.dir and adds selected capability instructions to root AGENTS.md. The [entrance guide](modules/wiki/assets/pack/.belveth/entrance-snippet.md), delivered at `<content.dir>/.belveth/entrance-snippet.md`, supports review and manual opt-out. The CLI does not generate Wiki content.
+Init adapts the selected Wiki entrance to content.dir and adds selected capability instructions to root AGENTS.md. The entrance guide (`modules/wiki/assets/pack/.belveth/entrance-snippet.md`), delivered at `<content.dir>/.belveth/entrance-snippet.md`, supports review and manual opt-out. The CLI does not generate Wiki content.
 
 The default bilingual scope includes README files and `docs/`; add active Notes paths explicitly when they need bilingual maintenance. Preserve the host's language policy: deliberately leave unadopted monolingual documents outside the new scope, or translate, review and confirm named pairs. Changing scope does not discard existing confirmation or frozen-history obligations. Run `npx --no-install repo-seed lint` and, when adopting translation prompts, `npx --no-install repo-seed i18n check-prompt` before committing the adopted resources.
 
@@ -150,7 +152,7 @@ The comparison covers selected shared methods and Wiki .belveth resources, inclu
 
 The [resource overview](foundation/assets/README.md) describes resource ownership by purpose, host destinations and maintenance checks.
 
-The framework contract is maintained in [foundation/assets/references/okf.md](foundation/assets/references/okf.md). The built-in Pack is an ordinary tree at `modules/wiki/assets/pack/`, starting at its [.belveth/SCHEMA.md](modules/wiki/assets/pack/.belveth/SCHEMA.md). Edit its linked procedures and directory contracts, short descriptions under `.belveth/frontmatter.yml`, and starter templates under `.belveth/templates/`. Pack-relative paths map to `content.dir`; init copies exact bytes, including hidden resources, without a content registry or template engine. Repackage the CLI to distribute edits; existing project files remain unchanged when init runs again.
+The framework contract is maintained in [foundation/assets/references/okf.md](foundation/assets/references/okf.md). The built-in Pack is an ordinary tree at `modules/wiki/assets/pack/`, starting at its `modules/wiki/assets/pack/.belveth/SCHEMA.md`. Edit its linked procedures and directory contracts, short descriptions under `.belveth/frontmatter.yml`, and starter templates under `.belveth/templates/`. Pack-relative paths map to `content.dir`; init copies exact bytes, including hidden resources, without a content registry or template engine. Repackage the CLI to distribute edits; existing project files remain unchanged when init runs again.
 
 <a id="configure-checks"></a>
 
@@ -231,7 +233,7 @@ Prompt checks read both selected inputs and can validate defaults without config
 
 ### Notes and archive baselines
 
-The [Notes rules](modules/notes/assets/references/notes/README.md) own lifecycle and semantic review. Notes checks validate lifecycle/class paths, primary records with opaque same-stem attachments, and primary headers/sections; i18n independently validates selected pairs. Findings identify project-relative files and original physical lines, excluding fenced examples from section checks. Archives preserve a primary record and all its attachments as one sealed group. Missing classes need no placeholder directories; checks validate files in every present class and never repair records. Follow the [archive workflow](modules/notes/assets/skills/seed-notes-archive/SKILL.md) before sealing.
+The `modules/notes/assets/references/notes/README.md` own lifecycle and semantic review. Notes checks validate lifecycle/class paths, primary records with opaque same-stem attachments, and primary headers/sections; i18n independently validates selected pairs. Findings identify project-relative files and original physical lines, excluding fenced examples from section checks. Archives preserve a primary record and all its attachments as one sealed group. Missing classes need no placeholder directories; checks validate files in every present class and never repair records. Follow the `modules/notes/assets/skills/seed-notes-archive/SKILL.md` before sealing.
 
 Archive verification selects --base before DSH_ARCHIVE_BASE_REF and defaults to committed HEAD only for local read-only checks. CI and sealing require an explicit trusted pre-change commit. Empty, zero and unreadable baselines fail; a valid commit without a manifest is the empty initial baseline. To detect content and manifest tampering already committed into HEAD, use an earlier trusted baseline. Adoption preserves existing archive and manifest bytes; only a new host starts with an empty manifest. Sealing validates every existing seal before appending new hashes and never overwrites a changed seal.
 
@@ -249,7 +251,7 @@ Exit `0` means completed without findings; `1` means document findings; `2` mean
 
 Run `pnpm run lint` for type checks and `pnpm run test:tools` for rule and CLI tests; test builds the current source first. `pnpm run test:acceptance:package` packs and installs a real tarball in a temporary directory, then checks installed resource bytes and Markdown links, default and nested content roots, file protection, init and lint without workspace dependency links. These checks do not establish Agent reading behavior or factual quality; those require observed reading and maintenance exercises. It requires npm registry access or a populated npm cache; install failures remain failures. `pnpm pack --pack-destination <dir>` creates a distributable package.
 
-`pnpm run test:all` runs the repository entry for build, documentation, type checks, tool regressions, workspace recovery, package installation, Notes and adoption acceptance and writes logs plus JSON results under `.artifacts/`. Permission tests require non-root Linux; other environments explicitly skip those cases. The complete entry reports `passed`, `failed` or `uncovered` and exits 0, 1 or 2 respectively; a skipped permission case is not full acceptance.
+`pnpm run test:all` runs the repository entry for build, documentation, type checks, tool regressions, workspace recovery, package installation, Notes, adoption and module-variant acceptance and writes logs plus JSON results under `.artifacts/`. Permission tests require non-root Linux; other environments explicitly skip those cases. The complete entry reports `passed`, `failed` or `uncovered` and exits 0, 1 or 2 respectively; a skipped permission case is not full acceptance.
 
 <a id="start"></a>
 

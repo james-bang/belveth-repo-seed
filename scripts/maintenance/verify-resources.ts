@@ -1,8 +1,9 @@
 /** Check the actual delivered tree, shared documentation and i18n resources, and the repository shared aliases. */
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, lstatSync, readdirSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, lstatSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
+import { parse, stringify } from 'yaml'
 import { readMaterials } from '../../cli/delivery.ts'
 import { checkLinks } from '../../foundation/src/checks/docs/verify-md-links.ts'
 import { checkTranslationPrompt } from '../../foundation/src/i18n/verify-translation-prompt.ts'
@@ -32,6 +33,10 @@ try {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), bytes)
   }
+  const configPath = join(root, '.agents/repo-seed-config.yml')
+  const configuration = parse(readFileSync(configPath, 'utf8'))
+  configuration.checks = ['docs', 'notes', 'i18n']
+  writeFileSync(configPath, stringify(configuration))
   mkdirSync(join(root, 'node_modules/@belveth'), { recursive: true })
   symlinkSync(resolve(import.meta.dirname, '../..'), join(root, 'node_modules/@belveth/repo-seed'), 'dir')
   writeFileSync(join(root, 'AGENTS.md'), '# Host entry\n\nUse the adopted documentation rules.\n')

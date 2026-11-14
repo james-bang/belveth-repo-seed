@@ -6,7 +6,7 @@ const root = resolve(import.meta.dirname, '../..');
 const artifacts = resolve(import.meta.dirname, '../../.artifacts');
 const source = reportContext(root);
 const checks = [];
-for (const name of ['build', 'test:docs', 'lint', 'test:tools', 'test:acceptance:workspace', 'test:acceptance:notes', 'test:acceptance:adoption', 'test:acceptance:package']) {
+for (const name of ['build', 'test:docs', 'lint', 'test:tools', 'test:acceptance:workspace', 'test:acceptance:notes', 'test:acceptance:adoption', 'test:acceptance:package', 'test:acceptance:modules']) {
   const result = spawnSync('pnpm', ['run', name], { cwd: root, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
   const log = `${result.stdout ?? ''}${result.stderr ?? ''}${result.error?.message ?? ''}`;
   writeArtifact(join(artifacts, `${name.replaceAll(':', '-')}.log`), log);

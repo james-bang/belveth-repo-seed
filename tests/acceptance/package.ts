@@ -421,10 +421,9 @@ try {
     const blocks = entranceTree.children.filter((node): node is Code => node.type === 'code' && node.lang === 'markdown')
     assert.equal(blocks.length, 1, 'Entrance instructions must identify one Markdown block to merge')
     for (const readme of ['README.md', 'README.zh.md']) {
-      const tree = unified().use(remarkParse).parse(readFileSync(join(installed, readme), 'utf8'))
-      const links: string[] = []
-      visit(tree, 'link', node => links.push(node.url))
-      assert.ok(links.includes(`modules/wiki/assets/pack/${entranceFile}`), `${readme}: missing Pack entrance route`)
+      const text = readFileSync(join(installed, readme), 'utf8')
+      assert.ok(text.includes(`modules/wiki/assets/pack/${entranceFile}`), `${readme}: missing Pack entrance location`)
+      assert.ok(existsSync(join(pack, entranceFile)))
     }
     for (const contentDir of ['wiki', 'knowledge', 'docs/knowledge']) {
       const root = contentDir === 'wiki' ? host : join(directory, contentDir.replaceAll('/', '-'))

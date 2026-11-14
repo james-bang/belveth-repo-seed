@@ -31,6 +31,7 @@ description: "查找长期保留的工程验收证据，了解其范围与保存
 | 协作入口与配置归属 | [验收](agent-config-layout/acceptance.zh.md) |
 | 按任务接入与副本升级 | [验收](user-journey/acceptance.zh.md) |
 | 保留原文的首次根指令合入 | [验收](root-agent-entry/acceptance.zh.md) |
+| 模块接入、宿主升级与裁剪 | [验收](module-protocol/acceptance.zh.md) |
 
 <a id="format"></a>
 

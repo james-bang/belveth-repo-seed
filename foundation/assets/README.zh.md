@@ -8,7 +8,7 @@ description: "查找包内资源、宿主交付位置与维护检查。"
 
 ## 摘要
 
-本目录维护共享规则、参考材料和 Skills。[Wiki 内容包](../../modules/wiki/assets/pack/)维护起始内容。[包使用说明](../../README.zh.md)维护安装、配置与迁移步骤。
+运行 `repo-seed init --help` 可查看包中启用的模块，模块条目仅适用于含该模块的发行版。本目录维护共享规则、参考材料和 Skills。`modules/wiki/assets/pack/`维护起始内容。[包使用说明](../../README.zh.md)维护安装、配置与迁移步骤。
 
 ## 目录
 
@@ -24,8 +24,8 @@ description: "查找包内资源、宿主交付位置与维护检查。"
 | [repo-seed-config.yml](repo-seed-config.yml) | .agents/repo-seed-config.yml | 默认配置模板 |
 | [references](references/) | .agents/references/ | 共享文档、OKF 与 i18n 参考 |
 | [skills](skills/) | .agents/skills/ | 共享任务方法 |
-| [references/notes](../../modules/notes/assets/references/notes/) | .agents/references/notes/ | Notes 格式与生命周期规则 |
-| [wiki](../../modules/wiki/assets/pack/) | 配置的 content.dir | codebase-wiki 契约、流程与起始页面 |
+| `modules/notes/assets/references/notes/` | .agents/references/notes/ | Notes 格式与生命周期规则 |
+| `modules/wiki/assets/pack/` | 配置的 content.dir | codebase-wiki 契约、流程与起始页面 |
 
 源文件归属与交付选择分别决定。未选能力的目录在遍历和校验前跳过；选定目录树保留读取器对普通文件及禁止软链接的检查。Wiki 选择交付共享 OKF 规范。共享文档方法作为公共资源交付。仅选定 Notes 时复制 `references/notes/` 及其归档 Skill；仅选定 i18n 时复制 `references/i18n/` 及手动翻译 Skill。按选定检查投影能力专属说明和导航，再适配链接。可见链接若仍指向未选能力，交付会失败，不再回退到包内参考。运行时术语/模板输入必须存在于选定的宿主路径，不回退。宿主配置定义其实际双语正文范围；Notes 记录路径需要显式纳入。初始化创建缺失文件，保留宿主已有文件和配置。Notes 模块为新宿主创建简短读取入口及初始归档状态；实际记录与封存归宿主。
 
@@ -43,7 +43,7 @@ Read the [bilingual maintenance contract](references/i18n/maintenance.md).
 
 交付时移除停用区块、剥离启用标记，再适配活动链接及配对记录。代码样例保持字面内容。无效标记或仍指向未选能力的可见链接会在宿主写入前失败；选定链接继续检查目标及锚点。选择变化时须审查并刷新采用副本，保留宿主定制；init 保留已有文件。运行输入和归档记录不参与此投影。
 
-本 README 是包内资源的维护入口。运行时实现归 [CLI](../../cli/)、[Foundation](../src/) 与[Wiki](../../modules/wiki/) 和 [Notes](../../modules/notes/)，项目专属说明与决定归源码检出的 docs/ 和 .agents/notes/。
+本 README 是包内资源的维护入口。运行时实现归 [CLI](../../cli/)、[Foundation](../src/) 与`modules/wiki/` 和 `modules/notes/`，项目专属说明与决定归源码检出的 docs/ 和 .agents/notes/。
 
 <a id="maintenance"></a>
 

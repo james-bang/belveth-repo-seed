@@ -1,6 +1,6 @@
 # Bilingual-pair consistency record: the git blob hash of each
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm docs/designs/2026-11-14-module-protocol.md
-2026-11-14-module-protocol.md: e2699c9b726a1df6b2c7bc888846696ecc2db88c
-2026-11-14-module-protocol.zh.md: d6152911526777f0f07f3e91978466383a77fa58
+#   repo-seed i18n confirm docs/records/module-protocol/acceptance.md
+acceptance.md: a281a318d06d8573dd7cb3b68681b9d896bd7cbd
+acceptance.zh.md: 8ca0e1fa9c3a04157ecac83d27e576d71660de36
