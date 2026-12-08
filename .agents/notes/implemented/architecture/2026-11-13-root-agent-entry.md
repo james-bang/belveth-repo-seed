@@ -14,6 +14,8 @@ Resource delivery leaves a manual root-instruction merge between installation an
 
 Init creates or appends one bounded root AGENTS.md entry by default, using the selected-capability snippet owner. Preserve every original byte, including BOM and mixed line endings. Matching marked or complete manual entries stay unchanged; differing or ambiguous entries require review. Preview is read-only. Explicit --no-agent-entry bypasses root inspection and retains manual handoff, without bypassing resource validation.
 
+This repository keeps the marked entry generated for its configured checks and maintains its own policies outside the block. The [resource check](../../../../scripts/maintenance/verify-resources.ts) validates the entry through the same planner as init.
+
 Root pairing obligations block mutation, including retained AGENTS.zh.md or AGENTS.i18n.yaml companions and active configured scope. Matching entries need no mutation. No automatic translation, confirmation, capability adoption or semantic conflict resolution follows from appending text. Existing instructions and the appended entry remain host-owned.
 
 Validate the whole resource plan before writes. Cooperating root-integration processes use an exclusively created local lock, with configuration/root rechecks and ownership-limited cleanup. Create missing resources before publishing a complete root through a unique temporary file; preserve existing mode and never replace a newly appeared file when the root was absent. Report actual publication, including written true when later cleanup fails. Locks do not exclude arbitrary editors; an exclusive editing window is required, and input rechecks do not establish filesystem compare-and-swap or power-loss durability.

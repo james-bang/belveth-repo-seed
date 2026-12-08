@@ -205,6 +205,15 @@ try {
     write('scripts/maintenance/README.md', original('scripts/maintenance/README.md') + '\nA script paragraph split\nacross physical lines.\n')
     pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
   })
+  mutate('AGENTS.md', () => {
+    const before = original('AGENTS.md')
+    const block = /<!-- repo-seed:entry:start -->[\s\S]*?<!-- repo-seed:entry:end -->\n/
+    assert.match(before, block)
+    write('AGENTS.md', before.replace(block, ''))
+    pnpm('resource check rejects a missing generated entry', 'verify-resources', [], 1, 'current marked Repo Seed entry')
+    write('AGENTS.md', before.replace(block, text => text.replace('## Repo Seed', '## Repo Seed example')))
+    pnpm('resource check rejects a changed generated entry', 'verify-resources', [], 1, 'current marked Repo Seed entry')
+  })
   const referenceAlias = join(root, '.agents/references/i18n')
   rmSync(referenceAlias)
   symlinkSync('../../modules/wiki/assets/pack', referenceAlias, 'dir')
