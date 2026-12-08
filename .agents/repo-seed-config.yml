@@ -6,6 +6,8 @@ docs:
   include:
     - README.md
     - README.zh.md
+    - GUIDE.md
+    - GUIDE.zh.md
     - AGENTS.md
     - docs/**/*.md
     - .agents/notes/**/*.md
@@ -29,6 +31,7 @@ docs:
     foundation/assets/references/documentation-standard.md: 1320
 i18n:
   include:
+    - GUIDE.md
     - "**/[Rr][Ee][Aa][Dd][Mm][Ee].md"
     - "[Bb][Rr][Aa][Nn][Dd]_[Gg][Uu][Ii][Dd][Ee][Ll][Ii][Nn][Ee][Ss].md"
     - "[Cc][Oo][Nn][Tt][Rr][Ii][Bb][Uu][Tt][Ii][Nn][Gg].md"

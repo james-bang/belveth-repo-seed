@@ -24,7 +24,7 @@ function cli(host, ...args) {
 }
 let complete = false;
 try {
-  for (const file of ['cli', 'foundation', 'modules', 'package.json', 'build.mjs', 'tsconfig.json', 'LICENSE', 'NOTICE', 'README.md', 'README.zh.md']) {
+  for (const file of ['cli', 'foundation', 'modules', 'package.json', 'build.mjs', 'tsconfig.json', 'LICENSE', 'NOTICE', 'README.md', 'README.zh.md', 'GUIDE.md', 'GUIDE.zh.md', 'GUIDE.i18n.yaml', 'assets/repo-seed-first-run.png']) {
     cpSync(join(source, file), join(release, file), { recursive: true });
   }
   symlinkSync(join(source, 'node_modules'), join(release, 'node_modules'));

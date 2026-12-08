@@ -10,17 +10,23 @@ A docs-first adopter needs the README, command hints and actual initialization d
 
 ## Decision
 
+The README installs a maintainer-provided tarball as a host-local development dependency. Delivered source links resolve through `node_modules/@belveth/repo-seed` in the host, and its lockfile records the dependency tree for repeated installation.
+
+The [README](../../../../README.md) gives the first installation. The installed [guide](../../../../GUIDE.md) includes a reproducible first-use example, configuration and operations.
+
 Fresh init selects docs; the codebase-wiki Pack selects docs and Wiki, and --checks explicitly selects other combinations. Existing configuration keeps its selection and byte representation, including Wiki when checks is omitted. Conflicting flags fail before writes. The invocation directory remains the target; ancestor configuration provides diagnostics and prevents accidental implicit nested initialization. An explicit --project target permits an independent nested project. Argument-free help exits 0.
 
 Initialization returns selected root instruction snippets and ordered follow-up tasks in text and JSON, with preview, actual created files and incomplete delivery distinguished. Init creates or appends a bounded root entry while preserving host bytes. Matching entries remain unchanged; differences require review, and --no-agent-entry retains manual integration. Wiki uses its Pack entrance and actual content root; Notes retains Git and trusted-baseline preconditions; i18n retains explicit scope and review before confirmation. The extended translation Skill remains explicit-only. Lint reports actual executed checks without claiming factual or semantic review.
 
 Resources diff compares selected static copies with the current package projection, reusing capability sections, link adaptation and sidecar hashes. Wiki includes .belveth resources and OKF. Configuration, root/Notes instructions, authored knowledge, actual Notes, archives and Git data are outside replacement comparison. Custom alternative translation inputs are identified without being replaced. Confined read aliases are accepted; external and dangling links fail; initialization keeps its original write restrictions. Successful comparisons exit 0 even with differences; failures exit 2 with completed results retained.
 
-The [CLI guide](../../../../README.md) owns operations. This refines first-use defaults in the [unified CLI decision](2026-11-09-unified-knowledge-cli.md), extends read-only comparison under [shared ownership](2026-11-12-shared-assets-ownership.md), and supplies a reviewed refresh route for [Skill alignment](2026-11-12-shared-skill-parity.md). Their fixed composition, host ownership, semantic methods and history protections remain active; none is fully superseded or archived. The approved design remains in Git at `298ccb6:docs/designs/2026-11-13-user-journey.md`.
+This decision refines first-use defaults in the [unified CLI decision](2026-11-09-unified-knowledge-cli.md), extends read-only comparison under [shared ownership](2026-11-12-shared-assets-ownership.md), and supplies a reviewed refresh route for [Skill alignment](2026-11-12-shared-skill-parity.md). Their fixed composition, host ownership, semantic methods and history protections remain active; none is fully superseded or archived. The approved design remains in Git at `298ccb6:docs/designs/2026-11-13-user-journey.md`.
 
 The [root integration decision](2026-11-13-root-agent-entry.md) owns automatic first integration, preservation and explicit recovery. It supersedes the manual-only first-root handoff; this record retains resource-copy upgrades, other handoff tasks and history protections.
 
 ## Alternatives considered
+
+**Use a temporary `npx` run for adoption.** It serves CLI help from the npm cache. Adopted documents need the package under the host's `node_modules` to resolve their source links.
 
 **Teach the complete manual recipe alone.** It leaves contradictory first-use guidance and requires a temporary host for comparison. **Replace adopted files during init.** It loses untracked customization and confuses package defaults with host content. **Track every adoption base and perform automatic three-way upgrades.** It adds persistent ownership, migration and conflict semantics; current projected-byte comparison supports reviewed updates with less state.
 

@@ -129,7 +129,7 @@ try {
   assert.equal(manifest.name, '@belveth/repo-seed')
   assert.deepEqual(manifest.bin, { 'repo-seed': 'dist/cli.js' })
   for (const path of ['AGENTS.md', 'docs', 'scripts', 'tests', '.agents', '.github', 'externals', '.artifacts', 'packages', 'licenses']) assert.ok(!existsSync(join(pkg, path)), `Repository-owned material shipped: ${path}`)
-  for (const path of ['README.md', 'README.zh.md']) assert.deepEqual(findViolations(join(pkg, path), anchorCache(), pkg), [], `Installed README links: ${path}`)
+  for (const path of ['README.md', 'README.zh.md', 'GUIDE.md', 'GUIDE.zh.md']) assert.deepEqual(findViolations(join(pkg, path), anchorCache(), pkg), [], `Installed documentation links: ${path}`)
   run('npm-installed executable entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), '--help'], 0, 'lint')
   run('npm-installed init entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), 'init', '--help'], 0, '--dry-run')
   for (const path of ['foundation/src', 'cli', 'modules/notes/src', 'modules/notes/assets', 'modules/wiki/src', 'modules/wiki/assets']) {
@@ -177,8 +177,8 @@ try {
   assert.deepEqual(readFileSync(join(minimal, '.agents/skills/seed-design-agent-tools/SKILL.md')),
     readFileSync(join(seed, 'foundation/assets/skills/seed-design-agent-tools/SKILL.md')), 'init delivers the seed-design-agent-tools source bytes')
   assert.ok(!existsSync(join(minimal, 'docs')), 'shared rules must leave host docs to the project')
-  const entry = readFileSync(join(pkg, 'README.md'), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
-  assert.ok(entry, 'quick start must contain the host instruction block')
+  const entry = readFileSync(join(pkg, 'GUIDE.md'), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
+  assert.ok(entry, 'Guide must contain the host instruction block')
   const hostRules = readFileSync(join(minimal, 'AGENTS.md'), 'utf8')
   assert.ok(hostRules.startsWith(originalHostRules) && hostRules.includes(entry))
   minimalRun('quick-start first lint', ['lint'])
@@ -420,9 +420,9 @@ try {
     const entranceTree = unified().use(remarkParse).parse(readFileSync(join(pack, entranceFile), 'utf8'))
     const blocks = entranceTree.children.filter((node): node is Code => node.type === 'code' && node.lang === 'markdown')
     assert.equal(blocks.length, 1, 'Entrance instructions must identify one Markdown block to merge')
-    for (const readme of ['README.md', 'README.zh.md']) {
-      const text = readFileSync(join(installed, readme), 'utf8')
-      assert.ok(text.includes(`modules/wiki/assets/pack/${entranceFile}`), `${readme}: missing Pack entrance location`)
+    for (const guide of ['GUIDE.md', 'GUIDE.zh.md']) {
+      const text = readFileSync(join(installed, guide), 'utf8')
+      assert.ok(text.includes(`modules/wiki/assets/pack/${entranceFile}`), `${guide}: missing Pack entrance location`)
       assert.ok(existsSync(join(pack, entranceFile)))
     }
     for (const contentDir of ['wiki', 'knowledge', 'docs/knowledge']) {
