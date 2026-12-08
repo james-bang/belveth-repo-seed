@@ -29,5 +29,3 @@ This decision replaces the physical layout in the [Foundation domain decision](2
 ## Consequences
 
 A capability's source, assets and tests have one owner. Installed-package and module acceptance exercise the selected capabilities and the builds that omit Docs or i18n. Notes acceptance covers the archive workflow. [Package acceptance](../../../../tests/acceptance/package.ts) · [Module acceptance](../../../../tests/acceptance/modules.mjs) · [Notes acceptance](../../../../tests/acceptance/adoption/notes-acceptance.ts)
-
-For the same module selection, new hosts get the established resource paths and generated `AGENTS.md` block. An upgrade from an older package layout can change source links in adopted copies and invalidate an explicitly registered Git driver path. Review `resources diff` before merging updates, preserve host edits, and re-register the driver at the current package path. [i18n tools](../../../../GUIDE.md#i18n-tools)

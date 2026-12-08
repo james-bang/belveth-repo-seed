@@ -29,5 +29,3 @@ CLI 为 Notes 提供可选的 i18n 检查，用于新的归档候选。检查按
 ## 后果
 
 每项能力的源码、资源和测试归同一个模块。安装包与模块验收覆盖选定能力，以及移除 Docs 或 i18n 的构建。Notes 验收覆盖归档流程。[安装包验收](../../../../tests/acceptance/package.ts) · [模块验收](../../../../tests/acceptance/modules.mjs) · [Notes 验收](../../../../tests/acceptance/adoption/notes-acceptance.ts)
-
-模块选择相同时，新宿主沿用现有资源落点和生成的 `AGENTS.md` 区块。从旧包布局升级时，已采用副本的源码链接可能变化，手工注册的 Git driver 路径可能失效。合入更新前先审阅 `resources diff`，保留宿主定制，并用当前包路径重新注册驱动。[i18n 工具](../../../../GUIDE.zh.md#i18n-tools)

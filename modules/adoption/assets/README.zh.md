@@ -8,7 +8,7 @@ description: "查找包内资源、宿主交付位置与维护检查。"
 
 ## 摘要
 
-运行 `repo-seed init --help` 可查看包中启用的模块，模块条目仅适用于含该模块的发行版。本目录维护共享规则、参考材料和 Skills。`modules/wiki/assets/pack/`维护起始内容。[包使用说明](../../../README.zh.md)维护安装、配置与迁移步骤。
+运行 `repo-seed init --help` 可查看包中启用的模块，模块条目仅适用于含该模块的发行版。本目录维护共享规则、参考材料和 Skills。`modules/wiki/assets/pack/`维护起始内容。[包使用说明](../../../README.zh.md)维护安装与配置。
 
 ## 目录
 

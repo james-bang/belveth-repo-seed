@@ -86,7 +86,7 @@ Init 和 `resources diff` 共用选定资源的静态投影。Adoption 对相同
 
 Init 预检查资源与根入口计划，串行执行多个协作调用，交付缺失文件后再发布完整根文件。原有资源字节和匹配的根入口均保留。根入口有差异时，需要审阅或显式退出自动接入。资源写入若失败，可能在发布根文件前留下不完整的输出。[根入口合入](../modules/adoption/src/root-integration.ts)
 
-i18n 确认写入配对 sidecar，并将已审查正文存入宿主 Git 对象及快照 refs。简报比较最后确认版本和当前正文。显式 apply 模式会更新符合条件的代码围栏，确认仍是独立操作。Git driver 需要显式注册。从旧包布局升级的宿主可审阅资源差异，并用当前包路径重新注册驱动。[i18n 工具](../GUIDE.zh.md#i18n-tools)
+i18n 确认写入配对 sidecar，并将已审查正文存入宿主 Git 对象及快照 refs。简报比较最后确认版本和当前正文。显式 apply 模式会更新符合条件的代码围栏，确认仍是独立操作。Git driver 需要显式注册。[i18n 工具](../GUIDE.zh.md#i18n-tools)
 
 封存命令归 Notes。CLI 提供可选的 i18n 检查，按每份新候选记录原来的 `implemented/` 路径匹配宿主双语范围。Notes 检查记录元数据，通过该检查校验新的配对，再按可信基线封存同一份候选字节。已有归档记录保留原封存与附件成员。[Notes 命令](../modules/notes/module.ts) · [i18n 归档检查](../cli/commands/notes.ts) · [Notes 与 i18n 独立决定](../.agents/notes/implemented/architecture/2026-11-12-notes-i18n-independence.zh.md)
 

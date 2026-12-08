@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Use `repo-seed init --help` to list the modules included in the installation. Module entries apply to releases containing that module. This directory owns shared rules, references and Skills. The `modules/wiki/assets/pack/` owns starter content. The [package guide](../../../README.md) owns installation, configuration and migration procedures.
+Use `repo-seed init --help` to list the modules included in the installation. Module entries apply to releases containing that module. This directory owns shared rules, references and Skills. The `modules/wiki/assets/pack/` owns starter content. The [package guide](../../../README.md) owns installation and configuration.
 
 ## Contents
 
