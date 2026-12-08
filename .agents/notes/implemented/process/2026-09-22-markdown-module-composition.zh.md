@@ -1,6 +1,8 @@
-# Agent Note: Markdown 模块组合
-
-Status: implemented
+---
+type: Decision
+title: "Markdown 模块组合"
+decision_status: implemented
+---
 
 [English](2026-09-22-markdown-module-composition.md) | 中文
 

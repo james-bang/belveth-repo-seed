@@ -1,6 +1,8 @@
-# Agent Note: Project collaboration entry and configuration home
-
-Status: implemented
+---
+type: Decision
+title: "Project collaboration entry and configuration home"
+decision_status: implemented
+---
 
 English | [中文](2026-11-10-agent-collaboration-config.zh.md)
 

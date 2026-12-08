@@ -1,6 +1,8 @@
-# Agent Note: 首次追加根指令并保留宿主内容
-
-Status: implemented
+---
+type: Decision
+title: "首次追加根指令并保留宿主内容"
+decision_status: implemented
+---
 
 [English](2026-11-13-root-agent-entry.md) | 中文
 

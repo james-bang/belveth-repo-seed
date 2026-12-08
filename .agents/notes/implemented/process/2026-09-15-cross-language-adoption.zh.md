@@ -1,6 +1,8 @@
-# Agent Note: 跨语言模块接入
-
-Status: implemented
+---
+type: Decision
+title: "跨语言模块接入"
+decision_status: implemented
+---
 
 [English](2026-09-15-cross-language-adoption.md) | 中文
 

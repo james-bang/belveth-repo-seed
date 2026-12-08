@@ -1,6 +1,8 @@
-# Agent Note: 退役工作区迁移证据副本
-
-Status: implemented
+---
+type: Decision
+title: "退役工作区迁移证据副本"
+decision_status: implemented
+---
 
 [English](2026-11-10-migration-evidence-retirement.md) | 中文
 

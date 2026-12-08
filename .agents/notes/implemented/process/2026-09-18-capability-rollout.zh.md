@@ -1,6 +1,8 @@
-# Agent Note: 稳定能力推广与宿主事实归属
-
-Status: implemented
+---
+type: Decision
+title: "稳定能力推广与宿主事实归属"
+decision_status: implemented
+---
 
 [English](2026-09-18-capability-rollout.md) | 中文
 

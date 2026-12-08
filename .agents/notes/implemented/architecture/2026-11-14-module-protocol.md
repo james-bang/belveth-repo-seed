@@ -1,6 +1,8 @@
-# Agent Note: Organize extensions by module and compose bilingual policy at the CLI
-
-Status: implemented
+---
+type: Decision
+title: "Organize extensions by module and compose bilingual policy at the CLI"
+decision_status: implemented
+---
 
 English | [中文](2026-11-14-module-protocol.zh.md)
 

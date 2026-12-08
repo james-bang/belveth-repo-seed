@@ -1,6 +1,8 @@
-# Agent Note: Independent adopted methods
-
-Status: implemented
+---
+type: Decision
+title: "Independent adopted methods"
+decision_status: implemented
+---
 
 English | [中文](2026-09-16-independent-adopted-methods.zh.md)
 

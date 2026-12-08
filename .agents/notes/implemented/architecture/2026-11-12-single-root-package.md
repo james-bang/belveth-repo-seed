@@ -1,6 +1,8 @@
-# Agent Note: Single root package
-
-Status: implemented
+---
+type: Decision
+title: "Single root package"
+decision_status: implemented
+---
 
 English | [中文](2026-11-12-single-root-package.zh.md)
 

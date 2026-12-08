@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-17-migration-material-organization.md
-2026-09-17-migration-material-organization.md: 946c18a832ce4abe0745b74005dbc25d9127ca77
-2026-09-17-migration-material-organization.zh.md: 7ccb19a8d9745fb5e9ae007021d075e1bfddce31
+2026-09-17-migration-material-organization.md: ea64f660913b4625985c2a0d7e181c5e66cbbe17
+2026-09-17-migration-material-organization.zh.md: 9c8e3b6656ebdc7e9ed7cfd6c420fd1808189c6f

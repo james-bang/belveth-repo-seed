@@ -1,6 +1,8 @@
-# Agent Note: Module writing contracts
-
-Status: implemented
+---
+type: Decision
+title: "Module writing contracts"
+decision_status: implemented
+---
 
 English | [中文](2026-09-16-module-writing-contracts.zh.md)
 

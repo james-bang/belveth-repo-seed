@@ -1,6 +1,8 @@
-# Agent Note: One CLI for project knowledge maintenance
-
-Status: implemented
+---
+type: Decision
+title: "One CLI for project knowledge maintenance"
+decision_status: implemented
+---
 
 English | [中文](2026-11-09-unified-knowledge-cli.zh.md)
 
@@ -14,7 +16,7 @@ Separate Wiki and Legacy packages duplicate installation, routing and delivery s
 
 Resources have one editable source in [assets](../../../../foundation/assets). Seed creates missing files, adapts actual resource links and preserves existing host files. The [root integration decision](2026-11-13-root-agent-entry.md) permits first creation or bounded appending with original bytes preserved, an explicit manual opt-out and review of differing entries; installation and checks never register Git settings. Repository-only resource verification checks actual delivery, while exit preflight retains historical protections without a general dependency traversal.
 
-Wiki initialization alone installs the [OKF reference](../../../../foundation/assets/references/okf.md) at the same host-relative path, .agents/references/okf.md. The Pack routes readers to it from the project root for any configured Wiki location. Local JSON Schemas remain separate inputs to lint.
+Wiki and Notes share the [OKF reference](../../../../foundation/assets/references/okf.md) at .agents/references/okf.md. The Pack routes readers to it from the project root for any configured Wiki location. Local JSON Schemas remain separate inputs to lint.
 
 The [shared asset ownership decision](2026-11-12-shared-assets-ownership.md) owns Wiki reference delivery and the boundary of the content tree. Starter content and authoring methods use ordinary Markdown and YAML files. The [CLI contract](../../../../README.md) and [Pack contract](../../../../modules/wiki/assets/references/wiki/SCHEMA.md) own current configuration, static rules and entrance integration. No generic plugin interface is provided. Selected upstream behavior tests, local contract tests and independent installed-package checks provide different evidence; the [test mapping](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-tests-20260923%2Fupstream-cases.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-tests-20260923/upstream-cases.md") records retained and excluded cases. Permission-dependent skips are uncovered cases, and mechanical validation does not prove Agent workflow completion or content quality.
 

@@ -1,6 +1,8 @@
-# Agent Note: 来源引入文档归属
-
-Status: implemented
+---
+type: Decision
+title: "来源引入文档归属"
+decision_status: implemented
+---
 
 [English](2026-11-10-source-import-documentation-home.md) | 中文
 

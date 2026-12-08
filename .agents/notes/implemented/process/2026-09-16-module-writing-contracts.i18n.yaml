@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-16-module-writing-contracts.md
-2026-09-16-module-writing-contracts.md: 829f4c4857b5e498775d3f3f64bf564760ed3bd1
-2026-09-16-module-writing-contracts.zh.md: 088063ef6c273b0b1108ec0df2d31254a5f32877
+2026-09-16-module-writing-contracts.md: 4f87948e1232298ee697cc645e98f5442a8f7bc9
+2026-09-16-module-writing-contracts.zh.md: 4794cfdaf20b6ddf83d238b3784e7621668fcb29

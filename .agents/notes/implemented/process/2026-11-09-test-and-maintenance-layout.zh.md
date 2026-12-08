@@ -1,6 +1,8 @@
-# Agent Note: 测试与维护工具的目录归属
-
-Status: implemented
+---
+type: Decision
+title: "测试与维护工具的目录归属"
+decision_status: implemented
+---
 
 [English](2026-11-09-test-and-maintenance-layout.md) | 中文
 

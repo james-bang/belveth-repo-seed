@@ -1,6 +1,8 @@
-# Agent Note: Independent Notes and bilingual maintenance
-
-Status: implemented
+---
+type: Decision
+title: "Independent Notes and bilingual maintenance"
+decision_status: implemented
+---
 
 English | [中文](2026-11-12-notes-i18n-independence.zh.md)
 

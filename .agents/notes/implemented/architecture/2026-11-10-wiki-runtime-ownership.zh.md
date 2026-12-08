@@ -1,6 +1,8 @@
-# Agent Note: Wiki 运行时归属
-
-Status: implemented
+---
+type: Decision
+title: "Wiki 运行时归属"
+decision_status: implemented
+---
 
 [English](2026-11-10-wiki-runtime-ownership.md) | 中文
 

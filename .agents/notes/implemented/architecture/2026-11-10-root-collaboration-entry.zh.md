@@ -1,6 +1,8 @@
-# Agent Note: 根协作入口与独立导航 README 的收束
-
-Status: implemented
+---
+type: Decision
+title: "根协作入口与独立导航 README 的收束"
+decision_status: implemented
+---
 
 [English](2026-11-10-root-collaboration-entry.md) | 中文
 

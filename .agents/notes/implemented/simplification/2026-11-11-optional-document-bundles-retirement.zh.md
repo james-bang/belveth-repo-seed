@@ -1,6 +1,8 @@
-# Agent Note: 可选文档套件退役
-
-Status: implemented
+---
+type: Decision
+title: "可选文档套件退役"
+decision_status: implemented
+---
 
 [English](2026-11-11-optional-document-bundles-retirement.md) | 中文
 

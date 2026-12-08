@@ -1,6 +1,8 @@
-# Agent Note: CLI 测试与交付源码分离
-
-Status: implemented
+---
+type: Decision
+title: "CLI 测试与交付源码分离"
+decision_status: implemented
+---
 
 [English](2026-11-10-test-source-separation.md) | 中文
 

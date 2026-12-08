@@ -1,6 +1,8 @@
-# Agent Note: Domain-owned host maintenance manifests
-
-Status: implemented
+---
+type: Decision
+title: "Domain-owned host maintenance manifests"
+decision_status: implemented
+---
 
 English | [中文](2026-11-09-domain-manifest-layout.zh.md)
 

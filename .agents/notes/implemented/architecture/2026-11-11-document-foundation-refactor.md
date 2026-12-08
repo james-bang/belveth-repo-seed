@@ -1,6 +1,8 @@
-# Agent Note: Shared document foundation
-
-Status: implemented
+---
+type: Decision
+title: "Shared document foundation"
+decision_status: implemented
+---
 
 English | [中文](2026-11-11-document-foundation-refactor.zh.md)
 

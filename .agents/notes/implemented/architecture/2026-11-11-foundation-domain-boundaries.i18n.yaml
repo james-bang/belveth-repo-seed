@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.md
-2026-11-11-foundation-domain-boundaries.md: 022fe899eb7bd7924306784580261431b081ff97
-2026-11-11-foundation-domain-boundaries.zh.md: 11bd2b32bb95dd39b5edea73500f92b669b327e5
+2026-11-11-foundation-domain-boundaries.md: 9406fca0a7a84812b100fb91bcefc2156b28eb3e
+2026-11-11-foundation-domain-boundaries.zh.md: 6d01e925fb95e5608b05bd2fddbd04c0b4ebc0c9

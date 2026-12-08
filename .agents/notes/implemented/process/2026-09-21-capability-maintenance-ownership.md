@@ -1,6 +1,8 @@
-# Agent Note: Capability maintenance ownership
-
-Status: implemented
+---
+type: Decision
+title: "Capability maintenance ownership"
+decision_status: implemented
+---
 
 English | [中文](2026-09-21-capability-maintenance-ownership.zh.md)
 

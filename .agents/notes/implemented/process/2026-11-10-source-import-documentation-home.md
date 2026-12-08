@@ -1,6 +1,8 @@
-# Agent Note: Source-import documentation ownership
-
-Status: implemented
+---
+type: Decision
+title: "Source-import documentation ownership"
+decision_status: implemented
+---
 
 English | [中文](2026-11-10-source-import-documentation-home.zh.md)
 

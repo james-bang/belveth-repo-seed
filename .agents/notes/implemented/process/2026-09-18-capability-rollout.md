@@ -1,6 +1,8 @@
-# Agent Note: Stable capability rollout and host-owned facts
-
-Status: implemented
+---
+type: Decision
+title: "Stable capability rollout and host-owned facts"
+decision_status: implemented
+---
 
 English | [中文](2026-09-18-capability-rollout.zh.md)
 

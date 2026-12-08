@@ -1,6 +1,8 @@
-# Agent Note: Repo Seed 产品命名
-
-Status: implemented
+---
+type: Decision
+title: "Repo Seed 产品命名"
+decision_status: implemented
+---
 
 [English](2026-11-10-repo-seed-product-identity.md) | 中文
 

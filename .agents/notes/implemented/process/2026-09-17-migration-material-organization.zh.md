@@ -1,6 +1,8 @@
-# Agent Note: 迁移材料归纳整理
-
-Status: implemented
+---
+type: Decision
+title: "迁移材料归纳整理"
+decision_status: implemented
+---
 
 [English](2026-09-17-migration-material-organization.md) | 中文
 

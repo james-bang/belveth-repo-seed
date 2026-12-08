@@ -1,6 +1,8 @@
-# Agent Note: i18n 资源归属
-
-Status: implemented
+---
+type: Decision
+title: "i18n 资源归属"
+decision_status: implemented
+---
 
 [English](2026-11-11-i18n-resource-ownership.md) | 中文
 

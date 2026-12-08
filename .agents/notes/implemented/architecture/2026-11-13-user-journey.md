@@ -1,6 +1,8 @@
-# Agent Note: Task-oriented adoption and copy upgrades
-
-Status: implemented
+---
+type: Decision
+title: "Task-oriented adoption and copy upgrades"
+decision_status: implemented
+---
 
 English | [中文](2026-11-13-user-journey.zh.md)
 
@@ -18,7 +20,7 @@ Fresh init selects docs; the codebase-wiki Pack selects docs and Wiki, and --che
 
 Initialization returns selected root instruction snippets and ordered follow-up tasks in text and JSON, with preview, actual created files and incomplete delivery distinguished. Init creates or appends a bounded root entry while preserving host bytes. Matching entries remain unchanged; differences require review, and --no-agent-entry retains manual integration. Wiki uses its Pack entrance and actual content root; Notes retains Git and trusted-baseline preconditions; i18n retains explicit scope and review before confirmation. The extended translation Skill remains explicit-only. Lint reports actual executed checks without claiming factual or semantic review.
 
-Resources diff compares selected static copies with the current package projection, reusing capability sections, link adaptation and sidecar hashes. Wiki includes .belveth resources and OKF. Configuration, root/Notes instructions, authored knowledge, actual Notes, archives and Git data are outside replacement comparison. Custom alternative translation inputs are identified without being replaced. Confined read aliases are accepted; external and dangling links fail; initialization keeps its original write restrictions. Successful comparisons exit 0 even with differences; failures exit 2 with completed results retained.
+Resources diff compares selected static copies with the current package projection, reusing capability sections, link adaptation and sidecar hashes. Wiki compares its authoring references. Wiki and Notes share the same OKF reference. Configuration, root/Notes instructions, authored knowledge, actual Notes, archives and Git data are outside replacement comparison. Custom alternative translation inputs are identified without being replaced. Confined read aliases are accepted; external and dangling links fail; initialization keeps its original write restrictions. Successful comparisons exit 0 even with differences; failures exit 2 with completed results retained.
 
 This decision refines first-use defaults in the [unified CLI decision](2026-11-09-unified-knowledge-cli.md), extends read-only comparison under [shared ownership](2026-11-12-shared-assets-ownership.md), and supplies a reviewed refresh route for [Skill alignment](2026-11-12-shared-skill-parity.md). Their fixed composition, host ownership, semantic methods and history protections remain active; none is fully superseded or archived. The approved design remains in Git at `298ccb6:docs/designs/2026-11-13-user-journey.md`.
 

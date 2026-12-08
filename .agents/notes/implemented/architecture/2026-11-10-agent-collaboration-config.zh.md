@@ -1,6 +1,8 @@
-# Agent Note: 项目协作入口与配置归属
-
-Status: implemented
+---
+type: Decision
+title: "项目协作入口与配置归属"
+decision_status: implemented
+---
 
 [English](2026-11-10-agent-collaboration-config.md) | 中文
 

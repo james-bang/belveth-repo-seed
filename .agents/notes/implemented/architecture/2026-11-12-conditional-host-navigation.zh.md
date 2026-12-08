@@ -1,6 +1,8 @@
-# Agent Note: 条件宿主指引
-
-Status: implemented
+---
+type: Decision
+title: "条件宿主指引"
+decision_status: implemented
+---
 
 [English](2026-11-12-conditional-host-navigation.md) | 中文
 

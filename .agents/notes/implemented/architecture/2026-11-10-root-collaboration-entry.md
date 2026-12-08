@@ -1,6 +1,8 @@
-# Agent Note: Root collaboration entry without a separate navigation README
-
-Status: implemented
+---
+type: Decision
+title: "Root collaboration entry without a separate navigation README"
+decision_status: implemented
+---
 
 English | [中文](2026-11-10-root-collaboration-entry.zh.md)
 

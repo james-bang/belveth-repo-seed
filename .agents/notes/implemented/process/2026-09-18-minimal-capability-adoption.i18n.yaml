@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-18-minimal-capability-adoption.md
-2026-09-18-minimal-capability-adoption.md: fa6eef4c8ca2e5108b39181ab75a05a6165c429c
-2026-09-18-minimal-capability-adoption.zh.md: 3cd31d7181746e7b87f3e6ed6774d3876590f5bb
+2026-09-18-minimal-capability-adoption.md: 0ba22f07b61c54c476c947762d34e6d9d8393030
+2026-09-18-minimal-capability-adoption.zh.md: 46d01060a7ca9c75aea54857c85ec780e36bec0c

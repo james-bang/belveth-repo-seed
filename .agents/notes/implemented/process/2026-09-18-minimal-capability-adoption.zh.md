@@ -1,6 +1,8 @@
-# Agent Note: 稳定的最小能力组合接入
-
-Status: implemented
+---
+type: Decision
+title: "稳定的最小能力组合接入"
+decision_status: implemented
+---
 
 [English](2026-09-18-minimal-capability-adoption.md) | 中文
 

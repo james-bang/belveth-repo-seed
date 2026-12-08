@@ -1,6 +1,8 @@
-# Agent Note: i18n resource ownership
-
-Status: implemented
+---
+type: Decision
+title: "i18n resource ownership"
+decision_status: implemented
+---
 
 English | [中文](2026-11-11-i18n-resource-ownership.zh.md)
 

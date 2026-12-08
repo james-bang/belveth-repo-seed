@@ -1,6 +1,8 @@
-# Agent Note: 单一根包
-
-Status: implemented
+---
+type: Decision
+title: "单一根包"
+decision_status: implemented
+---
 
 [English](2026-11-12-single-root-package.md) | 中文
 

@@ -1,6 +1,8 @@
-# Agent Note: 发布前计划与兼容清理
-
-Status: implemented
+---
+type: Decision
+title: "发布前计划与兼容清理"
+decision_status: implemented
+---
 
 [English](2026-11-12-prerelease-cleanup.md) | 中文
 

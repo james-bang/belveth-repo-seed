@@ -1,6 +1,8 @@
-# Agent Note: Retire working-tree migration evidence
-
-Status: implemented
+---
+type: Decision
+title: "Retire working-tree migration evidence"
+decision_status: implemented
+---
 
 English | [中文](2026-11-10-migration-evidence-retirement.zh.md)
 

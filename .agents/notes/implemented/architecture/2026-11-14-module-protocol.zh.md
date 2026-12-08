@@ -1,6 +1,8 @@
-# Agent Note: 按模块组织扩展，在 CLI 组合双语政策
-
-Status: implemented
+---
+type: Decision
+title: "按模块组织扩展，在 CLI 组合双语政策"
+decision_status: implemented
+---
 
 [English](2026-11-14-module-protocol.md) | 中文
 

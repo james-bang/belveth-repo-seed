@@ -1,6 +1,8 @@
-# Agent Note: Local validation artifacts
-
-Status: implemented
+---
+type: Decision
+title: "Local validation artifacts"
+decision_status: implemented
+---
 
 English | [中文](2026-11-12-local-validation-artifacts.zh.md)
 

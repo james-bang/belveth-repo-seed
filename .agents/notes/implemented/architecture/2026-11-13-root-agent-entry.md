@@ -1,6 +1,8 @@
-# Agent Note: Append first root instructions without replacing host content
-
-Status: implemented
+---
+type: Decision
+title: "Append first root instructions without replacing host content"
+decision_status: implemented
+---
 
 English | [中文](2026-11-13-root-agent-entry.zh.md)
 

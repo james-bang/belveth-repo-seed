@@ -1,6 +1,8 @@
-# Agent Note: Wiki runtime ownership
-
-Status: implemented
+---
+type: Decision
+title: "Wiki runtime ownership"
+decision_status: implemented
+---
 
 English | [中文](2026-11-10-wiki-runtime-ownership.zh.md)
 

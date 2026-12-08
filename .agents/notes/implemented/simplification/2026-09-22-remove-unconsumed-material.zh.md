@@ -1,6 +1,8 @@
-# Agent Note: 删除无消费材料
-
-Status: implemented
+---
+type: Decision
+title: "删除无消费材料"
+decision_status: implemented
+---
 
 [English](2026-09-22-remove-unconsumed-material.md) | 中文
 

@@ -1,6 +1,8 @@
-# Agent Note: Stable minimal capability adoption
-
-Status: implemented
+---
+type: Decision
+title: "Stable minimal capability adoption"
+decision_status: implemented
+---
 
 English | [中文](2026-09-18-minimal-capability-adoption.zh.md)
 

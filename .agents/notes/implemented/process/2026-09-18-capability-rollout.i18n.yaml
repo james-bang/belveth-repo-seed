@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-18-capability-rollout.md
-2026-09-18-capability-rollout.md: 1fee49b809a98f4d7452b825fb18303d2f993125
-2026-09-18-capability-rollout.zh.md: eb180af2f26a87ad6a62d6b577b9e4d1f71765d2
+2026-09-18-capability-rollout.md: 18d8e534a76ff73526a80875ec637d6cdf93c686
+2026-09-18-capability-rollout.zh.md: 653f8f022193bf5819499f77015cd363edf3c245

@@ -1,6 +1,8 @@
-# Agent Note: 本地验收产物
-
-Status: implemented
+---
+type: Decision
+title: "本地验收产物"
+decision_status: implemented
+---
 
 [English](2026-11-12-local-validation-artifacts.md) | 中文
 

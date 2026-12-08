@@ -1,6 +1,8 @@
-# Agent Note: 能力维护材料归属
-
-Status: implemented
+---
+type: Decision
+title: "能力维护材料归属"
+decision_status: implemented
+---
 
 [English](2026-09-21-capability-maintenance-ownership.md) | 中文
 

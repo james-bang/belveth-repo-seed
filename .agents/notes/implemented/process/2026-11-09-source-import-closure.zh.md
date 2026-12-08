@@ -1,6 +1,8 @@
-# Agent Note: 收束持续的来源引入维护
-
-Status: implemented
+---
+type: Decision
+title: "收束持续的来源引入维护"
+decision_status: implemented
+---
 
 [English](2026-11-09-source-import-closure.md) | 中文
 

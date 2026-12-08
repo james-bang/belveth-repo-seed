@@ -1,6 +1,8 @@
-# Agent Note: 九项共享 Skill 的语义对齐
-
-Status: implemented
+---
+type: Decision
+title: "九项共享 Skill 的语义对齐"
+decision_status: implemented
+---
 
 [English](2026-11-12-shared-skill-parity.md) | 中文
 

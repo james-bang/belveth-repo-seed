@@ -1,6 +1,8 @@
-# Agent Note: Project documentation and delivered rules
-
-Status: implemented
+---
+type: Decision
+title: "Project documentation and delivered rules"
+decision_status: implemented
+---
 
 English | [中文](2026-11-09-project-documentation-ownership.zh.md)
 

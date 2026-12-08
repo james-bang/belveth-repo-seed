@@ -1,6 +1,8 @@
-# Agent Note: 按任务接入与采用副本升级
-
-Status: implemented
+---
+type: Decision
+title: "按任务接入与采用副本升级"
+decision_status: implemented
+---
 
 [English](2026-11-13-user-journey.md) | 中文
 
@@ -18,7 +20,7 @@ README 的正式接入流程将维护者提供的 tarball 安装为宿主的开�
 
 初始化以文本及 JSON 返回所选根指令片段和有序后续任务，区分预览、实际已创建文件及未完成交付。init 创建或追加有边界的根入口，保留宿主字节。匹配入口保持不变，差异要求审阅，--no-agent-entry 保留手工接入。Wiki 使用 Pack 入口及实际内容根，Notes 保留 Git 和可信基线前提，i18n 保留显式范围及确认前审阅。扩展翻译 Skill 仍仅限显式调用。lint 报告实际执行检查，不声称已审阅事实或语义。
 
-Resources diff 对比所选静态副本及当前包投影，复用能力区块、链接适配和 sidecar 哈希。Wiki 包含 .belveth 资源与 OKF。配置、根/Notes 指令、编写的知识正文、实际 Notes、归档及 Git 数据不纳入替换比较。其他位置的定制翻译输入只提示路径，不替换。允许项目内只读别名，项目外及悬空链接失败；初始化保留原写入限制。成功比较有差异仍退出 0，失败退出 2 并保留已完成结果。
+Resources diff 对比所选静态副本及当前包投影，复用能力区块、链接适配和 sidecar 哈希。Wiki 比较编写参考资料。Wiki 和 Notes 共用同一份 OKF 规范。配置、根/Notes 指令、编写的知识正文、实际 Notes、归档及 Git 数据不纳入替换比较。其他位置的定制翻译输入只提示路径，不替换。允许项目内只读别名，项目外及悬空链接失败；初始化保留原写入限制。成功比较有差异仍退出 0，失败退出 2 并保留已完成结果。
 
 本决定细化[统一 CLI 决定](2026-11-09-unified-knowledge-cli.zh.md)中的首次默认值，在[共享归属](2026-11-12-shared-assets-ownership.zh.md)下扩展只读比较，并为 [Skill 对齐](2026-11-12-shared-skill-parity.zh.md)提供审阅刷新入口。它们的固定组合、宿主归属、语义方法及历史保护继续有效，没有整篇记录被完全替代或归档。已批准设计保留在 Git 的 `298ccb6:docs/designs/2026-11-13-user-journey.md`。
 

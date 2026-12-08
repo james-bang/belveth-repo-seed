@@ -1,6 +1,8 @@
-# Agent Note: 项目文档与交付规则的归属
-
-Status: implemented
+---
+type: Decision
+title: "项目文档与交付规则的归属"
+decision_status: implemented
+---
 
 [English](2026-11-09-project-documentation-ownership.md) | 中文
 

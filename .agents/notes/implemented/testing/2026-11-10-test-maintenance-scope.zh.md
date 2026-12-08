@@ -1,6 +1,8 @@
-# Agent Note: 测试维护范围
-
-Status: implemented
+---
+type: Decision
+title: "测试维护范围"
+decision_status: implemented
+---
 
 [English](2026-11-10-test-maintenance-scope.md) | 中文
 

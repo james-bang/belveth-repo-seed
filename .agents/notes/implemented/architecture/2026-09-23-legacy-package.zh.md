@@ -1,6 +1,8 @@
-# Agent Note: 可独立安装的旧工具包
-
-Status: implemented
+---
+type: Decision
+title: "可独立安装的旧工具包"
+decision_status: implemented
+---
 
 [English](2026-09-23-legacy-package.md) | 中文
 

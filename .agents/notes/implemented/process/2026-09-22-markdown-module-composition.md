@@ -1,6 +1,8 @@
-# Agent Note: Markdown module composition
-
-Status: implemented
+---
+type: Decision
+title: "Markdown module composition"
+decision_status: implemented
+---
 
 English | [中文](2026-09-22-markdown-module-composition.zh.md)
 

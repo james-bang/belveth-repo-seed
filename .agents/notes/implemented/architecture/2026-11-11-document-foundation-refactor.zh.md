@@ -1,6 +1,8 @@
-# Agent Note: 共享文档基础
-
-Status: implemented
+---
+type: Decision
+title: "共享文档基础"
+decision_status: implemented
+---
 
 [English](2026-11-11-document-foundation-refactor.md) | 中文
 

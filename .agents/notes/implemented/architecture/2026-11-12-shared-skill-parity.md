@@ -1,6 +1,8 @@
-# Agent Note: Semantic alignment of nine shared Skills
-
-Status: implemented
+---
+type: Decision
+title: "Semantic alignment of nine shared Skills"
+decision_status: implemented
+---
 
 English | [中文](2026-11-12-shared-skill-parity.zh.md)
 

@@ -1,6 +1,8 @@
-# Agent Note: Notes 与 i18n 解耦
-
-Status: implemented
+---
+type: Decision
+title: "Notes 与 i18n 解耦"
+decision_status: implemented
+---
 
 [English](2026-09-22-notes-i18n-decoupling.md) | 中文
 

@@ -1,6 +1,8 @@
-# Agent Note: Test and maintenance directory ownership
-
-Status: implemented
+---
+type: Decision
+title: "Test and maintenance directory ownership"
+decision_status: implemented
+---
 
 English | [中文](2026-11-09-test-and-maintenance-layout.zh.md)
 

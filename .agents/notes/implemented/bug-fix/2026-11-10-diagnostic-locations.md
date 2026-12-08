@@ -1,6 +1,8 @@
-# Agent Note: Actionable diagnostic file and line locations
-
-Status: implemented
+---
+type: Decision
+title: "Actionable diagnostic file and line locations"
+decision_status: implemented
+---
 
 English | [中文](2026-11-10-diagnostic-locations.zh.md)
 

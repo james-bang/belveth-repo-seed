@@ -1,6 +1,8 @@
-# Agent Note: Optional document bundle retirement
-
-Status: implemented
+---
+type: Decision
+title: "Optional document bundle retirement"
+decision_status: implemented
+---
 
 English | [中文](2026-11-11-optional-document-bundles-retirement.zh.md)
 

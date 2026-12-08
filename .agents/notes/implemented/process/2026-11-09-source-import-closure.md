@@ -1,6 +1,8 @@
-# Agent Note: Close ongoing source-import maintenance
-
-Status: implemented
+---
+type: Decision
+title: "Close ongoing source-import maintenance"
+decision_status: implemented
+---
 
 English | [中文](2026-11-09-source-import-closure.zh.md)
 

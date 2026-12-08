@@ -1,6 +1,8 @@
-# Agent Note: 可定位的诊断文件与行号
-
-Status: implemented
+---
+type: Decision
+title: "可定位的诊断文件与行号"
+decision_status: implemented
+---
 
 [English](2026-11-10-diagnostic-locations.md) | 中文
 

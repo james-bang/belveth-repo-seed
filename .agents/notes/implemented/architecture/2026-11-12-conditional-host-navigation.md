@@ -1,6 +1,8 @@
-# Agent Note: Conditional host guidance
-
-Status: implemented
+---
+type: Decision
+title: "Conditional host guidance"
+decision_status: implemented
+---
 
 English | [中文](2026-11-12-conditional-host-navigation.zh.md)
 

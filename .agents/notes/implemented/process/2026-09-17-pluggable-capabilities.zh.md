@@ -1,6 +1,8 @@
-# Agent Note: 能力可插拔与显式依赖
-
-Status: implemented
+---
+type: Decision
+title: "能力可插拔与显式依赖"
+decision_status: implemented
+---
 
 [English](2026-09-17-pluggable-capabilities.md) | 中文
 

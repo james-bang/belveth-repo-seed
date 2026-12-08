@@ -1,6 +1,8 @@
-# Agent Note: 脚本职责与接入验收归位
-
-Status: implemented
+---
+type: Decision
+title: "脚本职责与接入验收归位"
+decision_status: implemented
+---
 
 [English](2026-09-22-script-responsibility-layout.md) | 中文
 

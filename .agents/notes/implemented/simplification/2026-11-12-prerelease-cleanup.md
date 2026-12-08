@@ -1,6 +1,8 @@
-# Agent Note: Prerelease plans and compatibility cleanup
-
-Status: implemented
+---
+type: Decision
+title: "Prerelease plans and compatibility cleanup"
+decision_status: implemented
+---
 
 English | [中文](2026-11-12-prerelease-cleanup.zh.md)
 

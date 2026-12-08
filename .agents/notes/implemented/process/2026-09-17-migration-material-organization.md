@@ -1,6 +1,8 @@
-# Agent Note: Migration material organization
-
-Status: implemented
+---
+type: Decision
+title: "Migration material organization"
+decision_status: implemented
+---
 
 English | [中文](2026-09-17-migration-material-organization.zh.md)
 

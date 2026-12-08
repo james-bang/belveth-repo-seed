@@ -1,6 +1,8 @@
-# Agent Note: 可独立采用的方法
-
-Status: implemented
+---
+type: Decision
+title: "可独立采用的方法"
+decision_status: implemented
+---
 
 [English](2026-09-16-independent-adopted-methods.md) | 中文
 

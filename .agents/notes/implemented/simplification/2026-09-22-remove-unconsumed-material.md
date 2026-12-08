@@ -1,6 +1,8 @@
-# Agent Note: Remove unconsumed material
-
-Status: implemented
+---
+type: Decision
+title: "Remove unconsumed material"
+decision_status: implemented
+---
 
 English | [中文](2026-09-22-remove-unconsumed-material.zh.md)
 

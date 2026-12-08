@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-13-root-agent-entry.md
-2026-11-13-root-agent-entry.md: 075521e04874b6598fb98e0a2c647501f58b9961
-2026-11-13-root-agent-entry.zh.md: f7d7a339efd305b8e1ae3318c4a7df1d64f4b8ee
+2026-11-13-root-agent-entry.md: e1cb98039d25bb4bb6a015c9e9a01861f06147f0
+2026-11-13-root-agent-entry.zh.md: 3915282a92643b96160fa94fde216dd404532002

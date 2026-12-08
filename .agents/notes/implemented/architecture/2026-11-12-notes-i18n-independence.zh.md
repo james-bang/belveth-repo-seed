@@ -1,6 +1,8 @@
-# Agent Note: Notes 与双语维护独立
-
-Status: implemented
+---
+type: Decision
+title: "Notes 与双语维护独立"
+decision_status: implemented
+---
 
 [English](2026-11-12-notes-i18n-independence.md) | 中文
 

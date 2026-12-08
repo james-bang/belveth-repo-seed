@@ -1,6 +1,8 @@
-# Agent Note: 共享资源与宿主归属
-
-Status: implemented
+---
+type: Decision
+title: "共享资源与宿主归属"
+decision_status: implemented
+---
 
 [English](2026-11-12-shared-assets-ownership.md) | 中文
 

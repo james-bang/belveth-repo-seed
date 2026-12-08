@@ -1,6 +1,8 @@
-# Agent Note: Shared assets and host ownership
-
-Status: implemented
+---
+type: Decision
+title: "Shared assets and host ownership"
+decision_status: implemented
+---
 
 English | [中文](2026-11-12-shared-assets-ownership.zh.md)
 

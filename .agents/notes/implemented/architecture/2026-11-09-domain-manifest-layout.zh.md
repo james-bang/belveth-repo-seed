@@ -1,6 +1,8 @@
-# Agent Note: 按领域归属的宿主维护清单
-
-Status: implemented
+---
+type: Decision
+title: "按领域归属的宿主维护清单"
+decision_status: implemented
+---
 
 [English](2026-11-09-domain-manifest-layout.md) | 中文
 

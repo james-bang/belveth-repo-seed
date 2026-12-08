@@ -1,6 +1,8 @@
-# Agent Note: 模块写作约定
-
-Status: implemented
+---
+type: Decision
+title: "模块写作约定"
+decision_status: implemented
+---
 
 [English](2026-09-16-module-writing-contracts.md) | 中文
 

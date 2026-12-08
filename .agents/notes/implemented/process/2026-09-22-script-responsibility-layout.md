@@ -1,6 +1,8 @@
-# Agent Note: Script responsibilities and adoption acceptance
-
-Status: implemented
+---
+type: Decision
+title: "Script responsibilities and adoption acceptance"
+decision_status: implemented
+---
 
 English | [中文](2026-09-22-script-responsibility-layout.zh.md)
 

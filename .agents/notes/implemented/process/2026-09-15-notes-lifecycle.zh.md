@@ -1,6 +1,8 @@
-# Agent Note: Notes 生命周期与归档基线
-
-Status: implemented
+---
+type: Decision
+title: "Notes 生命周期与归档基线"
+decision_status: implemented
+---
 
 [English](2026-09-15-notes-lifecycle.md) | 中文
 
@@ -12,13 +14,15 @@ seed 需要持久保存决定理由，并在退出活动维护时防止历史被
 
 ## 决定
 
-Notes 保留原版生命周期、六类主题与双语三件套。[项目入口](../../../../AGENTS.md)启用非琐碎改动记录要求并指定新决定归属；[Notes 规则](../../../../modules/notes/assets/references/notes/README.zh.md#when-to-write-one)定义停止新增后保留既有维护及归档保护。专项检查纳入 test:docs。本地归档检查对照 HEAD；CI 通过 DSH_ARCHIVE_BASE_REF 传入 pull request 基线或推送前提交。事件基线缺失或不可读取时失败，不退回待检查提交。
+Notes 使用 OKF Markdown，`type` 为 `Decision`，`decision_status` 与生命周期目录一致。生命周期、六种分类和章节规则由 Notes 维护，宿主另行选择双语范围。[项目入口](../../../../AGENTS.md)启用非琐碎改动记录要求并指定新决定归属；[Notes 规则](../../../../modules/notes/assets/references/notes/README.zh.md#when-to-write-one)定义停止新增后保留既有维护及归档保护。专项检查纳入 test:docs。本地归档检查对照 HEAD；CI 通过 DSH_ARCHIVE_BASE_REF 传入 pull request 基线或推送前提交。事件基线缺失或不可读取时失败，不退回待检查提交。
 
-空归档类别可以不存在，因为 Git 不保存空目录。已有文件仍完整校验类别、三件套、元数据和封存。来源历史保留在固定 Git 快照中；活动记录描述 seed 自身。[来源引入入口](../../../../docs/records/source-import/README.zh.md)链接历史设计与现行决定归属。
+空归档类别可以不存在，因为 Git 不保存空目录。校验器核对整个归档树和每份记录的哈希。新封存组需要已实施的 OKF 主记录及 `archive_date`，应用层校验选定的双语配对。可信变更前清单标识已封存组，校验器核对其路径、字节和成员。来源历史保留在固定 Git 快照中；活动记录描述 seed 自身。[来源引入入口](../../../../docs/records/source-import/README.zh.md)链接历史设计与现行决定归属。
 
 ## 曾考虑的替代方案
 
 **单独必跑 test:notes：**它会增加日常必跑入口并提高遗漏检查的可能，因此不采用。Notes 专项命令仍可用于定位问题。
+
+**保留独立文本头部：**需要单独解析元数据，决定记录也无法使用共享 OKF 格式。YAML frontmatter 同时承载生命周期和共享文档字段。
 
 **要求全部空分类目录存在：**新 Git 克隆只能通过占位文件或虚构记录保留它们，因此不采用。允许空类别缺省仍能验证全部实际归档内容。
 

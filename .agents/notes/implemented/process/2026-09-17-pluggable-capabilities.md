@@ -1,6 +1,8 @@
-# Agent Note: Pluggable capabilities and explicit dependencies
-
-Status: implemented
+---
+type: Decision
+title: "Pluggable capabilities and explicit dependencies"
+decision_status: implemented
+---
 
 English | [中文](2026-09-17-pluggable-capabilities.zh.md)
 

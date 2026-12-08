@@ -1,6 +1,8 @@
-# Agent Note: Separate CLI tests from delivered source
-
-Status: implemented
+---
+type: Decision
+title: "Separate CLI tests from delivered source"
+decision_status: implemented
+---
 
 English | [中文](2026-11-10-test-source-separation.zh.md)
 

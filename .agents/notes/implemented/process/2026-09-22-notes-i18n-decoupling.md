@@ -1,6 +1,8 @@
-# Agent Note: Decouple Notes from i18n
-
-Status: implemented
+---
+type: Decision
+title: "Decouple Notes from i18n"
+decision_status: implemented
+---
 
 English | [中文](2026-09-22-notes-i18n-decoupling.zh.md)
 

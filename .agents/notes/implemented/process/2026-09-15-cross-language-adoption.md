@@ -1,6 +1,8 @@
-# Agent Note: Cross-language module adoption
-
-Status: implemented
+---
+type: Decision
+title: "Cross-language module adoption"
+decision_status: implemented
+---
 
 English | [中文](2026-09-15-cross-language-adoption.zh.md)
 

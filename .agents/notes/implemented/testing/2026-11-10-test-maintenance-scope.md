@@ -1,6 +1,8 @@
-# Agent Note: Test maintenance scope
-
-Status: implemented
+---
+type: Decision
+title: "Test maintenance scope"
+decision_status: implemented
+---
 
 English | [中文](2026-11-10-test-maintenance-scope.zh.md)
 
