@@ -7,8 +7,9 @@
 - Verify documentation changes with `{{command}} lint`, directly or through the host's documented check.
 ```
 
-## Handoff task
+## Handoff steps
 
 ```text
-Ask the Agent to maintain one target document against its source and tests using seed-maintain-docs; review the reported findings.
+Maintain one document with seed-maintain-docs.
+Review the changes against the source and tests.
 ```

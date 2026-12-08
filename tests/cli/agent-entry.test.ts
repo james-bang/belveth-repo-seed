@@ -60,9 +60,12 @@ test('init delivers decision lookup, default writing rules and archive guidance 
     assert.equal(existsSync(join(root, archiveProcedure)), notesSelected);
     assert.doesNotMatch(entry, /State when a decision requires a Note/);
 
-    const nextSteps = result.result.guidance.nextSteps.join('\n');
-    assert.equal(nextSteps.includes('CI and sealing require an explicit trusted pre-change baseline.'), notesSelected, nextSteps);
-    assert.doesNotMatch(nextSteps, /Declare the host decision-recording policy/);
+    const notes = result.result.guidance.nextSteps.modules.find((module: { id: string }) => module.id === 'notes');
+    assert.equal(Boolean(notes), notesSelected);
+    if (notes) {
+      assert.match(notes.steps.join('\n'), /Use an explicit trusted pre-change commit for CI and sealing/);
+      assert.doesNotMatch(notes.steps.join('\n'), /Declare the host decision-recording policy/);
+    }
     if (notesSelected) assert.match(readFileSync(join(root, writingRules), 'utf8'), /<a id="when-to-write-one"><\/a>/);
   }
 });
@@ -150,7 +153,10 @@ test('manual init explains the missing i18n scope and automatic init reports the
   const before = snapshot();
   const preview = run('init', '--dry-run', '--no-agent-entry');
   assert.equal(preview.code, 0);
-  assert.ok(preview.result.guidance.nextSteps.some((step: string) => step.includes('provide i18n.include, i18n.ignore, and i18n.excluded')));
+  const { prepare, modules } = preview.result.guidance.nextSteps;
+  assert.match(prepare[1], /Review and merge the root instruction snippet into AGENTS\.md/);
+  assert.equal(modules[0].id, 'i18n');
+  assert.match(modules[0].steps[1], /provide i18n.include, i18n.ignore, and i18n.excluded/);
   const automatic = run('init', '--dry-run');
   assert.equal(automatic.code, 2);
   assert.deepEqual(automatic.result.guidance.nextSteps, preview.result.guidance.nextSteps);

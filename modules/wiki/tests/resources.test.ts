@@ -13,5 +13,5 @@ test('Wiki scopes starter pages to the configured directory and routes maintenan
   const entry = wikiModule.entry!(root, pkg, config, 'repo-seed');
   assert.ok(entry.snippet.includes('knowledge/system/OVERVIEW.md'));
   assert.ok(entry.snippet.includes('.agents/references/wiki/SCHEMA.md'));
-  assert.ok(entry.task.includes('.agents/references/wiki/SCHEMA.md'));
+  assert.ok(entry.steps.some(step => step.includes('.agents/references/wiki/SCHEMA.md')));
 });

@@ -146,7 +146,15 @@ function output(result: Result, errorsToStderr = false, coverage = false) {
       } else if (result.guidance) {
         if (result.guidance.rootInstructions.snippet && (!result.agentEntry || result.agentEntry.action === 'skip')) console.log(`\nRoot instructions (${result.guidance.rootInstructions.path}; review and merge manually):\n\n${result.guidance.rootInstructions.snippet}`);
         console.log(`\n${result.dryRun ? 'After creating resources, next steps' : 'Next steps'}:`);
-        result.guidance.nextSteps.forEach((step, index) => console.log(`${index + 1}. ${step}`));
+        const { prepare, modules, finish } = result.guidance.nextSteps;
+        console.log('\nPrepare');
+        for (const step of prepare) console.log(`  - ${step}`);
+        if (modules.length) {
+          const tasks = modules.map(({ id, steps }) => [`  ${id}`, ...steps.map(step => `    - ${step}`)].join('\n'));
+          console.log(`\nModule tasks\n${tasks.join('\n\n')}`);
+        }
+        console.log('\nVerify and commit');
+        for (const step of finish) console.log(`  - ${step}`);
       }
     }
     if (coverage && result.ran) console.log(`Checks run: ${result.ran.length ? result.ran.join(', ') : 'none'}`);

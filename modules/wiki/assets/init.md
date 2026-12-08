@@ -7,8 +7,9 @@
 - **Create or maintain knowledge.** Start at the [Wiki task routes]({{contract}}/SCHEMA.md#public-contract-and-task-routes).
 ```
 
-## Handoff task
+## Handoff steps
 
 ```text
-Use the task routes in {{contract}}/SCHEMA.md to try a generation or refresh. Review the resulting navigation and source evidence.
+Use the task routes in {{contract}}/SCHEMA.md to try a generation or refresh.
+Review the Wiki navigation and source evidence.
 ```

@@ -29,7 +29,7 @@ export interface ModuleDefinition {
   pairsRootEntry?(config: HostConfig): boolean;
   resourceDiffInputs?(root: string, config: HostConfig): ResourceComparison['customInputs'];
   bootstrap?(root: string): Map<string, Buffer>;
-  entry?(root: string, packageRoot: string, config: HostConfig, command: string): { snippet: string; task: string };
+  entry?(root: string, packageRoot: string, config: HostConfig, command: string): { snippet: string; steps: string[] };
 
   id: string;
   config?: {

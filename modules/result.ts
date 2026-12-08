@@ -9,7 +9,11 @@ export interface InitGuidance {
   project: string;
   checks: readonly string[];
   rootInstructions: { path: string; snippet: string };
-  nextSteps: string[];
+  nextSteps: {
+    prepare: string[];
+    modules: { id: string; steps: string[] }[];
+    finish: string[];
+  };
 }
 export interface ResourceComparison {
   project: string;

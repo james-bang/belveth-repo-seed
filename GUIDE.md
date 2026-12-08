@@ -31,6 +31,8 @@ Keep task methods, factual owners and actual check commands in root AGENTS.md.
 
 Init reports selected checks, resource counts and the root instruction action. Dry-run shows the root diff without writing. Init creates AGENTS.md or appends a bounded entry while preserving its original bytes. Matching entries remain unchanged; different or ambiguous entries require review. Confirm that your Agent actually reads the instructions.
 
+The handoff groups shared preparation, tasks for each selected module, and final verification. JSON exposes the same groups in `guidance.nextSteps` through `prepare`, `modules`, and `finish`. Each module contains its `id` and `steps`.
+
 The generated entry lists selected modules under Enabled modules. The example below shows the `docs` module. Review the instructions against the host policies. If another process handles root integration, use `init --no-agent-entry` and merge the printed instructions manually.
 
 ```markdown

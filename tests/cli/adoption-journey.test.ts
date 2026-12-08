@@ -39,6 +39,16 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     assert.equal(delivered.code, 0);
     assert.deepEqual(delivered.result.guidance.checks, checks);
     assert.equal(delivered.result.guidance.project, root);
+    const { modules } = delivered.result.guidance.nextSteps;
+    assert.deepEqual(modules.map((module: { id: string }) => module.id), checks);
+    if (checks.includes('i18n')) {
+      const i18n = modules.find((module: { id: string }) => module.id === 'i18n');
+      assert.equal(i18n.steps.length, 4);
+      assert.match(i18n.steps[0], /bilingual scope/);
+      assert.match(i18n.steps[1], /i18n\.include, i18n\.ignore, and i18n\.excluded/);
+      assert.match(i18n.steps[2], /i18n check <pair>/);
+      assert.match(i18n.steps[3], /i18n check-prompt/);
+    }
     const snippet = delivered.result.guidance.rootInstructions.snippet;
     for (const [capability, marker] of [['docs', '.agents/skills/seed-maintain-docs/SKILL.md'], ['wiki', 'Wiki overview'], ['notes', '.agents/references/notes/README.md#when-to-write-one'], ['i18n', 'bilingual maintenance']]) {
       assert.equal(snippet.includes(marker), checks.includes(capability!), marker);
@@ -71,6 +81,21 @@ test('handoff previews delivery, preserves root instructions and exposes actual 
   assert.equal(preview.status, 0);
   assert.match(preview.stdout, /Preview \(no files written\): 0 created/);
   assert.match(preview.stdout, /After creating resources, next steps/);
+  const steps = run(['init', '--dry-run']).result.guidance.nextSteps;
+  const handoff = preview.stdout.split('After creating resources, next steps:\n\n')[1];
+  assert.ok(handoff);
+  assert.deepEqual(handoff.trimEnd().split('\n'), [
+    'Prepare',
+    ...steps.prepare.map((step: string) => `  - ${step}`),
+    '',
+    'Module tasks',
+    '  docs',
+    ...steps.modules[0].steps.map((step: string) => `    - ${step}`),
+    '',
+    'Verify and commit',
+    ...steps.finish.map((step: string) => `  - ${step}`),
+    'passed',
+  ]);
   assert.equal(existsSync(join(root, '.agents')), false);
   const initialized = invokeText('init');
   assert.equal(initialized.status, 0);
@@ -85,7 +110,7 @@ test('handoff previews delivery, preserves root instructions and exposes actual 
   const text = invokeText('lint');
   assert.equal(text.status, 0);
   assert.ok(text.stdout.includes(`Checks run: ${checked.result.ran.join(', ')}`));
-  const command = run(['init']).result.guidance.nextSteps[0].split('cd ')[1];
+  const command = run(['init']).result.guidance.nextSteps.prepare[0].split('cd ')[1];
   if (process.platform !== 'win32') {
     const changed = spawnSync('sh', ['-c', `cd ${command} && pwd`], { encoding: 'utf8' });
     assert.equal(changed.status, 0);
@@ -109,7 +134,10 @@ test('Wiki handoff uses the Pack snippet and resolves a nested content directory
     assert.ok(existsSync(resolve(root, decodeURIComponent(path!))), url);
   }
   assert.deepEqual(readdirSync(join(root, content)).sort(), ['OVERVIEW.md', 'log.md']);
-  assert.match(guidance.nextSteps.join('\n'), /Use the task routes in \.agents\/references\/wiki\/SCHEMA\.md/);
+  assert.deepEqual(guidance.nextSteps.modules, [{ id: 'wiki', steps: [
+    'Use the task routes in .agents/references/wiki/SCHEMA.md to try a generation or refresh.',
+    'Review the Wiki navigation and source evidence.',
+  ] }]);
   assert.doesNotMatch(guidance.rootInstructions.snippet, /seed-maintain-docs|\.agents\/references\/notes\/README\.md|bilingual maintenance/);
 });
 

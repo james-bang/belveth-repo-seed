@@ -22,10 +22,14 @@ export function readInitTemplate(packageRoot: string, source: string) {
   };
 }
 
+export function handoffSteps(text: string): string[] {
+  return text.split('\n').map(line => line.trim()).filter(Boolean);
+}
+
 export function readModuleInit(packageRoot: string, id: string, variables?: Readonly<Record<string, string>>) {
   const render = readInitTemplate(packageRoot, `modules/${id}/assets/init.md`);
   return {
     snippet: render({ language: 'markdown', variables }),
-    task: render({ language: 'text', variables }),
+    steps: handoffSteps(render({ language: 'text', variables })),
   };
 }

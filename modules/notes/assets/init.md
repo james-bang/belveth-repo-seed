@@ -8,8 +8,9 @@
 - Before sealing, follow the [archive procedure](.agents/references/notes/archiving.md) and use a trusted pre-change Git baseline.
 ```
 
-## Handoff task
+## Handoff steps
 
 ```text
-Before Notes checks, establish a trusted Git commit. Local read-only checks may use committed HEAD. CI and sealing require an explicit trusted pre-change baseline.
+Establish a trusted Git commit before running Notes checks.
+Use committed HEAD for local read-only checks. Use an explicit trusted pre-change commit for CI and sealing.
 ```

@@ -31,6 +31,8 @@
 
 init 输出所选检查、资源数量及根指令动作。dry-run 显示根差异，不写文件。init 创建 AGENTS.md，或在保留原字节的前提下追加有边界的入口。匹配入口保持不变，不同或不明确的入口要求先审阅。仍需确认 Agent 实际读取指令。
 
+交接提示分为通用准备、所选模块的任务和最终验收。JSON 在 `guidance.nextSteps` 中通过 `prepare`、`modules` 和 `finish` 提供同样的分组。每个模块包含 `id` 和 `steps`。
+
 生成的入口在 Enabled modules 下列出已选模块。下面以 `docs` 为例。按宿主政策审阅这些指令。如果由其他流程负责合入根入口，使用 `init --no-agent-entry`，再手工合入输出中的指令。
 
 ```markdown

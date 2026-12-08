@@ -14,6 +14,8 @@ decision_status: implemented
 
 每个选中的模块从 `modules/<id>/assets/init.md` 提供根指令和初始化任务。模块把配置值传给共享渲染器。Adoption 维护通用根入口导语和交接步骤。注册表决定顺序。生成器用模块的注册 ID 生成标题，以及标明源码边界的成对注释。[根入口决定](2026-11-13-root-agent-entry.zh.md)规定 CLI 如何处理整个渲染入口。
 
+模块的 text 围栏每个非空行提供一条交接步骤。Adoption 在通用准备和最终验收之间列出所选模块。终端输出和 JSON 读取同一份分组。
+
 生成入口分别将 Docs 任务引向文档维护 Skill、i18n 任务引向双语维护规则，并为 Wiki 区分阅读和编写入口。同选 i18n 时，Notes 的归档参考链接到原路径配对流程。
 
 模板随包发布。宿主接收渲染后的内容及单独选定的参考资料。手工接入 Wiki 时，[Wiki 契约](../../../../modules/wiki/assets/references/wiki/SCHEMA.md#root-integration)引导读者使用同一个 init 预览获取生成的入口。

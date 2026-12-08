@@ -15,7 +15,7 @@ Apply these methods within the host's existing policies and selected checks.
 ## Project directory
 
 ```text project-directory
-Run subsequent commands from the project root: cd {{project}}
+Work from the project root: cd {{project}}
 ```
 
 ## Manual root integration
@@ -27,11 +27,12 @@ Review and merge the root instruction snippet into AGENTS.md, creating it if abs
 ## Automatic root integration
 
 ```text confirm-root-entry
-Confirm that your Agent reads AGENTS.md and follows its selected methods within the host policies.
+Confirm that your Agent reads AGENTS.md and follows the host policy.
 ```
 
 ## Final checks
 
 ```text final-checks
-Run {{command}} lint, review the adopted files and content evidence, then commit the host changes. Init delivers resources; checks do not establish factual accuracy, translation quality or Agent discovery.
+Run {{command}} lint.
+Review the adopted files and their evidence before committing.
 ```
