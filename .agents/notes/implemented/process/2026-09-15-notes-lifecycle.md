@@ -14,15 +14,13 @@ The seed needs durable decision rationale and a way to retire records without si
 
 ## Decision
 
-Notes use OKF Markdown with `type: Decision` and a `decision_status` that matches the lifecycle directory. Notes owns the lifecycle, six classes and section rules. The host chooses bilingual scope separately. The [project entry](../../../../AGENTS.md) enables the requirement to record non-trivial changes and names the owner for new decisions; [Notes rules](../../../../modules/notes/assets/references/notes/README.md#when-to-write-one) define stopping new records while retaining existing maintenance and archive protection. Their dedicated checks run in test:docs. Local archive checks compare with HEAD; CI supplies the pull request base or push-before commit through DSH_ARCHIVE_BASE_REF. Missing or unreadable event baselines fail rather than falling back to the checked commit.
+Notes owns the lifecycle, six classes and section rules. The [OKF format decision](../architecture/2026-12-08-notes-okf-format.md) defines the metadata for active and newly sealed records. The host chooses bilingual scope separately. The [project entry](../../../../AGENTS.md) enables the requirement to record non-trivial changes and names the owner for new decisions; [Notes rules](../../../../modules/notes/assets/references/notes/README.md#when-to-write-one) define stopping new records while retaining existing maintenance and archive protection. Their dedicated checks run in test:docs. Local archive checks compare with HEAD; CI supplies the pull request base or push-before commit through DSH_ARCHIVE_BASE_REF. Missing or unreadable event baselines fail rather than falling back to the checked commit.
 
-Empty archive classes may be absent because Git does not store empty directories. The verifier checks the archive tree and hashes for every record. A new archive group requires an implemented OKF primary and `archive_date`; the application validates any selected bilingual pair. The trusted pre-change manifest identifies already sealed groups, which the verifier checks by path, bytes and membership. Source history remains in pinned Git snapshots; active records describe the seed itself. The [source-import entrance](../../../../docs/records/source-import/README.md) links historical designs and current decision owners.
+Empty archive classes may be absent because Git does not store empty directories. The verifier checks the archive tree and hashes for every record. For a new archive group, the application validates any selected bilingual pair. The trusted pre-change manifest identifies already sealed groups, which the verifier checks by path, bytes and membership. Source history remains in pinned Git snapshots; active records describe the seed itself. The [source-import entrance](../../../../docs/records/source-import/README.md) links historical designs and current decision owners.
 
 ## Alternatives considered
 
 **Separate mandatory test:notes:** not selected because it adds another required daily entry point and increases the chance of missed validation. Dedicated Notes commands remain available for diagnosis.
-
-**Keep a separate text header:** duplicates metadata parsing and keeps decision records outside the shared OKF format. YAML frontmatter carries the lifecycle alongside the shared document fields.
 
 **Require all empty class directories:** not selected because a fresh Git clone cannot retain them without placeholders or invented records. Optional empty classes preserve validation of all real archive contents.
 

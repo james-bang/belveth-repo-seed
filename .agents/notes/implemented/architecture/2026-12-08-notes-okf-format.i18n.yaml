@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-12-08-notes-okf-format.md
+2026-12-08-notes-okf-format.md: e737596c5c8c73b115e9a1351b1dd4ec41ec9fb2
+2026-12-08-notes-okf-format.zh.md: 1cb0ed54332b569391cd3765627de0ae2586c426

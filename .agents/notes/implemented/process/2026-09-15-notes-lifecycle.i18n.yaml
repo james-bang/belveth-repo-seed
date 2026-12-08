@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-15-notes-lifecycle.md
-2026-09-15-notes-lifecycle.md: dc326ea9801ba3fd8e9c1df76c4fa4eaa6ba1dd3
-2026-09-15-notes-lifecycle.zh.md: 93ddd1cb405aba3ff954373baeaa2ae3ece4018a
+2026-09-15-notes-lifecycle.md: 7b74604c8f8ddcaacff6e5296b2419cd5ca0e0b1
+2026-09-15-notes-lifecycle.zh.md: 2aa71214f119bb7fbc2e00bbd70571b96fdbd421
