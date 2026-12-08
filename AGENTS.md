@@ -46,18 +46,29 @@ Apply these methods within the host's existing policies and selected checks.
 
 ## 本仓库政策
 
-CLI 编排归 `cli/`，各项能力的实现、测试和交付资源按领域归 `modules/`。公共文档规则和写作 Skills 归 `modules/writing/assets/`。根 `.agents/skills` 与 `.agents/references` 下的各项通过相对软链接指向源文件。编辑材料或解析相对链接时，以实际源位置为准。宿主配置读取根 `.agents/repo-seed-config.yml`。实际 Notes 与冻结归档仍归根 `.agents/notes/`，活动 Notes 入口链接共享规则。
+### 代码与文档归属
 
-本仓库提供文档规则、共享写作方法和双语维护工具。领域测试与快照归所属模块，CLI 与安装宿主测试归 `tests/`。发布包括运行代码、规则与检查器样例。运行时只操作显式选定宿主，发布白名单排除本项目指令、配置与记录。根 AGENTS.md 统一维护任务方法、事实归属与检查要求。源码检出从根目录以 `node dist/cli.js` 调用 CLI；安装宿主使用 `repo-seed`。先读[开发命令](GUIDE.zh.md#start)。
+- CLI 编排归 `cli/`，实现、领域测试与快照归 `modules/` 下各自的模块。CLI 集成与安装宿主测试归 `tests/`。修改工具或测试前，读[项目架构](docs/architecture.zh.md)、[测试入口](GUIDE.zh.md#checks-and-scope)及受影响目录的指令。
+- 项目说明、产品设计和正式验收记录归 [`docs/`](docs/README.zh.md)，编辑时遵循[目录规则](docs/AGENTS.md)。
+- 对外交付材料归各模块的 `assets/`。`.agents/skills/` 与 `.agents/references/` 通过相对软链接指向这些源文件。编辑共享材料和解析相对链接时，以实际源路径为准。
 
-- 修改工具与测试：先读 [项目架构](docs/architecture.zh.md)、[测试入口](GUIDE.zh.md#checks-and-scope)及受影响目录指令。
-- 设计 Skill、面向模型的工具说明与按需读取流程：[seed-design-agent-tools](modules/writing/assets/skills/seed-design-agent-tools/SKILL.md)。
-- 文字完整性与审查：[seed-write-prose](modules/writing/assets/skills/seed-write-prose/SKILL.md)。
-- 会话残留清理：[seed-trim-reasoning](modules/writing/assets/skills/seed-trim-reasoning/SKILL.md)。
-- 本仓启用 Notes 记录新决定。按共享 Notes 规则新增或更新记录，与改动一并交付。
-- `.agents/notes/archived/` 是永久冻结区。保留归档正文、出站链接、入站引用检查和封存验证。
-- 本仓库活动文档及 Notes 维护中英文。检查范围由[统一配置](.agents/repo-seed-config.yml)的 docs 与 i18n 分区声明。宿主业务事实与命令由目标项目自己的入口绑定。扩展翻译 Skill 仅在用户显式调用时使用。
-- 本项目当前说明、产品设计与正式工程验收归 [docs/](docs/README.zh.md)，遵循[项目文档规则](docs/AGENTS.md)。来源历史从[来源引入记录](docs/records/source-import/README.zh.md)查阅；新的来源引入单独记录版本、许可、适配及实际验收。对外交付规则归各模块的 `assets/`。
-- 文档改动运行 `pnpm run test:docs`；工具改动还运行 `pnpm run lint` 和 `pnpm run test:tools`。第一批外层验收使用 `pnpm run test:acceptance:workspace`，Notes 生命周期验收使用 `pnpm run test:acceptance:notes`。
+### Notes
 
-- 首次接入的配置说明见[接入说明](README.zh.md#adopt-modules)；开发方法见 [精简分析](modules/writing/assets/skills/seed-find-simplifications/SKILL.md)、[验证选择](modules/writing/assets/skills/seed-verify-push/SKILL.md)及[代码审查](modules/writing/assets/skills/seed-review-code/SKILL.md)。历史材料按[迁移留档入口](docs/records/source-import/README.zh.md#archive)读取，seed 完整自检使用 `pnpm run test:all`；业务检查由宿主项目定义。
+- 为值得长期保留且理由尚未记录的决定[新增 Note](modules/notes/assets/references/notes/README.zh.md#when-to-write-one)。落地事实变化时，更新原 Note。记录随改动交付。
+- `.agents/notes/archived/` 中的正文和出站链接永久冻结。保留入站引用检查，并以可信 Git 基线验证封存。
+
+### 验证命令
+
+从仓库根目录运行[开发命令](GUIDE.zh.md#start)。
+
+- 文档改动运行 `pnpm run test:docs`。
+- 工具改动还运行 `pnpm run lint` 和 `pnpm run test:tools`。
+- 工作区验收运行 `pnpm run test:acceptance:workspace`。
+- Notes 生命周期验收运行 `pnpm run test:acceptance:notes`。
+- 完整自检运行 `pnpm run test:all`。
+
+### 按任务选用 Skill
+
+- 设计 Skill、面向模型的工具说明或上下文载入流程时，读 [seed-design-agent-tools](modules/writing/assets/skills/seed-design-agent-tools/SKILL.md)。
+- 修改提示词、注释或诊断文案时，读 [seed-write-prose](modules/writing/assets/skills/seed-write-prose/SKILL.md)。清理会话残留时，读 [seed-trim-reasoning](modules/writing/assets/skills/seed-trim-reasoning/SKILL.md)。
+- 按任务查阅[精简分析](modules/writing/assets/skills/seed-find-simplifications/SKILL.md)、[推送前验证](modules/writing/assets/skills/seed-verify-push/SKILL.md)或[代码审查](modules/writing/assets/skills/seed-review-code/SKILL.md)。
