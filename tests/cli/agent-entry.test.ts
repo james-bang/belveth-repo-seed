@@ -91,7 +91,7 @@ test('matching manual instructions remain unchanged and unclaimed', t => {
 test('different root blocks stop before resource repair; explicit opt-out retains the edited root', t => {
   const { root, run, write, snapshot } = host(t);
   assert.equal(run('init').code, 0);
-  const altered = readFileSync(join(root, 'AGENTS.md'), 'utf8').replace('after documentation changes.', 'only with host approval.');
+  const altered = readFileSync(join(root, 'AGENTS.md'), 'utf8').replace("through the host's documented check.", 'with host approval.');
   write('AGENTS.md', altered);
   const missing = '.agents/skills/seed-design-agent-tools/SKILL.md'; rmSync(join(root, missing));
   const before = snapshot();
@@ -123,7 +123,11 @@ test('root companions and active root i18n selection block mutations without exp
     const { root, run, write, snapshot } = host(t);
     write('AGENTS.md', '# Host\n\nKeep policy.\n');
     if (existingCompanion) write('AGENTS.zh.md', '# 宿主\n');
-    else write('.agents/repo-seed-config.yml', stringify({ checks: ['docs', 'i18n'], i18n: { include: ['AGENTS.md'], ignore: [], excluded: [] } }));
+    else write('.agents/repo-seed-config.yml', stringify({
+      checks: ['docs', 'i18n'],
+      docs: { include: ['AGENTS.md'], ignore: [], budgets: {} },
+      i18n: { include: ['AGENTS.md'], ignore: [], excluded: [] },
+    }));
     const before = snapshot(); const result = run('init'); assert.equal(result.code, 2);
     assert.match(result.result.agentEntry.reason, /bilingual/); assert.deepEqual(snapshot(), before);
     assert.equal(run('init', '--no-agent-entry').code, 0);
@@ -146,7 +150,7 @@ test('manual init explains the missing i18n scope and automatic init reports the
   const before = snapshot();
   const preview = run('init', '--dry-run', '--no-agent-entry');
   assert.equal(preview.code, 0);
-  assert.ok(preview.result.guidance.nextSteps.some((step: string) => step.includes('"i18n section required"')));
+  assert.ok(preview.result.guidance.nextSteps.some((step: string) => step.includes('provide i18n.include, i18n.ignore, and i18n.excluded')));
   const automatic = run('init', '--dry-run');
   assert.equal(automatic.code, 2);
   assert.deepEqual(automatic.result.guidance.nextSteps, preview.result.guidance.nextSteps);

@@ -51,9 +51,8 @@ init 输出所选检查、资源数量及根指令动作。dry-run 显示根差�
 
 #### `docs`
 
-- Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation.
-- Use the installed `seed-maintain-docs` skill for document maintenance.
-- Run `npx --no-install repo-seed lint` after documentation changes.
+- Follow the [documentation workflow](.agents/skills/seed-maintain-docs/SKILL.md) when editing project documentation.
+- Verify documentation changes with `npx --no-install repo-seed lint`, directly or through the host's documented check.
 
 <!-- repo-seed:module:docs:end -->
 ```

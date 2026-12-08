@@ -100,6 +100,7 @@ test('unified configuration preserves scope, confirmation history, cached input 
 test('docs-only seed keeps root instructions and existing host navigation without creating a new entry', t => {
   const { root, write, run, snapshot } = host(t);
   write('.agents/repo-seed-config.yml', 'checks: [docs]\n');
+  writeDocsConfig(root, { include: ['AGENTS.md'], ignore: [], budgets: {} });
   write('AGENTS.md', '# Host instructions\n\nKeep the project policy.\n');
   const before = snapshot();
   assert.equal(run('init', '--dry-run').code, 0);

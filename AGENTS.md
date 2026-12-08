@@ -15,9 +15,8 @@ Apply these methods within the host's existing policies and selected checks.
 
 #### `docs`
 
-- Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation.
-- Use the installed `seed-maintain-docs` skill for document maintenance.
-- Run `node dist/cli.js lint` after documentation changes.
+- Follow the [documentation workflow](.agents/skills/seed-maintain-docs/SKILL.md) when editing project documentation.
+- Verify documentation changes with `node dist/cli.js lint`, directly or through the host's documented check.
 
 <!-- repo-seed:module:docs:end -->
 
@@ -37,7 +36,6 @@ Apply these methods within the host's existing policies and selected checks.
 
 - Follow [bilingual maintenance](.agents/references/i18n/maintenance.md) within the scope declared in `.agents/repo-seed-config.yml`.
 - Review both language versions of a named pair before confirming it.
-- Before freezing records, apply the [original-path pairing procedure](.agents/references/i18n/maintenance.md#freezing-pairs).
 
 <!-- repo-seed:module:i18n:end -->
 <!-- repo-seed:entry:end -->

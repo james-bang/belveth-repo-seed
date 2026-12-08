@@ -322,6 +322,9 @@ try {
   run('missing project argument fails', directory, [process.execPath, cli, '--project'], 2, 'argument missing')
   write('.agents/repo-seed-config.yml', 'checks: [docs]\n')
   invoke('missing declared scope fails', ['lint'], 2, 'repo-seed-config.yml')
+  const incomplete = inventory(host)
+  invoke('missing Docs configuration rejects init before delivery', ['init', '--no-agent-entry'], 2, 'docs must be an object')
+  assert.deepEqual(inventory(host), incomplete)
   writeDocsConfig(host, { budgets: {} })
   writeDocsConfig(host, { include: ['README*.md'], ignore: [] })
   write('README.md', '# Host\n\nEnglish | [中文](README.zh.md)\n\nText.\n')
@@ -372,6 +375,7 @@ try {
   const aggregate = JSON.parse(fullRun('default host aggregate', ['lint', '--json']))
   assert.ok(aggregate.ran.includes('note-archive'))
   assert.ok(aggregate.ran.includes('translation-pairing'))
+  assert.ok(!aggregate.ran.includes('translation-prompt'))
   assert.ok(aggregate.fileCount > 10)
   const invocationPolicy = '.agents/skills/seed-translate-docs/agents/openai.yaml'
   assert.deepEqual(readFileSync(join(full, invocationPolicy)), readFileSync(join(seed, 'modules/i18n/assets/skills/seed-translate-docs/agents/openai.yaml')))
@@ -387,6 +391,15 @@ try {
   fullRun('host translation prompt uses installed fixtures', ['i18n', 'check-prompt'])
   const promptSnapshot = fullRun('installed prompt snapshot uses packaged runtime examples', ['i18n', 'check-prompt', '--snapshot'])
   assert.equal(promptSnapshot, readFileSync(join(seed, 'modules/i18n/tests/snapshots/translation-prompt-v4/request-response.expected.json'), 'utf8'))
+  const fullConfigPath = join(full, '.agents/repo-seed-config.yml')
+  const fullConfig = readFileSync(fullConfigPath)
+  try {
+    writeHostConfig(full, { i18n: { ...parseYaml(fullConfig.toString()).i18n, prompt: 'missing-prompt.md' } })
+    fullRun('aggregate pairing runs independently of prompt checks', ['lint'])
+    fullRun('separate prompt check rejects missing host prompt', ['i18n', 'check-prompt'], 2, 'missing-prompt.md')
+  } finally {
+    writeFileSync(fullConfigPath, fullConfig)
+  }
   fullRun('read-only current corpus status', ['i18n', 'check', '--list'])
   fullRun('explicit archive baseline', ['lint', '--base', 'HEAD'])
   assert.deepEqual(inventory(full), initial, 'read-only checks changed files, index or refs')
@@ -494,9 +507,9 @@ try {
     const destinations: string[] = []
     visit(unified().use(remarkParse).parse(merged), 'link', node => {
       destinations.push(node.url)
-      assert.ok(existsSync(resolve(manual, decodeURIComponent(node.url))), `Merged entrance target missing: ${node.url}`)
     })
-    assert.deepEqual(destinations, [`${encodeURIComponent(contentDir)}/OVERVIEW.md`, `${referenceTarget}/SCHEMA.md`])
+    assert.deepEqual(destinations, [`${encodeURIComponent(contentDir)}/OVERVIEW.md`, `${referenceTarget}/SCHEMA.md#public-contract-and-task-routes`])
+    assert.deepEqual(findViolations(join(manual, 'AGENTS.md'), anchorCache(), manual), [])
     const beforeRepeat = snapshot(manual)
     for (const args of [['init', '--dry-run'], ['init']]) {
       const repeated = wikiRun(manual, ...args)

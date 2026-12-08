@@ -40,9 +40,8 @@ The generated entry lists selected modules under Enabled modules. The example be
 
 #### `docs`
 
-- Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation.
-- Use the installed `seed-maintain-docs` skill for document maintenance.
-- Run `npx --no-install repo-seed lint` after documentation changes.
+- Follow the [documentation workflow](.agents/skills/seed-maintain-docs/SKILL.md) when editing project documentation.
+- Verify documentation changes with `npx --no-install repo-seed lint`, directly or through the host's documented check.
 
 <!-- repo-seed:module:docs:end -->
 ```
@@ -117,6 +116,8 @@ The default bilingual scope includes README files and `docs/`; add active Notes 
 ### Installation behavior
 
 Repo Seed is a BelVeth product, installed as `@belveth/repo-seed` and invoked with `repo-seed`. Initialization creates missing resources and preserves existing configuration, instructions, content and Git history. Init only appends first root instructions; it preserves existing blocks and requires review of differences. Use --no-agent-entry for resource-only delivery. Custom resource files and their links remain host-owned.
+
+When adding Docs to an existing configuration, supply `docs.include`, `docs.ignore`, and `docs.budgets`. Use `budgets: {}` for a host without file ceilings. Init reports an incomplete Docs configuration before writing resources or root instructions.
 
 Shared documentation methods are delivered under .agents/references and .agents/skills. Notes references and its archive Skill are copied only when Notes is selected; i18n references and its manual Skill only when i18n is selected. New host materials contain capability-specific instructions and links only when that capability is selected. When selection changes, review and refresh adopted copies explicitly; init preserves existing files. Use resources diff below to review projected copies from the current package. Bilingual content scope is selected separately. Agents and tools use the exact terminology/template paths selected by i18n.terminology and i18n.prompt, or the delivered defaults when omitted. Explicit files replace defaults without fallback. See [i18n configuration](#i18n-tools).
 

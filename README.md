@@ -51,9 +51,8 @@ The generated entry lists selected modules under Enabled modules. The example be
 
 #### `docs`
 
-- Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation.
-- Use the installed `seed-maintain-docs` skill for document maintenance.
-- Run `npx --no-install repo-seed lint` after documentation changes.
+- Follow the [documentation workflow](.agents/skills/seed-maintain-docs/SKILL.md) when editing project documentation.
+- Verify documentation changes with `npx --no-install repo-seed lint`, directly or through the host's documented check.
 
 <!-- repo-seed:module:docs:end -->
 ```

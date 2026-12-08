@@ -2,7 +2,8 @@ import { z } from 'zod';
 import { writingMaterials } from '../writing/module.ts';
 import { readModuleInit } from '../adoption/src/init-template.ts';
 import { documentChecks } from './src/checks/run.ts';
-import { checkBudgets } from './src/checks/verify-doc-budgets.ts';
+import { parseMarkdownScope } from './src/checks/markdown-scope.ts';
+import { checkBudgets, parseDocBudgets } from './src/checks/verify-doc-budgets.ts';
 import type { ModuleDefinition } from '../module.ts';
 
 export const docsModule: ModuleDefinition = {
@@ -10,6 +11,10 @@ export const docsModule: ModuleDefinition = {
   materials: writingMaterials,
   config: {
     fields: { docs: z.unknown().optional() },
+    validateInit(config) {
+      parseMarkdownScope(config.docs);
+      parseDocBudgets(config.docs);
+    },
     initialDefaults(fresh, documentPatterns) {
       return { docs: {
         include: [

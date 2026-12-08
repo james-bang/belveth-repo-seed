@@ -11,17 +11,20 @@ import { checkResult, type Result } from '../../../result.ts'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-export function checkBudgets(root: string, listOnly = false, selected?: string[]): Result {
+export function parseDocBudgets(docs: unknown): Record<string, unknown> {
+  const manifest = (docs as { budgets?: unknown } | undefined)?.budgets
+  if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) throw new Error(`${CONFIG_PATH}: docs.budgets must be an object of file ceilings`)
+  return manifest as Record<string, unknown>
+}
 
-const docs = requireConfiguration(root).docs as { budgets?: unknown } | undefined
+export function checkBudgets(root: string, listOnly = false, selected?: string[]): Result {
 
 /** `wc -w` equivalent: count whitespace-delimited tokens. */
 function countWords(text: string): number {
   return text.split(/\s+/).filter(Boolean).length
 }
 
-const manifest = docs?.budgets as Record<string, number>
-if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) throw new Error(`${CONFIG_PATH}: docs.budgets must be an object of file ceilings`)
+const manifest = parseDocBudgets(requireConfiguration(root).docs)
 
 
 const failures: string[] = []
@@ -29,7 +32,7 @@ const rows: string[] = []
 
 for (const [path, ceiling] of Object.entries(manifest)) {
   if (selected && !selected.includes(path)) continue
-  if (!Number.isInteger(ceiling) || ceiling <= 0) {
+  if (typeof ceiling !== 'number' || !Number.isInteger(ceiling) || ceiling <= 0) {
     throw new Error(`${path}: ceiling must be a positive integer, got ${ceiling}`)
   }
   const abs = resolve(root, path)

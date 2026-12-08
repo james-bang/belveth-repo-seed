@@ -40,9 +40,8 @@ init 输出所选检查、资源数量及根指令动作。dry-run 显示根差�
 
 #### `docs`
 
-- Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation.
-- Use the installed `seed-maintain-docs` skill for document maintenance.
-- Run `npx --no-install repo-seed lint` after documentation changes.
+- Follow the [documentation workflow](.agents/skills/seed-maintain-docs/SKILL.md) when editing project documentation.
+- Verify documentation changes with `npx --no-install repo-seed lint`, directly or through the host's documented check.
 
 <!-- repo-seed:module:docs:end -->
 ```
@@ -117,6 +116,8 @@ init 在根 `AGENTS.md` 中加入两个 Wiki 入口。阅读入口指向 `<conte
 ### 安装行为
 
 Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，使用 `repo-seed` 命令。初始化创建缺失资源，保留已有配置、指令、正文及 Git 历史。init 仅追加首次根指令，保留已有区块并对差异要求审阅。使用 --no-agent-entry 可仅交付资源。定制资源文件及其链接仍归宿主。
+
+在已有配置中启用 Docs 时，填写 `docs.include`、`docs.ignore` 和 `docs.budgets`。没有文件预算的宿主可用 `budgets: {}`。Docs 配置不完整时，init 在写入资源或根指令前报错。
 
 共享文档方法交付到 .agents/references 和 .agents/skills 下。仅选定 Notes 时复制 Notes 参考及其归档 Skill；仅选定 i18n 时复制 i18n 参考及其手动 Skill。新宿主材料只在能力被选中时包含其专属说明及链接。选择变化时须显式审查并刷新采用副本；init 保留已有文件。使用下述 resources diff 审阅当前包的投影副本。正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
 

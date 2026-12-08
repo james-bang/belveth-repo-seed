@@ -12,7 +12,13 @@ export function instructionPath(url: string): string | undefined {
 export function isInstructionRoute(url: string, selected: Set<string>): boolean {
   const path = instructionPath(url);
   if (!path) return false;
-  return selected.has(path) || ['.agents/references/documentation-standard.md', '.agents/references/notes/README.md', '.agents/references/i18n/maintenance.md', '.agents/references/wiki/SCHEMA.md'].includes(path);
+  return selected.has(path) || [
+    '.agents/references/documentation-standard.md',
+    '.agents/skills/seed-maintain-docs/SKILL.md',
+    '.agents/references/notes/README.md',
+    '.agents/references/i18n/maintenance.md',
+    '.agents/references/wiki/SCHEMA.md',
+  ].includes(path);
 }
 
 export type RootEntryInstructions = { snippet: string; introduction: string };

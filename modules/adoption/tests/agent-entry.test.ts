@@ -74,11 +74,11 @@ test('malformed, nested, inline and duplicate markers require review', () => {
 });
 
 test('different or hand-edited blocks never become replacements', () => {
-  const original = Buffer.from('# Host\n\n' + instructionBlock(instructions()).replace('after documentation changes.', 'only after host approval.'));
+  const original = Buffer.from('# Host\n\n' + instructionBlock(instructions()).replace("through the host's documented check.", 'after host approval.'));
   const result = planAgentEntry(original, instructions());
   assert.equal(result.entry.action, 'review');
   assert.equal(result.after, undefined);
-  assert.match(result.entry.diff!, /^-.*Run .*only after host approval/m);
+  assert.match(result.entry.diff!, /^-.*after host approval/m);
   assert.ok(!result.entry.diff!.includes('-# Host'));
 });
 

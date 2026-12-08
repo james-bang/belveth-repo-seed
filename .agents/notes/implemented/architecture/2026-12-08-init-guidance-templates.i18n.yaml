@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-12-08-init-guidance-templates.md
-2026-12-08-init-guidance-templates.md: 0aaed396ac3017aafb8e9174b8f1f0fd01e4c76c
-2026-12-08-init-guidance-templates.zh.md: 5708eb8e04e4d5dd104745bfd502538660f8dad7
+2026-12-08-init-guidance-templates.md: 2bffdd79f0ec4691db7e6a6e56453fa2a39398b4
+2026-12-08-init-guidance-templates.zh.md: 568dab3eb2d8bf6bf2ad22c7d918e385832a038f

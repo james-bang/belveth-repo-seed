@@ -207,14 +207,13 @@ test('finite check selection rejects unknown, empty and incomplete Wiki configur
 });
 
 test('public-only seed delivers rules without Wiki configuration or OKF resources', t => {
-  const { root, write, run } = host(t);
-  write('.agents/repo-seed-config.yml', 'checks: [docs]\n');
+  const { root, run } = host(t);
   assert.equal(run('init').code, 0);
   assert.ok(existsSync(join(root, '.agents/references/documentation-standard.md')));
   assert.ok(!existsSync(join(root, '.agents/references/okf.md')));
   assert.ok(!existsSync(join(root, 'wiki')));
   assert.ok(!existsSync(join(root, '.agents/notes')));
-  assert.match(readFileSync(join(root, 'AGENTS.md'), 'utf8'), /documentation rules/);
+  assert.match(readFileSync(join(root, 'AGENTS.md'), 'utf8'), /seed-maintain-docs\/SKILL\.md/);
 });
 
 test('public document checking needs no Wiki or Git and reports unique actual files', t => {
@@ -287,7 +286,7 @@ test('specialized read-only pairing works without Wiki configuration while write
 
 test('Notes init creates reading entries and preserves existing archive state', t => {
   const { root, write, run } = host(t);
-  write('.agents/repo-seed-config.yml', 'checks: [docs, notes]\n');
+  write('.agents/repo-seed-config.yml', 'checks: [notes]\n');
   assert.equal(run('init').code, 0);
   assert.ok(existsSync(join(root, '.agents/references/notes/README.md')));
   assert.ok(!existsSync(join(root, '.agents/notes/README.md')));
@@ -301,7 +300,7 @@ test('Notes init creates reading entries and preserves existing archive state', 
 
 test('Notes init rejects a missing manifest in an existing tree before writing resources', t => {
   const { root, write, run } = host(t);
-  write('.agents/repo-seed-config.yml', 'checks: [docs, notes]\n');
+  write('.agents/repo-seed-config.yml', 'checks: [notes]\n');
   write('.agents/notes/archived/architecture/retained.md', '# Retained history\n');
   const result = run('init');
   assert.equal(result.code, 2);
@@ -313,7 +312,7 @@ test('Notes init rejects a missing manifest in an existing tree before writing r
 
 test('Notes init rejects removal of a committed tree even when its working directory is gone', t => {
   const { root, write, run } = host(t);
-  write('.agents/repo-seed-config.yml', 'checks: [docs, notes]\n');
+  write('.agents/repo-seed-config.yml', 'checks: [notes]\n');
   write('.agents/notes/archived/manifest.json', '{"version":1,"files":{}}\n');
   for (const args of [['init', '--quiet'], ['add', '.'], ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Existing Notes']]) {
     const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
@@ -329,6 +328,7 @@ test('Notes init rejects removal of a committed tree even when its working direc
 test('shared read aliases do not allow initialization writes or linked configuration', t => {
   const { root, write, run } = host(t);
   write('.agents/repo-seed-config.yml', 'checks: [docs]\n');
+  writeDocsConfig(root, { include: ['AGENTS.md'], ignore: [], budgets: {} });
   mkdirSync(join(root, 'shared'));
   symlinkSync('../shared', join(root, '.agents/references'), 'dir');
   const init = run('init');
@@ -381,11 +381,13 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
   });
 }
 
-test('Notes-owned instructions are byte-identical across language selections', () => {
+test('Notes instructions share the same bytes across language selections apart from archive pairing guidance', () => {
   const pkg = resolve(import.meta.dirname, '../..');
   const single = readMaterials(pkg, ['notes']);
   const bilingual = readMaterials(pkg, ['notes', 'i18n']);
   const notes = [...single.keys()].filter(path => path.startsWith('.agents/references/notes/') || path.startsWith('.agents/skills/seed-notes-archive/'));
   assert.ok(notes.length >= 6);
-  for (const path of notes) assert.deepEqual(single.get(path), bilingual.get(path), path);
+  for (const path of notes) {
+    if (path !== '.agents/references/notes/archiving.md') assert.deepEqual(single.get(path), bilingual.get(path), path);
+  }
 });

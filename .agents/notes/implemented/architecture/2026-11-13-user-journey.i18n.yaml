@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-13-user-journey.md
-2026-11-13-user-journey.md: 320611dca26be9ca40cf782a656cb48c0f979bff
-2026-11-13-user-journey.zh.md: 6f38ff37ed7ccc369d36d8978e9de1a434f738bd
+2026-11-13-user-journey.md: a551b769e26d16bd54fc2fc4750d50f1e09de99a
+2026-11-13-user-journey.zh.md: c6387f587d2347807b8ab022cef84348f77cbaf3

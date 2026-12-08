@@ -75,8 +75,9 @@ function seed(root: string, options: { pack?: string; checks?: string; dryRun?: 
     const packageRoot = packagePath('');
     const projection = staticProjection(root, packageRoot, config);
     const initial = initialConfiguration(config, fresh, projection.documentPatterns, builtins);
-    const resources = initialResources(root, config, projection.files, initial);
     const effective = fresh ? yamlData(initial, CONFIG_PATH) as Config : config;
+    for (const id of effective.checks) capabilities.get(id)!.config?.validateInit?.(effective);
+    const resources = initialResources(root, config, projection.files, initial);
     const { guidanceFor, rootEntry } = hostGuidance(root, packageRoot, effective);
     guidance = guidanceFor('manual');
     const paired = !manual && builtins.some(module => effective.checks.includes(module.id) && module.pairsRootEntry?.(effective));

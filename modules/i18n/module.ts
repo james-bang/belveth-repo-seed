@@ -39,10 +39,8 @@ export const i18nModule: ModuleDefinition = {
         ? [{ kind, path }] : [];
     });
   },
-  entry(_root, packageRoot, config, command) {
-    const variables: Record<string, string> = { command, configPath: CONFIG_PATH };
-    if (config.i18n != null) variables.scope = JSON.stringify(config.i18n);
-    return readModuleInit(packageRoot, this.id, variables);
+  entry(_root, packageRoot, _config, command) {
+    return readModuleInit(packageRoot, this.id, { command, configPath: CONFIG_PATH });
   },
   checks: (root, _config, target) => pairingChecks(root, target),
 };
