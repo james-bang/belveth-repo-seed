@@ -42,12 +42,20 @@ Keep task methods, factual owners and actual check commands in root AGENTS.md.
 
 Init reports selected checks, resource counts and the root instruction action. Dry-run shows the root diff without writing. Init creates AGENTS.md or appends a bounded entry while preserving its original bytes. Matching entries remain unchanged; different or ambiguous entries require review. Confirm that your Agent actually reads the instructions.
 
-The generated entry contains the following paragraphs. Review them within the host policies; use init --no-agent-entry when another process owns root integration and merge these paragraphs manually:
+The generated entry lists selected modules under Enabled modules. The example below shows the `docs` module. Review the instructions against the host policies. If another process handles root integration, use `init --no-agent-entry` and merge the printed instructions manually.
 
 ```markdown
-Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed `seed-maintain-docs` skill for document maintenance.
+### Enabled modules
 
-Run `npx --no-install repo-seed lint` after documentation changes.
+<!-- repo-seed:module:docs:start -->
+
+#### `docs`
+
+- Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation.
+- Use the installed `seed-maintain-docs` skill for document maintenance.
+- Run `npx --no-install repo-seed lint` after documentation changes.
+
+<!-- repo-seed:module:docs:end -->
 ```
 
 Then run the first check:

@@ -12,7 +12,7 @@ Editing init guidance requires finding text across the CLI registry, module code
 
 ## Decision
 
-Each selected module supplies root instructions and an init task from `modules/<id>/assets/init.md`. The module provides its configured values to the shared renderer. Foundation owns the common root introduction and handoff steps. The registry determines the order, and the [root integration decision](2026-11-13-root-agent-entry.md) governs how the CLI handles the rendered result.
+Each selected module supplies root instructions and an init task from `modules/<id>/assets/init.md`. The module provides its configured values to the shared renderer. Foundation owns the common root introduction and handoff steps. The registry determines the order. The generator uses each registered ID for the module heading and the paired comments that mark its source boundaries. The [root integration decision](2026-11-13-root-agent-entry.md) governs how the CLI handles the whole rendered entry.
 
 The package ships the templates. Host resource delivery carries the rendered output and the separately selected references. For manual Wiki integration, the [Wiki contract](../../../../modules/wiki/assets/references/wiki/SCHEMA.md#root-integration) directs readers to the same init preview used to render the automatic entry.
 

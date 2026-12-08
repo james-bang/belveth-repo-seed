@@ -78,14 +78,15 @@ test('different or hand-edited blocks never become replacements', () => {
   const result = planAgentEntry(original, instructions());
   assert.equal(result.entry.action, 'review');
   assert.equal(result.after, undefined);
-  assert.match(result.entry.diff!, /-Run .*only after host approval/);
+  assert.match(result.entry.diff!, /^-.*Run .*only after host approval/m);
   assert.ok(!result.entry.diff!.includes('-# Host'));
 });
 
 test('partial and duplicate manual entries require review', () => {
   const entry = instructions();
   const payload = entry.snippet;
-  for (const body of [payload.split('\n\n')[0]!, payload + '\n\n' + payload, instructionBlock(entry) + '\n' + payload, payload + ' Host caveat.', '[Rules][doc]\n\n[doc]: .agents/references/documentation-standard.md']) {
+  const partial = '### Enabled modules\n\n<!-- repo-seed:module:docs:start -->\n\n#### `docs`\n\n- Follow [documentation rules](.agents/references/documentation-standard.md).';
+  for (const body of [partial, payload + '\n\n' + payload, instructionBlock(entry) + '\n' + payload, payload + ' Host caveat.', '[Rules][doc]\n\n[doc]: .agents/references/documentation-standard.md']) {
     assert.equal(planAgentEntry(Buffer.from(body), entry).entry.action, 'review', body);
   }
 });

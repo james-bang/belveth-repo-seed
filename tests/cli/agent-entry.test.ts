@@ -43,6 +43,13 @@ test('the generated root entry tells agents to read active decisions when Notes 
     const result = run('init', '--checks', checks);
     assert.equal(result.code, 0, JSON.stringify(result));
     const entry = readFileSync(join(root, 'AGENTS.md'), 'utf8');
+    assert.match(entry, /^### Enabled modules\n\n<!-- repo-seed:module:docs:start -->\n\n#### `docs`$/m);
+    const expectedMarkers = checks.split(',').flatMap(id => [
+      `<!-- repo-seed:module:${id}:start -->`,
+      `<!-- repo-seed:module:${id}:end -->`,
+    ]);
+    assert.deepEqual(entry.match(/^<!-- repo-seed:module:.+ -->$/gm), expectedMarkers);
+    assert.equal(/^#### `notes`$/m.test(entry), checks === 'docs,notes', entry);
     assert.equal(entry.includes(instruction), checks === 'docs,notes', entry);
   }
 });

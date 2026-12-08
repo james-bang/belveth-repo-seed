@@ -6,6 +6,12 @@
 Apply these methods within the host's existing policies and selected checks.
 ```
 
+## Module group
+
+```markdown enabled-modules
+### Enabled modules
+```
+
 ## Project directory
 
 ```text project-directory

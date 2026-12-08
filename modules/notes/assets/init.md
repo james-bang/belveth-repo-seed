@@ -3,7 +3,11 @@
 ## Root instructions
 
 ```markdown
-Before a non-trivial change, search `.agents/notes/` for relevant active decisions and read them. Follow [Notes rules](.agents/references/notes/README.md) for decision records. The host must state when decisions require a Note and retain trusted-baseline archive checks.
+- Before a non-trivial change, search `.agents/notes/` for relevant active decisions and read them.
+- For decision records, follow the [Notes rules](.agents/references/notes/README.md).
+- **Host policy**
+  - State when a decision requires a Note.
+  - Keep archive checks tied to a trusted baseline.
 ```
 
 ## Handoff task

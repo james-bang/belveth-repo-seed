@@ -57,7 +57,7 @@ flowchart LR
 | `bootstrap`、`entry` | 初次采用时准备宿主状态，按需给出根指引和下一项任务。没有入口时保留根文件状态 |
 | `checks`、`commands` | 提供范围内检查及专用 CLI 操作。跨能力命令在应用层绑定 |
 
-贡献 `entry` 的模块在 `modules/<id>/assets/init.md` 维护根指令和初始化任务。顶层 `markdown` 围栏提供根指令，顶层 `text` 围栏提供任务。模块为 `{{name}}` 占位符提供值。模板需要为缺失值提供文案时，使用 `{{name|default}}`。[通用初始化文案](../foundation/assets/init/common.md)由 Foundation 维护。CLI 按注册顺序渲染已选模块，宿主收到渲染结果。[模板归属决定](../.agents/notes/implemented/architecture/2026-12-08-init-guidance-templates.zh.md)
+贡献 `entry` 的模块在 `modules/<id>/assets/init.md` 维护根指令和初始化任务。顶层 `markdown` 围栏提供根指令，顶层 `text` 围栏提供任务。模块为 `{{name}}` 占位符提供值。模板需要为缺失值提供文案时，使用 `{{name|default}}`。[通用初始化文案](../foundation/assets/init/common.md)由 Foundation 维护。Init 按注册顺序在 Enabled modules 下列出已选模块。各小节用模块的注册 ID 作标题，并以 `repo-seed:module:<id>:start` 和 `repo-seed:module:<id>:end` 注释划定边界。Init 规划合入时比较整个生成的根入口。宿主收到渲染后的模板内容。[模板归属决定](../.agents/notes/implemented/architecture/2026-12-08-init-guidance-templates.zh.md)
 
 Foundation 的共享 Skill 使用 `seed-<verb>-<object>`，模块专属 Skill 使用 `seed-<module>-<action>`。Notes 维护 OKF 决定记录、附件与冻结清单。`decision_status` 与记录目录一致。宿主按正文路径采用双语维护。应用层在写封存前协调两项能力。[Notes 格式决定](../.agents/notes/implemented/architecture/2026-12-08-notes-okf-format.zh.md) · [封存命令](../cli/commands/notes.ts)
 

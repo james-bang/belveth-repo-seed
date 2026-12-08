@@ -12,7 +12,7 @@ decision_status: implemented
 
 ## 决定
 
-每个选中的模块从 `modules/<id>/assets/init.md` 提供根指令和初始化任务。模块把配置值传给共享渲染器。Foundation 维护通用根入口导语和交接步骤。注册表决定顺序，[根入口决定](2026-11-13-root-agent-entry.zh.md)规定 CLI 如何处理渲染结果。
+每个选中的模块从 `modules/<id>/assets/init.md` 提供根指令和初始化任务。模块把配置值传给共享渲染器。Foundation 维护通用根入口导语和交接步骤。注册表决定顺序。生成器用模块的注册 ID 生成标题，以及标明源码边界的成对注释。[根入口决定](2026-11-13-root-agent-entry.zh.md)规定 CLI 如何处理整个渲染入口。
 
 模板随包发布。宿主接收渲染后的内容及单独选定的参考资料。手工接入 Wiki 时，[Wiki 契约](../../../../modules/wiki/assets/references/wiki/SCHEMA.md#root-integration)引导读者使用同一个 init 预览获取生成的入口。
 

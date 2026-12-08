@@ -20,6 +20,6 @@ if (capabilities.size !== builtins.length) throw new Error('Duplicate capability
 export function hostGuidance(root: string, packageRoot: string, config: HostConfig) {
   const command = root === resolve(packageRoot) ? 'node dist/cli.js' : 'npx --no-install repo-seed';
   const entries = builtins.flatMap(module => config.checks.includes(module.id) && module.entry
-    ? [module.entry(root, packageRoot, config, command)] : []);
+    ? [{ id: module.id, ...module.entry(root, packageRoot, config, command) }] : []);
   return initializationGuidance({ root, packageRoot, checks: config.checks, command, entries });
 }

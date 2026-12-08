@@ -9,13 +9,39 @@
 
 Apply these methods within the host's existing policies and selected checks.
 
-Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed `seed-maintain-docs` skill for document maintenance.
+### Enabled modules
 
-Run `node dist/cli.js lint` after documentation changes.
+<!-- repo-seed:module:docs:start -->
 
-Before a non-trivial change, search `.agents/notes/` for relevant active decisions and read them. Follow [Notes rules](.agents/references/notes/README.md) for decision records. The host must state when decisions require a Note and retain trusted-baseline archive checks.
+#### `docs`
 
-Follow [bilingual maintenance](.agents/references/i18n/maintenance.md) within the scope declared in .agents/repo-seed-config.yml. Review both sides before confirming named pairs. Before freezing records, apply the [original-path pairing procedure](.agents/references/i18n/maintenance.md#freezing-pairs).
+- Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation.
+- Use the installed `seed-maintain-docs` skill for document maintenance.
+- Run `node dist/cli.js lint` after documentation changes.
+
+<!-- repo-seed:module:docs:end -->
+
+<!-- repo-seed:module:notes:start -->
+
+#### `notes`
+
+- Before a non-trivial change, search `.agents/notes/` for relevant active decisions and read them.
+- For decision records, follow the [Notes rules](.agents/references/notes/README.md).
+- **Host policy**
+  - State when a decision requires a Note.
+  - Keep archive checks tied to a trusted baseline.
+
+<!-- repo-seed:module:notes:end -->
+
+<!-- repo-seed:module:i18n:start -->
+
+#### `i18n`
+
+- Follow [bilingual maintenance](.agents/references/i18n/maintenance.md) within the scope declared in `.agents/repo-seed-config.yml`.
+- Review both language versions of a named pair before confirming it.
+- Before freezing records, apply the [original-path pairing procedure](.agents/references/i18n/maintenance.md#freezing-pairs).
+
+<!-- repo-seed:module:i18n:end -->
 <!-- repo-seed:entry:end -->
 
 ## 本仓库政策

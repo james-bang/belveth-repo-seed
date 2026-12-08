@@ -188,10 +188,12 @@ try {
     assert.deepEqual(readFileSync(join(minimal, path)), docsMaterials.get(path), `init delivers the ${skill} projection`)
   }
   assert.ok(!existsSync(join(minimal, 'docs')), 'shared rules must leave host docs to the project')
-  const entry = readFileSync(join(pkg, 'GUIDE.md'), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
-  assert.ok(entry, 'Guide must contain the host instruction block')
   const hostRules = readFileSync(join(minimal, 'AGENTS.md'), 'utf8')
-  assert.ok(hostRules.startsWith(originalHostRules) && hostRules.includes(entry))
+  assert.ok(hostRules.startsWith(originalHostRules))
+  for (const file of ['README.md', 'README.zh.md', 'GUIDE.md', 'GUIDE.zh.md']) {
+    const entry = readFileSync(join(pkg, file), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
+    assert.ok(entry && hostRules.includes(entry), `${file} must show the generated docs module section`)
+  }
   minimalRun('quick-start first lint', ['lint'])
   for (const phase of ['configuration', 'resource', 'temporary', 'published', 'published-new']) {
     const interrupted = join(directory, `interrupted ${phase}`)

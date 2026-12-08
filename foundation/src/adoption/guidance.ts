@@ -23,10 +23,16 @@ export function initializationGuidance({ root, packageRoot, checks, command, ent
   packageRoot: string;
   checks: readonly string[];
   command: string;
-  entries: { snippet: string; task: string }[];
+  entries: { id: string; snippet: string; task: string }[];
 }): { guidanceFor: (mode: RootEntryMode) => InitGuidance; rootEntry: RootEntryInstructions } {
   const render = readInitTemplate(packageRoot, 'foundation/assets/init/common.md');
-  const snippet = entries.map(entry => entry.snippet).join('\n\n');
+  const modules = entries.filter(entry => entry.snippet).map(({ id, snippet }) => [
+    `<!-- repo-seed:module:${id}:start -->`,
+    `#### \`${id}\``,
+    snippet,
+    `<!-- repo-seed:module:${id}:end -->`,
+  ].join('\n\n'));
+  const snippet = modules.length ? [render({ language: 'markdown', name: 'enabled-modules' }), ...modules].join('\n\n') : '';
   const introduction = render({ language: 'text', name: 'root-introduction' });
   const projectDirectory = render({ language: 'text', name: 'project-directory', variables: { project: commandArgument(root) } });
   const mergeEntry = entries.length ? [render({ language: 'text', name: 'merge-root-entry' })] : [];

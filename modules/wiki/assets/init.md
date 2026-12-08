@@ -3,9 +3,8 @@
 ## Root instructions
 
 ```markdown
-Read project knowledge from [Wiki overview]({{content}}/OVERVIEW.md); follow only relevant pages and check source when needed.
-
-To create or maintain knowledge, first read [Wiki contract]({{contract}}/SCHEMA.md), then follow its routes to the shared contract, applicable procedure and directory contract.
+- **Read project knowledge.** Start at the [Wiki overview]({{content}}/OVERVIEW.md). Follow only relevant pages and check source when needed.
+- **Create or maintain knowledge.** First read the [Wiki contract]({{contract}}/SCHEMA.md). Follow its links to the shared contract, the relevant procedure, and the directory contract.
 ```
 
 ## Handoff task

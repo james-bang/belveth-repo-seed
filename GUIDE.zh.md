@@ -31,12 +31,20 @@
 
 init 输出所选检查、资源数量及根指令动作。dry-run 显示根差异，不写文件。init 创建 AGENTS.md，或在保留原字节的前提下追加有边界的入口。匹配入口保持不变，不同或不明确的入口要求先审阅。仍需确认 Agent 实际读取指令。
 
-生成的入口包含以下段落，需结合宿主政策审阅。其他流程负责根接入时，使用 init --no-agent-entry，并手工合入这些段落：
+生成的入口在 Enabled modules 下列出已选模块。下面以 `docs` 为例。按宿主政策审阅这些指令。如果由其他流程负责合入根入口，使用 `init --no-agent-entry`，再手工合入输出中的指令。
 
 ```markdown
-Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation. Use the installed `seed-maintain-docs` skill for document maintenance.
+### Enabled modules
 
-Run `npx --no-install repo-seed lint` after documentation changes.
+<!-- repo-seed:module:docs:start -->
+
+#### `docs`
+
+- Follow [documentation rules](.agents/references/documentation-standard.md) when editing project documentation.
+- Use the installed `seed-maintain-docs` skill for document maintenance.
+- Run `npx --no-install repo-seed lint` after documentation changes.
+
+<!-- repo-seed:module:docs:end -->
 ```
 
 通过时输出 `passed`；发现问题时报告相对项目根的文件路径和问题。修正报告中的内容后重跑。已有 Markdown 可能需要修正链接或段落，才能符合采用的规则。让 Agent 使用 `seed-maintain-docs`，对照变更的源码维护受影响文档；CLI 检查不证明事实准确。审查采用的文件后再提交，并将 `node_modules/` 排除在宿主版本控制之外。
