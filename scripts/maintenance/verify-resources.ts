@@ -9,8 +9,8 @@ import { readMaterials } from '../../cli/delivery.ts'
 import { ENTRY_PATH, ENTRY_START, planAgentEntry } from '../../foundation/src/adoption/agent-entry.ts'
 import { checkLinks } from '../../modules/docs/src/checks/verify-md-links.ts'
 import { parseMarkdown } from '../../modules/formats/src/markdown.ts'
-import { checkTranslationPrompt } from '../../foundation/src/i18n/verify-translation-prompt.ts'
-import { checkPairing } from '../../foundation/src/i18n/verify-translation-pairing.ts'
+import { checkTranslationPrompt } from '../../modules/i18n/src/verify-translation-prompt.ts'
+import { checkPairing } from '../../modules/i18n/src/verify-translation-pairing.ts'
 import { requireConfiguration } from '../../modules/workspace/src/config.ts'
 
 const packageRoot = resolve(import.meta.dirname, '../..')
@@ -29,7 +29,7 @@ assert.ok(hasMarkedEntry && entry.action === 'preserve', 'AGENTS.md must contain
 
 for (const group of ['references', 'skills']) {
   const directory = join(repository, '.agents', group)
-  const entries = ['foundation/assets', 'modules/notes/assets'].flatMap(base =>
+  const entries = ['foundation/assets', 'modules/notes/assets', 'modules/i18n/assets'].flatMap(base =>
     readdirSync(join(repository, base, group)).map(name => ({ name, source: join(base, group, name) })))
   assert.deepEqual(readdirSync(directory).sort(), entries.map(entry => entry.name).sort(), 'Shared alias inventory')
   for (const { name, source } of entries) {

@@ -6,7 +6,7 @@ description: Use before pushing, force-pushing, marking ready for review, or cla
 # Selecting Pre-Push Checks
 
 <!-- repo-seed:if i18n -->
-When the diff changes the selected template, terminology or rendering/input-selection behavior, include the project’s prompt check and relevant consumer tests. Use the [maintenance contract](../../references/i18n/maintenance.md) for the actual selected inputs and scope; do not load the full reference corpus, translate, or confirm pairs merely to choose checks.
+When the diff changes the selected template, terminology or rendering/input-selection behavior, include the project’s prompt check and relevant consumer tests. Use the [maintenance contract](../../../../modules/i18n/assets/references/i18n/maintenance.md) for the actual selected inputs and scope; do not load the full reference corpus, translate, or confirm pairs merely to choose checks.
 <!-- repo-seed:endif -->
 
 ## Project context

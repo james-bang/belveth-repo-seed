@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
-import { pairingRequest } from '../../cli/cli-requests.ts';
+import { pairingRequest } from '../../modules/i18n/src/commands.ts';
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
 
 describe('pair CLI arguments', () => {

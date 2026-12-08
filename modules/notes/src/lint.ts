@@ -12,6 +12,6 @@ export function noteChecks(root: string, target?: string, base?: string) {
   const applicable = !target || notes.length > 0 || inside(noteRoot, target) || inside(target, noteRoot);
   const operations = applicable ? [() => tree, () => checkNoteFormat(root, target ? notes : undefined)] : [];
   // Frozen history remains a global invariant for local lint requests.
-  operations.push(() => checkArchive(root, false, base));
+  operations.push(() => checkArchive(root, base));
   return { applicable, operations };
 }

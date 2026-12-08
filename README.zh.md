@@ -98,7 +98,7 @@ Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，
 
 共享文档方法交付到 .agents/references 和 .agents/skills 下。仅选定 Notes 时复制 Notes 参考及其归档 Skill；仅选定 i18n 时复制 i18n 参考及其手动 Skill。新宿主材料只在能力被选中时包含其专属说明及链接。选择变化时须显式审查并刷新采用副本；init 保留已有文件。使用下述 resources diff 审阅当前包的投影副本。正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
 
-单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](foundation/src/i18n/merge-setup.zh.md)操作。
+单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](modules/i18n/src/merge-setup.zh.md)操作。
 
 <a id="root-instructions"></a>
 
@@ -169,7 +169,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 根 AGENTS.md 维护任务方法、事实来源与实际检查命令。采用的文档与 Skills 必须指向选定资源。初始化保留资源副本，仅追加首次根指令入口，已有入口不同时须先审阅。这些设置由 Repo Seed 解释，不是所有 Agent 通用的配置标准。
 
-运行 `repo-seed init --dry-run` 审查资源写入，再运行 `repo-seed lint`。选择 i18n 时，使用 `repo-seed i18n check <pair>` 检查点名配对。暂存形式 `repo-seed i18n check --cached <pair>` 从索引读取配置与配对；普通 clone 通过 Git 历史恢复已提交的确认正文。Git driver 注册需要显式执行，遵循[合并驱动流程](foundation/src/i18n/merge-setup.zh.md)。仅选择 Wiki 的初始化交付其配置、共享契约与 Pack，不交付 Skills、Notes 或共享文档规则。
+运行 `repo-seed init --dry-run` 审查资源写入，再运行 `repo-seed lint`。选择 i18n 时，使用 `repo-seed i18n check <pair>` 检查点名配对。暂存形式 `repo-seed i18n check --cached <pair>` 从索引读取配置与配对；普通 clone 通过 Git 历史恢复已提交的确认正文。Git driver 注册需要显式执行，遵循[合并驱动流程](modules/i18n/src/merge-setup.zh.md)。仅选择 Wiki 的初始化交付其配置、共享契约与 Pack，不交付 Skills、Notes 或共享文档规则。
 
 <a id="specialized-operations"></a>
 
@@ -204,11 +204,11 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 ### 双语输入与审查
 
-[配对规则](foundation/assets/references/i18n/maintenance.zh.md)维护审查与恢复。i18n.include 匹配英文锚定路径，并选定配对的三个文件。ignore 允许已有三件套退出活动维护；excluded 禁止译文和 sidecar。选定的术语与提示词路径相对项目根，默认值为 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md。显式文件替代默认值，不回退。只读输入只允许遍历项目内的符号链接；缺失、不可读、外部、悬空及循环输入均失败。配置加载与资源写入拒绝符号链接。
+[配对规则](modules/i18n/assets/references/i18n/maintenance.zh.md)维护审查与恢复。i18n.include 匹配英文锚定路径，并选定配对的三个文件。ignore 允许已有三件套退出活动维护；excluded 禁止译文和 sidecar。选定的术语与提示词路径相对项目根，默认值为 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md。显式文件替代默认值，不回退。只读输入只允许遍历项目内的符号链接；缺失、不可读、外部、悬空及循环输入均失败。配置加载与资源写入拒绝符号链接。
 
 任一语言都可先编辑。检查配对，审查并更新对侧，再一起确认两篇文档及其 sidecar。确认将精确的已审正文存入 Git 对象和快照 refs；缺失历史对象属于错误。显式简报要求配对不同步、完整且位于范围内；自动发现也拒绝损坏或不完整的记录。简报读取术语与确认正文，不读取提示词，也不翻译正文。可选 --apply 只写入符合条件的纯代码围栏变化，审查与确认仍是独立步骤。
 
-提示词检查读取两项选定输入，可在无配置时验证默认文件；提供无效配置会失败。检查验证渲染、响应章节及随包样例，不调用模型。[合并设置](foundation/src/i18n/merge-setup.zh.md)维护显式 Git 注册、恢复与撤销。配对诊断标识相关源文、译文或 sidecar；语言链接问题保留原始行号，整对比较使用第 1 行。列表模式不输出文档问题，暂存模式保留文件与索引。结构检查不证明翻译忠实。
+提示词检查读取两项选定输入，可在无配置时验证默认文件；提供无效配置会失败。检查验证渲染、响应章节及随包样例，不调用模型。[合并设置](modules/i18n/src/merge-setup.zh.md)维护显式 Git 注册、恢复与撤销。配对诊断标识相关源文、译文或 sidecar；语言链接问题保留原始行号，整对比较使用第 1 行。列表模式不输出文档问题，暂存模式保留文件与索引。结构检查不证明翻译忠实。
 
 <a id="notes-archives"></a>
 
@@ -226,7 +226,7 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 源码深层路径属于内部实现细节。
 
-包内保留运行源码、CLI 资源和来源声明。仓库测试、其清理辅助脚本与预期快照归开发检出，不随包交付。[翻译提示词样例](foundation/src/i18n/examples/translation-prompt)是安装后提示词检查的输入，继续随包保留。以下开发命令从源码工作区运行。
+包内保留运行源码、CLI 资源和来源声明。仓库测试、其清理辅助脚本与预期快照归开发检出，不随包交付。[翻译提示词样例](modules/i18n/src/examples/translation-prompt)是安装后提示词检查的输入，继续随包保留。以下开发命令从源码工作区运行。
 
 退出 `0` 表示完成且无问题，`1` 表示文档问题，`2` 表示配置或执行失败；init 不使用 `1`。lint 只读。`--json` 输出单个对象，包含状态、诊断、失败和实际执行范围；诊断行列从一开始。部分完成不能通过。
 
@@ -256,7 +256,7 @@ pnpm run test:docs
 
 ### 维护本仓库
 
-源码文档遵循 foundation/assets/references/documentation-standard.md 及 foundation/assets/references/i18n/maintenance.md。根 .agents/repo-seed-config.yml 选择本项目实际检查和源范围，foundation/assets/repo-seed-config.yml 是宿主默认模板。确认改动配对前审查两种语言。冻结归档正文及出站链接保持不变。
+源码文档遵循 foundation/assets/references/documentation-standard.md 及 modules/i18n/assets/references/i18n/maintenance.md。根 .agents/repo-seed-config.yml 选择本项目实际检查和源范围，foundation/assets/repo-seed-config.yml 是宿主默认模板。确认改动配对前审查两种语言。冻结归档正文及出站链接保持不变。
 
 <a id="checks-and-scope"></a>
 

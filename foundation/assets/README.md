@@ -38,7 +38,7 @@ Shared source materials retain optional instructions inside standalone, unindent
 
 ```markdown
 <!-- repo-seed:if i18n -->
-Read the [bilingual maintenance contract](references/i18n/maintenance.md).
+Read the [bilingual maintenance contract](../../modules/i18n/assets/references/i18n/maintenance.md).
 <!-- repo-seed:endif -->
 ```
 

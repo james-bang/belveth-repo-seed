@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { extendArchiveManifest, renderArchiveManifest } from '../../modules/notes/src/archived-agent-notes.ts'
+import { sealNotes } from '../../modules/notes/src/verify-archived-agent-notes.ts'
 import { gitBlobHash } from '../../modules/workspace/src/git.ts'
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js')
@@ -41,6 +42,45 @@ test('archive preparation uses original active scope and accepts a complete sele
   assert.equal(f.seal().status, 0)
   const before = readFileSync(join(f.root, manifest))
   assert.equal(f.seal().status, 0)
+  assert.deepEqual(readFileSync(join(f.root, manifest)), before)
+})
+
+test('archive preparation resolves links to other records in the same batch', t => {
+  const f = fixture(t)
+  const other = '2026-11-12-other'
+  const source = f.read('.md').replaceAll(stem, other)
+  const zh = f.read('.zh.md').replaceAll(stem, other)
+  writeFileSync(join(f.root, prefix, `${other}.md`), source)
+  writeFileSync(join(f.root, prefix, `${other}.zh.md`), zh)
+  writeFileSync(join(f.root, prefix, `${other}.i18n.yaml`), `${other}.md: ${gitBlobHash(Buffer.from(source))}\n${other}.zh.md: ${gitBlobHash(Buffer.from(zh))}\n`)
+
+  f.write('.md', f.read('.md') + `\n[Other](${other}.md)\n`)
+  f.write('.zh.md', f.read('.zh.md') + `\n[另一条](${other}.md)\n`)
+  f.record()
+  const rejected = f.seal()
+  assert.equal(rejected.status, 1, rejected.stdout + rejected.stderr)
+  assert.match(rejected.stdout, /wrong-locale/)
+
+  f.write('.zh.md', f.read('.zh.md').replace(`${other}.md`, `${other}.zh.md`))
+  f.record()
+  const sealed = f.seal()
+  assert.equal(sealed.status, 0, sealed.stdout + sealed.stderr)
+  assert.match(sealed.stdout, /sealed 6 new artifact/)
+})
+
+test('sealing rejects changes to the snapshot seen by archive preparation', t => {
+  const f = fixture(t, false)
+  const suffixes = ['.md', '.zh.md', '.i18n.yaml']
+  const original = new Map(suffixes.map(suffix => [`process/${stem}${suffix}`, Buffer.from(f.read(suffix))]))
+  const before = readFileSync(join(f.root, manifest))
+  const result = sealNotes(f.root, 'HEAD', ({ artifacts, baseline }) => {
+    assert.deepEqual(artifacts, original)
+    assert.deepEqual(baseline.files, {})
+    f.write('.md', f.read('.md') + '\nChanged during preparation.\n')
+    return []
+  })
+  assert.equal(result.status, 'findings')
+  assert.match(result.diagnostics![0]!.message, /Archive changed during sealing/)
   assert.deepEqual(readFileSync(join(f.root, manifest)), before)
 })
 

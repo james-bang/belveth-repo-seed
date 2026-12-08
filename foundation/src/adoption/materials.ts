@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
+import { CONFIG_PATH } from '../../../modules/workspace/src/config.ts';
 import { projectPath } from '../../../modules/workspace/src/paths.ts';
 import { readPack } from './read-tree.ts';
 import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from '../../../modules/formats/src/markdown.ts';
@@ -82,11 +83,12 @@ export function projectMaterials(packageRoot: string, checks: readonly string[],
         throw new Error(`${sources.get(path)}: link to unselected capability ${JSON.stringify(url)} must be inside a capability section`);
       }
       const tree = roots.findLast(tree => target === tree.source || target.startsWith(tree.source + sep));
-      if (!tree && target.startsWith(assets + sep)) return;
+      const configuration = target === join(assets, 'repo-seed-config.yml');
+      if (!tree && !configuration && target.startsWith(assets + sep)) return;
       const destination = relative(packageRoot, target).split(sep).join('/').replace(/\.zh\.md$/, '.md');
       const adopted = tree ? join(tree.destination, relative(tree.source, target)) : undefined;
       const available = adopted !== undefined && (files.has(adopted) || [...files.keys()].some(path => path.startsWith(adopted + sep)));
-      const installed = available ? adopted
+      const installed = configuration ? CONFIG_PATH : available ? adopted
         : destination === 'AGENTS.md' ? 'AGENTS.md' : `node_modules/@belveth/repo-seed/${destination}`;
       const adapted = relative(dirname(path), installed).split(sep).join('/') + (name.endsWith('/') ? '/' : '') + suffix;
       const { start, end } = markdownDestination(body, node);

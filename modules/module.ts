@@ -1,6 +1,6 @@
 import type { Command } from 'commander';
 import type { RefinementCtx, ZodRawShape } from 'zod';
-import type { Result } from './result.ts';
+import type { ResourceComparison, Result } from './result.ts';
 
 export interface HostConfig extends Record<string, unknown> {
   checks: string[];
@@ -15,9 +15,10 @@ export interface ResourceProjection {
 }
 
 export interface CommandContext {
-  rootOf(command: Command, git?: boolean): string;
+  packageRoot: string;
+  rootOf(command: Command, git?: boolean, gitContext?: 'inherit'): string;
   config(root: string): HostConfig;
-  output(result: Result): void;
+  output(result: Result, errorsToStderr?: boolean): void;
 }
 
 export interface ModuleDefinition {
@@ -25,6 +26,8 @@ export interface ModuleDefinition {
   /** Package-relative rule trees and their adopted host paths. */
   materials?: { source: string; destination: string }[];
   assets?(packageRoot: string, config: HostConfig): ResourceProjection;
+  pairsRootEntry?(config: HostConfig): boolean;
+  resourceDiffInputs?(root: string, config: HostConfig): ResourceComparison['customInputs'];
   bootstrap?(root: string): Map<string, Buffer>;
   entry?(root: string, packageRoot: string, config: HostConfig, command: string): { snippet: string; task: string };
 

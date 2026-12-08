@@ -6,7 +6,7 @@ description: 'Use when working in a repository adopting this seed to find non-ob
 # Finding Project Simplifications
 
 <!-- repo-seed:if i18n -->
-For i18n materials or consumers in scope, follow the [maintenance contract](../../references/i18n/maintenance.md) to the selected inputs and inspect actual readers, commands, tests and Agent references. Read the template when its retention or behavior is under review; absence of a model-calling command alone does not establish nonuse.
+For i18n materials or consumers in scope, follow the [maintenance contract](../../../../modules/i18n/assets/references/i18n/maintenance.md) to the selected inputs and inspect actual readers, commands, tests and Agent references. Read the template when its retention or behavior is under review; absence of a model-calling command alone does not establish nonuse.
 <!-- repo-seed:endif -->
 
 ## Project context

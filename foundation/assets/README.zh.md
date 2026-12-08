@@ -38,7 +38,7 @@ description: "查找包内资源、宿主交付位置与维护检查。"
 
 ```markdown
 <!-- repo-seed:if i18n -->
-Read the [bilingual maintenance contract](references/i18n/maintenance.md).
+Read the [bilingual maintenance contract](../../modules/i18n/assets/references/i18n/maintenance.md).
 <!-- repo-seed:endif -->
 ```
 

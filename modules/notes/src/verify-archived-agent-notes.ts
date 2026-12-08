@@ -1,56 +1,74 @@
-import { checkResult, type Result } from '../../result.ts'
 /** Verify and append-seal the frozen Agent Note archive. */
 
+import { checkResult, type Result } from '../../result.ts'
 import { runGit } from '../../workspace/src/git.ts'
 import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { AGENT_NOTE_CLASSES } from './agent-note-tree.ts'
+import { noteRecordFiles } from './record-files.ts'
 import {
   extendArchiveManifest,
   parseArchiveManifest,
   renderArchiveManifest,
   validateArchiveArtifacts,
+  validateArchiveDocuments,
   validateArchiveManifestExtension,
   type ArchiveManifest,
 } from './archived-agent-notes.ts'
 
-/** Read regular archived artifacts without interpreting attachment formats. */
-export function readArchiveArtifacts(root: string): { artifacts: Map<string, Buffer>; errors: string[] } {
-const archiveRoot = resolve(root, '.agents/notes/archived')
-const errors: string[] = []
-const allowedRootFiles = new Set(['AGENTS.md', 'manifest.json'])
+const archiveDirectory = '.agents/notes/archived'
 
-if (!existsSync(resolve(archiveRoot, 'AGENTS.md'))) errors.push('archived/AGENTS.md is required')
-const artifacts = new Map<string, Buffer>()
-for (const entry of readdirSync(archiveRoot, { withFileTypes: true })) {
-  if (entry.isFile()) {
-    if (!allowedRootFiles.has(entry.name)) errors.push(`archived/${entry.name}: unexpected root file`)
-    continue
-  }
-  if (!entry.isDirectory()) {
-    errors.push(`archived/${entry.name}: only regular files and kind directories are allowed`)
-    continue
-  }
-  if (!(AGENT_NOTE_CLASSES as readonly string[]).includes(entry.name)) {
-    errors.push(`archived/${entry.name}/: unknown Agent Note kind`)
-    continue
-  }
-  for (const child of readdirSync(resolve(archiveRoot, entry.name), { withFileTypes: true })) {
-    const rel = `${entry.name}/${child.name}`
-    if (!child.isFile()) {
-      errors.push(`${rel}: archived kind directories contain regular files only`)
+export type BeforeSeal = (snapshot: {
+  readonly root: string
+  readonly artifacts: ReadonlyMap<string, Buffer>
+  readonly baseline: Readonly<ArchiveManifest>
+  readonly sources: Iterable<string>
+}) => Iterable<{
+  readonly files: readonly string[]
+  readonly errors: readonly string[]
+  readonly documents?: ReadonlyMap<string, Buffer>
+}>
+
+type ArchiveMode =
+  | { kind: 'check'; base?: string }
+  | { kind: 'seal'; base: string; beforeSeal?: BeforeSeal }
+
+/** Read regular archived artifacts without interpreting attachment formats. */
+function readArchiveArtifacts(root: string): { artifacts: Map<string, Buffer>; errors: string[] } {
+  const archiveRoot = resolve(root, archiveDirectory)
+  const errors: string[] = []
+  const allowedRootFiles = new Set(['AGENTS.md', 'manifest.json'])
+
+  if (!existsSync(resolve(archiveRoot, 'AGENTS.md'))) errors.push('archived/AGENTS.md is required')
+  const artifacts = new Map<string, Buffer>()
+  for (const entry of readdirSync(archiveRoot, { withFileTypes: true })) {
+    if (entry.isFile()) {
+      if (!allowedRootFiles.has(entry.name)) errors.push(`archived/${entry.name}: unexpected root file`)
       continue
     }
-    artifacts.set(rel, readFileSync(resolve(archiveRoot, rel)))
+    if (!entry.isDirectory()) {
+      errors.push(`archived/${entry.name}: only regular files and kind directories are allowed`)
+      continue
+    }
+    if (!(AGENT_NOTE_CLASSES as readonly string[]).includes(entry.name)) {
+      errors.push(`archived/${entry.name}/: unknown Agent Note kind`)
+      continue
+    }
+    for (const child of readdirSync(resolve(archiveRoot, entry.name), { withFileTypes: true })) {
+      const rel = `${entry.name}/${child.name}`
+      if (!child.isFile()) {
+        errors.push(`${rel}: archived kind directories contain regular files only`)
+        continue
+      }
+      artifacts.set(rel, readFileSync(resolve(archiveRoot, rel)))
+    }
   }
-}
-return { artifacts, errors }
-
+  return { artifacts, errors }
 }
 
 /** Read seals from a verified pre-change commit; absence there means an empty archive. */
-export function readArchiveBaseline(root: string, ref: string): ArchiveManifest {
-  const path = '.agents/notes/archived/manifest.json'
+function readArchiveBaseline(root: string, ref: string): ArchiveManifest {
+  const path = `${archiveDirectory}/manifest.json`
   try {
     runGit(root, ['cat-file', '-e', `${ref}^{commit}`], 'verify archive baseline')
     const entry = runGit(root, ['ls-tree', '--name-only', ref, '--', path], 'locate archive baseline').toString().trim()
@@ -60,48 +78,72 @@ export function readArchiveBaseline(root: string, ref: string): ArchiveManifest 
   }
 }
 
-export function checkArchive(root: string, writeMode = false, base?: string): Result {
-const archiveRoot = resolve(root, '.agents/notes/archived')
-const manifestPath = resolve(archiveRoot, 'manifest.json')
-const { artifacts, errors } = readArchiveArtifacts(root)
+export function checkArchive(root: string, base?: string): Result {
+  return verifyArchive(root, { kind: 'check', base })
+}
 
-if (realpathSync(runGit(root, ['rev-parse', '--show-toplevel'], 'locate Git root').toString().trim()) !== realpathSync(root)) throw new Error('--project must name the Git worktree root')
+export function sealNotes(root: string, base: string, beforeSeal?: BeforeSeal): Result {
+  return verifyArchive(root, { kind: 'seal', base, beforeSeal })
+}
 
-let manifest: ArchiveManifest = { version: 1, files: {} }
-if (existsSync(manifestPath)) {
-  try {
-    manifest = parseArchiveManifest(readFileSync(manifestPath, 'utf8'))
-  } catch (error: unknown) {
-    errors.push(`archived/manifest.json: ${error instanceof Error ? error.message : String(error)}`)
+function verifyArchive(root: string, mode: ArchiveMode): Result {
+  const manifestPath = resolve(root, archiveDirectory, 'manifest.json')
+  const { artifacts, errors } = readArchiveArtifacts(root)
+
+  if (realpathSync(runGit(root, ['rev-parse', '--show-toplevel'], 'locate Git root').toString().trim()) !== realpathSync(root)) throw new Error('--project must name the Git worktree root')
+
+  const base = mode.base ?? process.env.DSH_ARCHIVE_BASE_REF
+  if (process.env.CI && base === undefined) throw new Error('Notes archive requires an explicit trusted --base commit')
+  const baseline = readArchiveBaseline(root, base ?? 'HEAD')
+
+  if (mode.kind === 'seal' && mode.beforeSeal) {
+    const groups = noteRecordFiles(artifacts.keys())
+    const preparationErrors = [...errors, ...groups.errors]
+    const files: string[] = []
+    for (const preparation of mode.beforeSeal({ root, artifacts, baseline, sources: groups.records.keys() })) {
+      files.push(...preparation.files)
+      if (preparation.documents) preparationErrors.push(...validateArchiveDocuments(preparation.documents))
+      preparationErrors.push(...preparation.errors)
+    }
+    if (preparationErrors.length) return checkResult('note-archive-preparation', files, preparationErrors)
   }
-} else if (!writeMode) {
-  errors.push('archived/manifest.json is required; seal new artifacts with `repo-seed notes seal --base <commit>`')
-}
 
-// CI supplies its trusted pre-change commit; an empty value must not fall back to HEAD.
-const baselineRef = base ?? process.env.DSH_ARCHIVE_BASE_REF ?? 'HEAD'
-if ((writeMode || process.env.CI) && base === undefined && process.env.DSH_ARCHIVE_BASE_REF === undefined) throw new Error('Notes archive requires an explicit trusted --base commit')
-const baseline = readArchiveBaseline(root, baselineRef)
-errors.push(...validateArchiveArtifacts(artifacts, baseline.files))
-errors.push(...validateArchiveManifestExtension(baseline, manifest))
+  let manifest: ArchiveManifest = { version: 1, files: {} }
+  let manifestBytes: string | undefined
+  if (existsSync(manifestPath)) {
+    try {
+      manifestBytes = readFileSync(manifestPath, 'utf8')
+      manifest = parseArchiveManifest(manifestBytes)
+    } catch (error: unknown) {
+      errors.push(`archived/manifest.json: ${error instanceof Error ? error.message : String(error)}`)
+    }
+  } else if (mode.kind === 'check') {
+    errors.push('archived/manifest.json is required; seal new artifacts with `repo-seed notes seal --base <commit>`')
+  }
 
-const extended = extendArchiveManifest(manifest, artifacts)
-errors.push(...extended.errors)
-if (!writeMode) {
-  for (const path of extended.added) errors.push(`${path}: archived artifact is not sealed in manifest.json`)
-}
+  errors.push(...validateArchiveArtifacts(artifacts, baseline.files))
+  errors.push(...validateArchiveManifestExtension(baseline, manifest))
 
-if (errors.length > 0) {
-  return checkResult('note-archive', [...artifacts.keys()].map(path => `.agents/notes/archived/${path}`), errors)
-}
+  const extended = extendArchiveManifest(manifest, artifacts)
+  errors.push(...extended.errors)
+  if (mode.kind === 'check') {
+    for (const path of extended.added) errors.push(`${path}: archived artifact is not sealed in manifest.json`)
+  }
 
-if (writeMode) {
+  if (errors.length > 0 || mode.kind === 'check') {
+    return checkResult('note-archive', [...artifacts.keys()].map(path => `${archiveDirectory}/${path}`), errors)
+  }
+
   const rendered = renderArchiveManifest(extended.files)
-  if (!existsSync(manifestPath) || readFileSync(manifestPath, 'utf8') !== rendered) {
+  if (manifestBytes !== rendered) {
+    const current = readArchiveArtifacts(root)
+    const sameArtifacts = current.artifacts.size === artifacts.size
+      && [...current.artifacts].every(([path, bytes]) => artifacts.get(path)?.equals(bytes))
+    const currentManifest = existsSync(manifestPath) ? readFileSync(manifestPath, 'utf8') : undefined
+    if (current.errors.length || !sameArtifacts || currentManifest !== manifestBytes) {
+      return checkResult('note-archive', [], ['Archive changed during sealing. Review the files and retry.'])
+    }
     writeFileSync(manifestPath, rendered)
   }
-  return checkResult('note-archive', extended.added.map(path => `.agents/notes/archived/${path}`), [], [`sealed ${extended.added.length} new artifact(s); existing seals unchanged.`])
-} else {
-  return checkResult('note-archive', [...artifacts.keys()].map(path => `.agents/notes/archived/${path}`))
-}
+  return checkResult('note-archive', extended.added.map(path => `${archiveDirectory}/${path}`), [], [`sealed ${extended.added.length} new artifact(s); existing seals unchanged.`])
 }

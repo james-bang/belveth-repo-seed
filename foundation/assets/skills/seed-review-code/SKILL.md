@@ -6,7 +6,7 @@ description: Use when reviewing a pull request in a repository adopting this see
 # Reviewing a Project Change
 
 <!-- repo-seed:if i18n -->
-Read the shared [maintenance contract](../../references/i18n/maintenance.md), [translation rules](../../references/i18n/translation-rules.md) and selected terminology for applicable bilingual changes. When the template or its consumer changes, inspect the selected template and executable rendering contract. Reviewing these materials does not invoke the manual translation Skill.
+Read the shared [maintenance contract](../../../../modules/i18n/assets/references/i18n/maintenance.md), [translation rules](../../../../modules/i18n/assets/references/i18n/translation-rules.md) and selected terminology for applicable bilingual changes. When the template or its consumer changes, inspect the selected template and executable rendering contract. Reviewing these materials does not invoke the manual translation Skill.
 <!-- repo-seed:endif -->
 
 ## Project context

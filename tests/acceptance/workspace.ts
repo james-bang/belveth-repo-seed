@@ -94,7 +94,7 @@ try {
   const aliases = run('ordinary clone retains committed shared aliases', 'git', ['ls-tree', '-r', 'HEAD', '--', '.agents/references', '.agents/skills'])
   assert.ok(aliases.trim().split('\n').every(line => line.startsWith('120000 blob ')))
   assert.equal(realpathSync(join(root, '.agents/references/notes')), join(root, 'modules/notes/assets/references/notes'))
-  assert.equal(realpathSync(join(root, '.agents/skills/seed-translate-docs')), join(root, 'foundation/assets/skills/seed-translate-docs'))
+  assert.equal(realpathSync(join(root, '.agents/skills/seed-translate-docs')), join(root, 'modules/i18n/assets/skills/seed-translate-docs'))
   assert.ok(lstatSync(join(root, 'docs')).isDirectory())
   assert.ok(!lstatSync(join(root, 'docs')).isSymbolicLink())
   assert.ok(existsSync(join(root, 'scripts/maintenance/verify-capabilities.ts')))
@@ -108,13 +108,13 @@ try {
   assert.ok(!existsSync(join(root, 'migration/scripts/verify-migration.ts')))
   assert.ok(!existsSync(join(root, 'packages/cli')))
   assert.ok(!existsSync(join(root, 'test')))
-  assert.ok(existsSync(join(root, 'foundation/tests/i18n/translation-pairing.spec.ts')))
-  assert.ok(existsSync(join(root, 'foundation/tests/i18n/test-fixture-cleanup.ts')))
-  assert.ok(existsSync(join(root, 'foundation/tests/i18n/snapshots/translation-prompt-v4/request-response.expected.json')))
-  assert.ok(!existsSync(join(root, 'foundation/src/i18n/translation-pairing.spec.ts')))
-  assert.ok(!existsSync(join(root, 'foundation/src/i18n/test-fixture-cleanup.ts')))
-  assert.ok(!existsSync(join(root, 'foundation/src/i18n/snapshots')))
-  assert.ok(existsSync(join(root, 'foundation/src/i18n/examples/translation-prompt/response.txt')))
+  assert.ok(existsSync(join(root, 'modules/i18n/tests/translation-pairing.spec.ts')))
+  assert.ok(existsSync(join(root, 'modules/i18n/tests/test-fixture-cleanup.ts')))
+  assert.ok(existsSync(join(root, 'modules/i18n/tests/snapshots/translation-prompt-v4/request-response.expected.json')))
+  assert.ok(!existsSync(join(root, 'modules/i18n/src/translation-pairing.spec.ts')))
+  assert.ok(!existsSync(join(root, 'modules/i18n/src/test-fixture-cleanup.ts')))
+  assert.ok(!existsSync(join(root, 'modules/i18n/src/snapshots')))
+  assert.ok(existsSync(join(root, 'modules/i18n/src/examples/translation-prompt/response.txt')))
   assert.ok(existsSync(join(root, 'modules/wiki/src/lint.ts')))
   assert.ok(!existsSync(join(root, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(root, 'src/upstream/markdown/lint/okf-runner.ts')))
@@ -167,7 +167,7 @@ try {
   run('set clone email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
   cli('fresh clone source pair is recoverable', ['i18n', 'check', '--cached', 'docs/acceptance/workflow.md'])
   assert.ok(!existsSync(join(root, 'docs/i18n')), 'project documents must not alias delivered rules')
-  assert.ok(existsSync(join(root, 'foundation/assets/references/i18n/terminology.md')))
+  assert.ok(existsSync(join(root, 'modules/i18n/assets/references/i18n/terminology.md')))
   const en2 = en.replace('Either language can lead an update.', 'Either language can lead an update; review the counterpart before confirmation.')
   const zh2 = zh.replace('任一语言都可以先修改。', '任一语言都可以先修改；确认前需要审查另一侧。')
   write('docs/acceptance/workflow.md', en2)
@@ -221,7 +221,7 @@ try {
     pnpm('daily resource check rejects a wrong shared alias', 'verify-resources', [], 1, 'Shared alias')
   } finally {
     rmSync(referenceAlias)
-    symlinkSync('../../foundation/assets/references/i18n', referenceAlias, 'dir')
+    symlinkSync('../../modules/i18n/assets/references/i18n', referenceAlias, 'dir')
   }
   const sharedGuide = 'modules/notes/assets/references/notes/README.md'
   mutate(sharedGuide, () => {
@@ -261,7 +261,7 @@ try {
   mutate('.agents/skills/seed-translate-docs/agents/openai.yaml', () => {
     write('.agents/skills/seed-translate-docs/agents/openai.yaml', 'policy:\n  allow_implicit_invocation: true\n')
     pnpm('manual-only mismatch rejected by aggregate', 'test:docs', [], 1, 'manual-only')
-    cli('canonical Skill scope retains invocation policy checking', ['lint', 'foundation/assets/skills/seed-translate-docs'], 1, 'manual-only')
+    cli('canonical Skill scope retains invocation policy checking', ['lint', 'modules/i18n/assets/skills/seed-translate-docs'], 1, 'manual-only')
   })
   mutate('docs/acceptance/workflow.i18n.yaml', () => {
     write('docs/acceptance/workflow.i18n.yaml', original('docs/acceptance/workflow.i18n.yaml').replace(/workflow.md: [a-f0-9]{40}/, `workflow.md: ${'1'.repeat(40)}`))

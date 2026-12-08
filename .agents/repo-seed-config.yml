@@ -21,6 +21,9 @@ docs:
     - foundation/tests/**/*.md
     - cli/**/*.md
     - modules/*/assets/init.md
+    - modules/i18n/assets/**/*.md
+    - modules/i18n/src/**/*.md
+    - modules/i18n/tests/**/*.md
     - modules/notes/src/**/*.md
     - modules/notes/assets/skills/**/*.md
     - modules/wiki/src/**/*.md
@@ -43,8 +46,8 @@ i18n:
     - docs/**/*.md
     - modules/notes/assets/references/notes/**/*.md
     - foundation/assets/references/documentation-standard.md
-    - foundation/assets/references/i18n/*.md
-    - foundation/src/i18n/merge-setup.md
+    - modules/i18n/assets/references/i18n/*.md
+    - modules/i18n/src/merge-setup.md
   ignore:
     - .agents/notes/archived/**
     - "**/node_modules/**"
@@ -61,9 +64,9 @@ i18n:
     - docs/AGENTS.md
     - .agents/notes/AGENTS.md
     - .agents/notes/implemented/AGENTS.md
-    - foundation/assets/references/i18n/style-samples.md
-    - foundation/assets/references/i18n/terminology.md
-    - foundation/assets/references/i18n/translation-prompt.md
+    - modules/i18n/assets/references/i18n/style-samples.md
+    - modules/i18n/assets/references/i18n/terminology.md
+    - modules/i18n/assets/references/i18n/translation-prompt.md
     - modules/notes/assets/references/notes/implemented.md
     - modules/notes/assets/references/notes/archiving.md
   terminology: .agents/references/i18n/terminology.md

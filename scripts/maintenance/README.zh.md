@@ -42,14 +42,14 @@ description: "检查交付资源及指定宿主的退出前提。"
 维护者明确执行退出；seed 预检只读取宿主。保留集合声明变更后必须留下的能力和保护材料，不要求每项保留流程继续接收新内容。所有非 foundation 能力都要求 `foundation`。空保留集合表示完全退出 seed，不代表允许删除宿主内容、历史或许可声明。
 
 1. 记录宿主 Git 根、可信变更前提交、采用文件及其身份、项目绑定、生成内容、活动与归档 Notes，以及 Git 配置原值和作用域。区分交付材料与宿主产物，逐项审查宿主改过的文件。修改前解决未完成合并及配置归属。
-2. 定义保留集合，并为每份保留产物指定维护归属。在不保留 Notes 或 i18n 之前，按 [Notes 保留与停止新增规则](../../modules/notes/assets/references/notes/README.zh.md#stop-creating-notes)及 [配对范围规则](../../foundation/assets/references/i18n/maintenance.zh.md#leave-and-rejoin)处理。不得删除记录或清空历史来制造空状态。
+2. 定义保留集合，并为每份保留产物指定维护归属。在不保留 Notes 或 i18n 之前，按 [Notes 保留与停止新增规则](../../modules/notes/assets/references/notes/README.zh.md#stop-creating-notes)及 [配对范围规则](../../modules/i18n/assets/references/i18n/maintenance.zh.md#leave-and-rejoin)处理。不得删除记录或清空历史来制造空状态。
 3. 从 seed 检出运行以下预检，将宿主路径替换为其实际 Git 根，将基线替换为可读取、可信的完整变更前提交 SHA。示例保留 foundation 与 i18n；完全退出使用 `--retain ''`。[退出预检](capability-exit.ts)拒绝未知能力和缺失依赖，不自动补齐；不依赖宿主扫描过滤，直接发现实际 Notes 残片，并用可信基线验证当前归档义务。它不写宿主文件或 Git 配置。失败时会指出需要处理的依赖、路径或基线。
 
    ```sh
    pnpm run check:exit --host /absolute/host/root --retain foundation,i18n --base <trusted-full-commit-sha>
    ```
 
-4. 预检通过后，更新宿主任务路由及有效入站引用，再调整扫描与聚合命令。单独处理 [i18n 范围或能力退出](../../foundation/assets/references/i18n/maintenance.zh.md#leave-and-rejoin)。先按所属操作说明恢复注册，再删除无用工具。删除能力参考前，按保留选择审查并刷新条件指引。对仍然必需的参考建立已审阅的宿主替代规则，或继续保留。init 不会修复已有采用文件。只移除经过审查、明确列出且没有保留消费方的交付文件；绝不递归删除内容目录。
+4. 预检通过后，更新宿主任务路由及有效入站引用，再调整扫描与聚合命令。单独处理 [i18n 范围或能力退出](../../modules/i18n/assets/references/i18n/maintenance.zh.md#leave-and-rejoin)。先按所属操作说明恢复注册，再删除无用工具。删除能力参考前，按保留选择审查并刷新条件指引。对仍然必需的参考建立已审阅的宿主替代规则，或继续保留。init 不会修复已有采用文件。只移除经过审查、明确列出且没有保留消费方的交付文件；绝不递归删除内容目录。
 5. 运行保留的文档检查与真实业务任务。针对每项持续保护，通过实际聚合命令演练相关违规，再恢复正确输入并重跑。检查器文件存在或空命令成功都不能证明保护成立。对照记录的状态检查保留内容、历史、配置及无关工作。
 6. 调整失败时保留诊断，仅恢复本次变更的文件、路由和配置值，并验证原组合。不得整体 reset 宿主或覆盖无关工作。配置冲突或未完成合并须先解决，再重试。
 
@@ -67,7 +67,7 @@ description: "检查交付资源及指定宿主的退出前提。"
 
 替换随附写作方法时，宿主需要为受众、前提、操作、结果、恢复和维护建立自己的约定。撤下无消费者材料前，调整保留文档、修复引用并执行其任务及拒绝/恢复路径。同名文件、成功的空检查器或没有归属的文档不能证明替换成立。
 
-Notes 与 i18n 的替代实现必须按各自的 [Notes](../../modules/notes/assets/references/notes/README.zh.md) 和 [i18n](../../foundation/assets/references/i18n/maintenance.zh.md) 规则，保留完整的消费方义务、数据及历史保护。缺少证据时保留原能力。本流程不认证任意第三方实现，也不提供安装器、卸载器或自动语言／依赖包裁剪。
+Notes 与 i18n 的替代实现必须按各自的 [Notes](../../modules/notes/assets/references/notes/README.zh.md) 和 [i18n](../../modules/i18n/assets/references/i18n/maintenance.zh.md) 规则，保留完整的消费方义务、数据及历史保护。缺少证据时保留原能力。本流程不认证任意第三方实现，也不提供安装器、卸载器或自动语言／依赖包裁剪。
 
 ## 开发备注
 

@@ -1,0 +1,281 @@
+import { CONFIG_PATH } from '../../workspace/src/config.ts'
+/**
+ * Scope, generated-region grammar, and structural helpers for the
+ * bilingual-document pairing gate.
+ */
+
+import { basename, isAbsolute, relative, sep } from 'node:path'
+import { repoPathMatches, uniqueRepoFiles } from '../../workspace/src/files.ts'
+import type { Nodes } from 'mdast'
+import {
+  languageSwitcherLinkOffset,
+  semanticTranslationLinkNodeTarget,
+  type TranslationLinkContext,
+} from './translation-links.ts'
+
+/** Complete opening marker line: `<!-- BEGIN GENERATED <slug> … -->` (slug captured). */
+const GENERATED_REGION_BEGIN_LINE = /^<!-- BEGIN GENERATED (\S+)(?: [^>]*)? -->$/
+/** Complete closing marker line: `<!-- END GENERATED <slug> -->` (slug captured). */
+const GENERATED_REGION_END_LINE = /^<!-- END GENERATED (\S+) -->$/
+/** Loose marker detector: any line that LOOKS like a region marker must parse as one. */
+const GENERATED_REGION_MARKER_HINT = /^<!-- (?:BEGIN|END) GENERATED /
+
+/**
+ * Extract every generated region (markers included) and the document with
+ * those regions removed. Regions are line-delimited: a marker occupies its
+ * whole line, must be a complete well-formed marker, and the closing slug
+ * must match the opener. The stripped form is what "human content" means for
+ * the region-aware pair-record guard.
+ *
+ * @param content - Full Markdown document text.
+ * @returns The regions in document order and the region-free remainder.
+ * @throws Error on an unopened END, unclosed BEGIN, nested BEGIN, malformed
+ *   marker line, or a closing slug that does not match its opener.
+ */
+export function partitionGeneratedRegions(content: string): { regions: string[]; stripped: string } {
+  const lines = content.split('\n')
+  const regions: string[] = []
+  const kept: string[] = []
+  let open: { slug: string; lines: string[] } | null = null
+  for (const line of lines) {
+    const begin = GENERATED_REGION_BEGIN_LINE.exec(line)
+    if (begin?.[1]) {
+      if (open) throw new Error('generated region BEGIN marker nested inside an open region')
+      open = { slug: begin[1], lines: [line] }
+      continue
+    }
+    const end = GENERATED_REGION_END_LINE.exec(line)
+    if (end?.[1]) {
+      if (!open) throw new Error('generated region END marker without a BEGIN')
+      if (end[1] !== open.slug) throw new Error(`generated region END slug '${end[1]}' does not match its BEGIN slug '${open.slug}'`)
+      open.lines.push(line)
+      regions.push(open.lines.join('\n'))
+      open = null
+      continue
+    }
+    if (GENERATED_REGION_MARKER_HINT.test(line)) {
+      throw new Error(`malformed generated region marker line: ${JSON.stringify(line)}`)
+    }
+    if (open) open.lines.push(line)
+    else kept.push(line)
+  }
+  if (open) throw new Error('generated region BEGIN marker without an END')
+  return { regions, stripped: kept.join('\n') }
+}
+
+/** Project-owned bilingual scope and pairing-format exemptions. */
+export interface TranslationPairingManifest {
+  /** Globs matched against English anchor paths; sibling artifacts share that scope. */
+  include: string[]
+  /** Globs omitted from active scans without forbidding existing pair artifacts. */
+  ignore: string[]
+  /** Exact sources or directory prefixes that must not have counterparts or sidecars. */
+  excluded: string[]
+  /** Project-relative terminology for Agents, briefs and prompt checks. */
+  terminology?: string
+  /** Project-relative template for whole-document reference and prompt checks. */
+  prompt?: string
+}
+
+/** Whether one Markdown or sidecar path belongs to the configured active corpus. */
+export function isTranslationScopeFile(file: string, manifest: TranslationPairingManifest): boolean {
+  if (!file.endsWith('.md') && !file.endsWith('.i18n.yaml')) return false
+  const source = pairAnchorOfArgument(file)
+  return manifest.include.some(pattern => repoPathMatches(source, pattern))
+    && !manifest.ignore.some(pattern => repoPathMatches(source, pattern))
+}
+
+/** Discover all surviving artifacts, including counterparts whose English source was deleted. */
+export function translationScopeFiles(root: string, manifest: TranslationPairingManifest): string[] {
+  const patterns = [...new Set(manifest.include.map(pattern => {
+    if (pattern.endsWith('/**') || pattern === '**') return `${pattern}/*`
+    const slash = pattern.lastIndexOf('/')
+    return `${pattern.slice(0, slash + 1)}${pattern.slice(slash + 1).startsWith('.') ? '.*' : '*'}`
+  }))]
+  const ignoredDirectory = (path: string): boolean => manifest.ignore.some(pattern =>
+    (pattern === '**' || pattern.endsWith('/**')) && repoPathMatches(path, pattern))
+  return uniqueRepoFiles(root, patterns, path => !isTranslationScopeFile(path, manifest), ignoredDirectory)
+    .map(file => relative(root, file.abs).split(sep).join('/'))
+}
+
+/** Read a required string-list field before enforcing the external project configuration. */
+function manifestStrings(record: Record<string, unknown>, field: 'include' | 'ignore' | 'excluded'): string[] {
+  const value = record[field]
+  if (!Array.isArray(value) || !value.every((entry): entry is string => typeof entry === 'string')) {
+    throw new Error(`${CONFIG_PATH}: i18n ${field} must be an array of strings`)
+  }
+  return value
+}
+
+/** Parse the explicit project scope; no repository layout is inferred when fields are absent. */
+export function parseTranslationPairingManifest(value: unknown): TranslationPairingManifest {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    throw new Error(`${CONFIG_PATH}: i18n must be an object`)
+  }
+  const record = value as Record<string, unknown>
+  const unsupported = Object.keys(record).filter(field => !['include', 'ignore', 'excluded', 'terminology', 'prompt'].includes(field))
+  if (unsupported.length > 0) {
+    throw new Error(`${CONFIG_PATH}: i18n unsupported field(s): ${unsupported.join(', ')}; every in-scope document is required`)
+  }
+  const manifest: TranslationPairingManifest = {
+    include: manifestStrings(record, 'include'),
+    ignore: manifestStrings(record, 'ignore'),
+    excluded: manifestStrings(record, 'excluded'),
+  }
+  for (const field of ['terminology', 'prompt'] as const) {
+    const path = record[field]
+    if (path === undefined) continue
+    if (typeof path !== 'string' || !path.trim() || isAbsolute(path)) {
+      throw new Error(`${CONFIG_PATH}: i18n.${field} must be a nonempty project-relative file path`)
+    }
+    manifest[field] = path
+  }
+  for (const pattern of [...manifest.include, ...manifest.ignore]) repoPathMatches('scope-probe.md', pattern)
+  return manifest
+}
+
+/** Whether a manifest entry excludes one exact file or a directory subtree. */
+export function isTranslationPairingManifestExcluded(
+  file: string,
+  manifest: TranslationPairingManifest,
+): boolean {
+  return manifest.excluded.some(entry => (entry.endsWith('/') ? file.startsWith(entry) : file === entry))
+}
+
+/** Build the active bilingual-source predicate shared by every link consumer. */
+export function translationPairSourcePredicate(
+  manifest: TranslationPairingManifest,
+): (sourcePath: string) => boolean {
+  return sourcePath => isTranslationScopeFile(sourcePath, manifest)
+    && !isTranslationPairingManifestExcluded(sourcePath, manifest)
+}
+
+/**
+ * Normalize one CLI pair argument to its English anchor path: any of the
+ * pair's three files (`foo.md`, `foo.zh.md`, `foo.i18n.yaml`) or the bare
+ * `foo` stem names the same pair, and platform separators are accepted.
+ *
+ * @param argument - Repo-relative path as passed on a command line.
+ * @returns The pair's `foo.md` anchor path with `/` separators.
+ */
+export function pairAnchorOfArgument(argument: string): string {
+  const normalized = argument.split('\\').join('/').replace(/^\.\//, '')
+  if (normalized.endsWith('.zh.md')) return `${normalized.slice(0, -'.zh.md'.length)}.md`
+  if (normalized.endsWith('.i18n.yaml')) return `${normalized.slice(0, -'.i18n.yaml'.length)}.md`
+  if (normalized.endsWith('.md')) return normalized
+  return `${normalized}.md`
+}
+
+/** A pairing operation with an explicit read plane and confirmation mode. */
+export type TranslationPairingRequest =
+  | { input: 'worktree' | 'index'; mode: 'check'; scope: 'corpus' | 'pairs'; anchors: string[] }
+  | { input: 'worktree'; mode: 'list'; scope: 'corpus'; anchors: string[] }
+  | { input: 'worktree'; mode: 'confirm'; scope: 'corpus' | 'pairs'; anchors: string[] }
+
+/** The structural signature compared between the two sides of a pair. */
+export interface TranslationStructureSignature {
+  /** Heading depths in document order (h2 -> 2). */
+  headings: number[]
+  /** Fenced code blocks verbatim: info string plus content, in order. */
+  code: string[]
+  /** Row and column count of each table, in order. */
+  tables: string[]
+  /** Kind, ordered-list start, and direct item count of each list, in order. */
+  lists: string[]
+  /** Every link target in order; the language switcher is excluded. */
+  links: string[]
+}
+
+/** Return the relative link to the same-directory counterpart. */
+export function languageSwitcherTargets(counterpart: string): string[] {
+  return [basename(counterpart)]
+}
+
+/** Collect the ordered structural signature, skipping accepted switcher targets. */
+export function translationStructureSignature(
+  tree: Nodes,
+  switcherTargets: string | readonly string[],
+  linkContext: TranslationLinkContext & { markdown: string },
+): TranslationStructureSignature {
+  const switcherOffset = languageSwitcherLinkOffset(tree, linkContext.markdown, switcherTargets)
+  const sig: TranslationStructureSignature = { headings: [], code: [], tables: [], lists: [], links: [] }
+  const definitions = new Map<string, Extract<Nodes, { type: 'definition' }>>()
+  const collectDefinitions = (node: Nodes): void => {
+    if (node.type === 'definition' && !definitions.has(node.identifier)) {
+      definitions.set(node.identifier, node)
+    }
+    if ('children' in node) for (const child of node.children) collectDefinitions(child)
+  }
+  collectDefinitions(tree)
+  const linkTarget = (node: Extract<Nodes, { type: 'link' | 'definition' }>): string => (
+    semanticTranslationLinkNodeTarget(node, linkContext.markdown, linkContext)
+  )
+  const visit = (node: Nodes): void => {
+    switch (node.type) {
+      case 'heading':
+        sig.headings.push(node.depth)
+        break
+      case 'code':
+        sig.code.push(`\`\`\`${node.lang ?? ''}${node.meta ? ` ${node.meta}` : ''}\n${node.value}`)
+        break
+      case 'table':
+        sig.tables.push(`${node.children.length}x${node.children[0]?.children.length ?? 0}`)
+        break
+      case 'list':
+        sig.lists.push(node.ordered
+          ? `ordered:start=${node.start ?? 1}:items=${node.children.length}`
+          : `bullet:items=${node.children.length}`)
+        break
+      case 'link':
+        if (node.position?.start.offset !== switcherOffset) {
+          sig.links.push(linkTarget(node))
+        }
+        break
+      case 'linkReference': {
+        const definition = definitions.get(node.identifier)
+        if (definition !== undefined) {
+          sig.links.push(linkTarget(definition))
+        }
+        break
+      }
+      default:
+        // Every other node kind is prose or a container, not part of the signature.
+        break
+    }
+    if ('children' in node) for (const child of node.children) visit(child)
+  }
+  visit(tree)
+  return sig
+}
+
+/** Render a signature element for an error message, truncated for readability. */
+function show(value: string | number | undefined): string {
+  if (value === undefined) return 'nothing'
+  const text = JSON.stringify(value)
+  return text.length > 72 ? `${text.slice(0, 72)}…` : text
+}
+
+/** Return the first divergence for each structural field; empty means equal. */
+export function translationStructureDiff(
+  source: TranslationStructureSignature,
+  zh: TranslationStructureSignature,
+): string[] {
+  const out: string[] = []
+  const fields: [string, (string | number)[], (string | number)[]][] = [
+    ['heading (depth)', source.headings, zh.headings],
+    ['code block', source.code, zh.code],
+    ['table (row x column count)', source.tables, zh.tables],
+    ['list (kind, start, item count)', source.lists, zh.lists],
+    ['link target', source.links, zh.links],
+  ]
+  for (const [field, sourceValues, zhValues] of fields) {
+    const length = Math.max(sourceValues.length, zhValues.length)
+    for (let index = 0; index < length; index++) {
+      if (sourceValues[index] !== zhValues[index]) {
+        out.push(`${field} #${index + 1} diverges between the pair: ${show(sourceValues[index])} vs ${show(zhValues[index])}`)
+        break
+      }
+    }
+  }
+  return out
+}

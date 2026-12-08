@@ -98,7 +98,7 @@ Repo Seed is a BelVeth product, installed as `@belveth/repo-seed` and invoked wi
 
 Shared documentation methods are delivered under .agents/references and .agents/skills. Notes references and its archive Skill are copied only when Notes is selected; i18n references and its manual Skill only when i18n is selected. New host materials contain capability-specific instructions and links only when that capability is selected. When selection changes, review and refresh adopted copies explicitly; init preserves existing files. Use resources diff below to review projected copies from the current package. Bilingual content scope is selected separately. Agents and tools use the exact terminology/template paths selected by i18n.terminology and i18n.prompt, or the delivered defaults when omitted. Explicit files replace defaults without fallback. See [i18n configuration](#i18n-tools).
 
-A separate tools-directory installation can execute the CLI with `--project`, but delivered source links address host node_modules/@belveth/repo-seed. Adapt those links and check them explicitly, or use host-local installation for the quick start. Installation, init and lint do not register Git drivers; use the [merge-driver procedure](foundation/src/i18n/merge-setup.md) when needed.
+A separate tools-directory installation can execute the CLI with `--project`, but delivered source links address host node_modules/@belveth/repo-seed. Adapt those links and check them explicitly, or use host-local installation for the quick start. Installation, init and lint do not register Git drivers; use the [merge-driver procedure](modules/i18n/src/merge-setup.md) when needed.
 
 <a id="root-instructions"></a>
 
@@ -169,7 +169,7 @@ The shared file belongs to foundation. Exiting or readopting i18n changes only i
 
 Root AGENTS.md owns task methods, fact sources and actual check commands. Adopted documentation and Skills must point to the selected resources. Initialization preserves resource copies and appends only a first root instruction entry; existing entries require review when different. These settings are interpreted by Repo Seed, not a universal Agent configuration standard.
 
-Run `repo-seed init --dry-run` to review resource writes, then run `repo-seed lint`. With i18n selected, check the named pairs using `repo-seed i18n check <pair>`. The staged form `repo-seed i18n check --cached <pair>` reads configuration and pairs from the index; ordinary clones recover committed confirmation text through Git history. Git driver registration is explicit and follows the [merge-driver procedure](foundation/src/i18n/merge-setup.md). Wiki-only initialization delivers its configuration, shared contract and Pack without Skills, Notes or shared documentation rules.
+Run `repo-seed init --dry-run` to review resource writes, then run `repo-seed lint`. With i18n selected, check the named pairs using `repo-seed i18n check <pair>`. The staged form `repo-seed i18n check --cached <pair>` reads configuration and pairs from the index; ordinary clones recover committed confirmation text through Git history. Git driver registration is explicit and follows the [merge-driver procedure](modules/i18n/src/merge-setup.md). Wiki-only initialization delivers its configuration, shared contract and Pack without Skills, Notes or shared documentation rules.
 
 <a id="specialized-operations"></a>
 
@@ -204,11 +204,11 @@ The same docs selection checks direct .agents/skills directories containing agen
 
 ### Bilingual inputs and review
 
-The [pairing rules](foundation/assets/references/i18n/maintenance.md) own review and recovery. i18n.include matches English anchor paths and selects all three pair artifacts. ignore permits existing triplets outside active maintenance; excluded forbids the translation and sidecar. Selected terminology and prompt paths are project-relative, defaulting to .agents/references/i18n/terminology.md and .agents/references/i18n/translation-prompt.md. Explicit files replace defaults without fallback. Read-only inputs may traverse symlinks only inside the project; missing, unreadable, external, dangling and cyclic inputs fail. Configuration loading and resource writes reject symlinks.
+The [pairing rules](modules/i18n/assets/references/i18n/maintenance.md) own review and recovery. i18n.include matches English anchor paths and selects all three pair artifacts. ignore permits existing triplets outside active maintenance; excluded forbids the translation and sidecar. Selected terminology and prompt paths are project-relative, defaulting to .agents/references/i18n/terminology.md and .agents/references/i18n/translation-prompt.md. Explicit files replace defaults without fallback. Read-only inputs may traverse symlinks only inside the project; missing, unreadable, external, dangling and cyclic inputs fail. Configuration loading and resource writes reject symlinks.
 
 Either language may lead an edit. Check the pair, review and update its counterpart, then confirm both documents and their sidecar together. Confirmation stores exact reviewed text in Git objects and snapshot refs; missing historical objects are errors. An explicit brief requires an out-of-sync, complete, in-scope pair; discovery also rejects malformed or incomplete records. Briefing reads terminology and confirmed text without reading the prompt or translating prose. Its optional --apply writes only eligible code-fence-only changes; review and confirmation remain separate.
 
-Prompt checks read both selected inputs and can validate defaults without configuration; supplied invalid configuration fails. They validate rendering, response sections and packaged examples without calling a model. [Merge setup](foundation/src/i18n/merge-setup.md) owns explicit Git registration, recovery and undo. Pairing diagnostics identify the affected source, translation or sidecar; locale-link findings retain the original line, and pair-wide comparisons use line 1. List mode emits no findings; cached mode preserves files and the index. Structural checks do not establish faithful translation.
+Prompt checks read both selected inputs and can validate defaults without configuration; supplied invalid configuration fails. They validate rendering, response sections and packaged examples without calling a model. [Merge setup](modules/i18n/src/merge-setup.md) owns explicit Git registration, recovery and undo. Pairing diagnostics identify the affected source, translation or sidecar; locale-link findings retain the original line, and pair-wide comparisons use line 1. List mode emits no findings; cached mode preserves files and the index. Structural checks do not establish faithful translation.
 
 <a id="notes-archives"></a>
 
@@ -226,7 +226,7 @@ Frozen paths use historical ignore, retaining inbound-link and seal checks while
 
 Deep source paths are internal implementation details.
 
-The package includes runtime source, CLI resources and source notices. Repository tests, their cleanup helper and golden snapshots stay in the development checkout and are excluded from the package. The [translation-prompt examples](foundation/src/i18n/examples/translation-prompt) are inputs to the installed prompt checker and remain included. Run the development commands below from the source workspace.
+The package includes runtime source, CLI resources and source notices. Repository tests, their cleanup helper and golden snapshots stay in the development checkout and are excluded from the package. The [translation-prompt examples](modules/i18n/src/examples/translation-prompt) are inputs to the installed prompt checker and remain included. Run the development commands below from the source workspace.
 
 Exit `0` means completed without findings; `1` means document findings; `2` means configuration or execution failure. Init does not use `1`. Lint is read-only. `--json` emits one object with status, findings, failures and actual execution coverage; diagnostic line/column numbers start at one. A partial run cannot pass.
 
@@ -256,7 +256,7 @@ Maintainers can build an installation tarball with `pnpm pack --pack-destination
 
 ### Maintain this repository
 
-Use foundation/assets/references/documentation-standard.md and foundation/assets/references/i18n/maintenance.md for source documentation. The root .agents/repo-seed-config.yml selects this project's actual checks and source scope; foundation/assets/repo-seed-config.yml is the host default template. Review both languages before confirming changed pairs. Frozen archive content and outbound links remain untouched.
+Use foundation/assets/references/documentation-standard.md and modules/i18n/assets/references/i18n/maintenance.md for source documentation. The root .agents/repo-seed-config.yml selects this project's actual checks and source scope; foundation/assets/repo-seed-config.yml is the host default template. Review both languages before confirming changed pairs. Frozen archive content and outbound links remain untouched.
 
 <a id="checks-and-scope"></a>
 

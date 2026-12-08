@@ -21,7 +21,7 @@ import { globSync, readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { markdownFiles } from '${new URL('../../../modules/docs/src/checks/markdown-scope.ts', import.meta.url).href}';
 import { requireConfiguration } from '${new URL('../../../modules/workspace/src/config.ts', import.meta.url).href}';
-import { isTranslationScopeFile, isTranslationPairingManifestExcluded, pairAnchorOfArgument, parseTranslationPairingManifest } from '${new URL('../../../foundation/src/i18n/translation-pairing.ts', import.meta.url).href}';
+import { isTranslationScopeFile, isTranslationPairingManifestExcluded, pairAnchorOfArgument, parseTranslationPairingManifest } from '${new URL('../../../modules/i18n/src/translation-pairing.ts', import.meta.url).href}';
 const manifest = parseTranslationPairingManifest(requireConfiguration(process.cwd()).i18n);
 const markdown = new Set(markdownFiles(process.cwd()).map(file => relative(process.cwd(), file.abs)));
 const records = ['proposed', 'implemented', 'rejected'].flatMap(lifecycle => globSync('.agents/notes/' + lifecycle + '/**/*').filter(path => /\\.(?:md|i18n\\.yaml)$/.test(path) && !/\\/(?:AGENTS|CLAUDE)\\.md$/.test(path)));

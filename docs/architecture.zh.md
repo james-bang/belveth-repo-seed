@@ -74,7 +74,7 @@ Foundation 分为六组。普通函数接收明确输入，导入各组不会触
 | [formats](../modules/formats/src) | Markdown、YAML、Frontmatter、调用方提供的 Schema、链接与文档 ID |
 | [workspace](../modules/workspace/src) | 宿主路径、文件发现、配置读取及共享 Git 访问 |
 | [okf](../foundation/src/okf) | 知识格式的字段、正文、保留文件及其专属 remark 管线 |
-| [i18n](../foundation/src/i18n/) | 配对、已审查快照、确认、简报与合并 |
+| [i18n](../modules/i18n/src/) | 配对、已审查快照、确认、简报与合并 |
 | [checks](../foundation/src/checks/) | 配置化项目检查、Skills 元数据、原生 Markdownlint 与中立结果聚合 |
 | [adoption](../foundation/src/adoption) | 交付树读取、安装链接适配、文件计划及缺失文件写入 |
 
@@ -88,7 +88,7 @@ Foundation 分为六组。普通函数接收明确输入，导入各组不会触
 
 ## 操作流程
 
-CLI 只解析一次标志，由[请求选择](../cli/cli-requests.ts)提供类型明确的操作。`--` 后的字面参数保持为路径，只读操作不能因再次解释标志而变成确认或 apply。Foundation 各组通过普通导入调用，完整依赖规则归领域决定。
+CLI 只解析一次标志，由[请求选择](../modules/i18n/src/commands.ts)提供类型明确的操作。`--` 后的字面参数保持为路径，只读操作不能因再次解释标志而变成确认或 apply。Foundation 各组通过普通导入调用，完整依赖规则归领域决定。
 
 CLI 解析选定宿主并调用请求的操作。初始化读取宿主配置，组合选定资源，校验计划目标并创建缺失文件。Lint 读取声明的检查和各领域范围，聚合诊断与实际执行覆盖，不修改宿主正文。
 
@@ -106,7 +106,7 @@ i18n 确认写入配对 sidecar，并把已审查正文存入宿主 Git 对象�
 
 根 docs 描述本项目，包内 assets 定义其他项目可以采用的内容。根 .agents/references 和 .agents/skills 下的各项通过相对链接指向 Foundation 或所属模块。共享规则在实际源路径编辑并导航。根 docs/i18n 范围只选择这些路径一次，cached 检查也使用相同路径。根 .agents/repo-seed-config.yml 保留实际设置，foundation/assets/repo-seed-config.yml 是默认模板。实际 Notes 和冻结归档状态仍是 .agents/notes 下的实文件；共享 Notes 规则归 modules/notes/assets/references/notes。
 
-Agent 与工具共用选定的[术语](../foundation/assets/references/i18n/terminology.md)及[模板](../foundation/assets/references/i18n/translation-prompt.md)。只读翻译输入别名必须解析到项目内，配置与资源写入继续拒绝软链接。其他宿主按能力获得适配链接的普通文件副本：Notes 规则及其归档 Skill、i18n 参考及其手动 Skill，加上公共方法。接入交付先投影带能力条件的源区块，再适配链接；新交付材料不含指向未选能力的可见链接。保留的链接继续正常校验，选定的运行时输入绝不回退。选择变化时，已有采用副本需要审查刷新。默认 i18n 范围覆盖 README/docs，各宿主显式加入需要配对的 Notes 记录。停更译文附件不要求 i18n；重新启用时先检查并审阅漂移，再确认。交付资源校验器在临时宿主检查这些副本；工作区验收另行检查开发别名与已提交 clone 恢复。
+Agent 与工具共用选定的[术语](../modules/i18n/assets/references/i18n/terminology.md)及[模板](../modules/i18n/assets/references/i18n/translation-prompt.md)。只读翻译输入别名必须解析到项目内，配置与资源写入继续拒绝软链接。其他宿主按能力获得适配链接的普通文件副本：Notes 规则及其归档 Skill、i18n 参考及其手动 Skill，加上公共方法。接入交付先投影带能力条件的源区块，再适配链接；新交付材料不含指向未选能力的可见链接。保留的链接继续正常校验，选定的运行时输入绝不回退。选择变化时，已有采用副本需要审查刷新。默认 i18n 范围覆盖 README/docs，各宿主显式加入需要配对的 Notes 记录。停更译文附件不要求 i18n；重新启用时先检查并审阅漂移，再确认。交付资源校验器在临时宿主检查这些副本；工作区验收另行检查开发别名与已提交 clone 恢复。
 
 [Notes/i18n 独立决定](../.agents/notes/implemented/architecture/2026-11-12-notes-i18n-independence.zh.md)拥有记录分组、归档准备与独立生命周期。[条件宿主导航决定](../.agents/notes/implemented/architecture/2026-11-12-conditional-host-navigation.zh.md)拥有交付时的说明选择。[Foundation 领域决定](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.zh.md)定义六组归属与依赖方向。[统一 CLI 决定](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.zh.md)拥有命令组合。
 

@@ -4,13 +4,14 @@ import { initializationGuidance } from '../foundation/src/adoption/guidance.ts';
 import type { HostConfig, ModuleDefinition } from '../modules/module.ts';
 import { docsModule } from '../modules/docs/module.ts';
 import { i18nModule } from '../modules/i18n/module.ts';
-import { notesModule } from './commands/notes.ts';
+import { createNotesModule } from '../modules/notes/module.ts';
+import { prepareNotesI18n } from './commands/notes.ts';
 import { wikiModule } from '../modules/wiki/module.ts';
 
 export const builtins: ModuleDefinition[] = [
   docsModule,
   wikiModule,
-  notesModule,
+  createNotesModule(prepareNotesI18n),
   i18nModule,
 ];
 

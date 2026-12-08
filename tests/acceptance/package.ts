@@ -145,8 +145,8 @@ try {
   for (const template of initTemplates) assert.ok(existsSync(join(pkg, template)), `Missing packaged template: ${template}`)
   assert.ok(!existsSync(join(pkg, 'foundation/tests')))
   assert.ok(!existsSync(join(pkg, 'tests')), 'repository tests must not ship')
-  assert.ok(!existsSync(join(pkg, 'foundation/src/i18n/test-fixture-cleanup.ts')), 'test cleanup must not ship')
-  assert.ok(!existsSync(join(pkg, 'foundation/src/i18n/snapshots')), 'golden test snapshots must not ship')
+  assert.ok(!existsSync(join(pkg, 'modules/i18n/src/test-fixture-cleanup.ts')), 'test cleanup must not ship')
+  assert.ok(!existsSync(join(pkg, 'modules/i18n/src/snapshots')), 'golden test snapshots must not ship')
   assert.deepEqual(inventory(join(pkg, 'foundation/assets')), inventory(join(seed, 'foundation/assets')), 'tarball omitted or changed a resource')
   assert.ok(existsSync(join(pkg, 'modules/wiki/src/lint.ts')))
   assert.ok(existsSync(join(pkg, 'foundation/src/okf/run.ts')))
@@ -154,7 +154,7 @@ try {
   assert.ok(!existsSync(join(pkg, 'src/i18n')))
   assert.ok(!existsSync(join(pkg, 'src/notes')))
   assert.ok(existsSync(join(pkg, 'modules/notes/src/verify-archived-agent-notes.ts')))
-  assert.ok(existsSync(join(pkg, 'foundation/src/i18n/merge-translation-pairing-driver.sh')))
+  assert.ok(existsSync(join(pkg, 'modules/i18n/src/merge-translation-pairing-driver.sh')))
   assert.ok(!existsSync(join(pkg, 'src/upstream')))
   for (const directory of ['foundation/assets/common', 'foundation/assets/docs', 'foundation/assets/.agents', 'foundation/assets/packs']) assert.ok(!existsSync(join(pkg, directory)), `retired asset directory shipped: ${directory}`)
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
@@ -375,7 +375,7 @@ try {
   assert.ok(aggregate.ran.includes('translation-pairing'))
   assert.ok(aggregate.fileCount > 10)
   const invocationPolicy = '.agents/skills/seed-translate-docs/agents/openai.yaml'
-  assert.deepEqual(readFileSync(join(full, invocationPolicy)), readFileSync(join(seed, 'foundation/assets/skills/seed-translate-docs/agents/openai.yaml')))
+  assert.deepEqual(readFileSync(join(full, invocationPolicy)), readFileSync(join(seed, 'modules/i18n/assets/skills/seed-translate-docs/agents/openai.yaml')))
   assert.equal(parseYaml(readFileSync(join(full, invocationPolicy), 'utf8')).policy.allow_implicit_invocation, false)
   const fullInstructions = readFileSync(join(full, 'AGENTS.md'))
   try {
@@ -387,7 +387,7 @@ try {
   }
   fullRun('host translation prompt uses installed fixtures', ['i18n', 'check-prompt'])
   const promptSnapshot = fullRun('installed prompt snapshot uses packaged runtime examples', ['i18n', 'check-prompt', '--snapshot'])
-  assert.equal(promptSnapshot, readFileSync(join(seed, 'foundation/tests/i18n/snapshots/translation-prompt-v4/request-response.expected.json'), 'utf8'))
+  assert.equal(promptSnapshot, readFileSync(join(seed, 'modules/i18n/tests/snapshots/translation-prompt-v4/request-response.expected.json'), 'utf8'))
   fullRun('read-only current corpus status', ['i18n', 'check', '--list'])
   fullRun('explicit archive baseline', ['lint', '--base', 'HEAD'])
   assert.deepEqual(inventory(full), initial, 'read-only checks changed files, index or refs')

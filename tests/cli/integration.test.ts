@@ -68,14 +68,14 @@ test('conditional material sections preserve code and active reference-style nav
   const indented = literal.split('\n').map(line => '    ' + line).join('\n');
   const source = '# Guide\n\n<!-- repo-seed:if i18n -->\n[Bilingual][rules]\n\n[rules]: i18n/rules.md?view=host#contract\n<!-- repo-seed:endif -->\n\n```md\n' + literal + '\n```\n\n' + indented + '\n\nInline `<!-- repo-seed:if i18n -->`.\n';
   write('foundation/assets/references/guide.md', source);
-  write('foundation/assets/references/i18n/rules.md', '# Contract\n');
+  write('modules/i18n/assets/references/i18n/rules.md', '# Contract\n');
   const inactive = readMaterials(root, ['docs']).get('.agents/references/guide.md')!.toString();
   assert.ok(!inactive.includes('[Bilingual]'));
   assert.ok(!inactive.includes('[rules]:'));
   assert.ok(inactive.includes(literal));
   assert.ok(inactive.includes(indented));
   assert.ok(inactive.includes('Inline `<!-- repo-seed:if i18n -->`.'));
-  mkdirSync(join(root, 'foundation/assets/skills/seed-translate-docs'), { recursive: true });
+  mkdirSync(join(root, 'modules/i18n/assets/skills/seed-translate-docs'), { recursive: true });
   const active = readMaterials(root, ['docs', 'i18n']).get('.agents/references/guide.md')!.toString();
   assert.ok(active.includes('[Bilingual][rules]'));
   assert.ok(active.includes('[rules]: i18n/rules.md?view=host#contract'));

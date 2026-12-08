@@ -1,13 +1,11 @@
 import { initialResources, staticProjection } from './delivery.ts';
 import { changeScope } from '../modules/workspace/src/change-scope.ts';
-import { pairingRequest, type PairingOptions } from './cli-requests.ts';
 import { builtins, capabilities, hostGuidance } from './builtins.ts';
 import type { HostConfig } from '../modules/module.ts';
 import { z } from 'zod';
 import { CONFIG_PATH, configuredAncestor, readConfiguration } from '../modules/workspace/src/config.ts';
 import { initialConfiguration } from '../foundation/src/adoption/plan.ts';
 import { resourceDifferences } from '../foundation/src/adoption/diff.ts';
-import { isTranslationPairingManifestExcluded, isTranslationScopeFile, parseTranslationPairingManifest } from '../foundation/src/i18n/translation-pairing.ts';
 import { yamlData } from '../modules/formats/src/yaml.ts';
 import { configurationBytes, integrateRootResources, readRootEntry } from '../foundation/src/adoption/root-integration.ts';
 import { runChecks } from './checks.ts';
@@ -18,11 +16,7 @@ import { spawnSync } from 'node:child_process';
 import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { commandArgument, inside, projectRoot, projectPath } from '../modules/workspace/src/paths.ts';
-import { checkPairing } from '../foundation/src/i18n/verify-translation-pairing.ts';
-import { translationBrief } from '../foundation/src/i18n/gen-translation-brief.ts';
-import { mergePairing, type PairingMergeRequest } from '../foundation/src/i18n/merge-translation-pairing.ts';
-import { checkTranslationPrompt } from '../foundation/src/i18n/verify-translation-prompt.ts';
-import { checkResult, message, type InitGuidance, type Result } from '../modules/result.ts';
+import { message, type InitGuidance, type Result } from '../modules/result.ts';
 
 const packageManifest: unknown = JSON.parse(readFileSync(packagePath('package.json'), 'utf8'));
 const { version: packageVersion } = z.object({ version: z.string() }).parse(packageManifest);
@@ -82,11 +76,7 @@ function seed(root: string, options: { pack?: string; checks?: string; dryRun?: 
     const effective = fresh ? yamlData(initial, CONFIG_PATH) as Config : config;
     const { guidanceFor, rootEntry } = hostGuidance(root, packageRoot, effective);
     guidance = guidanceFor('manual');
-    let paired = false;
-    if (!manual && config.checks.includes('i18n')) {
-      const manifest = parseTranslationPairingManifest(effective.i18n);
-      paired = isTranslationScopeFile('AGENTS.md', manifest) && !isTranslationPairingManifestExcluded('AGENTS.md', manifest);
-    }
+    const paired = !manual && builtins.some(module => effective.checks.includes(module.id) && module.pairsRootEntry?.(effective));
     const entry = readRootEntry(root, rootEntry, paired, manual);
     if (!manual) guidance = guidanceFor('auto');
     return { files: resources, root: entry, configurationBefore };
@@ -123,24 +113,10 @@ function resourcesDiff(root: string, requested?: string): Result {
     const projection = staticProjection(root, packageRoot, config);
     const sources = projection.comparable;
     const files = new Map([...sources.keys()].map(path => [path, projection.files.get(path)!]));
-    const customInputs: { kind: string; path: string }[] = [];
-    if (config.checks.includes('i18n')) {
-      const inputs = parseTranslationPairingManifest(config.i18n);
-      for (const kind of ['terminology', 'prompt'] as const) {
-        if (inputs[kind] === undefined) continue;
-        const defaultPath = `.agents/references/i18n/${kind === 'prompt' ? 'translation-prompt' : kind}.md`;
-        if (resolve(root, inputs[kind]) !== resolve(root, defaultPath)) customInputs.push({ kind, path: inputs[kind] });
-      }
-    }
+    const customInputs = builtins.flatMap(module =>
+      config.checks.includes(module.id) ? module.resourceDiffInputs?.(root, config) ?? [] : []);
     return { files, sources, customInputs };
   }, requested);
-}
-
-function pairing(root: string, mode: 'check' | 'confirm', pairs: string[], options: PairingOptions): Result {
-  let request: ReturnType<typeof pairingRequest>;
-  try { request = pairingRequest(mode, pairs, options); }
-  catch (error) { return checkResult('translation-pairing', [], [`verify-translation-pairing: ${message(error)}`], [], 2); }
-  return checkPairing(root, request);
 }
 
 let json = process.argv.includes('--json');
@@ -178,7 +154,7 @@ function output(result: Result, errorsToStderr = false, coverage = false) {
   }
   process.exitCode = result.status === 'failed' ? 2 : result.status === 'findings' ? 1 : 0;
 }
-function rootOf(command: Command, git = false): string {
+function rootOf(command: Command, git = false, gitContext?: 'inherit'): string {
   const globals = command.optsWithGlobals();
   json = globals.json ?? false;
   const root = projectRoot(globals.project);
@@ -188,7 +164,7 @@ function rootOf(command: Command, git = false): string {
   const repositoryContext = ['GIT_DIR', 'GIT_COMMON_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY',
     'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_SHALLOW_FILE', 'GIT_GRAFT_FILE', 'GIT_REPLACE_REF_BASE', 'GIT_NO_REPLACE_OBJECTS',
     'GIT_PREFIX', 'GIT_IMPLICIT_WORK_TREE'];
-  if (command.name() !== 'merge' && (git || repositoryContext.some(key => process.env[key] !== undefined))) {
+  if (gitContext !== 'inherit' && (git || repositoryContext.some(key => process.env[key] !== undefined))) {
     const index = process.env.GIT_INDEX_FILE;
     const local = spawnSync('git', ['rev-parse', '--local-env-vars'], { encoding: 'utf8' });
     if (local.error) throw local.error;
@@ -224,42 +200,7 @@ program.command('lint').description('Check the configured host documents and kno
   .action((path, options, command) => output(lint(rootOf(command), path, options.base), false, true));
 program.command('resources').description('Review adopted static resources').command('diff').description('Read-only comparison with the current package projection').argument('[path]', 'Known project-relative resource file')
   .action((path, _options, command) => output(resourcesDiff(rootOf(command), path)));
-const i18n = program.command('i18n').description('Maintain reviewed bilingual pairs');
-i18n.command('check').argument('[pairs...]', 'Pair files').option('--cached', 'Check exact staged bytes').option('--list', 'List corpus state without failing for drift')
-  .action((pairs, options, command) => output(pairing(rootOf(command, options.cached), 'check', pairs, options), true));
-i18n.command('confirm').argument('[pairs...]', 'Reviewed pair files').option('--all', 'Confirm all complete pairs')
-  .action((pairs, options, command) => output(pairing(rootOf(command, true), 'confirm', pairs, options), true));
-i18n.command('brief').argument('[pairs...]', 'Pair files').option('--apply', 'Apply eligible shared code-fence changes')
-  .action((pairs, options, command) => output(translationBrief(rootOf(command, true), { pairs, apply: options.apply }), true));
-i18n.command('check-prompt').option('--snapshot', 'Print the rendered request and recorded response')
-  .action((options, command) => {
-    const result = checkTranslationPrompt(rootOf(command), packagePath(''), options.snapshot);
-    if (options.snapshot && !json && result.status === 'passed') process.stdout.write(result.output!.join(''));
-    else output(result);
-  });
-i18n.command('merge').argument('[files...]', 'Git driver: ancestor current other repository-path').option('--resolve', 'Resolve safe pairing records in the index').option('--probe', 'Check driver runtime availability')
-  .action((files, options, command) => {
-    try {
-      if (command.optsWithGlobals().json) throw new Error('Git merge protocol does not accept --json');
-      if ((options.resolve || options.probe) && files.length || options.resolve && options.probe) throw new Error('Use one merge mode');
-      const root = rootOf(command, !options.probe);
-      let request: PairingMergeRequest;
-      if (options.probe) request = { mode: 'probe' };
-      else if (options.resolve) request = { mode: 'resolve' };
-      else {
-        if (files.length !== 4) throw new Error('merge-driver mode requires <ancestor> <current> <other> <repository-path>');
-        const [ancestor, current, other, path] = files as [string, string, string, string];
-        request = { mode: 'driver', ancestor, current, other, path };
-      }
-      const paths = mergePairing(root, request);
-      if (options.resolve) for (const path of paths) console.log(`merge-translation-pairing: resolved ${path}`);
-    } catch (error) {
-      console.error(`merge-translation-pairing: ${message(error)}`);
-      console.error('Resolve owner conflicts, then run `repo-seed i18n confirm <pair>`; use `repo-seed i18n merge --resolve` for other safe records.');
-      process.exitCode = 1;
-    }
-  });
-for (const module of builtins) module.commands?.(program, { rootOf, config: root => loadConfig(root).config, output });
+for (const module of builtins) module.commands?.(program, { packageRoot: packagePath(''), rootOf, config: root => loadConfig(root).config, output });
 try {
   if (process.argv.length === 2) program.help();
   program.parse();

@@ -11,7 +11,7 @@ All supplied skills are available as shared methods; their task and invocation c
 Before creating, editing or reviewing a document, read its format owner identified by the project entry. Read that owner’s content requirements before using a template. Navigation pages explain purpose and entry points; templates are starting points, not separate rule owners. Missing required facts or rules remain explicit gaps.
 
 <!-- repo-seed:if i18n -->
-For content in the host’s selected bilingual scope, follow the shared [i18n reference materials](i18n/) and resolve terminology/template paths through the unified configuration. Ordinary documentation work does not activate the manual extended translation Skill.
+For content in the host’s selected bilingual scope, follow the shared [i18n reference materials](../../../modules/i18n/assets/references/i18n/) and resolve terminology/template paths through the unified configuration. Ordinary documentation work does not activate the manual extended translation Skill.
 <!-- repo-seed:endif -->
 
 ## Document structure

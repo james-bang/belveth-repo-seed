@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-11-document-foundation-refactor.md
-2026-11-11-document-foundation-refactor.md: 85c33abf7776723e313d0fb2e963bbf456a80fd9
-2026-11-11-document-foundation-refactor.zh.md: 74dda8783948dce75a5d2668142580a15f6169a7
+2026-11-11-document-foundation-refactor.md: 798aa4ba59f0e81457e632b75f06044464c34c8e
+2026-11-11-document-foundation-refactor.zh.md: 329ef19f6133553f1f205472cf3a93531e6d9234

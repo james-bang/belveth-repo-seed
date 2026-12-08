@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm foundation/assets/references/documentation-standard.md
-documentation-standard.md: 427a9ab95c4f901c86f2cd3fbb180dfcc208848e
-documentation-standard.zh.md: 72fdec29374c193fb391959115a5b8b7b174fbbe
+documentation-standard.md: ec7d784590a3eeac10261ceed9bddf6f25ad7869
+documentation-standard.zh.md: 67add88ceb44b93a20e67d43d31cead16cb7066f
