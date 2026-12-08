@@ -75,7 +75,7 @@ function checkResourceLinks(root: string, resources: string[]): number {
     const source = readFileSync(join(root, file), 'utf8')
     assert.ok(source.trim(), `${file}: empty Markdown resource`)
     assert.doesNotMatch(source, /\uFFFD/, `${file}: invalid UTF-8`)
-    assert.doesNotMatch(source, /SKILL\.md|(?:\.agents|assets)\/skills\/(?:okf|codebase-wiki)\b|references\/generate-and-refresh\.md|\$(?:okf|codebase-wiki)\b/, `${file}: obsolete Skill reference`)
+    assert.doesNotMatch(source, /SKILL\.md|\.agents\/skills\//, `${file}: Wiki references must work without Skills`)
     const tree = parser.parse(source)
     const anchors = new Set<string>()
     visit(tree, 'heading', node => {
@@ -323,8 +323,8 @@ try {
   }).join('\n') + '\n')
   invoke('read-only pairing works without Git', ['i18n', 'check', 'README.md'])
   run('initialize host Git', host, ['git', 'init', '--object-format=sha1', '-b', 'main'])
-  run('author', host, ['git', 'config', 'user.name', 'Legacy acceptance'])
-  run('email', host, ['git', 'config', 'user.email', 'legacy@example.invalid'])
+  run('author', host, ['git', 'config', 'user.name', 'Package acceptance'])
+  run('email', host, ['git', 'config', 'user.email', 'package@example.invalid'])
   writeHostConfig(host, { i18n: { include: ['README.md'], ignore: [], excluded: [] } })
   invoke('explicit write records host pair', ['i18n', 'confirm', 'README.md'])
   invoke('read host pair', ['i18n', 'check', 'README.md'])
@@ -388,7 +388,7 @@ try {
   assert.ok(!readdirSync(pkg).includes('migration'))
   assert.ok(!existsSync(join(pkg, 'foundation/assets/notes')))
   assert.ok(existsSync(join(pkg, 'modules/notes/assets/references/notes/README.md')))
-  assert.ok(!existsSync(join(host, 'scripts')), 'legacy checks must not require a host scripts directory')
+  assert.ok(!existsSync(join(host, 'scripts')), 'host checks must not require a scripts directory')
   {
     const installed = pkg
     assert.equal(lstatSync(installed).isSymbolicLink(), false)
@@ -428,7 +428,7 @@ try {
     for (const contentDir of ['wiki', 'knowledge', 'docs/knowledge']) {
       const root = contentDir === 'wiki' ? host : join(directory, contentDir.replaceAll('/', '-'))
       mkdirSync(root, { recursive: true })
-      put(root, '.agents/repo-seed-config.yml', `content:\n  dir: ${contentDir}\npack: codebase-wiki\n`)
+      put(root, '.agents/repo-seed-config.yml', `checks: [wiki]\ncontent:\n  dir: ${contentDir}\npack: codebase-wiki\n`)
       const initial = snapshot(root)
       const preview = wikiRun(root, 'init', '--pack', 'codebase-wiki', '--dry-run')
       assert.equal(preview.code, 0); assert.deepEqual(snapshot(root), initial)
@@ -464,7 +464,6 @@ try {
     }
     for (const [file, body] of [
       ['wiki/OVERVIEW.md', '# User edited\n'],
-      ['.agents/config/SCHEMA.md', '# Previously installed custom OKF rules\n'],
       ['.agents/references/okf.md', '# User public contract\n'],
       ['wiki/.belveth/SCHEMA.md', '# User Pack contract\n'],
       ['wiki/.belveth/entrance-snippet.md', '# User entrance instructions\n'],
@@ -473,9 +472,6 @@ try {
       ['wiki/modules/.belveth/SCHEMA.md', '# User module rules\n'],
       ['wiki/modules/.belveth/frontmatter.yml', 'description: User directory description\n'],
       ['wiki/modules/.belveth/templates/module-page.md', '# User template\n'],
-      ['.agents/skills/codebase-wiki/SKILL.md', 'User Wiki method\n'],
-      ['.agents/skills/codebase-wiki/references/generate-and-refresh.md', 'User custom flow\n'],
-      ['.agents/skills/okf/SKILL.md', 'User OKF method\n'],
       ['AGENTS.md', '# User root instructions\n'],
     ]) put(host, file, body)
     const before = snapshot(host)
@@ -483,9 +479,7 @@ try {
     const repeated = wikiRun(host, 'init', '--no-agent-entry'); assert.equal(repeated.code, 0)
     assert.ok(repeated.result.entries!.every(e => e.kind === 'file' && e.action === 'preserve'))
     assert.deepEqual(snapshot(host), before)
-    assert.equal(wikiRun(host, 'init', '--skills-dir', 'custom-skills').code, 2)
-    assert.deepEqual(snapshot(host), before)
-    wikiChecks.push('repeat seed and dry-run preserve edited knowledge, contracts, entrance snippet, workflows, templates, old Skills and root AGENTS; --skills-dir is rejected')
+    wikiChecks.push('repeat seed and dry-run preserve edited knowledge, contracts, entrance snippet, workflows, templates and root AGENTS')
     const bad = wikiRun(host, 'lint'); assert.equal(bad.code, 1)
     assert.equal(bad.result.fileCount, 2)
     assert.ok(bad.result.diagnostics!.some(d => d.code === 'frontmatter-required' && d.file === 'wiki/OVERVIEW.md'))
@@ -494,7 +488,7 @@ try {
     wikiChecks.push('lint positive, negative and configuration failure exit 0/1/2')
     const invalid = join(directory, 'invalid'); mkdirSync(invalid)
     for (const contentDir of ['.', './', 'wiki/..', 'docs/knowledge/../..', invalid]) {
-      put(invalid, '.agents/repo-seed-config.yml', `content:\n  dir: ${JSON.stringify(contentDir)}\npack: codebase-wiki\n`)
+      put(invalid, '.agents/repo-seed-config.yml', `checks: [wiki]\ncontent:\n  dir: ${JSON.stringify(contentDir)}\npack: codebase-wiki\n`)
       const before = snapshot(invalid)
       for (const args of [['init', '--dry-run'], ['init'], ['lint']]) {
         const rejected = wikiRun(invalid, ...args)

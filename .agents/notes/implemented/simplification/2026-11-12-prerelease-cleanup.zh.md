@@ -12,7 +12,7 @@ Status: implemented
 
 当前行为归包 README、项目架构、源码、交付规则与活动决定维护。已完成设计文件及过时的 MVP/插件提案从工作区移除，原文保留在 af8e917。提案撤回；未实现的 Wiki 正文/索引及插件验收不标为完成，也不作为产品承诺继续保留。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)保留普通组合替代插件框架的理由。
 
-配置只读取 .agents/repo-seed-config.yml。移除旧 .belveth 与拆分清单探测、迁移诊断及旧布局搬迁演练。当前 YAML 校验、未合并索引拒绝、宿主文件保护、配对恢复及冻结历史保护保留。省略 checks 时仍默认选择 Wiki，这是当前配置的默认行为。已有代码仓库可以首次接入 Repo Seed；该能力与旧产品版本升级分别处理。
+配置只读取 .agents/repo-seed-config.yml。移除旧 .belveth 与拆分清单探测、迁移诊断及旧布局搬迁演练。当前 YAML 校验、未合并索引拒绝、宿主文件保护、配对恢复及冻结历史保护保留。配置必须显式声明 `checks`。init 仅在创建配置时写入默认选择。已有代码仓库可以首次接入 Repo Seed；该能力与旧产品版本升级分别处理。
 
 构建使用 pnpm run build，撤掉 build:cli 转发别名。内部 cli.ts 与 dist/cli.js 描述命令行界面；产品包名与用户命令分别为 @belveth/repo-seed 和 repo-seed。
 

@@ -57,7 +57,7 @@ flowchart LR
 | `bootstrap`、`entry` | 初次采用时准备宿主状态，按需给出根指引和下一项任务。没有入口时保留根文件状态 |
 | `checks`、`commands` | 提供范围内检查及专用 CLI 操作。跨能力命令在应用层绑定 |
 
-Foundation 的共享 Skill 使用 `seed-<verb>-<object>`，模块专属 Skill 使用 `seed-<module>-<action>`。Notes 维护主记录、附件与冻结清单；宿主按正文路径采用双语维护。应用层在写封存前协调两项能力。包内代码与资产由同一发行版交付；宿主采用的副本与数据由宿主维护。[封存命令](../cli/commands/notes.ts) · [宿主升级](../README.zh.md) · [验收记录](records/module-protocol/acceptance.zh.md)
+Foundation 的共享 Skill 使用 `seed-<verb>-<object>`，模块专属 Skill 使用 `seed-<module>-<action>`。Notes 维护主记录、附件与冻结清单；宿主按正文路径采用双语维护。应用层在写封存前协调两项能力。包内代码与资产由同一发行版交付；宿主采用的副本与数据由宿主维护。[封存命令](../cli/commands/notes.ts) · [宿主接入](../README.zh.md) · [验收记录](records/module-protocol/acceptance.zh.md)
 
 <a id="foundation"></a>
 

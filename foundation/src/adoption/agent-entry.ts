@@ -87,19 +87,19 @@ export function planAgentEntry(before: Buffer | undefined, snippet: string, pair
       if (path && path !== '.') selectedRoutes.add(path);
     }
   });
-  const legacy = new Set<RootContent>();
+  const manualRoutes = new Set<RootContent>();
   let malformedLink = false;
   for (const node of outside) visitMarkdown(node, child => {
     if (child.type === 'code' || child.type === 'blockquote') return false;
     if (matches.some(match => offset(child) >= match.start && end(child) <= match.end)) return false;
     const url = child.type === 'link' ? child.url : child.type === 'linkReference' ? definitions.get(child.identifier.toLowerCase()) : undefined;
     if (url !== undefined) {
-      try { if (isInstructionRoute(url, selectedRoutes)) legacy.add(node); }
+      try { if (isInstructionRoute(url, selectedRoutes)) manualRoutes.add(node); }
       catch (error) { if (!(error instanceof URIError)) throw error; malformedLink = true; }
     }
   });
   if (malformedLink) return review('invalid percent encoding in a root link');
-  if (legacy.size) return review('partial or differing historical Repo Seed route; diff compares entry excerpts only, preserve surrounding host policy', resourcePatch('AGENTS.md:entry-excerpt', [...legacy].map(node => source.slice(offset(node), end(node))).join('\n\n') + '\n', block));
+  if (manualRoutes.size) return review('partial or differing manual Repo Seed entry; diff compares entry excerpts only, preserve surrounding host policy', resourcePatch('AGENTS.md:entry-excerpt', [...manualRoutes].map(node => source.slice(offset(node), end(node))).join('\n\n') + '\n', block));
   if (parsed.start !== undefined) {
     if (lf(source.slice(parsed.start, parsed.end)) !== block.slice(0, -1)) {
       const eol = /\r?\n/.exec(source)?.[0] ?? '\n';

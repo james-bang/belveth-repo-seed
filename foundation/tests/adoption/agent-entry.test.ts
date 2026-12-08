@@ -39,7 +39,7 @@ test('new instructions follow the first existing newline while original mixed en
   assert.equal(planAgentEntry(plan.after, snippet()).entry.action, 'preserve');
 });
 
-test('a complete legacy manual entry is preserved, including adjoining host policy', () => {
+test('a complete manual entry is preserved, including adjoining host policy', () => {
   for (const checks of [['docs'], ['wiki'], ['notes'], ['i18n'], ['docs', 'wiki', 'notes', 'i18n']]) {
     const body = snippet(checks, 'docs/knowledge (a)');
     const before = Buffer.from('# Host\r\n\r\nKeep policy.\r\n\r\n' + body.replaceAll('\n', '\r\n') + '\r\n\r\nMore host policy.\r\n');
@@ -81,14 +81,14 @@ test('different or hand-edited blocks never become replacements', () => {
   assert.ok(!result.entry.diff!.includes('-# Host'));
 });
 
-test('partial and duplicate legacy entries require review', () => {
+test('partial and duplicate manual entries require review', () => {
   const payload = snippet();
   for (const body of [payload.split('\n\n')[0]!, payload + '\n\n' + payload, instructionBlock(payload) + '\n' + payload, payload + ' Host caveat.', '[Rules][doc]\n\n[doc]: .agents/references/documentation-standard.md']) {
     assert.equal(planAgentEntry(Buffer.from(body), payload).entry.action, 'review', body);
   }
 });
 
-test('historical routes remain detectable across Wiki directory and disjoint capability changes', () => {
+test('manual routes require review after Wiki directory or capability changes', () => {
   const cases = [
     [snippet(['wiki'], 'old/wiki'), snippet(['wiki'], 'new/wiki')],
     [snippet(['docs']), snippet(['wiki'])],

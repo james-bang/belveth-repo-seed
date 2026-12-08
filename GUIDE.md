@@ -114,48 +114,21 @@ Shared documentation methods are delivered under .agents/references and .agents/
 
 A separate tools-directory installation can execute the CLI with `--project`, but delivered source links address host node_modules/@belveth/repo-seed. Adapt those links and check them explicitly, or use host-local installation for the quick start. Installation, init and lint do not register Git drivers; use the [merge-driver procedure](foundation/src/i18n/merge-setup.md) when needed.
 
-Before upgrading a host installed from the former layout, commit its adopted copies and lockfile. Search active host files with `git grep -n -F node_modules/@belveth/repo-seed/` to locate references, skip frozen records, edit only active copies, and inspect `git config --show-origin --get merge.dsh-translation-pairing.driver`. In the same upgrade change, update those package paths from `repo-seed/src/foundation/` to `repo-seed/foundation/src/`, including an explicitly registered driver. Open the new targets after installation, review both languages of affected copies, confirm pairs selected by the host i18n scope. For out-of-scope package copies, use `resources diff` to review the projected content and its matching consistency record, and run the selected checks. Restore the recorded package and host edits together if validation fails.
-
-Host Wiki contracts live under `<content.dir>/.belveth/`. For custom links into package sources, replace the former `assets/wiki/` or `foundation/assets/wiki/` prefix with `modules/wiki/assets/pack/`. Map `src/modules/wiki/module.ts` to `modules/wiki/module.ts` and other implementation files from that directory to `modules/wiki/src/`.
-
-Host Notes retain their record tree, references and archive Skill. In active copies, map installed `src/modules/notes/module.ts` to `modules/notes/module.ts` and other files in that directory to `modules/notes/src/`. Move package links for Notes-specific references and its Skill from `assets/` or `foundation/assets/` to the same relative location under `modules/notes/assets/`.
-
-### Upgrade adopted Skills
-
-Both columns name directories under the host’s `.agents/skills/`. The right column gives the current invocation and discovery name.
-
-| Previous | Current |
-|---|---|
-| `agent-experience` | `seed-design-agent-tools` |
-| `dsh-doc` | `seed-maintain-docs` |
-| `dsh-prose-standard` | `seed-write-prose` |
-| `dsh-trim-cot-leakage` | `seed-trim-reasoning` |
-| `dsh-code-review` | `seed-review-code` |
-| `dsh-pre-push-checks` | `seed-verify-push` |
-| `dsh-find-simplifications` | `seed-find-simplifications` |
-| `dsh-translate-docs` | `seed-translate-docs` |
-| `dsh-archive-agent-notes` | `seed-notes-archive` |
-
-1. Before upgrading, commit or save the adopted directories, lockfile and root instructions. Record customizations with the old package’s `repo-seed resources diff`. Migrate the entries selected by the host.
-2. Install the new package. Inspect existing destinations and reconcile any independent contents. Otherwise move each complete directory with `git mv .agents/skills/<previous> .agents/skills/<current>`. Inspect `repo-seed resources diff .agents/skills/<current>/SKILL.md` and merge the current name, rules and calls with host edits. To obtain projected bytes for comparison, run init in a temporary directory with the same configuration.
-3. Search active host instructions, Skill calls, scripts and references for old names. Review the root snippet from `repo-seed init --dry-run` and update old instructions within the managed block, preserving host policy outside it. Preserve frozen records byte for byte. If a frozen entrance cites old names, route maintainers through the active parent Notes instructions to the current Skill and `repo-seed notes seal --base <commit>`.
-4. Repeat initialization and comparison. Check one active directory per selected Skill and `allow_implicit_invocation: false` for the translation Skill. Run host checks and review remaining differences. Restore the prior package and the migrated files together if validation fails.
-
 <a id="root-instructions"></a>
 
 ### Root instructions and retry
 
-Init recognizes one exact marked entry or one complete matching manual snippet. Code examples do not count. Known routes from unselected capabilities and old Wiki locations require review, as do modified or duplicate entries. Root comparisons belong to init --dry-run; resources diff excludes root instructions. A root that is actively paired or retains AGENTS.zh.md / AGENTS.i18n.yaml cannot be changed automatically. Opt out explicitly and maintain the complete pair; init does not translate or confirm it.
+Init recognizes one exact marked entry or one complete matching manual snippet. Code examples do not count. Partial, modified or duplicate entries require review. This includes routes for unselected capabilities. Root comparisons belong to init --dry-run; resources diff excludes root instructions. A root that is actively paired or retains AGENTS.zh.md / AGENTS.i18n.yaml cannot be changed automatically. Opt out explicitly and maintain the complete pair; init does not translate or confirm it.
 
 Run apply in an exclusive editing window. A project-local .repo-seed-agent-entry.lock serializes cooperating init processes, with input rechecks before writes. It does not lock arbitrary editors. Root publication preserves original bytes and permissions and leaves a complete old or new file; this does not promise whole-operation rollback or power-loss durability.
 
 On failure, exit 2 retains actual resource entries and agentEntry.written. Resources may already exist; an interrupted resource write may contain incomplete bytes. Inspect the named failure first. If configuration is incomplete, restore the intended selection and host settings before using resources diff. Review and repair only verified incomplete output from the failed operation, retaining customization. If operation files remain, confirm no init is running before removing identified abandoned locks or temporary files; preview and retry. Do not infer completion from the mere presence of a resource. --no-agent-entry skips root inspection and retains manual guidance; all resource validation still applies.
 
-<a id="upgrade-copies"></a>
+<a id="review-resources"></a>
 
-### Review and upgrade adopted copies
+### Review delivered resources
 
-Install the intended package version through the host's package manager, then review the current projection:
+Compare the resources delivered by the installed package with the project copies.
 
 ```sh
 npx --no-install repo-seed resources diff
@@ -168,7 +141,7 @@ For a missing resource, preview init and create the missing files. For a differe
 
 When extending capabilities, first review and edit checks and the required configuration sections, then compare resources before init. For example, enabling i18n changes the expected seed-maintain-docs guidance while adding missing bilingual references. Init creates missing resources and preserves the old seed-maintain-docs copy, so merge its reviewed differences explicitly.
 
-The comparison covers selected shared methods and Wiki .belveth resources, including OKF. It excludes host configuration, root/Notes instructions, Wiki content, actual Notes, archives and Git data. Default terminology and prompt files remain comparable; alternative custom inputs are only identified by their configured paths. A difference can come from host edits, package changes or capability projection changes. The current package cannot identify old removed or renamed files or explain their ownership; use actual adoption history and inbound references for those decisions. This command does not merge, overwrite or delete files.
+The comparison covers selected shared methods, Wiki `.belveth/` resources, and the OKF reference. It excludes host configuration, root and Notes instructions, Wiki content, actual Notes, archives and Git data. Default terminology and prompt files remain comparable. The command identifies alternative inputs by their configured paths.
 
 ### Maintain packaged resources
 
@@ -204,7 +177,7 @@ The nearest native Markdownlint data file governs a document. JSON, JSONC, YAML 
 
 ### Shared runtime configuration
 
-The single [.agents/repo-seed-config.yml template](foundation/assets/repo-seed-config.yml) owns defaults. `checks` selects aggregate execution; `docs.include` and `docs.ignore` select Markdown, `docs.budgets` sets word ceilings, and `i18n` owns pairing scope and optional terminology. Add only the sections used by selected capabilities; a selected consumer reports missing required settings. Omitting checks selects Wiki. Existing complete configuration is preserved byte-for-byte by init. A fresh Wiki init composes the template with its Wiki settings once.
+The single [.agents/repo-seed-config.yml template](foundation/assets/repo-seed-config.yml) owns defaults. `checks` selects aggregate execution; `docs.include` and `docs.ignore` select Markdown, `docs.budgets` sets word ceilings, and `i18n` owns pairing scope and optional terminology. Add only the sections used by selected capabilities; a selected consumer reports missing required settings. A configuration file requires an explicit `checks` list. Existing complete configuration is preserved byte-for-byte by init. A fresh Wiki init composes the template with its Wiki settings once.
 
 The shared file belongs to foundation. Exiting or readopting i18n changes only its section and check selection, preserving docs and other host settings. Pairing sidecars, snapshot refs, actual Notes and archive manifests remain separate data.
 
@@ -227,7 +200,7 @@ Run `repo-seed init --dry-run` to review resource writes, then run `repo-seed li
 | `repo-seed notes seal --base <commit>` | Explicit trusted pre-change baseline; protects old seals and only appends prepared new records |
 | `repo-seed docs budgets --list` | Read-only budget report without failing for excess |
 
-Use `repo-seed lint` for daily checks; hosts adopting translation prompts additionally run `repo-seed i18n check-prompt`. Archive checks accept `repo-seed lint --base <commit>` or compatible `DSH_ARCHIVE_BASE_REF`, with the command line taking precedence; CI requires a trusted baseline. Git-dependent operations require `--project` to name the worktree root. Withdrawing checks still follows Notes/i18n exit rules and does not permit deleting history.
+Use `repo-seed lint` for daily checks; hosts adopting translation prompts additionally run `repo-seed i18n check-prompt`. Archive checks accept `repo-seed lint --base <commit>` or the `DSH_ARCHIVE_BASE_REF` environment variable, with the command line taking precedence; CI requires a trusted baseline. Git-dependent operations require `--project` to name the worktree root. Withdrawing checks still follows Notes/i18n exit rules and does not permit deleting history.
 
 <a id="document-checks"></a>
 

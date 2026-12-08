@@ -46,7 +46,7 @@ test('automatic append retains original BOM, mixed line endings and file permiss
   assert.equal(statSync(join(root, 'AGENTS.md')).mode & 0o777, 0o640);
 });
 
-test('matching legacy manual instructions remain unchanged and unclaimed', t => {
+test('matching manual instructions remain unchanged and unclaimed', t => {
   const { root, run, write } = host(t);
   const preview = run('init', '--dry-run');
   const original = '# Host\n\nKeep this.\n\n' + preview.result.guidance.rootInstructions.snippet + '\n';
@@ -74,7 +74,7 @@ test('different root blocks stop before resource repair; explicit opt-out retain
   assert.ok(existsSync(join(root, missing)));
 });
 
-test('old Wiki roots and disjoint manual capabilities do not produce a second entry', t => {
+test('changing the Wiki root or capabilities does not add a second entry', t => {
   for (const wiki of [true, false]) {
     const { root, run, write, snapshot } = host(t);
     const first = run('init', ...(wiki ? ['--checks', 'wiki', '--pack', 'codebase-wiki'] : []));

@@ -27,14 +27,16 @@ function host(t: TestContext) {
   return { root, write, run, invoke, git, snapshot };
 }
 
-test('legacy Wiki defaults report the schema failure before a conflicting init selection', t => {
-  const { write, run } = host(t);
-  write('.agents/repo-seed-config.yml', '{}');
-  const failure = run('init', '--checks', 'docs', '--dry-run');
-  assert.equal(failure.code, 2);
-  assert.deepEqual(JSON.parse(failure.result.failures[0].message), [
-    { code: 'custom', message: 'Wiki checks require content.dir and pack', path: [] },
-  ]);
+test('an existing configuration requires an explicit checks selection', t => {
+  const { write, run, snapshot } = host(t);
+  write('.agents/repo-seed-config.yml', 'pack: codebase-wiki\ncontent: {dir: wiki}\n');
+  const before = snapshot();
+  for (const args of [['init', '--checks', 'wiki'], ['lint'], ['resources', 'diff']]) {
+    const failure = run(...args);
+    assert.equal(failure.code, 2);
+    assert.deepEqual(JSON.parse(failure.result.failures[0].message)[0].path, ['checks']);
+    assert.deepEqual(snapshot(), before);
+  }
 });
 
 test('fresh seed delivers one configuration and preserves all customized sections on repeat', t => {

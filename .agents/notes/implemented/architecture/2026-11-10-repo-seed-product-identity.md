@@ -30,4 +30,4 @@ The [prerelease cleanup decision](../simplification/2026-11-12-prerelease-cleanu
 
 ## Consequences
 
-Existing consumers must update the old package, executable and initialization command together. Corresponding source and license delivery remain available under the new package. Command tests check init and reject the retired subcommand; real package installation checks the executable, source links and host boundaries. Independent workspace, adoption and lifecycle acceptance exercise the new bindings without changing preserved history. These checks do not establish registry publication, remote CI, arbitrary external-host compatibility or Agent content quality.
+The package delivers corresponding source and licenses. Command tests check init and reject the retired subcommand; real package installation checks the executable, source links and host boundaries. Independent workspace, adoption and lifecycle acceptance exercise the new bindings without changing preserved history. These checks do not establish registry publication, remote CI, arbitrary external-host compatibility or Agent content quality.

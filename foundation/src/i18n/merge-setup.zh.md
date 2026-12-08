@@ -45,8 +45,6 @@ git config --local merge.dsh-translation-pairing.name "Bilingual pairing records
 git config --local merge.dsh-translation-pairing.driver "sh node_modules/@belveth/repo-seed/foundation/src/i18n/merge-translation-pairing-driver.sh %O %A %B %P"
 ```
 
-已有安装若登记了 `src/i18n/merge-translation-pairing-driver.sh`，升级后须显式用上方命令替换该 driver 值。先核对 origin、scope 与 attributes，保留其他 Git 值和属性。安装或探测新运行时不会改写既有登记。
-
 <a id="section-4"></a>
 
 ## 恢复与撤销

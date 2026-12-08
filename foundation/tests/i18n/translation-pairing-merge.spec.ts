@@ -736,30 +736,3 @@ describe('translation pairing merge composition', { timeout: 90_000 }, () => {
     expectMergedPair(fixture)
   })
 })
-
-it('requires explicit migration of an existing legacy launcher registration', () => {
-  const fixture = createFixture();
-  createDivergedPair(fixture);
-  installFixtureRuntime(fixture.root);
-  const key = 'merge.dsh-translation-pairing.driver';
-  const legacy = 'src/i18n/merge-translation-pairing-driver.sh %O %A %B %P';
-  git(fixture, ['config', key, legacy]);
-  const attributes = readFileSync(join(fixture.root, '.gitattributes'), 'utf8');
-  const before = git(fixture, ['rev-parse', 'HEAD']);
-  const probe = spawnSync(process.execPath, [driver, 'i18n', 'merge', '--probe'], {
-    cwd: fixture.root, encoding: 'utf8', env: fixture.env,
-  });
-  expect(probe.status, probe.stderr).toBe(0);
-  expect(git(fixture, ['config', '--get', key])).toBe(legacy);
-  expect(readFileSync(join(fixture.root, '.gitattributes'), 'utf8')).toBe(attributes);
-  const outdated = spawnSync('git', ['-C', fixture.root, 'merge', '--no-edit', 'master'], {
-    encoding: 'utf8', env: fixture.env,
-  });
-  expect(outdated.status).not.toBe(0);
-  expect(outdated.stdout + outdated.stderr).toContain('src/i18n/merge-translation-pairing-driver.sh');
-  git(fixture, ['merge', '--abort']);
-  expect(git(fixture, ['rev-parse', 'HEAD'])).toBe(before);
-  git(fixture, ['config', key, 'foundation/src/i18n/merge-translation-pairing-driver.sh %O %A %B %P']);
-  git(fixture, ['merge', '--no-edit', 'master']);
-  expectMergedPair(fixture);
-});

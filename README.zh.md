@@ -92,48 +92,21 @@ Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，
 
 单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](foundation/src/i18n/merge-setup.zh.md)操作。
 
-升级使用旧布局的宿主前，先提交采用副本和锁文件。用 `git grep -n -F node_modules/@belveth/repo-seed/` 定位引用，跳过冻结记录，仅修改活动副本，用 `git config --show-origin --get merge.dsh-translation-pairing.driver` 查已登记的驱动。在同一升级改动中，将命中的包路径从 `repo-seed/src/foundation/` 改为 `repo-seed/foundation/src/`，包括显式登记的驱动。安装后打开新目标，审阅受影响副本的两种语言，点名确认宿主双语范围内的配对。范围外的包副本可用 `resources diff` 核对并采用已审阅内容及其匹配的确认记录，再运行所选检查。验收失败时一起恢复记录的包版本与宿主改动。
-
-Wiki 的宿主契约仍在 `<content.dir>/.belveth/`。自定义链接若直接引用包源码，将旧包的 `assets/wiki/` 或 `foundation/assets/wiki/` 改为 `modules/wiki/assets/pack/`，将 `src/modules/wiki/module.ts` 改为 `modules/wiki/module.ts`，同目录下其余实现改到 `modules/wiki/src/`。
-
-Notes 的宿主路径仍为 `.agents/notes/`、`.agents/references/notes/` 及已安装的归档 Skill。活动副本里的包源码链接将 `src/modules/notes/module.ts` 改为 `modules/notes/module.ts`，同目录其余实现改到 `modules/notes/src/`。旧包的 `assets/` 或 `foundation/assets/` 下的 Notes 专属规则和 Skill 改到 `modules/notes/assets/` 下相同相对位置。
-
-### 升级已采用的 Skill
-
-下表中的目录均相对宿主 `.agents/skills/`。左列是旧包已交付的名称，右列是新版唯一的发现名称。
-
-| 旧名 | 新名 |
-|---|---|
-| `agent-experience` | `seed-design-agent-tools` |
-| `dsh-doc` | `seed-maintain-docs` |
-| `dsh-prose-standard` | `seed-write-prose` |
-| `dsh-trim-cot-leakage` | `seed-trim-reasoning` |
-| `dsh-code-review` | `seed-review-code` |
-| `dsh-pre-push-checks` | `seed-verify-push` |
-| `dsh-find-simplifications` | `seed-find-simplifications` |
-| `dsh-translate-docs` | `seed-translate-docs` |
-| `dsh-archive-agent-notes` | `seed-notes-archive` |
-
-1. 升级前提交或另存待迁移的目录、包锁及根指令，并用旧包的 `repo-seed resources diff` 记录定制。按宿主所选能力迁移已采用的条目。
-2. 在宿主安装新包。先检查目标目录是否已有独立内容；若有，逐项合并。其余条目用 `git mv .agents/skills/<旧名> .agents/skills/<新名>` 移动完整目录。用 `repo-seed resources diff .agents/skills/<新名>/SKILL.md` 核对差异，将新包的名称、规则和调用合入项目定制。为比较投影字节，可在临时目录用相同配置执行 init。
-3. 搜索旧名，更新活动根指令、Skill 调用、脚本和引用。审阅 `repo-seed init --dry-run` 的根片段，手工更新已有托管区块中的旧指引，保留其外的项目政策。冻结记录保持原字节。冻结入口若仍写有旧名，在上级活动 Notes 指令标明现行 Skill 和 `repo-seed notes seal --base <commit>`，让维护者能找到当前流程。
-4. 再次初始化及比较，核对每个所选 Skill 只有一个活动目录，翻译 Skill 的 `allow_implicit_invocation` 为 false。运行宿主检查并审阅仍保留的差异。验收失败时恢复旧包和此次迁移的文件。
-
 <a id="root-instructions"></a>
 
 ### 根指令与重试
 
-init 识别一个精确匹配的标记入口，或一个完整匹配的手工片段，代码示例不算。未选能力及旧 Wiki 位置的已知入口、被改动或重复的入口均要求审阅。根比较归 init --dry-run，resources diff 排除根指令。根处于活动配对范围，或保留 AGENTS.zh.md / AGENTS.i18n.yaml 时，不能自动改动。请显式退出自动接入并维护完整配对，init 不翻译或确认它。
+init 识别一个精确匹配的标记入口，或一个完整匹配的手工片段，代码示例不算。不完整、被改动或重复的入口均需审阅，包括未选能力的入口。根比较归 init --dry-run，resources diff 排除根指令。根处于活动配对范围，或保留 AGENTS.zh.md / AGENTS.i18n.yaml 时，不能自动改动。请显式退出自动接入并维护完整配对，init 不翻译或确认它。
 
 执行时需有独占编辑窗口。项目内 .repo-seed-agent-entry.lock 串行化协作 init 进程，并在写入前复核输入，不锁住任意编辑器。根发布保留原字节及权限，留下完整旧文件或新文件，不承诺整批回滚或断电持久性。
 
 失败退出 2，保留实际资源 entries 及 agentEntry.written。资源可能已存在，中断的资源写入也可能只有部分字节。先检查点名失败；配置不完整时，先恢复原定选择及宿主设置，再使用 resources diff。仅审阅并修复核实属于失败操作的不完整产物，保留定制。若遗留操作文件，先确认没有 init 正在运行，再删除确认已中断的锁或临时文件，随后预览并重试。不能仅凭资源存在就认定完整。--no-agent-entry 跳过根检查并保留手工指导，全部资源校验仍适用。
 
-<a id="upgrade-copies"></a>
+<a id="review-resources"></a>
 
-### 审阅并升级采用副本
+### 审阅已交付的参考资料
 
-通过宿主的包管理流程安装目标版本，再审阅当前投影：
+比较安装包交付的资料与项目副本。
 
 ```sh
 npx --no-install repo-seed resources diff
@@ -146,7 +119,7 @@ missing 资源先预览 init，再创建缺失文件。different 资源由人审
 
 扩展能力时，先审阅并编辑 checks 及必需配置分区，再于 init 前比较资源。例如启用 i18n 会改变 seed-maintain-docs 的预期指导，并增加缺失的双语参考。init 创建缺失资源，保留旧 seed-maintain-docs 副本，因此需显式合入审过的差异。
 
-比较覆盖所选共享方法、Wiki 的 .belveth 资源及 OKF，排除宿主配置、根/Notes 指令、Wiki 正文、实际 Notes、归档和 Git 数据。默认术语及提示词文件可比较；其他位置的定制输入仅提示其配置路径。差异可能来自宿主编辑、包变化或能力投影变化。当前包无法识别旧的已删除或改名文件，也不能解释其归属；此类决定应核对实际采用历史和入站引用。命令不合并、覆盖或删除文件。
+比较覆盖所选共享方法、Wiki 的 `.belveth/` 资源和 OKF 规范。宿主配置、根指令及 Notes 指令、Wiki 内容、实际 Notes、归档和 Git 数据不参与比较。默认术语和提示词可比较，定制输入只展示其配置路径。
 
 ### 维护包内资源
 
@@ -182,7 +155,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 ### 共享运行配置
 
-唯一的 [.agents/repo-seed-config.yml 模板](foundation/assets/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。省略 checks 时选择 Wiki。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
+唯一的 [.agents/repo-seed-config.yml 模板](foundation/assets/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。配置文件必须显式声明 `checks` 列表。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
 
 共享文件归 foundation。退出或重新采用 i18n 只修改其分区与检查选择，保留 docs 和其他宿主设置。配对 sidecar、snapshot refs、实际 Notes 及封存清单继续作为独立数据。
 
@@ -205,7 +178,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 | `repo-seed notes seal --base <commit>` | 显式可信变更前基线；保护旧封存，只追加准备好的新记录 |
 | `repo-seed docs budgets --list` | 只读预算报告，不因超额失败 |
 
-日常检查用 `repo-seed lint`；采用翻译提示词的项目额外运行 `repo-seed i18n check-prompt`。归档检查可用 `repo-seed lint --base <commit>` 或兼容的 `DSH_ARCHIVE_BASE_REF`，命令行优先；CI 必须提供可信基线。依赖 Git 的操作要求 `--project` 指向工作树根。撤销检查仍需遵循 Notes/i18n 退出规则，不意味着可以删除历史。
+日常检查用 `repo-seed lint`；采用翻译提示词的项目额外运行 `repo-seed i18n check-prompt`。归档检查可用 `repo-seed lint --base <commit>` 或环境变量 `DSH_ARCHIVE_BASE_REF`，命令行优先；CI 必须提供可信基线。依赖 Git 的操作要求 `--project` 指向工作树根。撤销检查仍需遵循 Notes/i18n 退出规则，不意味着可以删除历史。
 
 <a id="document-checks"></a>
 

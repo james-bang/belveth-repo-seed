@@ -128,21 +128,21 @@ test('prompt contract failures identify the selected input files', t => {
 });
 
 
-test('legacy inputs remain usable only when explicitly selected', t => {
+test('custom inputs are read only when explicitly selected', t => {
   const { root, invoke, refs } = fixture(t);
   mkdirSync(join(root, 'docs/i18n'), { recursive: true });
   const template = readFileSync(resolve(import.meta.dirname, '../../../foundation/assets/references/i18n/translation-prompt.md'), 'utf8');
-  writeFileSync(join(root, 'docs/i18n/translation-prompt.md'), template.replace('# Translation Prompt', '# Translation Prompt\n\nLEGACY_SELECTED_TEMPLATE'));
-  writeFileSync(join(root, 'docs/i18n/terminology.md'), '| English | 中文 |\n|---|---|\n| UniqueDirectory | 保留旧术语标记 |\n');
+  writeFileSync(join(root, 'docs/i18n/translation-prompt.md'), template.replace('# Translation Prompt', '# Translation Prompt\n\nEXPLICIT_CUSTOM_TEMPLATE'));
+  writeFileSync(join(root, 'docs/i18n/terminology.md'), '| English | 中文 |\n|---|---|\n| UniqueDirectory | 显式定制术语标记 |\n');
   writeHostConfig(root, { i18n: { include: ['docs/guide.md'], ignore: [], excluded: [], terminology: 'docs/i18n/terminology.md', prompt: 'docs/i18n/translation-prompt.md' } });
   const config = readFileSync(join(root, '.agents/repo-seed-config.yml'));
   const record = readFileSync(join(root, 'docs/guide.i18n.yaml'));
   const beforeRefs = refs();
   const result = invoke('check-prompt', '--snapshot');
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /LEGACY_SELECTED_TEMPLATE/);
-  assert.match(result.stdout, /保留旧术语标记/);
-  assert.match(invoke('brief', 'docs/guide.md').stdout, /保留旧术语标记/);
+  assert.match(result.stdout, /EXPLICIT_CUSTOM_TEMPLATE/);
+  assert.match(result.stdout, /显式定制术语标记/);
+  assert.match(invoke('brief', 'docs/guide.md').stdout, /显式定制术语标记/);
   assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), config);
   assert.deepEqual(readFileSync(join(root, 'docs/guide.i18n.yaml')), record);
   assert.equal(refs(), beforeRefs);

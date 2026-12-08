@@ -10,7 +10,7 @@ Separate Wiki and Legacy packages duplicate installation, routing and delivery s
 
 ## Decision
 
-`@belveth/repo-seed` provides `repo-seed init`, aggregate `repo-seed lint`, pairing confirmation and archive sealing, with specialized i18n and budget operations. Each rule has one implementation that receives an explicit host root. The finite `checks` field selects built-in domains; host settings use the `docs` and `i18n` sections of `.agents/repo-seed-config.yml` under the [foundation decision](2026-11-11-document-foundation-refactor.md). Omitting checks selects Wiki. Notes remain usable without i18n.
+`@belveth/repo-seed` provides `repo-seed init`, aggregate `repo-seed lint`, pairing confirmation and archive sealing, with specialized i18n and budget operations. Each rule has one implementation that receives an explicit host root. The finite `checks` field selects built-in domains; host settings use the `docs` and `i18n` sections of `.agents/repo-seed-config.yml` under the [foundation decision](2026-11-11-document-foundation-refactor.md). The configuration requires an explicit `checks` list. Notes remain usable without i18n.
 
 Resources have one editable source in [assets](../../../../foundation/assets). Seed creates missing files, adapts actual resource links and preserves existing host files. The [root integration decision](2026-11-13-root-agent-entry.md) permits first creation or bounded appending with original bytes preserved, an explicit manual opt-out and review of differing entries; installation and checks never register Git settings. Repository-only resource verification checks actual delivery, while exit preflight retains historical protections without a general dependency traversal.
 
@@ -26,7 +26,7 @@ The [prerelease cleanup decision](../simplification/2026-11-12-prerelease-cleanu
 
 The [product identity decision](2026-11-10-repo-seed-product-identity.md) owns the Repo Seed name, package and init command. This record continues to own fixed composition, domain selection, host boundaries and the alternatives above.
 
-The [task-oriented adoption decision](2026-11-13-user-journey.md) owns fresh-init defaults, explicit check selection, actionable handoff and read-only resource comparison. Existing configurations retain the omitted-checks Wiki interpretation; fixed composition and host data ownership remain governed here.
+The [task-oriented adoption decision](2026-11-13-user-journey.md) owns fresh-init defaults, explicit check selection, actionable handoff and read-only resource comparison. This record governs fixed composition and host data ownership.
 
 ## Alternatives considered
 

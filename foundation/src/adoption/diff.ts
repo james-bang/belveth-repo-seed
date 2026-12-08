@@ -68,7 +68,7 @@ export function resourceDifferences(root: string, packageRoot: string, checks: r
     `Resources: ${count('same')} same, ${count('missing')} missing, ${count('different')} different (review required)`,
     ...comparison.entries.filter(entry => entry.state !== 'same' || requested !== undefined).map(entry => `${entry.state}\t${entry.path}${entry.diff ? '\n' + entry.diff : ''}`),
     ...comparison.customInputs.map(input => `Custom ${input.kind} input (host-owned): ${input.path}`),
-    'Read-only comparison with the current package. Differences may be host customizations, package changes or capability projection changes. Files outside the current delivery set, including removed or renamed package paths, are not classified. Review paired documents and their sidecars together; init only creates missing resources.',
+    'Read-only comparison with the current package. Differences may be host customizations, package changes or capability projection changes. The comparison includes only resources for the selected capabilities. Review paired documents and their sidecars together; init only creates missing resources.',
   ];
   return result;
 }

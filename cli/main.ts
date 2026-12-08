@@ -26,10 +26,10 @@ import { checkBudgets } from '../foundation/src/checks/docs/verify-doc-budgets.t
 import { checkResult, message, type InitGuidance, type Result } from '../foundation/src/result.ts';
 
 const checkSelection = z.array(z.enum([...capabilities.keys()])).min(1);
-const legacyWiki = capabilities.get('wiki');
-const startHint = 'Start with repo-seed init for docs' + (legacyWiki ? '; choose --pack codebase-wiki for docs and Wiki.' : '.');
+const hasWiki = capabilities.has('wiki');
+const startHint = 'Start with repo-seed init for docs' + (hasWiki ? '; choose --pack codebase-wiki for docs and Wiki.' : '.');
 const fields: Record<string, z.ZodType> = Object.assign({}, ...builtins.map(module => module.config?.fields));
-const schema = z.object({ checks: checkSelection.default(legacyWiki ? ['wiki'] : ['docs']), ...fields, docs: z.unknown().optional(), i18n: z.unknown().optional() }).strict().superRefine((config, context) => {
+const schema = z.object({ checks: checkSelection, ...fields, docs: z.unknown().optional(), i18n: z.unknown().optional() }).strict().superRefine((config, context) => {
   for (const module of builtins) module.config?.refine?.(config, context);
 });
 type Config = HostConfig;
@@ -48,13 +48,13 @@ function loadConfig(root: string, options: { pack?: string; checks?: string; ini
   let config: Config;
   if (fresh) {
     const packModule = pack === undefined ? undefined : builtins.find(module => module.config?.pack === pack);
-    const owner = packModule ?? legacyWiki;
-    const checks = selection ?? (pack !== undefined && owner ? ['docs', owner.id] : ['docs']);
+    if (pack !== undefined && !packModule) throw new Error(`Unknown Pack: ${pack}`);
+    const checks = selection ?? (packModule ? ['docs', packModule.id] : ['docs']);
     for (const id of checks) {
       const required = capabilities.get(id)!.config?.pack;
       if (required && required !== pack) throw new Error(`${id === 'wiki' ? 'Wiki' : id} selection requires --pack ${required}`);
     }
-    if (pack !== undefined && (!owner || !checks.includes(owner.id))) throw new Error(owner ? `A Pack requires ${owner.id} in --checks` : `Unknown Pack: ${pack}`);
+    if (packModule && !checks.includes(packModule.id)) throw new Error(`A Pack requires ${packModule.id} in --checks`);
     config = schema.parse({ checks, ...Object.assign({}, ...checks.map(id => capabilities.get(id)?.config?.defaults)) });
   } else {
     config = schema.parse(input);
@@ -210,7 +210,7 @@ function rootOf(command: Command, git = false): string {
 const program = new Command().name('repo-seed').description('Initialize and maintain project knowledge').version('0.1.0')
   .option('--project <dir>', 'Project directory', process.cwd()).option('--json', 'Output one JSON result')
   .exitOverride().configureOutput({ writeErr: () => {} })
-  .addHelpText('after', '\nStart with init for existing docs.' + (legacyWiki ? ' Use init --pack codebase-wiki for docs and Wiki.' : '')
+  .addHelpText('after', '\nStart with init for existing docs.' + (hasWiki ? ' Use init --pack codebase-wiki for docs and Wiki.' : '')
     + '\nFor bilingual maintenance use init --checks docs,i18n. Available capabilities: ' + [...capabilities.keys()].join(', ') + '.');
 program.command('init').description('Adopt resources and append root instructions while preserving host content').option('--checks <names>', 'Comma-separated capabilities for first adoption: ' + [...capabilities.keys()].join(',')).option('--pack <name>', 'Starter pack').option('--dry-run', 'Plan without writing').option('--no-agent-entry', 'Deliver resources only; retain manual root integration')
   .action((options, command) => output(seed(rootOf(command), options, command.getOptionValueSourceWithGlobals('project') !== 'cli')));

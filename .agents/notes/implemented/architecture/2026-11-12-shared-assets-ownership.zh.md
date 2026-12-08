@@ -12,7 +12,7 @@ Status: implemented
 
 [项目架构](../../../../docs/architecture.zh.md)将 references/、skills/ 和 repo-seed-config.yml 置于 foundation/assets 下。Notes 格式、分类、已实现记录维护及归档规则归 references/notes，可执行检查仍归 modules/notes/src。该模块只为新宿主创建简短读取入口及初始归档状态；当前树或可信基线已有记录而状态缺失时，在写入资源前失败。 CLI 用同一静态投影完成首次交付及资源比较。仅初始化要求模块准备宿主状态。模块未贡献根入口时，保留已有根文件或缺席状态。
 
-根 .agents/references 与 .agents/skills 下的各项分别链接所属的 Foundation 或模块。实际配置、Notes 及冻结归档保留实文件与宿主归属。核对位置相关链接及配对元数据后，原有 38 个共享文件没有实质定制。下游宿主仍获得普通资源副本，迁移时审查自身定制。
+根 .agents/references 与 .agents/skills 下的各项分别链接所属的 Foundation 或模块。实际配置、Notes 及冻结归档保留实文件与宿主归属。核对位置相关链接及配对元数据后，原有 38 个共享文件没有实质定制。宿主获得普通资源副本，可用 `resources diff` 审阅定制。
 
 根 docs/i18n 范围及活动导航只选择实际源路径一次。工作树与 cached 配对检查因此使用同一路径，无须通用 Markdown 别名解析器。选定翻译输入仅在逻辑路径及解析后的路径都位于项目内时允许经过别名。配置加载、初始化及其他项目路径写入保留软链接拒绝。局部 Skill 元数据检查将源路径映射到已发现 Skills，并报告实际受检路径。日常资源检查拒绝别名类型或目标被改动，并保护宿主目录及配置的实体归属。
 

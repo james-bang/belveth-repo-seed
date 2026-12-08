@@ -10,7 +10,7 @@ Wiki 与 Legacy 分包重复维护安装、路由和交付状态。固定组合�
 
 ## 决定
 
-`@belveth/repo-seed` 提供 `repo-seed init`、聚合 `repo-seed lint`、配对确认和归档封存，以及专项 i18n 与预算操作。每项规则只有一份实现，并接收明确宿主根目录。有限的 `checks` 字段选择内置领域，宿主设置按[基础能力决定](2026-11-11-document-foundation-refactor.zh.md)使用 `.agents/repo-seed-config.yml` 的 `docs` 与 `i18n` 分区。省略 `checks` 时选择 Wiki。Notes 仍可独立于 i18n 使用。
+`@belveth/repo-seed` 提供 `repo-seed init`、聚合 `repo-seed lint`、配对确认和归档封存，以及专项 i18n 与预算操作。每项规则只有一份实现，并接收明确宿主根目录。有限的 `checks` 字段选择内置领域，宿主设置按[基础能力决定](2026-11-11-document-foundation-refactor.zh.md)使用 `.agents/repo-seed-config.yml` 的 `docs` 与 `i18n` 分区。配置必须显式包含 `checks` 列表。Notes 仍可独立于 i18n 使用。
 
 资源在 [assets](../../../../foundation/assets) 保留唯一可编辑源。seed 创建缺失文件、适配真实资源链接，并保留已有宿主文件。[根指令合入决定](2026-11-13-root-agent-entry.zh.md)允许首次创建或有边界地追加，保留原字节，并提供显式手工退出与差异审阅；安装和检查不注册 Git 设置。仓库专用资源验证检查实际交付，退出预检保留历史保护，无须通用依赖遍历。
 
@@ -26,7 +26,7 @@ Pack 资源使用相对路径直接对应生成内容树的普通 Markdown/YAML 
 
 [产品命名决定](2026-11-10-repo-seed-product-identity.zh.md)维护 Repo Seed 产品名、包名和 init 命令。本记录继续维护固定组合、领域选择、宿主边界及上述替代方案。
 
-[按任务接入决定](2026-11-13-user-journey.zh.md)维护首次 init 默认值、显式检查选择、可执行交接及只读资源比较。已有配置保留省略 checks 时选择 Wiki 的解释，固定组合及宿主数据归属仍由本记录维护。
+[按任务接入决定](2026-11-13-user-journey.zh.md)维护首次 init 默认值、显式检查选择、可执行交接及只读资源比较。固定组合及宿主数据归属仍由本记录维护。
 
 ## 曾考虑的替代方案
 
