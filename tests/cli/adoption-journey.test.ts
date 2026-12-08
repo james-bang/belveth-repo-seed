@@ -26,6 +26,7 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     { args: ['--pack', 'codebase-wiki'], checks: ['docs', 'wiki'] },
     { args: ['--checks', 'wiki', '--pack', 'codebase-wiki'], checks: ['wiki'] },
     { args: ['--checks', 'docs,notes'], checks: ['docs', 'notes'] },
+    { args: ['--checks', 'notes'], checks: ['notes'] },
     { args: ['--checks', 'i18n'], checks: ['i18n'] },
     { args: ['--checks', 'docs,wiki,notes,i18n', '--pack', 'codebase-wiki'], checks: ['docs', 'wiki', 'notes', 'i18n'] },
   ];
@@ -48,6 +49,7 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     assert.deepEqual(parse(configuration.toString()).checks, checks);
     assert.equal(existsSync(join(root, 'wiki')), checks.includes('wiki'));
     assert.equal(existsSync(join(root, '.agents/references/wiki/SCHEMA.md')), checks.includes('wiki'));
+    assert.equal(existsSync(join(root, '.agents/references/okf.md')), checks.includes('wiki') || checks.includes('notes'));
     assert.equal(existsSync(join(root, '.agents/notes')), checks.includes('notes'));
     assert.equal(existsSync(join(root, '.agents/skills/seed-translate-docs')), checks.includes('i18n'));
     assert.equal(run(['init', ...args]).code, 0);

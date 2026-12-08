@@ -125,7 +125,7 @@ The comparison covers selected shared methods, Wiki references in `.agents/refer
 
 The [resource overview](foundation/assets/README.md) describes resource ownership by purpose, host destinations and maintenance checks.
 
-Read the [OKF contract](foundation/assets/references/okf.md) for shared knowledge rules. The [Wiki references](modules/wiki/assets/references/wiki/SCHEMA.md) own the authoring procedures and page templates. Init delivers them to `.agents/references/wiki/`. The two starter pages in `modules/wiki/assets/pack/` go to `content.dir`. Init creates missing files and preserves existing host files on repeat runs.
+Notes and Wiki share the [OKF contract](foundation/assets/references/okf.md), delivered to `.agents/references/okf.md`. The [Wiki references](modules/wiki/assets/references/wiki/SCHEMA.md) own the authoring procedures and page templates. Init delivers them to `.agents/references/wiki/`. The two starter pages in `modules/wiki/assets/pack/` go to `content.dir`. Init creates missing files and preserves existing host files on repeat runs.
 
 <a id="configure-checks"></a>
 
@@ -206,7 +206,7 @@ Prompt checks read both selected inputs and can validate defaults without config
 
 ### Notes and archive baselines
 
-The `modules/notes/assets/references/notes/README.md` own lifecycle and semantic review. Notes checks validate lifecycle/class paths, primary records with opaque same-stem attachments, and primary headers/sections; i18n independently validates selected pairs. Findings identify project-relative files and original physical lines, excluding fenced examples from section checks. Archives preserve a primary record and all its attachments as one sealed group. Missing classes need no placeholder directories; checks validate files in every present class and never repair records. Follow the `modules/notes/assets/skills/seed-notes-archive/SKILL.md` before sealing.
+The [Notes rules](modules/notes/assets/references/notes/README.md) define the lifecycle and review process. Notes checks validate directory classification, primary OKF `Decision` metadata and sections, and same-stem attachments. i18n independently validates selected pairs. Findings identify project-relative files and original physical lines, excluding fenced examples from section checks. Archives preserve a primary record and all its attachments as one sealed group. Missing classes need no placeholder directories; checks validate files in every present class and never repair records. Follow the `modules/notes/assets/skills/seed-notes-archive/SKILL.md` before sealing.
 
 Archive verification selects --base before DSH_ARCHIVE_BASE_REF and defaults to committed HEAD only for local read-only checks. CI and sealing require an explicit trusted pre-change commit. Empty, zero and unreadable baselines fail; a valid commit without a manifest is the empty initial baseline. To detect content and manifest tampering already committed into HEAD, use an earlier trusted baseline. Adoption preserves existing archive and manifest bytes; only a new host starts with an empty manifest. Sealing validates every existing seal before appending new hashes and never overwrites a changed seal.
 

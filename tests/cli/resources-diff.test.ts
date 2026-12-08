@@ -94,7 +94,7 @@ test('static comparison excludes host content and history while identifying cust
   assert.ok(result.result.resources.entries.every((entry: any) => !/repo-seed-config|^AGENTS|^\.agents\/notes\/|^wiki\/|terms\/custom|prompts\/custom/.test(entry.path)));
   const wikiReference = '.agents/references/wiki/SCHEMA.md';
   assert.equal(result.result.resources.entries.find((entry: any) => entry.path === wikiReference).state, 'same');
-  assert.ok(result.result.resources.entries.some((entry: any) => entry.path === '.agents/references/okf.md'));
+  assert.equal(result.result.resources.entries.filter((entry: any) => entry.path === '.agents/references/okf.md').length, 1);
   assert.deepEqual(result.result.resources.customInputs, [{ kind: 'terminology', path: 'terms/custom.md' }, { kind: 'prompt', path: 'prompts/custom.md' }]);
   for (const path of ['.agents/repo-seed-config.yml', 'wiki/OVERVIEW.md', 'terms/custom.md', '../outside.md']) assert.equal(run(['resources', 'diff', path]).code, 2);
   assert.deepEqual(snapshot(root), before);

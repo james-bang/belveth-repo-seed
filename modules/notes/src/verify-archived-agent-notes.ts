@@ -64,7 +64,6 @@ export function checkArchive(root: string, writeMode = false, base?: string): Re
 const archiveRoot = resolve(root, '.agents/notes/archived')
 const manifestPath = resolve(archiveRoot, 'manifest.json')
 const { artifacts, errors } = readArchiveArtifacts(root)
-errors.push(...validateArchiveArtifacts(artifacts))
 
 if (realpathSync(runGit(root, ['rev-parse', '--show-toplevel'], 'locate Git root').toString().trim()) !== realpathSync(root)) throw new Error('--project must name the Git worktree root')
 
@@ -83,6 +82,7 @@ if (existsSync(manifestPath)) {
 const baselineRef = base ?? process.env.DSH_ARCHIVE_BASE_REF ?? 'HEAD'
 if ((writeMode || process.env.CI) && base === undefined && process.env.DSH_ARCHIVE_BASE_REF === undefined) throw new Error('Notes archive requires an explicit trusted --base commit')
 const baseline = readArchiveBaseline(root, baselineRef)
+errors.push(...validateArchiveArtifacts(artifacts, baseline.files))
 errors.push(...validateArchiveManifestExtension(baseline, manifest))
 
 const extended = extendArchiveManifest(manifest, artifacts)

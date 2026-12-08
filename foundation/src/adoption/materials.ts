@@ -5,7 +5,15 @@ import { readPack } from './read-tree.ts';
 import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from '../formats/markdown.ts';
 import { adaptTranslationPairingRecord } from '../i18n/translation-pairing-record.ts';
 
-export const OKF_REFERENCE = '.agents/references/okf.md';
+const OKF_REFERENCE = '.agents/references/okf.md';
+
+export function okfReferenceAssets(packageRoot: string) {
+  const source = projectPath(packageRoot, 'foundation/assets/references/okf.md');
+  return {
+    files: new Map<string, Buffer>([[OKF_REFERENCE, readFileSync(source)]]),
+    comparable: new Map([[OKF_REFERENCE, source]]),
+  };
+}
 
 /** Project standalone capability sections without changing authored Markdown inside them. */
 function materialContent(source: string, checks: readonly string[], path: string): string {

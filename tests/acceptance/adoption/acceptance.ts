@@ -337,14 +337,10 @@ try {
         const proposed = '.agents/notes/proposed/process/2026-09-16-local-checks'
         const implemented = proposed.replace('/proposed/', '/implemented/')
         const archived = proposed.replace('/proposed/', '/archived/')
-        const noteEnglish = '# Agent Note: Local checks\n\nStatus: proposed\n\n## Problem\n\nThe fixture needs reproducible checks.\n\n## Proposal\n\nRun local business tests.\n\n## Alternatives considered\n\nExternal service: unavailable in the isolated fixture.\n\n## Acceptance criteria\n\nThe Python tests pass.\n\n## Risks\n\nThis is an exercise, not product history.\n'
-        const noteChinese = '# Agent Note: 本地检查\n\nStatus: proposed\n\n## 问题\n\n样例需要可重复的检查。\n\n## 提案\n\n运行本地业务测试。\n\n## 曾考虑的替代方案\n\n外部服务：隔离样例不可用。\n\n## 验收标准\n\nPython 测试通过。\n\n## 风险\n\n这是演练，不是产品历史。\n'
+        const noteEnglish = '---\ntype: Decision\ntitle: Local checks\ndecision_status: proposed\n---\n\n## Problem\n\nThe fixture needs reproducible checks.\n\n## Proposal\n\nRun local business tests.\n\n## Alternatives considered\n\nExternal service: unavailable in the isolated fixture.\n\n## Acceptance criteria\n\nThe Python tests pass.\n\n## Risks\n\nThis is an exercise, not product history.\n'
+        const noteChinese = '---\ntype: Decision\ntitle: 本地检查\ndecision_status: proposed\n---\n\n## 问题\n\n样例需要可重复的检查。\n\n## 提案\n\n运行本地业务测试。\n\n## 曾考虑的替代方案\n\n外部服务：隔离样例不可用。\n\n## 验收标准\n\nPython 测试通过。\n\n## 风险\n\n这是演练，不是产品历史。\n'
         if (bilingual) pair(root, proposed + '.md', noteEnglish, noteChinese)
         else write(root, proposed + '.md', noteEnglish)
-        if (bilingual) for (const suffix of noteBodies) {
-          const body = readFileSync(join(root, proposed + suffix), 'utf8')
-          write(root, proposed + suffix, body.replace(/([^\n]+\n\n)(Status: proposed\n\n)/, '$2$1'))
-        }
         if (bilingual) run(root, 'confirm proposed note', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', proposed + '.md'])
         check(root, 'proposed note aggregate')
         if (bilingual) {
@@ -357,7 +353,7 @@ try {
         for (const suffix of noteFiles) renameSync(join(root, proposed + suffix), join(root, implemented + suffix))
         for (const suffix of noteBodies) {
           write(root, implemented + suffix, readFileSync(join(root, implemented + suffix), 'utf8')
-            .replace('Status: proposed', 'Status: implemented').replace('## Proposal', '## Decision').replace('## Acceptance criteria', '## Consequences').replace('## Risks', '## Testing')
+            .replace('decision_status: proposed', 'decision_status: implemented').replace('## Proposal', '## Decision').replace('## Acceptance criteria', '## Consequences').replace('## Risks', '## Testing')
             .replace('## 提案', '## 决定').replace('## 验收标准', '## 后果').replace('## 风险', '## 测试')
             .replace('Run local business tests.', 'The fixture runs local business tests.').replace('运行本地业务测试。', '样例运行本地业务测试。')
             .replace('This is an exercise, not product history.', 'The isolated Python tests pass; no remote service is covered.').replace('这是演练，不是产品历史。', '隔离 Python 测试通过，未覆盖远端服务。'))
@@ -376,7 +372,7 @@ try {
         for (const suffix of noteBodies) {
           const body = readFileSync(join(root, implemented + suffix), 'utf8')
             .replaceAll('2026-09-16-local-checks', '2026-09-16-broader-integers')
-            .replace('Status: implemented', 'Status: rejected — bool must not be accepted as int')
+            .replace('decision_status: implemented', 'decision_status: rejected\nrejection_reason: bool must not be accepted as int')
             .replace('## Decision', '## Proposal').replace('## 决定', '## 提案')
             .replace('The fixture runs local business tests.', 'Use isinstance for integer validation.').replace('样例运行本地业务测试。', '使用 isinstance 校验整数。')
           write(root, rejected + suffix, body + (suffix === '.md'
@@ -387,7 +383,7 @@ try {
         const obsolete = rejected.replace('broader-integers', 'duplicate-local-checks')
         for (const suffix of noteBodies) write(root, obsolete + suffix, readFileSync(join(root, rejected + suffix), 'utf8')
           .replaceAll('2026-09-16-broader-integers', '2026-09-16-duplicate-local-checks')
-          .replace('Status: rejected — bool must not be accepted as int', 'Status: rejected — duplicate local fixture proposal; current owner retains all rationale')
+          .replace('decision_status: rejected\nrejection_reason: bool must not be accepted as int', 'decision_status: rejected\nrejection_reason: duplicate local fixture proposal; current owner retains all rationale')
           .replace('Use isinstance for integer validation.', 'Create a second copy of the local test-command record.')
           .replace('使用 isinstance 校验整数。', '为本地测试命令建立第二份记录。')
           .replace('Keep this rejected proposal: accepting bool as int remains a tempting compatibility mistake, demonstrated by the boolean rejection test.', 'Delete this duplicate: the current local-check owner retains the complete reason and alternatives; this copy adds no independent guardrail.')
@@ -399,7 +395,7 @@ try {
         run(root, 'commit implemented note', ['git', 'commit', '-m', 'record isolated local test decision'])
         mkdirSync(dirname(join(root, archived)), { recursive: true })
         for (const suffix of noteFiles) renameSync(join(root, implemented + suffix), join(root, archived + suffix))
-        for (const suffix of noteBodies) write(root, archived + suffix, readFileSync(join(root, archived + suffix), 'utf8').replace('Status: implemented\n', 'Status: implemented\nArchived: 2026-09-16\n'))
+        for (const suffix of noteBodies) write(root, archived + suffix, readFileSync(join(root, archived + suffix), 'utf8').replace('decision_status: implemented\n', 'decision_status: implemented\narchive_date: 2026-09-16\n'))
         const basename = archived.split('/').at(-1)!
         if (bilingual) write(root, archived + '.i18n.yaml', ['.md', '.zh.md'].map(suffix => {
           const bytes = readFileSync(join(root, archived + suffix))

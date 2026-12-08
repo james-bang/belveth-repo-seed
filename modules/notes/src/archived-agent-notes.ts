@@ -1,9 +1,9 @@
 /** Pure archive-format and immutable-manifest helpers. */
 
 import { createHash } from 'node:crypto'
-import { basename } from 'node:path'
 import { noteRecordFiles, noteRecordSource } from './record-files.ts'
 import { AGENT_NOTE_CLASSES } from './agent-note-tree.ts'
+import { checkDecisionFrontmatter } from './decision-frontmatter.ts'
 
 /** Versioned fields in the frozen-content manifest. */
 export interface ArchiveManifest {
@@ -64,47 +64,21 @@ export function validateArchiveManifestExtension(
   return errors
 }
 
-function validDate(value: string): boolean {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
-  if (match === null) return false
-  const year = Number(match[1])
-  const month = Number(match[2])
-  const day = Number(match[3])
-  const date = new Date(Date.UTC(year, month - 1, day))
-  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
-}
-
-function validateHeader(path: string, content: Buffer, sourceBase: string): string[] {
-  const errors: string[] = []
-  const lines = content.toString('utf8').split('\n')
-  if (!/^# Agent Note: \S/.test(lines[0] ?? '')) errors.push(`${path}: line 1 must be \`# Agent Note: <title>\``)
-  if (lines[1] !== '') errors.push(`${path}: line 2 must be blank`)
-  if (lines[2] !== 'Status: implemented') errors.push(`${path}: line 3 must be \`Status: implemented\``)
-  const archived = /^Archived: (\d{4}-\d{2}-\d{2})$/.exec(lines[3] ?? '')?.[1]
-  if (archived === undefined || !validDate(archived)) {
-    errors.push(`${path}: line 4 must be \`Archived: YYYY-MM-DD\` with a valid date`)
-  } else if (archived < sourceBase.slice(0, 10)) {
-    errors.push(`${path}: archive date ${archived} predates the note filename`)
-  }
-  if (lines[4] !== '') errors.push(`${path}: line 5 must be blank`)
-  return errors
-}
-
 /** Validate machine metadata of related Note documents selected by the application. */
 export function validateArchiveDocuments(documents: ReadonlyMap<string, Buffer>): string[] {
   const errors: string[] = []
   const dates = new Set<string>()
   for (const [path, content] of documents) {
-    errors.push(...validateHeader(path, content, basename(path)))
-    const date = /^Archived: (\d{4}-\d{2}-\d{2})$/m.exec(content.toString('utf8'))?.[1]
-    if (date !== undefined) dates.add(date)
+    const { archiveDate, diagnostics } = checkDecisionFrontmatter(content.toString('utf8'), path, 'archived')
+    errors.push(...diagnostics.map(finding => `${finding.file}:${finding.line}: ${finding.message}`))
+    if (archiveDate !== undefined) dates.add(archiveDate)
   }
   if (dates.size > 1) errors.push(`${[...documents.keys()].join(', ')}: related Note archive dates differ`)
   return errors
 }
 
-/** Validate the closed kind tree and primary metadata; attachment bytes are opaque. */
-export function validateArchiveArtifacts(artifacts: ReadonlyMap<string, Buffer>): string[] {
+/** Validate the tree and new primary metadata. Trusted seals protect existing bytes. */
+export function validateArchiveArtifacts(artifacts: ReadonlyMap<string, Buffer>, baselineFiles: ArchiveManifest['files']): string[] {
   const { records, errors } = noteRecordFiles(artifacts.keys())
   for (const path of artifacts.keys()) {
     const parts = path.split('/')
@@ -113,7 +87,7 @@ export function validateArchiveArtifacts(artifacts: ReadonlyMap<string, Buffer>)
   }
   for (const source of records.keys()) {
     const content = artifacts.get(source)
-    if (content !== undefined) errors.push(...validateArchiveDocuments(new Map([[source, content]])))
+    if (content !== undefined && !Object.hasOwn(baselineFiles, source)) errors.push(...validateArchiveDocuments(new Map([[source, content]])))
   }
   return errors
 }

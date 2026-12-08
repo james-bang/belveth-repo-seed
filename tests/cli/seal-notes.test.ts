@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
-import { extendArchiveManifest } from '../../modules/notes/src/archived-agent-notes.ts'
+import { extendArchiveManifest, renderArchiveManifest } from '../../modules/notes/src/archived-agent-notes.ts'
 import { gitBlobHash } from '../../foundation/src/workspace/git.ts'
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js')
@@ -18,25 +18,28 @@ function fixture(t: { after: (cleanup: () => void) => void }, bilingual = true) 
   writeFileSync(join(root, '.agents/notes/archived/AGENTS.md'), '# Frozen records\n')
   writeFileSync(join(root, manifest), '{"version":1,"files":{}}\n')
   writeFileSync(join(root, '.agents/repo-seed-config.yml'), `checks: [notes${bilingual ? ', i18n' : ''}]\n${bilingual ? 'i18n:\n  include: [".agents/notes/implemented/**/*.md"]\n  ignore: [".agents/notes/archived/**"]\n  excluded: []\n' : ''}`)
-  for (const args of [['init', '--quiet'], ['add', '.'], ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Baseline']]) {
-    const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' })
-    assert.equal(result.status, 0, result.stderr)
+  const commit = (message: string) => {
+    for (const args of [['add', '.'], ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', message]]) {
+      const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' })
+      assert.equal(result.status, 0, result.stderr)
+    }
   }
+  assert.equal(spawnSync('git', ['init', '--quiet'], { cwd: root }).status, 0)
+  commit('Baseline')
   const write = (suffix: string, text: string) => writeFileSync(join(root, `${prefix}${stem}${suffix}`), text)
   const read = (suffix: string) => readFileSync(join(root, `${prefix}${stem}${suffix}`), 'utf8')
-  write('.md', `# Agent Note: Example\n\nStatus: implemented\nArchived: 2026-11-12\n\nEnglish | [中文](${stem}.zh.md)\n\n## Problem\n\nText.\n`)
-  write('.zh.md', `# Agent Note: 示例\n\nStatus: implemented\nArchived: 2026-11-12\n\n[English](${stem}.md) | 中文\n\n## 问题\n\n正文。\n`)
+  write('.md', `---\ntype: Decision\ntitle: Example\ndecision_status: implemented\narchive_date: 2026-11-12\n---\n\nEnglish | [中文](${stem}.zh.md)\n\n## Problem\n\nText.\n`)
+  write('.zh.md', `---\ntype: Decision\ntitle: 示例\ndecision_status: implemented\narchive_date: 2026-11-12\n---\n\n[English](${stem}.md) | 中文\n\n## 问题\n\n正文。\n`)
   const record = () => write('.i18n.yaml', `${stem}.md: ${gitBlobHash(Buffer.from(read('.md')))}\n${stem}.zh.md: ${gitBlobHash(Buffer.from(read('.zh.md')))}\n`)
   record()
   const seal = () => spawnSync(process.execPath, [cli, '--project', root, 'notes', 'seal', '--base', 'HEAD'], { encoding: 'utf8' })
-  return { root, read, write, record, seal }
+  return { root, read, write, record, seal, commit }
 }
 
 test('archive preparation uses original active scope and accepts a complete selected pair', t => {
   const f = fixture(t)
   assert.equal(f.seal().status, 0)
   const before = readFileSync(join(f.root, manifest))
-  // Frozen bodies are opaque even when translation validation would reject them.
   assert.equal(f.seal().status, 0)
   assert.deepEqual(readFileSync(join(f.root, manifest)), before)
 })
@@ -62,7 +65,7 @@ for (const suffix of ['.md', '.zh.md']) {
   })
   test(`archive preparation rejects a missing ${suffix} switcher after hash confirmation`, t => {
     const f = fixture(t)
-    f.write(suffix, f.read(suffix).split('\n').filter((_, line) => line !== 5).join('\n'))
+    f.write(suffix, f.read(suffix).replace(/^.*\|.*\n/m, ''))
     f.record()
     const result = f.seal()
     assert.equal(result.status, 1)
@@ -71,7 +74,7 @@ for (const suffix of ['.md', '.zh.md']) {
 }
 test('archive preparation rejects inconsistent related Note metadata after hash confirmation', t => {
   const f = fixture(t)
-  f.write('.zh.md', f.read('.zh.md').replace('Archived: 2026-11-12', 'Archived: 2026-11-13'))
+  f.write('.zh.md', f.read('.zh.md').replace('archive_date: 2026-11-12', 'archive_date: 2026-11-13'))
   f.record()
   const result = f.seal()
   assert.equal(result.status, 1)
@@ -112,15 +115,33 @@ test('hand-written new seals cannot bypass selected pair preparation', t => {
   assert.deepEqual(readFileSync(join(f.root, manifest)), before)
 })
 
+test('legacy archive bytes require a matching seal in the trusted baseline', t => {
+  const f = fixture(t)
+  f.write('.md', '# Agent Note: Historical example\n\nStatus: implemented\nArchived: 2026-11-12\n\n## Problem\n\nHistorical body.\n')
+  const suffixes = ['.md', '.zh.md', '.i18n.yaml']
+  const artifacts = new Map(suffixes.map(suffix => [`process/${stem}${suffix}`, Buffer.from(f.read(suffix))]))
+  const seals = extendArchiveManifest({ version: 1, files: {} }, artifacts)
+  writeFileSync(join(f.root, manifest), renderArchiveManifest(seals.files))
+  const before = readFileSync(join(f.root, manifest))
+
+  const rejected = f.seal()
+  assert.equal(rejected.status, 1, rejected.stdout + rejected.stderr)
+  assert.match(rejected.stdout, /frontmatter/)
+  assert.deepEqual(readFileSync(join(f.root, manifest)), before)
+
+  f.commit('Historical sealed record')
+  const trusted = f.seal()
+  assert.equal(trusted.status, 0, trusted.stdout + trusted.stderr)
+  assert.deepEqual(readFileSync(join(f.root, manifest)), before)
+  for (const [path, bytes] of artifacts) assert.deepEqual(readFileSync(join(f.root, '.agents/notes/archived', path)), bytes)
+})
+
 test('committed frozen attachments are not translated when i18n is later selected', t => {
   const f = fixture(t, false)
   f.write('.zh.md', 'inactive translation')
   f.write('.i18n.yaml', 'inactive record')
   assert.equal(f.seal().status, 0)
-  for (const args of [['add', '.'], ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Sealed record']]) {
-    const result = spawnSync('git', args, { cwd: f.root, encoding: 'utf8' })
-    assert.equal(result.status, 0, result.stderr)
-  }
+  f.commit('Sealed record')
   writeFileSync(join(f.root, '.agents/repo-seed-config.yml'), 'checks: [notes, i18n]\ni18n:\n  include: [".agents/notes/implemented/**/*.md"]\n  ignore: [".agents/notes/archived/**"]\n  excluded: []\n')
   const before = readFileSync(join(f.root, manifest))
   assert.equal(f.seal().status, 0)

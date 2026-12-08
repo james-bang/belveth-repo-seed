@@ -26,9 +26,9 @@ export function sealNotes(root: string, base: string, config: { checks: string[]
     return existsSync(file) && statSync(file).isFile()
   }
   const checked: string[] = []
-  for (const [source, files] of groups.records) {
+  for (const source of groups.records.keys()) {
     // Sealed history is verified by immutable hashes, independently of active i18n policy.
-    if (files.every(file => file in baseline.files)) continue
+    if (Object.hasOwn(baseline.files, source)) continue
     const logicalSource = `${logicalPrefix}${source}`
     if (!isTranslationPairSource(logicalSource)) continue
     const paths = translationPairPaths(source)

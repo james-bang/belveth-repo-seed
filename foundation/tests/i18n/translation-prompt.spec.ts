@@ -200,6 +200,18 @@ describe('translation response sections', () => {
     ].join('\n'))
   })
 
+  it('places the target switcher after the YAML title of an OKF decision', () => {
+    const frontmatter = '---\ntype: Decision\ntitle: 可比的示例\ndecision_status: implemented\n---'
+    const body = '## 问题\n\n示例各自使用不同的标题。'
+    const response = renderTranslationResponse({
+      translation: body,
+      review: '- 无修正',
+      final: `${frontmatter}\n\nEnglish | [中文](agent-note.zh.md)\n\n${body}`,
+    })
+    expect(consumeTranslationResponse(response, { sourceLanguage: 'English', sourceFilename: 'agent-note.md' }).final)
+      .toBe(`${frontmatter}\n\n[English](agent-note.md) | 中文\n\n${body}\n`)
+  })
+
   it('rejects unterminated YAML frontmatter before the target H1', () => {
     const response = renderTranslationResponse({
       translation: '# 指南\n\n初稿。',

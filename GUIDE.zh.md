@@ -147,7 +147,7 @@ missing 资源先预览 init，再创建缺失文件。different 资源由人审
 
 [资源入口](foundation/assets/README.zh.md)说明 按用途划分的资源归属、宿主交付位置及维护检查。
 
-共享知识规则见 [OKF 规范](foundation/assets/references/okf.md)。[Wiki 参考资料](modules/wiki/assets/references/wiki/SCHEMA.md)维护编写流程与页面模板，init 将其交付到 `.agents/references/wiki/`。`modules/wiki/assets/pack/` 下的两份起始页面进入 `content.dir`。init 创建缺失文件，重复运行时保留宿主已有文件。
+Notes 和 Wiki 共用 [OKF 规范](foundation/assets/references/okf.md)，交付到 `.agents/references/okf.md`。[Wiki 参考资料](modules/wiki/assets/references/wiki/SCHEMA.md)维护编写流程与页面模板，init 将其交付到 `.agents/references/wiki/`。`modules/wiki/assets/pack/` 下的两份起始页面进入 `content.dir`。init 创建缺失文件，重复运行时保留宿主已有文件。
 
 <a id="configure-checks"></a>
 
@@ -228,7 +228,7 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 ### Notes 与归档基线
 
-`modules/notes/assets/references/notes/README.zh.md`维护生命周期与语义审查。Notes 检查验证生命周期/分类路径、主记录与不解释内容的同名前缀附件，以及主记录标题/章节；i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循`modules/notes/assets/skills/seed-notes-archive/SKILL.md`。
+[Notes 规则](modules/notes/assets/references/notes/README.zh.md)定义生命周期与审查流程。Notes 检查验证目录分类、主记录的 OKF `Decision` 元数据与章节，以及同名前缀附件。i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循`modules/notes/assets/skills/seed-notes-archive/SKILL.md`。
 
 归档验证优先选择 --base，其次为 DSH_ARCHIVE_BASE_REF，仅在本地只读检查时默认使用已提交 HEAD。CI 与封存必须指定可信的变更前提交。空值、零值及不可读基线会失败；不含清单的有效提交代表初始空基线。若正文与清单篡改已提交进 HEAD，需使用更早的可信基线才能识别。接入保留已有归档与清单字节，仅新宿主从空清单开始。封存先校验每个已有封存，再追加新哈希，不覆盖变化的封存。
 

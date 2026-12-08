@@ -47,9 +47,9 @@ The `architecture` / `process` line: **architecture** is about the source we shi
 
 Archive an implemented Agent Note when the shipped decision is complete and its rationale is unlikely to guide future work. Keep it active when its alternatives, ownership boundary, negative guarantee, durable or wire semantics, security rule, or reintroduction condition remains useful. Never archive a proposed note: reject an obsolete proposal. Keep a rejected note only while it prevents a plausible mistake; otherwise delete the primary record and all same-stem attachments together. Use the calibrated [`seed-notes-archive`](../../skills/seed-notes-archive/SKILL.md) workflow rather than word count, age, or a target quota.
 
-The archive is path-encoded as `archived/{class}/yyyy-mm-dd-topic-title.md`; `implemented` is deliberately absent because only implemented notes can enter it. Move the primary record and all same-stem attachments together, retain `Status: implemented`, and insert `Archived: YYYY-MM-DD` immediately below that status in the primary. Repair or delete active inbound links. Preserve the text of the primary record apart from its archive date.
+The archive is path-encoded as `archived/{class}/yyyy-mm-dd-topic-title.md`; `implemented` is deliberately absent because only implemented notes can enter it. Move the primary record and all same-stem attachments together, keep `decision_status: implemented` and add `archive_date: YYYY-MM-DD` to the primary frontmatter. Repair or delete active inbound links. Preserve the text of the primary record apart from its archive date.
 
-Once sealed, every archived file is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../../src/verify-archived-agent-notes.ts) enforces the closed class tree, primary records with opaque attachments, primary archive metadata, and the append-only SHA-256 manifest against a trusted pre-change commit. Sealed records cannot gain attachments. Frozen history preserves evidence without the factual, translation, and link maintenance cost of active guidance. Continuing ordinary checks or allowing factual refreshes would recreate that burden and blur historical truth; deleting every completed note would erase useful evidence. Search the archive explicitly when investigating history rather than treating it as the active decision inventory.
+Once sealed, every archived file is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../../src/verify-archived-agent-notes.ts) enforces the closed class tree, primary records with opaque attachments, new records’ archive metadata, and the append-only SHA-256 manifest against a trusted pre-change commit. Sealed records cannot gain attachments. Frozen history preserves evidence without the factual, translation, and link maintenance cost of active guidance. Continuing ordinary checks or allowing factual refreshes would recreate that burden and blur historical truth; deleting every completed note would erase useful evidence. Search the archive explicitly when investigating history rather than treating it as the active decision inventory.
 
 <a id="when-to-write-one"></a>
 
@@ -81,25 +81,21 @@ Full Notes exit requires no active records, no current archived artifacts, no cu
 
 ## The file format
 
-Every active Agent Note follows one in-file format, enforced by `repo-seed lint` ([`verify-agent-note-format`](../../../src/verify-agent-note-format.ts), part of `test:docs`). Canonical headers and lifecycle sections prevent copied templates and lifecycle moves from leaving mixed formats; header-only normalization would leave body ambiguity, while a rigid complete template would erase necessary technical sections. Folder-checked status and the title prefix keep files self-describing outside the tree; filename dates and Git history carry chronology. A single README keeps the contract discoverable, and mechanical checks enforce what conventions alone can miss. Archived notes retain the format they had when sealed plus the archive-date line above.
+An active Agent Note is an OKF Markdown document with YAML frontmatter. [Notes lint](../../../src/verify-agent-note-format.ts) checks its metadata against the lifecycle directory and checks the required body sections.
 
-### The header block
+### Frontmatter
 
-The first three lines of every Agent Note are exactly:
-
-```markdown
-# Agent Note: <title>
-
-Status: <status>
+```yaml
+---
+type: Decision
+title: <title>
+decision_status: implemented
+---
 ```
 
-followed by a blank line. The `Status:` value is one of three forms, and must agree with the lifecycle folder the file sits in — the gate cross-checks them:
+Use `type: Decision`, a nonempty `title`, and a `decision_status` matching the directory: `proposed`, `implemented` or `rejected`. A rejected Note also requires a nonempty `rejection_reason`.
 
-- `Status: proposed`
-- `Status: implemented`
-- `Status: rejected — <why, in one line>`
-
-The status carries no dates and no parentheticals: the filename holds the first-proposed date, git holds everything else, and an "accepted in amended form" note is body content (state the amendment where the decision is stated). The rejection reason is the one status with content, because a rejected Agent Note's verdict is the fact readers come for.
+Read the OKF contract at `.agents/references/okf.md` from the project root for shared metadata. Keep the proposal date in the filename and the decision rationale in the body. Add `archive_date` when preparing an implemented record for sealing.
 
 ### The body skeleton
 
@@ -132,7 +128,7 @@ Every Agent Note opens its body with `## Problem` — the motivation, written to
 
 #### `rejected/`
 
-A rejected Agent Note is the proposal, frozen: it keeps whatever proposal-time sections it had (including `## Acceptance criteria` or `## Plan`), and the verdict lives on the `Status:` line. Only the header block, the `## Problem` opener, a `## Proposal` section, and the Alternatives-considered mandate below apply.
+A rejected Agent Note is the proposal, frozen: it keeps whatever proposal-time sections it had (including `## Acceptance criteria` or `## Plan`), and the verdict lives in `rejection_reason`. Only the frontmatter, the `## Problem` opener, a `## Proposal` section, and the Alternatives-considered mandate below apply.
 
 ### Alternatives considered — mandatory
 
@@ -142,4 +138,4 @@ Alternatives are recorded, never invented. Every active Note follows this format
 
 ### Moving between lifecycles
 
-Moving a file between lifecycle folders means updating the `Status:` line and re-satisfying that folder's skeleton in the same change — the gate fails the move otherwise. Concretely, `proposed/` → `implemented/` rewrites `## Proposal` into a present-tense `## Decision`, folds `## Acceptance criteria` and `## Risks` into `## Consequences` (or a present-tense `## Testing`/`## Verification` section for what now pins the behavior), and drops plans in favor of what shipped — the rewrite [implemented/AGENTS.md](implemented.md) requires, made mechanical. `proposed/` → `rejected/` only adds the reason to the `Status:` line and freezes the file.
+Moving a file between lifecycle folders means updating `decision_status` and re-satisfying that folder's skeleton in the same change — the gate fails the move otherwise. Concretely, `proposed/` → `implemented/` rewrites `## Proposal` into a present-tense `## Decision`, folds `## Acceptance criteria` and `## Risks` into `## Consequences` (or a present-tense `## Testing`/`## Verification` section for what now pins the behavior), and drops plans in favor of what shipped — the rewrite [implemented/AGENTS.md](implemented.md) requires, made mechanical. `proposed/` → `rejected/` sets `decision_status: rejected`, adds `rejection_reason` and preserves the proposal body.

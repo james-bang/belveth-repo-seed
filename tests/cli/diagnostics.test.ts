@@ -32,13 +32,12 @@ const chinese = '# 指南\n\n[English](guide.md) | 中文\n\n正文。\n';
 test('Notes format diagnostics retain the actual file and physical lines outside code fences', t => {
   const { root, write } = host(t);
   const file = '.agents/notes/implemented/architecture/2026-11-09-example.md';
-  write(file, '# Agent Note: Example\n\nStatus: proposed\n\n## Problem\n\n```text\nStatus: implemented\n## Proposal\n```\n\n## Decision\n\nText.\n\n## Proposal\n\nStatus: implemented\n\n## Alternatives considered\n\nNone.\n\n## Consequences\n\nText.\n');
+  write(file, '---\ntype: Decision\ntitle: Example\ndecision_status: proposed\n---\n\n## Problem\n\n```text\n## Proposal\n```\n\n## Decision\n\nText.\n\n## Proposal\n\nText.\n\n## Alternatives considered\n\nNone.\n\n## Consequences\n\nText.\n');
   const checked = checkNoteFormat(root);
   assert.equal(checked.status, 'findings');
   assert.deepEqual(checked.diagnostics!.map(({ file, line, code }) => ({ file, line, code })), [
-    { file, line: 3, code: 'invalid-status' },
-    { file, line: 18, code: 'duplicate-status' },
-    { file, line: 16, code: 'proposal-section' },
+    { file, line: 4, code: 'invalid-status' },
+    { file, line: 17, code: 'proposal-section' },
   ]);
 });
 

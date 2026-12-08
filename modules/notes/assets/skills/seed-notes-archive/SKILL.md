@@ -60,7 +60,7 @@ For rejected notes:
 ## Archive one implemented Note
 
 1. Read the project entry for any checks that apply to the active record. Retain a trusted pre-change commit. Identify the primary `yyyy-mm-dd-topic.md` and every same-stem attachment.
-2. Insert only `Archived: YYYY-MM-DD` immediately below `Status: implemented` in the primary. Move the complete group from `implemented/<kind>/` to `archived/<kind>/`.
+2. Keep `decision_status: implemented` and add `archive_date: YYYY-MM-DD` to the primary frontmatter. For a selected bilingual pair, add the same date to both documents and confirm the pair at the active path. Move the complete group from `implemented/<kind>/` to `archived/<kind>/`.
 3. Preserve the record body and attachment membership. Search for inbound links from active prose. Redirect them to current authority, retarget them to the archived path for deliberate historical citations, or delete them. Leave archived outbound links untouched.
 4. Run `repo-seed notes seal --base <commit>` against the trusted pre-change commit. Resolve any failed preparation or changed old seal before adding new hashes. Run the normal verifier afterward.
 

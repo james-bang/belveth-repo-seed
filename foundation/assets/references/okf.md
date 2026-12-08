@@ -6,7 +6,7 @@ description: Read, author and review portable Open Knowledge Format documents, p
 
 ## Summary
 
-Use Markdown files, YAML frontmatter and standard links to keep knowledge portable and inspectable. This project-level contract describes [OKF v0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/ad30107c31c06aec8a7d5636e0d1058118604e6f/SPEC.md) and the judgment needed to maintain it. Read and write with native file tools; run the [checks](#checks) after edits. Pack contracts may add domain requirements without redefining shared fields.
+Use Markdown files, YAML frontmatter and standard links to keep knowledge portable and inspectable. This project-level contract describes [OKF v0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/ad30107c31c06aec8a7d5636e0d1058118604e6f/SPEC.md) and the judgment needed to maintain it. Read and write with native file tools; run the [checks](#checks) after edits. Wiki and Notes add domain requirements to the shared format. Notes use `type: Decision` and a separate `decision_status` field in their own authoring rules.
 
 ## Contents
 

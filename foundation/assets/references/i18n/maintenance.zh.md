@@ -22,7 +22,7 @@
   用 blob hash 而不是 commit hash，这样同一个 PR 里改动的文件也能算出记录（`git hash-object foo.md`），一致性是纯内容比较。`repo-seed i18n confirm` 会先把这些快照存入本地 Git 对象库再写下记录，未提交的 worktree 内容也不例外；它还会在内容寻址的 `refs/dsh/translation-pairing/snapshots/` ref 下固定每个不同的已存 blob，使垃圾回收无法让已记录的恢复指针失效。记录的 hash 能还原任一侧上次确认时的确切文本，所以失去同步的配对是「按被改一侧的 diff 最小化地修补另一侧」，从不整篇重译。日常工作会直接完成这份修补；用户显式调用扩展工作流时，可改由 `repo-seed i18n brief <pair>` 以能安全对齐的最窄粒度汇集这次更新，并由 `--apply` 在结构校验后拼接仅涉及围栏代码块的改动。两侧对齐后，`repo-seed i18n confirm <pair>` 重新记录两个 hash；那份 YAML diff 就是「确认一致」这个动作本身，可以被评审，也正因如此，`repo-seed i18n confirm` 要求点名你确认过的配对（`repo-seed i18n confirm --all` 是显式的全语料形式）。
 
   当两个分支都包含同一配对的有效确认时，已安装的 `dsh-translation-pairing` Git 合并驱动只会在 Git 默认文本合并能分别干净合并记录所指向的英文三方 blob 与中文三方 blob，且合并后的配对仍保留必需的语言切换行和结构签名时，组合出一份新记录。中文文件必须保留指向英文的反向链接；英文文件必须保留指向中文的链接。任何合并驱动无法验证的结构都保留为普通冲突；`repo-seed i18n merge --resolve` 会对已经停止的合并执行同一套遇错即保留冲突的操作，暂存每份可安全生成的配对记录，并在还有其他配对冲突时以非零状态退出。这种合并复用 Git 对正文的三方合并，只在结果可验证时合成确认记录，避免仅按 YAML 行合并而确认错误的正文。
-- **语言切换行。** 中文文件在 H1 标题后立即以 `[English](foo.md) | 中文` 链回英文；英文文件以 `English | [中文](foo.zh.md)` 互链。两侧都使用指向同目录对侧文件的相对路径。切换行不接受完整仓库 URL。生成页遵循相同约定；任何文件名都不能获得豁免。普通外部参考链接仍然允许使用。
+- **语言切换行。** 将切换行放在 H1 后。如果标题只写在 YAML 中，将切换行放在正文开头。中文使用 `[English](foo.md) | 中文`，英文使用 `English | [中文](foo.zh.md)`。两侧都使用指向同目录对侧文件的相对路径。生成页遵循同一规则。普通引用可以使用外部 URL。
 - **结构与另一侧一一对应。** 标题深度与顺序、列表类型、有序列表起始编号、列表项数量、表格行列数、保留原样 query/fragment 后缀的语义链接目标，以及逐字节一致的代码块在配对两侧一一对应。相对文档链接的目标属于活跃双语语料时，英文侧使用其 `.md` 路径，中文侧使用其 `.zh.md` 路径。该范围内缺少对侧属于配对完整性错误，不得回退；范围外的目标保留原路径。完整保持规则见 [translation-rules.md](translation-rules.zh.md)。既有 Markdown 门禁对 `.zh.md` 文件原样生效（`verify-md-wrap`、`verify-md-links`）。
 
 ## 门禁：verify-translation-pairing
@@ -85,7 +85,7 @@
 宿主将一组文档移入冻结目录时，按移动前的活动路径判定配对范围。
 
 <!-- repo-seed:if notes -->
-对于选定的 Notes，在活动位置审阅两份正文，在两侧的 `Status: implemented` 下插入相同的 `Archived: YYYY-MM-DD`，保留已有正文与机器标记。在移动前运行 `repo-seed i18n confirm <活动主记录>` 更新已审配对，再将两侧和确认记录一起移动。封存命令按原路径核验这组文件与日期，目标目录的 ignore 不会免除准备检查。范围外的附件随记录原样保存；已封存文件以原字节和成员为准。
+对于选定的 Notes，在活动位置审阅两份正文，在两侧的 frontmatter 加入相同的 `archive_date: YYYY-MM-DD`。保留 `decision_status: implemented`、已有正文及机器标记。在移动前运行 `repo-seed i18n confirm <活动主记录>` 更新已审配对，再将两侧和确认记录一起移动。封存命令按原路径核验这组文件与日期，目标目录的 ignore 不会免除准备检查。范围外的附件随记录原样保存；已封存文件以原字节和成员为准。
 <!-- repo-seed:endif -->
 
 ## 分工

@@ -63,8 +63,8 @@ function fixture() {
     return errors
   }
   function seal(body = 'Historical decision.'): void {
-    const source = Buffer.from(`# Agent Note: History\n\nStatus: implemented\nArchived: 2026-09-20\n\nEnglish | [中文](${noteBase}.zh.md)\n\n## Problem\n\n${body}\n`)
-    const zh = Buffer.from(`# Agent Note: 历史\n\nStatus: implemented\nArchived: 2026-09-20\n\n[English](${noteBase}.md) | 中文\n\n## 问题\n\n历史决定。\n`)
+    const source = Buffer.from(`---\ntype: Decision\ntitle: History\ndecision_status: implemented\narchive_date: 2026-09-20\n---\n\nEnglish | [中文](${noteBase}.zh.md)\n\n## Problem\n\n${body}\n`)
+    const zh = Buffer.from(`---\ntype: Decision\ntitle: 历史\ndecision_status: implemented\narchive_date: 2026-09-20\n---\n\n[English](${noteBase}.md) | 中文\n\n## 问题\n\n历史决定。\n`)
     const artifacts = new Map([
       [`process/${noteBase}.md`, source],
       [`process/${noteBase}.zh.md`, zh],
@@ -121,14 +121,14 @@ test.each(['proposed', 'implemented', 'rejected'])('actual %s fragments cannot b
 
 test('active English Notes can retain Notes without i18n', () => {
   const f = fixture()
-  f.write('.agents/notes/implemented/process/2026-09-20-active.md', '# Agent Note: Active\n\nStatus: implemented\n')
+  f.write('.agents/notes/implemented/process/2026-09-20-active.md', '---\ntype: Decision\ntitle: Active\ndecision_status: implemented\n---\n')
   expect(f.verify(protectedSet)).toEqual([])
 })
 
 test.each(['zh.md', 'i18n.yaml'])('active %s attachments do not impose i18n when Notes and foundation remain', suffix => {
   const f = fixture()
   const stem = '.agents/notes/implemented/process/2026-09-20-active'
-  f.write(stem + '.md', '# Agent Note: Active\n\nStatus: implemented\n')
+  f.write(stem + '.md', '---\ntype: Decision\ntitle: Active\ndecision_status: implemented\n---\n')
   f.write(stem + '.' + suffix, 'Retained bilingual material.\n')
   f.write('.agents/repo-seed-config.yml', JSON.stringify({ i18n: { include: [], ignore: ['.agents/notes/**'], excluded: [] } }))
   expect(f.verify(protectedSet)).toEqual([])

@@ -29,6 +29,7 @@
     "notes": {
       "files": [
         ".agents/references/notes",
+        ".agents/references/okf.md",
         ".agents/skills/seed-notes-archive",
         ".agents/notes/AGENTS.md",
         ".agents/notes/implemented/AGENTS.md",

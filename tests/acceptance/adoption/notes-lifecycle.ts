@@ -109,8 +109,8 @@ export function verifyMonolingualNotes(host: LifecycleHost): void {
   const maintained = read(host, partial + '.md')
   host.write(host.root, partial + '.md', maintained.replace('## Alternatives considered', '## Other choices'))
   protection(host, 'verify-agent-note-format', 'missing `## Alternatives considered`', 'note-format/missing-section')
-  host.write(host.root, partial + '.md', maintained.replace('Status: implemented', 'Status: proposed'))
-  rejectWithoutWrites(host, 'English-only status mismatch rejected', ['pnpm', 'exec', 'repo-seed', 'lint'], 'status grammar')
+  host.write(host.root, partial + '.md', maintained.replace('decision_status: implemented', 'decision_status: proposed'))
+  rejectWithoutWrites(host, 'English-only status mismatch rejected', ['pnpm', 'exec', 'repo-seed', 'lint'], 'decision_status')
   host.write(host.root, partial + '.md', maintained + '\n[Missing evidence](missing.md)\n')
   rejectWithoutWrites(host, 'English-only active links still checked', ['pnpm', 'run', 'test:docs'], 'missing.md')
   host.write(host.root, partial + '.md', maintained)
@@ -363,8 +363,8 @@ function verifyHistoryOnly(adopted: LifecycleHost): void {
   const active = '.agents/notes/implemented/process/2026-09-20-completed-local-exercise'
   const frozen = active.replace('/implemented/', '/archived/')
   host.write(host.root, 'engineering/historical-target.md', '# Completed local target\n\n## Evidence\n\nThis temporary setup file has no remaining product consumer.\n')
-  host.write(host.root, active + '.md', '# Agent Note: Completed local exercise\n\nStatus: implemented\n\nEnglish | [中文](2026-09-20-completed-local-exercise.zh.md)\n\n## Problem\n\nThe isolated host needed an initial local setup check.\n\n## Decision\n\nThe setup check completed against [the temporary target](../../../../engineering/historical-target.md#evidence). This decision owns no surviving compatibility contract, alternative or coverage gap.\n\n## Alternatives considered\n\n**External service:** unnecessary for this completed local fixture.\n\n## Consequences\n\nThe setup result preserves historical evidence without guiding future product work.\n')
-  host.write(host.root, active + '.zh.md', '# Agent Note: 已完成的本地演练\n\nStatus: implemented\n\n[English](2026-09-20-completed-local-exercise.md) | 中文\n\n## 问题\n\n隔离宿主需要一次初始本地设置检查。\n\n## 决定\n\n设置检查已针对[临时目标](../../../../engineering/historical-target.md#evidence)完成。本决定没有剩余兼容契约、替代方案或验证缺口。\n\n## 曾考虑的替代方案\n\n**外部服务：**已完成的本地样例无需它。\n\n## 后果\n\n设置结果保存历史证据，不再指导未来产品工作。\n')
+  host.write(host.root, active + '.md', '---\ntype: Decision\ntitle: Completed local exercise\ndecision_status: implemented\n---\n\nEnglish | [中文](2026-09-20-completed-local-exercise.zh.md)\n\n## Problem\n\nThe isolated host needed an initial local setup check.\n\n## Decision\n\nThe setup check completed against [the temporary target](../../../../engineering/historical-target.md#evidence). This decision owns no surviving compatibility contract, alternative or coverage gap.\n\n## Alternatives considered\n\n**External service:** unnecessary for this completed local fixture.\n\n## Consequences\n\nThe setup result preserves historical evidence without guiding future product work.\n')
+  host.write(host.root, active + '.zh.md', '---\ntype: Decision\ntitle: 已完成的本地演练\ndecision_status: implemented\n---\n\n[English](2026-09-20-completed-local-exercise.md) | 中文\n\n## 问题\n\n隔离宿主需要一次初始本地设置检查。\n\n## 决定\n\n设置检查已针对[临时目标](../../../../engineering/historical-target.md#evidence)完成。本决定没有剩余兼容契约、替代方案或验证缺口。\n\n## 曾考虑的替代方案\n\n**外部服务：**已完成的本地样例无需它。\n\n## 后果\n\n设置结果保存历史证据，不再指导未来产品工作。\n')
   confirm(host, active)
   host.check(host.root, 'valid implemented record before lifecycle archival')
   checkpoint(host, 'complete local exercise with no future decision value')
@@ -372,8 +372,8 @@ function verifyHistoryOnly(adopted: LifecycleHost): void {
   mkdirSync(dirname(join(host.root, frozen)), { recursive: true })
   for (const suffix of suffixes) renameSync(join(host.root, active + suffix), join(host.root, frozen + suffix))
   for (const suffix of ['.md', '.zh.md']) {
-    host.write(host.root, frozen + suffix, read(host, frozen + suffix).replace('Status: implemented\n', 'Status: implemented\nArchived: 2026-09-20\n'))
-    assert.equal(read(host, frozen + suffix).replace('Archived: 2026-09-20\n', ''), beforeArchive.get(suffix))
+    host.write(host.root, frozen + suffix, read(host, frozen + suffix).replace('decision_status: implemented\n', 'decision_status: implemented\narchive_date: 2026-09-20\n'))
+    assert.equal(read(host, frozen + suffix).replace('archive_date: 2026-09-20\n', ''), beforeArchive.get(suffix))
   }
   recordPair(host, frozen)
   host.run(host.root, 'seal eligible completed exercise', ['pnpm', 'exec', 'repo-seed', 'notes', 'seal', '--base', "HEAD"])

@@ -10,6 +10,7 @@
  */
 
 import { basename } from 'node:path'
+import { parseFrontmatterData, stripFrontmatter } from '../formats/frontmatter.ts'
 
 /** Placeholder names supported by the committed translation prompt. */
 export const TRANSLATION_PROMPT_PLACEHOLDERS = ['source_lang', 'target_lang', 'terminology'] as const
@@ -217,26 +218,31 @@ export function parseTranslationResponse(text: string): TranslationResponse {
 }
 
 function correctLanguageSwitcher(markdown: string, switcher: string): string {
-  const lines = markdown.replaceAll('\r\n', '\n').split('\n')
+  const normalized = markdown.replaceAll('\r\n', '\n')
+  const { frontmatter } = stripFrontmatter(normalized)
+  const lines = normalized.split('\n')
   while (lines.at(-1) === '') lines.pop()
 
-  let headingIndex = 0
-  if (lines[0] === '---') {
-    const frontmatterEnd = lines.indexOf('---', 1)
-    if (frontmatterEnd === -1) throw new Error('translation response: final document has unterminated YAML frontmatter')
-    headingIndex = frontmatterEnd + 1
-    while (lines[headingIndex] === '') headingIndex++
+  let titleEnd = 0
+  if (lines[0]?.trimEnd() === '---') {
+    if (!frontmatter) throw new Error('translation response: final document has unterminated YAML frontmatter')
+    titleEnd = frontmatter.trimEnd().split('\n').length
   }
-  if (!/^#\s+\S/.test(lines[headingIndex] ?? '')) {
-    throw new Error('translation response: final document must start with an H1 heading')
+  let contentStart = titleEnd
+  while (lines[contentStart] === '') contentStart++
+  if (/^#\s+\S/.test(lines[contentStart] ?? '')) {
+    titleEnd = ++contentStart
+  } else {
+    const { data: { title } } = parseFrontmatterData(frontmatter)
+    if (typeof title !== 'string' || !title.trim()) {
+      throw new Error('translation response: final document must start with an H1 heading or a frontmatter title')
+    }
   }
-
-  let contentStart = headingIndex + 1
   while (lines[contentStart] === '') contentStart++
   if (LANGUAGE_SWITCHER.test(lines[contentStart] ?? '')) contentStart++
   while (lines[contentStart] === '') contentStart++
 
-  const output = [...lines.slice(0, headingIndex), lines[headingIndex] as string, '', switcher]
+  const output = [...lines.slice(0, titleEnd), '', switcher]
   const content = lines.slice(contentStart)
   if (content.length > 0) output.push('', ...content)
   return `${output.join('\n')}\n`

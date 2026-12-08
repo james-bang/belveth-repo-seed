@@ -47,9 +47,9 @@
 
 当一份 implemented Agent Note 记录的交付决策已经完整落地，且其决策依据不太可能再指导未来工作时，将其归档。如果其中的备选方案、归属边界、否定性保证、持久化语义或协议语义、安全规则，或者重新引入条件仍有价值，则继续作为活跃记录保留。绝不归档 proposed Agent Note：过时的提案应转为 rejected。仅当 rejected Agent Note 仍能避免一种可能发生的错误时保留；否则一并删除主记录与所有同名前缀附件。请使用经过校准的 [`seed-notes-archive`](../../skills/seed-notes-archive/SKILL.md) 工作流，不要根据字数、存续时间或目标配额来判断。
 
-归档路径编码为 `archived/{class}/yyyy-mm-dd-topic-title.md`；其中有意省略 `implemented`，因为只有 implemented Note 可以进入归档。一并移动主记录与所有同名前缀附件，保留 `Status: implemented`，在主记录的该状态行下插入 `Archived: YYYY-MM-DD`。修复或删除活动入站链接。主记录除归档日期外保留原文。
+归档路径编码为 `archived/{class}/yyyy-mm-dd-topic-title.md`；其中有意省略 `implemented`，因为只有 implemented Note 可以进入归档。一并移动主记录与所有同名前缀附件，保留 `decision_status: implemented`，在主记录的 frontmatter 加入 `archive_date: YYYY-MM-DD`。修复或删除活动入站链接。主记录除归档日期外保留原文。
 
-封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../../src/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、主记录与不解释内容的附件、主记录归档元数据，以及相对可信变更前提交仅追加的 SHA-256 manifest（元数据清单）。封存记录不能再增加附件。冻结历史保留证据，同时避免活跃规则的事实、翻译和链接维护成本。继续执行普通检查或允许事实刷新会重建这种负担，并模糊历史真实性；删除所有已完成记录则会抹掉有用证据。调查历史时显式搜索归档，不将其当作活跃决策清单。
+封存后，每组归档文件都永久冻结。禁止编辑、翻译、重新格式化、更新、移动或删除，也不得将其视为当前行为的权威依据。文档门禁会跳过归档源文件，包括其中的出站链接；当活跃文档有意引用历史时，仍可链接到归档 Agent Note。[`verify-archived-agent-notes`](../../../src/verify-archived-agent-notes.ts) 强制执行封闭的类别目录树、主记录与不解释内容的附件、新封存记录的归档元数据，以及相对可信变更前提交仅追加的 SHA-256 manifest（元数据清单）。封存记录不能再增加附件。冻结历史保留证据，同时避免活跃规则的事实、翻译和链接维护成本。继续执行普通检查或允许事实刷新会重建这种负担，并模糊历史真实性；删除所有已完成记录则会抹掉有用证据。调查历史时显式搜索归档，不将其当作活跃决策清单。
 
 <a id="when-to-write-one"></a>
 
@@ -81,25 +81,21 @@
 
 ## 文件格式
 
-每份活跃 Agent Note 遵循统一的文件内格式，由 `repo-seed lint`（[`verify-agent-note-format`](../../../src/verify-agent-note-format.ts)，`test:docs` 的一环）强制执行。统一头部和生命周期章节防止复制模板和生命周期移动留下混杂格式；只规范头部会留下正文歧义，完全固定的模板则会抹掉必要的技术章节。与目录交叉检查的状态及标题前缀让文件离开目录树后仍可独立识别；文件名日期和 Git 历史承载时间信息。单一 README 使约定易于发现，机械检查约束仅靠惯例容易遗漏的要求。归档记录保留封存时的格式，并增加上述归档日期行。
+活动 Agent Note 使用带 YAML frontmatter 的 OKF Markdown。[Notes 检查](../../../src/verify-agent-note-format.ts)核对元数据与生命周期目录，也检查必需的正文小节。
 
-### 头部块
+### Frontmatter
 
-每份 Agent Note 的前三行严格为：
-
-```markdown
-# Agent Note: <title>
-
-Status: <status>
+```yaml
+---
+type: Decision
+title: <title>
+decision_status: implemented
+---
 ```
 
-后跟一个空行。`Status:` 的值有三种形式，且必须与文件所在的生命周期文件夹一致——门禁会交叉检查：
+使用 `type: Decision`、非空 `title`，以及与目录一致的 `decision_status`，取值为 `proposed`、`implemented` 或 `rejected`。被否决的 Note 还需要非空的 `rejection_reason`。
 
-- `Status: proposed`
-- `Status: implemented`
-- `Status: rejected — <why, in one line>`
-
-状态行不带日期、不带括号补充说明：文件名记录首次提出日期，git 记录其余一切；「以修订形式接受」之类的说明属于正文内容（在陈述决策的地方说明修订）。拒绝原因是唯一带内容的状态，因为读者查阅被否决的 Agent Note 时，结论正是他们要找的。
+从项目根读取 `.agents/references/okf.md` 了解共享元数据。文件名保存提案日期，正文保存决定的理由。准备封存已实施记录时加入 `archive_date`。
 
 ### 正文骨架
 
@@ -132,7 +128,7 @@ Status: <status>
 
 #### `rejected/`
 
-被否决的 Agent Note 是冻结的提案：保留提案时的所有章节（包括 `## Acceptance criteria` 或 `## Plan`），结论写在 `Status:` 行上。仅头部块、`## Problem` 开头、`## Proposal` 章节以及下方的「曾考虑的替代方案」强制要求适用。
+被否决的 Agent Note 是冻结的提案：保留提案时的所有章节（包括 `## Acceptance criteria` 或 `## Plan`），结论写在 `rejection_reason`。仅 frontmatter、`## Problem` 开头、`## Proposal` 章节以及下方的「曾考虑的替代方案」强制要求适用。
 
 ### 曾考虑的替代方案——必需
 
@@ -142,4 +138,4 @@ Status: <status>
 
 ### 在生命周期之间移动
 
-将文件在生命周期文件夹之间移动意味着在同一个变更中更新 `Status:` 行并满足目标文件夹的骨架要求——否则门禁会失败。具体而言，`proposed/` → `implemented/` 将 `## Proposal` 改写为现在时态的 `## Decision`，将 `## Acceptance criteria` 和 `## Risks` 折入 `## Consequences`（或折入一个现在时态的 `## Testing`/`## Verification` 章节，用于描述现在锁定该行为的内容），并用实际交付的内容替换计划——也就是将 [implemented/AGENTS.md](implemented.md) 所要求的改写变成可机械检查的规则。`proposed/` → `rejected/` 仅在 `Status:` 行添加原因并冻结文件。
+将文件在生命周期文件夹之间移动意味着在同一个变更中更新 `decision_status`并满足目标文件夹的骨架要求——否则门禁会失败。具体而言，`proposed/` → `implemented/` 将 `## Proposal` 改写为现在时态的 `## Decision`，将 `## Acceptance criteria` 和 `## Risks` 折入 `## Consequences`（或折入一个现在时态的 `## Testing`/`## Verification` 章节，用于描述现在锁定该行为的内容），并用实际交付的内容替换计划——也就是将 [implemented/AGENTS.md](implemented.md) 所要求的改写变成可机械检查的规则。`proposed/` → `rejected/` 设置 `decision_status: rejected`、添加 `rejection_reason`，并保留原提案正文。

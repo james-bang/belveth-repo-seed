@@ -57,7 +57,7 @@ flowchart LR
 | `bootstrap`, `entry` | Prepare host state at adoption and optionally supply root instructions and a next task. An empty entrance preserves the root file state |
 | `checks`, `commands` | Supply scoped checks and dedicated CLI actions. Cross-capability commands are bound by the application |
 
-Shared Foundation Skills use `seed-<verb>-<object>` and module Skills use `seed-<module>-<action>`. Notes owns primary records, attachments and frozen manifests. Hosts select bilingual maintenance by document path. The application coordinates both operations before writing seals. Runtime sources and assets ship in one distribution. Hosts own their adopted copies and data. [Seal command](../cli/commands/notes.ts) · [Host setup](../README.md) · [Acceptance record](records/module-protocol/acceptance.md) Wiki uses `.agents/references/wiki/` for authoring methods. The configured `content.dir` contains the overview, log and authored knowledge.
+Shared Foundation Skills use `seed-<verb>-<object>` and module Skills use `seed-<module>-<action>`. Notes owns OKF decision records, attachments and frozen manifests. Its `decision_status` follows the record directory. Hosts select bilingual maintenance by document path. The application coordinates both operations before writing seals. Runtime sources and assets ship in one distribution. Hosts own their adopted copies and data. [Seal command](../cli/commands/notes.ts) · [Host setup](../README.md) · [Acceptance record](records/module-protocol/acceptance.md) Wiki uses `.agents/references/wiki/` for authoring methods. The configured `content.dir` contains the overview, log and authored knowledge.
 
 <a id="foundation"></a>
 

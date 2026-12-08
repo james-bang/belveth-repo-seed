@@ -110,7 +110,7 @@ export function verifyCapabilityExit(hostRoot: string, retain: string[], base: s
     if (!currentManifestExists) errors.push(`${manifestPath}: required for current or baseline ${base} frozen history`)
     if (!existsSync(resolve(host, archivePath, 'AGENTS.md'))) errors.push(`${archivePath}/AGENTS.md: required for frozen history`)
   }
-  errors.push(...validateArchiveArtifacts(artifacts).map(error => `${archivePath}/${error}`))
+  errors.push(...validateArchiveArtifacts(artifacts, baseline.files).map(error => `${archivePath}/${error}`))
   errors.push(...validateArchiveManifestExtension(baseline, current).map(error => `${archivePath}/${error} (baseline ${base})`))
   const sealed = extendArchiveManifest(current, artifacts)
   errors.push(...sealed.errors.map(error => `${archivePath}/${error}`))

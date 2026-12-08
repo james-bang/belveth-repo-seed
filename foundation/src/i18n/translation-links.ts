@@ -3,6 +3,7 @@
 import { existsSync, statSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
 import type { Nodes } from 'mdast'
+import { parseFrontmatterData, stripFrontmatter } from '../formats/frontmatter.ts'
 import {
   isExternalOrAbsoluteMarkdownUrl,
   markdownDestination,
@@ -53,7 +54,7 @@ interface Replacement {
 
 type LinkNode = Extract<Nodes, { type: 'link' | 'definition' }>
 
-/** Offset of the one top-level switcher link immediately following the H1. */
+/** Offset of the top-level switcher following the document title. */
 export function languageSwitcherLinkOffset(
   tree: Nodes,
   markdown: string,
@@ -62,8 +63,15 @@ export function languageSwitcherLinkOffset(
   if (tree.type !== 'root') return undefined
   const accepted = new Set(typeof acceptedTargets === 'string' ? [acceptedTargets] : acceptedTargets)
   const headingIndex = tree.children.findIndex(node => node.type === 'heading' && node.depth === 1)
-  if (headingIndex < 0) return undefined
-  for (const node of tree.children.slice(headingIndex + 1)) {
+  let start = headingIndex + 1
+  if (headingIndex < 0) {
+    const { frontmatter } = stripFrontmatter(markdown)
+    const { data: { title } } = parseFrontmatterData(frontmatter)
+    if (typeof title !== 'string' || !title.trim()) return undefined
+    start = tree.children.findIndex(node => (node.position?.start.offset ?? 0) >= frontmatter.length)
+    if (start < 0) return undefined
+  }
+  for (const node of tree.children.slice(start)) {
     if (node.type === 'heading') return undefined
     if (node.type !== 'paragraph' || node.position === undefined) continue
     const start = node.position.start.offset

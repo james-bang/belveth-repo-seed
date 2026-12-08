@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process'
 import { readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { noteResources } from '../../../modules/notes/src/resources.ts'
-import { readMaterials } from '../../../cli/delivery.ts'
+import { initialResources, staticProjection } from '../../../cli/delivery.ts'
+import { CONFIG_PATH } from '../../../foundation/src/workspace/config.ts'
 
 export function packCli(directory: string): string {
   mkdirSync(directory, { recursive: true })
@@ -15,7 +15,11 @@ export function packCli(directory: string): string {
 /** Materialize host-path resources only inside acceptance fixtures. */
 export function materialFixture(directory: string, checks: readonly string[]): string {
   mkdirSync(directory, { recursive: true })
-  for (const [path, bytes] of new Map([...readMaterials(resolve(import.meta.dirname, '../../..'), checks), ...(checks.includes('notes') ? noteResources(directory) : [])])) {
+  const root = resolve(import.meta.dirname, '../../..')
+  const config = { checks: [...checks] }
+  const { files, materials } = staticProjection(directory, root, config)
+  const resources = initialResources(directory, config, files, materials.get(CONFIG_PATH)!.toString('utf8'))
+  for (const [path, bytes] of resources) {
     mkdirSync(dirname(join(directory, path)), { recursive: true })
     writeFileSync(join(directory, path), bytes)
   }

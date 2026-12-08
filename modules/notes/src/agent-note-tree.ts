@@ -11,6 +11,7 @@ import { noteRecordFiles, noteRecordSource } from './record-files.ts'
 
 /** The closed set of active Agent Note lifecycles (top-level folders under .agents/notes/). */
 const AGENT_NOTE_LIFECYCLES = ['proposed', 'implemented', 'rejected'] as const
+export type AgentNoteLifecycle = typeof AGENT_NOTE_LIFECYCLES[number]
 
 /**
  * The closed set of Agent Note classes (nested folder under each lifecycle). Adding a
@@ -27,7 +28,7 @@ const ROOT_ALLOWLIST = new Set(['AGENTS.md', 'CLAUDE.md'])
 
 /** One Agent Note file, as discovered by the walker. */
 interface AgentNote {
-  lifecycle: string
+  lifecycle: AgentNoteLifecycle
   /** Path relative to .agents/notes. */
   rel: string
 }

@@ -54,8 +54,8 @@ function commit(name: string): string {
 }
 function proposal(stem: string): void {
   const switcher = bilingual ? `English | [中文](${basename(stem)}.zh.md)\n\n` : ''
-  write(stem + '.md', `# Agent Note: Fixture\n\nStatus: proposed\n\n${switcher}## Problem\n\nThe isolated fixture needs a repeatable choice.\n\n## Proposal\n\nUse a local fixture file.\n\n## Alternatives considered\n\n**External service:** rejected because the exercise must run independently.\n\n## Acceptance criteria\n\nThe local fixture can be checked.\n\n## Risks\n\nThe fixture does not represent product history.\n`)
-  if (bilingual) write(stem + '.zh.md', `# Agent Note: 样例\n\nStatus: proposed\n\n[English](${basename(stem)}.md) | 中文\n\n## 问题\n\n隔离样例需要可重复的选择。\n\n## 提案\n\n使用本地样例文件。\n\n## 曾考虑的替代方案\n\n**外部服务：**演练必须独立运行，因此不采用。\n\n## 验收标准\n\n本地样例可以检查。\n\n## 风险\n\n样例不代表产品历史。\n`)
+  write(stem + '.md', `---\ntype: Decision\ntitle: Fixture\ndecision_status: proposed\n---\n\n${switcher}## Problem\n\nThe isolated fixture needs a repeatable choice.\n\n## Proposal\n\nUse a local fixture file.\n\n## Alternatives considered\n\n**External service:** rejected because the exercise must run independently.\n\n## Acceptance criteria\n\nThe local fixture can be checked.\n\n## Risks\n\nThe fixture does not represent product history.\n`)
+  if (bilingual) write(stem + '.zh.md', `---\ntype: Decision\ntitle: 样例\ndecision_status: proposed\n---\n\n[English](${basename(stem)}.md) | 中文\n\n## 问题\n\n隔离样例需要可重复的选择。\n\n## 提案\n\n使用本地样例文件。\n\n## 曾考虑的替代方案\n\n**外部服务：**演练必须独立运行，因此不采用。\n\n## 验收标准\n\n本地样例可以检查。\n\n## 风险\n\n样例不代表产品历史。\n`)
 }
 const archiveManifest = '.agents/notes/archived/manifest.json'
 let complete = false
@@ -69,7 +69,7 @@ try {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(materials, name), join(root, name), { recursive: true })
   }
-  for (const name of ['.agents/references/documentation-standard.md', '.agents/references/documentation-standard.zh.md', '.agents/references/documentation-standard.i18n.yaml', '.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md', '.agents/notes/archived/AGENTS.md', 'LICENSE', 'NOTICE']) {
+  for (const name of ['.agents/references/documentation-standard.md', '.agents/references/documentation-standard.zh.md', '.agents/references/documentation-standard.i18n.yaml', '.agents/references/okf.md', '.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md', '.agents/notes/archived/AGENTS.md', 'LICENSE', 'NOTICE']) {
     mkdirSync(dirname(join(root, name)), { recursive: true })
     cpSync(join(materials, name), join(root, name))
   }
@@ -130,7 +130,7 @@ try {
     } else command('English-only proposal maintenance accepted', 'test:docs')
   })
   mutate(proposed + '.md', () => {
-    write(proposed + '.md', read(proposed + '.md').replace('Status: proposed', 'Status: implemented'))
+    write(proposed + '.md', read(proposed + '.md').replace('decision_status: proposed', 'decision_status: implemented'))
     const result = JSON.parse(cli('status folder mismatch rejected', ['lint', '--json'], 1))
     assert.ok(result.diagnostics.some((item: { source: string; code: string }) => item.source === 'note-format' && item.code === 'invalid-status'))
   })
@@ -154,21 +154,21 @@ try {
     command('active note paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
   })
   move(proposed, archived)
-  cli('proposal cannot be archived', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF], 1, 'Status: implemented')
+  cli('proposal cannot be archived', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF], 1, 'decision_status')
   move(archived, proposed)
   const rejected = '.agents/notes/rejected/process/2026-09-15-rejected'
   const rejectionProposal = rejected.replace('/rejected/', '/proposed/')
   proposal(rejectionProposal)
   if (bilingual) cli('confirm second proposal', ['i18n', 'confirm', rejectionProposal + '.md'])
   move(rejectionProposal, rejected)
-  for (const suffix of bodies) write(rejected + suffix, read(rejected + suffix).replace('Status: proposed', 'Status: rejected — duplicate fixture'))
+  for (const suffix of bodies) write(rejected + suffix, read(rejected + suffix).replace('decision_status: proposed', 'decision_status: rejected\nrejection_reason: duplicate fixture'))
   if (bilingual) cli('confirm rejected proposal', ['i18n', 'confirm', rejected + '.md'])
   cli('rejected proposal valid', ['lint'])
   for (const suffix of suffixes) rmSync(join(root, rejected + suffix))
   command(bilingual ? 'obsolete rejected triplet removed' : 'obsolete rejected English note removed', 'test:docs')
   move(proposed, implemented)
   for (const suffix of bodies) {
-    let body = read(implemented + suffix).replace('Status: proposed', 'Status: implemented')
+    let body = read(implemented + suffix).replace('decision_status: proposed', 'decision_status: implemented')
     body = body.replace('## Proposal', '## Decision').replace('## Acceptance criteria', '## Consequences').replace('## Risks', '## Testing')
       .replace('## 提案', '## 决定').replace('## 验收标准', '## 后果').replace('## 风险', '## 测试')
       .replace('Use a local fixture file.', 'The exercise uses a local fixture file.').replace('使用本地样例文件。', '演练使用本地样例文件。')
@@ -182,8 +182,8 @@ try {
   const beforeArchive = new Map(bodies.map(suffix => [suffix, read(implemented + suffix)]))
   move(implemented, archived)
   for (const suffix of bodies) {
-    write(archived + suffix, read(archived + suffix).replace('Status: implemented\n', 'Status: implemented\nArchived: 2026-09-15\n'))
-    assert.equal(read(archived + suffix).replace('Archived: 2026-09-15\n', ''), beforeArchive.get(suffix))
+    write(archived + suffix, read(archived + suffix).replace('decision_status: implemented\n', 'decision_status: implemented\narchive_date: 2026-09-15\n'))
+    assert.equal(read(archived + suffix).replace('archive_date: 2026-09-15\n', ''), beforeArchive.get(suffix))
   }
   if (bilingual) mechanicalRecord(archived)
   cli('unsealed archive rejected', ['lint'], 1, 'not sealed')
