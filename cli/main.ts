@@ -15,7 +15,7 @@ import { runChecks } from '../foundation/src/checks/run.ts';
 import { packagePath } from './package-path.ts';
 import { Command, CommanderError } from 'commander';
 import { spawnSync } from 'node:child_process';
-import { lstatSync, realpathSync } from 'node:fs';
+import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { commandArgument, inside, projectRoot, projectPath } from '../foundation/src/workspace/paths.ts';
 import { checkPairing } from '../foundation/src/i18n/verify-translation-pairing.ts';
@@ -25,6 +25,8 @@ import { checkTranslationPrompt } from '../foundation/src/i18n/verify-translatio
 import { checkBudgets } from '../foundation/src/checks/docs/verify-doc-budgets.ts';
 import { checkResult, message, type InitGuidance, type Result } from '../foundation/src/result.ts';
 
+const packageManifest: unknown = JSON.parse(readFileSync(packagePath('package.json'), 'utf8'));
+const { version: packageVersion } = z.object({ version: z.string() }).parse(packageManifest);
 const checkSelection = z.array(z.enum([...capabilities.keys()])).min(1);
 const hasWiki = capabilities.has('wiki');
 const startHint = 'Start with repo-seed init for docs' + (hasWiki ? '; choose --pack codebase-wiki for docs and Wiki.' : '.');
@@ -116,7 +118,7 @@ function lint(root: string, requested?: string, base?: string): Result {
 function resourcesDiff(root: string, requested?: string): Result {
   const { config } = loadConfig(root, { readOnly: true });
   const packageRoot = packagePath('');
-  return resourceDifferences(root, packageRoot, config.checks, () => {
+  return resourceDifferences(root, packageVersion, config.checks, () => {
     const projection = staticProjection(root, packageRoot, config);
     const sources = projection.comparable;
     const files = new Map([...sources.keys()].map(path => [path, projection.files.get(path)!]));
@@ -207,7 +209,7 @@ function rootOf(command: Command, git = false): string {
   }
   return root;
 }
-const program = new Command().name('repo-seed').description('Initialize and maintain project knowledge').version('0.1.0')
+const program = new Command().name('repo-seed').description('Initialize and maintain project knowledge').version(packageVersion)
   .option('--project <dir>', 'Project directory', process.cwd()).option('--json', 'Output one JSON result')
   .exitOverride().configureOutput({ writeErr: () => {} })
   .addHelpText('after', '\nStart with init for existing docs.' + (hasWiki ? ' Use init --pack codebase-wiki for docs and Wiki.' : '')

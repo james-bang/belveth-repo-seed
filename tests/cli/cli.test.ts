@@ -176,7 +176,7 @@ test('Pack reader preserves hidden paths and exact bytes and rejects missing, un
 test('editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective', async (t) => {
   const isolated = host(); cpSync(resolve('dist'), join(isolated, 'dist'), { recursive: true }); cpSync(resolve('foundation/assets'), join(isolated, 'foundation/assets'), { recursive: true });
   cpSync(resolve('modules/wiki/assets'), join(isolated, 'modules/wiki/assets'), { recursive: true });
-  put(isolated, 'package.json', '{"type":"module"}'); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
+  cpSync(resolve('package.json'), join(isolated, 'package.json')); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   const root = host(); put(root, '.agents/repo-seed-config.yml', 'checks: [wiki]\ncontent:\n  dir: knowledge\npack: codebase-wiki\n');
   const pack = join(isolated, 'modules/wiki/assets/pack'); const edited = '---\ntype: Overview\n---\n\n# Custom initial page\n';
   const references = join(isolated, 'modules/wiki/assets/references/wiki');
@@ -260,7 +260,8 @@ test('read failure retains prior diagnostics and counts only completed documents
 });
 
 test('a throwing rule reaches CLI exit 2 with partial results and never becomes a finding', async () => {
-  const isolated = host(); const cli = join(isolated, 'cli.mjs');
+  const isolated = host(); const cli = join(isolated, 'dist/cli.mjs');
+  cpSync(resolve('package.json'), join(isolated, 'package.json'));
   symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   await build({ entryPoints: [resolve('cli/main.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
     name: 'test-rule-failure', setup(builder) {
@@ -447,6 +448,7 @@ test('a public contract write failure reports its path and the next seed retries
   mkdirSync(join(isolated, 'modules/wiki'), { recursive: true });
   cpSync(resolve('modules/wiki/assets'), join(isolated, 'modules/wiki/assets'), { recursive: true });
   const cli = join(isolated, 'dist/cli.mjs');
+  cpSync(resolve('package.json'), join(isolated, 'package.json'));
   await build({ entryPoints: [resolve('cli/main.ts')], outfile: cli, bundle: true, platform: 'node', format: 'esm', packages: 'external', plugins: [{
     name: 'test-public-contract-write-failure', setup(builder) {
       builder.onLoad({ filter: /\/write\.ts$/ }, args => ({

@@ -49,7 +49,8 @@ test('current static resource comparison reports same, missing and different wit
   assert.equal(changed.result.resources.entries.find((entry: any) => entry.path === missing).state, 'missing');
   assert.ok(!changed.result.resources.entries.some((entry: any) => entry.path.endsWith('/host-only.md')));
   const text = run(['resources', 'diff'], false);
-  assert.match(text.text, /Package: @belveth\/repo-seed 0.1.0/);
+  const version = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../package.json'), 'utf8')).version;
+  assert.equal(text.text.split('\n', 1)[0], `Package: @belveth/repo-seed ${version}`);
   assert.match(text.text, /only resources for the selected capabilities/);
   assert.doesNotMatch(text.text, /^same\t/m);
   const targeted = run(['resources', 'diff', file]);

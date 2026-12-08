@@ -51,6 +51,8 @@ c291e7961a515f6d7af9304e7fd1d257929aef26 and
 
 The shared Skill alignment also uses revision
 fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159 as its behavioral reference.
+The module dependency review and tool guidance rules also draw on revision
+da0d9842537f4ce472691d53ad9467eaa5a0b0a8.
 
 The following upstream license applies to those materials. Preserve this
 notice when adopting them; the seed LICENSE separately retains its copyright.

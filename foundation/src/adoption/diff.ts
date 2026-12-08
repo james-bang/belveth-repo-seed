@@ -1,5 +1,5 @@
 import { readFileSync, statSync } from 'node:fs';
-import { join, resolve, sep } from 'node:path';
+import { resolve, sep } from 'node:path';
 import { diff } from 'node:util';
 import { present, readOnlyProjectPath } from '../workspace/paths.ts';
 import { message, type Result, type ResourceComparison } from '../result.ts';
@@ -42,11 +42,10 @@ function readResource(root: string, path: string): Buffer | undefined {
 }
 
 /** Compare current projected bytes without preparing or modifying host lifecycle data. */
-export function resourceDifferences(root: string, packageRoot: string, checks: readonly string[], plan: () => { files: Map<string, Buffer>; sources: Map<string, string>; customInputs: { kind: string; path: string }[] }, requested?: string): Result {
-  const comparison: ResourceComparison = { project: root, version: '', checks, entries: [], customInputs: [] };
+export function resourceDifferences(root: string, version: string, checks: readonly string[], plan: () => { files: Map<string, Buffer>; sources: Map<string, string>; customInputs: { kind: string; path: string }[] }, requested?: string): Result {
+  const comparison: ResourceComparison = { project: root, version, checks, entries: [], customInputs: [] };
   const result: Result = { status: 'passed', failures: [], resources: comparison, output: [] };
   try {
-    comparison.version = (JSON.parse(readFileSync(join(packageRoot, 'package.json'), 'utf8')) as { version: string }).version;
     const { files, sources, customInputs } = plan();
     comparison.customInputs = customInputs;
     const selected = requested === undefined ? undefined : resolve(root, requested);

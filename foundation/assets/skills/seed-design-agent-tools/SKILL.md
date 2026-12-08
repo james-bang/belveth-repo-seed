@@ -15,5 +15,6 @@ description: Use when writing or changing a model-facing tool definition (name, 
 - **Delete obvious constraints.** Omit rules the model learns from the call result, such as a missing file failing to read or a failed send not being delivered.
 - **Describe behavior, not implementation.** State what the tool does and returns; omit internal mechanisms, output markers the model sees in results, and enforcement details.
 - **Put parameter rules on the parameter.** Defaults, ranges, pairing, and when-to-set rules belong in that parameter's description or schema; a description that varies with configuration usually means the varying part belongs to a parameter.
-- **Say each fact once.** Do not repeat the tool definition in its system-prompt section, a parameter description in the tool description, or one tool's rules in another tool.
+- **Put guidance where it applies.** Put instructions for calling a tool in its schema description, such as whether navigation coordinates start at zero or one. Put instructions that coordinate tools in the system prompt, such as reading a file before editing it.
+- **Say each fact once.** Avoid repeating parameter descriptions in the tool description or one tool's rules in another tool.
 - **Measure the change.** Compare first-turn prompt tokens before and after a tool-definition change.

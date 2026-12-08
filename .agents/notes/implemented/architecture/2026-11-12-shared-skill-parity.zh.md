@@ -15,14 +15,16 @@ Status: implemented
 | Skill | 已交付的行为及理由 |
 |---|---|
 | seed-maintain-docs | 宿主独立于页面元数据指定四种包类型，并按现有路径登记升级指南。lint 检查 Markdown 标题、英文包摘要最多 100 词、英文指南整份最多 500 词。包组可沿用自有导航。模型体验、限制章节、类型摘录和站点投影的专项检查绑定宿主实际消费方。 |
-| seed-review-code | 共用的 change-scope 命令固定已发布变更的 base 和 head、拒绝不唯一的合并基点、标明本地检出的改动层。审查跟到受影响的消费方，包括资源生命周期和部分失败。 |
+| seed-review-code | 共用的 change-scope 命令固定已发布变更的 base 和 head、拒绝不唯一的合并基点、标明本地检出的改动层。审查跟到受影响的消费方，包括资源生命周期和部分失败。模块职责或依赖发生变化时，核对行为归属、依赖方向与必要性。 |
 | seed-verify-push | 普通推送以本地待推 OID 纳入未发布提交。已发布的栈按每层刷新后的远端 head 验证，替换 head 会使原有证据失效。测试、hooks、CI、审查状态及推送授权归宿主。 |
 | seed-write-prose | 权限文案保留主体、时序、拒绝结果和已有数据的状态。README 引用 UI 的原文；改动可见标签和无障碍名称需要对应场景，已本地化的产品还要核对字典。 |
 | seed-trim-reasoning | 按上下文判断搜索命中，保留事故或决定记录所引用的证据。对有歧义的文字读取范围内已有的配对文档。代码摘录先改源码，核对双侧围栏后再确认。 |
 | seed-find-simplifications | 可提删无人使用的私有别名。由 manifest 动态加载的模块和面向下游插件的公开 API 即使没有本地静态调用也有消费方。 |
-| seed-design-agent-tools | 安装后的正文与 DSH 逐字节相同。只启用 docs 的宿主能发现和读取它，只选 Wiki 的安装不交付共享 Skill。 |
+| seed-design-agent-tools | 首次引入时正文与 DSH 逐字节相同。只启用 docs 的宿主收到当前共享源。单个工具的说明归工具 schema，跨工具指引归系统提示词。只选 Wiki 的安装不交付共享 Skill。 |
 | seed-translate-docs | 仅启用 i18n 的宿主收到手动 Skill 和调用策略。安装验收检查策略文件存在；通用元数据检查只扫描已有的策略文件。宿主沿用整文件 Git blob 和固定的快照。可预览单侧围栏变动，显式应用，再单独审阅确认。 |
 | seed-notes-archive | 没有剩余约束的局部 UI 记录可归档，兼容决定及仍能防错的驳回决定可保留活动状态。整合删除已实现记录时，另一条 Note 须吸收独有内容并处理入链。可信封印只追加新组；原路径不在 i18n 范围时支持单语组。 |
+
+依赖审查和工具说明规则适配自 MIT 许可下的 DSH 提交 `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`。Seed 以宿主记录的模块边界、实际导入和包声明为据。安装包验收对照交付 Skill 与仅选 docs 时投影的共享源字节。[DSH 审查规则](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/skills/dsh-code-review/SKILL.md) · [DSH 提示词规则 P.1](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/core-guidelines/prompt.md#p1) · [打包验收](../../../../tests/acceptance/package.ts) · [来源声明](../../../../NOTICE)
 
 [包文档和迁移指南检查](../../../../foundation/src/checks/docs/run.ts)从普通 lint 聚合运行，仅对宿主采用的格式生效。宿主可保留原目录并逐页启用。再次 init 保留宿主编辑。[按任务接入决定](2026-11-13-user-journey.zh.md)提供 resources diff，对照当前投影并审阅合并。[审阅交付资料](../../../../GUIDE.zh.md#review-resources)
 

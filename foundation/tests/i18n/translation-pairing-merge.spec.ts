@@ -91,7 +91,7 @@ function installFixtureRuntime(root: string): void {
   )
   cpSync(join(workspaceRoot, 'dist'), join(root, 'dist'), { recursive: true })
   cpSync(join(workspaceRoot, 'foundation/src'), join(root, 'foundation/src'), { recursive: true })
-  write(root, 'package.json', '{"type":"module"}\n')
+  cpSync(join(workspaceRoot, 'package.json'), join(root, 'package.json'))
   writeHostConfig(root, { i18n: {
     include: ['docs/**/*.md'], ignore: [], excluded: [],
   } })

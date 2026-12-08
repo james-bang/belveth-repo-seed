@@ -4,9 +4,10 @@ import { writeDocsConfig, writeHostConfig, removeConfigSection } from '../helper
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, lstatSync, realpathSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, lstatSync, realpathSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
+import { readMaterials } from '../../cli/delivery.ts'
 import { anchorCache, findViolations } from '../../foundation/src/checks/docs/verify-md-links.ts'
 import { packCli } from './adoption/package-install.ts'
 import type { Code, Root } from 'mdast'
@@ -159,9 +160,16 @@ try {
   for (const name of ['LICENSE', 'NOTICE']) assert.deepEqual(readFileSync(join(pkg, name)), readFileSync(join(seed, name)), `Installed attribution: ${name}`)
   assert.ok(existsSync(join(pkg, 'foundation/assets/repo-seed-config.yml')))
   const before = inventory(pkg)
+  const release = join(directory, 'bumped release')
+  const bumpedVersion = `${Number(manifest.version.split('.')[0]) + 1}.0.0`
+  cpSync(pkg, release, { recursive: true, filter: path => path !== join(pkg, 'node_modules') })
+  symlinkSync(join(seed, 'node_modules'), join(release, 'node_modules'), 'junction')
+  put(release, 'package.json', JSON.stringify({ ...manifest, version: bumpedVersion }))
+  run('rebuild after version bump', release, [process.execPath, 'build.mjs'])
+  const [{ filename }] = JSON.parse(run('pack rebuilt release', release, ['npm', 'pack', '--json', '--ignore-scripts', '--pack-destination', directory]))
   const minimal = join(directory, 'existing documents')
-  mkdirSync(minimal)
-  run('install quick-start package in the host', minimal, ['npm', 'install', '--save-dev', '--no-audit', '--no-fund', tarball])
+  put(minimal, 'package.json', JSON.stringify({ name: 'existing-documents', version: manifest.version }))
+  run('install rebuilt package after version bump', minimal, ['npm', 'install', '--save-dev', '--no-audit', '--no-fund', join(directory, filename)])
   const existingReadme = '# Existing project\n\nExisting single-language documentation.\n'
   writeFileSync(join(minimal, 'README.md'), existingReadme)
   const originalHostRules = '# Host instructions\n\nPreserve the project rules.\n'
@@ -170,9 +178,11 @@ try {
   minimalRun('quick-start dry run', ['init', '--dry-run'])
   assert.ok(!existsSync(join(minimal, 'docs')))
   minimalRun('quick-start seed', ['init'])
-  assert.ok(readdirSync(join(minimal, '.agents/skills')).includes('seed-design-agent-tools'))
-  assert.deepEqual(readFileSync(join(minimal, '.agents/skills/seed-design-agent-tools/SKILL.md')),
-    readFileSync(join(seed, 'foundation/assets/skills/seed-design-agent-tools/SKILL.md')), 'init delivers the seed-design-agent-tools source bytes')
+  const docsMaterials = readMaterials(seed, ['docs'])
+  for (const skill of ['seed-design-agent-tools', 'seed-review-code']) {
+    const path = join('.agents/skills', skill, 'SKILL.md')
+    assert.deepEqual(readFileSync(join(minimal, path)), docsMaterials.get(path), `init delivers the ${skill} projection`)
+  }
   assert.ok(!existsSync(join(minimal, 'docs')), 'shared rules must leave host docs to the project')
   const entry = readFileSync(join(pkg, 'GUIDE.md'), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
   assert.ok(entry, 'Guide must contain the host instruction block')
@@ -237,6 +247,8 @@ try {
     assert.deepEqual(readdirSync(interrupted).filter(name => name.startsWith('.repo-seed-agent-entry')), [foreignTemporary])
   }
   const compared = JSON.parse(minimalRun('installed static resources match current projection', ['resources', 'diff', '--json']))
+  assert.equal(compared.resources.version, bumpedVersion)
+  assert.equal(minimalRun('installed CLI reports the bumped package version', ['--version']).trim(), bumpedVersion)
   assert.ok(compared.resources.entries.every((entry: {state: string}) => entry.state === 'same'))
   const customized = '.agents/skills/seed-maintain-docs/SKILL.md'
   const original = readFileSync(join(minimal, customized))
