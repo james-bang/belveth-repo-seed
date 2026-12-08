@@ -12,7 +12,7 @@ Status: implemented
 
 [根 AGENTS.md](../../../../AGENTS.md)统一维护全局指令、任务方法、事实归属与检查命令。根 README 将参与者指向该入口。.agents 目录归集 skills、notes 与 config，本仓库及交付模板不再设置单独的导航 README。配置归 .agents/repo-seed-config.yml，各分区独立校验，路径相对项目根。
 
-seed 不创建 .agents README。[根指令合入决定](2026-11-13-root-agent-entry.zh.md)允许首次创建或有边界地追加所选方法和检查，保留原有根字节；匹配入口保持不变，差异要求审阅，--no-agent-entry 保留按[接入流程](../../../../README.zh.md#configuration-layout)及 Pack 片段手工接入。初始化保留其他已有宿主自有文件，包括导航 README，不自动清理。其他确认记录、设置、许可与冻结历史继续受到保护。
+seed 不创建 .agents README。[根指令合入决定](2026-11-13-root-agent-entry.zh.md)允许首次创建或有边界地追加所选方法和检查，保留原有根字节；匹配入口保持不变，差异要求审阅，--no-agent-entry 保留按[接入流程](../../../../GUIDE.zh.md#configuration-layout)及 Pack 片段手工接入。初始化保留其他已有宿主自有文件，包括导航 README，不自动清理。其他确认记录、设置、许可与冻结历史继续受到保护。
 
 本决定部分替代[协作配置](2026-11-10-agent-collaboration-config.zh.md)中单独设置导航的选择。该记录继续维护根配置归属、独立分区校验与历史保留理由。领域清单决定仍有独立的领域划分价值。没有 Note 被归档或删除；上一批验收记录保留为其固定来源版本的观察。
 

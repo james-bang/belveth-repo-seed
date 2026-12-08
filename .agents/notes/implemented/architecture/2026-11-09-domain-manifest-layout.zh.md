@@ -12,7 +12,7 @@ Status: implemented
 
 Markdown 扫描范围与文档预算归 .agents/repo-seed-config.yml 的 docs 分区；双语范围归 i18n 分区，各自保留独立校验。根实例配置本仓库；[CLI 资源](../../../../foundation/assets)维护宿主模板的唯一可编辑源。初始化、验证、简报、暂存检查及配对合并从所选工作树或索引读取统一配置。
 
-[接入流程](../../../../README.zh.md#configuration-layout)绑定当前配置与规则。初始化保留已有配置原文，只读取唯一配置路径，不探测旧布局。仅选择 Wiki 的初始化交付配置、共享契约与 Pack，不交付共享文档材料。
+[接入流程](../../../../GUIDE.zh.md#configuration-layout)绑定当前配置与规则。初始化保留已有配置原文，只读取唯一配置路径，不探测旧布局。仅选择 Wiki 的初始化交付配置、共享契约与 Pack，不交付共享文档材料。
 
 配置归位不改变内容路径相对项目根的语义、文档 sidecar、Git 确认对象、快照 refs、归档格式或冻结 Notes。普通 clone 通过相同历史恢复已提交的确认正文。[来源引入收束](../process/2026-11-09-source-import-closure.zh.md)继续冻结迁移账本、原文、补丁与登记证据；历史路径保留为对应版本的观察。非冻结历史 Markdown 只修复必要导航。
 

@@ -6,7 +6,7 @@ Every document in scope is maintained in English and Simplified Chinese for peop
 
 <a id="the-pairing-contract"></a>
 
-The tools provide pairing, confirmation, recovery, optional Git pairing merges, and prompt rendering/parsing. See [tool usage](../../../../README.md#i18n-tools). Generated product checks and website publishing use the host project’s own tools. Module reference files may be distributed in both languages without enrolling the host’s content in bilingual maintenance.
+The tools provide pairing, confirmation, recovery, optional Git pairing merges, and prompt rendering/parsing. See [tool usage](../../../../GUIDE.md#i18n-tools). Generated product checks and website publishing use the host project’s own tools. Module reference files may be distributed in both languages without enrolling the host’s content in bilingual maintenance.
 
 ## The pairing contract
 

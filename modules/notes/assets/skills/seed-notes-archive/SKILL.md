@@ -68,6 +68,6 @@ After the Note is sealed, never edit, move, translate, reformat, or delete it. A
 
 ## Validate and report
 
-Run the archive verifier’s focused tests and `repo-seed lint`, plus the documentation aggregate, type checks and tool tests bound by the [project entry](../../../../../AGENTS.md). Check `git diff --check` and run the [Notes lifecycle workflow](../../../../../README.md#notes-archives) when lifecycle or archive behavior changes. Confirm the selected commands cover the actual diff; a missing command or unrun check is a verification gap. No separate development-method skill is required.
+Run the archive verifier’s focused tests and `repo-seed lint`, plus the documentation aggregate, type checks and tool tests bound by the [project entry](../../../../../AGENTS.md). Check `git diff --check` and run the [Notes lifecycle workflow](../../../../../GUIDE.md#notes-archives) when lifecycle or archive behavior changes. Confirm the selected commands cover the actual diff; a missing command or unrun check is a verification gap. No separate development-method skill is required.
 
 Report active implemented notes kept, implemented notes archived, rejected notes kept/deleted, proposed notes rejected if any, and every genuinely borderline case with its word count and chosen outcome. Do not claim archived outbound links are valid: the archive verifier intentionally never checks them.

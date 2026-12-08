@@ -19,11 +19,11 @@ description: "理解 Repo Seed 当前架构，查找命令、决定与工程证�
 
 ## 阅读路径
 
-先读 [CLI 指南](../README.zh.md)了解安装与命令，再读[架构](architecture.zh.md)了解职责、foundation 领域及资源归属。已完成的计划文档通过 Git 历史读取。
+从 [CLI README](../README.zh.md)查看安装方法，从[手册](../GUIDE.zh.md)查命令。[架构](architecture.zh.md)说明职责、foundation 领域及资源归属。已完成的计划文档通过 Git 历史读取。
 
 模块维护者从[模块接入协议](architecture.zh.md#module-protocol)查阅注册、交付与跨能力命令的归属。[实施验收](records/module-protocol/acceptance.zh.md)记录实际安装宿主和裁剪发行版的结果。
 
-当前理由归入 [Agent Notes](../.agents/notes/)。[来源引入历史](records/source-import/README.zh.md)保留来源引入和分版本证据。[仓库 README](../README.zh.md)维护开发命令。
+当前理由归入 [Agent Notes](../.agents/notes/)。[来源引入历史](records/source-import/README.zh.md)保留来源引入和分版本证据。[手册](../GUIDE.zh.md#start)维护开发命令。
 
 通过[工程验收记录](records/README.zh.md)查找仓库改动需要长期保留的证据及其验证边界。
 
@@ -39,7 +39,7 @@ description: "理解 Repo Seed 当前架构，查找命令、决定与工程证�
 |---|---|
 | Repo Seed 当前架构 | 本目录 |
 | 选定的工程验收记录 | [records](records/README.zh.md) |
-| 安装后的 CLI 用法与公开命令 | CLI README |
+| 安装后的 CLI 用法与公开命令 | [手册](../GUIDE.zh.md) |
 | 交付给其他项目的规则与模板 | assets |
 | 当前决定理由 | 根 Agent Notes |
 | 来源快照与迁移证据 | [迁移 Git 留档](records/source-import/README.zh.md#archive) |

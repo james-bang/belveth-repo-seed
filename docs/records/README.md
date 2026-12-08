@@ -41,7 +41,7 @@ Retain formal evidence under `records/<topic>/` when a milestone needs a lasting
 
 Each report states the date, exact source baseline, change scope and observable success criteria. Its PDCA account records the actual changes, commands and exit results, independent review findings and their resolution. Distinguish passed, failed and untested checks; name coverage gaps and the effect of preexisting work. Preservation claims identify what was compared and the comparison result. Link raw evidence when readers need it to assess a conclusion.
 
-Reports and navigation follow the repository's bilingual scope; raw JSON, logs and snapshots retain their machine format. Validate documents through the [repository checks](../../README.md#checks-and-scope). Existing migration evidence is read through its [pinned Git archive](source-import/README.md#archive), preserving original paths and revision identity.
+Reports and navigation follow the repository's bilingual scope; raw JSON, logs and snapshots retain their machine format. Validate documents through the [repository checks](../../GUIDE.md#checks-and-scope). Existing migration evidence is read through its [pinned Git archive](source-import/README.md#archive), preserving original paths and revision identity.
 
 ## Dev Note
 

@@ -6,9 +6,9 @@
 
 CLI 编排归 `cli/`，基础能力归 `foundation/src/`，Wiki 归 `modules/wiki/`，Notes 归 `modules/notes/`，可复用规则由 `foundation/assets` 维护；根 `.agents/skills` 与 `.agents/references` 下的各项通过相对软链接指向所属源，规则只在源文件维护。阅读及编辑共享材料时，以实际源位置解析相对链接；宿主配置仍读取根 `.agents/repo-seed-config.yml`。实际 Notes 与冻结归档保留根目录归属，活动 Notes 入口只链接共享规则。
 
-本仓库提供文档规则、共享写作方法和双语维护工具。基础能力的测试与快照归 foundation/tests，CLI 与安装宿主测试归 tests；发布包括运行代码、规则与检查器样例。运行时只操作显式选定宿主，发布白名单排除本项目指令、配置与记录。根 AGENTS.md 统一维护任务方法、事实归属与检查要求。源码检出从根目录以 `node dist/cli.js` 调用 CLI；安装宿主使用 `repo-seed`。先读 [README](README.md) 的运行命令，再读取适用的[文档规则](foundation/assets/references/documentation-standard.md)。
+本仓库提供文档规则、共享写作方法和双语维护工具。基础能力的测试与快照归 foundation/tests，CLI 与安装宿主测试归 tests；发布包括运行代码、规则与检查器样例。运行时只操作显式选定宿主，发布白名单排除本项目指令、配置与记录。根 AGENTS.md 统一维护任务方法、事实归属与检查要求。源码检出从根目录以 `node dist/cli.js` 调用 CLI；安装宿主使用 `repo-seed`。先读[开发命令](GUIDE.zh.md#start)，再读取适用的[文档规则](foundation/assets/references/documentation-standard.md)。
 
-- 修改工具与测试：先读 [项目架构](docs/architecture.zh.md)、[测试入口](README.zh.md#checks-and-scope)及受影响目录指令。
+- 修改工具与测试：先读 [项目架构](docs/architecture.zh.md)、[测试入口](GUIDE.zh.md#checks-and-scope)及受影响目录指令。
 - 文档组织与事实核对：[seed-maintain-docs](foundation/assets/skills/seed-maintain-docs/SKILL.md)。
 - 设计 Skill、面向模型的工具说明与按需读取流程：[seed-design-agent-tools](foundation/assets/skills/seed-design-agent-tools/SKILL.md)。
 - 文字完整性与审查：[seed-write-prose](foundation/assets/skills/seed-write-prose/SKILL.md)。

@@ -10,7 +10,7 @@ Move pure domain tests, cleanup and golden output out of delivered source while 
 
 ## Do
 
-Twelve specs, one i18n cleanup helper and one golden JSON move to matching directories under packages/cli/tests. Eighteen import destinations, the merge shell-launcher lookup and the golden path follow their actual owners. Vitest discovers specs only under tests; Node command tests retain their existing runner. The package allowlist and TypeScript coverage are unchanged. Source READMEs link the package's stable validation anchor; the [test entrance](../../../README.md#test-ownership) owns development navigation, cleanup and snapshot details.
+Twelve specs, one i18n cleanup helper and one golden JSON move to matching directories under packages/cli/tests. Eighteen import destinations, the merge shell-launcher lookup and the golden path follow their actual owners. Vitest discovers specs only under tests; Node command tests retain their existing runner. The package allowlist and TypeScript coverage are unchanged. Source READMEs link the package's stable validation anchor; the [test entrance](../../../GUIDE.md#test-ownership) owns development navigation, cleanup and snapshot details.
 
 The [decision](../../../.agents/notes/implemented/process/2026-11-10-test-source-separation.md) partially supersedes two placement clauses while retaining their command, installation, direct-import and history rationale. No Note is archived or deleted. Eight prompt examples stay at their existing source paths because the formal checker reads them after installation; golden output is only a development-test input.
 

@@ -19,11 +19,11 @@ Read the current architecture before changing Repo Seed; commands, decision rati
 
 ## Reading path
 
-Start with the [CLI guide](../README.md) for installation and commands, then read [architecture](architecture.md) for responsibilities, foundation domains and resource ownership. Completed planning documents remain in Git history.
+Start with the [CLI README](../README.md) to install the tool or the [guide](../GUIDE.md) for commands. Read [architecture](architecture.md) for responsibilities, foundation domains and resource ownership. Completed planning documents remain in Git history.
 
 Module maintainers can follow the [integration protocol](architecture.md#module-protocol) for registration, delivery and cross-capability commands. The [acceptance record](records/module-protocol/acceptance.md) covers installed hosts and cropped distributions.
 
-Current rationale lives in [Agent Notes](../.agents/notes/). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [repository README](../README.md) owns development commands.
+Current rationale lives in [Agent Notes](../.agents/notes/). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [guide](../GUIDE.md#start) owns development commands.
 
 Use [engineering acceptance records](records/README.md) for retained evidence about repository changes and their verification limits.
 
@@ -39,7 +39,7 @@ The [root integration decision](../.agents/notes/implemented/architecture/2026-1
 |---|---|
 | Repo Seed's current architecture | This directory |
 | Selected engineering acceptance records | [records](records/README.md) |
-| Installed CLI usage and public commands | The CLI README |
+| Installed CLI usage and public commands | [Guide](../GUIDE.md) |
 | Rules and templates delivered to other projects | assets |
 | Current decision rationale | Root Agent Notes |
 | Source snapshots and migration evidence | [Migration Git archive](records/source-import/README.md#archive) |

@@ -10,7 +10,7 @@
 
 ## Do
 
-十二份 spec、一份 i18n 清理脚本和一份预期 JSON 迁入 packages/cli/tests 下对应领域目录。十八处导入目标、合并 shell 启动器定位与预期路径跟随实际归属。Vitest 仅在 tests 下发现 spec，Node 命令测试保留原运行器。包清单与 TypeScript 覆盖不变。源码 README 链接包内稳定验证锚点；[测试入口](../../../README.zh.md#test-ownership)维护开发导航、清理与快照说明。
+十二份 spec、一份 i18n 清理脚本和一份预期 JSON 迁入 packages/cli/tests 下对应领域目录。十八处导入目标、合并 shell 启动器定位与预期路径跟随实际归属。Vitest 仅在 tests 下发现 spec，Node 命令测试保留原运行器。包清单与 TypeScript 覆盖不变。源码 README 链接包内稳定验证锚点；[测试入口](../../../GUIDE.zh.md#test-ownership)维护开发导航、清理与快照说明。
 
 [决定](../../../.agents/notes/implemented/process/2026-11-10-test-source-separation.zh.md)部分替代两项放置条款，保留其命令、安装、直接导入与历史理由，没有 Note 归档或删除。八份提示词样例保持现有源码路径，因为正式检查器在安装后读取它们；预期输出仅供开发测试使用。
 
