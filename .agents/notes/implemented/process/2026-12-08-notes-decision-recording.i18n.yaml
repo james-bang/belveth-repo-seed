@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-12-08-notes-decision-recording.md
-2026-12-08-notes-decision-recording.md: d436bcc8b670f50808ac784e6e8a8be3c8d2f35a
-2026-12-08-notes-decision-recording.zh.md: 352545c4f4b6ba52f6337af23ab232ea2e510d04
+2026-12-08-notes-decision-recording.md: aaa0f3fbfa3082bf97d349a98c0af18fdffd897e
+2026-12-08-notes-decision-recording.zh.md: e16ff891f9581e9523e5161bc4246dcc67c953ad

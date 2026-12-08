@@ -40,7 +40,7 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     assert.deepEqual(delivered.result.guidance.checks, checks);
     assert.equal(delivered.result.guidance.project, root);
     const snippet = delivered.result.guidance.rootInstructions.snippet;
-    for (const [capability, marker] of [['docs', 'documentation rules'], ['wiki', 'Wiki overview'], ['notes', 'Notes rules'], ['i18n', 'bilingual maintenance']]) {
+    for (const [capability, marker] of [['docs', 'documentation rules'], ['wiki', 'Wiki overview'], ['notes', '.agents/references/notes/README.md#when-to-write-one'], ['i18n', 'bilingual maintenance']]) {
       assert.equal(snippet.includes(marker), checks.includes(capability!), marker);
     }
     assert.equal(delivered.result.agentEntry.written, true);
@@ -103,7 +103,7 @@ test('Wiki handoff uses the Pack snippet and resolves a nested content directory
   for (const path of destinations) assert.ok(existsSync(resolve(root, path)), path);
   assert.deepEqual(readdirSync(join(root, content)).sort(), ['OVERVIEW.md', 'log.md']);
   assert.match(guidance.nextSteps.join('\n'), /propose the scope and page list before generating or refreshing/);
-  assert.doesNotMatch(guidance.rootInstructions.snippet, /documentation rules|Notes rules|bilingual maintenance/);
+  assert.doesNotMatch(guidance.rootInstructions.snippet, /documentation rules|\.agents\/references\/notes\/README\.md|bilingual maintenance/);
 });
 
 test('invalid or conflicting selections fail before writing host resources', t => {

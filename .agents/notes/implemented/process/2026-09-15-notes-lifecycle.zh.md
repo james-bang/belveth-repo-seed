@@ -14,7 +14,7 @@ seed 需要持久保存决定理由，并在退出活动维护时防止历史被
 
 ## 决定
 
-生命周期、六种分类和章节规则由 Notes 维护。[OKF 格式决定](../architecture/2026-12-08-notes-okf-format.zh.md)定义活动记录和新封存记录的元数据。宿主另行选择双语范围。[Notes 写入决定](2026-12-08-notes-decision-recording.zh.md)替代本记录中的写入门槛。[项目入口](../../../../AGENTS.md)启用 Notes 记录新决定。[Notes 规则](../../../../modules/notes/assets/references/notes/README.zh.md#stop-creating-notes)规定停止新增后保留既有维护及归档保护。专项检查纳入 test:docs。本地归档检查对照 HEAD；CI 通过 DSH_ARCHIVE_BASE_REF 传入 pull request 基线或推送前提交。事件基线缺失或不可读取时失败，不退回待检查提交。
+生命周期、六种分类和章节规则由 Notes 维护。[OKF 格式决定](../architecture/2026-12-08-notes-okf-format.zh.md)定义活动记录和新封存记录的元数据。宿主另行选择双语范围。[Notes 写入决定](2026-12-08-notes-decision-recording.zh.md)替代本记录中的写入门槛。本仓通过[生成的 Notes 入口](../../../../AGENTS.md)采用默认写入规则。[Notes 规则](../../../../modules/notes/assets/references/notes/README.zh.md#stop-creating-notes)规定停止新增后保留既有维护及归档保护。专项检查纳入 test:docs。本地归档检查对照 HEAD；CI 通过 DSH_ARCHIVE_BASE_REF 传入 pull request 基线或推送前提交。事件基线缺失或不可读取时失败，不退回待检查提交。
 
 空归档类别可以不存在，因为 Git 不保存空目录。校验器核对整个归档树和每份记录的哈希。封存新记录组时，应用层校验选定的双语配对。可信变更前清单标识已封存组，校验器核对其路径、字节和成员。来源历史保留在固定 Git 快照中；活动记录描述 seed 自身。[来源引入入口](../../../../docs/records/source-import/README.zh.md)链接历史设计与现行决定归属。
 

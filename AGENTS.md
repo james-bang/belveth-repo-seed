@@ -26,10 +26,8 @@ Apply these methods within the host's existing policies and selected checks.
 #### `notes`
 
 - Before a non-trivial change, search `.agents/notes/` for relevant active decisions and read them.
-- For decision records, follow the [Notes rules](.agents/references/notes/README.md).
-- **Host policy**
-  - State when a decision requires a Note.
-  - Keep archive checks tied to a trusted baseline.
+- Use the [default Notes writing rules](.agents/references/notes/README.md#when-to-write-one) to decide whether to add or update a Note.
+- Before sealing, follow the [archive procedure](.agents/references/notes/archiving.md) and use a trusted pre-change Git baseline.
 
 <!-- repo-seed:module:notes:end -->
 
@@ -51,11 +49,6 @@ Apply these methods within the host's existing policies and selected checks.
 - CLI 编排归 `cli/`，实现、领域测试与快照归 `modules/` 下各自的模块。CLI 集成与安装宿主测试归 `tests/`。修改工具或测试前，读[项目架构](docs/architecture.zh.md)、[测试入口](GUIDE.zh.md#checks-and-scope)及受影响目录的指令。
 - 项目说明、产品设计和正式验收记录归 [`docs/`](docs/README.zh.md)，编辑时遵循[目录规则](docs/AGENTS.md)。
 - 对外交付材料归各模块的 `assets/`。`.agents/skills/` 与 `.agents/references/` 通过相对软链接指向这些源文件。编辑共享材料和解析相对链接时，以实际源路径为准。
-
-### Notes
-
-- 为值得长期保留且理由尚未记录的决定[新增 Note](modules/notes/assets/references/notes/README.zh.md#when-to-write-one)。落地事实变化时，更新原 Note。记录随改动交付。
-- `.agents/notes/archived/` 中的正文和出站链接永久冻结。保留入站引用检查，并以可信 Git 基线验证封存。
 
 ### 验证命令
 

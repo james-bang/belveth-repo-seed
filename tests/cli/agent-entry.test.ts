@@ -36,12 +36,15 @@ test('public init previews full root diff, creates root and repeats without chan
   assert.ok(!readdirSync(root).some(name => name.startsWith('.repo-seed-agent-entry')));
 });
 
-test('the generated root entry tells agents to read active decisions when Notes is selected', t => {
+test('init delivers decision lookup, default writing rules and archive guidance only when Notes is selected', t => {
   const instruction = 'Before a non-trivial change, search `.agents/notes/` for relevant active decisions and read them.';
+  const writingRules = '.agents/references/notes/README.md';
+  const archiveProcedure = '.agents/references/notes/archiving.md';
   for (const checks of ['docs', 'docs,notes']) {
     const { root, run } = host(t);
     const result = run('init', '--checks', checks);
     assert.equal(result.code, 0, JSON.stringify(result));
+    const notesSelected = checks === 'docs,notes';
     const entry = readFileSync(join(root, 'AGENTS.md'), 'utf8');
     assert.match(entry, /^### Enabled modules\n\n<!-- repo-seed:module:docs:start -->\n\n#### `docs`$/m);
     const expectedMarkers = checks.split(',').flatMap(id => [
@@ -49,8 +52,18 @@ test('the generated root entry tells agents to read active decisions when Notes 
       `<!-- repo-seed:module:${id}:end -->`,
     ]);
     assert.deepEqual(entry.match(/^<!-- repo-seed:module:.+ -->$/gm), expectedMarkers);
-    assert.equal(/^#### `notes`$/m.test(entry), checks === 'docs,notes', entry);
-    assert.equal(entry.includes(instruction), checks === 'docs,notes', entry);
+    assert.equal(/^#### `notes`$/m.test(entry), notesSelected, entry);
+    assert.equal(entry.includes(instruction), notesSelected, entry);
+    assert.equal(entry.includes(`(${writingRules}#when-to-write-one)`), notesSelected, entry);
+    assert.equal(entry.includes(`(${archiveProcedure})`), notesSelected, entry);
+    assert.equal(existsSync(join(root, writingRules)), notesSelected);
+    assert.equal(existsSync(join(root, archiveProcedure)), notesSelected);
+    assert.doesNotMatch(entry, /State when a decision requires a Note/);
+
+    const nextSteps = result.result.guidance.nextSteps.join('\n');
+    assert.equal(nextSteps.includes('CI and sealing require an explicit trusted pre-change baseline.'), notesSelected, nextSteps);
+    assert.doesNotMatch(nextSteps, /Declare the host decision-recording policy/);
+    if (notesSelected) assert.match(readFileSync(join(root, writingRules), 'utf8'), /<a id="when-to-write-one"><\/a>/);
   }
 });
 
