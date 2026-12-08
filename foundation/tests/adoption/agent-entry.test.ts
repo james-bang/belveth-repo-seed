@@ -94,7 +94,7 @@ test('manual routes require review after Wiki directory or capability changes', 
     [snippet(['docs']), snippet(['wiki'])],
     [snippet(['wiki'], 'old/wiki'), snippet(['docs'])],
     [snippet(['notes']), snippet(['i18n'])],
-    ['[Contract](docs/old/.belveth/SCHEMA.md)', snippet(['docs'])],
+    ['[Contract](.agents/references/wiki/SCHEMA.md)', snippet(['docs'])],
   ];
   for (const [before, next] of cases) {
     const result = planAgentEntry(Buffer.from(before!), next!);

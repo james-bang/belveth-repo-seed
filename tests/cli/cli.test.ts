@@ -40,8 +40,8 @@ test('dry-run checks resources without creating paths; seed preserves edited con
   assert.equal(existsSync(join(root, '.agents/notes')), false);
   put(root, 'wiki/OVERVIEW.md', 'hand-written\n');
   put(root, '.agents/references/okf.md', 'custom public rules\n');
-  put(root, 'wiki/.belveth/SCHEMA.md', 'custom Pack rules\n');
-  put(root, 'wiki/.belveth/refresh.md', 'custom refresh method\n');
+  put(root, '.agents/references/wiki/SCHEMA.md', 'custom Pack rules\n');
+  put(root, '.agents/references/wiki/refresh.md', 'custom refresh method\n');
   const edited = snapshot(root); assert.equal(run(root, 'init').code, 0); assert.deepEqual(snapshot(root), edited);
 });
 test('configuration selection, invalid data and unsupported arguments fail with one JSON result', () => {
@@ -55,7 +55,7 @@ test('configuration selection, invalid data and unsupported arguments fail with 
   put(root, '.agents/repo-seed-config.yml', 'content: [\n'); assert.equal(run(root, 'lint').code, 2);
 });
 test('seed validates all target conflicts before writing', () => {
-  const root = host(); put(root, 'wiki/modules', 'file blocks directory'); const before = snapshot(root);
+  const root = host(); put(root, '.agents/references/wiki/modules', 'file blocks directory'); const before = snapshot(root);
   assert.equal(run(root, 'init', '--pack', 'codebase-wiki').code, 2); assert.deepEqual(snapshot(root), before);
 });
 test('public contract target conflicts fail before writing project files', () => {
@@ -106,7 +106,7 @@ test('invalid globs and zero-match mappings are execution failures', () => {
 });
 test('ignore rules apply equally to explicit targets, resources are excluded, MDX is reported', () => {
   const root = host(); config(root); put(root, 'wiki/good.md', good); put(root, 'wiki/skip.md', '# Bad\n');
-  put(root, '.gitignore', 'wiki/skip.md\n'); put(root, 'wiki/.belveth/templates/bad.md', '# Template\n');
+  put(root, '.gitignore', 'wiki/skip.md\n'); put(root, '.agents/references/wiki/templates/bad.md', '# Template\n');
   assert.equal(run(root, 'lint').code, 0); assert.equal(run(root, 'lint', 'wiki/skip.md').code, 2);
   put(root, 'wiki/page.mdx', '# MDX\n'); const out = run(root, 'lint'); assert.equal(out.code, 1);
   assert(out.result.diagnostics.some((d: any) => d.code === 'project-no-mdx' && d.file === 'wiki/page.mdx')); assert.equal(out.result.fileCount, 1);
@@ -150,18 +150,18 @@ test('two matching schemas both constrain a document', () => {
   for (const field of ['owner', 'team']) assert(out.result.diagnostics.some((d: any) => d.message.includes(field)));
 });
 test('seed reports partial writes and a retry completes without replacing prior content', { skip: permissionSkip }, () => {
-  const root = host(); mkdirSync(join(root, 'wiki/modules/.belveth'), { recursive: true }); chmodSync(join(root, 'wiki/modules/.belveth'), 0o555);
+  const root = host(); mkdirSync(join(root, '.agents/references/wiki/modules'), { recursive: true }); chmodSync(join(root, '.agents/references/wiki/modules'), 0o555);
   try {
     const out = run(root, 'init', '--pack', 'codebase-wiki'); assert.equal(out.code, 2);
     assert(out.result.entries.some((e: any) => e.action === 'created'));
     assert(out.result.entries.some((e: any) => e.action === 'create'));
-  } finally { chmodSync(join(root, 'wiki/modules/.belveth'), 0o755); }
-  put(root, 'wiki/architecture/.belveth/frontmatter.yml', 'preserved');
-  assert.equal(run(root, 'init').code, 0); assert.equal(readFileSync(join(root, 'wiki/architecture/.belveth/frontmatter.yml'), 'utf8'), 'preserved');
+  } finally { chmodSync(join(root, '.agents/references/wiki/modules'), 0o755); }
+  put(root, '.agents/references/wiki/architecture/frontmatter.yml', 'preserved');
+  assert.equal(run(root, 'init').code, 0); assert.equal(readFileSync(join(root, '.agents/references/wiki/architecture/frontmatter.yml'), 'utf8'), 'preserved');
 });
 
 test('Pack reader preserves hidden paths and exact bytes and rejects missing, unreadable or symlinked resources', async (t) => {
-  const pack = host(); const file = '.belveth/templates/example.md';
+  const pack = host(); const file = '.resources/templates/example.md';
   put(pack, file, '---\r\ntype: Example\r\n---\r\n');
   const bytes = Buffer.from([0, 255, 10]); writeFileSync(join(pack, 'bytes.bin'), bytes);
   const files = readPack(pack); assert.deepEqual(files.get(file), readFileSync(join(pack, file))); assert.deepEqual(files.get('bytes.bin'), bytes);
@@ -179,15 +179,17 @@ test('editing packaged assets changes new seed output without rebuilding; conten
   put(isolated, 'package.json', '{"type":"module"}'); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   const root = host(); put(root, '.agents/repo-seed-config.yml', 'checks: [wiki]\ncontent:\n  dir: knowledge\npack: codebase-wiki\n');
   const pack = join(isolated, 'modules/wiki/assets/pack'); const edited = '---\ntype: Overview\n---\n\n# Custom initial page\n';
+  const references = join(isolated, 'modules/wiki/assets/references/wiki');
   const common = join(isolated, 'foundation/assets/references/okf.md'); const publicContract = '# Custom public contract\r\n';
   writeFileSync(common, publicContract);
-  put(pack, 'OVERVIEW.md', edited); put(pack, 'new-section/.belveth/templates/new-page.md', 'new template\n');
+  put(pack, 'OVERVIEW.md', edited); put(references, 'new-section/templates/new-page.md', 'new template\n');
   const cli = join(isolated, 'dist/cli.js');
   const execution = spawnSync('node', [cli, 'init', '--project', root, '--json'], { cwd: tmpdir(), encoding: 'utf8' });
   assert.equal(execution.status, 0, execution.stdout + execution.stderr);
   assert.equal(readFileSync(join(root, '.agents/references/okf.md'), 'utf8'), publicContract);
   assert.equal(readFileSync(join(root, 'knowledge/OVERVIEW.md'), 'utf8'), edited);
-  assert.equal(readFileSync(join(root, 'knowledge/new-section/.belveth/templates/new-page.md'), 'utf8'), 'new template\n');
+  assert.equal(readFileSync(join(root, '.agents/references/wiki/new-section/templates/new-page.md'), 'utf8'), 'new template\n');
+  assert.deepEqual(readdirSync(join(root, 'knowledge')).sort(), ['OVERVIEW.md', 'log.md']);
   await t.test('unreadable assets fail preflight without writes', { skip: permissionSkip }, () => {
   const blocked = host(); chmodSync(join(pack, 'OVERVIEW.md'), 0o000);
   try {
@@ -354,7 +356,10 @@ test('seed plans independent public and Pack resources, preserves config and res
   put(root, oldContract, '# Host OKF customizations\n');
   const plan = run(root, 'init', '--dry-run'); assert.equal(plan.code, 0);
   assert.ok(!existsSync(join(root, '.agents/references/okf.md')));
-  const resources = [...readPack(resolve('modules/wiki/assets/pack')).keys()].map(path => join('wiki', path));
+  const resources = [
+    'wiki/OVERVIEW.md', 'wiki/log.md',
+    ...[...readPack(resolve('modules/wiki/assets/references/wiki')).keys()].map(path => join('.agents/references/wiki', path)),
+  ];
   assert.ok(plan.result.entries.every((e: any) => e.kind === 'file'));
   assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/repo-seed-config.yml', '.agents/references/okf.md', ...resources].sort());
   assert.equal(run(root, 'init').code, 0); assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), original);

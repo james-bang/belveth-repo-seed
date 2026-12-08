@@ -22,6 +22,7 @@ docs:
     - modules/notes/src/**/*.md
     - modules/notes/assets/skills/**/*.md
     - modules/wiki/src/**/*.md
+    - modules/wiki/assets/**/*.md
     - scripts/maintenance/**/*.md
     - tests/**/*.md
   ignore:

@@ -102,7 +102,7 @@ For a new host adopting the complete combination, ensure a trusted Git commit ex
 
 With no Repo Seed configuration, `npx --no-install repo-seed init --pack codebase-wiki` selects docs and wiki. Select the full combination explicitly with `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki`. Use `--checks docs,notes` for monolingual Notes, `--checks docs,i18n` for bilingual maintenance, or `--checks wiki --pack codebase-wiki` for Wiki only. To extend an existing selection, review and merge the [configuration](#configure-checks), preview with `init --dry-run`, then init the missing resources. Existing files and configuration remain unchanged.
 
-Init adapts the selected Wiki entrance to content.dir and adds selected capability instructions to root AGENTS.md. The entrance guide (`modules/wiki/assets/pack/.belveth/entrance-snippet.md`), delivered at `<content.dir>/.belveth/entrance-snippet.md`, supports review and manual opt-out. The CLI does not generate Wiki content.
+Init adds two Wiki routes to root `AGENTS.md`. The reading route opens `<content.dir>/OVERVIEW.md`. The maintenance route opens `.agents/references/wiki/SCHEMA.md`, which links to the procedures and page templates. See `.agents/references/wiki/entrance-snippet.md` for manual integration. The CLI seeds the overview and log. The Agent generates the knowledge pages.
 
 The default bilingual scope includes README files and `docs/`; add active Notes paths explicitly when they need bilingual maintenance. Preserve the host's language policy: deliberately leave unadopted monolingual documents outside the new scope, or translate, review and confirm named pairs. Changing scope does not discard existing confirmation or frozen-history obligations. Run `npx --no-install repo-seed lint` and, when adopting translation prompts, `npx --no-install repo-seed i18n check-prompt` before committing the adopted resources.
 
@@ -141,13 +141,13 @@ For a missing resource, preview init and create the missing files. For a differe
 
 When extending capabilities, first review and edit checks and the required configuration sections, then compare resources before init. For example, enabling i18n changes the expected seed-maintain-docs guidance while adding missing bilingual references. Init creates missing resources and preserves the old seed-maintain-docs copy, so merge its reviewed differences explicitly.
 
-The comparison covers selected shared methods, Wiki `.belveth/` resources, and the OKF reference. It excludes host configuration, root and Notes instructions, Wiki content, actual Notes, archives and Git data. Default terminology and prompt files remain comparable. The command identifies alternative inputs by their configured paths.
+The comparison covers selected shared methods, Wiki references in `.agents/references/wiki/`, and the OKF reference. It excludes host configuration, root and Notes instructions, Wiki content, actual Notes, archives and Git data. Default terminology and prompt files remain comparable. The command identifies alternative inputs by their configured paths.
 
 ### Maintain packaged resources
 
 The [resource overview](foundation/assets/README.md) describes resource ownership by purpose, host destinations and maintenance checks.
 
-The framework contract is maintained in [foundation/assets/references/okf.md](foundation/assets/references/okf.md). The built-in Pack is an ordinary tree at `modules/wiki/assets/pack/`, starting at its `modules/wiki/assets/pack/.belveth/SCHEMA.md`. Edit its linked procedures and directory contracts, short descriptions under `.belveth/frontmatter.yml`, and starter templates under `.belveth/templates/`. Pack-relative paths map to `content.dir`; init copies exact bytes, including hidden resources, without a content registry or template engine. Repackage the CLI to distribute edits; existing project files remain unchanged when init runs again.
+Read the [OKF contract](foundation/assets/references/okf.md) for shared knowledge rules. The [Wiki references](modules/wiki/assets/references/wiki/SCHEMA.md) own the authoring procedures and page templates. Init delivers them to `.agents/references/wiki/`. The two starter pages in `modules/wiki/assets/pack/` go to `content.dir`. Init creates missing files and preserves existing host files on repeat runs.
 
 <a id="configure-checks"></a>
 
@@ -169,7 +169,7 @@ The default project is the invocation directory; ancestor configuration is used 
 
 When the invocation directory has no configuration but an ancestor does, init and missing-config diagnostics identify the existing project. Use the shown --project command or return to that directory. An explicit --project target permits an intentional independent nested project.
 
-The Wiki check applies OKF, matching project schemas and Markdown format rules. Project `.gitignore` files and root `.belvethignore` govern both scans and explicit targets. Hidden contracts, procedures, descriptions and templates are tool resources, excluded from knowledge lint. Hidden directories, `node_modules`, symlinks and Skill directories are excluded; explicit symlinks are rejected. MDX is reported as an OKF finding. Empty scope is execution failure.
+The Wiki check applies OKF, matching project schemas and Markdown format rules. Project `.gitignore` files and root `.belvethignore` govern both scans and explicit targets. Wiki references live outside the knowledge tree. The scan excludes hidden directories, `node_modules`, symlinks and Skill directories. Explicit symlinks are rejected. MDX is reported as an OKF finding. An empty scope is an execution failure.
 
 The nearest native Markdownlint data file governs a document. JSON, JSONC, YAML and `.markdownlintrc` are supported, including project-local `extends`. JavaScript configs are rejected. The default format rules match upstream, with line length disabled; a native configuration can override them.
 

@@ -90,12 +90,18 @@ test('static comparison excludes host content and history while identifying cust
   const before = snapshot(root);
   const result = run(['resources', 'diff']);
   assert.equal(result.code, 0);
-  assert.ok(result.result.resources.entries.every((entry: any) => !/repo-seed-config|^AGENTS|^\.agents\/notes\/|OVERVIEW|wiki\/log|terms\/custom|prompts\/custom/.test(entry.path)));
-  assert.ok(result.result.resources.entries.some((entry: any) => entry.path === 'wiki/.belveth/SCHEMA.md'));
+  assert.ok(result.result.resources.entries.every((entry: any) => !/repo-seed-config|^AGENTS|^\.agents\/notes\/|^wiki\/|terms\/custom|prompts\/custom/.test(entry.path)));
+  const wikiReference = '.agents/references/wiki/SCHEMA.md';
+  assert.equal(result.result.resources.entries.find((entry: any) => entry.path === wikiReference).state, 'same');
   assert.ok(result.result.resources.entries.some((entry: any) => entry.path === '.agents/references/okf.md'));
   assert.deepEqual(result.result.resources.customInputs, [{ kind: 'terminology', path: 'terms/custom.md' }, { kind: 'prompt', path: 'prompts/custom.md' }]);
   for (const path of ['.agents/repo-seed-config.yml', 'wiki/OVERVIEW.md', 'terms/custom.md', '../outside.md']) assert.equal(run(['resources', 'diff', path]).code, 2);
   assert.deepEqual(snapshot(root), before);
+  writeFileSync(join(root, wikiReference), '# Customize Wiki reference\n');
+  const targeted = run(['resources', 'diff', wikiReference]);
+  assert.equal(targeted.code, 0);
+  assert.equal(targeted.result.resources.entries[0].state, 'different');
+  assert.match(targeted.result.resources.entries[0].diff, /-# Customize Wiki reference/);
 });
 
 test('confined read aliases compare while external and dangling links fail and retain other results', { skip: process.platform === 'win32' }, t => {

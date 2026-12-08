@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm GUIDE.md
-GUIDE.md: d3f08ce55ccf06502bc7be6c96787dab49a33fb0
-GUIDE.zh.md: 509579c96d6ac1cd4e60acd0bde0473a54b10caa
+GUIDE.md: 17c46f3af721079156856e7ad84f777c0843d759
+GUIDE.zh.md: 64f31efa73cd679a87994c2cbcc4c26f71222911

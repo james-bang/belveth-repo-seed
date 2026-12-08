@@ -8,7 +8,7 @@ description: Survey real source and generate a Wiki within the authorized profil
 
 Follow the [Pack contract](SCHEMA.md#public-contract-and-task-routes) to locate the project public contract and configured content root. This procedure creates an empty Wiki or performs a complete investigation when [refresh](refresh.md) cannot use an incremental comparison. Keep the existing `profile` and `source_commit` until all work succeeds.
 
-Use native file tools for source and Wiki operations. Confirm the configured content root contains OVERVIEW, log, all five content directories, the Pack and directory contracts, descriptions and templates. If the Pack is missing, report the missing resources and have `repo-seed init --pack codebase-wiki` run from the project root within the task's authorization before restarting. Seed preserves existing files; verify the required resources after it runs. Do not scaffold substitute folders by hand or treat seed success as completed knowledge generation.
+Use native file tools for source and Wiki operations. Confirm the configured content root contains `OVERVIEW.md` and `log.md`. Read the contracts, descriptions and templates for the selected page types from this reference directory. If resources are missing, report them and run `repo-seed init --pack codebase-wiki` from the project root when authorized. Verify the required files before generating pages.
 
 Files and the CLI must be available. Use Git for a source commit when available; if it is unavailable, investigate readable source fully, report the limitation and leave the freshness marker unadvanced. If no source can be read, report that there is nothing to document and stop. For any other missing tool/resource, preserve completed work and report what blocks the next step.
 
@@ -29,23 +29,23 @@ Read the [audience and depth](SCHEMA.md#audience-and-depth) choices from the req
 
 ### 2. Write the overview hub
 
-Edit [OVERVIEW](../OVERVIEW.md) in place, filling its project explanation, big-picture Mermaid diagram and navigation according to the [organization contract](SCHEMA.md#organization). Include links for the planned sections and pages as they are created. Retain the investigated profile and commit in working context; write their final frontmatter values only at completion.
+Edit `<content.dir>/OVERVIEW.md` in place, filling its project explanation, big-picture Mermaid diagram and navigation according to the [organization contract](SCHEMA.md#organization). Include links for the planned sections and pages as they are created. Retain the investigated profile and commit in working context; write their final frontmatter values only at completion.
 
 ### 3. Write architecture
 
-Read the [architecture contract](../architecture/.belveth/SCHEMA.md) and its template for the areas in scope, then create their pages. At `tour`, include module responsibilities in these pages.
+Read the [architecture contract](architecture/SCHEMA.md) and its template for the areas in scope, then create their pages. At `tour`, include module responsibilities in these pages.
 
 ### 4. Write modules
 
-Skip this phase at `tour`. Otherwise read the [module contract](../modules/.belveth/SCHEMA.md) and template, and create the package/module pages in the approved inventory; add sub-module coverage at `exhaustive`.
+Skip this phase at `tour`. Otherwise read the [module contract](modules/SCHEMA.md) and template, and create the package/module pages in the approved inventory; add sub-module coverage at `exhaustive`.
 
 ### 5. Write flows
 
-Read the [flow contract](../flows/.belveth/SCHEMA.md) and template. Document the selected end-to-end sequences with diagrams and narrative; apply its depth conditions.
+Read the [flow contract](flows/SCHEMA.md) and template. Document the selected end-to-end sequences with diagrams and narrative; apply its depth conditions.
 
 ### 6. Write concepts and guides
 
-At `standard` and `exhaustive`, read the [concept contract](../concepts/.belveth/SCHEMA.md) and template for glossary pages and link them from the architecture, modules and flows that use them. Read the [guide contract](../guides/.belveth/SCHEMA.md) and template for approved tasks; provide common-task guides at `standard` and richer coverage at `exhaustive`. Skip guide generation at `tour`.
+At `standard` and `exhaustive`, read the [concept contract](concepts/SCHEMA.md) and template for glossary pages and link them from the architecture, modules and flows that use them. Read the [guide contract](guides/SCHEMA.md) and template for approved tasks; provide common-task guides at `standard` and richer coverage at `exhaustive`. Skip guide generation at `tour`.
 
 ### 7. Check and complete
 

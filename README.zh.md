@@ -80,7 +80,7 @@ docs:
 
 尚无 Repo Seed 配置时，`npx --no-install repo-seed init --pack codebase-wiki` 选择 docs 和 wiki。完整组合通过 `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki` 显式选择。单语 Notes 使用 `--checks docs,notes`，双语维护使用 `--checks docs,i18n`，仅 Wiki 使用 `--checks wiki --pack codebase-wiki`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `init --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
 
-init 按 content.dir 适配所选 Wiki 入口，并向根 AGENTS.md 添加所选能力指令。入口指南 (`modules/wiki/assets/pack/.belveth/entrance-snippet.md`)交付在 `<content.dir>/.belveth/entrance-snippet.md`，支持审阅及退出自动接入后的手工操作。CLI 不生成 Wiki 正文。
+init 在根 `AGENTS.md` 中加入两个 Wiki 入口。阅读入口指向 `<content.dir>/OVERVIEW.md`。维护入口指向 `.agents/references/wiki/SCHEMA.md`，继续链接流程与页面模板。手工接入见 `.agents/references/wiki/entrance-snippet.md`。CLI 创建起始概览和日志，知识页面由 Agent 生成。
 
 默认双语范围包含 README 文件和 `docs/`；需要双语维护的活动 Notes 路径应显式加入。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `npx --no-install repo-seed lint`，采用翻译提示词时另运行 `npx --no-install repo-seed i18n check-prompt`。
 
@@ -119,13 +119,13 @@ missing 资源先预览 init，再创建缺失文件。different 资源由人审
 
 扩展能力时，先审阅并编辑 checks 及必需配置分区，再于 init 前比较资源。例如启用 i18n 会改变 seed-maintain-docs 的预期指导，并增加缺失的双语参考。init 创建缺失资源，保留旧 seed-maintain-docs 副本，因此需显式合入审过的差异。
 
-比较覆盖所选共享方法、Wiki 的 `.belveth/` 资源和 OKF 规范。宿主配置、根指令及 Notes 指令、Wiki 内容、实际 Notes、归档和 Git 数据不参与比较。默认术语和提示词可比较，定制输入只展示其配置路径。
+比较覆盖所选共享方法、`.agents/references/wiki/` 下的 Wiki 参考资料和 OKF 规范。宿主配置、根指令及 Notes 指令、Wiki 内容、实际 Notes、归档和 Git 数据不参与比较。默认术语和提示词可比较，定制输入只展示其配置路径。
 
 ### 维护包内资源
 
 [资源入口](foundation/assets/README.zh.md)说明 按用途划分的资源归属、宿主交付位置及维护检查。
 
-框架契约由 [foundation/assets/references/okf.md](foundation/assets/references/okf.md) 维护。内置 Pack 是 `modules/wiki/assets/pack/` 下的普通文件树，以 `modules/wiki/assets/pack/.belveth/SCHEMA.md` 为入口。编辑其链接的流程和目录契约、`.belveth/frontmatter.yml` 中的简短说明，以及 `.belveth/templates/` 下的起始模板。Pack 相对路径映射到 `content.dir`，init 原样复制文件字节，包括隐藏目录资源，不需要内容注册表或模板引擎。重新打包 CLI 后交付修改；再次运行 init 仍保留项目已有文件。
+共享知识规则见 [OKF 规范](foundation/assets/references/okf.md)。[Wiki 参考资料](modules/wiki/assets/references/wiki/SCHEMA.md)维护编写流程与页面模板，init 将其交付到 `.agents/references/wiki/`。`modules/wiki/assets/pack/` 下的两份起始页面进入 `content.dir`。init 创建缺失文件，重复运行时保留宿主已有文件。
 
 <a id="configure-checks"></a>
 
@@ -147,7 +147,7 @@ schemas:
 
 调用目录缺配置而祖先已有配置时，init 和缺配置诊断会指出已有项目。按提示使用 --project 或回到该目录。显式 --project 目标允许有意建立独立的嵌套项目。
 
-Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项目内 `.gitignore` 和根目录 `.belvethignore` 同时约束扫描及显式目标。隐藏的契约、流程、目录说明和模板属于工具资源，不参与知识 lint。排除隐藏目录、`node_modules`、符号链接及 Skill 目录；显式符号链接被拒绝。MDX 作为 OKF 文档问题报告，空范围属于执行失败。
+Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项目内 `.gitignore` 和根目录 `.belvethignore` 同时约束扫描及显式目标。Wiki 参考资料位于知识目录外。扫描排除隐藏目录、`node_modules`、符号链接及 Skill 目录，显式符号链接会被拒绝。MDX 作为 OKF 文档问题报告，空范围属于执行失败。
 
 最近的 Markdownlint 数据配置控制文档。支持 JSON、JSONC、YAML、`.markdownlintrc` 及项目内 `extends`，拒绝 JavaScript 配置。默认格式规则与上游一致，关闭行长度检查；原生配置可以覆盖它们。
 

@@ -4,7 +4,7 @@ description: Explain an end-to-end sequence with a diagram, narrative and links 
 
 # Flow pages
 
-Read the [Pack contract](../../.belveth/SCHEMA.md#public-contract-and-task-routes) and its project-root public contract before writing. Apply the Pack's [profile](../../.belveth/SCHEMA.md#audience-and-depth) and [source references](../../.belveth/SCHEMA.md#source-references-and-navigation); this document owns only flow-specific requirements.
+Read the [Pack contract](../SCHEMA.md#public-contract-and-task-routes) and its project-root public contract before writing. Apply the Pack's [profile](../SCHEMA.md#audience-and-depth) and [source references](../SCHEMA.md#source-references-and-navigation); this document owns only flow-specific requirements.
 
 ## Content and review
 
@@ -12,8 +12,8 @@ Describe a key end-to-end sequence, such as a request lifecycle, build/deploy pa
 
 At `tour`, cover only the selected top flows and omit failure-mode sections. At `exhaustive`, every flow requires a filled **Failure modes** section and more detailed diagrams. At `standard`, include a failure-mode section only when useful for the selected task; the template's heading does not make it mandatory.
 
-Review that diagrams and narrative agree on ordering and participating components. Apply the Pack's [page review](../../.belveth/SCHEMA.md#page-review), reporting diagram rendering separately from source inspection.
+Review that diagrams and narrative agree on ordering and participating components. Apply the Pack's [page review](../SCHEMA.md#page-review), reporting diagram rendering separately from source inspection.
 
 ## Template
 
-Read the [directory description](frontmatter.yml) and [flow-page template](templates/flow-page.md), then follow the Pack's [template instantiation rules](../../.belveth/SCHEMA.md#organization). Remove the template's **Failure modes** heading when the chosen depth/task does not call for it.
+Read the [directory description](frontmatter.yml) and [flow-page template](templates/flow-page.md), then follow the Pack's [template instantiation rules](../SCHEMA.md#organization). Remove the template's **Failure modes** heading when the chosen depth/task does not call for it.

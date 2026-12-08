@@ -103,9 +103,6 @@ function checkResourceLinks(root: string, resources: string[]): number {
       const local = relative(root, target)
       assert.ok(local !== '..' && !local.startsWith('../'), `${location}: target escapes the project`)
       assert.ok(existsSync(target), `${location}: missing target`)
-      if (file !== join(root, '.agents/references/okf.md')) {
-        assert.notEqual(target, join(root, '.agents/references/okf.md'), `${location}: locate the public contract from the project root, not a fixed relative path`)
-      }
       const hash = url.indexOf('#')
       if (hash !== -1 && target.endsWith('.md')) {
         const fragment = decodeURIComponent(url.slice(hash + 1))
@@ -414,16 +411,19 @@ try {
     const host = join(directory, 'wiki host'); mkdirSync(host)
     const pack = join(installed, 'modules/wiki/assets/pack')
     const packFiles = files(pack)
-    const requiredRules = ['.belveth/entrance-snippet.md', '.belveth/SCHEMA.md', '.belveth/generate.md', '.belveth/refresh.md', ...['architecture', 'modules', 'flows', 'concepts', 'guides'].map(dir => `${dir}/.belveth/SCHEMA.md`)]
-    for (const file of requiredRules) assert.ok(packFiles.includes(file), `Missing Pack contract: ${file}`)
-    const entranceFile = '.belveth/entrance-snippet.md'
-    const entranceTree = unified().use(remarkParse).parse(readFileSync(join(pack, entranceFile), 'utf8'))
+    assert.deepEqual(packFiles, ['OVERVIEW.md', 'log.md'])
+    const referenceSource = 'modules/wiki/assets/references/wiki'
+    const referenceTarget = '.agents/references/wiki'
+    const referenceFiles = files(join(installed, referenceSource))
+    const entranceFile = 'entrance-snippet.md'
+    const requiredRules = [entranceFile, 'SCHEMA.md', 'generate.md', 'refresh.md', ...['architecture', 'modules', 'flows', 'concepts', 'guides'].map(dir => `${dir}/SCHEMA.md`)]
+    for (const file of requiredRules) assert.ok(referenceFiles.includes(file), `Missing Wiki reference: ${file}`)
+    const entranceTree = unified().use(remarkParse).parse(readFileSync(join(installed, referenceSource, entranceFile), 'utf8'))
     const blocks = entranceTree.children.filter((node): node is Code => node.type === 'code' && node.lang === 'markdown')
     assert.equal(blocks.length, 1, 'Entrance instructions must identify one Markdown block to merge')
     for (const guide of ['GUIDE.md', 'GUIDE.zh.md']) {
       const text = readFileSync(join(installed, guide), 'utf8')
-      assert.ok(text.includes(`modules/wiki/assets/pack/${entranceFile}`), `${guide}: missing Pack entrance location`)
-      assert.ok(existsSync(join(pack, entranceFile)))
+      assert.ok(text.includes(`${referenceTarget}/${entranceFile}`), `${guide}: missing Wiki entrance location`)
     }
     for (const contentDir of ['wiki', 'knowledge', 'docs/knowledge']) {
       const root = contentDir === 'wiki' ? host : join(directory, contentDir.replaceAll('/', '-'))
@@ -433,7 +433,8 @@ try {
       const preview = wikiRun(root, 'init', '--pack', 'codebase-wiki', '--dry-run')
       assert.equal(preview.code, 0); assert.deepEqual(snapshot(root), initial)
       const seeded = wikiRun(root, 'init', '--pack', 'codebase-wiki'); assert.equal(seeded.code, 0)
-      const resources = ['.agents/references/okf.md', ...packFiles.map(file => join(contentDir, file))]
+      const references = referenceFiles.map(file => join(referenceTarget, file))
+      const resources = ['.agents/references/okf.md', ...references, ...packFiles.map(file => join(contentDir, file))]
       const entryFiles = ['.agents/README.md', '.agents/README.zh.md', '.agents/README.i18n.yaml']
       const expected = ['.agents/repo-seed-config.yml', ...resources].sort()
       assert.deepEqual(files(root), [...expected, 'AGENTS.md'].sort())
@@ -446,18 +447,21 @@ try {
       assert.equal(seeded.result.agentEntry!.written, true)
       assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(join(installed, 'foundation/assets/references/okf.md')))
       for (const file of packFiles) assert.deepEqual(readFileSync(join(root, contentDir, file)), readFileSync(join(pack, file)), file)
+      const compared = wikiRun(root, 'resources', 'diff'); assert.equal(compared.code, 0)
+      assert.deepEqual(compared.result.resources!.entries.map(e => e.path).sort(), ['.agents/references/okf.md', ...references].sort())
+      assert.ok(compared.result.resources!.entries.every(e => e.state === 'same'))
       const links = checkResourceLinks(root, resources)
       const clean = wikiRun(root, 'lint'); assert.equal(clean.code, 0); assert.equal(clean.result.fileCount, 2)
-      wikiChecks.push(`${contentDir}: exact common and Pack paths/bytes, no Skills, automatic root instructions, dry-run unchanged, ${links} local resource links/anchors resolve, hidden rules excluded from lint`)
+      wikiChecks.push(`${contentDir}: only Wiki pages under content.dir, resource comparison matches delivered references, automatic root instructions, dry-run unchanged, ${links} local resource links/anchors resolve`)
       const hostRules = '# Host instructions\n\nKeep project-specific rules.\n'
-      const merged = `${hostRules}\n${blocks[0].value.replaceAll('wiki/', `${contentDir}/`)}\n`
+      const merged = `${hostRules}\n${blocks[0].value.replaceAll('(wiki/', `(${contentDir}/`)}\n`
       put(root, 'AGENTS.md', merged)
       const destinations: string[] = []
       visit(unified().use(remarkParse).parse(merged), 'link', node => {
         destinations.push(node.url)
         assert.ok(existsSync(resolve(root, node.url)), `Merged entrance target missing: ${node.url}`)
       })
-      assert.deepEqual(destinations, [`${contentDir}/OVERVIEW.md`, `${contentDir}/.belveth/SCHEMA.md`])
+      assert.deepEqual(destinations, [`${contentDir}/OVERVIEW.md`, `${referenceTarget}/SCHEMA.md`])
       assert.equal(wikiRun(root, 'init').code, 0)
       assert.equal(readFileSync(join(root, 'AGENTS.md'), 'utf8'), merged)
       wikiChecks.push(`${contentDir}: README routes to installed entrance; manually rebased lookup and maintenance links resolve; reseed preserves merged host instructions`)
@@ -465,13 +469,12 @@ try {
     for (const [file, body] of [
       ['wiki/OVERVIEW.md', '# User edited\n'],
       ['.agents/references/okf.md', '# User public contract\n'],
-      ['wiki/.belveth/SCHEMA.md', '# User Pack contract\n'],
-      ['wiki/.belveth/entrance-snippet.md', '# User entrance instructions\n'],
-      ['wiki/.belveth/generate.md', '# User generation method\n'],
-      ['wiki/.belveth/refresh.md', '# User refresh method\n'],
-      ['wiki/modules/.belveth/SCHEMA.md', '# User module rules\n'],
-      ['wiki/modules/.belveth/frontmatter.yml', 'description: User directory description\n'],
-      ['wiki/modules/.belveth/templates/module-page.md', '# User template\n'],
+      [`${referenceTarget}/entrance-snippet.md`, '# User entrance instructions\n'],
+      [`${referenceTarget}/generate.md`, '# User generation method\n'],
+      [`${referenceTarget}/refresh.md`, '# User refresh method\n'],
+      [`${referenceTarget}/modules/SCHEMA.md`, '# User module rules\n'],
+      [`${referenceTarget}/modules/frontmatter.yml`, 'description: User directory description\n'],
+      [`${referenceTarget}/modules/templates/module-page.md`, '# User template\n'],
       ['AGENTS.md', '# User root instructions\n'],
     ]) put(host, file, body)
     const before = snapshot(host)

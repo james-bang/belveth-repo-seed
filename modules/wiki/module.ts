@@ -7,6 +7,8 @@ import type { HostConfig, ModuleDefinition } from '../../foundation/src/module.t
 import { DEFAULT_WIKI_CONFIG, validateWikiPaths, wikiConfigSchema, type WikiConfig } from './src/config.ts';
 import { wikiChecks } from './src/lint.ts';
 
+const wikiReferences = { source: 'modules/wiki/assets/references/wiki', destination: '.agents/references/wiki' };
+
 /** The configuration loader has parsed the fields declared by this module. */
 export function wikiSettings(config: HostConfig): WikiConfig {
   return config as HostConfig & WikiConfig;
@@ -14,6 +16,7 @@ export function wikiSettings(config: HostConfig): WikiConfig {
 
 export const wikiModule: ModuleDefinition = {
   id: 'wiki',
+  materials: [wikiReferences],
   config: {
     fields: wikiConfigSchema.shape,
     pack: 'codebase-wiki',
@@ -33,12 +36,12 @@ export const wikiModule: ModuleDefinition = {
     return wikiResources(packageRoot, content);
   },
   entry(root, packageRoot, config) {
-    const guide = readFileSync(projectPath(packageRoot, 'modules/wiki/assets/pack/.belveth/entrance-snippet.md'), 'utf8');
+    const guide = readFileSync(projectPath(packageRoot, `${wikiReferences.source}/entrance-snippet.md`), 'utf8');
     const blocks: string[] = [];
     visitMarkdown(parseMarkdown(guide), node => { if (node.type === 'code' && node.lang === 'markdown') blocks.push(node.value); });
     if (blocks.length !== 1) throw new Error('Wiki entrance snippet must contain exactly one Markdown block');
     const content = relative(root, resolve(root, wikiSettings(config).content!.dir)).split(sep).map(part => encodeURIComponent(part).replace(/[!'()*]/g, char => '%' + char.charCodeAt(0).toString(16).toUpperCase())).join('/');
-    return { snippet: blocks[0]!.replaceAll('(wiki/', `(${content}/`), task: `Ask the Agent to read root AGENTS.md and ${wikiSettings(config).content!.dir}/.belveth/SCHEMA.md, investigate source, and propose the scope and page list before generating or refreshing Wiki content. Review navigation and source evidence.` };
+    return { snippet: blocks[0]!.replaceAll('(wiki/', `(${content}/`), task: `Ask the Agent to read root AGENTS.md and ${wikiReferences.destination}/SCHEMA.md, investigate source, and propose the scope and page list before generating or refreshing Wiki content. Review navigation and source evidence.` };
   },
   checks: (root, config, target) => wikiChecks(root, wikiSettings(config), target),
 };

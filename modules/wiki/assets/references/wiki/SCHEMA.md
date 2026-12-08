@@ -6,7 +6,7 @@ description: Maintain a navigable, source-grounded codebase Wiki and find the ru
 
 ## Summary
 
-Describe the surrounding codebase with source-grounded Markdown, useful diagrams and navigation. Read the project's `.agents/repo-seed-config.yml`: `content.dir` is the Wiki root itself, including when nested; do not append another `wiki/`. Use ordinary files, Git and the CLI. No project service, MCP server or installed Skill is required.
+Describe the surrounding codebase with source-grounded Markdown, useful diagrams and navigation. Read the project's `.agents/repo-seed-config.yml` and resolve `content.dir` from the project root. Use that directory itself as the Wiki root, including when nested. Read maintenance references from `.agents/references/wiki/` at the project root. Use ordinary files, Git and the CLI. No project service, MCP server or installed Skill is required.
 
 ## Contents
 
@@ -22,12 +22,12 @@ Describe the surrounding codebase with source-grounded Markdown, useful diagrams
 
 For metadata, provenance, reading judgment and lint exit meanings, read the public contract at `<project-root>/.agents/references/okf.md`. Resolve `project-root` from the project whose `.agents/repo-seed-config.yml` selected this content directory. The public contract is relative to that project root, not this directory or a fixed number of `../` hops. This location also applies when `content.dir` is nested or uses a name other than `wiki`.
 
-Read only what the task needs; filenames and hidden directories do not cause agents to load contracts automatically.
+Read the references needed for the task.
 
 | Task | Read next |
 |---|---|
 | Connect or repair the host knowledge entry | Follow [entrance-snippet.md](entrance-snippet.md) and manually merge its entry into root AGENTS.md |
-| Look up project knowledge | Start at [OVERVIEW](../OVERVIEW.md), follow relevant knowledge pages and inspect source when needed; generation and refresh methods are unnecessary |
+| Look up project knowledge | Start at `<content.dir>/OVERVIEW.md`, follow relevant knowledge pages and inspect source when needed; generation and refresh methods are unnecessary |
 | Edit one kind of page | Read the public contract and its [directory contract](#organization); for a new page, also read the linked template |
 | Generate the Wiki | Read [generate.md](generate.md), then the contracts and templates needed at each phase |
 | Refresh the Wiki | Read [refresh.md](refresh.md), then affected pages and their directory contracts |
@@ -36,17 +36,17 @@ An empty `source_commit` or seeded OVERVIEW stub selects generation. An existing
 
 ## Organization
 
-[OVERVIEW](../OVERVIEW.md) explains the project and its users in one or two paragraphs, provides a big-picture Mermaid architecture diagram, and links each section and every knowledge page directly or through section navigation. Its frontmatter holds `profile` and the `source_commit` completion marker. [log.md](../log.md) records completed generation and refresh runs.
+`<content.dir>/OVERVIEW.md` explains the project and its users in one or two paragraphs, provides a big-picture Mermaid architecture diagram, and links each section and every knowledge page directly or through section navigation. Create a content subdirectory when the approved page list needs it. Its frontmatter holds `profile` and the `source_commit` completion marker. `<content.dir>/log.md` records completed generation and refresh runs.
 
 | Directory contract | Responsibility |
 |---|---|
-| [Architecture](../architecture/.belveth/SCHEMA.md) | System boundaries, layers, subsystems and cross-cutting concerns |
-| [Modules](../modules/.belveth/SCHEMA.md) | Package and module responsibilities, entry points and dependencies |
-| [Flows](../flows/.belveth/SCHEMA.md) | Key end-to-end sequences and interactions |
-| [Concepts](../concepts/.belveth/SCHEMA.md) | Atomic domain terms and core abstractions |
-| [Guides](../guides/.belveth/SCHEMA.md) | Task-oriented how and where to change the code |
+| [Architecture](architecture/SCHEMA.md) | System boundaries, layers, subsystems and cross-cutting concerns |
+| [Modules](modules/SCHEMA.md) | Package and module responsibilities, entry points and dependencies |
+| [Flows](flows/SCHEMA.md) | Key end-to-end sequences and interactions |
+| [Concepts](concepts/SCHEMA.md) | Atomic domain terms and core abstractions |
+| [Guides](guides/SCHEMA.md) | Task-oriented how and where to change the code |
 
-Directory `.belveth/frontmatter.yml` files describe purpose and metadata. Directory contracts own additional content requirements and link their templates. To instantiate a template, copy it with native file tools, remove the entire `template:` identity block, retain document metadata and fill applicable sections. Empty template headings do not prove completeness.
+Each page type has a `frontmatter.yml` beside its reference contract that describes purpose and metadata. Directory contracts own additional content requirements and link their templates. To instantiate a template, copy it with native file tools, remove the entire `template:` identity block, retain document metadata and fill applicable sections. Empty template headings do not prove completeness.
 
 ## Audience and depth
 
@@ -94,7 +94,7 @@ After a generation or refresh covers its authorized scope, complete these steps 
 
 ## Run log
 
-Prepend one truthful dated entry per completed generation or refresh to [log.md](../log.md), newest first. The audit trail is append-only in the sense that every old entry remains verbatim. Link touched pages using actual paths relative to the log; record coverage and whether uncommitted source changes were included.
+Prepend one truthful dated entry per completed generation or refresh to `<content.dir>/log.md`, newest first. The audit trail is append-only in the sense that every old entry remains verbatim. Link touched pages using actual paths relative to the log; record coverage and whether uncommitted source changes were included.
 
 ```markdown
 ## YYYY-MM-DD: <generate | refresh>

@@ -71,7 +71,8 @@ export const sample: ModuleDefinition = {
     assert.doesNotMatch(help, /\bnotes\b/i);
     if (id === 'notes') {
       cli(host, 'init', '--pack', 'codebase-wiki');
-      assert.ok(existsSync(join(host, 'wiki/.belveth/SCHEMA.md')));
+      assert.ok(existsSync(join(host, '.agents/references/wiki/SCHEMA.md')));
+      assert.deepEqual(readdirSync(join(host, 'wiki')).sort(), ['OVERVIEW.md', 'log.md']);
       assert.ok(cli(host, 'lint').ran.length > 1);
     } else {
       assert.equal(existsSync(join(installed, 'modules/wiki')), false);

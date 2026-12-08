@@ -47,6 +47,7 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     const configuration = readFileSync(join(root, '.agents/repo-seed-config.yml'));
     assert.deepEqual(parse(configuration.toString()).checks, checks);
     assert.equal(existsSync(join(root, 'wiki')), checks.includes('wiki'));
+    assert.equal(existsSync(join(root, '.agents/references/wiki/SCHEMA.md')), checks.includes('wiki'));
     assert.equal(existsSync(join(root, '.agents/notes')), checks.includes('notes'));
     assert.equal(existsSync(join(root, '.agents/skills/seed-translate-docs')), checks.includes('i18n'));
     assert.equal(run(['init', ...args]).code, 0);
@@ -95,8 +96,10 @@ test('Wiki handoff uses the Pack snippet and resolves a nested content directory
   const guidance = result.result.guidance;
   const urls: string[] = [];
   visitMarkdown(parseMarkdown(guidance.rootInstructions.snippet), node => { if (node.type === 'link') urls.push(node.url); });
-  assert.equal(urls.length, 2);
-  for (const url of urls) assert.ok(existsSync(resolve(root, decodeURIComponent(url))), url);
+  const destinations = urls.map(decodeURIComponent);
+  assert.deepEqual(destinations, [`${content}/OVERVIEW.md`, '.agents/references/wiki/SCHEMA.md']);
+  for (const path of destinations) assert.ok(existsSync(resolve(root, path)), path);
+  assert.deepEqual(readdirSync(join(root, content)).sort(), ['OVERVIEW.md', 'log.md']);
   assert.match(guidance.nextSteps.join('\n'), /propose the scope and page list before generating or refreshing/);
   assert.doesNotMatch(guidance.rootInstructions.snippet, /documentation rules|Notes rules|bilingual maintenance/);
 });

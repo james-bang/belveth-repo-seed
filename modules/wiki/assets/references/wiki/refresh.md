@@ -6,9 +6,9 @@ description: Map source changes to affected Wiki pages and update their evidence
 
 ## Starting conditions
 
-Read the [Pack contract](SCHEMA.md#public-contract-and-task-routes) and locate its public contract. Use native files, Git and the CLI; no project server is required. Read [OVERVIEW](../OVERVIEW.md) for `source_commit` and `profile`, reusing the recorded profile unless the user explicitly changes audience or depth. An empty marker or seeded stub selects [generation](generate.md).
+Read the [Pack contract](SCHEMA.md#public-contract-and-task-routes) and locate its public contract. Use native files, Git and the CLI; no project server is required. Read `<content.dir>/OVERVIEW.md` for `source_commit` and `profile`, reusing the recorded profile unless the user explicitly changes audience or depth. An empty marker or seeded stub selects [generation](generate.md).
 
-Confirm the Pack resources required for the affected directories are present. If the Pack is missing, report it and have `repo-seed init --pack codebase-wiki` run from the project root within existing authorization before restarting; do not build substitute folders. If files or the CLI are unavailable, preserve completed pages, report the missing prerequisite and stop before dependent work. If the user aborts, preserve completed work and the prior freshness marker. Empty or unreadable source cannot support a refresh.
+Confirm the references for affected page types are available. If resources are missing, report them and run `repo-seed init --pack codebase-wiki` from the project root when authorized. If files or the CLI are unavailable, preserve completed pages, report the missing prerequisite and stop before dependent work. If the user aborts, preserve completed work and the prior freshness marker. Empty or unreadable source cannot support a refresh.
 
 ## Procedure
 

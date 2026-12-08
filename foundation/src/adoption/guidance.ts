@@ -3,7 +3,6 @@ import { isExternalOrAbsoluteMarkdownUrl, splitMarkdownUrlTarget } from '../form
 import { commandArgument } from '../workspace/paths.ts';
 import type { InitGuidance } from '../result.ts';
 
-/** Recognize historical routes independently of the currently selected capabilities. */
 export function instructionPath(url: string): string | undefined {
   if (isExternalOrAbsoluteMarkdownUrl(url)) return undefined;
   return posix.normalize(decodeURIComponent(splitMarkdownUrlTarget(url).path).replaceAll('\\', '/'));
@@ -12,8 +11,7 @@ export function instructionPath(url: string): string | undefined {
 export function isInstructionRoute(url: string, selected: Set<string>): boolean {
   const path = instructionPath(url);
   if (!path) return false;
-  return selected.has(path) || ['.agents/references/documentation-standard.md', '.agents/references/notes/README.md', '.agents/references/i18n/maintenance.md'].includes(path)
-    || /(?:^|\/)\.belveth\/SCHEMA\.md$/.test(path);
+  return selected.has(path) || ['.agents/references/documentation-standard.md', '.agents/references/notes/README.md', '.agents/references/i18n/maintenance.md', '.agents/references/wiki/SCHEMA.md'].includes(path);
 }
 
 export function initializationGuidance(root: string, config: { checks: readonly string[] }, command: string, entries: { snippet: string; task: string }[]): InitGuidance {
