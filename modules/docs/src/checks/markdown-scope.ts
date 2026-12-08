@@ -1,6 +1,6 @@
-import { CONFIG_PATH, requireConfiguration } from '../../../../modules/workspace/src/config.ts'
+import { CONFIG_PATH, requireConfiguration } from '../../../workspace/src/config.ts'
 /** The host's shared scan configuration for Markdown links and paragraphs. */
-import { repoPathMatches, uniqueRepoFiles, type RepoFile } from '../../../../modules/workspace/src/files.ts'
+import { repoPathMatches, uniqueRepoFiles, type RepoFile } from '../../../workspace/src/files.ts'
 
 /** Discover active Markdown; ignored files can still be checked as link targets. */
 export function markdownFiles(root: string): RepoFile[] {

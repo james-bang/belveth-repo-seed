@@ -1,4 +1,4 @@
-import { documentAnchors, githubSlug } from '../../../../modules/formats/src/links.ts'
+import { documentAnchors, githubSlug } from '../../formats/src/links.ts'
 /**
  * Acceptance-path coverage for fragment validation in `verify-md-links`: a
  * `#fragment` onto a Markdown target — same-file anchors included — must name
@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { anchorCache, findViolations } from '../../../src/checks/docs/verify-md-links.ts'
+import { anchorCache, findViolations } from '../src/checks/verify-md-links.ts'
 
 it('requires shared Notes references even before Notes records are adopted', () => {
   const root = mkdtempSync(join(tmpdir(), 'shared-note-links-'))

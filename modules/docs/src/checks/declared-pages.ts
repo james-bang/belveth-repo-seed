@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
-import { checkResult, type Diagnostic } from '../../../../modules/result.ts';
-import { inside } from '../../../../modules/workspace/src/paths.ts';
-import { CONFIG_PATH } from '../../../../modules/workspace/src/config.ts';
+import { checkResult, type Diagnostic } from '../../../result.ts';
+import { inside } from '../../../workspace/src/paths.ts';
+import { CONFIG_PATH } from '../../../workspace/src/config.ts';
 
 /** Resolve enrolled English pages and their selected siblings inside the ordinary documentation scope. */
 export function checkDeclaredPages(root: string, source: string, entries: [string, string][], files: string[], target: string | undefined,

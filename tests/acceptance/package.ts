@@ -8,7 +8,7 @@ import { cpSync, existsSync, lstatSync, realpathSync, mkdirSync, mkdtempSync, re
 import { tmpdir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { readMaterials } from '../../cli/delivery.ts'
-import { anchorCache, findViolations } from '../../foundation/src/checks/docs/verify-md-links.ts'
+import { anchorCache, findViolations } from '../../modules/docs/src/checks/verify-md-links.ts'
 import { packCli } from './adoption/package-install.ts'
 import type { Root } from 'mdast'
 import type { Result } from '../../modules/result.ts'

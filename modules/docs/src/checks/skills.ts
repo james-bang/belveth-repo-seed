@@ -1,4 +1,4 @@
-import { checkResult, type Result } from '../../../modules/result.ts'
+import { checkResult, type Result } from '../../../result.ts'
 /**
  * Keep Claude Code and Codex invocation metadata aligned for repository skills.
  * @module foundation/src/checks/skills
@@ -6,7 +6,7 @@ import { checkResult, type Result } from '../../../modules/result.ts'
 
 import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
-import { inside, readOnlyProjectPath } from '../../../modules/workspace/src/paths.ts'
+import { inside, readOnlyProjectPath } from '../../../workspace/src/paths.ts'
 import { load } from 'js-yaml'
 
 

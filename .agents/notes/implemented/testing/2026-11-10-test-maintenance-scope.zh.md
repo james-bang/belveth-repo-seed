@@ -14,7 +14,7 @@ decision_status: implemented
 
 ## 决定
 
-[配置测试](../../../../foundation/tests/checks/markdownlint/markdown-config.test.ts)调用 Wiki lint 实际使用的原生解析入口，移除测试专属的发现包装函数。相同的损坏 JSON 与缺失继承样例合并案例，保留结果、问题数量及解析器或文件系统细节断言。
+[配置测试](../../../../modules/wiki/tests/markdownlint/markdown-config.test.ts)调用 Wiki lint 实际使用的原生解析入口，移除测试专属的发现包装函数。相同的损坏 JSON 与缺失继承样例合并案例，保留结果、问题数量及解析器或文件系统细节断言。
 
 配置检查只读取 .agents/repo-seed-config.yml。未合并的当前配置仍使暂存配对检查失败，工作树与索引分别读取；普通 clone 恢复已提交的确认历史。旧布局拒绝和搬迁演练随发布前清理退役。
 

@@ -5,11 +5,11 @@ import { dirname, join, relative } from 'node:path';
 import ignore, { type Ignore } from 'ignore';
 import { inside, present, projectPath } from '../../workspace/src/paths.ts'
 import type { WikiConfig } from './config.ts';
-import { resolveNativeMarkdownlintConfig } from '../../../foundation/src/checks/markdownlint/config.ts';
+import { resolveNativeMarkdownlintConfig } from './markdownlint/config.ts';
 import { compileAppliesTo } from '../../formats/src/document-id.ts';
 import { DEFAULT_MARKDOWNLINT_CONFIG } from './default-config.ts';
 import { frontmatterSchemaCompileError, validateFrontmatterSource } from '../../formats/src/frontmatter-schema.ts';
-import { runMarkdownlint } from '../../../foundation/src/checks/markdownlint/run.ts';
+import { runMarkdownlint } from './markdownlint/run.ts';
 import { runOkfFrontmatterRules } from '../../../foundation/src/okf/frontmatter/registry.ts';
 import { runOkfProjectRules } from '../../../foundation/src/okf/project.ts';
 import { selectEnabledOkfRules } from '../../../foundation/src/okf/rules.ts';

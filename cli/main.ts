@@ -22,7 +22,6 @@ import { checkPairing } from '../foundation/src/i18n/verify-translation-pairing.
 import { translationBrief } from '../foundation/src/i18n/gen-translation-brief.ts';
 import { mergePairing, type PairingMergeRequest } from '../foundation/src/i18n/merge-translation-pairing.ts';
 import { checkTranslationPrompt } from '../foundation/src/i18n/verify-translation-prompt.ts';
-import { checkBudgets } from '../foundation/src/checks/docs/verify-doc-budgets.ts';
 import { checkResult, message, type InitGuidance, type Result } from '../modules/result.ts';
 
 const packageManifest: unknown = JSON.parse(readFileSync(packagePath('package.json'), 'utf8'));
@@ -261,8 +260,6 @@ i18n.command('merge').argument('[files...]', 'Git driver: ancestor current other
     }
   });
 for (const module of builtins) module.commands?.(program, { rootOf, config: root => loadConfig(root).config, output });
-program.command('docs').command('budgets').option('--list', 'Report word usage without failing for excess')
-  .action((options, command) => output(checkBudgets(rootOf(command), options.list)));
 try {
   if (process.argv.length === 2) program.help();
   program.parse();

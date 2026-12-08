@@ -14,7 +14,7 @@ Repeated equivalent fixtures and shared negative controls increase maintenance a
 
 ## Decision
 
-[Configuration tests](../../../../foundation/tests/checks/markdownlint/markdown-config.test.ts) call the native resolver used by Wiki lint. The test-only discovery wrapper is removed. Identical malformed-JSON and missing-inheritance fixtures share cases while retaining result, problem-count and parser or filesystem-detail assertions.
+[Configuration tests](../../../../modules/wiki/tests/markdownlint/markdown-config.test.ts) call the native resolver used by Wiki lint. The test-only discovery wrapper is removed. Identical malformed-JSON and missing-inheritance fixtures share cases while retaining result, problem-count and parser or filesystem-detail assertions.
 
 Configuration checks read only .agents/repo-seed-config.yml. Unmerged current configuration still fails staged pairing checks, with worktree and index read separately; ordinary clones recover committed confirmation history. Old-layout rejection and relocation exercises retire with prerelease cleanup.
 

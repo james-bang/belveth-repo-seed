@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { checkUpgradeGuides } from '../../../src/checks/docs/upgrade-guides.ts';
+import { checkUpgradeGuides } from '../src/checks/upgrade-guides.ts';
 
 let root: string;
 beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'guide-')); });
