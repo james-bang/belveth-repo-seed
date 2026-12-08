@@ -1,7 +1,7 @@
 import { basename } from 'node:path'
-import { parseFrontmatterData, stripFrontmatter, yamlFindings } from '../../../foundation/src/formats/frontmatter.ts'
+import { parseFrontmatterData, stripFrontmatter, yamlFindings } from '../../formats/src/frontmatter.ts'
 import { runOkfFrontmatterRules } from '../../../foundation/src/okf/frontmatter/registry.ts'
-import type { Diagnostic } from '../../../foundation/src/result.ts'
+import type { Diagnostic } from '../../result.ts'
 import type { AgentNoteLifecycle } from './agent-note-tree.ts'
 
 function validDate(value: string): boolean {

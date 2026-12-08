@@ -1,7 +1,7 @@
-import { inside, projectPath } from '../workspace/paths.ts';
-import { requireConfiguration } from '../workspace/config.ts'
-import type { Diagnostic } from '../result.ts';
-import { checkResult, type Result } from '../result.ts'
+import { inside, projectPath } from '../../../modules/workspace/src/paths.ts';
+import { requireConfiguration } from '../../../modules/workspace/src/config.ts'
+import type { Diagnostic } from '../../../modules/result.ts';
+import { checkResult, type Result } from '../../../modules/result.ts'
 /**
  * Enforce complete English/Chinese pairs, matching structure, and recorded git
  * blob hashes for every document in the configured project scope. Ignored paths
@@ -16,12 +16,12 @@ import { checkResult, type Result } from '../result.ts'
 
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { gitIndexPaths, readGitIndexBlob } from '../workspace/git.ts'
+import { gitIndexPaths, readGitIndexBlob } from '../../../modules/workspace/src/git.ts'
 import { storeGitBlob } from './translation-pairing-git.ts'
 import {
   renderTranslationPairingRecord,
   translationPairPaths,
-} from './translation-pairing-record.ts'
+} from '../../../modules/formats/src/translation-pairing-record.ts'
 import {
   type TranslationPairingRequest,
   parseTranslationPairingManifest,

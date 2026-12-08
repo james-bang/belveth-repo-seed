@@ -11,7 +11,7 @@ import { readMaterials } from '../../cli/delivery.ts'
 import { anchorCache, findViolations } from '../../foundation/src/checks/docs/verify-md-links.ts'
 import { packCli } from './adoption/package-install.ts'
 import type { Root } from 'mdast'
-import type { Result } from '../../foundation/src/result.ts'
+import type { Result } from '../../modules/result.ts'
 import { parse as parseYaml } from 'yaml'
 import { unified } from 'unified'
 import remarkParse from 'remark-parse'
@@ -160,7 +160,7 @@ try {
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(pkg, 'src/markdown-config.ts')))
   for (const old of ['seed.ts', 'lint.ts', 'resources.ts', 'pack.ts', 'operations']) assert.ok(!existsSync(join(pkg, 'src', old)));
-  for (const current of ['foundation/src/adoption/write.ts', 'foundation/src/adoption/materials.ts', 'foundation/src/checks/run.ts', 'modules/wiki/src/resources.ts', 'modules/notes/src/resources.ts']) assert.ok(existsSync(join(pkg, current)));
+  for (const current of ['foundation/src/adoption/write.ts', 'foundation/src/adoption/materials.ts', 'cli/checks.ts', 'modules/wiki/src/resources.ts', 'modules/notes/src/resources.ts']) assert.ok(existsSync(join(pkg, current)));
   for (const name of ['LICENSE', 'NOTICE']) assert.deepEqual(readFileSync(join(pkg, name)), readFileSync(join(seed, name)), `Installed attribution: ${name}`)
   assert.ok(existsSync(join(pkg, 'foundation/assets/repo-seed-config.yml')))
   const before = inventory(pkg)

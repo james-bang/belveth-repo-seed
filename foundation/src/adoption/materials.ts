@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
-import { projectPath } from '../workspace/paths.ts';
+import { projectPath } from '../../../modules/workspace/src/paths.ts';
 import { readPack } from './read-tree.ts';
-import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from '../formats/markdown.ts';
-import { adaptTranslationPairingRecord } from '../i18n/translation-pairing-record.ts';
+import { parseMarkdown, visitMarkdown, markdownDestination, splitMarkdownUrlTarget, isExternalOrAbsoluteMarkdownUrl } from '../../../modules/formats/src/markdown.ts';
+import { gitBlobHash } from '../../../modules/workspace/src/git.ts';
 
 const OKF_REFERENCE = '.agents/references/okf.md';
 
@@ -100,4 +100,17 @@ export function projectMaterials(packageRoot: string, checks: readonly string[],
     files.set(path, Buffer.from(adaptTranslationPairingRecord(path, bytes.toString('utf8'), files)));
   }
   return files;
+}
+
+/** Adapt delivered hashes and recovery guidance while retaining record text layout. */
+export function adaptTranslationPairingRecord(path: string, content: string, files: ReadonlyMap<string, Buffer>): string {
+  const stem = path.slice(0, -'.i18n.yaml'.length);
+  let record = content.replace(/^#   .*$/m, `#   repo-seed i18n confirm ${stem}.md`);
+  for (const suffix of ['.md', '.zh.md']) {
+    const text = files.get(stem + suffix);
+    if (!text) continue;
+    const name = (stem + suffix).split(sep).at(-1)!;
+    record = record.split('\n').map(line => line.startsWith(name + ': ') ? `${name}: ${gitBlobHash(text)}` : line).join('\n');
+  }
+  return record;
 }

@@ -1,7 +1,7 @@
 import { readModuleInit } from '../../foundation/src/adoption/init-template.ts';
 import { pairingChecks } from '../../foundation/src/i18n/verify-translation-pairing.ts';
-import type { ModuleDefinition } from '../../foundation/src/module.ts';
-import { CONFIG_PATH } from '../../foundation/src/workspace/config.ts';
+import type { ModuleDefinition } from '../module.ts';
+import { CONFIG_PATH } from '../workspace/src/config.ts';
 
 export const i18nModule: ModuleDefinition = {
   id: 'i18n',

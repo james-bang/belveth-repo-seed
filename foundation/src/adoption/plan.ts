@@ -1,6 +1,6 @@
 import { stringify } from 'yaml';
-import { CONFIG_PATH } from '../workspace/config.ts';
-import { yamlData } from '../formats/yaml.ts';
+import { CONFIG_PATH } from '../../../modules/workspace/src/config.ts';
+import { yamlData } from '../../../modules/formats/src/yaml.ts';
 
 export function initialConfiguration(config: { checks: readonly string[]; schemas?: unknown; docs?: unknown; i18n?: unknown }, fresh: boolean, materials: Map<string, Buffer>, documentPatterns: readonly string[]): string {
   const initial: Record<string, unknown> = { ...config };

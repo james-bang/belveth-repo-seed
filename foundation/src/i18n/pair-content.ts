@@ -1,9 +1,9 @@
 /** Validate one complete pair from caller-supplied bytes and logical document paths. */
 import { basename } from 'node:path'
-import { parseMarkdown } from '../formats/markdown.ts'
-import { gitBlobHash } from '../workspace/git.ts'
-import type { Diagnostic } from '../result.ts'
-import { parseTranslationPairingRecord, translationPairPaths } from './translation-pairing-record.ts'
+import { parseMarkdown } from '../../../modules/formats/src/markdown.ts'
+import { gitBlobHash } from '../../../modules/workspace/src/git.ts'
+import type { Diagnostic } from '../../../modules/result.ts'
+import { parseTranslationPairingRecord, translationPairPaths } from '../../../modules/formats/src/translation-pairing-record.ts'
 import { languageSwitcherTargets, partitionGeneratedRegions, translationStructureDiff, translationStructureSignature } from './translation-pairing.ts'
 import { hasLanguageSwitcher, normalizeTranslationMarkdownLinks, translationLinkLocaleViolations, type TranslationLinkContext } from './translation-links.ts'
 

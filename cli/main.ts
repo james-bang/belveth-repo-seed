@@ -1,29 +1,29 @@
 import { initialResources, staticProjection } from './delivery.ts';
-import { changeScope } from '../foundation/src/workspace/change-scope.ts';
+import { changeScope } from '../modules/workspace/src/change-scope.ts';
 import { pairingRequest, type PairingOptions } from './cli-requests.ts';
 import { builtins, capabilities, hostGuidance } from './builtins.ts';
-import type { HostConfig } from '../foundation/src/module.ts';
+import type { HostConfig } from '../modules/module.ts';
 import { z } from 'zod';
-import { CONFIG_PATH, configuredAncestor, readConfiguration } from '../foundation/src/workspace/config.ts';
+import { CONFIG_PATH, configuredAncestor, readConfiguration } from '../modules/workspace/src/config.ts';
 import { initialConfiguration } from '../foundation/src/adoption/plan.ts';
 import { resourceDifferences } from '../foundation/src/adoption/diff.ts';
 import { isTranslationPairingManifestExcluded, isTranslationScopeFile, parseTranslationPairingManifest } from '../foundation/src/i18n/translation-pairing.ts';
-import { yamlData } from '../foundation/src/formats/yaml.ts';
+import { yamlData } from '../modules/formats/src/yaml.ts';
 import { configurationBytes, integrateRootResources, readRootEntry } from '../foundation/src/adoption/root-integration.ts';
-import { runChecks } from '../foundation/src/checks/run.ts';
+import { runChecks } from './checks.ts';
 
 import { packagePath } from './package-path.ts';
 import { Command, CommanderError } from 'commander';
 import { spawnSync } from 'node:child_process';
 import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
-import { commandArgument, inside, projectRoot, projectPath } from '../foundation/src/workspace/paths.ts';
+import { commandArgument, inside, projectRoot, projectPath } from '../modules/workspace/src/paths.ts';
 import { checkPairing } from '../foundation/src/i18n/verify-translation-pairing.ts';
 import { translationBrief } from '../foundation/src/i18n/gen-translation-brief.ts';
 import { mergePairing, type PairingMergeRequest } from '../foundation/src/i18n/merge-translation-pairing.ts';
 import { checkTranslationPrompt } from '../foundation/src/i18n/verify-translation-prompt.ts';
 import { checkBudgets } from '../foundation/src/checks/docs/verify-doc-budgets.ts';
-import { checkResult, message, type InitGuidance, type Result } from '../foundation/src/result.ts';
+import { checkResult, message, type InitGuidance, type Result } from '../modules/result.ts';
 
 const packageManifest: unknown = JSON.parse(readFileSync(packagePath('package.json'), 'utf8'));
 const { version: packageVersion } = z.object({ version: z.string() }).parse(packageManifest);

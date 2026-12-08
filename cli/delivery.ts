@@ -2,9 +2,9 @@ import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { ENTRY_PATH } from '../foundation/src/adoption/agent-entry.ts';
 import { ENTRY_LOCK } from '../foundation/src/adoption/root-integration.ts';
 import { builtins } from './builtins.ts';
-import type { HostConfig } from '../foundation/src/module.ts';
+import type { HostConfig } from '../modules/module.ts';
 import { projectMaterials } from '../foundation/src/adoption/materials.ts';
-import { CONFIG_PATH } from '../foundation/src/workspace/config.ts';
+import { CONFIG_PATH } from '../modules/workspace/src/config.ts';
 
 export function readMaterials(packageRoot: string, checks: readonly string[], sources = new Map<string, string>()) {
   const selected = builtins.filter(module => checks.includes(module.id));

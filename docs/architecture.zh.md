@@ -27,7 +27,7 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 | [CLI](../cli/main.ts) | 确定宿主与包路径，固定组合调用和资源计划，呈现结果与退出码 |
 | [Foundation](#foundation) | 六组共享文档表达、宿主访问、OKF、i18n、配置化检查与接入交付，公共结果连接操作 |
 | [Docs](../modules/docs/)、[Wiki](../modules/wiki/)、[Notes](../modules/notes/) 和 [i18n](../modules/i18n/) | 维护模块入口文案、文件范围和专属资源，通过 Foundation 使用共享方法和检查 |
-| [检查执行器](../foundation/src/checks/run.ts) | 独立执行传入函数，保留问题诊断与实际覆盖 |
+| [检查执行器](../cli/checks.ts) | 独立执行传入函数，保留问题诊断与实际覆盖 |
 | [接入交付](../foundation/src/adoption/materials.ts)与[初始化](../foundation/src/adoption/write.ts) | 适配安装后的链接，应用选定计划并保留宿主已有文件 |
 | 宿主文件与 Git | 保留编写内容、已审配对快照和受保护 Notes 历史 |
 
@@ -37,7 +37,7 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 
 ## 接入一个内置模块
 
-只有 `id` 必填，其余贡献按模块实际能力选择。模块在 `modules/<id>/` 拥有 `module.ts`、运行代码、交付材料与领域测试。将定义导入并加入发行清单即可接入。维护者可以从 Wiki 的资源投影或 Notes 的记录生命周期找到实际示例。[模块接口](../foundation/src/module.ts) · [发行清单](../cli/builtins.ts) · [Wiki](../modules/wiki/module.ts) · [Notes](../modules/notes/module.ts)
+只有 `id` 必填，其余贡献按模块实际能力选择。模块在 `modules/<id>/` 拥有 `module.ts`、运行代码、交付材料与领域测试。将定义导入并加入发行清单即可接入。维护者可以从 Wiki 的资源投影或 Notes 的记录生命周期找到实际示例。[模块接口](../modules/module.ts) · [发行清单](../cli/builtins.ts) · [Wiki](../modules/wiki/module.ts) · [Notes](../modules/notes/module.ts)
 
 ```mermaid
 flowchart LR
@@ -71,18 +71,18 @@ Foundation 分为六组。普通函数接收明确输入，导入各组不会触
 
 | 归属 | 职责 |
 |---|---|
-| [formats](../foundation/src/formats) | Markdown、YAML、Frontmatter、调用方提供的 Schema、链接与文档 ID |
-| [workspace](../foundation/src/workspace) | 宿主路径、文件发现、配置读取及共享 Git 访问 |
+| [formats](../modules/formats/src) | Markdown、YAML、Frontmatter、调用方提供的 Schema、链接与文档 ID |
+| [workspace](../modules/workspace/src) | 宿主路径、文件发现、配置读取及共享 Git 访问 |
 | [okf](../foundation/src/okf) | 知识格式的字段、正文、保留文件及其专属 remark 管线 |
 | [i18n](../foundation/src/i18n/) | 配对、已审查快照、确认、简报与合并 |
 | [checks](../foundation/src/checks/) | 配置化项目检查、Skills 元数据、原生 Markdownlint 与中立结果聚合 |
 | [adoption](../foundation/src/adoption) | 交付树读取、安装链接适配、文件计划及缺失文件写入 |
 
-[公共结果](../foundation/src/result.ts)是交换约定。仓库依赖检查约束向内导入与无环关系。Formats 解释传入内容而不读取宿主；workspace 读取选定输入，不拥有 Wiki 约束或 i18n 快照政策；adoption 调用 i18n 保留文本布局地适配记录。Notes 不导入 i18n 代码，拥有主记录、不解释内容的附件与不可变封存。i18n 拥有配对格式，不理解 Notes 生命周期；应用层显式组合两者。
+[公共结果](../modules/result.ts)是交换约定。仓库依赖检查约束向内导入与无环关系。Formats 解释传入内容而不读取宿主；workspace 读取选定输入，不拥有 Wiki 约束或 i18n 快照政策；adoption 调用 i18n 保留文本布局地适配记录。Notes 不导入 i18n 代码，拥有主记录、不解释内容的附件与不可变封存。i18n 拥有配对格式，不理解 Notes 生命周期；应用层显式组合两者。
 
 [包定位](../cli/package-path.ts)向 adoption 提供明确的包根。
 
-运行设置归宿主 .agents/repo-seed-config.yml。[配置读取](../foundation/src/workspace/config.ts)负责文件访问，各消费能力校验自己的分区。[内置能力](../cli/builtins.ts)贡献配置字段、首次采用默认值及范围检查。即使未选择 Wiki，显式传入的 Wiki 字段仍由 Wiki 校验。
+运行设置归宿主 .agents/repo-seed-config.yml。[配置读取](../modules/workspace/src/config.ts)负责文件访问，各消费能力校验自己的分区。[内置能力](../cli/builtins.ts)贡献配置字段、首次采用默认值及范围检查。即使未选择 Wiki，显式传入的 Wiki 字段仍由 Wiki 校验。
 
 <a id="flow"></a>
 

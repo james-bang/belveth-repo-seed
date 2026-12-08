@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { adaptTranslationPairingRecord } from '../../src/i18n/translation-pairing-record.ts';
+import { adaptTranslationPairingRecord } from '../../src/adoption/materials.ts';
 
 test('material adaptation retains custom comments, field order and blank lines', () => {
   const stem = join('docs', 'b');

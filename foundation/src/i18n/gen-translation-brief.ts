@@ -1,7 +1,7 @@
-import { projectPath } from '../workspace/paths.ts'
-import { requireConfiguration } from '../workspace/config.ts'
+import { projectPath } from '../../../modules/workspace/src/paths.ts'
+import { requireConfiguration } from '../../../modules/workspace/src/config.ts'
 import { readTranslationInput } from './inputs.ts'
-import { checkResult, type Result } from '../result.ts'
+import { checkResult, type Result } from '../../../modules/result.ts'
 /**
  * Print the minimal-update briefing for out-of-sync translation pairs:
  * `repo-seed i18n brief [--apply] [pair paths...]`. With no
@@ -19,8 +19,8 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
-import { parseMarkdown } from '../formats/markdown.ts'
-import { parseTranslationPairingRecord, translationPairPaths } from './translation-pairing-record.ts'
+import { parseMarkdown } from '../../../modules/formats/src/markdown.ts'
+import { parseTranslationPairingRecord, translationPairPaths } from '../../../modules/formats/src/translation-pairing-record.ts'
 import {
   isTranslationPairingManifestExcluded,
   isTranslationScopeFile,

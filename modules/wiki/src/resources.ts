@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { okfReferenceAssets } from '../../../foundation/src/adoption/materials.ts';
-import { projectPath } from '../../../foundation/src/workspace/paths.ts';
+import { projectPath } from '../../workspace/src/paths.ts';
 import { readPack } from '../../../foundation/src/adoption/read-tree.ts';
 
 export function wikiResources(packageRoot: string, content: string) {

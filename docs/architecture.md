@@ -27,7 +27,7 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 | [CLI](../cli/main.ts) | Resolve the host and package paths, compose fixed calls and resource plans, present results and exit codes |
 | [Foundation](#foundation) | Six groups share formats, host access, OKF, i18n, configured checks and adoption; common results connect operations |
 | [Docs](../modules/docs/), [Wiki](../modules/wiki/), [Notes](../modules/notes/) and [i18n](../modules/i18n/) | Own module entry text, scope and resources. Use Foundation for shared methods and checks |
-| [Check runner](../foundation/src/checks/run.ts) | Execute supplied functions independently, preserving findings and actual coverage |
+| [Check runner](../cli/checks.ts) | Execute supplied functions independently, preserving findings and actual coverage |
 | [Adoption](../foundation/src/adoption/materials.ts) and [initialization](../foundation/src/adoption/write.ts) | Adapt installed links and apply the selected plan while preserving existing host files |
 | Host files and Git | Retain authored content, reviewed pair snapshots and protected Notes history |
 
@@ -37,7 +37,7 @@ The [assets tree](../foundation/assets) is the editable source of delivered rule
 
 ## Integrate a built-in module
 
-Only `id` is required. A module selects the contributions it implements and owns `module.ts`, runtime code, deliverable assets and domain tests under `modules/<id>/`. Import the definition and add it to the distribution registry. Wiki demonstrates resource projection and Notes demonstrates a record lifecycle. [Module interface](../foundation/src/module.ts) · [Registry](../cli/builtins.ts) · [Wiki](../modules/wiki/module.ts) · [Notes](../modules/notes/module.ts)
+Only `id` is required. A module selects the contributions it implements and owns `module.ts`, runtime code, deliverable assets and domain tests under `modules/<id>/`. Import the definition and add it to the distribution registry. Wiki demonstrates resource projection and Notes demonstrates a record lifecycle. [Module interface](../modules/module.ts) · [Registry](../cli/builtins.ts) · [Wiki](../modules/wiki/module.ts) · [Notes](../modules/notes/module.ts)
 
 ```mermaid
 flowchart LR
@@ -71,18 +71,18 @@ Foundation has six groups. Ordinary functions receive explicit inputs; importing
 
 | Group | Responsibility |
 |---|---|
-| [formats](../foundation/src/formats) | Markdown, YAML, Frontmatter, caller-supplied Schema, links and document IDs |
-| [workspace](../foundation/src/workspace) | Host paths, file discovery, configuration reading and shared Git access |
+| [formats](../modules/formats/src) | Markdown, YAML, Frontmatter, caller-supplied Schema, links and document IDs |
+| [workspace](../modules/workspace/src) | Host paths, file discovery, configuration reading and shared Git access |
 | [okf](../foundation/src/okf) | Knowledge-format fields, bodies, reserved files and its own remark pipeline |
 | [i18n](../foundation/src/i18n/) | Pairing, reviewed snapshots, confirmation, briefing and merge |
 | [checks](../foundation/src/checks/) | Configured project checks, Skills metadata, native Markdownlint and neutral result aggregation |
 | [adoption](../foundation/src/adoption) | Package-tree reading, installed-link adaptation, file planning and missing-file writes |
 
-[Common results](../foundation/src/result.ts) are an exchange contract. Repository dependency checks enforce inward imports and an acyclic graph. Formats interprets supplied content without reading a host. Workspace reads selected inputs without owning Wiki constraints or i18n snapshot policy. Adoption calls i18n for text-preserving record adaptation. Notes imports no i18n code: it owns primary records, opaque attachments and immutable seals. i18n owns pair formats without Notes lifecycle knowledge; the application composes them explicitly.
+[Common results](../modules/result.ts) are an exchange contract. Repository dependency checks enforce inward imports and an acyclic graph. Formats interprets supplied content without reading a host. Workspace reads selected inputs without owning Wiki constraints or i18n snapshot policy. Adoption calls i18n for text-preserving record adaptation. Notes imports no i18n code: it owns primary records, opaque attachments and immutable seals. i18n owns pair formats without Notes lifecycle knowledge; the application composes them explicitly.
 
 [Package location](../cli/package-path.ts) supplies an explicit package root to adoption.
 
-Runtime settings belong to the host .agents/repo-seed-config.yml. [Configuration reading](../foundation/src/workspace/config.ts) owns file access; each consumer validates its section. The [built-in capabilities](../cli/builtins.ts) contribute configuration fields, adoption defaults and scoped checks. Wiki owns its field validation even when a supplied field belongs to an unselected Wiki.
+Runtime settings belong to the host .agents/repo-seed-config.yml. [Configuration reading](../modules/workspace/src/config.ts) owns file access; each consumer validates its section. The [built-in capabilities](../cli/builtins.ts) contribute configuration fields, adoption defaults and scoped checks. Wiki owns its field validation even when a supplied field belongs to an unselected Wiki.
 
 <a id="flow"></a>
 

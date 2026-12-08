@@ -10,7 +10,7 @@
  */
 
 import { basename } from 'node:path'
-import { parseFrontmatterData, stripFrontmatter } from '../formats/frontmatter.ts'
+import { parseFrontmatterData, stripFrontmatter } from '../../../modules/formats/src/frontmatter.ts'
 
 /** Placeholder names supported by the committed translation prompt. */
 export const TRANSLATION_PROMPT_PLACEHOLDERS = ['source_lang', 'target_lang', 'terminology'] as const

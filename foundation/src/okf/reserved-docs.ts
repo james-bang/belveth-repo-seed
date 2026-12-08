@@ -1,4 +1,4 @@
-import { SUPPORTED_DOC_EXTENSIONS } from '../formats/document-id.ts';
+import { SUPPORTED_DOC_EXTENSIONS } from '../../../modules/formats/src/document-id.ts';
 
 export function docStem(docName: string): string {
   const base = docName.slice(docName.lastIndexOf('/') + 1);

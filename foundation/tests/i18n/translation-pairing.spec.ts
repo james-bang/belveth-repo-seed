@@ -6,15 +6,15 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symli
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { parseMarkdown } from '../../src/formats/markdown.ts'
-import { gitIndexPaths, readGitIndexBlob } from '../../src/workspace/git.ts'
+import { parseMarkdown } from '../../../modules/formats/src/markdown.ts'
+import { gitIndexPaths, readGitIndexBlob } from '../../../modules/workspace/src/git.ts'
 import { storeGitBlob } from '../../src/i18n/translation-pairing-git.ts'
-import { gitBlobHash } from '../../src/workspace/git.ts'
+import { gitBlobHash } from '../../../modules/workspace/src/git.ts'
 import {
   parseTranslationPairingRecord,
   renderTranslationPairingRecord,
   translationPairPaths,
-} from '../../src/i18n/translation-pairing-record.ts'
+} from '../../../modules/formats/src/translation-pairing-record.ts'
 import {
   isTranslationPairingManifestExcluded,
   isTranslationScopeFile,

@@ -1,6 +1,6 @@
 import { noteRecordSource } from './record-files.ts';
 import { relative, resolve } from 'node:path';
-import { inside } from '../../../foundation/src/workspace/paths.ts';
+import { inside } from '../../workspace/src/paths.ts';
 import { checkNoteTree } from './verify-agent-note-classification.ts';
 import { checkNoteFormat } from './verify-agent-note-format.ts';
 import { checkArchive } from './verify-archived-agent-notes.ts';

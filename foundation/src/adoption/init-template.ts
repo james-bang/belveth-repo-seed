@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { parseMarkdown } from '../formats/markdown.ts';
-import { projectPath } from '../workspace/paths.ts';
+import { parseMarkdown } from '../../../modules/formats/src/markdown.ts';
+import { projectPath } from '../../../modules/workspace/src/paths.ts';
 
 export function readInitTemplate(packageRoot: string, source: string) {
   const path = projectPath(packageRoot, source);

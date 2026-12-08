@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { present, projectPath } from '../workspace/paths.ts';
-import { message, type Result } from '../result.ts';
+import { present, projectPath } from '../../../modules/workspace/src/paths.ts';
+import { message, type Result } from '../../../modules/result.ts';
 
 export function applyResources(root: string, plan: () => Map<string, string | Buffer>, dryRun = false, beforeWrite?: () => void): Result {
   const result: Result = { status: 'passed', dryRun, entries: [], failures: [] };

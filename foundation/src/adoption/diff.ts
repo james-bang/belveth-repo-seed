@@ -1,8 +1,8 @@
 import { readFileSync, statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { diff } from 'node:util';
-import { present, readOnlyProjectPath } from '../workspace/paths.ts';
-import { message, type Result, type ResourceComparison } from '../result.ts';
+import { present, readOnlyProjectPath } from '../../../modules/workspace/src/paths.ts';
+import { message, type Result, type ResourceComparison } from '../../../modules/result.ts';
 
 /** Unified host-to-package patch using Node's line diff, with three context lines. */
 export function resourcePatch(path: string, before: string, after: string): string {

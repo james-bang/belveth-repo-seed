@@ -1,9 +1,9 @@
-import { checkResult, type Result } from '../result.ts'
+import { checkResult, type Result } from '../../../modules/result.ts'
 /** Verify that the committed translation prompt renders and parses as documented. */
 
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { readConfiguration } from '../workspace/config.ts'
+import { readConfiguration } from '../../../modules/workspace/src/config.ts'
 import { parseTranslationPairingManifest } from './translation-pairing.ts'
 import { readTranslationInput } from './inputs.ts'
 import {

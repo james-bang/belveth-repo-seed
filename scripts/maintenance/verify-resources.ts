@@ -8,10 +8,10 @@ import { hostGuidance } from '../../cli/builtins.ts'
 import { readMaterials } from '../../cli/delivery.ts'
 import { ENTRY_PATH, ENTRY_START, planAgentEntry } from '../../foundation/src/adoption/agent-entry.ts'
 import { checkLinks } from '../../foundation/src/checks/docs/verify-md-links.ts'
-import { parseMarkdown } from '../../foundation/src/formats/markdown.ts'
+import { parseMarkdown } from '../../modules/formats/src/markdown.ts'
 import { checkTranslationPrompt } from '../../foundation/src/i18n/verify-translation-prompt.ts'
 import { checkPairing } from '../../foundation/src/i18n/verify-translation-pairing.ts'
-import { requireConfiguration } from '../../foundation/src/workspace/config.ts'
+import { requireConfiguration } from '../../modules/workspace/src/config.ts'
 
 const packageRoot = resolve(import.meta.dirname, '../..')
 const repository = packageRoot

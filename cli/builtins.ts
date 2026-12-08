@@ -1,7 +1,7 @@
 import { resolve } from 'node:path';
 import { initializationGuidance } from '../foundation/src/adoption/guidance.ts';
 
-import type { HostConfig, ModuleDefinition } from '../foundation/src/module.ts';
+import type { HostConfig, ModuleDefinition } from '../modules/module.ts';
 import { docsModule } from '../modules/docs/module.ts';
 import { i18nModule } from '../modules/i18n/module.ts';
 import { notesModule } from './commands/notes.ts';

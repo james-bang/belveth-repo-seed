@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compileAppliesTo } from '../../src/formats/document-id.ts';
-import { validateFrontmatterSource, frontmatterSchemaCompileError } from '../../src/formats/frontmatter-schema.ts';
+import { compileAppliesTo } from '../src/document-id.ts';
+import { validateFrontmatterSource, frontmatterSchemaCompileError } from '../src/frontmatter-schema.ts';
 
 // Pure assertions extracted from frontmatter-lint-http.test.ts at d167c025 (GPL-3.0-or-later).
 const docSchema = { $schema: 'http://json-schema.org/draft-07/schema#', type: 'object', required: ['owner', 'status'], properties: { owner: { type: 'string' }, status: { enum: ['draft', 'review', 'published'] } } };

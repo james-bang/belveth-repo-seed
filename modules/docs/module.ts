@@ -1,6 +1,6 @@
 import { readModuleInit } from '../../foundation/src/adoption/init-template.ts';
 import { documentChecks } from '../../foundation/src/checks/docs/run.ts';
-import type { ModuleDefinition } from '../../foundation/src/module.ts';
+import type { ModuleDefinition } from '../module.ts';
 
 export const docsModule: ModuleDefinition = {
   id: 'docs',

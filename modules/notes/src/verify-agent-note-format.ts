@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { parseMarkdown } from '../../../foundation/src/formats/markdown.ts'
-import { checkResult, type Diagnostic, type Result } from '../../../foundation/src/result.ts'
+import { parseMarkdown } from '../../formats/src/markdown.ts'
+import { checkResult, type Diagnostic, type Result } from '../../result.ts'
 import { walkAgentNoteTree, type AgentNoteLifecycle } from './agent-note-tree.ts'
 import { checkDecisionFrontmatter } from './decision-frontmatter.ts'
 

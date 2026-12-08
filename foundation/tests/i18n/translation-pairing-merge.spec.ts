@@ -17,7 +17,7 @@ import { delimiter, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
 import { storeGitBlob } from '../../src/i18n/translation-pairing-git.ts'
-import { gitBlobHash } from '../../src/workspace/git.ts'
+import { gitBlobHash } from '../../../modules/workspace/src/git.ts'
 import {
   mergeTranslationPairingRecords as mergeTranslationPairingRecordsWithScope,
   repositoryTranslationPairSource,
@@ -26,7 +26,7 @@ import {
 import {
   renderTranslationPairingRecord,
   translationPairPaths,
-} from '../../src/i18n/translation-pairing-record.ts'
+} from '../../../modules/formats/src/translation-pairing-record.ts'
 import { removeFixtureSafely } from './test-fixture-cleanup.ts'
 
 const driver = fileURLToPath(new URL('../../../dist/cli.js', import.meta.url))

@@ -1,6 +1,6 @@
 import { readModuleInit } from '../../foundation/src/adoption/init-template.ts';
 import { okfReferenceAssets } from '../../foundation/src/adoption/materials.ts';
-import type { ModuleDefinition } from '../../foundation/src/module.ts';
+import type { ModuleDefinition } from '../module.ts';
 import { noteResources } from './src/resources.ts';
 import { noteChecks } from './src/lint.ts';
 

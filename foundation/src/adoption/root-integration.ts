@@ -1,9 +1,9 @@
 import { accessSync, closeSync, constants, fchmodSync, linkSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
-import { CONFIG_PATH } from '../workspace/config.ts';
-import { present, projectPath } from '../workspace/paths.ts';
-import { message, type Result } from '../result.ts';
+import { CONFIG_PATH } from '../../../modules/workspace/src/config.ts';
+import { present, projectPath } from '../../../modules/workspace/src/paths.ts';
+import { message, type Result } from '../../../modules/result.ts';
 import { ENTRY_PATH, planAgentEntry, type EntryPlan } from './agent-entry.ts';
 import type { RootEntryInstructions } from './guidance.ts';
 import { applyResources } from './write.ts';

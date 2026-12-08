@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { initialResources, staticProjection } from '../../../cli/delivery.ts'
-import { CONFIG_PATH } from '../../../foundation/src/workspace/config.ts'
+import { CONFIG_PATH } from '../../../modules/workspace/src/config.ts'
 
 export function packCli(directory: string): string {
   mkdirSync(directory, { recursive: true })

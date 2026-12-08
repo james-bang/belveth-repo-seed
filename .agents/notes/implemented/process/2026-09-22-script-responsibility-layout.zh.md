@@ -18,7 +18,7 @@ decision_status: implemented
 
 scripts/maintenance 维护模块交付检查与只读退出预检，单元测试位于 tests/maintenance。tests/acceptance/adoption 维护隔离接入和生命周期验收、样例与宿主辅助代码。两者均属于 seed 专用材料，明确不交付；交付材料不能依赖它们，包括符号链接解析后的真实目标。
 
-Markdown 解析与锚点归 foundation/src/formats，配置化文档政策及链接检查归 foundation/src/checks/docs，仓库文件发现归 foundation/src/workspace/files.ts。纯领域测试与 i18n 清理辅助脚本按[测试源码分离决定](2026-11-10-test-source-separation.zh.md)归 tests。Markdown 与仓库运行工具继续随包交付，纯测试辅助材料仅留仓库。调用方按职责直接跨目录导入。即使没有采用记录，共享 Notes 参考也持续可用，链接须有效，不按能力豁免缺失链接，遵循[共享源决定](../architecture/2026-11-12-shared-assets-ownership.zh.md)。
+Markdown 解析与锚点归 foundation/src/formats，配置化文档政策及链接检查归 foundation/src/checks/docs，仓库文件发现归 modules/workspace/src/files.ts。纯领域测试与 i18n 清理辅助脚本按[测试源码分离决定](2026-11-10-test-source-separation.zh.md)归 tests。Markdown 与仓库运行工具继续随包交付，纯测试辅助材料仅留仓库。调用方按职责直接跨目录导入。即使没有采用记录，共享 Notes 参考也持续可用，链接须有效，不按能力豁免缺失链接，遵循[共享源决定](../architecture/2026-11-12-shared-assets-ownership.zh.md)。
 
 公开命令名、参数、验收结果位置与行为保持不变。源码使用职责目录，不提供旧路径转发包装。受管理范围与类型检查覆盖接入验收目录，验收仍单独执行。文档、双语配对、生命周期移除、干净克隆样例和来源追溯采用相同的文件归属。[完整设计](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_22-04-%E8%84%9A%E6%9C%AC%E8%81%8C%E8%B4%A3%E5%BD%92%E4%BD%8D%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_22-04-脚本职责归位设计.md")维护迁移映射与执行要求。
 

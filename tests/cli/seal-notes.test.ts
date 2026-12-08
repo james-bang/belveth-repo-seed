@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { extendArchiveManifest, renderArchiveManifest } from '../../modules/notes/src/archived-agent-notes.ts'
-import { gitBlobHash } from '../../foundation/src/workspace/git.ts'
+import { gitBlobHash } from '../../modules/workspace/src/git.ts'
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js')
 const stem = '2026-11-12-example'

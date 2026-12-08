@@ -18,6 +18,8 @@
     "dist",
     "cli",
     "foundation/src",
+    "modules/module.ts",
+    "modules/result.ts",
     "modules/*/module.ts",
     "modules/*/src/**",
     "modules/*/assets/**",

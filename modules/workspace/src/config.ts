@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { present, projectPath } from './paths.ts';
-import { yamlData } from '../formats/yaml.ts';
+import { yamlData } from '../../formats/src/yaml.ts';
 
 export const CONFIG_PATH = '.agents/repo-seed-config.yml';
 type Reader = (path: string) => Buffer | undefined;

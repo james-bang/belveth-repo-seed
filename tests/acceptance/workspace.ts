@@ -8,7 +8,7 @@ import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, re
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { markdownFiles } from '../../foundation/src/checks/docs/markdown-scope.ts'
-import { parseMarkdown, visitMarkdown } from '../../foundation/src/formats/markdown.ts'
+import { parseMarkdown, visitMarkdown } from '../../modules/formats/src/markdown.ts'
 
 const seed = resolve(import.meta.dirname, '../..')
 const source = reportContext(seed)

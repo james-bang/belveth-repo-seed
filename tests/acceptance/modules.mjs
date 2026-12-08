@@ -34,8 +34,8 @@ try {
   writeFileSync(join(sample, 'assets/rule.txt'), 'sample method\n');
   writeFileSync(join(sample, 'module.ts'), `import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
-import type { ModuleDefinition } from '../../foundation/src/module.ts';
-import { checkResult } from '../../foundation/src/result.ts';
+import type { ModuleDefinition } from '../../modules/module.ts';
+import { checkResult } from '../../modules/result.ts';
 export const sample: ModuleDefinition = {
   id: 'sample',
   assets(pkg) {

@@ -1,6 +1,6 @@
 import { readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { inside } from '../workspace/paths.ts';
+import { inside } from '../../../modules/workspace/src/paths.ts';
 import type { TranslationPairingManifest } from './translation-pairing.ts';
 
 const defaults = {

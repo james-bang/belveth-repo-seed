@@ -1,4 +1,4 @@
-import { documentAnchors, githubSlug } from '../../../src/formats/links.ts'
+import { documentAnchors, githubSlug } from '../../../../modules/formats/src/links.ts'
 /**
  * Acceptance-path coverage for fragment validation in `verify-md-links`: a
  * `#fragment` onto a Markdown target — same-file anchors included — must name

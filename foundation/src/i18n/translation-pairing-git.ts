@@ -1,6 +1,6 @@
 /** Snapshot retention and merge inputs owned by bilingual pairing. */
 
-import { gitIndexPaths, runGit, writeGitBlob } from '../workspace/git.ts';
+import { gitIndexPaths, runGit, writeGitBlob } from '../../../modules/workspace/src/git.ts';
 
 const SNAPSHOT_REF_PREFIX = 'refs/dsh/translation-pairing/snapshots'
 

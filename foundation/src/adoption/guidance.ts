@@ -1,8 +1,8 @@
 import { posix } from 'node:path';
-import { isExternalOrAbsoluteMarkdownUrl, splitMarkdownUrlTarget } from '../formats/markdown.ts';
-import { commandArgument } from '../workspace/paths.ts';
+import { isExternalOrAbsoluteMarkdownUrl, splitMarkdownUrlTarget } from '../../../modules/formats/src/markdown.ts';
+import { commandArgument } from '../../../modules/workspace/src/paths.ts';
 import { readInitTemplate } from './init-template.ts';
-import type { InitGuidance } from '../result.ts';
+import type { InitGuidance } from '../../../modules/result.ts';
 
 export function instructionPath(url: string): string | undefined {
   if (isExternalOrAbsoluteMarkdownUrl(url)) return undefined;

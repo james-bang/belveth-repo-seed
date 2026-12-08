@@ -6,9 +6,9 @@ import { cpSync, existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, rea
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { gitBlobHash } from '../../foundation/src/workspace/git.ts';
+import { gitBlobHash } from '../../modules/workspace/src/git.ts';
 import { readMaterials } from '../../cli/delivery.ts';
-import { parseMarkdown, visitMarkdown } from '../../foundation/src/formats/markdown.ts';
+import { parseMarkdown, visitMarkdown } from '../../modules/formats/src/markdown.ts';
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
 

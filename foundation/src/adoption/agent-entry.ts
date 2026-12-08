@@ -1,6 +1,6 @@
 import type { Nodes, RootContent } from 'mdast';
-import { parseMarkdown, visitMarkdown } from '../formats/markdown.ts';
-import type { AgentEntry } from '../result.ts';
+import { parseMarkdown, visitMarkdown } from '../../../modules/formats/src/markdown.ts';
+import type { AgentEntry } from '../../../modules/result.ts';
 import { resourcePatch } from './diff.ts';
 import { instructionPath, isInstructionRoute, type RootEntryInstructions } from './guidance.ts';
 

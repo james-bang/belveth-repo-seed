@@ -1,5 +1,5 @@
-import { CONFIG_PATH, requireConfiguration } from '../../workspace/config.ts'
-import { checkResult, type Result } from '../../result.ts'
+import { CONFIG_PATH, requireConfiguration } from '../../../../modules/workspace/src/config.ts'
+import { checkResult, type Result } from '../../../../modules/result.ts'
 /**
  * Enforce `wc -w`-style ceilings from `.agents/repo-seed-config.yml docs.budgets`.
  * Missing files and invalid ceilings fail; `--list` reports current usage.

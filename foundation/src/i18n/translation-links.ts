@@ -3,7 +3,7 @@
 import { existsSync, statSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
 import type { Nodes } from 'mdast'
-import { parseFrontmatterData, stripFrontmatter } from '../formats/frontmatter.ts'
+import { parseFrontmatterData, stripFrontmatter } from '../../../modules/formats/src/frontmatter.ts'
 import {
   isExternalOrAbsoluteMarkdownUrl,
   markdownDestination,
@@ -11,7 +11,7 @@ import {
   splitMarkdownUrlTarget,
   visitMarkdown,
   type MarkdownDestination,
-} from '../formats/markdown.ts'
+} from '../../../modules/formats/src/markdown.ts'
 
 /** Repository and source document used to resolve one relative link. */
 export interface TranslationLinkContext {

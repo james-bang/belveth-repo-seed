@@ -1,7 +1,7 @@
 import { toString } from 'mdast-util-to-string';
-import { parseFrontmatterData, stripFrontmatter, yamlFindings } from '../../formats/frontmatter.ts';
-import { parseMarkdown } from '../../formats/markdown.ts';
-import { CONFIG_PATH } from '../../workspace/config.ts';
+import { parseFrontmatterData, stripFrontmatter, yamlFindings } from '../../../../modules/formats/src/frontmatter.ts';
+import { parseMarkdown } from '../../../../modules/formats/src/markdown.ts';
+import { CONFIG_PATH } from '../../../../modules/workspace/src/config.ts';
 import { checkDeclaredPages } from './declared-pages.ts';
 
 function guideFindings(file: string, kind: string, source: string) {
