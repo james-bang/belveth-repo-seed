@@ -36,6 +36,17 @@ test('public init previews full root diff, creates root and repeats without chan
   assert.ok(!readdirSync(root).some(name => name.startsWith('.repo-seed-agent-entry')));
 });
 
+test('the generated root entry tells agents to read active decisions when Notes is selected', t => {
+  const instruction = 'Before a non-trivial change, search `.agents/notes/` for relevant active decisions and read them.';
+  for (const checks of ['docs', 'docs,notes']) {
+    const { root, run } = host(t);
+    const result = run('init', '--checks', checks);
+    assert.equal(result.code, 0, JSON.stringify(result));
+    const entry = readFileSync(join(root, 'AGENTS.md'), 'utf8');
+    assert.equal(entry.includes(instruction), checks === 'docs,notes', entry);
+  }
+});
+
 test('automatic append retains original BOM, mixed line endings and file permissions', t => {
   const { root, run, write } = host(t);
   const original = Buffer.from('\uFEFF# 宿主\r\n\r\n原有政策。\nExtra policy');

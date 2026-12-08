@@ -14,7 +14,7 @@ seed 需要持久保存决定理由，并在退出活动维护时防止历史被
 
 ## 决定
 
-生命周期、六种分类和章节规则由 Notes 维护。[OKF 格式决定](../architecture/2026-12-08-notes-okf-format.zh.md)定义活动记录和新封存记录的元数据。宿主另行选择双语范围。[项目入口](../../../../AGENTS.md)启用非琐碎改动记录要求并指定新决定归属；[Notes 规则](../../../../modules/notes/assets/references/notes/README.zh.md#when-to-write-one)定义停止新增后保留既有维护及归档保护。专项检查纳入 test:docs。本地归档检查对照 HEAD；CI 通过 DSH_ARCHIVE_BASE_REF 传入 pull request 基线或推送前提交。事件基线缺失或不可读取时失败，不退回待检查提交。
+生命周期、六种分类和章节规则由 Notes 维护。[OKF 格式决定](../architecture/2026-12-08-notes-okf-format.zh.md)定义活动记录和新封存记录的元数据。宿主另行选择双语范围。[Notes 写入决定](2026-12-08-notes-decision-recording.zh.md)替代本记录中的写入门槛。[项目入口](../../../../AGENTS.md)启用 Notes 记录新决定。[Notes 规则](../../../../modules/notes/assets/references/notes/README.zh.md#stop-creating-notes)规定停止新增后保留既有维护及归档保护。专项检查纳入 test:docs。本地归档检查对照 HEAD；CI 通过 DSH_ARCHIVE_BASE_REF 传入 pull request 基线或推送前提交。事件基线缺失或不可读取时失败，不退回待检查提交。
 
 空归档类别可以不存在，因为 Git 不保存空目录。校验器核对整个归档树和每份记录的哈希。封存新记录组时，应用层校验选定的双语配对。可信变更前清单标识已封存组，校验器核对其路径、字节和成员。来源历史保留在固定 Git 快照中；活动记录描述 seed 自身。[来源引入入口](../../../../docs/records/source-import/README.zh.md)链接历史设计与现行决定归属。
 
@@ -26,7 +26,7 @@ seed 需要持久保存决定理由，并在退出活动维护时防止历史被
 
 ## 后果
 
-聚合检查覆盖更多文件。启用 Notes 新增时，有意义的改动需要维护双语理由；停止新增将新决定交给宿主归属，既有三件套义务继续生效。归档保护依赖可信的变更前基线；本地 HEAD 无法独立发现已经提交到 HEAD 的篡改。冻结出站链接作为历史证据，不参与普通维护。
+聚合检查覆盖更多文件。停止新增 Notes 后，新决定交给宿主指定的归属。既有 Notes 仍需维护。归档保护依赖可信的变更前基线；本地 HEAD 无法独立发现已经提交到 HEAD 的篡改。冻结出站链接作为历史证据，不参与普通维护。
 
 ## 验证
 

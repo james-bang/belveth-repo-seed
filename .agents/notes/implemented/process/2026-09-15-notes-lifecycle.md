@@ -14,7 +14,7 @@ The seed needs durable decision rationale and a way to retire records without si
 
 ## Decision
 
-Notes owns the lifecycle, six classes and section rules. The [OKF format decision](../architecture/2026-12-08-notes-okf-format.md) defines the metadata for active and newly sealed records. The host chooses bilingual scope separately. The [project entry](../../../../AGENTS.md) enables the requirement to record non-trivial changes and names the owner for new decisions; [Notes rules](../../../../modules/notes/assets/references/notes/README.md#when-to-write-one) define stopping new records while retaining existing maintenance and archive protection. Their dedicated checks run in test:docs. Local archive checks compare with HEAD; CI supplies the pull request base or push-before commit through DSH_ARCHIVE_BASE_REF. Missing or unreadable event baselines fail rather than falling back to the checked commit.
+Notes owns the lifecycle, six classes and section rules. The [OKF format decision](../architecture/2026-12-08-notes-okf-format.md) defines the metadata for active and newly sealed records. The host chooses bilingual scope separately. The [Notes recording decision](2026-12-08-notes-decision-recording.md) supersedes this record’s writing threshold. The [project entry](../../../../AGENTS.md) enables Notes for new decisions. The [Notes rules](../../../../modules/notes/assets/references/notes/README.md#stop-creating-notes) define stopping new records while retaining existing maintenance and archive protection. Their dedicated checks run in test:docs. Local archive checks compare with HEAD; CI supplies the pull request base or push-before commit through DSH_ARCHIVE_BASE_REF. Missing or unreadable event baselines fail rather than falling back to the checked commit.
 
 Empty archive classes may be absent because Git does not store empty directories. The verifier checks the archive tree and hashes for every record. For a new archive group, the application validates any selected bilingual pair. The trusted pre-change manifest identifies already sealed groups, which the verifier checks by path, bytes and membership. Source history remains in pinned Git snapshots; active records describe the seed itself. The [source-import entrance](../../../../docs/records/source-import/README.md) links historical designs and current decision owners.
 
@@ -26,7 +26,7 @@ Empty archive classes may be absent because Git does not store empty directories
 
 ## Consequences
 
-The aggregate checks more files. While Notes creation is enabled, meaningful changes require maintained bilingual rationale; stopping creation transfers new decisions to the host owner and leaves existing triplet obligations in force. Archive protection depends on the trusted pre-change baseline; local HEAD alone cannot detect a forgery already committed into HEAD. Frozen outgoing links are historical evidence and remain excluded from ordinary maintenance.
+The aggregate checks more files. Stopping new Note creation transfers new decisions to the host’s chosen owner. Existing Notes retain their maintenance obligations. Archive protection depends on the trusted pre-change baseline; local HEAD alone cannot detect a forgery already committed into HEAD. Frozen outgoing links are historical evidence and remain excluded from ordinary maintenance.
 
 ## Verification
 

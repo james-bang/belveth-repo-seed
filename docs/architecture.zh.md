@@ -57,7 +57,9 @@ flowchart LR
 | `bootstrap`、`entry` | 初次采用时准备宿主状态，按需给出根指引和下一项任务。没有入口时保留根文件状态 |
 | `checks`、`commands` | 提供范围内检查及专用 CLI 操作。跨能力命令在应用层绑定 |
 
-Foundation 的共享 Skill 使用 `seed-<verb>-<object>`，模块专属 Skill 使用 `seed-<module>-<action>`。Notes 维护 OKF 决定记录、附件与冻结清单。`decision_status` 与记录目录一致。宿主按正文路径采用双语维护。应用层在写封存前协调两项能力。包内代码与资产由同一发行版交付。宿主维护采用的副本和自身的数据。[封存命令](../cli/commands/notes.ts) · [宿主接入](../README.zh.md) · [验收记录](records/module-protocol/acceptance.zh.md) Wiki 编写方法交付到 `.agents/references/wiki/`。配置的 `content.dir` 保存概览、日志和知识正文。
+Foundation 的共享 Skill 使用 `seed-<verb>-<object>`，模块专属 Skill 使用 `seed-<module>-<action>`。Notes 维护 OKF 决定记录、附件与冻结清单。`decision_status` 与记录目录一致。宿主按正文路径采用双语维护。应用层在写封存前协调两项能力。[Notes 格式决定](../.agents/notes/implemented/architecture/2026-12-08-notes-okf-format.zh.md) · [封存命令](../cli/commands/notes.ts)
+
+包内代码与资产由同一发行版交付。宿主维护采用的副本和自身的数据。Wiki 编写方法交付到 `.agents/references/wiki/`。配置的 `content.dir` 保存概览、日志和知识正文。[共享资源归属决定](../.agents/notes/implemented/architecture/2026-11-12-shared-assets-ownership.zh.md) · [宿主接入](../README.zh.md) · [验收记录](records/module-protocol/acceptance.zh.md)
 
 <a id="foundation"></a>
 

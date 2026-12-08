@@ -13,7 +13,7 @@ Follow [documentation rules](.agents/references/documentation-standard.md) when 
 
 Run `node dist/cli.js lint` after documentation changes.
 
-Follow [Notes rules](.agents/references/notes/README.md) for decision records. The host must state when decisions require a Note and retain trusted-baseline archive checks.
+Before a non-trivial change, search `.agents/notes/` for relevant active decisions and read them. Follow [Notes rules](.agents/references/notes/README.md) for decision records. The host must state when decisions require a Note and retain trusted-baseline archive checks.
 
 Follow [bilingual maintenance](.agents/references/i18n/maintenance.md) within the scope declared in .agents/repo-seed-config.yml. Review both sides before confirming named pairs. Before freezing records, apply the [original-path pairing procedure](.agents/references/i18n/maintenance.md#freezing-pairs).
 <!-- repo-seed:entry:end -->
@@ -28,7 +28,7 @@ CLI 编排归 `cli/`，基础能力归 `foundation/src/`，Wiki 归 `modules/wik
 - 设计 Skill、面向模型的工具说明与按需读取流程：[seed-design-agent-tools](foundation/assets/skills/seed-design-agent-tools/SKILL.md)。
 - 文字完整性与审查：[seed-write-prose](foundation/assets/skills/seed-write-prose/SKILL.md)。
 - 会话残留清理：[seed-trim-reasoning](foundation/assets/skills/seed-trim-reasoning/SKILL.md)。
-- 非琐碎改动开工前，先在 `.agents/notes/` 搜索相关活动记录，核对已有决定和它们排除的方案。已有决定的落地事实有变化时更新原记录。做出新决定或改变原决定时新建记录，与相关旧记录互链，并检查替代关系。记录和改动一起交付。
+- 本仓启用 Notes 记录新决定。按共享 Notes 规则新增或更新记录，与改动一并交付。
 - `.agents/notes/archived/` 是永久冻结区。保留归档正文、出站链接、入站引用检查和封存验证。
 - 本仓库活动文档及 Notes 维护中英文。检查范围由[统一配置](.agents/repo-seed-config.yml)的 docs 与 i18n 分区声明。宿主业务事实与命令由目标项目自己的入口绑定。扩展翻译 Skill 仅在用户显式调用时使用。
 - 本项目当前说明、产品设计与正式工程验收归 [docs/](docs/README.zh.md)，遵循[项目文档规则](docs/AGENTS.md)。来源历史从[来源引入记录](docs/records/source-import/README.zh.md)查阅；新的来源引入单独记录版本、许可、适配及实际验收。对外交付规则归 `foundation/assets/`。
