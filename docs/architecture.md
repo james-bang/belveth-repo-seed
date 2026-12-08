@@ -26,7 +26,7 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 |---|---|
 | [CLI](../cli/main.ts) | Resolve the host and package paths, compose fixed calls and resource plans, present results and exit codes |
 | [Foundation](#foundation) | Six groups share formats, host access, OKF, i18n, configured checks and adoption; common results connect operations |
-| [Wiki](../modules/wiki/) and [Notes](../modules/notes/) | Own module policy, file scope and module-specific resources; consume foundation |
+| [Docs](../modules/docs/), [Wiki](../modules/wiki/), [Notes](../modules/notes/) and [i18n](../modules/i18n/) | Own module entry text, scope and resources. Use Foundation for shared methods and checks |
 | [Check runner](../foundation/src/checks/run.ts) | Execute supplied functions independently, preserving findings and actual coverage |
 | [Adoption](../foundation/src/adoption/materials.ts) and [initialization](../foundation/src/adoption/write.ts) | Adapt installed links and apply the selected plan while preserving existing host files |
 | Host files and Git | Retain authored content, reviewed pair snapshots and protected Notes history |
@@ -56,6 +56,8 @@ flowchart LR
 | `sharedMethods` | Select common document methods. Identical projections from the same source can be shared. Competing targets fail before writes |
 | `bootstrap`, `entry` | Prepare host state at adoption and optionally supply root instructions and a next task. An empty entrance preserves the root file state |
 | `checks`, `commands` | Supply scoped checks and dedicated CLI actions. Cross-capability commands are bound by the application |
+
+A module that contributes an `entry` keeps its root instructions and init task in `modules/<id>/assets/init.md`. The top-level `markdown` fence supplies the root instructions, and the top-level `text` fence supplies the task. The module provides values for `{{name}}` placeholders. Use `{{name|default}}` when the template supplies text for a missing value. Foundation owns the [common init text](../foundation/assets/init/common.md). The CLI renders the selected modules in registry order. Package templates reach the host as rendered text. [Template ownership decision](../.agents/notes/implemented/architecture/2026-12-08-init-guidance-templates.md)
 
 Shared Foundation Skills use `seed-<verb>-<object>` and module Skills use `seed-<module>-<action>`. Notes owns OKF decision records, attachments and frozen manifests. Its `decision_status` follows the record directory. Hosts select bilingual maintenance by document path. The application coordinates both operations before writing seals. [Notes format decision](../.agents/notes/implemented/architecture/2026-12-08-notes-okf-format.md) · [Seal command](../cli/commands/notes.ts)
 

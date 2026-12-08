@@ -1,7 +1,5 @@
-import { readFileSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
-import { parseMarkdown, visitMarkdown } from '../../foundation/src/formats/markdown.ts';
-import { projectPath } from '../../foundation/src/workspace/paths.ts';
+import { readModuleInit } from '../../foundation/src/adoption/init-template.ts';
 import { wikiResources } from './src/resources.ts';
 import type { HostConfig, ModuleDefinition } from '../../foundation/src/module.ts';
 import { DEFAULT_WIKI_CONFIG, validateWikiPaths, wikiConfigSchema, type WikiConfig } from './src/config.ts';
@@ -36,12 +34,8 @@ export const wikiModule: ModuleDefinition = {
     return wikiResources(packageRoot, content);
   },
   entry(root, packageRoot, config) {
-    const guide = readFileSync(projectPath(packageRoot, `${wikiReferences.source}/entrance-snippet.md`), 'utf8');
-    const blocks: string[] = [];
-    visitMarkdown(parseMarkdown(guide), node => { if (node.type === 'code' && node.lang === 'markdown') blocks.push(node.value); });
-    if (blocks.length !== 1) throw new Error('Wiki entrance snippet must contain exactly one Markdown block');
     const content = relative(root, resolve(root, wikiSettings(config).content!.dir)).split(sep).map(part => encodeURIComponent(part).replace(/[!'()*]/g, char => '%' + char.charCodeAt(0).toString(16).toUpperCase())).join('/');
-    return { snippet: blocks[0]!.replaceAll('(wiki/', `(${content}/`), task: `Ask the Agent to read root AGENTS.md and ${wikiReferences.destination}/SCHEMA.md, investigate source, and propose the scope and page list before generating or refreshing Wiki content. Review navigation and source evidence.` };
+    return readModuleInit(packageRoot, this.id, { content, contract: wikiReferences.destination });
   },
   checks: (root, config, target) => wikiChecks(root, wikiSettings(config), target),
 };

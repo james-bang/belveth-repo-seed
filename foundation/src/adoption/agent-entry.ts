@@ -2,7 +2,7 @@ import type { Nodes, RootContent } from 'mdast';
 import { parseMarkdown, visitMarkdown } from '../formats/markdown.ts';
 import type { AgentEntry } from '../result.ts';
 import { resourcePatch } from './diff.ts';
-import { instructionPath, isInstructionRoute } from './guidance.ts';
+import { instructionPath, isInstructionRoute, type RootEntryInstructions } from './guidance.ts';
 
 export const ENTRY_PATH = 'AGENTS.md';
 export const ENTRY_START = '<!-- repo-seed:entry:start -->';
@@ -17,8 +17,8 @@ export interface EntryPlan {
   after?: Buffer;
 }
 
-export function instructionBlock(snippet: string): string {
-  return `${ENTRY_START}\n## Repo Seed\n\nApply these methods within the host's existing policies and selected checks.\n\n${lf(snippet)}\n${ENTRY_END}\n`;
+export function instructionBlock({ snippet, introduction }: RootEntryInstructions): string {
+  return `${ENTRY_START}\n## Repo Seed\n\n${lf(introduction)}\n\n${lf(snippet)}\n${ENTRY_END}\n`;
 }
 
 function markers(source: string): { nodes: RootContent[]; start?: number; end?: number; error?: string } {
@@ -43,7 +43,8 @@ function markers(source: string): { nodes: RootContent[]; start?: number; end?: 
 }
 
 /** Classify and plan a root append; all existing bytes remain outside the append. */
-export function planAgentEntry(before: Buffer | undefined, snippet: string, paired = false, skip = false): EntryPlan {
+export function planAgentEntry(before: Buffer | undefined, instructions: RootEntryInstructions, paired = false, skip = false): EntryPlan {
+  const { snippet } = instructions;
   const entry: AgentEntry = { path: ENTRY_PATH, action: 'preserve', written: false };
   const plan: EntryPlan = { entry, before };
   if (!snippet) { entry.action = 'skip'; entry.reason = 'No root instructions for this selection'; return plan; }
@@ -60,7 +61,7 @@ export function planAgentEntry(before: Buffer | undefined, snippet: string, pair
   const source = original.slice(bom.length);
   const parsed = markers(source);
   if (parsed.error) return review(parsed.error);
-  const block = instructionBlock(snippet);
+  const block = instructionBlock(instructions);
   const outside = parsed.nodes.filter(node => parsed.start === undefined || end(node) <= parsed.start || offset(node) >= parsed.end!);
   const wanted = parseMarkdown(lf(snippet)).children;
   const matches: { start: number; end: number }[] = [];

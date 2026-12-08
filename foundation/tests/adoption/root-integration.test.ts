@@ -13,7 +13,7 @@ function fixture(t: TestContext, original?: Buffer) {
   if (original) fs.writeFileSync(join(root, 'AGENTS.md'), original, { mode: 0o640 });
   const run = (dryRun = false, skip = false) => integrateRootResources(root, () => ({
     files: new Map([['.agents/repo-seed-config.yml', 'checks: [docs]\n'], ['resource.md', 'Complete resource bytes.\n']]),
-    root: readRootEntry(root, 'Follow host methods.', false, skip), configurationBefore: configurationBytes(root),
+    root: readRootEntry(root, { snippet: 'Follow host methods.', introduction: 'Apply host policy.' }, false, skip), configurationBefore: configurationBytes(root),
   }), dryRun);
   return { root, run, artifacts: () => fs.readdirSync(root).filter(path => path.startsWith('.repo-seed-agent-entry')) };
 }

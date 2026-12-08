@@ -70,6 +70,7 @@ function loadConfig(root: string, options: { pack?: string; checks?: string; ini
 }
 
 function seed(root: string, options: { pack?: string; checks?: string; dryRun?: boolean; agentEntry?: boolean }, implicitProject: boolean): Result {
+  const manual = options.agentEntry === false;
   let guidance: InitGuidance | undefined;
   const result = integrateRootResources(root, () => {
     const configurationBefore = configurationBytes(root);
@@ -80,14 +81,15 @@ function seed(root: string, options: { pack?: string; checks?: string; dryRun?: 
     const initial = initialConfiguration(config, fresh, projection.materials, projection.documentPatterns);
     const resources = initialResources(root, config, projection.files, initial);
     const effective = fresh ? yamlData(initial, CONFIG_PATH) as Config : config;
-    guidance = hostGuidance(root, packageRoot, effective);
+    const { guidanceFor, rootEntry } = hostGuidance(root, packageRoot, effective);
+    guidance = guidanceFor('manual');
     let paired = false;
-    if (options.agentEntry !== false && config.checks.includes('i18n')) {
+    if (!manual && config.checks.includes('i18n')) {
       const manifest = parseTranslationPairingManifest(effective.i18n);
       paired = isTranslationScopeFile('AGENTS.md', manifest) && !isTranslationPairingManifestExcluded('AGENTS.md', manifest);
     }
-    const entry = readRootEntry(root, guidance.rootInstructions.snippet, paired, options.agentEntry === false);
-    if (options.agentEntry !== false && guidance.rootInstructions.snippet) guidance.nextSteps[1] = 'Confirm that your Agent reads AGENTS.md and follows its selected methods within the host policies.';
+    const entry = readRootEntry(root, rootEntry, paired, manual);
+    if (!manual) guidance = guidanceFor('auto');
     return { files: resources, root: entry, configurationBefore };
   }, options.dryRun);
   if (guidance) result.guidance = guidance;

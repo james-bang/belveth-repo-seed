@@ -119,3 +119,16 @@ test('root symlinks are rejected by default while explicit opt-out does not insp
   assert.equal(run('init').code, 2); assert.equal(existsSync(join(root, '.agents')), false);
   assert.equal(run('init', '--no-agent-entry').code, 0); assert.ok(statSync(join(root, '.agents')).isDirectory());
 });
+
+test('manual init explains the missing i18n scope and automatic init reports the same handoff on failure', t => {
+  const { run, write, snapshot } = host(t);
+  write('.agents/repo-seed-config.yml', 'checks: [i18n]\n');
+  const before = snapshot();
+  const preview = run('init', '--dry-run', '--no-agent-entry');
+  assert.equal(preview.code, 0);
+  assert.ok(preview.result.guidance.nextSteps.some((step: string) => step.includes('"i18n section required"')));
+  const automatic = run('init', '--dry-run');
+  assert.equal(automatic.code, 2);
+  assert.deepEqual(automatic.result.guidance.nextSteps, preview.result.guidance.nextSteps);
+  assert.deepEqual(snapshot(), before);
+});

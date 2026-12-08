@@ -112,7 +112,7 @@ for (const [selected, unselected, skill] of [
     const { root } = host(t);
     const tool = join(root, 'tool');
     mkdirSync(tool);
-    for (const directory of ['dist', 'foundation/assets', 'modules/notes/assets']) cpSync(resolve(import.meta.dirname, '../..', directory), join(tool, directory), { recursive: true });
+    for (const directory of ['dist', 'foundation/assets', 'modules/notes/assets', 'modules/i18n/assets']) cpSync(resolve(import.meta.dirname, '../..', directory), join(tool, directory), { recursive: true });
     cpSync(resolve(import.meta.dirname, '../../package.json'), join(tool, 'package.json'));
     symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(tool, 'node_modules'), 'dir');
     writeHostConfig(root, { checks: [selected], ...(selected === 'i18n' ? { i18n: parse(readFileSync(join(tool, 'foundation/assets/repo-seed-config.yml'), 'utf8')).i18n } : {}) });

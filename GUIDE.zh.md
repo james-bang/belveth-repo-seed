@@ -102,7 +102,7 @@ docs:
 
 尚无 Repo Seed 配置时，`npx --no-install repo-seed init --pack codebase-wiki` 选择 docs 和 wiki。完整组合通过 `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki` 显式选择。单语 Notes 使用 `--checks docs,notes`，双语维护使用 `--checks docs,i18n`，仅 Wiki 使用 `--checks wiki --pack codebase-wiki`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `init --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
 
-init 在根 `AGENTS.md` 中加入两个 Wiki 入口。阅读入口指向 `<content.dir>/OVERVIEW.md`。维护入口指向 `.agents/references/wiki/SCHEMA.md`，继续链接流程与页面模板。手工接入见 `.agents/references/wiki/entrance-snippet.md`。CLI 创建起始概览和日志，知识页面由 Agent 生成。
+init 在根 `AGENTS.md` 中加入两个 Wiki 入口。阅读入口指向 `<content.dir>/OVERVIEW.md`。维护入口指向 `.agents/references/wiki/SCHEMA.md`，继续链接流程与页面模板。手工接入时，用 `repo-seed init --dry-run --no-agent-entry` 预览渲染结果。Wiki 契约的 Root integration 一节说明如何合入。CLI 创建起始概览和日志，知识页面由 Agent 生成。
 
 默认双语范围包含 README 文件和 `docs/`；需要双语维护的活动 Notes 路径应显式加入。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `npx --no-install repo-seed lint`，采用翻译提示词时另运行 `npx --no-install repo-seed i18n check-prompt`。
 

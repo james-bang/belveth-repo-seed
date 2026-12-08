@@ -21,10 +21,10 @@ for (const path of ['.agents', '.agents/notes']) {
 assert.ok(lstatSync(join(repository, '.agents/repo-seed-config.yml')).isFile(), 'Host configuration must remain a regular file')
 const { checks, ...configuration } = requireConfiguration(repository)
 assert.ok(Array.isArray(checks) && checks.every(check => typeof check === 'string'), 'Repository checks must be a list of capability names')
-const { rootInstructions } = hostGuidance(repository, packageRoot, { ...configuration, checks })
+const { rootEntry } = hostGuidance(repository, packageRoot, { ...configuration, checks })
 const instructions = readFileSync(join(repository, ENTRY_PATH))
 const hasMarkedEntry = parseMarkdown(instructions.toString('utf8')).children.some(node => node.type === 'html' && node.value === ENTRY_START)
-const { entry } = planAgentEntry(instructions, rootInstructions.snippet)
+const { entry } = planAgentEntry(instructions, rootEntry)
 assert.ok(hasMarkedEntry && entry.action === 'preserve', 'AGENTS.md must contain the current marked Repo Seed entry. Inspect the expected instructions with node dist/cli.js init --dry-run --json.')
 
 for (const group of ['references', 'skills']) {

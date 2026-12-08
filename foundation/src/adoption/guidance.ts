@@ -1,6 +1,7 @@
 import { posix } from 'node:path';
 import { isExternalOrAbsoluteMarkdownUrl, splitMarkdownUrlTarget } from '../formats/markdown.ts';
 import { commandArgument } from '../workspace/paths.ts';
+import { readInitTemplate } from './init-template.ts';
 import type { InitGuidance } from '../result.ts';
 
 export function instructionPath(url: string): string | undefined {
@@ -14,16 +15,31 @@ export function isInstructionRoute(url: string, selected: Set<string>): boolean 
   return selected.has(path) || ['.agents/references/documentation-standard.md', '.agents/references/notes/README.md', '.agents/references/i18n/maintenance.md', '.agents/references/wiki/SCHEMA.md'].includes(path);
 }
 
-export function initializationGuidance(root: string, config: { checks: readonly string[] }, command: string, entries: { snippet: string; task: string }[]): InitGuidance {
+export type RootEntryInstructions = { snippet: string; introduction: string };
+export type RootEntryMode = 'auto' | 'manual';
+
+export function initializationGuidance({ root, packageRoot, checks, command, entries }: {
+  root: string;
+  packageRoot: string;
+  checks: readonly string[];
+  command: string;
+  entries: { snippet: string; task: string }[];
+}): { guidanceFor: (mode: RootEntryMode) => InitGuidance; rootEntry: RootEntryInstructions } {
+  const render = readInitTemplate(packageRoot, 'foundation/assets/init/common.md');
+  const snippet = entries.map(entry => entry.snippet).join('\n\n');
+  const introduction = render({ language: 'text', name: 'root-introduction' });
+  const projectDirectory = render({ language: 'text', name: 'project-directory', variables: { project: commandArgument(root) } });
+  const mergeEntry = entries.length ? [render({ language: 'text', name: 'merge-root-entry' })] : [];
+  const confirmEntry = snippet ? [render({ language: 'text', name: 'confirm-root-entry' })] : mergeEntry;
+  const followUp = [
+    ...entries.map(entry => entry.task),
+    render({ language: 'text', name: 'final-checks', variables: { command } }),
+  ];
   return {
-    project: root,
-    checks: config.checks,
-    rootInstructions: { path: 'AGENTS.md', snippet: entries.map(entry => entry.snippet).join('\n\n') },
-    nextSteps: [
-      `Run subsequent commands from the project root: cd ${commandArgument(root)}`,
-      ...(entries.length ? ['Review and merge the root instruction snippet into AGENTS.md, creating it if absent and preserving existing instructions. Verify that its links resolve and that your Agent reads the instructions.'] : []),
-      ...entries.map(entry => entry.task),
-      `Run ${command} lint, review the adopted files and content evidence, then commit the host changes. Init delivers resources; checks do not establish factual accuracy, translation quality or Agent discovery.`,
-    ],
+    guidanceFor(mode) {
+      const nextSteps = [projectDirectory, ...(mode === 'auto' ? confirmEntry : mergeEntry), ...followUp];
+      return { project: root, checks, rootInstructions: { path: 'AGENTS.md', snippet }, nextSteps };
+    },
+    rootEntry: { snippet, introduction },
   };
 }

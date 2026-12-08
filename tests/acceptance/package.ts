@@ -4,13 +4,13 @@ import { writeDocsConfig, writeHostConfig, removeConfigSection } from '../helper
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { cpSync, existsSync, lstatSync, realpathSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, lstatSync, realpathSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { readMaterials } from '../../cli/delivery.ts'
 import { anchorCache, findViolations } from '../../foundation/src/checks/docs/verify-md-links.ts'
 import { packCli } from './adoption/package-install.ts'
-import type { Code, Root } from 'mdast'
+import type { Root } from 'mdast'
 import type { Result } from '../../foundation/src/result.ts'
 import { parse as parseYaml } from 'yaml'
 import { unified } from 'unified'
@@ -130,15 +130,19 @@ try {
   for (const path of ['README.md', 'README.zh.md', 'GUIDE.md', 'GUIDE.zh.md']) assert.deepEqual(findViolations(join(pkg, path), anchorCache(), pkg), [], `Installed documentation links: ${path}`)
   run('npm-installed executable entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), '--help'], 0, 'lint')
   run('npm-installed init entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), 'init', '--help'], 0, '--dry-run')
-  for (const path of ['foundation/src', 'cli', 'modules/notes/src', 'modules/notes/assets', 'modules/wiki/src', 'modules/wiki/assets']) {
+  const moduleIds = ['docs', 'wiki', 'notes', 'i18n']
+  const moduleAssets = moduleIds.map(id => `modules/${id}/assets`)
+  for (const path of ['foundation/src', 'cli', 'modules/notes/src', 'modules/wiki/src', ...moduleAssets]) {
     const packagedSource = inventory(join(pkg, path))
     assert.ok(Object.keys(packagedSource).every(file => !/\.(spec|test)\.ts$/.test(file)), 'test-only file in ' + path)
     assert.deepEqual(packagedSource, inventory(join(seed, path)), 'packaged source: ' + path)
   }
-  for (const id of ['wiki', 'notes']) {
+  for (const id of moduleIds) {
     assert.deepEqual(readFileSync(join(pkg, 'modules', id, 'module.ts')), readFileSync(join(seed, 'modules', id, 'module.ts')))
     assert.ok(!existsSync(join(pkg, 'modules', id, 'tests')))
   }
+  const initTemplates = ['foundation/assets/init/common.md', ...moduleAssets.map(path => `${path}/init.md`)]
+  for (const template of initTemplates) assert.ok(existsSync(join(pkg, template)), `Missing packaged template: ${template}`)
   assert.ok(!existsSync(join(pkg, 'foundation/tests')))
   assert.ok(!existsSync(join(pkg, 'tests')), 'repository tests must not ship')
   assert.ok(!existsSync(join(pkg, 'foundation/src/i18n/test-fixture-cleanup.ts')), 'test cleanup must not ship')
@@ -355,6 +359,8 @@ try {
   assert.deepEqual(inventory(full), beforeDry)
   fullRun('explicit full selection installs fixed resources', ['init', '--checks', 'docs,wiki,notes,i18n', '--pack', 'codebase-wiki'])
   assert.match(readFileSync(join(full, 'AGENTS.md'), 'utf8'), /repo-seed:entry:start/)
+  const templateNames = new Set(initTemplates.map(path => basename(path)))
+  assert.deepEqual(Object.keys(inventory(full)).filter(path => templateNames.has(basename(path))), [], 'init templates must stay in the package')
   writeFileSync(join(full, '.gitignore'), 'node_modules/\n')
   run('initialize full host', full, ['git', 'init', '-b', 'main'])
   run('full host author', full, ['git', 'config', 'user.name', 'CLI acceptance'])
@@ -427,15 +433,17 @@ try {
     const referenceSource = 'modules/wiki/assets/references/wiki'
     const referenceTarget = '.agents/references/wiki'
     const referenceFiles = files(join(installed, referenceSource))
-    const entranceFile = 'entrance-snippet.md'
-    const requiredRules = [entranceFile, 'SCHEMA.md', 'generate.md', 'refresh.md', ...['architecture', 'modules', 'flows', 'concepts', 'guides'].map(dir => `${dir}/SCHEMA.md`)]
+    const requiredRules = ['SCHEMA.md', 'generate.md', 'refresh.md', ...['architecture', 'modules', 'flows', 'concepts', 'guides'].map(dir => `${dir}/SCHEMA.md`)]
     for (const file of requiredRules) assert.ok(referenceFiles.includes(file), `Missing Wiki reference: ${file}`)
-    const entranceTree = unified().use(remarkParse).parse(readFileSync(join(installed, referenceSource, entranceFile), 'utf8'))
-    const blocks = entranceTree.children.filter((node): node is Code => node.type === 'code' && node.lang === 'markdown')
-    assert.equal(blocks.length, 1, 'Entrance instructions must identify one Markdown block to merge')
+    assert.ok(!referenceFiles.includes('entrance-snippet.md'), 'The old Wiki entrance guide must not ship')
+    const contract = readFileSync(join(installed, referenceSource, 'SCHEMA.md'), 'utf8')
+    const manualCommand = 'repo-seed init --dry-run --no-agent-entry'
+    assert.match(contract, /^## Root integration$/m)
+    assert.ok(contract.includes(manualCommand))
     for (const guide of ['GUIDE.md', 'GUIDE.zh.md']) {
       const text = readFileSync(join(installed, guide), 'utf8')
-      assert.ok(text.includes(`${referenceTarget}/${entranceFile}`), `${guide}: missing Wiki entrance location`)
+      assert.ok(text.includes(`${referenceTarget}/SCHEMA.md`), `${guide}: missing Wiki contract location`)
+      assert.ok(text.includes(manualCommand), `${guide}: missing manual preview command`)
     }
     for (const contentDir of ['wiki', 'knowledge', 'docs/knowledge']) {
       const root = contentDir === 'wiki' ? host : join(directory, contentDir.replaceAll('/', '-'))
@@ -465,23 +473,65 @@ try {
       const links = checkResourceLinks(root, resources)
       const clean = wikiRun(root, 'lint'); assert.equal(clean.code, 0); assert.equal(clean.result.fileCount, 2)
       wikiChecks.push(`${contentDir}: only Wiki pages under content.dir, resource comparison matches delivered references, automatic root instructions, dry-run unchanged, ${links} local resource links/anchors resolve`)
-      const hostRules = '# Host instructions\n\nKeep project-specific rules.\n'
-      const merged = `${hostRules}\n${blocks[0].value.replaceAll('(wiki/', `(${contentDir}/`)}\n`
-      put(root, 'AGENTS.md', merged)
-      const destinations: string[] = []
-      visit(unified().use(remarkParse).parse(merged), 'link', node => {
-        destinations.push(node.url)
-        assert.ok(existsSync(resolve(root, node.url)), `Merged entrance target missing: ${node.url}`)
-      })
-      assert.deepEqual(destinations, [`${contentDir}/OVERVIEW.md`, `${referenceTarget}/SCHEMA.md`])
-      assert.equal(wikiRun(root, 'init').code, 0)
-      assert.equal(readFileSync(join(root, 'AGENTS.md'), 'utf8'), merged)
-      wikiChecks.push(`${contentDir}: README routes to installed entrance; manually rebased lookup and maintenance links resolve; reseed preserves merged host instructions`)
     }
+    const manual = join(directory, 'manual Wiki host')
+    const contentDir = '工程 知识'
+    const hostRules = '# Host instructions\n\nKeep project-specific rules.\n'
+    put(manual, 'AGENTS.md', hostRules)
+    put(manual, '.agents/repo-seed-config.yml', `checks: [wiki]\ncontent:\n  dir: ${JSON.stringify(contentDir)}\npack: codebase-wiki\n`)
+    const beforeManual = snapshot(manual)
+    const preview = wikiRun(manual, 'init', '--dry-run', '--no-agent-entry')
+    assert.equal(preview.code, 0)
+    assert.equal(preview.result.agentEntry!.action, 'skip')
+    const snippet = preview.result.guidance!.rootInstructions.snippet
+    const printed = run('installed Wiki manual preview prints instructions', manual, [executable, 'init', '--dry-run', '--no-agent-entry'])
+    assert.ok(printed.includes(snippet))
+    assert.deepEqual(snapshot(manual), beforeManual)
+    const seeded = wikiRun(manual, 'init', '--no-agent-entry')
+    assert.equal(seeded.code, 0)
+    assert.equal(seeded.result.guidance!.rootInstructions.snippet, snippet)
+    assert.equal(readFileSync(join(manual, 'AGENTS.md'), 'utf8'), hostRules)
+    const merged = `${hostRules}\n${snippet}\n`
+    put(manual, 'AGENTS.md', merged)
+    const destinations: string[] = []
+    visit(unified().use(remarkParse).parse(merged), 'link', node => {
+      destinations.push(node.url)
+      assert.ok(existsSync(resolve(manual, decodeURIComponent(node.url))), `Merged entrance target missing: ${node.url}`)
+    })
+    assert.deepEqual(destinations, [`${encodeURIComponent(contentDir)}/OVERVIEW.md`, `${referenceTarget}/SCHEMA.md`])
+    const beforeRepeat = snapshot(manual)
+    for (const args of [['init', '--dry-run'], ['init']]) {
+      const repeated = wikiRun(manual, ...args)
+      assert.equal(repeated.code, 0)
+      assert.equal(repeated.result.agentEntry!.action, 'preserve')
+      assert.equal(repeated.result.agentEntry!.written, false)
+      assert.deepEqual(snapshot(manual), beforeRepeat)
+    }
+    wikiChecks.push('manual preview renders the configured Wiki links; manual delivery and repeat init preserve the merged root instructions')
+
+    const missingTemplate = join(directory, 'missing Wiki template')
+    put(missingTemplate, 'AGENTS.md', hostRules)
+    const beforeMissingTemplate = snapshot(missingTemplate)
+    const wikiTemplate = join(installed, 'modules/wiki/assets/init.md')
+    const hiddenTemplate = join(directory, 'hidden Wiki template.md')
+    renameSync(wikiTemplate, hiddenTemplate)
+    try {
+      const rejected = wikiRun(missingTemplate, 'init', '--checks', 'wiki', '--pack', 'codebase-wiki')
+      assert.equal(rejected.code, 2)
+      assert.equal(rejected.result.status, 'failed')
+      assert.ok(rejected.result.failures.some(failure => failure.message.includes(wikiTemplate)))
+      assert.deepEqual(snapshot(missingTemplate), beforeMissingTemplate)
+      assert.equal(wikiRun(missingTemplate, 'init', '--checks', 'docs', '--dry-run').code, 0)
+      assert.deepEqual(snapshot(missingTemplate), beforeMissingTemplate)
+    } finally {
+      renameSync(hiddenTemplate, wikiTemplate)
+    }
+    wikiChecks.push('a missing selected Wiki template identifies its path and leaves the host unchanged; Docs can still preview')
+
     for (const [file, body] of [
       ['wiki/OVERVIEW.md', '# User edited\n'],
       ['.agents/references/okf.md', '# User public contract\n'],
-      [`${referenceTarget}/entrance-snippet.md`, '# User entrance instructions\n'],
+      [`${referenceTarget}/SCHEMA.md`, '# User Wiki contract\n'],
       [`${referenceTarget}/generate.md`, '# User generation method\n'],
       [`${referenceTarget}/refresh.md`, '# User refresh method\n'],
       [`${referenceTarget}/modules/SCHEMA.md`, '# User module rules\n'],
@@ -494,7 +544,7 @@ try {
     const repeated = wikiRun(host, 'init', '--no-agent-entry'); assert.equal(repeated.code, 0)
     assert.ok(repeated.result.entries!.every(e => e.kind === 'file' && e.action === 'preserve'))
     assert.deepEqual(snapshot(host), before)
-    wikiChecks.push('repeat seed and dry-run preserve edited knowledge, contracts, entrance snippet, workflows, templates and root AGENTS')
+    wikiChecks.push('repeat seed and dry-run preserve edited knowledge, contracts, workflows, templates and root AGENTS')
     const bad = wikiRun(host, 'lint'); assert.equal(bad.code, 1)
     assert.equal(bad.result.fileCount, 2)
     assert.ok(bad.result.diagnostics!.some(d => d.code === 'frontmatter-required' && d.file === 'wiki/OVERVIEW.md'))

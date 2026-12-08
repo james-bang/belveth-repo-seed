@@ -13,12 +13,14 @@ docs:
     - .agents/notes/**/*.md
     - README*.md
     - foundation/assets/README*.md
+    - foundation/assets/init/*.md
     - foundation/assets/references/**/*.md
     - foundation/assets/skills/**/*.md
     - modules/notes/assets/references/notes/**/*.md
     - foundation/src/**/*.md
     - foundation/tests/**/*.md
     - cli/**/*.md
+    - modules/*/assets/init.md
     - modules/notes/src/**/*.md
     - modules/notes/assets/skills/**/*.md
     - modules/wiki/src/**/*.md

@@ -5,6 +5,7 @@ import { CONFIG_PATH } from '../workspace/config.ts';
 import { present, projectPath } from '../workspace/paths.ts';
 import { message, type Result } from '../result.ts';
 import { ENTRY_PATH, planAgentEntry, type EntryPlan } from './agent-entry.ts';
+import type { RootEntryInstructions } from './guidance.ts';
 import { applyResources } from './write.ts';
 
 export const ENTRY_LOCK = '.repo-seed-agent-entry.lock';
@@ -16,13 +17,13 @@ export function configurationBytes(root: string): Buffer | undefined {
   return present(path) ? readFileSync(path) : undefined;
 }
 
-export function readRootEntry(root: string, snippet: string, paired: boolean, skip: boolean): RootFilePlan {
-  if (skip || !snippet) return planAgentEntry(undefined, snippet, false, true);
+export function readRootEntry(root: string, instructions: RootEntryInstructions, paired: boolean, skip: boolean): RootFilePlan {
+  if (skip || !instructions.snippet) return planAgentEntry(undefined, instructions, false, true);
   const path = projectPath(root, ENTRY_PATH), stat = present(path);
   if (stat && !stat.isFile()) throw new Error(`${ENTRY_PATH}: expected a regular file`);
   const before = stat ? readFileSync(path) : undefined;
   const companions = ['AGENTS.zh.md', 'AGENTS.i18n.yaml'].some(name => present(join(root, name)));
-  const plan = planAgentEntry(before, snippet, paired || companions);
+  const plan = planAgentEntry(before, instructions, paired || companions);
   if (plan.after && stat) accessSync(path, constants.W_OK);
   return { ...plan, mode: stat && (stat.mode & 0o7777) };
 }

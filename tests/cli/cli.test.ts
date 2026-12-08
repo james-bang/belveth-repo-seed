@@ -445,6 +445,7 @@ test('a public contract write failure reports its path and the next seed retries
   const isolated = host(); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   mkdirSync(join(isolated, 'foundation'));
   cpSync(resolve('foundation/assets'), join(isolated, 'foundation/assets'), { recursive: true });
+  cpSync(resolve('modules/docs/assets'), join(isolated, 'modules/docs/assets'), { recursive: true });
   mkdirSync(join(isolated, 'modules/wiki'), { recursive: true });
   cpSync(resolve('modules/wiki/assets'), join(isolated, 'modules/wiki/assets'), { recursive: true });
   const cli = join(isolated, 'dist/cli.mjs');

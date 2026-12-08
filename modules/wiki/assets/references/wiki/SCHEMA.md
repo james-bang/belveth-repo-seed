@@ -11,6 +11,7 @@ Describe the surrounding codebase with source-grounded Markdown, useful diagrams
 ## Contents
 
 - [Public contract and task routes](#public-contract-and-task-routes)
+- [Root integration](#root-integration)
 - [Organization](#organization)
 - [Audience and depth](#audience-and-depth)
 - [Source references and navigation](#source-references-and-navigation)
@@ -26,13 +27,17 @@ Read the references needed for the task.
 
 | Task | Read next |
 |---|---|
-| Connect or repair the host knowledge entry | Follow [entrance-snippet.md](entrance-snippet.md) and manually merge its entry into root AGENTS.md |
+| Connect or repair the host knowledge entry | Follow [root integration](#root-integration) |
 | Look up project knowledge | Start at `<content.dir>/OVERVIEW.md`, follow relevant knowledge pages and inspect source when needed; generation and refresh methods are unnecessary |
 | Edit one kind of page | Read the public contract and its [directory contract](#organization); for a new page, also read the linked template |
 | Generate the Wiki | Read [generate.md](generate.md), then the contracts and templates needed at each phase |
 | Refresh the Wiki | Read [refresh.md](refresh.md), then affected pages and their directory contracts |
 
 An empty `source_commit` or seeded OVERVIEW stub selects generation. An existing commit selects refresh; reuse its recorded profile unless the user changes it. These routes are manual reading instructions, not an automatic dispatcher or inheritance mechanism.
+
+## Root integration
+
+From the host root, run `repo-seed init --dry-run --no-agent-entry` to preview the instructions for the selected capabilities and the configured `content.dir`. Run `repo-seed init --no-agent-entry` to deliver missing resources and print the snippet for manual integration. Merge the snippet into root `AGENTS.md` and check that the Wiki overview and contract links open.
 
 ## Organization
 
