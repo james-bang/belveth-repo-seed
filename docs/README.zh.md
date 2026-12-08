@@ -8,7 +8,7 @@ description: "理解 Repo Seed 当前架构，查找命令、决定与工程证�
 
 ## 摘要
 
-修改 Repo Seed 前先读当前架构；命令、决定理由与工程证据分别维护。本目录描述 Repo Seed 自身。供其他项目采用的规则与模板在 [CLI（命令行界面）资源](../foundation/assets)维护。
+修改 Repo Seed 前先读当前架构；命令、决定理由与工程证据分别维护。本目录描述 Repo Seed 自身。供其他项目采用的规则与模板在 [CLI（命令行界面）资源](../modules/adoption/assets/README.zh.md)维护。
 
 ## 目录
 

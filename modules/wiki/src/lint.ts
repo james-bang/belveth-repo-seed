@@ -10,10 +10,10 @@ import { compileAppliesTo } from '../../formats/src/document-id.ts';
 import { DEFAULT_MARKDOWNLINT_CONFIG } from './default-config.ts';
 import { frontmatterSchemaCompileError, validateFrontmatterSource } from '../../formats/src/frontmatter-schema.ts';
 import { runMarkdownlint } from './markdownlint/run.ts';
-import { runOkfFrontmatterRules } from '../../../foundation/src/okf/frontmatter/registry.ts';
-import { runOkfProjectRules } from '../../../foundation/src/okf/project.ts';
-import { selectEnabledOkfRules } from '../../../foundation/src/okf/rules.ts';
-import { runOkfRules } from '../../../foundation/src/okf/run.ts';
+import { runOkfFrontmatterRules } from '../../okf/src/frontmatter/registry.ts';
+import { runOkfProjectRules } from '../../okf/src/project.ts';
+import { selectEnabledOkfRules } from '../../okf/src/rules.ts';
+import { runOkfRules } from '../../okf/src/run.ts';
 import type { LintDiagnostic } from '../../formats/src/diagnostics.ts';
 import { message, type Result } from '../../result.ts';
 

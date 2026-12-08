@@ -1,13 +1,13 @@
 import { initialResources, staticProjection } from './delivery.ts';
 import { changeScope } from '../modules/workspace/src/change-scope.ts';
-import { builtins, capabilities, hostGuidance } from './builtins.ts';
+import { builtins, capabilities, defaultChecks, hostGuidance } from './builtins.ts';
 import type { HostConfig } from '../modules/module.ts';
 import { z } from 'zod';
 import { CONFIG_PATH, configuredAncestor, readConfiguration } from '../modules/workspace/src/config.ts';
-import { initialConfiguration } from '../foundation/src/adoption/plan.ts';
-import { resourceDifferences } from '../foundation/src/adoption/diff.ts';
+import { initialConfiguration } from '../modules/adoption/src/plan.ts';
+import { resourceDifferences } from '../modules/adoption/src/diff.ts';
 import { yamlData } from '../modules/formats/src/yaml.ts';
-import { configurationBytes, integrateRootResources, readRootEntry } from '../foundation/src/adoption/root-integration.ts';
+import { configurationBytes, integrateRootResources, readRootEntry } from '../modules/adoption/src/root-integration.ts';
 import { runChecks } from './checks.ts';
 
 import { packagePath } from './package-path.ts';
@@ -22,9 +22,11 @@ const packageManifest: unknown = JSON.parse(readFileSync(packagePath('package.js
 const { version: packageVersion } = z.object({ version: z.string() }).parse(packageManifest);
 const checkSelection = z.array(z.enum([...capabilities.keys()])).min(1);
 const hasWiki = capabilities.has('wiki');
-const startHint = 'Start with repo-seed init for docs' + (hasWiki ? '; choose --pack codebase-wiki for docs and Wiki.' : '.');
+const availableChecks = [...capabilities.keys()].join(', ');
+const wikiHint = hasWiki ? ' Choose --pack codebase-wiki to add Wiki.' : '';
+const startHint = (defaultChecks.length ? 'Start with repo-seed init for existing docs.' : 'Choose capabilities with repo-seed init --checks.') + wikiHint;
 const fields: Record<string, z.ZodType> = Object.assign({}, ...builtins.map(module => module.config?.fields));
-const schema = z.object({ checks: checkSelection, ...fields, docs: z.unknown().optional(), i18n: z.unknown().optional() }).strict().superRefine((config, context) => {
+const schema = z.object({ checks: checkSelection, ...fields }).strict().superRefine((config, context) => {
   for (const module of builtins) module.config?.refine?.(config, context);
 });
 type Config = HostConfig;
@@ -44,7 +46,8 @@ function loadConfig(root: string, options: { pack?: string; checks?: string; ini
   if (fresh) {
     const packModule = pack === undefined ? undefined : builtins.find(module => module.config?.pack === pack);
     if (pack !== undefined && !packModule) throw new Error(`Unknown Pack: ${pack}`);
-    const checks = selection ?? (packModule ? ['docs', packModule.id] : ['docs']);
+    const checks = selection ?? (packModule ? [...defaultChecks, packModule.id] : defaultChecks);
+    if (!checks.length) throw new Error(`Choose --checks from: ${availableChecks}`);
     for (const id of checks) {
       const required = capabilities.get(id)!.config?.pack;
       if (required && required !== pack) throw new Error(`${id === 'wiki' ? 'Wiki' : id} selection requires --pack ${required}`);
@@ -58,7 +61,7 @@ function loadConfig(root: string, options: { pack?: string; checks?: string; ini
     }
   }
   if (pack !== undefined && (pack !== config.pack || !builtins.some(module => module.config?.pack === pack && config.checks.includes(module.id)))) throw new Error(`Pack conflicts with configuration: ${pack}`);
-  for (const module of builtins) module.config?.validate(root, config, readOnly);
+  for (const module of builtins) module.config?.validate?.(root, config, readOnly);
   return { config, fresh };
 }
 
@@ -71,7 +74,7 @@ function seed(root: string, options: { pack?: string; checks?: string; dryRun?: 
     if (fresh && implicitProject && configuredAncestor(root)) throw new Error(projectHint(root));
     const packageRoot = packagePath('');
     const projection = staticProjection(root, packageRoot, config);
-    const initial = initialConfiguration(config, fresh, projection.materials, projection.documentPatterns);
+    const initial = initialConfiguration(config, fresh, projection.documentPatterns, builtins);
     const resources = initialResources(root, config, projection.files, initial);
     const effective = fresh ? yamlData(initial, CONFIG_PATH) as Config : config;
     const { guidanceFor, rootEntry } = hostGuidance(root, packageRoot, effective);
@@ -189,8 +192,9 @@ function rootOf(command: Command, git = false, gitContext?: 'inherit'): string {
 const program = new Command().name('repo-seed').description('Initialize and maintain project knowledge').version(packageVersion)
   .option('--project <dir>', 'Project directory', process.cwd()).option('--json', 'Output one JSON result')
   .exitOverride().configureOutput({ writeErr: () => {} })
-  .addHelpText('after', '\nStart with init for existing docs.' + (hasWiki ? ' Use init --pack codebase-wiki for docs and Wiki.' : '')
-    + '\nFor bilingual maintenance use init --checks docs,i18n. Available capabilities: ' + [...capabilities.keys()].join(', ') + '.');
+  .addHelpText('after', '\n' + startHint.replace('repo-seed init for existing docs', 'init for existing docs')
+    + (capabilities.has('docs') && capabilities.has('i18n') ? '\nFor bilingual maintenance use init --checks docs,i18n.' : '')
+    + '\nAvailable capabilities: ' + availableChecks + '.');
 program.command('init').description('Adopt resources and append root instructions while preserving host content').option('--checks <names>', 'Comma-separated capabilities for first adoption: ' + [...capabilities.keys()].join(',')).option('--pack <name>', 'Starter pack').option('--dry-run', 'Plan without writing').option('--no-agent-entry', 'Deliver resources only; retain manual root integration')
   .action((options, command) => output(seed(rootOf(command), options, command.getOptionValueSourceWithGlobals('project') !== 'cli')));
 program.command('change-scope').description('Report the committed range and local Git layers as JSON')

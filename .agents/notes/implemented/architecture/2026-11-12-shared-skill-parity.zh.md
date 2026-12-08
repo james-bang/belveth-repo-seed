@@ -30,7 +30,7 @@ decision_status: implemented
 
 [包文档和迁移指南检查](../../../../modules/docs/src/checks/run.ts)从普通 lint 聚合运行，仅对宿主采用的格式生效。宿主可保留原目录并逐页启用。再次 init 保留宿主编辑。[按任务接入决定](2026-11-13-user-journey.zh.md)提供 resources diff，对照当前投影并审阅合并。[审阅交付资料](../../../../GUIDE.zh.md#review-resources)
 
-DSH 的持久化文档有三个不同的产物。变更记录关联兼容决定、前序记录及快照。发布比较需要标签链和可重建的 schema 差异。历史格式参考需要版本化根类型及全部可达类型。Repo Seed 没有 DSH Session 读取器、发布目录或网站投影。采用方按自身生成器、版本和消费方绑定检查，声明兼容前须通过真实入口读取受支持旧数据。文档站所有者检查来源选页、双语路由、构建结果、图片、锚点及未公开内容。[审查规则](../../../../foundation/assets/skills/seed-maintain-docs/references/review.md#persisted-format-changes) · [网站发布](../../../../foundation/assets/skills/seed-maintain-docs/references/website-sync.md)
+DSH 的持久化文档有三个不同的产物。变更记录关联兼容决定、前序记录及快照。发布比较需要标签链和可重建的 schema 差异。历史格式参考需要版本化根类型及全部可达类型。Repo Seed 没有 DSH Session 读取器、发布目录或网站投影。采用方按自身生成器、版本和消费方绑定检查，声明兼容前须通过真实入口读取受支持旧数据。文档站所有者检查来源选页、双语路由、构建结果、图片、锚点及未公开内容。[审查规则](../../../../modules/writing/assets/skills/seed-maintain-docs/references/review.md#persisted-format-changes) · [网站发布](../../../../modules/writing/assets/skills/seed-maintain-docs/references/website-sync.md)
 
 ## 考虑过的替代方案
 

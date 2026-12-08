@@ -131,9 +131,9 @@ The comparison covers selected shared methods, Wiki references in `.agents/refer
 
 ### Maintain packaged resources
 
-The [resource overview](foundation/assets/README.md) describes resource ownership by purpose, host destinations and maintenance checks.
+The [resource overview](modules/adoption/assets/README.md) describes resource ownership by purpose, host destinations and maintenance checks.
 
-Notes and Wiki share the [OKF contract](foundation/assets/references/okf.md), delivered to `.agents/references/okf.md`. The [Wiki references](modules/wiki/assets/references/wiki/SCHEMA.md) own the authoring procedures and page templates. Init delivers them to `.agents/references/wiki/`. The two starter pages in `modules/wiki/assets/pack/` go to `content.dir`. Init creates missing files and preserves existing host files on repeat runs.
+Notes and Wiki share the [OKF contract](modules/okf/assets/references/okf.md), delivered to `.agents/references/okf.md`. The [Wiki references](modules/wiki/assets/references/wiki/SCHEMA.md) own the authoring procedures and page templates. Init delivers them to `.agents/references/wiki/`. The two starter pages in `modules/wiki/assets/pack/` go to `content.dir`. Init creates missing files and preserves existing host files on repeat runs.
 
 <a id="configure-checks"></a>
 
@@ -163,7 +163,7 @@ The nearest native Markdownlint data file governs a document. JSON, JSONC, YAML 
 
 ### Shared runtime configuration
 
-The single [.agents/repo-seed-config.yml template](foundation/assets/repo-seed-config.yml) owns defaults. `checks` selects aggregate execution; `docs.include` and `docs.ignore` select Markdown, `docs.budgets` sets word ceilings, and `i18n` owns pairing scope and optional terminology. Add only the sections used by selected capabilities; a selected consumer reports missing required settings. A configuration file requires an explicit `checks` list. Existing complete configuration is preserved byte-for-byte by init. A fresh Wiki init composes the template with its Wiki settings once.
+The single [.agents/repo-seed-config.yml template](modules/adoption/assets/repo-seed-config.yml) owns defaults. `checks` selects aggregate execution; `docs.include` and `docs.ignore` select Markdown, `docs.budgets` sets word ceilings, and `i18n` owns pairing scope and optional terminology. Add only the sections used by selected capabilities; a selected consumer reports missing required settings. A configuration file requires an explicit `checks` list. Existing complete configuration is preserved byte-for-byte by init. A fresh Wiki init composes the template with its Wiki settings once.
 
 The shared file belongs to foundation. Exiting or readopting i18n changes only its section and check selection, preserving docs and other host settings. Pairing sidecars, snapshot refs, actual Notes and archive manifests remain separate data.
 
@@ -256,7 +256,7 @@ Maintainers can build an installation tarball with `pnpm pack --pack-destination
 
 ### Maintain this repository
 
-Use foundation/assets/references/documentation-standard.md and modules/i18n/assets/references/i18n/maintenance.md for source documentation. The root .agents/repo-seed-config.yml selects this project's actual checks and source scope; foundation/assets/repo-seed-config.yml is the host default template. Review both languages before confirming changed pairs. Frozen archive content and outbound links remain untouched.
+Use modules/writing/assets/references/documentation-standard.md and modules/i18n/assets/references/i18n/maintenance.md for source documentation. The root .agents/repo-seed-config.yml selects this project's actual checks and source scope; modules/adoption/assets/repo-seed-config.yml is the host default template. Review both languages before confirming changed pairs. Frozen archive content and outbound links remain untouched.
 
 <a id="checks-and-scope"></a>
 
@@ -268,7 +268,7 @@ Run pnpm run lint for all source, test and maintenance types, pnpm run test:tool
 
 ### Test ownership and reports
 
-Tests, fixtures, permission helpers and golden output belong to the source checkout. Node discovers *.test.ts and Vitest discovers *.spec.ts under tests, foundation/tests and modules/*/tests. TypeScript checks source, tests and maintenance tools together. Tests follow foundation/module ownership; cross-domain command tests live in tests/cli and acceptance in tests/acceptance. Dependency checks enforce import direction, including files without imports. The i18n cleanup helper serves its test consumers, unlinks aliases before removing fixtures and has no standalone command.
+Tests, fixtures, permission helpers and golden output belong to the source checkout. Node discovers *.test.ts and Vitest discovers *.spec.ts under tests and modules/*/tests. TypeScript checks source, tests and maintenance tools together. Tests follow module ownership; cross-domain command tests live in tests/cli and acceptance in tests/acceptance. Dependency checks enforce import direction, including files without imports. The i18n cleanup helper serves its test consumers, unlinks aliases before removing fixtures and has no standalone command.
 
 The prompt snapshot test compares complete CLI request/response output against repository-only golden JSON. The eight packaged prompt examples are separate runtime inputs read by the installed checker; preserve their paths and bytes. Packaging acceptance compares installed source/resources and rejects pure test material. Workspace acceptance covers an independent checkout and ordinary-clone recovery.
 

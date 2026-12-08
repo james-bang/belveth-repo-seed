@@ -1,1 +1,1 @@
-../../foundation/assets/references/documentation-standard.zh.md
+../../modules/writing/assets/references/documentation-standard.zh.md

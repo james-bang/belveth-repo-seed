@@ -2,7 +2,8 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { initialResources, staticProjection } from '../../../cli/delivery.ts'
-import { CONFIG_PATH } from '../../../modules/workspace/src/config.ts'
+import { builtins } from '../../../cli/builtins.ts'
+import { initialConfiguration } from '../../../modules/adoption/src/plan.ts'
 
 export function packCli(directory: string): string {
   mkdirSync(directory, { recursive: true })
@@ -17,8 +18,8 @@ export function materialFixture(directory: string, checks: readonly string[]): s
   mkdirSync(directory, { recursive: true })
   const root = resolve(import.meta.dirname, '../../..')
   const config = { checks: [...checks] }
-  const { files, materials } = staticProjection(directory, root, config)
-  const resources = initialResources(directory, config, files, materials.get(CONFIG_PATH)!.toString('utf8'))
+  const { files, documentPatterns } = staticProjection(directory, root, config)
+  const resources = initialResources(directory, config, files, initialConfiguration(config, true, documentPatterns, builtins))
   for (const [path, bytes] of resources) {
     mkdirSync(dirname(join(directory, path)), { recursive: true })
     writeFileSync(join(directory, path), bytes)

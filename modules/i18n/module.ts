@@ -1,5 +1,7 @@
+import { z } from 'zod';
+import { writingMaterials } from '../writing/module.ts';
 import { resolve } from 'node:path';
-import { readModuleInit } from '../../foundation/src/adoption/init-template.ts';
+import { readModuleInit } from '../adoption/src/init-template.ts';
 import { translationInputDefaults } from './src/inputs.ts';
 import { parseTranslationPairingManifest, translationPairSourcePredicate } from './src/translation-pairing.ts';
 import { pairingChecks } from './src/verify-translation-pairing.ts';
@@ -9,9 +11,20 @@ import { registerI18nCommands } from './src/commands.ts';
 
 export const i18nModule: ModuleDefinition = {
   id: 'i18n',
-  sharedMethods: true,
+  config: {
+    fields: { i18n: z.unknown().optional() },
+    initialDefaults: () => ({ i18n: {
+      include: ['.agents/references/documentation-standard.md', '**/[Rr][Ee][Aa][Dd][Mm][Ee].md', 'docs/**/*.md'],
+      ignore: [
+        '**/node_modules/**', '**/.pnpm-store/**', '**/.cache/**', '**/coverage/**', '**/tmp/**',
+        '**/__pycache__/**', '**/.pytest_cache/**', '**/.artifacts/**', '**/vendor/**',
+      ],
+      excluded: [],
+    } }),
+  },
   commands: registerI18nCommands,
   materials: [
+    ...writingMaterials,
     { source: 'modules/i18n/assets/references/i18n', destination: '.agents/references/i18n' },
     { source: 'modules/i18n/assets/skills/seed-translate-docs', destination: '.agents/skills/seed-translate-docs' },
   ],

@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { initializationGuidance } from '../foundation/src/adoption/guidance.ts';
+import { initializationGuidance } from '../modules/adoption/src/guidance.ts';
 
 import type { HostConfig, ModuleDefinition } from '../modules/module.ts';
 import { docsModule } from '../modules/docs/module.ts';
@@ -17,6 +17,7 @@ export const builtins: ModuleDefinition[] = [
 
 export const capabilities = new Map(builtins.map(definition => [definition.id, definition]));
 if (capabilities.size !== builtins.length) throw new Error('Duplicate capability ID');
+export const defaultChecks = capabilities.has('docs') ? ['docs'] : [];
 
 export function hostGuidance(root: string, packageRoot: string, config: HostConfig) {
   const command = root === resolve(packageRoot) ? 'node dist/cli.js' : 'npx --no-install repo-seed';

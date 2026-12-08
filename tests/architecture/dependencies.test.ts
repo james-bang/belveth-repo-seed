@@ -15,14 +15,12 @@ function files(directory: string): string[] {
 
 const shared = new Set(['formats', 'workspace', 'okf', 'adoption', 'writing']);
 function domain(path: string) {
-  return path.startsWith('foundation/src/') ? path.split('/')[2] : path.split('/')[1];
+  return path.split('/')[1];
 }
 
 test('modules retain inward imports and an acyclic dependency graph', () => {
   const graph = new Map<string, string[]>();
   const sources = [join(root, 'modules/module.ts'), join(root, 'modules/result.ts'), join(root, 'cli/checks.ts')];
-  const remaining = join(root, 'foundation/src');
-  if (existsSync(remaining)) sources.push(...files(remaining));
   const directory = join(root, 'modules');
   for (const module of readdirSync(directory, { withFileTypes: true }).filter(entry => entry.isDirectory())) {
     const implementation = join(directory, module.name, 'src');
@@ -49,7 +47,7 @@ test('modules retain inward imports and an acyclic dependency graph', () => {
         targets.push(target);
         const contract = target === 'modules/module.ts' || target === 'modules/result.ts';
         if (owner === 'cli/checks.ts') assert.equal(target, 'modules/result.ts', `${owner} imports selected policy: ${target}`);
-        else assert.ok(target.startsWith('modules/') || target.startsWith('foundation/src/'), `${owner} imports app code: ${target}`);
+        else assert.ok(target.startsWith('modules/'), `${owner} imports app code: ${target}`);
         if (shared.has(from!) && from !== to) assert.ok(contract || shared.has(to!), `${owner} imports product policy: ${target}`);
         if (from === 'formats' && from !== to) assert.ok(contract, `${owner} imports non-format logic: ${target}`);
         if (from === 'notes') assert.notEqual(to, 'i18n', `${owner} imports i18n: ${target}`);

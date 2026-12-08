@@ -1,9 +1,9 @@
 import { isAbsolute, relative, resolve, sep } from 'node:path';
-import { ENTRY_PATH } from '../foundation/src/adoption/agent-entry.ts';
-import { ENTRY_LOCK } from '../foundation/src/adoption/root-integration.ts';
+import { ENTRY_PATH } from '../modules/adoption/src/agent-entry.ts';
+import { ENTRY_LOCK } from '../modules/adoption/src/root-integration.ts';
 import { builtins } from './builtins.ts';
 import type { HostConfig } from '../modules/module.ts';
-import { projectMaterials } from '../foundation/src/adoption/materials.ts';
+import { projectMaterials } from '../modules/adoption/src/materials.ts';
 import { CONFIG_PATH } from '../modules/workspace/src/config.ts';
 
 export function readMaterials(packageRoot: string, checks: readonly string[], sources = new Map<string, string>()) {
@@ -13,7 +13,7 @@ export function readMaterials(packageRoot: string, checks: readonly string[], so
   const inactive = builtins.filter(module => !checks.includes(module.id))
     .flatMap(module => module.materials ?? []).map(tree => tree.source)
     .filter(source => !activeSources.has(resolve(packageRoot, source)));
-  return projectMaterials(packageRoot, checks, inactive, sources, trees, selected.some(module => module.sharedMethods));
+  return projectMaterials(packageRoot, checks, inactive, sources, trees);
 }
 
 function destination(root: string, path: string): string {
@@ -53,9 +53,9 @@ export function staticProjection(root: string, packageRoot: string, config: Host
     documentPatterns.push(...resources.documentPatterns ?? []);
   }
   for (const [path, bytes] of materials) {
-    if (path !== CONFIG_PATH) collect(path, bytes, materialSources.get(path));
+    collect(path, bytes, materialSources.get(path));
   }
-  return { files, comparable, documentPatterns, materials };
+  return { files, comparable, documentPatterns };
 }
 
 export function initialResources(root: string, config: HostConfig, staticFiles: Map<string, Buffer>, configuration: string) {

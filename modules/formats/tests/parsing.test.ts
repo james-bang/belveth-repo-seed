@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Root } from 'mdast';
 import { parseMarkdown } from '../src/markdown.ts';
-import { defineOkfRule, runOkfRules } from '../../../foundation/src/okf/run.ts';
+import { defineOkfRule, runOkfRules } from '../../okf/src/run.ts';
 
 test('general GFM and OKF retain distinct frontmatter semantics and physical positions', () => {
   const text = '---\ntitle: Example\nlink: "[ref](missing.md)"\n---\n\n# Body\n';

@@ -55,12 +55,12 @@ describe('cross-product skill invocation metadata gate', () => {
 it('checks invocation policy for a canonical source selected through the root Skills alias', () => {
   const root = fixtureRoot()
   writeSkill(root, 'manual-skill', 'disable-model-invocation: true\n')
-  mkdirSync(join(root, 'foundation/assets'), { recursive: true })
-  renameSync(join(root, '.agents/skills'), join(root, 'foundation/assets/skills'))
-  symlinkSync('../foundation/assets/skills', join(root, '.agents/skills'), 'dir')
-  const result = checkSkillMetadata(root, ['foundation/assets/skills/manual-skill/SKILL.md'])
+  mkdirSync(join(root, 'modules/writing/assets'), { recursive: true })
+  renameSync(join(root, '.agents/skills'), join(root, 'modules/writing/assets/skills'))
+  symlinkSync('../modules/writing/assets/skills', join(root, '.agents/skills'), 'dir')
+  const result = checkSkillMetadata(root, ['modules/writing/assets/skills/manual-skill/SKILL.md'])
   expect(result.status).toBe('findings')
-  expect(result.files).toEqual(['foundation/assets/skills/manual-skill/SKILL.md', 'foundation/assets/skills/manual-skill/agents/openai.yaml'])
+  expect(result.files).toEqual(['modules/writing/assets/skills/manual-skill/SKILL.md', 'modules/writing/assets/skills/manual-skill/agents/openai.yaml'])
   expect(result.diagnostics?.[0]?.message).toContain('manual-only')
 })
 

@@ -1,7 +1,7 @@
 /** Exercise a new registered module and physically cropped releases through real tarballs. */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -24,7 +24,7 @@ function cli(host, ...args) {
 }
 let complete = false;
 try {
-  for (const file of ['cli', 'foundation', 'modules', 'package.json', 'build.mjs', 'tsconfig.json', 'LICENSE', 'NOTICE', 'README.md', 'README.zh.md', 'GUIDE.md', 'GUIDE.zh.md', 'GUIDE.i18n.yaml', 'assets/repo-seed-first-run.png']) {
+  for (const file of ['cli', 'modules', 'package.json', 'build.mjs', 'tsconfig.json', 'LICENSE', 'NOTICE', 'README.md', 'README.zh.md', 'GUIDE.md', 'GUIDE.zh.md', 'GUIDE.i18n.yaml', 'assets/repo-seed-first-run.png']) {
     cpSync(join(source, file), join(release, file), { recursive: true });
   }
   symlinkSync(join(source, 'node_modules'), join(release, 'node_modules'));
@@ -58,34 +58,61 @@ export const sample: ModuleDefinition = {
   assert.equal(cli(added, 'resources', 'diff').resources.entries[0].state, 'different');
   assert.throws(() => cli(added, 'lint'), err => err.status === 1);
   rmSync(sample, { recursive: true });
-  let registry = original;
-  for (const id of ['notes', 'wiki']) {
-    rmSync(join(release, 'modules', id), { recursive: true });
-    if (id === 'notes') rmSync(join(release, 'cli/commands/notes.ts'));
-    registry = registry.split('\n').filter(line => !line.includes(`import { ${id}Module }`) && line.trim() !== id+'Module,').join('\n');
-    writeFileSync(registration, registry);
-    const host = install(id === 'notes' ? 'trimmed' : 'base-only');
-    const installed = join(host, 'node_modules/@belveth/repo-seed');
-    assert.equal(existsSync(join(installed, 'modules/notes')), false);
-    const help = run(host, join(host, 'node_modules/.bin/repo-seed'), '--help');
-    assert.doesNotMatch(help, /\bnotes\b/i);
-    if (id === 'notes') {
-      cli(host, 'init', '--pack', 'codebase-wiki');
-      assert.ok(existsSync(join(host, '.agents/references/wiki/SCHEMA.md')));
-      assert.deepEqual(readdirSync(join(host, 'wiki')).sort(), ['OVERVIEW.md', 'log.md']);
-      assert.ok(cli(host, 'lint').ran.length > 1);
-    } else {
-      assert.equal(existsSync(join(installed, 'modules/wiki')), false);
-      assert.doesNotMatch(help, /\bwiki\b/i);
-      mkdirSync(join(host, '.agents'));
-      cpSync(join(installed, 'foundation/assets/repo-seed-config.yml'), join(host, '.agents/repo-seed-config.yml'));
-      cli(host, 'init', '--checks', 'docs,i18n');
-      assert.ok(cli(host, 'lint').ran.includes('translation-pairing'));
-      assert.equal(cli(host, 'i18n', 'check-prompt').status, 'passed');
+  for (const [index, id] of ['notes', 'wiki', 'docs', 'i18n'].entries()) {
+    const moduleDir = join(release, 'modules', id);
+    const parked = join(work, id);
+    const bridge = join(release, 'cli/commands/notes.ts');
+    const usesBridge = id === 'notes' || id === 'i18n';
+    renameSync(moduleDir, parked);
+    if (usesBridge) renameSync(bridge, join(work, 'notes-bridge.ts'));
+    try {
+      let registry = original.split('\n').filter(line =>
+        !line.includes(`../modules/${id}/module.ts`) && line.trim() !== id + 'Module,').join('\n');
+      if (usesBridge) registry = registry.replace(/^import .* from '\.\/commands\/notes\.ts';\n/m, '');
+      if (id === 'notes') registry = registry.replace('  createNotesModule(prepareNotesI18n),\n', '');
+      if (id === 'i18n') registry = registry.replace('createNotesModule(prepareNotesI18n)', 'createNotesModule()');
+      writeFileSync(registration, registry);
+
+      const host = install(`variant-${index}`);
+      const installed = join(host, 'node_modules/@belveth/repo-seed');
+      assert.equal(existsSync(join(installed, 'modules', id)), false);
+      const help = run(host, join(host, 'node_modules/.bin/repo-seed'), '--help');
+      assert.doesNotMatch(help, new RegExp(`\\b${id}\\b`, 'i'));
+      if (id === 'notes' || id === 'docs') {
+        cli(host, 'init', '--pack', 'codebase-wiki');
+        assert.ok(existsSync(join(host, '.agents/references/wiki/SCHEMA.md')));
+        assert.deepEqual(readdirSync(join(host, 'wiki')).sort(), ['OVERVIEW.md', 'log.md']);
+        assert.ok(cli(host, 'lint').ran.length > 1);
+        if (id === 'docs') {
+          const notesHost = join(host, 'notes-host');
+          mkdirSync(notesHost);
+          run(host, join(host, 'node_modules/.bin/repo-seed'), '--project', notesHost, 'init', '--checks', 'notes');
+          const writing = readFileSync(join(notesHost, '.agents/skills/seed-maintain-docs/SKILL.md'), 'utf8');
+          assert.doesNotMatch(writing, /repo-seed docs budgets/);
+        }
+      } else if (id === 'wiki') {
+        mkdirSync(join(host, '.agents'));
+        cpSync(join(installed, 'modules/adoption/assets/repo-seed-config.yml'), join(host, '.agents/repo-seed-config.yml'));
+        cli(host, 'init', '--checks', 'docs,i18n');
+        assert.ok(cli(host, 'lint').ran.includes('translation-pairing'));
+        assert.equal(cli(host, 'i18n', 'check-prompt').status, 'passed');
+      } else {
+        run(host, 'git', 'init', '--quiet');
+        run(host, 'git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--allow-empty', '-m', 'Baseline');
+        assert.equal(cli(host, 'init', '--checks', 'docs,notes').status, 'passed');
+        assert.equal(cli(host, 'resources', 'diff').status, 'passed');
+        assert.equal(cli(host, 'lint').status, 'passed');
+        assert.equal(cli(host, 'notes', 'seal', '--base', 'HEAD').status, 'passed');
+        assert.ok(!existsSync(join(host, '.agents/references/i18n')));
+      }
+    } finally {
+      renameSync(parked, moduleDir);
+      if (usesBridge) renameSync(join(work, 'notes-bridge.ts'), bridge);
+      writeFileSync(registration, original);
     }
   }
   complete = true;
-  console.log('Installed optional sample, Wiki without Notes, and Foundation-only releases passed.');
+  console.log('Installed optional sample and releases cropped independently of Docs, Wiki, Notes, and i18n.');
 } finally {
   if (complete) rmSync(work, { recursive: true, force: true });
   else console.error('Retained module variant hosts at ' + work);

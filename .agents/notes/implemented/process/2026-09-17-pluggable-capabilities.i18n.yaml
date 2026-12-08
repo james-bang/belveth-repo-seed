@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-17-pluggable-capabilities.md
-2026-09-17-pluggable-capabilities.md: eb82fa42c29e4d2b2fbefaa85d926319e1602bb7
-2026-09-17-pluggable-capabilities.zh.md: 65dff13d189227f149d3516c53feed2757828ea7
+2026-09-17-pluggable-capabilities.md: cdc749cd2ba8955ff0194594239d9893f687a92c
+2026-09-17-pluggable-capabilities.zh.md: ff872fa408c8c1f5fb4b886bf42492fc46d40a21

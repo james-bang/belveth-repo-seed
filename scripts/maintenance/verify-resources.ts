@@ -1,12 +1,13 @@
+import { initialConfiguration } from '../../modules/adoption/src/plan.ts'
 /** Check delivered resources and this repository's shared aliases and generated entry. */
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, lstatSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { parse, stringify } from 'yaml'
-import { hostGuidance } from '../../cli/builtins.ts'
+import { parse } from 'yaml'
+import { builtins, hostGuidance } from '../../cli/builtins.ts'
 import { readMaterials } from '../../cli/delivery.ts'
-import { ENTRY_PATH, ENTRY_START, planAgentEntry } from '../../foundation/src/adoption/agent-entry.ts'
+import { ENTRY_PATH, ENTRY_START, planAgentEntry } from '../../modules/adoption/src/agent-entry.ts'
 import { checkLinks } from '../../modules/docs/src/checks/verify-md-links.ts'
 import { parseMarkdown } from '../../modules/formats/src/markdown.ts'
 import { checkTranslationPrompt } from '../../modules/i18n/src/verify-translation-prompt.ts'
@@ -29,8 +30,11 @@ assert.ok(hasMarkedEntry && entry.action === 'preserve', 'AGENTS.md must contain
 
 for (const group of ['references', 'skills']) {
   const directory = join(repository, '.agents', group)
-  const entries = ['foundation/assets', 'modules/notes/assets', 'modules/i18n/assets'].flatMap(base =>
-    readdirSync(join(repository, base, group)).map(name => ({ name, source: join(base, group, name) })))
+  const modules = ['writing', 'notes', 'i18n', ...(group === 'references' ? ['okf'] : [])]
+  const entries = modules.flatMap(module => {
+    const base = join('modules', module, 'assets', group)
+    return readdirSync(join(repository, base)).map(name => ({ name, source: join(base, name) }))
+  })
   assert.deepEqual(readdirSync(directory).sort(), entries.map(entry => entry.name).sort(), 'Shared alias inventory')
   for (const { name, source } of entries) {
     const alias = join(directory, name)
@@ -45,10 +49,9 @@ try {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), bytes)
   }
-  const configPath = join(root, '.agents/repo-seed-config.yml')
-  const configuration = parse(readFileSync(configPath, 'utf8'))
-  configuration.checks = ['docs', 'notes', 'i18n']
-  writeFileSync(configPath, stringify(configuration))
+  const sample = parse(readFileSync(join(packageRoot, 'modules/adoption/assets/repo-seed-config.yml'), 'utf8'))
+  assert.deepEqual(sample, parse(initialConfiguration({ checks: ['docs', 'i18n'] }, true, [], builtins)))
+  writeFileSync(join(root, '.agents/repo-seed-config.yml'), initialConfiguration({ checks: ['docs', 'notes', 'i18n'] }, true, [], builtins))
   mkdirSync(join(root, 'node_modules/@belveth'), { recursive: true })
   symlinkSync(resolve(import.meta.dirname, '../..'), join(root, 'node_modules/@belveth/repo-seed'), 'dir')
   writeFileSync(join(root, 'AGENTS.md'), '# Host entry\n\nUse the adopted documentation rules.\n')

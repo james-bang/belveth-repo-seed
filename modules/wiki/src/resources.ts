@@ -1,7 +1,7 @@
 import { join } from 'node:path';
-import { okfReferenceAssets } from '../../../foundation/src/adoption/materials.ts';
+import { okfReferenceAssets } from '../../okf/module.ts';
 import { projectPath } from '../../workspace/src/paths.ts';
-import { readPack } from '../../../foundation/src/adoption/read-tree.ts';
+import { readPack } from '../../adoption/src/read-tree.ts';
 
 export function wikiResources(packageRoot: string, content: string) {
   const { files, comparable } = okfReferenceAssets(packageRoot);

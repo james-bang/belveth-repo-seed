@@ -12,7 +12,6 @@
     ]
   },
   "include": [
-    "foundation/**/*.ts",
     "modules/**/*.ts",
     "cli/**/*.ts",
     "tests/**/*.ts",

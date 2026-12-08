@@ -132,37 +132,36 @@ try {
   run('npm-installed init entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), 'init', '--help'], 0, '--dry-run')
   const moduleIds = ['docs', 'wiki', 'notes', 'i18n']
   const moduleAssets = moduleIds.map(id => `modules/${id}/assets`)
-  for (const path of ['foundation/src', 'cli', 'modules/notes/src', 'modules/wiki/src', ...moduleAssets]) {
+  for (const path of ['cli', 'modules', ...moduleAssets]) {
     const packagedSource = inventory(join(pkg, path))
     assert.ok(Object.keys(packagedSource).every(file => !/\.(spec|test)\.ts$/.test(file)), 'test-only file in ' + path)
-    assert.deepEqual(packagedSource, inventory(join(seed, path)), 'packaged source: ' + path)
+    const source = Object.fromEntries(Object.entries(inventory(join(seed, path))).filter(([file]) => !file.split('/').includes('tests')));
+    assert.deepEqual(packagedSource, source, 'packaged source: ' + path)
   }
   for (const id of moduleIds) {
     assert.deepEqual(readFileSync(join(pkg, 'modules', id, 'module.ts')), readFileSync(join(seed, 'modules', id, 'module.ts')))
     assert.ok(!existsSync(join(pkg, 'modules', id, 'tests')))
   }
-  const initTemplates = ['foundation/assets/init/common.md', ...moduleAssets.map(path => `${path}/init.md`)]
+  const initTemplates = ['modules/adoption/assets/init/common.md', ...moduleAssets.map(path => `${path}/init.md`)]
   for (const template of initTemplates) assert.ok(existsSync(join(pkg, template)), `Missing packaged template: ${template}`)
-  assert.ok(!existsSync(join(pkg, 'foundation/tests')))
+  assert.ok(!existsSync(join(pkg, 'foundation')))
   assert.ok(!existsSync(join(pkg, 'tests')), 'repository tests must not ship')
   assert.ok(!existsSync(join(pkg, 'modules/i18n/src/test-fixture-cleanup.ts')), 'test cleanup must not ship')
   assert.ok(!existsSync(join(pkg, 'modules/i18n/src/snapshots')), 'golden test snapshots must not ship')
-  assert.deepEqual(inventory(join(pkg, 'foundation/assets')), inventory(join(seed, 'foundation/assets')), 'tarball omitted or changed a resource')
   assert.ok(existsSync(join(pkg, 'modules/wiki/src/lint.ts')))
-  assert.ok(existsSync(join(pkg, 'foundation/src/okf/run.ts')))
+  assert.ok(existsSync(join(pkg, 'modules/okf/src/run.ts')))
   assert.ok(!existsSync(join(pkg, 'src/wiki')))
   assert.ok(!existsSync(join(pkg, 'src/i18n')))
   assert.ok(!existsSync(join(pkg, 'src/notes')))
   assert.ok(existsSync(join(pkg, 'modules/notes/src/verify-archived-agent-notes.ts')))
   assert.ok(existsSync(join(pkg, 'modules/i18n/src/merge-translation-pairing-driver.sh')))
   assert.ok(!existsSync(join(pkg, 'src/upstream')))
-  for (const directory of ['foundation/assets/common', 'foundation/assets/docs', 'foundation/assets/.agents', 'foundation/assets/packs']) assert.ok(!existsSync(join(pkg, directory)), `retired asset directory shipped: ${directory}`)
   assert.ok(!existsSync(join(pkg, 'src/wiki-lint.ts')))
   assert.ok(!existsSync(join(pkg, 'src/markdown-config.ts')))
   for (const old of ['seed.ts', 'lint.ts', 'resources.ts', 'pack.ts', 'operations']) assert.ok(!existsSync(join(pkg, 'src', old)));
-  for (const current of ['foundation/src/adoption/write.ts', 'foundation/src/adoption/materials.ts', 'cli/checks.ts', 'modules/wiki/src/resources.ts', 'modules/notes/src/resources.ts']) assert.ok(existsSync(join(pkg, current)));
+  for (const current of ['modules/adoption/src/write.ts', 'modules/adoption/src/materials.ts', 'cli/checks.ts', 'modules/wiki/src/resources.ts', 'modules/notes/src/resources.ts']) assert.ok(existsSync(join(pkg, current)));
   for (const name of ['LICENSE', 'NOTICE']) assert.deepEqual(readFileSync(join(pkg, name)), readFileSync(join(seed, name)), `Installed attribution: ${name}`)
-  assert.ok(existsSync(join(pkg, 'foundation/assets/repo-seed-config.yml')))
+  assert.ok(existsSync(join(pkg, 'modules/adoption/assets/repo-seed-config.yml')))
   const before = inventory(pkg)
   const release = join(directory, 'bumped release')
   const bumpedVersion = `${Number(manifest.version.split('.')[0]) + 1}.0.0`
@@ -224,7 +223,7 @@ try {
       rmSync(configPath)
     }
     if (phase === 'resource') {
-      assert.deepEqual(readFileSync(join(interrupted, failed)), readFileSync(join(pkg, 'foundation/assets/skills/seed-design-agent-tools/SKILL.md')).subarray(0, 5))
+      assert.deepEqual(readFileSync(join(interrupted, failed)), readFileSync(join(pkg, 'modules/writing/assets/skills/seed-design-agent-tools/SKILL.md')).subarray(0, 5))
       const compared = JSON.parse(run('partial resource differs before inspected repair', interrupted, [process.execPath, cli, '--project', interrupted, '--json', 'resources', 'diff', failed]))
       assert.equal(compared.resources.entries.length, 1)
       assert.equal(compared.resources.entries[0].path, failed)
@@ -403,7 +402,6 @@ try {
   assert.ok(partial.diagnostics.some((d: {message:string}) => d.message.includes('missing-target.md')))
   assert.ok(partial.failures.length > 0)
   assert.ok(!readdirSync(pkg).includes('migration'))
-  assert.ok(!existsSync(join(pkg, 'foundation/assets/notes')))
   assert.ok(existsSync(join(pkg, 'modules/notes/assets/references/notes/README.md')))
   assert.ok(!existsSync(join(host, 'scripts')), 'host checks must not require a scripts directory')
   {
@@ -414,11 +412,9 @@ try {
       const target = realpathSync(join(entry.parentPath, entry.name))
       assert.ok(target.startsWith(`${installer}/`), `Dependency escapes installation: ${target}`)
     }
-    assert.equal(existsSync(join(installed, 'foundation/assets/skills')), true)
-    assert.equal(existsSync(join(installed, 'foundation/assets/foundation')), false)
-    assert.equal(existsSync(join(installed, 'foundation/assets/modules')), false)
-    assert.equal(existsSync(join(installed, 'foundation/assets/skills/codebase-wiki')), false)
-    assert.equal(existsSync(join(installed, 'foundation/assets/skills/okf')), false)
+    assert.equal(existsSync(join(installed, 'modules/writing/assets/skills')), true)
+    assert.equal(existsSync(join(installed, 'modules/writing/assets/skills/codebase-wiki')), false)
+    assert.equal(existsSync(join(installed, 'modules/writing/assets/skills/okf')), false)
     wikiChecks.push('real tarball and dependencies installed without workspace links; all asset paths and bytes match')
     const executable = join(installer, 'node_modules/.bin/repo-seed')
     function wikiRun(root: string, ...args: string[]): { code: number | null; result: Result } {
@@ -467,7 +463,7 @@ try {
       assert.equal(existsSync(join(root, '.agents/notes')), false)
       for (const file of entryFiles) assert.equal(existsSync(join(root, file)), false, file)
       assert.equal(seeded.result.agentEntry!.written, true)
-      assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(join(installed, 'foundation/assets/references/okf.md')))
+      assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(join(installed, 'modules/okf/assets/references/okf.md')))
       for (const file of packFiles) assert.deepEqual(readFileSync(join(root, contentDir, file)), readFileSync(join(pack, file)), file)
       const compared = wikiRun(root, 'resources', 'diff'); assert.equal(compared.code, 0)
       assert.deepEqual(compared.result.resources!.entries.map(e => e.path).sort(), ['.agents/references/okf.md', ...references].sort())

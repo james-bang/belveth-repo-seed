@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { parse, stringify } from 'yaml';
-import { resourcePatch } from '../../foundation/src/adoption/diff.ts';
+import { resourcePatch } from '../../modules/adoption/src/diff.ts';
 import { permissionSkip } from './permissions.ts';
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
@@ -64,7 +64,7 @@ test('current static resource comparison reports same, missing and different wit
 
 test('capability expansion compares retained projection and newly selected materials', t => {
   const { root, run, config } = host(t);
-  const defaults = parse(readFileSync(resolve('foundation/assets/repo-seed-config.yml'), 'utf8')).i18n;
+  const defaults = parse(readFileSync(resolve('modules/adoption/assets/repo-seed-config.yml'), 'utf8')).i18n;
   config(value => { value.checks.push('i18n'); value.i18n = defaults; });
   const before = snapshot(root);
   const compared = run(['resources', 'diff']);

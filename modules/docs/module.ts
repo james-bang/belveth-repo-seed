@@ -1,11 +1,27 @@
-import { readModuleInit } from '../../foundation/src/adoption/init-template.ts';
+import { z } from 'zod';
+import { writingMaterials } from '../writing/module.ts';
+import { readModuleInit } from '../adoption/src/init-template.ts';
 import { documentChecks } from './src/checks/run.ts';
 import { checkBudgets } from './src/checks/verify-doc-budgets.ts';
 import type { ModuleDefinition } from '../module.ts';
 
 export const docsModule: ModuleDefinition = {
   id: 'docs',
-  sharedMethods: true,
+  materials: writingMaterials,
+  config: {
+    fields: { docs: z.unknown().optional() },
+    initialDefaults(fresh, documentPatterns) {
+      return { docs: {
+        include: [
+          'README*.md', 'AGENTS.md', 'docs/**/*.md', '.agents/skills/**/*.md',
+          '.agents/references/**/*.md', '.agents/notes/**/*.md',
+          ...(fresh ? documentPatterns : []),
+        ],
+        ignore: ['.agents/notes/archived/**'],
+        budgets: { 'AGENTS.md': 1950, '.agents/references/documentation-standard.md': 1320 },
+      } };
+    },
+  },
   commands(program, context) {
     program.command('docs').command('budgets').option('--list', 'Report word usage without failing for excess')
       .action((options, command) => context.output(checkBudgets(context.rootOf(command), options.list)));

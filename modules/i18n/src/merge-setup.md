@@ -42,7 +42,7 @@ After confirming no conflicting policy, add the repository-local configuration b
 
 ```sh
 git config --local merge.dsh-translation-pairing.name "Bilingual pairing records"
-git config --local merge.dsh-translation-pairing.driver "sh node_modules/@belveth/repo-seed/foundation/src/i18n/merge-translation-pairing-driver.sh %O %A %B %P"
+git config --local merge.dsh-translation-pairing.driver "sh node_modules/@belveth/repo-seed/modules/i18n/src/merge-translation-pairing-driver.sh %O %A %B %P"
 ```
 
 <a id="section-4"></a>

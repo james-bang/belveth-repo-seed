@@ -12,29 +12,17 @@ docs:
     - docs/**/*.md
     - .agents/notes/**/*.md
     - README*.md
-    - foundation/assets/README*.md
-    - foundation/assets/init/*.md
-    - foundation/assets/references/**/*.md
-    - foundation/assets/skills/**/*.md
-    - modules/notes/assets/references/notes/**/*.md
-    - foundation/src/**/*.md
-    - foundation/tests/**/*.md
     - cli/**/*.md
-    - modules/*/assets/init.md
-    - modules/i18n/assets/**/*.md
-    - modules/i18n/src/**/*.md
-    - modules/i18n/tests/**/*.md
-    - modules/notes/src/**/*.md
-    - modules/notes/assets/skills/**/*.md
-    - modules/wiki/src/**/*.md
-    - modules/wiki/assets/**/*.md
+    - modules/*/assets/**/*.md
+    - modules/*/src/**/*.md
+    - modules/*/tests/**/*.md
     - scripts/maintenance/**/*.md
     - tests/**/*.md
   ignore:
     - .agents/notes/archived/**
   budgets:
     AGENTS.md: 1950
-    foundation/assets/references/documentation-standard.md: 1320
+    modules/writing/assets/references/documentation-standard.md: 1320
 i18n:
   include:
     - GUIDE.md
@@ -45,7 +33,7 @@ i18n:
     - .agents/notes/**/*.md
     - docs/**/*.md
     - modules/notes/assets/references/notes/**/*.md
-    - foundation/assets/references/documentation-standard.md
+    - modules/writing/assets/references/documentation-standard.md
     - modules/i18n/assets/references/i18n/*.md
     - modules/i18n/src/merge-setup.md
   ignore:

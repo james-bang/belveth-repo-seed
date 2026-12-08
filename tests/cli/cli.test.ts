@@ -4,10 +4,10 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, symlinkSync, chmodSync, cpSync, readlinkSync, existsSync } from 'node:fs';
-import { readPack } from '../../foundation/src/adoption/read-tree.ts';
+import { readPack } from '../../modules/adoption/src/read-tree.ts';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { defineOkfRule, runOkfRules } from '../../foundation/src/okf/run.ts';
+import { defineOkfRule, runOkfRules } from '../../modules/okf/src/run.ts';
 const roots: string[] = [];
 after(() => { for (const root of roots) rmSync(root, { recursive: true, force: true }); });
 function host() { const root = mkdtempSync(join(tmpdir(), 'bv-test-')); roots.push(root); return root; }
@@ -174,13 +174,13 @@ test('Pack reader preserves hidden paths and exact bytes and rejects missing, un
   assert.throws(() => readPack(pack), /symlinks/);
 });
 test('editing packaged assets changes new seed output without rebuilding; content roots and preflight remain effective', async (t) => {
-  const isolated = host(); cpSync(resolve('dist'), join(isolated, 'dist'), { recursive: true }); cpSync(resolve('foundation/assets'), join(isolated, 'foundation/assets'), { recursive: true });
+  const isolated = host(); cpSync(resolve('dist'), join(isolated, 'dist'), { recursive: true }); for (const module of ['adoption', 'okf', 'writing']) cpSync(resolve('modules', module, 'assets'), join(isolated, 'modules', module, 'assets'), { recursive: true });
   cpSync(resolve('modules/wiki/assets'), join(isolated, 'modules/wiki/assets'), { recursive: true });
   cpSync(resolve('package.json'), join(isolated, 'package.json')); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   const root = host(); put(root, '.agents/repo-seed-config.yml', 'checks: [wiki]\ncontent:\n  dir: knowledge\npack: codebase-wiki\n');
   const pack = join(isolated, 'modules/wiki/assets/pack'); const edited = '---\ntype: Overview\n---\n\n# Custom initial page\n';
   const references = join(isolated, 'modules/wiki/assets/references/wiki');
-  const common = join(isolated, 'foundation/assets/references/okf.md'); const publicContract = '# Custom public contract\r\n';
+  const common = join(isolated, 'modules/okf/assets/references/okf.md'); const publicContract = '# Custom public contract\r\n';
   writeFileSync(common, publicContract);
   put(pack, 'OVERVIEW.md', edited); put(references, 'new-section/templates/new-page.md', 'new template\n');
   const cli = join(isolated, 'dist/cli.js');
@@ -365,9 +365,9 @@ test('seed plans independent public and Pack resources, preserves config and res
   assert.deepEqual(plan.result.entries.map((e: any) => e.path).sort(), ['.agents/repo-seed-config.yml', '.agents/references/okf.md', ...resources].sort());
   assert.equal(run(root, 'init').code, 0); assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), original);
   assert.equal(readFileSync(join(root, oldContract), 'utf8'), '# Host OKF customizations\n');
-  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('foundation/assets/references/okf.md')));
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('modules/okf/assets/references/okf.md')));
   rmSync(join(root, '.agents/references/okf.md')); assert.equal(run(root, 'init').code, 0);
-  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('foundation/assets/references/okf.md')));
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('modules/okf/assets/references/okf.md')));
   assert.equal(existsSync(join(root, '.belveth')), false);
   assert.equal(existsSync(join(root, '.agents/skills')), false);
   assert.equal(existsSync(join(root, '.agents/notes')), false);
@@ -443,8 +443,7 @@ test('content roots cannot enter directories excluded from knowledge lint', () =
 
 test('a public contract write failure reports its path and the next seed retries', async () => {
   const isolated = host(); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
-  mkdirSync(join(isolated, 'foundation'));
-  cpSync(resolve('foundation/assets'), join(isolated, 'foundation/assets'), { recursive: true });
+  for (const module of ['adoption', 'okf', 'writing']) cpSync(resolve('modules', module, 'assets'), join(isolated, 'modules', module, 'assets'), { recursive: true });
   cpSync(resolve('modules/docs/assets'), join(isolated, 'modules/docs/assets'), { recursive: true });
   mkdirSync(join(isolated, 'modules/wiki'), { recursive: true });
   cpSync(resolve('modules/wiki/assets'), join(isolated, 'modules/wiki/assets'), { recursive: true });
@@ -475,5 +474,5 @@ test('a public contract write failure reports its path and the next seed retries
   assert.doesNotMatch(text.stdout, /Next steps:/);
   assert.match(text.stdout, /Root instructions: not written/);
   assert.equal(run(root, 'init').code, 0);
-  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('foundation/assets/references/okf.md')));
+  assert.deepEqual(readFileSync(join(root, '.agents/references/okf.md')), readFileSync(resolve('modules/okf/assets/references/okf.md')));
 });

@@ -12,7 +12,9 @@ decision_status: implemented
 
 ## 决定
 
-Foundation 自带代码、材料与测试，每个扩展拥有完整目录，并在发行版注册一次。CLI 消费模块贡献并编排跨能力操作。Notes 拥有记录组和不可变封存，Foundation 的 i18n 拥有配对，应用层决定写入前怎样组合两者的公开操作。详细协议、宿主行为和迁移由[模块协议](../../../../docs/architecture.zh.md#module-protocol)维护。
+当前源码归属见[平铺模块布局](2026-12-08-flat-module-layout.zh.md)。
+
+每个模块的代码、材料和测试归同一目录，产品模块在发行版注册一次。CLI 消费模块贡献并编排跨能力操作。Notes 拥有记录组和不可变封存，i18n 模块拥有配对，应用层决定写入前怎样组合两者的公开操作。详细协议、宿主行为和迁移由[模块协议](../../../../docs/architecture.zh.md#module-protocol)维护。
 
 本决定细化[共享资源决定](../architecture/2026-11-12-shared-assets-ownership.zh.md)中的物理位置和[条件导航决定](../architecture/2026-11-12-conditional-host-navigation.zh.md)中的指令交付方式，保留可编辑源唯一、按需采用和宿主拥有副本的约定。[Foundation 分区](../architecture/2026-11-11-foundation-domain-boundaries.zh.md)、[单包发行](../architecture/2026-11-12-single-root-package.zh.md)与 [Notes 独立性](../architecture/2026-11-12-notes-i18n-independence.zh.md)继续描述已交付行为。
 

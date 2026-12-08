@@ -12,7 +12,7 @@ Wiki 和 Notes 都用 Markdown 保存知识。Notes 使用标题行和状态行�
 
 ## 决定
 
-活动 Agent Notes 使用 [OKF Markdown](../../../../foundation/assets/references/okf.md)。YAML frontmatter 保存 `type: Decision`、`title` 和 `decision_status`。状态须与生命周期目录一致。被否决的记录还保留 `rejection_reason`。Notes 和 Wiki 共用 OKF 字段校验和参考规范。[Notes 格式规则](../../../../modules/notes/assets/references/notes/README.zh.md#the-file-format)定义决定记录专有的字段和章节。
+活动 Agent Notes 使用 [OKF Markdown](../../../../modules/okf/assets/references/okf.md)。YAML frontmatter 保存 `type: Decision`、`title` 和 `decision_status`。状态须与生命周期目录一致。被否决的记录还保留 `rejection_reason`。Notes 和 Wiki 共用 OKF 字段校验和参考规范。[Notes 格式规则](../../../../modules/notes/assets/references/notes/README.zh.md#the-file-format)定义决定记录专有的字段和章节。
 
 活动记录校验只接受 OKF。[Notes 生命周期与归档基线](../process/2026-09-15-notes-lifecycle.zh.md)维护生命周期目录、分类和可信基线。
 

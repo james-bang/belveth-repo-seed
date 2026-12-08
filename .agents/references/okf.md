@@ -1,1 +1,1 @@
-../../foundation/assets/references/okf.md
+../../modules/okf/assets/references/okf.md

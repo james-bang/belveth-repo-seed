@@ -1,6 +1,6 @@
 import { basename } from 'node:path'
 import { parseFrontmatterData, stripFrontmatter, yamlFindings } from '../../formats/src/frontmatter.ts'
-import { runOkfFrontmatterRules } from '../../../foundation/src/okf/frontmatter/registry.ts'
+import { runOkfFrontmatterRules } from '../../okf/src/frontmatter/registry.ts'
 import type { Diagnostic } from '../../result.ts'
 import type { AgentNoteLifecycle } from './agent-note-tree.ts'
 

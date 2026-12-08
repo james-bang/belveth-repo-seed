@@ -1,7 +1,7 @@
 import { checkResult, type Result } from '../../../result.ts'
 /**
  * Keep Claude Code and Codex invocation metadata aligned for repository skills.
- * @module foundation/src/checks/skills
+ * @module modules/docs/src/checks/skills
  */
 
 import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs'

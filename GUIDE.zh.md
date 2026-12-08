@@ -153,9 +153,9 @@ missing 资源先预览 init，再创建缺失文件。different 资源由人审
 
 ### 维护包内资源
 
-[资源入口](foundation/assets/README.zh.md)说明 按用途划分的资源归属、宿主交付位置及维护检查。
+[资源入口](modules/adoption/assets/README.zh.md)说明 按用途划分的资源归属、宿主交付位置及维护检查。
 
-Notes 和 Wiki 共用 [OKF 规范](foundation/assets/references/okf.md)，交付到 `.agents/references/okf.md`。[Wiki 参考资料](modules/wiki/assets/references/wiki/SCHEMA.md)维护编写流程与页面模板，init 将其交付到 `.agents/references/wiki/`。`modules/wiki/assets/pack/` 下的两份起始页面进入 `content.dir`。init 创建缺失文件，重复运行时保留宿主已有文件。
+Notes 和 Wiki 共用 [OKF 规范](modules/okf/assets/references/okf.md)，交付到 `.agents/references/okf.md`。[Wiki 参考资料](modules/wiki/assets/references/wiki/SCHEMA.md)维护编写流程与页面模板，init 将其交付到 `.agents/references/wiki/`。`modules/wiki/assets/pack/` 下的两份起始页面进入 `content.dir`。init 创建缺失文件，重复运行时保留宿主已有文件。
 
 <a id="configure-checks"></a>
 
@@ -185,7 +185,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 ### 共享运行配置
 
-唯一的 [.agents/repo-seed-config.yml 模板](foundation/assets/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。配置文件必须显式声明 `checks` 列表。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
+唯一的 [.agents/repo-seed-config.yml 模板](modules/adoption/assets/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。配置文件必须显式声明 `checks` 列表。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
 
 共享文件归 foundation。退出或重新采用 i18n 只修改其分区与检查选择，保留 docs 和其他宿主设置。配对 sidecar、snapshot refs、实际 Notes 及封存清单继续作为独立数据。
 
@@ -284,7 +284,7 @@ npm install --save-dev /tmp/belveth-package/belveth-repo-seed-0.1.0.tgz
 
 ### 维护本仓库
 
-源码文档遵循 foundation/assets/references/documentation-standard.md 及 modules/i18n/assets/references/i18n/maintenance.md。根 .agents/repo-seed-config.yml 选择本项目实际检查和源范围，foundation/assets/repo-seed-config.yml 是宿主默认模板。确认改动配对前审查两种语言。冻结归档正文及出站链接保持不变。
+源码文档遵循 modules/writing/assets/references/documentation-standard.md 及 modules/i18n/assets/references/i18n/maintenance.md。根 .agents/repo-seed-config.yml 选择本项目实际检查和源范围，modules/adoption/assets/repo-seed-config.yml 是宿主默认模板。确认改动配对前审查两种语言。冻结归档正文及出站链接保持不变。
 
 <a id="checks-and-scope"></a>
 
@@ -296,7 +296,7 @@ pnpm run lint 检查全部源码、测试及维护类型，pnpm run test:tools �
 
 ### 测试归属与报告
 
-测试、样例、权限辅助文件及 golden 输出归源码检出。Node 在 tests、foundation/tests 和 modules/*/tests 中发现 *.test.ts，Vitest 在相同目录中发现 *.spec.ts，TypeScript 同时检查源码、测试及维护工具。测试按 foundation/module 归属组织，跨领域命令测试归 tests/cli，验收归 tests/acceptance。依赖检查约束导入方向，包括没有导入的文件。i18n 清理辅助文件服务其测试消费方，移除样例前先解除别名，没有独立命令。
+测试、样例、权限辅助文件及 golden 输出归源码检出。Node 在 tests 和 modules/*/tests 中发现 *.test.ts，Vitest 在相同目录中发现 *.spec.ts，TypeScript 同时检查源码、测试及维护工具。测试按模块归属组织，跨领域命令测试归 tests/cli，验收归 tests/acceptance。依赖检查约束导入方向，包括没有导入的文件。i18n 清理辅助文件服务其测试消费方，移除样例前先解除别名，没有独立命令。
 
 提示词快照测试将完整 CLI 请求/响应输出与仅留仓库的 golden JSON 比较。随包交付的八份提示词样例是另一组运行输入，由安装后的检查器读取；其路径与字节须保留。打包验收对照安装后的源码/资源，拒绝纯测试材料。整仓验收覆盖独立检出与普通 clone 恢复。
 

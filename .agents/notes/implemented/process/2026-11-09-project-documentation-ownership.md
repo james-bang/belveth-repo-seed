@@ -14,7 +14,7 @@ Root docs aliases CLI rule assets, so the apparent project documentation directo
 
 ## Decision
 
-[Root docs](../../../../docs/README.md) is a real directory for the current project architecture. [CLI resources](../../../../foundation/assets) remain the editable source for delivered rules and templates. The [source-import entrance](../../../../docs/records/source-import/README.md) owns versioned Git evidence; the [documentation-home decision](2026-11-10-source-import-documentation-home.md) owns that storage boundary. Completed designs and withdrawn proposals belong to Git history rather than active entrances.
+[Root docs](../../../../docs/README.md) is a real directory for the current project architecture. [CLI resources](../../../../modules/adoption/assets) remain the editable source for delivered rules and templates. The [source-import entrance](../../../../docs/records/source-import/README.md) owns versioned Git evidence; the [documentation-home decision](2026-11-10-source-import-documentation-home.md) owns that storage boundary. Completed designs and withdrawn proposals belong to Git history rather than active entrances.
 
 The package README owns commands, configuration and diagnostic semantics; docs/architecture.md owns internal responsibilities. Source and test directories have no README pages; the root guide owns developer commands, test discovery and acceptance boundaries. Shared rules and Skills link to the published package README; implementation navigation links to actual source directories. Git integration instructions and executable checker examples remain with their consumers.
 

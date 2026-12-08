@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-09-domain-manifest-layout.md
-2026-11-09-domain-manifest-layout.md: 59b8dc167bdf9e83cca3db78ac4b5e321aedb482
-2026-11-09-domain-manifest-layout.zh.md: 843ca5439c93107f4aaf4160e18fa85fd51cb040
+2026-11-09-domain-manifest-layout.md: 5d107ac67720e6156c6139a18c8b42aca4554b33
+2026-11-09-domain-manifest-layout.zh.md: a9f0ac3dca813368774c9c17fd31a48ea36df9e8

@@ -1,5 +1,5 @@
 import { relative, resolve, sep } from 'node:path';
-import { readModuleInit } from '../../foundation/src/adoption/init-template.ts';
+import { readModuleInit } from '../adoption/src/init-template.ts';
 import { wikiResources } from './src/resources.ts';
 import type { HostConfig, ModuleDefinition } from '../module.ts';
 import { DEFAULT_WIKI_CONFIG, validateWikiPaths, wikiConfigSchema, type WikiConfig } from './src/config.ts';

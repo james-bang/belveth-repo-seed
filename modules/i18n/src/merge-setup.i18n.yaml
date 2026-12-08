@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm modules/i18n/src/merge-setup.md
-merge-setup.md: 4fc21c28b8d2421b3d2049f578c4eafa483f07a0
-merge-setup.zh.md: 8f9363054e031690e9e4156b95a7e4edafbe628e
+merge-setup.md: 51d14ddc5155ed190efa3563c6131aa7bc354c9d
+merge-setup.zh.md: b329e75574cad1f3d975b2129d3576dc53f6e475

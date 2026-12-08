@@ -12,15 +12,17 @@ decision_status: implemented
 
 ## 决定
 
+当前源码归属见[平铺模块布局](2026-12-08-flat-module-layout.zh.md)。
+
 [项目架构](../../../../docs/architecture.zh.md#foundation)维护源码职责和依赖概览，包 README 维护安装、命令及检查。[项目架构](../../../../docs/architecture.zh.md#foundation)将 formats、OKF、i18n 和配置化检查作为能力，将 workspace 与 adoption 作为支撑。公共结果保持为小型交换约定。静态[内置清单](../../../../cli/builtins.ts)绑定能力标识、配置字段及只读检查，按宿主选择的顺序调用普通函数。
 
-Formats 拥有通用语法、Frontmatter 边界及原文位置、链接、文档 ID 与调用方提供的 JSON Schema 校验。OKF 保留字段 Schema 及专属 remark 管线。格式原生诊断保留零基 range，result 拥有一基公开诊断。Markdownlint 配置发现和执行归 checks，避免 formats/workspace 循环。下层文档政策参考继续拥有自身规则和历史入站引用，checks 入口通过链接导航而不复制政策。
+Formats 拥有通用语法、Frontmatter 边界及原文位置、链接、文档 ID 与调用方提供的 JSON Schema 校验。OKF 保留字段 Schema 及专属 remark 管线。格式原生诊断保留零基 range，result 拥有一基公开诊断。Markdownlint 配置发现和执行归 Wiki，避免 formats/workspace 循环。下层文档政策参考继续拥有自身规则和历史入站引用，checks 入口通过链接导航而不复制政策。
 
 Workspace 拥有宿主路径、发现、配置读取及共享 Git 对象/索引访问。Wiki 拥有字段 Schema 和内容路径约束；CLI 按原字段顺序组合根校验，并选择初始化默认值。未选择 Wiki 时，已提供的无效根字段仍失败；显式 i18n 操作只读取自己需要的分区。i18n 拥有快照 refs 命名、保留、确认时机及合并专属输入选择，通用对象写入不固定 refs。
 
-Adoption 拥有交付树读取、安装链接适配、共享配置计划及缺失文件写入。它调用 i18n 的纯配对记录适配，保留注释、字段顺序与空行。模块保留资源选择。初始化在写入前规划完整目标，保留宿主已有文件/配置，并保留写入竞态及失败行为。Wiki 起始材料归 modules/wiki/assets/pack，安装到配置的内容目录。共享 Notes 规则归 modules/notes/assets/references/notes，Notes 模块在 .agents/notes 创建简短宿主入口及初始状态。共享 Skills、参考材料和配置模板直接归 foundation/assets/skills、foundation/assets/references 和 foundation/assets/repo-seed-config.yml，安装时分别映射到 .agents/skills、.agents/references 和 .agents/repo-seed-config.yml，Wiki 或 Notes 选择交付 OKF。
+Adoption 拥有交付树读取、安装链接适配、共享配置计划及缺失文件写入。它在链接投影后适配配对记录，保留注释、字段顺序与空行。模块保留资源选择。初始化在写入前规划完整目标，保留宿主已有文件/配置，并保留写入竞态及失败行为。Wiki 起始材料归 modules/wiki/assets/pack，安装到配置的内容目录。共享 Notes 规则归 modules/notes/assets/references/notes，Notes 模块在 .agents/notes 创建简短宿主入口及初始状态。共享 Skills、参考材料和配置模板直接归 modules/writing/assets/skills、modules/writing/assets/references 和 modules/adoption/assets/repo-seed-config.yml，安装时分别映射到 .agents/skills、.agents/references 和 .agents/repo-seed-config.yml，Wiki 或 Notes 选择交付 OKF。
 
-允许导入为 formats 到 result，workspace/OKF 到 formats，i18n/checks 到 workspace/formats，adoption 到 i18n/workspace/formats；各组都可使用 result。运行时及类型导入保持无环。中立执行器聚合传入回调，不导入选定政策或模块。CLI 请求选择与入口相邻，使其可以直接测试而无须导入进程入口；它不转发领域操作。随包交付的 i18n Git driver 仍是外部协议适配器。
+允许导入为 formats 到 result，workspace/OKF 到 formats，i18n/checks 到 workspace/formats，adoption 到 workspace/formats；各组都可使用 result。运行时及类型导入保持无环。中立执行器聚合传入回调，不导入选定政策或模块。配对请求选择可以在 i18n 模块直接测试，无须导入进程入口。随包交付的 i18n Git driver 仍是外部协议适配器。
 
 CLI 只解析一次标志，传入明确的配对、简报和合并请求。`--` 后的字面参数保持为路径。这关闭了已经复现的只读缺陷：基线将 check 中字面 `--write` 再解释为确认，将 brief 中字面 `--apply` 再解释为写入，改写 sidecar/refs 或另一侧正文。显式确认、apply、合并和封存保留各自写入范围，普通检查保留宿主正文、索引和 refs。
 

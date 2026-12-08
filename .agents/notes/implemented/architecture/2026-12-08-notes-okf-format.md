@@ -12,7 +12,7 @@ Wiki and Notes both store knowledge in Markdown. Notes used a title heading and 
 
 ## Decision
 
-Active Agent Notes use [OKF Markdown](../../../../foundation/assets/references/okf.md). YAML frontmatter carries `type: Decision`, `title`, and `decision_status`. The status matches the lifecycle directory. Rejected records also carry `rejection_reason`. Notes and Wiki share the OKF field checks and reference. The [Notes format rules](../../../../modules/notes/assets/references/notes/README.md#the-file-format) define the decision-specific fields and sections.
+Active Agent Notes use [OKF Markdown](../../../../modules/okf/assets/references/okf.md). YAML frontmatter carries `type: Decision`, `title`, and `decision_status`. The status matches the lifecycle directory. Rejected records also carry `rejection_reason`. Notes and Wiki share the OKF field checks and reference. The [Notes format rules](../../../../modules/notes/assets/references/notes/README.md#the-file-format) define the decision-specific fields and sections.
 
 The active validator accepts only OKF. [Notes lifecycle and archive baseline](../process/2026-09-15-notes-lifecycle.md) owns the lifecycle directories, classification, and trusted baseline.
 

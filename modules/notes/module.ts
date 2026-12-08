@@ -1,5 +1,6 @@
-import { readModuleInit } from '../../foundation/src/adoption/init-template.ts';
-import { okfReferenceAssets } from '../../foundation/src/adoption/materials.ts';
+import { writingMaterials } from '../writing/module.ts';
+import { readModuleInit } from '../adoption/src/init-template.ts';
+import { okfReferenceAssets } from '../okf/module.ts';
 import type { HostConfig, ModuleDefinition } from '../module.ts';
 import { noteResources } from './src/resources.ts';
 import { noteChecks } from './src/lint.ts';
@@ -8,8 +9,8 @@ import { sealNotes, type BeforeSeal } from './src/verify-archived-agent-notes.ts
 export function createNotesModule(prepare?: (config: HostConfig) => BeforeSeal | undefined): ModuleDefinition {
   return {
     id: 'notes',
-    sharedMethods: true,
     materials: [
+      ...writingMaterials,
       { source: 'modules/notes/assets/references/notes', destination: '.agents/references/notes' },
       { source: 'modules/notes/assets/skills/seed-notes-archive', destination: '.agents/skills/seed-notes-archive' },
     ],

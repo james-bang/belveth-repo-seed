@@ -14,7 +14,7 @@ decision_status: implemented
 
 [根入口决定](2026-11-10-root-collaboration-entry.zh.md)替代本记录中单独设置 .agents/README 导航的选择。[根 AGENTS.md](../../../../AGENTS.md)统一维护全局指令、任务方法与检查要求。Skills 保留在 .agents/skills，实际决定与冻结历史保留在 .agents/notes，项目说明与工程证据继续归 docs。配置归 .agents/repo-seed-config.yml：根字段选择能力与 Wiki 内容，docs 分区保存 Markdown 范围与预算，i18n 分区保存双语范围。这些设置由 CLI 解释，不是所有 Agent 通用的配置格式。
 
-根实例配置本仓库，[CLI assets](../../../../foundation/assets)维护交付模板。可选 Notes、i18n 规则与共享方法继续按原有能力选择交付，seed 不生成单独的协作 README。仅选择 Wiki 时不交付 Skills、Notes 或共享文档规则。seed 保留已有导航与配置。[根指令合入决定](2026-11-13-root-agent-entry.zh.md)允许首次创建根文件或有边界地追加，保留原有字节；匹配入口保持不变，差异要求审阅，显式 --no-agent-entry 保留按[接入流程](../../../../GUIDE.zh.md#configuration-layout)手工接入。
+根实例配置本仓库，[CLI assets](../../../../modules/adoption/assets)维护交付模板。可选 Notes、i18n 规则与共享方法继续按原有能力选择交付，seed 不生成单独的协作 README。仅选择 Wiki 时不交付 Skills、Notes 或共享文档规则。seed 保留已有导航与配置。[根指令合入决定](2026-11-13-root-agent-entry.zh.md)允许首次创建根文件或有边界地追加，保留原有字节；匹配入口保持不变，差异要求审阅，显式 --no-agent-entry 保留按[接入流程](../../../../GUIDE.zh.md#configuration-layout)手工接入。
 
 配置只读取 .agents/repo-seed-config.yml，不探测旧实验布局，也不提供迁移诊断。Wiki 内部的 .belveth 契约与模板，以及根 .belvethignore 保留当前路径。宿主文件、显式配置和 Git 状态仍受初始化与只读检查的写入范围约束。
 

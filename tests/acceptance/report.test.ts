@@ -31,8 +31,6 @@ for (const [entry, report, workspace] of [
       const acceptance = join(root, 'tests/acceptance')
       cpSync(import.meta.dirname, acceptance, { recursive: true })
       for (const directory of ['cli', 'modules']) symlinkSync(resolve(directory), join(root, directory), 'dir')
-      mkdirSync(join(root, 'foundation'))
-      symlinkSync(resolve('foundation/src'), join(root, 'foundation/src'), 'dir')
       symlinkSync(resolve(import.meta.dirname, '../helpers'), join(root, 'tests/helpers'), 'dir')
       symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(root, 'node_modules'), 'dir')
       writeFileSync(join(root, 'package.json'), '{"type":"module"}\n')

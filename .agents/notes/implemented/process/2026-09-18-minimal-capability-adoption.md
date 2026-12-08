@@ -16,7 +16,7 @@ Adoption cannot establish a reusable capability when a fixture deletes missing-m
 
 ## Decision
 
-The [CLI resource source tree](../../../../foundation/assets) owns reusable rules and templates; hosts declare adopted scope, facts, checks and retained history. The [unified CLI decision](../architecture/2026-11-09-unified-knowledge-cli.md) owns fixed delivery and finite check selection. [Resource verification and exit preflight](../../../../scripts/maintenance/README.md) own completeness and safe withdrawal; [adoption acceptance](../../../../GUIDE.md#acceptance-tests) owns real host exercises. The former module inventory remains migration evidence only, outside runtime and delivery.
+The [CLI resource source tree](../../../../modules/adoption/assets) owns reusable rules and templates; hosts declare adopted scope, facts, checks and retained history. The [unified CLI decision](../architecture/2026-11-09-unified-knowledge-cli.md) owns fixed delivery and finite check selection. [Resource verification and exit preflight](../../../../scripts/maintenance/README.md) own completeness and safe withdrawal; [adoption acceptance](../../../../GUIDE.md#acceptance-tests) owns real host exercises. The former module inventory remains migration evidence only, outside runtime and delivery.
 
 Stable rules, skills, tools and their companion documents are copied unchanged. The host edits its entry points and explicit scope configuration, and writes new documents from templates. The Guide README describes its materials; the host README owns the project guide catalog. Supplied bilingual reference files are retained, without imposing translation obligations on a single-language host.
 

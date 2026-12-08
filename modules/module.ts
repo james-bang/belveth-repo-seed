@@ -32,13 +32,13 @@ export interface ModuleDefinition {
   entry?(root: string, packageRoot: string, config: HostConfig, command: string): { snippet: string; task: string };
 
   id: string;
-  sharedMethods?: boolean;
   config?: {
     fields: ZodRawShape;
     pack?: string;
     refine?(config: HostConfig, context: RefinementCtx): void;
     defaults?: Record<string, unknown>;
-    validate(root: string, config: HostConfig, readOnly: boolean): void;
+    initialDefaults?(fresh: boolean, documentPatterns: readonly string[]): Record<string, unknown>;
+    validate?(root: string, config: HostConfig, readOnly: boolean): void;
   };
   checks?(root: string, config: HostConfig, target?: string, base?: string): {
     applicable: boolean;

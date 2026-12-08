@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-11-i18n-resource-ownership.md
-2026-11-11-i18n-resource-ownership.md: dceb396bce49d7cdaa2efe980eebe7e7a0861155
-2026-11-11-i18n-resource-ownership.zh.md: 0be8898d74f7bbd30175f1e3516267747108463c
+2026-11-11-i18n-resource-ownership.md: d77124b17e2b16ae8b47855b0acadd48c50f40fa
+2026-11-11-i18n-resource-ownership.zh.md: 466a5df698c96fae8cccf9ce3dd2fa3f7edd1959

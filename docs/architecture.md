@@ -1,5 +1,5 @@
 ---
-description: "Trace CLI operations to domain checks, delivered resources and host-owned files."
+description: "Trace CLI operations to module checks, delivered resources and host-owned files."
 ---
 
 # Repo Seed architecture
@@ -8,13 +8,13 @@ English | [中文](architecture.zh.md)
 
 ## Summary
 
-Repo Seed initializes missing knowledge resources and checks project documents, Notes and bilingual pairs through one CLI. Each operation receives an explicit host directory. The host owns its content, configuration and Git history.
+Repo Seed initializes missing knowledge resources and checks project documents, Notes and bilingual pairs through one CLI. Each operation targets a selected host directory. The host owns its content, configuration and Git history.
 
 ## Table of Contents
 
 - [Responsibilities](#responsibilities)
 - [Module protocol](#module-protocol)
-- [Foundation](#foundation)
+- [Shared modules](#foundation)
 - [Operation flow](#flow)
 - [This repository's documents](#repository)
 
@@ -24,93 +24,81 @@ Repo Seed initializes missing knowledge resources and checks project documents, 
 
 | Component | Responsibility |
 |---|---|
-| [CLI](../cli/main.ts) | Resolve the host and package paths, compose fixed calls and resource plans, present results and exit codes |
-| [Foundation](#foundation) | Six groups share formats, host access, OKF, i18n, configured checks and adoption; common results connect operations |
-| [Docs](../modules/docs/), [Wiki](../modules/wiki/), [Notes](../modules/notes/) and [i18n](../modules/i18n/) | Own module entry text, scope and resources. Use Foundation for shared methods and checks |
-| [Check runner](../cli/checks.ts) | Execute supplied functions independently, preserving findings and actual coverage |
-| [Adoption](../foundation/src/adoption/materials.ts) and [initialization](../foundation/src/adoption/write.ts) | Adapt installed links and apply the selected plan while preserving existing host files |
+| [CLI](../cli/main.ts) | Resolve the host and package roots, compose built-in modules and present results and exit codes |
+| [Docs](../modules/docs/) | Own [document checks](../modules/docs/src/checks/), Skill metadata checks and the budget command |
+| [Wiki](../modules/wiki/) | Own knowledge starter pages, authoring references and checks, including its [Markdownlint adapter](../modules/wiki/src/markdownlint/) |
+| [Notes](../modules/notes/) | Own decision records, attachments, lifecycle checks and archive seals |
+| [i18n](../modules/i18n/) | Own bilingual scope, confirmation, snapshots, translation prompts and merges |
+| [Check runner](../cli/checks.ts) | Run the supplied checks independently and report findings and actual coverage |
 | Host files and Git | Retain authored content, reviewed pair snapshots and protected Notes history |
 
-The [assets tree](../foundation/assets) is the editable source of delivered rules and templates. It contains no host's completed knowledge. Installation and ordinary checks do not register Git drivers; registration follows its explicit procedure.
+The `checks` field in the host configuration selects Docs, Wiki, Notes and i18n. The CLI composes the available definitions through ordinary static imports.
 
 <a id="module-protocol"></a>
 
 ## Integrate a built-in module
 
-Only `id` is required. A module selects the contributions it implements and owns `module.ts`, runtime code, deliverable assets and domain tests under `modules/<id>/`. Import the definition and add it to the distribution registry. Wiki demonstrates resource projection and Notes demonstrates a record lifecycle. [Module interface](../modules/module.ts) · [Registry](../cli/builtins.ts) · [Wiki](../modules/wiki/module.ts) · [Notes](../modules/notes/module.ts)
+A built-in module owns its definition in `modules/<id>/module.ts` alongside its code, assets and tests. Only `id` is required. Import the definition and add it to the registry. Modules that only provide shared functions or materials can export those directly. [Module interface](../modules/module.ts) · [Registry](../cli/builtins.ts) · [Wiki example](../modules/wiki/module.ts) · [Notes example](../modules/notes/module.ts)
 
 ```mermaid
 flowchart LR
-    Host["Host checks configuration"] --> CLI["CLI selects registered capabilities"]
-    Module["Module definitions and assets"] --> CLI
-    Foundation["Foundation formats, access and i18n"] --> CLI
-    CLI --> Init["init delivers and hands off"]
+    Host["Host checks configuration"] --> CLI["CLI selects registered modules"]
+    Module["Module definitions"] --> CLI
+    CLI --> Init["init delivers resources and guidance"]
     CLI --> Diff["resources diff compares static copies"]
     CLI --> Lint["lint runs applicable checks"]
 ```
 
 | Contribution | Consumer and boundary |
 |---|---|
-| `id`, `config` | Unique selection name, configuration fields, defaults and host path validation |
-| `assets`, `materials` | Project host files and comparable sources, or map package-owned rule trees to host directories. Configured content paths can contribute to initial docs scope |
-| `sharedMethods` | Select common document methods. Identical projections from the same source can be shared. Competing targets fail before writes |
-| `bootstrap`, `entry` | Prepare host state at adoption and optionally supply root instructions and a next task. An empty entrance preserves the root file state |
-| `checks`, `commands` | Supply scoped checks and dedicated CLI actions. Cross-capability commands are bound by the application |
+| `id`, `config` | Supply the selection name, configuration fields, defaults and host path validation |
+| `assets`, `materials` | Project host files or map package-owned rule trees to host destinations. Configured Wiki paths can extend the initial Docs scope |
+| `bootstrap`, `entry` | Prepare host state at adoption and supply root instructions or a next task. Without an entry, init preserves the root file state |
+| `checks`, `commands` | Supply scoped checks and dedicated CLI actions. The CLI binds optional calls between modules |
 
-A module that contributes an `entry` keeps its root instructions and init task in `modules/<id>/assets/init.md`. The top-level `markdown` fence supplies the root instructions, and the top-level `text` fence supplies the task. The module provides values for `{{name}}` placeholders. Use `{{name|default}}` when the template supplies text for a missing value. Foundation owns the [common init text](../foundation/assets/init/common.md). Init lists the selected modules in registry order under Enabled modules. Each module's registered ID heads its section and identifies its `repo-seed:module:<id>:start` and `repo-seed:module:<id>:end` comments. Init compares the entire generated root entry when planning the integration. Package templates reach the host as rendered text. [Template ownership decision](../.agents/notes/implemented/architecture/2026-12-08-init-guidance-templates.md)
+A module that contributes an `entry` keeps its root instructions and init task in `modules/<id>/assets/init.md`. The top-level `markdown` fence supplies the instructions and the top-level `text` fence supplies the task. The module supplies values for `{{name}}` placeholders. Use `{{name|default}}` when the template supplies a fallback value. Init renders the common template, lists selected modules in registry order under Enabled modules, and marks each section with its module ID. Init compares the complete generated entry when planning integration. [Common init template](../modules/adoption/assets/init/common.md) · [Template ownership decision](../.agents/notes/implemented/architecture/2026-12-08-init-guidance-templates.md)
 
-Shared Foundation Skills use `seed-<verb>-<object>` and module Skills use `seed-<module>-<action>`. Notes owns OKF decision records, attachments and frozen manifests. Its `decision_status` follows the record directory. Hosts select bilingual maintenance by document path. The application coordinates both operations before writing seals. [Notes format decision](../.agents/notes/implemented/architecture/2026-12-08-notes-okf-format.md) · [Seal command](../cli/commands/notes.ts)
-
-Runtime sources and assets ship in one distribution. Hosts own their adopted copies and data. Wiki uses `.agents/references/wiki/` for authoring methods. The configured `content.dir` contains the overview, log and authored knowledge. [Shared resource ownership decision](../.agents/notes/implemented/architecture/2026-11-12-shared-assets-ownership.md) · [Host setup](../README.md) · [Acceptance record](records/module-protocol/acceptance.md)
+The package ships runtime code with its assets. Hosts own the adopted copies. Wiki authoring references go to `.agents/references/wiki/`. The configured `content.dir` contains the overview, log and authored knowledge. [Host setup](../README.md) · [Module acceptance record](records/module-protocol/acceptance.md)
 
 <a id="foundation"></a>
 
-## Foundation
+## Shared modules
 
-Foundation has six groups. Ordinary functions receive explicit inputs; importing a group triggers no checks or host writes.
-
-| Group | Responsibility |
+| Module | Responsibility |
 |---|---|
-| [formats](../modules/formats/src) | Markdown, YAML, Frontmatter, caller-supplied Schema, links and document IDs |
-| [workspace](../modules/workspace/src) | Host paths, file discovery, configuration reading and shared Git access |
-| [okf](../foundation/src/okf) | Knowledge-format fields, bodies, reserved files and its own remark pipeline |
-| [i18n](../modules/i18n/src/) | Pairing, reviewed snapshots, confirmation, briefing and merge |
-| [checks](../foundation/src/checks/) | Configured project checks, Skills metadata, native Markdownlint and neutral result aggregation |
-| [adoption](../foundation/src/adoption) | Package-tree reading, installed-link adaptation, file planning and missing-file writes |
+| [Formats](../modules/formats/src/) | Parse and render supplied text, including Markdown, YAML and pairing records |
+| [Workspace](../modules/workspace/src/) | Read host paths, files, configuration and Git objects |
+| [OKF](../modules/okf/) | Define and validate the shared knowledge format and publish its reference for Wiki and Notes |
+| [Writing](../modules/writing/assets/) | Supply common documentation rules and Skills to Docs, Notes and i18n |
+| [Adoption](../modules/adoption/) | Project selected assets, adapt links and pairing records, and plan and apply host writes |
 
-[Common results](../modules/result.ts) are an exchange contract. Repository dependency checks enforce inward imports and an acyclic graph. Formats interprets supplied content without reading a host. Workspace reads selected inputs without owning Wiki constraints or i18n snapshot policy. Adoption calls i18n for text-preserving record adaptation. Notes imports no i18n code: it owns primary records, opaque attachments and immutable seals. i18n owns pair formats without Notes lifecycle knowledge; the application composes them explicitly.
+Formats works on supplied text. Workspace handles host reads. Adoption uses both and computes pairing hashes after adapting the delivered text. The dependency checks enforce acyclic imports and keep host access and product policy out of shared formats. [Common results](../modules/result.ts) · [Layout decision](../.agents/notes/implemented/architecture/2026-12-08-flat-module-layout.md)
 
-[Package location](../cli/package-path.ts) supplies an explicit package root to adoption.
-
-Runtime settings belong to the host .agents/repo-seed-config.yml. [Configuration reading](../modules/workspace/src/config.ts) owns file access; each consumer validates its section. The [built-in capabilities](../cli/builtins.ts) contribute configuration fields, adoption defaults and scoped checks. Wiki owns its field validation even when a supplied field belongs to an unselected Wiki.
+The host owns `.agents/repo-seed-config.yml`. Workspace reads the file and the modules own field validation and defaults. Wiki validates a supplied field even if Wiki is unselected. The adoption sample is checked against the selected module defaults. [Configuration reader](../modules/workspace/src/config.ts) · [Sample configuration](../modules/adoption/assets/repo-seed-config.yml)
 
 <a id="flow"></a>
 
 ## Operation flow
 
-The CLI parses flags once; [request selection](../modules/i18n/src/commands.ts) supplies typed operations. Literal arguments after `--` remain paths; read-only operations cannot become confirmation or apply through a second flag parse. Foundation groups use ordinary imports, with the detailed dependency rules in the domain decision.
+The CLI parses flags once and calls the requested operation on the selected host. Literal arguments after `--` stay paths. Lint executes the applicable checks and reports diagnostics and actual coverage without modifying host content.
 
-The CLI resolves the selected host and calls the requested operation. Initialization reads host configuration, combines selected resources, validates planned destinations and creates missing files. Lint reads declared checks and each domain's scope, then combines diagnostics and execution coverage without modifying host content.
+Init and `resources diff` share the static projection of selected resources. Adoption projects each identical source and destination once, applies conditions for selected modules, and adapts links before computing the final shared sidecar hashes. Links to the package's configuration sample become links to the generated host configuration. Init also calls module `bootstrap` functions. Resource comparison is read-only and retains completed findings on read failure. Review two-way differences before merging updates into adopted copies. [Material projection](../modules/adoption/src/materials.ts) · [Resource comparison](../modules/adoption/src/diff.ts)
 
-Initialization returns capability-specific root instruction snippets and remaining tasks through [handoff guidance](../foundation/src/adoption/guidance.ts). [Resource comparison](../foundation/src/adoption/diff.ts) reads projected materials and static Wiki resources without preparing actual Notes state. It allows confined read-only aliases, preserves host files and retains completed results on read failure; current two-way differences require human review.
+Init preflights resource and root-entry plans, serializes cooperating calls, delivers missing files, then publishes the complete root file. It retains existing resource bytes and matching root entries. Root entry differences require review or an explicit opt-out. A failed resource write can leave partial output before root publication. [Root integration](../modules/adoption/src/root-integration.ts)
 
-Root integration is owned by [root-integration](../foundation/src/adoption/root-integration.ts): it preflights entry plans, serializes cooperating init calls, delivers resources first and publishes a complete root file. Existing bytes and matching entries are retained. Review differences or opt out explicitly; the publication guarantee does not make resource writes transactional.
+i18n confirmation writes the pair sidecar and stores reviewed text in the host's Git objects and snapshot refs. Briefing compares the last confirmation with current text. Its explicit apply mode updates eligible code fences, and confirmation remains a separate action. Git driver registration is explicit. Hosts upgrading from an older package layout can review the resource diff and re-register the driver at its current package path. [i18n tools](../GUIDE.md#i18n-tools)
 
-i18n confirmation writes the pair's sidecar and stores reviewed text in the host's Git objects and snapshot refs. Briefing reads the last confirmation and current text; its explicit apply mode can update eligible code-fence changes, and confirmation remains a separate action. For new Note archives, [application composition](../cli/commands/notes.ts) matches the original implemented-record path against i18n scope, validates selected pair buffers and related Note metadata, then invokes sealing against the trusted pre-change commit. Destination archive ignores cannot bypass preparation; frozen records use immutable seals without translation revalidation. Record groups cannot gain attachments after sealing. A passing mechanical check does not establish translation fidelity or useful Wiki content.
+Notes owns the seal command. The CLI supplies an optional i18n check that matches each new candidate's original `implemented/` path against the host's bilingual scope. Notes checks record metadata and verifies new pairs through that check before sealing the same candidate bytes against the trusted baseline. Established archive records keep their existing seals and attachment membership. [Notes command](../modules/notes/module.ts) · [i18n archive check](../cli/commands/notes.ts) · [Notes and i18n independence](../.agents/notes/implemented/architecture/2026-11-12-notes-i18n-independence.md)
 
 <a id="repository"></a>
 
 ## This repository's documents
 
-The repository root is the @belveth/repo-seed package. One package manifest and one lockfile importer own build and dependencies; one TypeScript project covers cli, foundation, modules, tests and maintenance scripts. The publication allowlist includes runtime source, assets and license material while excluding root project AGENTS, docs, scripts, tests and actual .agents data. pnpm-workspace.yaml retains only the esbuild installation policy, and independent checkout acceptance verifies that pnpm discovers exactly one package.
+The root is the `@belveth/repo-seed` package. One manifest and one lockfile importer own the build and dependencies. One TypeScript project covers `cli/`, `modules/`, `tests/` and maintenance scripts. The publication allowlist includes runtime source, assets and licenses and excludes project instructions, docs, scripts, tests and actual `.agents/` data. Workspace acceptance checks that an independent checkout discovers one package.
 
-Root docs describes this project; package assets defines what other projects can adopt. Each entry under .agents/references and .agents/skills links to its Foundation or module source. Edit and navigate shared rules at their physical source paths. Root docs/i18n scope selects those paths once, including in cached checks. Root .agents/repo-seed-config.yml retains actual settings, while foundation/assets/repo-seed-config.yml is a default template. Actual Notes and frozen archive state remain real files under .agents/notes; shared Notes guidance belongs to modules/notes/assets/references/notes.
+The root `docs/` describes this project. Module assets define what other projects can adopt. Individual entries in `.agents/references/` and `.agents/skills/` link to module sources. Edit shared rules at those physical paths. The Docs and i18n scopes select them once, and cached pairing uses them too. Actual configuration, Notes and frozen archive state belong to the root `.agents/` directory. [Project instructions](../AGENTS.md) · [Shared asset ownership](../.agents/notes/implemented/architecture/2026-11-12-shared-assets-ownership.md)
 
-Agents and tools use the same selected [terminology](../modules/i18n/assets/references/i18n/terminology.md) and [template](../modules/i18n/assets/references/i18n/translation-prompt.md). Read-only translation input aliases must resolve inside the project; configuration and resource writes continue rejecting symlinks. Other hosts receive regular copied resources selected by capability: Notes guidance and its archive Skill, i18n references and its manual Skill, plus shared methods. Adoption projects capability-conditional source sections before adapting links; newly delivered materials contain no visible links into unselected capabilities. Retained links keep their normal checks; selected runtime inputs never fall back. Existing adopted copies require reviewed refresh when selection changes. Default i18n scope covers README/docs; each host explicitly includes any Notes records it wants paired. Inactive translation attachments do not require i18n; reentry checks and reviews drift before confirmation. The delivered-resource verifier checks those copies in a temporary host; workspace acceptance checks the development aliases and committed clone recovery separately.
-
-The [Notes/i18n independence decision](../.agents/notes/implemented/architecture/2026-11-12-notes-i18n-independence.md) owns record grouping, archive preparation and independent lifecycle. The [conditional host navigation decision](../.agents/notes/implemented/architecture/2026-11-12-conditional-host-navigation.md) owns delivery-time instruction selection. The [foundation domain decision](../.agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.md) defines six-group ownership and import direction. The [unified CLI decision](../.agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.md) owns command composition.
-
-[Root AGENTS.md](../AGENTS.md) owns global instructions, task routes and required checks; .agents/repo-seed-config.yml selects checks and holds the independently validated docs/i18n sections in the same file. The CLI reads these project-relative settings. Wiki-local contracts remain with their content; project explanations and engineering evidence remain in docs.
+Agents and tools use the configured terminology and prompt. Read-only input aliases must resolve within the project. Configuration and resource writes require real paths. Hosts receive regular files with links adapted for the selected modules, and changing selection requires a reviewed refresh. Default bilingual scope covers README and docs. Hosts explicitly add Notes they want paired. Workspace acceptance covers development aliases and committed clone recovery, and delivered-resource checks cover installed copies. [Terminology](../modules/i18n/assets/references/i18n/terminology.md) · [Translation prompt](../modules/i18n/assets/references/i18n/translation-prompt.md) · [Conditional host navigation](../.agents/notes/implemented/architecture/2026-11-12-conditional-host-navigation.md)
 
 ## Dev Note
 

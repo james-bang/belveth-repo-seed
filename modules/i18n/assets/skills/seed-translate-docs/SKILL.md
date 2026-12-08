@@ -51,7 +51,7 @@ When translations need to be written from scratch, the orchestrating agent does 
 - **[.agents/references/i18n/translation-rules.md](../../references/i18n/translation-rules.md)** — how to translate: faithfulness, structure preservation, terminology discipline, typography (MUST/SHOULD levels).
 - **[.agents/references/i18n/terminology.md](../../references/i18n/terminology.md)** — the terminology table, binding in both directions. Load it BEFORE translating, not when a term feels uncertain; the terms you don't notice are the ones that drift.
 - **[.agents/references/i18n/translation-prompt.md](../../references/i18n/translation-prompt.md)** — the shared calibrated template, read as a reference in this whole-document path and consumed by the executable renderer. Agents using this skill do not render or inject it as their current system prompt, and write only final Markdown to documents; the terminology table is the only repository file the automated renderer injects, while this skill and `translation-rules.md` remain binding for agent-authored translations.
-- **[seed-write-prose](../../../../../foundation/assets/skills/seed-write-prose/SKILL.md)** — required prose coverage and editorial judgment. Apply it to both sides without adding or dropping source propositions.
+- **[seed-write-prose](../../../../writing/assets/skills/seed-write-prose/SKILL.md)** — required prose coverage and editorial judgment. Apply it to both sides without adding or dropping source propositions.
 
 ### Translate
 
@@ -73,7 +73,7 @@ When translations need to be written from scratch, the orchestrating agent does 
 
 1. Put `[English](foo.md) | 中文` immediately after the H1 in `foo.zh.md` and `English | [中文](foo.zh.md)` immediately after the H1 in `foo.md`. Add both when creating a pair. For generated pages, update the owning generator to emit the same switcher.
 2. Record consistency: `repo-seed i18n confirm <pair>` recomputes and records both sides' full blob hashes in `foo.i18n.yaml`. The yaml diff in your PR is the reviewable statement "I confirmed these two say the same thing" — only run it after you actually have.
-3. Every source selected by the `i18n` section of [.agents/repo-seed-config.yml](../../../../../foundation/assets/repo-seed-config.yml) requires a pair. Confirm that a new document matches the host’s intended scope. Review include, ignore, and never-paired exceptions as policy changes; do not exclude a required document to bypass a failure.
+3. Every source selected by the `i18n` section of [.agents/repo-seed-config.yml](../../../../adoption/assets/repo-seed-config.yml) requires a pair. Confirm that a new document matches the host’s intended scope. Review include, ignore, and never-paired exceptions as policy changes; do not exclude a required document to bypass a failure.
 4. Before the PR: the touched pairs are green under the scoped check; the host documentation aggregate (including corpus-wide pairing, link, and paragraph checks) runs once at PR level, not inside each translation task.
 5. Keep the PR reviewable: state which pairs are new versus minimally updated and list 「待定术语」 prominently.
 

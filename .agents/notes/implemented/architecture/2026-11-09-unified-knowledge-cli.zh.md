@@ -14,9 +14,9 @@ Wiki 与 Legacy 分包重复维护安装、路由和交付状态。固定组合�
 
 `@belveth/repo-seed` 提供 `repo-seed init`、聚合 `repo-seed lint`、配对确认和归档封存，以及专项 i18n 与预算操作。每项规则只有一份实现，并接收明确宿主根目录。有限的 `checks` 字段选择内置领域，宿主设置按[基础能力决定](2026-11-11-document-foundation-refactor.zh.md)使用 `.agents/repo-seed-config.yml` 的 `docs` 与 `i18n` 分区。配置必须显式包含 `checks` 列表。Notes 仍可独立于 i18n 使用。
 
-资源在 [assets](../../../../foundation/assets) 保留唯一可编辑源。seed 创建缺失文件、适配真实资源链接，并保留已有宿主文件。[根指令合入决定](2026-11-13-root-agent-entry.zh.md)允许首次创建或有边界地追加，保留原字节，并提供显式手工退出与差异审阅；安装和检查不注册 Git 设置。仓库专用资源验证检查实际交付，退出预检保留历史保护，无须通用依赖遍历。
+资源在 [assets](../../../../modules/adoption/assets) 保留唯一可编辑源。seed 创建缺失文件、适配真实资源链接，并保留已有宿主文件。[根指令合入决定](2026-11-13-root-agent-entry.zh.md)允许首次创建或有边界地追加，保留原字节，并提供显式手工退出与差异审阅；安装和检查不注册 Git 设置。仓库专用资源验证检查实际交付，退出预检保留历史保护，无须通用依赖遍历。
 
-Wiki 和 Notes 共用 [OKF 参考规范](../../../../foundation/assets/references/okf.md)，宿主相对路径为 .agents/references/okf.md。无论 Wiki 位于何处，Pack 都引导读者从项目根找到这份规范。本地 JSON Schema 仍是 lint 的独立输入。
+Wiki 和 Notes 共用 [OKF 参考规范](../../../../modules/okf/assets/references/okf.md)，宿主相对路径为 .agents/references/okf.md。无论 Wiki 位于何处，Pack 都引导读者从项目根找到这份规范。本地 JSON Schema 仍是 lint 的独立输入。
 
 [共享资源归属决定](2026-11-12-shared-assets-ownership.zh.md)维护 Wiki 参考资料的交付与内容树边界。起始内容与编写方法使用普通 Markdown 和 YAML 文件。[CLI 契约](../../../../README.zh.md)和 [Pack 契约](../../../../modules/wiki/assets/references/wiki/SCHEMA.md)维护当前配置、静态规则与入口接入。不提供通用插件接口。选择性上游行为测试、本地契约测试与独立安装包检查提供不同证据；[测试映射](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fopen-knowledge%2Fcli-tests-20260923%2Fupstream-cases.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/open-knowledge/cli-tests-20260923/upstream-cases.md")记录保留与排除的案例。权限相关跳过属于未覆盖，机械检查不能证明 Agent 工作流完成或内容质量。
 

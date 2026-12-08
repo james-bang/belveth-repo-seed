@@ -17,13 +17,11 @@
   "files": [
     "dist",
     "cli",
-    "foundation/src",
     "modules/module.ts",
     "modules/result.ts",
     "modules/*/module.ts",
     "modules/*/src/**",
     "modules/*/assets/**",
-    "foundation/assets",
     "assets/repo-seed-first-run.png",
     "LICENSE",
     "NOTICE",
@@ -38,7 +36,7 @@
   "scripts": {
     "build": "node build.mjs",
     "lint": "tsc --noEmit",
-    "test": "pnpm run build && node --import tsx --test --test-reporter=tap \"tests/**/*.test.ts\" \"foundation/tests/**/*.test.ts\" \"modules/*/tests/**/*.test.ts\" && pnpm run test:domains",
+    "test": "pnpm run build && node --import tsx --test --test-reporter=tap \"tests/**/*.test.ts\" \"modules/*/tests/**/*.test.ts\" && pnpm run test:domains",
     "prepack": "pnpm run build",
     "test:all": "node tests/acceptance/all.mjs",
     "test:domains": "vitest run",
