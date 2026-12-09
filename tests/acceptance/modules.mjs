@@ -9,7 +9,8 @@ const source = resolve(import.meta.dirname, '../..');
 const work = mkdtempSync(join(tmpdir(), 'seed-modules-'));
 const release = join(work, 'release');
 mkdirSync(release);
-const run = (cwd, program, ...args) => execFileSync(program, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+const hostEnv = { ...process.env, DSH_ARCHIVE_BASE_REF: 'HEAD' };
+const run = (cwd, program, ...args) => execFileSync(program, args, { cwd, env: hostEnv, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 function install(name) {
   const host = join(work, name), archive = join(host, 'package');
   mkdirSync(archive, { recursive: true });
