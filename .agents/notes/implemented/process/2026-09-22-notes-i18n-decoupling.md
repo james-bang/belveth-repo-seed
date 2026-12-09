@@ -14,7 +14,7 @@ Coupling every Note to continued translation prevents hosts from maintaining Eng
 
 The [independence decision](../architecture/2026-11-12-notes-i18n-independence.md) owns current record grouping, archive preparation and retained-attachment exit. The withdrawal and triplet-only archive choices below record the superseded decision. Independent single-language adoption, equal authority during selected bilingual maintenance, trusted history and review requirements remain binding.
 
-The [design](../../../../docs/records/source-import/README.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_22-02-Notes%E4%B8%8Ei18n%E8%A7%A3%E8%80%A6%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_22-02-Notes与i18n解耦设计.md") permits Notes with the public foundation alone. English is authoritative for monolingual Notes; bilingual Notes retain equal authority. The project explicitly selects bilingual scope, and missing files do not trigger a language-mode change.
+The design (`git show '7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_22-02-Notes与i18n解耦设计.md'`) permits Notes with the public foundation alone. English is authoritative for monolingual Notes; bilingual Notes retain equal authority. The project explicitly selects bilingual scope, and missing files do not trigger a language-mode change.
 
 Before leaving bilingual maintenance, synchronize and commit the active triplets. Remove their Chinese files and sidecars from the worktree, repair links, and maintain the English Notes. Preserve the confirmed translations in reachable Git history. Readoption creates reviewed pairs from current English content before restoring equal authority.
 
@@ -30,7 +30,7 @@ Archives accept an English file or a complete bilingual triplet, using the exist
 
 ## Verification
 
-The [core tests](../../../../modules/notes/tests/archived-agent-notes.spec.ts), [exit tests](../../../../tests/maintenance/capability-exit.spec.ts) and [independent host workflows](../../../../tests/acceptance/adoption/acceptance.ts) cover English-only Notes, bilingual completeness, exit and readoption, mixed archives and trusted-baseline protection. The [implementation record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes-i18n-decoupling%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md") owns executed results and coverage limits; test source alone does not establish a passing run.
+The [core tests](../../../../modules/notes/tests/archived-agent-notes.spec.ts), [exit tests](../../../../tests/maintenance/capability-exit.spec.ts) and [independent host workflows](../../../../tests/acceptance/adoption/acceptance.ts) cover English-only Notes, bilingual completeness, exit and readoption, mixed archives and trusted-baseline protection. The implementation record (`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md'`) owns executed results and coverage limits; test source alone does not establish a passing run.
 
 ## Consequences
 

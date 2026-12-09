@@ -14,7 +14,7 @@ decision_status: implemented
 
 [独立能力决定](../architecture/2026-11-12-notes-i18n-independence.zh.md)拥有当前记录分组、归档准备及保留附件退出规则。下文的退出与仅允许三件套归档条款记录已被替代的决定。单语独立接入、选定双语维护中的两语同权、可信历史及审查要求继续有效。
 
-[设计](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_22-02-Notes%E4%B8%8Ei18n%E8%A7%A3%E8%80%A6%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_22-02-Notes与i18n解耦设计.md")允许 Notes 只组合公共基础。单语 Notes 以英文为准，双语 Notes 保持两语同权。项目明确选择双语范围，缺文件不能触发语言模式切换。
+设计（`git show '7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_22-02-Notes与i18n解耦设计.md'`）允许 Notes 只组合公共基础。单语 Notes 以英文为准，双语 Notes 保持两语同权。项目明确选择双语范围，缺文件不能触发语言模式切换。
 
 退出双语维护前，同步并提交活动三件套。从 worktree 删除其中文及 sidecar，修复链接，再维护英文 Notes。已确认译文保存在可达的 Git 历史中。重新采用时从当前英文创建经审查的配对，再恢复两语同权。
 
@@ -30,7 +30,7 @@ decision_status: implemented
 
 ## 验证
 
-[核心测试](../../../../modules/notes/tests/archived-agent-notes.spec.ts)、[退出测试](../../../../tests/maintenance/capability-exit.spec.ts)及[独立宿主流程](../../../../tests/acceptance/adoption/acceptance.ts)覆盖纯英文 Notes、双语完整性、退出与重新采用、混合归档及可信基线保护。[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fnotes-i18n-decoupling%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md")维护实际结果和覆盖边界；测试源码本身不能证明运行通过。
+[核心测试](../../../../modules/notes/tests/archived-agent-notes.spec.ts)、[退出测试](../../../../tests/maintenance/capability-exit.spec.ts)及[独立宿主流程](../../../../tests/acceptance/adoption/acceptance.ts)覆盖纯英文 Notes、双语完整性、退出与重新采用、混合归档及可信基线保护。实施记录（`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/notes-i18n-decoupling/acceptance.md'`）维护实际结果和覆盖边界；测试源码本身不能证明运行通过。
 
 ## 影响
 

@@ -72,8 +72,8 @@ try {
   assert.deepEqual(projects.map((pkg: { name: string; path: string }) => [pkg.name, pkg.path]), [['@belveth/repo-seed', root]])
   pnpm('build independent CLI', 'build')
   run('initialize independent Git database', 'git', ['init', '--quiet', '--initial-branch=main'])
-  run('import retained migration archive', 'git', ['fetch', '--quiet', '--no-tags', seed, planningRevision])
-  run('retain migration archive as an ancestor', 'git', ['reset', '--soft', planningRevision])
+  run('import source history', 'git', ['fetch', '--quiet', '--no-tags', seed, source.commit])
+  run('retain source history as an ancestor', 'git', ['reset', '--soft', source.commit])
   run('set fixture author', 'git', ['config', 'user.name', 'Seed acceptance'])
   run('set fixture email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
   run('stage independent seed', 'git', ['add', '.'])
@@ -105,8 +105,7 @@ try {
   assert.ok(existsSync(join(root, 'scripts/maintenance/verify-capabilities.ts')))
   assert.ok(!existsSync(join(root, 'scripts/maintenance/verify-migration.ts')))
   assert.ok(!existsSync(join(root, 'migration')))
-  assert.ok(existsSync(join(root, 'docs/records/source-import/README.md')))
-  assert.ok(existsSync(join(root, 'docs/records/source-import/README.zh.md')))
+  assert.ok(!existsSync(join(root, 'docs/records')))
   assert.ok(!existsSync(join(root, 'scripts/maintenance/tsconfig.json')))
   assert.ok(existsSync(join(root, 'tsconfig.json')))
   assert.ok(!existsSync(join(root, 'packages')))
@@ -137,23 +136,13 @@ try {
   const historicalTargets = new Set<string>()
   for (const file of markdownFiles(root)) {
     visitMarkdown(parseMarkdown(readFileSync(file.abs, 'utf8')), node => {
-      if (node.type !== 'link' && node.type !== 'definition' && node.type !== 'image') return
-      const target = resolve(dirname(file.abs), node.url.split(/[?#]/)[0])
-      if (![join(root, 'docs/records/source-import/README.md'), join(root, 'docs/records/source-import/README.zh.md')].includes(target)) return
-      const query = new URL(node.url, 'https://archive.invalid/').searchParams
-      if (!query.has('ref') && !query.has('path')) return
-      const revision = query.get('ref')
-      const path = query.get('path')
-      assert.ok(revision && archiveRevisions.includes(revision))
-      assert.ok(path)
-      const earlierEvidence = /^(migration\/(upstream|patches|records)(\/|$)|scripts\/maintenance\/verify-migration\.ts$)/.test(path)
-      const retiredPlan = path.startsWith('docs/designs/') || path.startsWith('docs/records/source-import/designs/') || path.startsWith('.agents/notes/proposed/')
-      assert.equal(revision, retiredPlan ? planningRevision : earlierEvidence ? evidenceRevision : archiveRevision)
-      historicalTargets.add(`${revision}:${path}`)
+      if (node.type !== 'inlineCode') return
+      const target = /^git show '([0-9a-f]{40}):([^'\n]+)'$/.exec(node.value)
+      if (target) historicalTargets.add(`${target[1]}:${target[2]}`)
     })
   }
   assert.ok(historicalTargets.size > 0)
-  for (const target of historicalTargets) run(`historical link resolves: ${target}`, 'git', ['cat-file', '-e', target])
+  for (const target of historicalTargets) run(`historical citation resolves: ${target}`, 'git', ['cat-file', '-e', target])
   for (const path of ['migration/upstream/AGENTS.md.txt', 'migration/patches/packages/cli/src/config.ts.patch', 'migration/records/legacy-cli-integration/acceptance.md']) {
     assert.ok(run(`read archived material: ${path}`, 'git', ['show', `${evidenceRevision}:${path}`]).length > 0)
   }
@@ -245,15 +234,6 @@ try {
   mutate(architecture, () => {
     write(architecture, original(architecture) + '\nAn architecture paragraph\nsplit across lines.\n')
     pnpm('current architecture paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
-  })
-  const engineeringRecord = 'docs/records/migration-retirement/acceptance.md'
-  mutate(engineeringRecord, () => {
-    write(engineeringRecord, original(engineeringRecord) + '\n[Broken](missing-engineering-record.md)\n')
-    pnpm('engineering record links scanned', 'test:docs', [], 1, 'missing-engineering-record.md')
-  })
-  mutate(engineeringRecord, () => {
-    write(engineeringRecord, original(engineeringRecord) + '\nA record paragraph\nsplit across lines.\n')
-    pnpm('engineering record paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
   })
   mutate('docs/acceptance/workflow.zh.md', () => {
     write('docs/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')

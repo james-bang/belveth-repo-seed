@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-21-capability-maintenance-ownership.md
-2026-09-21-capability-maintenance-ownership.md: 3a3e1a8f821a91c939e9a4156974f8ebf693dcd1
-2026-09-21-capability-maintenance-ownership.zh.md: 5b12faf8d7e91820657831dd4e258b784bdb8c04
+2026-09-21-capability-maintenance-ownership.md: 84b578aecf8033c8425da92962a3b4fce3ce12fd
+2026-09-21-capability-maintenance-ownership.zh.md: 892608b49784c3ee6e7514c6769aba2cc5f5b2d8

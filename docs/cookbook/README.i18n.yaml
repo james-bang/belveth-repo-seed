@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm docs/cookbook/README.md
+README.md: 507ec38f855468f5b529ef8a44672fc4643bee2b
+README.zh.md: 703bf93055089da607132ee36b81c5053515c449

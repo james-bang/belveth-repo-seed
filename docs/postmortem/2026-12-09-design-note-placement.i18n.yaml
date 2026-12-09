@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm docs/postmortem/2026-12-09-design-note-placement.md
+2026-12-09-design-note-placement.md: 6a12ace44b4390aa5e6daf0480b103e90667bc74
+2026-12-09-design-note-placement.zh.md: 07fae0cd54ac46dd6a410445ef61fd58d089c840

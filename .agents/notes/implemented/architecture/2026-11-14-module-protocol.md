@@ -14,7 +14,7 @@ An extension's runtime, materials, host instructions and selection logic live in
 
 Current source ownership follows the [flat module layout](2026-12-08-flat-module-layout.md).
 
-Give each module a self-contained directory for its code, materials and tests. Register the product modules once in the release. The CLI consumes module contributions and composes cross-capability operations. Notes owns record groups and immutable seals. The i18n module owns pairing. The application decides how to combine their public operations before writing. The [module protocol](../../../../docs/architecture.md#module-protocol) owns the detailed protocol, host behavior and migration.
+Give each module a self-contained directory for its code, materials and tests. Register the product modules once in the release. The CLI consumes module contributions and composes cross-capability operations. Notes owns record groups and immutable seals. The i18n module owns pairing. The application decides how to combine their public operations before writing. The [module protocol](../../../../docs/subsystems/module-protocol.md) owns the detailed protocol, host behavior and migration.
 
 This decision refines the physical placement in the [shared asset decision](../architecture/2026-11-12-shared-assets-ownership.md) and the delivery of instructions in the [conditional navigation decision](../architecture/2026-11-12-conditional-host-navigation.md). It preserves their single editable sources, optional adoption and host-owned copies. The [Foundation domains](../architecture/2026-11-11-foundation-domain-boundaries.md), [single package](../architecture/2026-11-12-single-root-package.md) and [Notes independence](../architecture/2026-11-12-notes-i18n-independence.md) decisions still govern shipped behavior.
 
@@ -28,4 +28,4 @@ This decision refines the physical placement in the [shared asset decision](../a
 
 ## Consequences
 
-One registration connects an ordinary module to the CLI and distribution. Hosts upgrading adopted materials coordinate active copies and root instructions and preserve customizations and frozen files. Adopters verify the capabilities they select. [Installed and cropped releases](../../../../docs/records/module-protocol/acceptance.md)
+One registration connects an ordinary module to the CLI and distribution. Hosts upgrading adopted materials coordinate active copies and root instructions and preserve customizations and frozen files. Adopters verify the capabilities they select. Installed and cropped releases (`git show '1eeabdd6293331e581e490040d2971d8ee454295:docs/records/module-protocol/acceptance.md'`)

@@ -38,27 +38,7 @@ Repo Seed 通过统一 CLI（命令行界面）初始化缺失的知识资源，
 
 ## 接入一个内置模块
 
-内置模块在 `modules/<id>/module.ts` 维护定义，代码、资源与测试也归该模块。只有 `id` 必填。将定义导入并加入发行清单即可接入。只提供共享函数或材料的模块可以直接导出这些内容。[模块接口](../modules/module.ts) · [发行清单](../cli/builtins.ts) · [Wiki 示例](../modules/wiki/module.ts) · [Notes 示例](../modules/notes/module.ts)
-
-```mermaid
-flowchart LR
-    Host["Host checks configuration"] --> CLI["CLI selects registered modules"]
-    Module["Module definitions"] --> CLI
-    CLI --> Init["init delivers resources and guidance"]
-    CLI --> Diff["resources diff compares static copies"]
-    CLI --> Lint["lint runs applicable checks"]
-```
-
-| 贡献 | 消费方与边界 |
-|---|---|
-| `id`、`config` | 提供选择名、配置字段、默认值和宿主路径校验 |
-| `assets`、`materials` | 投影宿主文件，或将包内规则树映射到宿主路径。Wiki 的配置路径可以扩充初次接入的 Docs 范围 |
-| `bootstrap`、`entry` | 接入时准备宿主状态，并提供根指令或下一项任务。没有入口时，init 保留根文件状态 |
-| `checks`、`commands` | 提供按范围执行的检查和专用 CLI 操作。CLI 绑定模块间的可选调用 |
-
-贡献 `entry` 的模块在 `modules/<id>/assets/init.md` 维护根指令和初始化任务。顶层 `markdown` 围栏提供指令，顶层 `text` 围栏提供任务。模块为 `{{name}}` 占位符提供值。模板提供回退值时，使用 `{{name|default}}`。Init 渲染通用模板，按注册顺序在 Enabled modules 下列出已选模块，并用模块 ID 标记各节。Init 在规划合入时比较完整的生成入口。[通用初始化模板](../modules/adoption/assets/init/common.md) · [模板归属决定](../.agents/notes/implemented/architecture/2026-12-08-init-guidance-templates.zh.md)
-
-运行代码与资源随同一个包交付。宿主维护采用的副本。Wiki 编写参考交付到 `.agents/references/wiki/`。配置的 `content.dir` 保存概览、日志和知识正文。[宿主接入](../README.zh.md) · [模块验收记录](records/module-protocol/acceptance.zh.md)
+每个内置模块在实现、资源和测试旁维护自己的定义。[模块协议参考](subsystems/module-protocol.zh.md)维护贡献点和 init 指引模板。
 
 <a id="foundation"></a>
 
@@ -86,7 +66,7 @@ Init 和 `resources diff` 共用选定资源的静态投影。Adoption 对相同
 
 Init 预检查资源与根入口计划，串行执行多个协作调用，交付缺失文件后再发布完整根文件。原有资源字节和匹配的根入口均保留。根入口有差异时，需要审阅或显式退出自动接入。资源写入若失败，可能在发布根文件前留下不完整的输出。[根入口合入](../modules/adoption/src/root-integration.ts)
 
-i18n 确认写入配对 sidecar，并将已审查正文存入宿主 Git 对象及快照 refs。简报比较最后确认版本和当前正文。显式 apply 模式会更新符合条件的代码围栏，确认仍是独立操作。Git driver 需要显式注册。[i18n 工具](guide.zh.md#i18n-tools)
+i18n 确认写入配对 sidecar，并将已审查正文存入宿主 Git 对象及快照 refs。简报比较最后确认版本和当前正文。显式 apply 模式会更新符合条件的代码围栏，确认仍是独立操作。Git driver 需要显式注册。[i18n 工具](user/README.zh.md#i18n-tools)
 
 封存命令归 Notes。CLI 提供可选的 i18n 检查，按每份新候选记录原来的 `implemented/` 路径匹配宿主双语范围。Notes 检查记录元数据，通过该检查校验新的配对，再按可信基线封存同一份候选字节。已有归档记录保留原封存与附件成员。[Notes 命令](../modules/notes/module.ts) · [i18n 归档检查](../cli/commands/notes.ts) · [Notes 与 i18n 独立决定](../.agents/notes/implemented/architecture/2026-11-12-notes-i18n-independence.zh.md)
 
@@ -94,7 +74,7 @@ i18n 确认写入配对 sidecar，并将已审查正文存入宿主 Git 对象�
 
 ## 本仓库文档
 
-仓库根目录是 `@belveth/repo-seed` 包。唯一的包清单及锁文件 importer 维护构建与依赖。一个 TypeScript 项目纳入 `cli/`、`modules/`、`tests/` 和维护脚本。发布白名单包含运行源码、资源、使用手册、社区文档与许可。项目指令、架构与工程记录、脚本、测试及实际 `.agents/` 数据不随包发布。工作区验收检查独立检出只会发现一个包。
+仓库根目录是 `@belveth/repo-seed` 包。唯一的包清单及锁文件 importer 维护构建与依赖。一个 TypeScript 项目纳入 `cli/`、`modules/`、`tests/` 和维护脚本。发布白名单包含运行源码、资源、使用手册及其链接的示例和迁移、社区文档与许可。项目指令、架构、脚本、测试及实际 `.agents/` 数据不随包发布。工作区验收检查独立检出只会发现一个包。
 
 根 `docs/` 描述本项目。模块资源定义其他项目可采用的内容。`.agents/references/` 和 `.agents/skills/` 下的各项链接到模块源文件。共享规则在实际路径编辑。Docs 和 i18n 范围各选这些路径一次，暂存配对检查也使用这些路径。实际配置、Notes 和冻结归档状态归根 `.agents/` 目录。[项目指令](../AGENTS.md) · [共享资源归属](../.agents/notes/implemented/architecture/2026-11-12-shared-assets-ownership.zh.md)
 

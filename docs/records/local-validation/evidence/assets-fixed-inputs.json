@@ -1,6 +1,0 @@
-{
-  "repo-seed-config.yml": "byte-identical",
-  "references/i18n/translation-prompt.md": "byte-identical",
-  "references/i18n/terminology.md": "byte-identical",
-  "references/i18n/style-samples.md": "byte-identical"
-}

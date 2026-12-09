@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-10-root-collaboration-entry.md
-2026-11-10-root-collaboration-entry.md: a1efd8c2fb3764ed8f00ebade795158d92d06a5d
-2026-11-10-root-collaboration-entry.zh.md: 3440d347af4659220d16f6e31efa26fef99ce0ea
+2026-11-10-root-collaboration-entry.md: 3dff2150524f5daec30e5ded19c3b0ac9e36a92e
+2026-11-10-root-collaboration-entry.zh.md: e8a57fa378deebee25a6e7768d44e31fba1fa9e9

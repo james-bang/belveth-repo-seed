@@ -27,7 +27,7 @@ repo-seed init
 repo-seed lint
 ```
 
-Commit the generated files. Anyone who clones the project can read the guidance from `AGENTS.md`. To preview the changes, run `repo-seed init --dry-run`. [Setup and upgrade](docs/guide.md#install-details)
+Commit the generated files. Anyone who clones the project can read the guidance from `AGENTS.md`. To preview the changes, run `repo-seed init --dry-run`. [Setup and upgrade](docs/user/README.md#install-details)
 
 ## Keep your first decision
 
@@ -47,7 +47,7 @@ Check that the agent points to your note and can explain the reason in its own w
 
 ## Documentation and contributing
 
-The [user guide](docs/guide.md) covers configuration, a source-linked Wiki, and checks for bilingual documentation. The [contributing guide](CONTRIBUTING.md) covers development, reporting bugs, and opening pull requests.
+The [user guide](docs/user/README.md) covers configuration, a source-linked Wiki, and checks for bilingual documentation. The [contributing guide](CONTRIBUTING.md) covers development, reporting bugs, and opening pull requests.
 
 Read the [code of conduct](CODE_OF_CONDUCT.md), [security policy](SECURITY.md) and [accessibility information](ACCESSIBILITY.md) for community standards and reporting channels.
 

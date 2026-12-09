@@ -20,7 +20,7 @@ decision_status: implemented
 
 这些属于 seed 维护材料，不是新的可选模块或宿主注册表。受管理范围内的每份能力工具文件都有明确的不交付例外。架构检查拒绝交付材料引用这两个目录，也检查符号链接解析后的真实目标。宿主继续通过自身入口与配置声明能力选择、事实及检查。
 
-[迁移目录](../../../../docs/records/source-import/README.zh.md)保留冻结来源原文、补丁、适配与文件总账、历史设计和证据。[维护检查](../../../../scripts/maintenance/README.zh.md#history)独立于当前目标校验保留证据。历史原始输出与冻结 Notes 保持字节和路径不变；非冻结历史 Markdown 仅修复必要链接。
+固定 Git 历史保留冻结来源原文、补丁、适配与文件总账、历史设计和证据。[工作区验收](../../../../tests/acceptance/workspace.ts)在普通克隆后验证被引用对象，不依赖当前运行时目标。历史原始输出与冻结 Notes 保持字节和路径不变；非冻结历史 Markdown 仅修复必要链接。
 
 ## 考虑过的替代方案
 
@@ -38,4 +38,4 @@ decision_status: implemented
 
 ## 验证
 
-架构测试覆盖迁移后的 CLI、依赖边界，以及直接或通过符号链接引用 seed 能力工具。接入验收确认宿主不携带能力工具目录或 seed 模块清单。文档、类型与工具检查、迁移维护验收以及接入和生命周期验收覆盖协同迁移。[归属调整记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-ownership/acceptance.md")维护实际执行结果与未覆盖范围。
+架构测试覆盖迁移后的 CLI、依赖边界，以及直接或通过符号链接引用 seed 能力工具。接入验收确认宿主不携带能力工具目录或 seed 模块清单。文档、类型与工具检查、迁移维护验收以及接入和生命周期验收覆盖协同迁移。归属调整记录（`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-ownership/acceptance.md'`）维护实际执行结果与未覆盖范围。

@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm CONTRIBUTING.md
-CONTRIBUTING.md: 8a9503b7832d485ac4cc6baac67448a9c8a0a5e6
-CONTRIBUTING.zh.md: 242f3a43b88ed819f2e3d64efc2d148d8fd5c117
+CONTRIBUTING.md: 18f995f0c4ba982b97ae0ab852fbd6bbf8090d41
+CONTRIBUTING.zh.md: a584c7028b6496cf88e4b59da6fa4759cb0178b9

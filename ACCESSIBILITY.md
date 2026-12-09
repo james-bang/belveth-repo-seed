@@ -8,7 +8,7 @@ Repo Seed provides a command-line interface and Markdown documentation. This pag
 
 - Commands provide text output. Use `--json` for structured results and diagnostics.
 - Documentation is maintained in English and Simplified Chinese, with a language link near the beginning of each paired page.
-- The [user guide](docs/guide.md) explains commands and their results. The [contributing guide](CONTRIBUTING.md) explains development and checks.
+- The [user guide](docs/user/README.md) explains commands and their results. The [contributing guide](CONTRIBUTING.md) explains development and checks.
 
 ## Verification limits
 

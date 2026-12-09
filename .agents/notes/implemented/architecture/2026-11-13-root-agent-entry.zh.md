@@ -36,7 +36,7 @@ init 默认创建或追加一个有边界的根 AGENTS.md 入口，复用所选�
 
 ## 验证
 
-[验收记录](../../../../docs/records/root-agent-entry/acceptance.zh.md)保留三批 PDCA、独立审查修正、全部八项未筛选检查、真实安装包中断与恢复，以及一个独立 Agent 的首次文档修复。证据区分根发布与部分资源写入、配置检查与 Agent 实际阅读，以及最终保留与跨客户端或人类可用性结论。
+验收记录（`git show '1eeabdd6293331e581e490040d2971d8ee454295:docs/records/root-agent-entry/acceptance.zh.md'`）保留三批 PDCA、独立审查修正、全部八项未筛选检查、真实安装包中断与恢复，以及一个独立 Agent 的首次文档修复。证据区分根发布与部分资源写入、配置检查与 Agent 实际阅读，以及最终保留与跨客户端或人类可用性结论。
 
 ## 后果
 

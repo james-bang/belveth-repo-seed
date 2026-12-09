@@ -4,7 +4,7 @@ English | [中文](CONTRIBUTING.zh.md)
 
 ## Summary
 
-Build Repo Seed from source and choose the checks for your change. For installation, configuration and usage of the published CLI, see the [user guide](docs/guide.md).
+Build Repo Seed from source and choose the checks for your change. For installation, configuration and usage of the published CLI, see the [user guide](docs/user/README.md).
 
 - **Report a bug.** Open an issue with the steps to reproduce it, what you expected, and what happened. Include the version or commit if you know it.
 - **Set up your checkout.** Follow the [development guide](#start) to install dependencies and build the CLI.

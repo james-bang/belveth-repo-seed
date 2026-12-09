@@ -38,27 +38,7 @@ The `checks` field in the host configuration selects Docs, Wiki, Notes and i18n.
 
 ## Integrate a built-in module
 
-A built-in module owns its definition in `modules/<id>/module.ts` alongside its code, assets and tests. Only `id` is required. Import the definition and add it to the registry. Modules that only provide shared functions or materials can export those directly. [Module interface](../modules/module.ts) · [Registry](../cli/builtins.ts) · [Wiki example](../modules/wiki/module.ts) · [Notes example](../modules/notes/module.ts)
-
-```mermaid
-flowchart LR
-    Host["Host checks configuration"] --> CLI["CLI selects registered modules"]
-    Module["Module definitions"] --> CLI
-    CLI --> Init["init delivers resources and guidance"]
-    CLI --> Diff["resources diff compares static copies"]
-    CLI --> Lint["lint runs applicable checks"]
-```
-
-| Contribution | Consumer and boundary |
-|---|---|
-| `id`, `config` | Supply the selection name, configuration fields, defaults and host path validation |
-| `assets`, `materials` | Project host files or map package-owned rule trees to host destinations. Configured Wiki paths can extend the initial Docs scope |
-| `bootstrap`, `entry` | Prepare host state at adoption and supply root instructions or a next task. Without an entry, init preserves the root file state |
-| `checks`, `commands` | Supply scoped checks and dedicated CLI actions. The CLI binds optional calls between modules |
-
-A module that contributes an `entry` keeps its root instructions and init task in `modules/<id>/assets/init.md`. The top-level `markdown` fence supplies the instructions and the top-level `text` fence supplies the task. The module supplies values for `{{name}}` placeholders. Use `{{name|default}}` when the template supplies a fallback value. Init renders the common template, lists selected modules in registry order under Enabled modules, and marks each section with its module ID. Init compares the complete generated entry when planning integration. [Common init template](../modules/adoption/assets/init/common.md) · [Template ownership decision](../.agents/notes/implemented/architecture/2026-12-08-init-guidance-templates.md)
-
-The package ships runtime code with its assets. Hosts own the adopted copies. Wiki authoring references go to `.agents/references/wiki/`. The configured `content.dir` contains the overview, log and authored knowledge. [Host setup](../README.md) · [Module acceptance record](records/module-protocol/acceptance.md)
+Each built-in module supplies its definition alongside its implementation, assets and tests. The [module protocol reference](subsystems/module-protocol.md) owns contribution points and init guidance templates.
 
 <a id="foundation"></a>
 
@@ -86,7 +66,7 @@ Init and `resources diff` share the static projection of selected resources. Ado
 
 Init preflights resource and root-entry plans, serializes cooperating calls, delivers missing files, then publishes the complete root file. It retains existing resource bytes and matching root entries. Root entry differences require review or an explicit opt-out. A failed resource write can leave partial output before root publication. [Root integration](../modules/adoption/src/root-integration.ts)
 
-i18n confirmation writes the pair sidecar and stores reviewed text in the host's Git objects and snapshot refs. Briefing compares the last confirmation with current text. Its explicit apply mode updates eligible code fences, and confirmation remains a separate action. Git driver registration is explicit. [i18n tools](guide.md#i18n-tools)
+i18n confirmation writes the pair sidecar and stores reviewed text in the host's Git objects and snapshot refs. Briefing compares the last confirmation with current text. Its explicit apply mode updates eligible code fences, and confirmation remains a separate action. Git driver registration is explicit. [i18n tools](user/README.md#i18n-tools)
 
 Notes owns the seal command. The CLI supplies an optional i18n check that matches each new candidate's original `implemented/` path against the host's bilingual scope. Notes checks record metadata and verifies new pairs through that check before sealing the same candidate bytes against the trusted baseline. Established archive records keep their existing seals and attachment membership. [Notes command](../modules/notes/module.ts) · [i18n archive check](../cli/commands/notes.ts) · [Notes and i18n independence](../.agents/notes/implemented/architecture/2026-11-12-notes-i18n-independence.md)
 
@@ -94,7 +74,7 @@ Notes owns the seal command. The CLI supplies an optional i18n check that matche
 
 ## This repository's documents
 
-The root is the `@belveth/repo-seed` package. One manifest and one lockfile importer own the build and dependencies. One TypeScript project covers `cli/`, `modules/`, `tests/` and maintenance scripts. The publication allowlist includes runtime source, assets, the user guide, community documentation and licenses. It excludes project instructions, architecture and engineering records, scripts, tests and actual `.agents/` data. Workspace acceptance checks that an independent checkout discovers one package.
+The root is the `@belveth/repo-seed` package. One manifest and one lockfile importer own the build and dependencies. One TypeScript project covers `cli/`, `modules/`, `tests/` and maintenance scripts. The publication allowlist includes runtime source, assets, the user guide and its linked recipe and migration, community documentation and licenses. It excludes project instructions, architecture, scripts, tests and actual `.agents/` data. Workspace acceptance checks that an independent checkout discovers one package.
 
 The root `docs/` describes this project. Module assets define what other projects can adopt. Individual entries in `.agents/references/` and `.agents/skills/` link to module sources. Edit shared rules at those physical paths. The Docs and i18n scopes select them once, and cached pairing uses them too. Actual configuration, Notes and frozen archive state belong to the root `.agents/` directory. [Project instructions](../AGENTS.md) · [Shared asset ownership](../.agents/notes/implemented/architecture/2026-11-12-shared-assets-ownership.md)
 

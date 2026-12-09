@@ -34,4 +34,4 @@ Development tests retain their distinct behavioral assertions while imports, the
 
 The [test-maintenance decision](../testing/2026-11-10-test-maintenance-scope.md) owns representative shared controls and merging equivalent test inputs. This record retains source/test placement, runtime-example delivery and historical-preservation rationale.
 
-The [execution record](../../../../docs/records/test-source-layout/acceptance.md) owns the PDCA results, tarball inventories, import equivalence, protected bytes and independent review. Unrelated functional work is excluded from the commit.
+The execution record (`git show '1eeabdd6293331e581e490040d2971d8ee454295:docs/records/test-source-layout/acceptance.md'`) owns the PDCA results, tarball inventories, import equivalence, protected bytes and independent review. Unrelated functional work is excluded from the commit.

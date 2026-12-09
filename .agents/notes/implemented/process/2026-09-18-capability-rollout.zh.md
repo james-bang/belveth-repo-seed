@@ -18,7 +18,7 @@ decision_status: implemented
 
 ## Decision
 
-普通内容模块、base-docs 和开发方法只依赖公共基础。Notes 保留必需 i18n 依赖及冻结双语三件套契约。[模块清单](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-cli-integration%2Flegacy-modules.json#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/legacy-modules.json")声明归属与必需依赖；[能力检查](../../../../scripts/maintenance/verify-capabilities.ts)验证机械关系，与来源追溯及语义审查分开。
+普通内容模块、base-docs 和开发方法只依赖公共基础。Notes 保留必需 i18n 依赖及冻结双语三件套契约。模块清单（`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-cli-integration/legacy-modules.json'`）声明归属与必需依赖；[能力检查](../../../../scripts/maintenance/verify-capabilities.ts)验证机械关系，与来源追溯及语义审查分开。
 
 稳定模块规则、skills、模板、工具及配套材料原样复制。宿主 AGENTS 绑定实际架构、贡献说明、检查、决定归属和选定维护规则。根导航及两个范围清单属于宿主。事实模板与逐项标识的生成页分开保留，不覆盖既有事实与历史。
 
@@ -34,10 +34,10 @@ Notes 历史及归档清单属于宿主。新项目从空状态开始，已有�
 
 ## Consequences
 
-[第二批计划](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_18-03-%E7%AC%AC%E4%BA%8C%E6%89%B9%E8%83%BD%E5%8A%9B%E6%8E%A8%E5%B9%BF%E5%AE%9E%E6%96%BD%E8%AE%A1%E5%88%92.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_18-03-第二批能力推广实施计划.md")扩展[最小组合决定](2026-09-18-minimal-capability-adoption.zh.md)，不替代其稳定材料或范围理由。[接入决定](2026-09-15-cross-language-adoption.zh.md)仅在强制组合方面被部分替代，来源独立、宿主命令保留及归属声明继续有效。写作契约和 Notes 生命周期各自保留义务。既有 seed 记录不会仅因组合扩展就满足删除或归档条件。
+第二批计划（`git show '7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_18-03-第二批能力推广实施计划.md'`）扩展[最小组合决定](2026-09-18-minimal-capability-adoption.zh.md)，不替代其稳定材料或范围理由。[接入决定](2026-09-15-cross-language-adoption.zh.md)仅在强制组合方面被部分替代，来源独立、宿主命令保留及归属声明继续有效。写作契约和 Notes 生命周期各自保留义务。既有 seed 记录不会仅因组合扩展就满足删除或归档条件。
 
-[总体能力决定](2026-09-17-pluggable-capabilities.zh.md)拥有已实现架构及替换、退出规则。本批接入结果不证明移除后保护保留；[生命周期记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-lifecycle%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-lifecycle/acceptance.md")拥有这项独立证据及剩余缺口。完整参考语言材料及工具依赖继续交付，没有安装器、插件运行时或配置继承。
+[总体能力决定](2026-09-17-pluggable-capabilities.zh.md)拥有已实现架构及替换、退出规则。本批接入结果不证明移除后保护保留；生命周期记录（`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-lifecycle/acceptance.md'`）拥有这项独立证据及剩余缺口。完整参考语言材料及工具依赖继续交付，没有安装器、插件运行时或配置继承。
 
 ## Verification
 
-[接入流程](../../../../tests/acceptance/adoption/acceptance.ts)在新建和已有 Python 宿主中比较最小及完整组合的稳定文件，记录真实操作、生成页来源、预期失败和检查器禁用负对照。[语义审查](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-rollout%2Fsemantic-review.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-rollout/semantic-review.md")覆盖要求保留、方法、反例及保留价值判断。机械检查不能证明语义完整或任意宿主兼容；实际结果与限制由注明日期的能力推广报告维护。
+[接入流程](../../../../tests/acceptance/adoption/acceptance.ts)在新建和已有 Python 宿主中比较最小及完整组合的稳定文件，记录真实操作、生成页来源、预期失败和检查器禁用负对照。语义审查（`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-rollout/semantic-review.md'`）覆盖要求保留、方法、反例及保留价值判断。机械检查不能证明语义完整或任意宿主兼容；实际结果与限制由注明日期的能力推广报告维护。

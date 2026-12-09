@@ -20,7 +20,7 @@ The [CLI resource source tree](../../../../modules/adoption/assets) owns reusabl
 
 These are repository maintenance materials. Installed acceptance checks actual artifacts and references; hosts declare choices, facts and checks through their own entries and configuration.
 
-[Migration](../../../../docs/records/source-import/README.md) retains frozen source originals, patches, adaptation and file ledgers, historical designs and evidence. [Maintenance checks](../../../../scripts/maintenance/README.md#history) verify retained evidence independently of current targets. Raw historical outputs and frozen Notes retain their bytes and paths; non-frozen historical Markdown receives only necessary link repairs.
+Pinned Git history retains frozen source originals, patches, adaptation and file ledgers, historical designs and evidence. [Workspace acceptance](../../../../tests/acceptance/workspace.ts) verifies cited objects after an ordinary clone independently of current runtime targets. Raw historical outputs and frozen Notes retain their bytes and paths; non-frozen historical Markdown receives only necessary link repairs.
 
 ## Alternatives considered
 
@@ -38,4 +38,4 @@ The [script responsibility decision](2026-09-22-script-responsibility-layout.md)
 
 ## Verification
 
-Architecture tests cover the relocated CLI, dependency boundaries and direct or symlinked references into seed capability tools. Adoption acceptance verifies hosts receive neither the capability-tool directory nor the seed module inventory. Documentation, type and tool checks, migration maintenance acceptance and adoption/lifecycle acceptance cover the coordinated move. The [relocation record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Fcapability-ownership%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-ownership/acceptance.md") owns executed results and remaining limits.
+Architecture tests cover the relocated CLI, dependency boundaries and direct or symlinked references into seed capability tools. Adoption acceptance verifies hosts receive neither the capability-tool directory nor the seed module inventory. Documentation, type and tool checks, migration maintenance acceptance and adoption/lifecycle acceptance cover the coordinated move. The relocation record (`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/capability-ownership/acceptance.md'`) owns executed results and remaining limits.

@@ -14,7 +14,7 @@ decision_status: implemented
 
 ## 决定
 
-内容模块使用公共文档方法，宿主代码保留自身语言与验证命令。[最小组合决定](2026-09-18-minimal-capability-adoption.zh.md)部分替代强制双语组合：公共文档和 Guide 可以不采用 i18n。[能力推广决定](2026-09-18-capability-rollout.zh.md)将独立采用扩展至其他普通内容模块和开发方法；Notes 保留 i18n。模块按显式清单接入。[仓库维护工具](../../../../scripts/maintenance/README.zh.md)与[接入样例](../../../../CONTRIBUTING.zh.md#acceptance-tests)具有独立源码归属；[来源引入留档](../../../../docs/records/source-import/README.zh.md#archive)保留历史证据。Git 配对驱动显式配置，不由依赖安装自动注册。
+内容模块使用公共文档方法，宿主代码保留自身语言与验证命令。[最小组合决定](2026-09-18-minimal-capability-adoption.zh.md)部分替代强制双语组合：公共文档和 Guide 可以不采用 i18n。[能力推广决定](2026-09-18-capability-rollout.zh.md)将独立采用扩展至其他普通内容模块和开发方法；Notes 保留 i18n。模块按显式清单接入。[仓库维护工具](../../../../scripts/maintenance/README.zh.md)与[接入样例](../../../../CONTRIBUTING.zh.md#acceptance-tests)具有独立源码归属；来源引入留档（`git show '1eeabdd6293331e581e490040d2971d8ee454295:docs/records/source-import/README.zh.md'`，片段 `#archive`）保留历史证据。Git 配对驱动显式配置，不由依赖安装自动注册。
 
 ## 考虑过的替代方案
 
@@ -28,4 +28,4 @@ decision_status: implemented
 
 ## 验证
 
-[接入验收](../../../../tests/acceptance/adoption/acceptance.ts)覆盖所选组合、干净依赖安装、业务回归及检查绕过负例。[首版报告](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Ffirst-release%2Ffinal-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/first-release/final-acceptance.md")维护实际证据与限制，[已验收设计](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_15-03-%E6%9C%80%E5%90%8E%E4%B8%80%E6%89%B9%E8%BF%81%E7%A7%BB%E4%B8%8E%E9%A6%96%E7%89%88%E9%AA%8C%E6%94%B6%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md")维护范围。
+[接入验收](../../../../tests/acceptance/adoption/acceptance.ts)覆盖所选组合、干净依赖安装、业务回归及检查绕过负例。首版报告（`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/first-release/final-acceptance.md'`）维护实际证据与限制，已验收设计（`git show '7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_15-03-最后一批迁移与首版验收设计.md'`）维护范围。

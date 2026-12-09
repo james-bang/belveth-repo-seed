@@ -20,7 +20,7 @@ CLI 同时使用 test 和 tests 目录，两份 package-acceptance 入口覆盖�
 
 根 test:all 包含整仓恢复、仓库及包检查，保留 passed、failed 和 uncovered 报告。仓库文档检查直接调用已构建的 CLI，不要求首次构建前创建的 bin 链接。整仓样例复制仓库维护工具，使 clone 恢复演练实际命令。
 
-本决定部分替代[脚本职责决定](2026-09-22-script-responsibility-layout.zh.md)中的命名与维护工具测试位置。其交付分离、直接导入、来源追溯、宿主无写入及历史保护理由继续有效。没有 Note 满足归档或合并条件。固定来源快照、历史补丁及封存 Notes 保持不变；历史 Markdown 链接跟随移动后的当前目标。
+本决定部分替代[脚本职责决定](2026-09-22-script-responsibility-layout.zh.md)中的命名与维护工具测试位置。其交付分离、直接导入、来源追溯、宿主无写入及历史保护理由继续有效。没有 Note 满足归档或合并条件。固定来源快照、历史补丁及封存 Notes 保持不变；当前引用跟随实际维护方，历史引用标识固定 Git 对象。
 
 ## 曾考虑的替代方案
 
@@ -32,4 +32,4 @@ CLI 同时使用 test 和 tests 目录，两份 package-acceptance 入口覆盖�
 
 ## 后果
 
-维护者使用单一测试树与明确的验收名称。直接使用源码路径的调用方需要更新。运行时行为、安装资源、宿主配置与保留历史保持不变。双语导航、TypeScript 输入和测试发现跟随移动文件。来源署名与冻结迁移证据遵循[收束决定](2026-11-09-source-import-closure.zh.md)。[实施记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Ftest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/test-layout/acceptance.md")维护实际验证与剩余边界。
+维护者使用单一测试树与明确的验收名称。直接使用源码路径的调用方需要更新。运行时行为、安装资源、宿主配置与保留历史保持不变。双语导航、TypeScript 输入和测试发现跟随移动文件。来源署名与冻结迁移证据遵循[收束决定](2026-11-09-source-import-closure.zh.md)。实施记录（`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/test-layout/acceptance.md'`）维护实际验证与剩余边界。

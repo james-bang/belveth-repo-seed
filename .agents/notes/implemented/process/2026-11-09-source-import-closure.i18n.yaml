@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/process/2026-11-09-source-import-closure.md
-2026-11-09-source-import-closure.md: f03b180f8ebd59db37e403721f1d42c3c3fd2903
-2026-11-09-source-import-closure.zh.md: 52a07b76d79a72f70919d71d4fad3ad0494e0046
+2026-11-09-source-import-closure.md: 2a53f15eebca70162909d056973b26c328e39d55
+2026-11-09-source-import-closure.zh.md: bc9cee15512d9bafc492406f8e300639220265f4

@@ -34,4 +34,4 @@ decision_status: implemented
 
 [测试维护决定](../testing/2026-11-10-test-maintenance-scope.zh.md)维护公共负例的代表宿主及等价输入合并。本记录继续维护源码与测试位置、运行样例交付及历史保护理由。
 
-[执行记录](../../../../docs/records/test-source-layout/acceptance.zh.md)维护 PDCA 结果、tarball 清单、导入等价、保护文件与独立审查。无关功能工作不纳入提交。
+执行记录（`git show '1eeabdd6293331e581e490040d2971d8ee454295:docs/records/test-source-layout/acceptance.zh.md'`）维护 PDCA 结果、tarball 清单、导入等价、保护文件与独立审查。无关功能工作不纳入提交。

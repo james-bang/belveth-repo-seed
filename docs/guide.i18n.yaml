@@ -1,6 +1,0 @@
-# Bilingual-pair consistency record: the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm docs/guide.md
-guide.md: 5c0fd015320094ab7687407b760a92dc3789ad02
-guide.zh.md: 5aeb7a48d42ba3b85a1132e406f63f24e46c7bed

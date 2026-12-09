@@ -22,6 +22,8 @@ docs:
     - tests/**/*.md
   ignore:
     - .agents/notes/archived/**
+  upgradeGuides:
+    - docs/upgrade-guide/v0.1.1.md
   budgets:
     AGENTS.md: 1950
     modules/writing/assets/references/documentation-standard.md: 1320

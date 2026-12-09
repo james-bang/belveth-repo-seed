@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm .agents/notes/implemented/process/2026-12-09-project-documentation-taxonomy.md
+2026-12-09-project-documentation-taxonomy.md: 700e9ead55fd1d348bf0a679ef058cabe2de6c59
+2026-12-09-project-documentation-taxonomy.zh.md: 439b823dbf080794cebba4da74e065f1b95e9bb3

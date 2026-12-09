@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-09-unified-knowledge-cli.md
-2026-11-09-unified-knowledge-cli.md: 8ad44629c3e7ca074f41735d7c550259cb7c2aae
-2026-11-09-unified-knowledge-cli.zh.md: 0698bb6d92dcaef15f6e8e40593363f8edc332dd
+2026-11-09-unified-knowledge-cli.md: 46538dfae7887ddeadcc69e6d3e8b15cd4ce6314
+2026-11-09-unified-knowledge-cli.zh.md: 00156bd535e9d9a2a99597dee553aeb95f2378d7

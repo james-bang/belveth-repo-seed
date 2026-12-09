@@ -16,7 +16,7 @@ decision_status: implemented
 
 报告保留开始和完成时间、来源提交、工作区是否有未提交改动及实际覆盖范围。固定文件名表示最后完成的一次运行。提交与未提交状态描述来源，但不标识每个未提交字节。总入口根据本次子进程计算结果，检查失败后继续执行，其工具汇总跳过或缺失时报告 uncovered。接入结果仅保存一份 stdout 和 stderr，继续保留流输出断言、预期失败、场景身份、禁用检查器负对照和生命周期状态证据。
 
-例行输出归忽略的 .artifacts 文件，任务工作副本属于临时材料。持久结论所需的证据遵循现有[工程记录规则](../../../../docs/records/README.zh.md#format)。实际 Notes、封存记录、许可、已确认正文和快照 refs 保留各自归属。
+例行输出归忽略的 .artifacts 文件，任务工作副本属于临时材料。长期验证结论随所属决定或 PR 记录，标明来源版本、命令、结果和覆盖边界。[文档分类决定](../process/2026-12-09-project-documentation-taxonomy.zh.md)维护报告资料目录的移除。实际 Notes、封存记录、许可、已确认正文和快照 refs 保留各自归属。
 
 本决定细化[迁移组织](../process/2026-09-17-migration-material-organization.zh.md)与[测试归属](../testing/2026-11-10-test-maintenance-scope.zh.md)的本地输出处理，原记录的历史保护、领域边界与测试义务继续有效。两份记录均未被完整替代。
 
@@ -32,4 +32,4 @@ decision_status: implemented
 
 临时资源由单一调用方清理，初始化失败仍保留证据。报告去除重复输出，现有八项检查和领域专属断言继续证明覆盖。进程中断可能留下临时目录。旧报告保留各自的运行身份及范围。
 
-[工程记录](../../../../docs/records/local-validation/acceptance.zh.md)维护选定历史证据、清理清单和实际验证。
+工程记录（`git show '1eeabdd6293331e581e490040d2971d8ee454295:docs/records/local-validation/acceptance.zh.md'`）维护选定历史证据、清理清单和实际验证。

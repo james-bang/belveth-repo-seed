@@ -1,9 +1,0 @@
-{
-  "head": "c95cf075f04ab4cf1af353a8c3cb73a10d1c7184",
-  "commits": 8,
-  "status": "",
-  "protected": 19,
-  "preservedSnapshotRefs": 1005,
-  "completeAcceptance": "8-final/acceptance.json",
-  "finalDocCheck": "8-final/test-docs-1.log"
-}

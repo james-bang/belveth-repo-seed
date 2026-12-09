@@ -31,9 +31,9 @@ description: "检查交付资源及指定宿主的退出前提。"
 
 ## 历史证据
 
-通过[迁移 Git 留档](../../docs/records/source-import/README.zh.md#archive)读取来源原文、适配补丁及分版本结果。原工作区证据检查随副本退役，普通源码修改无需更新迁移哈希或补丁。
+从[来源引入收束决定](../../.agents/notes/implemented/process/2026-11-09-source-import-closure.zh.md)查找固定提交和原始路径。原工作区证据检查随副本退役，普通源码修改无需更新迁移哈希或补丁。
 
-[整仓验收](../../tests/acceptance/workspace.ts)将留档版本保留为真实祖先，并在普通 clone 中验证历史引用。[Notes](../../docs/guide.zh.md#notes-archives)保留独立的封存校验和可信基线要求。
+[整仓验收](../../tests/acceptance/workspace.ts)将留档版本保留为真实祖先，并在普通 clone 中验证历史引用。[Notes](../../docs/user/README.zh.md#notes-archives)保留独立的封存校验和可信基线要求。
 
 <a id="exit"></a>
 

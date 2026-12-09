@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm ACCESSIBILITY.md
-ACCESSIBILITY.md: 2359040723ba592d12c3b8ea2d85d8df981cd0e5
-ACCESSIBILITY.zh.md: 60366a339836efb029074370e2c9f9d8c0cc4c55
+ACCESSIBILITY.md: 3740d570e52bf01cc3e04e3e3493d50032fd503b
+ACCESSIBILITY.zh.md: 70a25c9a2ebae2eaabfe8c47fa5898c7db9cbb3d

@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm docs/subsystems/persisted-state.md
+persisted-state.md: b211d21064bbadc34672c2565e79fd62bdab8c05
+persisted-state.zh.md: 734c7e3d9499efff9575a02c94af229300167e2a

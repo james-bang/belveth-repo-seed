@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-12-09-portable-adoption.md
-2026-12-09-portable-adoption.md: db499a342cdce2dd0089c5d08461b00d53a7cd8d
-2026-12-09-portable-adoption.zh.md: 8a6ffb7088b5b8e2ad0e0bae24720be06cf790b2
+2026-12-09-portable-adoption.md: 82775f7bfdbe0ae1019a0ace5f1ba3653653bd67
+2026-12-09-portable-adoption.zh.md: 0cd196aac278e340488d9b493327c18bfd3eaa57

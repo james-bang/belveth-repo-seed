@@ -36,7 +36,7 @@ This partially supersedes manual-only first integration in the [user journey](20
 
 ## Verification
 
-The [acceptance record](../../../../docs/records/root-agent-entry/acceptance.md) retains the three PDCA batches, independent review corrections, all eight unfiltered checks, real installed-package interruption and recovery, and one independent Agent's first document repair. Evidence separates root publication from partial resource writes, configured checks from actual Agent reading, and final preservation from cross-client or human usability claims.
+The acceptance record (`git show '1eeabdd6293331e581e490040d2971d8ee454295:docs/records/root-agent-entry/acceptance.md'`) retains the three PDCA batches, independent review corrections, all eight unfiltered checks, real installed-package interruption and recovery, and one independent Agent's first document repair. Evidence separates root publication from partial resource writes, configured checks from actual Agent reading, and final preservation from cross-client or human usability claims.
 
 ## Consequences
 

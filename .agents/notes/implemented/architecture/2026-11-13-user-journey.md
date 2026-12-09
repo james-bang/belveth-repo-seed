@@ -16,7 +16,7 @@ The [portable adoption decision](2026-12-09-portable-adoption.md) updates the de
 
 The README installs a maintainer-provided tarball as a host-local development dependency. Delivered source links resolve through `node_modules/@belveth/repo-seed` in the host, and its lockfile records the dependency tree for repeated installation.
 
-The [README](../../../../README.md) gives the first installation. The installed [guide](../../../../docs/guide.md) includes a reproducible first-use example, configuration and operations.
+The [README](../../../../README.md) gives the first installation. The installed [guide](../../../../docs/user/README.md) includes a reproducible first-use example, configuration and operations.
 
 Fresh init selects docs; the codebase-wiki Pack selects docs and Wiki, and --checks explicitly selects other combinations. Configuration files require an explicit `checks` list. Init preserves valid configuration bytes. When Docs is selected, init validates the effective scan scope and the budget map before delivery. Conflicting flags fail before writes. The invocation directory remains the target; ancestor configuration provides diagnostics and prevents accidental implicit nested initialization. An explicit --project target permits an independent nested project. Argument-free help exits 0.
 
@@ -36,7 +36,7 @@ The [root integration decision](2026-11-13-root-agent-entry.md) owns automatic f
 
 ## Verification
 
-The [acceptance record](../../../../docs/records/user-journey/acceptance.md) retains the clean runtime revision, all eight successful checks and an independent Agent's three actual installed-host tasks. Docs-first repair, a source-grounded tour Wiki, and capability expansion with a customized Skill pass final checks. Evidence distinguishes first failures and retries, a temporary operator deletion restored from HEAD, final byte preservation, post-hoc first-result timings, normal scope confirmation and environment assistance.
+The acceptance record (`git show '1eeabdd6293331e581e490040d2971d8ee454295:docs/records/user-journey/acceptance.md'`) retains the clean runtime revision, all eight successful checks and an independent Agent's three actual installed-host tasks. Docs-first repair, a source-grounded tour Wiki, and capability expansion with a customized Skill pass final checks. Evidence distinguishes first failures and retries, a temporary operator deletion restored from HEAD, final byte preservation, post-hoc first-result timings, normal scope confirmation and environment assistance.
 
 ## Consequences
 

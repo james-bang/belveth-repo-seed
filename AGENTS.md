@@ -1,6 +1,6 @@
 # 来源与许可
 
-来源包括 deepseek-harness（DSH）与 OpenKnowledge，版本及许可见 [NOTICE](NOTICE)。来源引入已完成，当前实现由本仓库源码、决定记录与测试维护。历史来源证据从[Git 留档入口](docs/records/source-import/README.zh.md#archive)查阅；再次主动引入上游改动时，单独记录版本、许可、适配及实际验收。
+来源包括 deepseek-harness（DSH）与 OpenKnowledge，版本及许可见 [NOTICE](NOTICE)。来源引入已完成，当前实现由本仓库源码、决定记录与测试维护。[来源引入收束决定](.agents/notes/implemented/process/2026-11-09-source-import-closure.zh.md)保留历史提交与原始路径；再次主动引入上游改动时，单独记录版本、许可、适配及实际验收。
 
 # 项目入口
 
@@ -44,8 +44,8 @@ Apply these methods within the host's existing policies and selected checks.
 
 ### 代码与文档归属
 
-- CLI 编排归 `cli/`，实现、领域测试与快照归 `modules/` 下各自的模块。CLI 集成与安装宿主测试归 `tests/`。修改工具或测试前，读[项目架构](docs/architecture.zh.md)、[测试入口](CONTRIBUTING.zh.md#checks-and-scope)及受影响目录的指令。
-- 项目说明和正式验收记录归 [`docs/`](docs/README.zh.md)，编辑时遵循[目录规则](docs/AGENTS.md)。设计提案与决定理由归 [Agent Notes](.agents/notes/)，按生命周期维护。
+- CLI 编排归 `cli/`，实现、领域测试与快照归 `modules/` 下各自的模块。CLI 集成与安装宿主测试归 `tests/`。修改工具或测试前，读[项目架构](docs/architecture.zh.md)、[设计规范](docs/core-guidelines/README.zh.md)、[测试入口](CONTRIBUTING.zh.md#checks-and-scope)及受影响目录的指令；审查时按[缺陷防范规则](docs/defensive-patterns/README.zh.md)检查受影响对象。
+- 项目说明归 [`docs/`](docs/README.zh.md)，编辑时遵循[目录规则](docs/AGENTS.md)。设计提案与决定理由归 [Agent Notes](.agents/notes/)，按生命周期维护。验证日志放在忽略的 `.artifacts/`，需要长期保留的验证结论随所属决定或 PR 记录。
 - 对外交付材料归各模块的 `assets/`。`.agents/skills/` 与 `.agents/references/` 通过相对软链接指向这些源文件。编辑共享材料和解析相对链接时，以实际源路径为准。
 
 ### 验证命令

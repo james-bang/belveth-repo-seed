@@ -8,7 +8,7 @@ Repo Seed 提供命令行界面和 Markdown 文档。本页说明可用的输出
 
 - 命令提供文本输出。使用 `--json` 获取结构化结果和诊断。
 - 文档维护英文和简体中文版本，每对文档开头附近都有语言切换链接。
-- [使用手册](docs/guide.zh.md)说明命令与结果。[贡献指南](CONTRIBUTING.zh.md)说明开发与检查。
+- [使用手册](docs/user/README.zh.md)说明命令与结果。[贡献指南](CONTRIBUTING.zh.md)说明开发与检查。
 
 ## 验证边界
 

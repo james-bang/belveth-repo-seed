@@ -20,7 +20,7 @@ The root package uses explicit acceptance names: test:acceptance:package checks 
 
 The root test:all includes workspace recovery, repository and package checks, retaining passed, failed and uncovered reporting. Repository documentation checks invoke the built CLI directly and do not require a bin link created before the first build. The workspace fixture copies repository maintenance tools so clone recovery exercises actual commands.
 
-This decision partially supersedes the naming and maintenance-test placement in the [script responsibility decision](2026-09-22-script-responsibility-layout.md). Its delivery separation, direct imports, provenance, host non-mutation and history-protection rationale remains active. No Note qualifies for archival or consolidation. Fixed source snapshots, historical patches and sealed Notes remain unchanged; historical Markdown links follow moved current targets.
+This decision partially supersedes the naming and maintenance-test placement in the [script responsibility decision](2026-09-22-script-responsibility-layout.md). Its delivery separation, direct imports, provenance, host non-mutation and history-protection rationale remains active. No Note qualifies for archival or consolidation. Fixed source snapshots, historical patches and sealed Notes remain unchanged; current references follow their owners and historical citations identify fixed Git objects.
 
 ## Alternatives considered
 
@@ -32,4 +32,4 @@ This decision partially supersedes the naming and maintenance-test placement in 
 
 ## Consequences
 
-Maintainers use one test tree and explicit acceptance names. Direct source-path callers must update. Runtime behavior, installed resources, host configuration and retained history stay unchanged. Bilingual navigation, TypeScript inputs and test discovery follow moved files. Source attribution and frozen migration evidence follow the [closure decision](2026-11-09-source-import-closure.md). The [implementation record](../../../../docs/records/source-import/README.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Ftest-layout%2Facceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/test-layout/acceptance.md") owns executed validation and remaining limits.
+Maintainers use one test tree and explicit acceptance names. Direct source-path callers must update. Runtime behavior, installed resources, host configuration and retained history stay unchanged. Bilingual navigation, TypeScript inputs and test discovery follow moved files. Source attribution and frozen migration evidence follow the [closure decision](2026-11-09-source-import-closure.md). The implementation record (`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/test-layout/acceptance.md'`) owns executed validation and remaining limits.

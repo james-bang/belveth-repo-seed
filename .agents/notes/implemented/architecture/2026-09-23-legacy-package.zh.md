@@ -12,7 +12,7 @@ decision_status: implemented
 
 ## 决定
 
-安装工具拥有可执行代码与依赖；宿主拥有采用的指令、正文、配置和 Git 历史。[统一 CLI 决定](2026-11-09-unified-knowledge-cli.zh.md)维护当前包路由与交付，其单包替代独立 Legacy 可执行入口与生成材料；历史源码通过 Git 留档保留，不承担旧版本支持承诺。[原设计](../../../../docs/records/source-import/README.zh.md?ref=7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23&path=migration%2Fdesigns%2Fcompleted%2F2026_09_23-03-Legacy%E7%8B%AC%E7%AB%8B%E5%8C%85%E4%B8%8E%E6%89%8B%E5%8A%A8%E6%8E%A5%E5%85%A5%E8%AE%BE%E8%AE%A1.md#archive "git show 7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md")描述先前发布边界。
+安装工具拥有可执行代码与依赖；宿主拥有采用的指令、正文、配置和 Git 历史。[统一 CLI 决定](2026-11-09-unified-knowledge-cli.zh.md)维护当前包路由与交付，其单包替代独立 Legacy 可执行入口与生成材料；历史源码通过 Git 留档保留，不承担旧版本支持承诺。原设计（`git show '7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23:migration/designs/completed/2026_09_23-03-Legacy独立包与手动接入设计.md'`）描述先前发布边界。
 
 资源在 `foundation/assets` 维护，运行代码归 `cli/`、`foundation/src/` 与 `src/modules/`。根指令链接包内源文件；根 references 和 Skills 指向包内源文件，Notes 入口绑定 references/notes 共享规则；其他宿主继续拥有独立采用副本。实际 Notes 与冻结归档保留根目录归属。宿主设置仍相对项目根，按[基础能力决定](2026-11-11-document-foundation-refactor.zh.md)归 `.agents/repo-seed-config.yml` 的 `docs` 与 `i18n` 分区，不要求宿主 scripts 目录。根包清单维护产品及维护工具依赖，不再依赖自身。仓库退出检查保留调用者工作目录。
 
@@ -36,9 +36,9 @@ DSH 仍是已完成的来源引入：许可与 NOTICE 保留身份和采用提�
 
 ## 验证
 
-[包与生命周期证据](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-package%2F20260923-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-package/20260923-acceptance.md")记录独立安装、手动接入、语言组合与失败场景。[最终整合记录](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-package%2F20260923-final-acceptance.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-package/20260923-final-acceptance.md")验证真实 clone 中的源文件配对与历史恢复，保留生成别名且不继承私有快照 refs。
+包与生命周期证据（`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-package/20260923-acceptance.md'`）记录独立安装、手动接入、语言组合与失败场景。最终整合记录（`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-package/20260923-final-acceptance.md'`）验证真实 clone 中的源文件配对与历史恢复，保留生成别名且不继承私有快照 refs。
 
-[宿主配置验收](../../../../docs/records/source-import/README.zh.md?ref=511e68abda0a203c1a57ac2e425d5220eb2a220f&path=migration%2Frecords%2Flegacy-package%2F20260923-host-config.md#archive "git show 511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-package/20260923-host-config.md")记录新清单位置、安装包说明链接和无宿主脚本目录的接入结果。
+宿主配置验收（`git show '511e68abda0a203c1a57ac2e425d5220eb2a220f:migration/records/legacy-package/20260923-host-config.md'`）记录新清单位置、安装包说明链接和无宿主脚本目录的接入结果。
 
 ## 影响
 

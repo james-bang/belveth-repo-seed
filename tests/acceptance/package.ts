@@ -129,8 +129,14 @@ try {
   assert.equal(manifest.name, '@belveth/repo-seed')
   assert.deepEqual(manifest.bin, { 'repo-seed': 'dist/cli.js' })
   for (const path of ['AGENTS.md', 'GUIDE.md', 'GUIDE.zh.md', 'GUIDE.i18n.yaml', 'scripts', 'tests', '.agents', '.github', 'externals', '.artifacts', 'packages', 'licenses']) assert.ok(!existsSync(join(pkg, path)), `Repository-owned material shipped: ${path}`)
-  assert.deepEqual(readdirSync(join(pkg, 'docs')).sort(), ['guide.i18n.yaml', 'guide.md', 'guide.zh.md'])
-  for (const path of ['README.md', 'README.zh.md', 'docs/guide.md', 'docs/guide.zh.md', 'CONTRIBUTING.md', 'CONTRIBUTING.zh.md',
+  assert.deepEqual(files(join(pkg, 'docs')), [
+    'cookbook/adopt-docs.i18n.yaml', 'cookbook/adopt-docs.md', 'cookbook/adopt-docs.zh.md',
+    'upgrade-guide/v0.1.1.i18n.yaml', 'upgrade-guide/v0.1.1.md', 'upgrade-guide/v0.1.1.zh.md',
+    'user/README.i18n.yaml', 'user/README.md', 'user/README.zh.md',
+  ])
+  for (const path of ['README.md', 'README.zh.md', 'docs/user/README.md', 'docs/user/README.zh.md',
+    'docs/cookbook/adopt-docs.md', 'docs/cookbook/adopt-docs.zh.md',
+    'docs/upgrade-guide/v0.1.1.md', 'docs/upgrade-guide/v0.1.1.zh.md', 'CONTRIBUTING.md', 'CONTRIBUTING.zh.md',
     'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.zh.md', 'SECURITY.md', 'SECURITY.zh.md', 'ACCESSIBILITY.md', 'ACCESSIBILITY.zh.md']) {
     assert.deepEqual(readFileSync(join(pkg, path)), readFileSync(join(seed, path)), `Installed documentation bytes: ${path}`)
     assert.deepEqual(findViolations(join(pkg, path), anchorCache(), pkg), [], `Installed documentation links: ${path}`)
@@ -196,7 +202,7 @@ try {
   assert.ok(!existsSync(join(minimal, 'docs')), 'shared rules must leave host docs to the project')
   const hostRules = readFileSync(join(minimal, 'AGENTS.md'), 'utf8')
   assert.ok(hostRules.startsWith(originalHostRules))
-  for (const file of ['docs/guide.md', 'docs/guide.zh.md']) {
+  for (const file of ['docs/user/README.md', 'docs/user/README.zh.md']) {
     const entry = readFileSync(join(pkg, file), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
     assert.ok(entry && hostRules.includes(entry), `${file} must show the generated docs module section`)
   }
@@ -457,7 +463,7 @@ try {
     const manualCommand = 'repo-seed init --dry-run --no-agent-entry'
     assert.match(contract, /^## Root integration$/m)
     assert.ok(contract.includes(manualCommand))
-    for (const guide of ['docs/guide.md', 'docs/guide.zh.md']) {
+    for (const guide of ['docs/user/README.md', 'docs/user/README.zh.md']) {
       const text = readFileSync(join(installed, guide), 'utf8')
       assert.ok(text.includes(`${referenceTarget}/SCHEMA.md`), `${guide}: missing Wiki contract location`)
       assert.ok(text.includes(manualCommand), `${guide}: missing manual preview command`)

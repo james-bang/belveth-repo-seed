@@ -27,7 +27,9 @@ let complete = false;
 try {
   for (const file of ['cli', 'modules', 'package.json', 'build.mjs', 'tsconfig.json', 'LICENSE', 'NOTICE', 'README.md', 'README.zh.md',
     'CONTRIBUTING.md', 'CONTRIBUTING.zh.md', 'CONTRIBUTING.i18n.yaml',
-    'docs/guide.md', 'docs/guide.zh.md', 'docs/guide.i18n.yaml',
+    'docs/user/README.md', 'docs/user/README.zh.md', 'docs/user/README.i18n.yaml',
+    'docs/cookbook/adopt-docs.md', 'docs/cookbook/adopt-docs.zh.md', 'docs/cookbook/adopt-docs.i18n.yaml',
+    'docs/upgrade-guide/v0.1.1.md', 'docs/upgrade-guide/v0.1.1.zh.md', 'docs/upgrade-guide/v0.1.1.i18n.yaml',
     'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.zh.md', 'CODE_OF_CONDUCT.i18n.yaml',
     'SECURITY.md', 'SECURITY.zh.md', 'SECURITY.i18n.yaml',
     'ACCESSIBILITY.md', 'ACCESSIBILITY.zh.md', 'ACCESSIBILITY.i18n.yaml', 'assets/repo-seed-first-run.png']) {
