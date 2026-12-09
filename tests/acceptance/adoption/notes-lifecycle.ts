@@ -4,7 +4,7 @@ import { parse as parseYaml } from 'yaml';
 /** Exercise independent Notes, bilingual withdrawal, retained obligations and eligible empty exit. */
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { existsSync, globSync, mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs'
+import { existsSync, globSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { disableRule, selectChecks, businessTask, checkpoint, forkHost, hostState, preflight, recordLifecycle, type LifecycleHost } from './lifecycle-host.ts'
 
@@ -178,7 +178,7 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
     recordLifecycle(host, 'Notes-only scope exit retains other bilingual consumers', ['foundation', 'notes', 'i18n'], baseline)
   }
   const shared = [...host.stableFiles.keys()].filter(path => path.startsWith('.agents/references/i18n/'))
-  assert.equal(shared.length, 9)
+  assert.deepEqual(shared.map(path => basename(path)).sort(), readdirSync(join(host.seed, 'modules/i18n/assets/references/i18n')).sort())
   const pkg = JSON.parse(packageBefore)
   pkg.scripts['test:docs'] = 'repo-seed lint'
   selectChecks(host, ['docs', 'notes'])

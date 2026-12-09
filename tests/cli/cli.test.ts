@@ -45,7 +45,7 @@ test('dry-run checks resources without creating paths; seed preserves edited con
   const edited = snapshot(root); assert.equal(run(root, 'init').code, 0); assert.deepEqual(snapshot(root), edited);
 });
 test('configuration selection, invalid data and unsupported arguments fail with one JSON result', () => {
-  const root = host(); assert.equal(run(root, 'init', '--no-agent-entry').code, 0);
+  const root = host(); assert.equal(run(root, 'init', '--checks', 'docs', '--no-agent-entry').code, 0);
   init(root); assert.equal(run(root, 'init', '--pack', 'other').code, 2);
   const before = snapshot(root);
   const unknownOption = run(root, 'init', '--unknown-option');

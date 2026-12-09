@@ -23,13 +23,13 @@ description: "显式配置本地 Git driver，在配对无法验证时保留可�
 
 ## 检查配置
 
-安装已声明 Node 依赖后从仓库根目录运行。将 `<pair>` 替换为已配置双语范围内的基准词干。检查 git config --show-origin --get-regexp "^merge\.dsh-translation-pairing\." 及 `git check-attr merge -- <pair>.i18n.yaml <pair>.md <pair>.zh.md`。Git 配置键缺失时返回 1，其他错误须检查。修改前保留现有配置与属性。worktree 场景检查 --show-scope 并明确配置归属，不覆盖其他策略。
+在能运行 `repo-seed --version` 的终端里进入仓库根目录。将 `<pair>` 替换为双语范围内文档配对的路径前缀。检查 `git config --show-origin --get-regexp "^merge\.dsh-translation-pairing\."` 及 `git check-attr merge -- <pair>.i18n.yaml <pair>.md <pair>.zh.md`。Git 配置键缺失时返回 1，其他错误须检查。修改前保留现有配置与属性。使用 worktree 时，检查 `--show-scope` 并明确配置归属。
 
 <a id="section-2"></a>
 
 ## 显式注册
 
-确认没有冲突策略后，添加下列仓库本地配置。只有全部匹配 sidecar 都在活动范围内时才使用宽泛属性，否则[收窄匹配模式](#section-5)。clone 不传递本地 Git 配置，依赖安装不会执行注册。
+检查现有策略后，把[随仓库交付的合并驱动](merge-driver.sh)注册到本地 Git 配置。只有全部匹配的 sidecar 都在活动范围内时才使用宽泛属性，否则[收窄匹配模式](#section-5)。将驱动和属性与其他接入文件一起提交。每次 clone 后都需注册。已注册的 Repo Seed 驱动如果指向项目内安装路径，也可用同一命令替换。
 
 <a id="section-3"></a>
 
@@ -42,20 +42,20 @@ description: "显式配置本地 Git driver，在配对无法验证时保留可�
 
 ```sh
 git config --local merge.dsh-translation-pairing.name "Bilingual pairing records"
-git config --local merge.dsh-translation-pairing.driver "sh node_modules/@belveth/repo-seed/modules/i18n/src/merge-translation-pairing-driver.sh %O %A %B %P"
+git config --local merge.dsh-translation-pairing.driver "sh .agents/references/i18n/merge-driver.sh %O %A %B %P"
 ```
 
 <a id="section-4"></a>
 
 ## 恢复与撤销
 
-恢复依赖或解决正文冲突后执行 repo-seed i18n merge --resolve；它暂存安全记录，仍有其他配对冲突时返回失败。需要人工审查时解决两侧正文，再用 `repo-seed i18n confirm <pair>` 确认该配对。运行宿主文档聚合检查并审查暂存差异。活动范围外的记录由配对驱动保留为未解决状态。按[撤销注册与恢复](#section-6)取消合并或停用 driver，同时保留无关工作及配置。
+如果 Git 无法运行 `repo-seed` 或工具无法验证配对，驱动会把 sidecar 保留为未解决状态，供检查。在 `PATH` 上恢复命令或解决正文冲突后，运行 `repo-seed i18n merge --resolve`。它会暂存安全记录，仍有其他配对冲突时返回失败。需要人工审查时，解决两侧正文，再用 `repo-seed i18n confirm <pair>` 确认该配对。运行项目文档检查并审查暂存差异。活动范围外的记录由配对驱动保留为未解决状态。按[撤销注册与恢复](#section-6)取消合并或停用驱动，同时保留无关工作及配置。
 
 <a id="section-5"></a>
 
 ## 缩小合并范围
 
-让属性归属与[活动双语范围](../assets/references/i18n/maintenance.zh.md#leave-and-rejoin)保持一致。如果宽泛的 `*.i18n.yaml` 规则由本次采用拥有，将其替换为仅选择活动 sidecar 的模式。保留其他属性与策略。例如，仅 Guide 目录仍活跃时，宿主拥有的规则为：
+让属性归属与[活动双语范围](maintenance.zh.md#leave-and-rejoin)保持一致。如果宽泛的 `*.i18n.yaml` 规则由本次采用拥有，将其替换为仅选择活动 sidecar 的模式。保留其他属性与策略。例如，仅 Guide 目录仍活跃时，宿主拥有的规则为：
 
 ```text
 docs/guide/**/*.i18n.yaml merge=dsh-translation-pairing

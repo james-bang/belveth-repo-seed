@@ -58,10 +58,11 @@ export function projectMaterials(packageRoot: string, checks: readonly string[],
     visitMarkdown(parseMarkdown(body), node => {
       if (node.type !== 'link' && node.type !== 'definition' && node.type !== 'image') return;
       const url = node.url;
-      if (isExternalOrAbsoluteMarkdownUrl(url)) return;
+      if (isExternalOrAbsoluteMarkdownUrl(url) && (!url.startsWith('/') || url.startsWith('//')) && !/^file:/i.test(url)) return;
       const { path: name, suffix } = splitMarkdownUrlTarget(url);
       if (!name) return;
-      const target = resolve(dirname(sources.get(path)!), decodeURIComponent(name!));
+      const decoded = decodeURIComponent(name);
+      const target = decoded.startsWith('/') ? resolve(packageRoot, '.' + decoded) : resolve(dirname(sources.get(path)!), decoded);
       if (unselected.some(directory => target === directory || target.startsWith(directory + sep))) {
         throw new Error(`${sources.get(path)}: link to unselected capability ${JSON.stringify(url)} must be inside a capability section`);
       }
@@ -71,7 +72,8 @@ export function projectMaterials(packageRoot: string, checks: readonly string[],
       const adopted = tree ? join(tree.destination, relative(tree.source, target)) : undefined;
       const available = adopted !== undefined && (files.has(adopted) || [...files.keys()].some(path => path.startsWith(adopted + sep)));
       const installed = configuration ? CONFIG_PATH : available ? adopted
-        : destination === 'AGENTS.md' ? 'AGENTS.md' : `node_modules/@belveth/repo-seed/${destination}`;
+        : destination === 'AGENTS.md' ? 'AGENTS.md' : undefined;
+      if (installed === undefined) throw new Error(`${sources.get(path)}: link ${JSON.stringify(url)} must target a delivered file or a project-owned entry`);
       const adapted = relative(dirname(path), installed).split(sep).join('/') + (name.endsWith('/') ? '/' : '') + suffix;
       const { start, end } = markdownDestination(body, node);
       replacements.push({ start, end, text: adapted });

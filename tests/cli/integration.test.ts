@@ -1,7 +1,7 @@
 import { writeDocsConfig, writeHostConfig } from '../helpers/config.ts';
 import assert from 'node:assert/strict';
 import { parse } from 'yaml';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -21,12 +21,9 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
     const manifest = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../package.json'), 'utf8'));
     for (const path of globSync([...manifest.files.map((path: string) => path.replace(/\/\*\*$/, '')), 'package.json'], { cwd: resolve(import.meta.dirname, '../..') })) cpSync(resolve(import.meta.dirname, '../..', path), join(tool, path), { recursive: true });
     symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(tool, 'node_modules'), 'dir');
-    mkdirSync(join(root, 'node_modules/@belveth'), { recursive: true });
-    symlinkSync(tool, join(root, 'node_modules/@belveth/repo-seed'), 'dir');
     const defaults = parse(readFileSync(join(tool, 'modules/adoption/assets/repo-seed-config.yml'), 'utf8'));
     writeHostConfig(root, { checks: ['docs', ...capabilities], docs: defaults.docs, ...(capabilities.includes('i18n') ? { i18n: defaults.i18n } : {}) });
     write('host/AGENTS.md', '# Host rules\n\nUse selected capabilities.\n');
-    write('host/.gitignore', 'node_modules/\n');
     for (const args of [['init', '--quiet'], ['add', '.'], ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Baseline']]) {
       const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
       assert.equal(result.status, 0, result.stderr);
@@ -108,7 +105,8 @@ for (const [selected, unselected, skill] of [
   ['i18n', 'notes', 'seed-notes-archive'],
 ] as const) {
   test(`unselected ${unselected} resource trees cannot block ${selected} adoption`, t => {
-    const { root } = host(t);
+    const { root, gitBaseline } = host(t);
+    gitBaseline();
     const tool = join(root, 'tool');
     mkdirSync(tool);
     for (const directory of ['dist', 'modules/adoption/assets', 'modules/okf/assets', 'modules/writing/assets', 'modules/notes/assets', 'modules/i18n/assets']) cpSync(resolve(import.meta.dirname, '../..', directory), join(tool, directory), { recursive: true });
@@ -185,7 +183,11 @@ function host(t: { after: (fn: () => void) => void }) {
     assert.ifError(result.error);
     return { code: result.status, result: JSON.parse(result.stdout) };
   };
-  return { root, write, run };
+  const gitBaseline = () => {
+    execFileSync('git', ['init', '--quiet'], { cwd: root });
+    execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--allow-empty', '--quiet', '-m', 'Baseline'], { cwd: root });
+  };
+  return { root, write, run, gitBaseline };
 }
 
 test('resource relocation preserves URL suffixes, directory links and local fragments', t => {
@@ -199,6 +201,14 @@ test('resource relocation preserves URL suffixes, directory links and local frag
   assert.equal(files.get('.agents/references/notes/README.md')!.toString(), '# Notes\n\n[Guide](../guide.md#guide)\n');
 });
 
+test('resource relocation rejects links to files supplied only by the installed package', t => {
+  const { root, write } = host(t);
+  write('modules/writing/assets/skills/example/SKILL.md', '# Example\n');
+  write('modules/writing/assets/references/guide.md', '# Guide\n\n[Reference](../../../../internal.md)\n');
+  write('internal.md', '# Package source\n');
+  assert.throws(() => readMaterials(root, ['docs']), /guide\.md: link .*internal\.md.*must target a delivered file or a project-owned entry/);
+});
+
 test('finite check selection rejects unknown, empty and incomplete Wiki configuration', t => {
   const { root, write, run } = host(t);
   for (const checks of ['[]', '[missing]', '[wiki]']) {
@@ -207,9 +217,9 @@ test('finite check selection rejects unknown, empty and incomplete Wiki configur
   }
 });
 
-test('public-only seed delivers rules without Wiki configuration or OKF resources', t => {
+test('documentation-only seed delivers rules without Wiki configuration or OKF resources', t => {
   const { root, run } = host(t);
-  assert.equal(run('init').code, 0);
+  assert.equal(run('init', '--checks', 'docs').code, 0);
   assert.ok(existsSync(join(root, '.agents/references/documentation-standard.md')));
   assert.ok(!existsSync(join(root, '.agents/references/okf.md')));
   assert.ok(!existsSync(join(root, 'wiki')));
@@ -286,7 +296,8 @@ test('specialized read-only pairing works without Wiki configuration while write
 });
 
 test('Notes init creates reading entries and preserves existing archive state', t => {
-  const { root, write, run } = host(t);
+  const { root, write, run, gitBaseline } = host(t);
+  gitBaseline();
   write('.agents/repo-seed-config.yml', 'checks: [notes]\n');
   assert.equal(run('init').code, 0);
   assert.ok(existsSync(join(root, '.agents/references/notes/README.md')));
@@ -300,7 +311,8 @@ test('Notes init creates reading entries and preserves existing archive state', 
 });
 
 test('Notes init rejects a missing manifest in an existing tree before writing resources', t => {
-  const { root, write, run } = host(t);
+  const { root, write, run, gitBaseline } = host(t);
+  gitBaseline();
   write('.agents/repo-seed-config.yml', 'checks: [notes]\n');
   write('.agents/notes/archived/architecture/retained.md', '# Retained history\n');
   const result = run('init');
@@ -353,8 +365,6 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
       const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
       assert.equal(result.status, 0, result.stderr);
     }
-    mkdirSync(join(root, 'node_modules/@belveth'), { recursive: true });
-    symlinkSync(resolve(import.meta.dirname, '../..'), join(root, 'node_modules/@belveth/repo-seed'), 'dir');
     const initialized = run('init');
     assert.equal(initialized.code, 0, JSON.stringify(initialized.result));
     for (const [capability, paths] of [

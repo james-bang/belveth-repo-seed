@@ -23,13 +23,13 @@ Configure a local Git driver explicitly and retain a recoverable conflict when a
 
 ## Inspect configuration
 
-Run from the repository root after installing the documented Node dependencies. Replace `<pair>` with an anchor stem in the configured bilingual scope. Inspect git config --show-origin --get-regexp "^merge\.dsh-translation-pairing\." and `git check-attr merge -- <pair>.i18n.yaml <pair>.md <pair>.zh.md`. A missing Git config key exits 1; inspect other errors. Preserve existing configuration and attributes before editing. For worktrees inspect --show-scope and agree on configuration ownership; do not override another strategy.
+Run from the repository root in a terminal where `repo-seed --version` works. Replace `<pair>` with an anchor stem in the configured bilingual scope. Inspect `git config --show-origin --get-regexp "^merge\.dsh-translation-pairing\."` and `git check-attr merge -- <pair>.i18n.yaml <pair>.md <pair>.zh.md`. A missing Git config key exits 1; inspect other errors. Preserve existing configuration and attributes before editing. For worktrees inspect `--show-scope` and agree on configuration ownership.
 
 <a id="section-2"></a>
 
 ## Register explicitly
 
-After confirming no conflicting policy, add the repository-local configuration below. Use the broad attribute only when every matched sidecar is in active scope; otherwise [narrow its patterns](#section-5). A clone does not transfer local Git config. Dependency installation does not perform this registration.
+After checking the current policy, register the [delivered merge driver](merge-driver.sh) in the repository's local Git config. Use the broad attribute only when every matched sidecar is in active scope; otherwise [narrow its patterns](#section-5). Commit the driver and attributes with the other adopted files. Repeat registration in each clone. The same command can replace an existing Repo Seed driver that points to a project-local installation.
 
 <a id="section-3"></a>
 
@@ -42,20 +42,20 @@ After confirming no conflicting policy, add the repository-local configuration b
 
 ```sh
 git config --local merge.dsh-translation-pairing.name "Bilingual pairing records"
-git config --local merge.dsh-translation-pairing.driver "sh node_modules/@belveth/repo-seed/modules/i18n/src/merge-translation-pairing-driver.sh %O %A %B %P"
+git config --local merge.dsh-translation-pairing.driver "sh .agents/references/i18n/merge-driver.sh %O %A %B %P"
 ```
 
 <a id="section-4"></a>
 
 ## Resolve and undo
 
-Use repo-seed i18n merge --resolve after restoring dependencies or resolving owner conflicts; it stages safe records and returns failure if other pairing conflicts remain. If a pair requires manual review, resolve both texts, then confirm that pair with `repo-seed i18n confirm <pair>`. Run the host documentation aggregate and inspect the staged diff. Records outside the active scope remain unresolved by the pairing driver. Follow [registration removal and recovery](#section-6) to cancel a merge or disable the driver while preserving unrelated work and configuration.
+If Git cannot run `repo-seed` or the tool cannot verify a pair, the driver leaves the sidecar unresolved for review. Restore the command on `PATH` or resolve document conflicts, then run `repo-seed i18n merge --resolve`. It stages safe records and returns failure if other pairing conflicts remain. If a pair requires manual review, resolve both texts, then confirm that pair with `repo-seed i18n confirm <pair>`. Run the project documentation check and inspect the staged diff. Records outside the active scope remain unresolved by the pairing driver. Follow [registration removal and recovery](#section-6) to cancel a merge or disable the driver while preserving unrelated work and configuration.
 
 <a id="section-5"></a>
 
 ## Narrow the merge scope
 
-Keep attribute ownership aligned with the [active bilingual scope](../assets/references/i18n/maintenance.md#leave-and-rejoin). If a broad `*.i18n.yaml` rule belongs to this adoption, replace it with patterns selecting only active sidecars. Preserve other attributes and strategies. For example, when only the Guide tree remains active, the host-owned rule is:
+Keep attribute ownership aligned with the [active bilingual scope](maintenance.md#leave-and-rejoin). If a broad `*.i18n.yaml` rule belongs to this adoption, replace it with patterns selecting only active sidecars. Preserve other attributes and strategies. For example, when only the Guide tree remains active, the host-owned rule is:
 
 ```text
 docs/guide/**/*.i18n.yaml merge=dsh-translation-pairing

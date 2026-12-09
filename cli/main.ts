@@ -23,8 +23,9 @@ const { version: packageVersion } = z.object({ version: z.string() }).parse(pack
 const checkSelection = z.array(z.enum([...capabilities.keys()])).min(1);
 const hasWiki = capabilities.has('wiki');
 const availableChecks = [...capabilities.keys()].join(', ');
-const wikiHint = hasWiki ? ' Choose --pack codebase-wiki to add Wiki.' : '';
-const startHint = (defaultChecks.length ? 'Start with repo-seed init for existing docs.' : 'Choose capabilities with repo-seed init --checks.') + wikiHint;
+const wikiHint = hasWiki ? ' Choose --pack codebase-wiki to adopt Wiki.' : '';
+const startHint = defaultChecks.length ? `Run repo-seed init to enable ${defaultChecks.join(' and ')}.${wikiHint}`
+  : `Choose capabilities with repo-seed init --checks.${wikiHint}`;
 const fields: Record<string, z.ZodType> = Object.assign({}, ...builtins.map(module => module.config?.fields));
 const schema = z.object({ checks: checkSelection, ...fields }).strict().superRefine((config, context) => {
   for (const module of builtins) module.config?.refine?.(config, context);
@@ -46,7 +47,7 @@ function loadConfig(root: string, options: { pack?: string; checks?: string; ini
   if (fresh) {
     const packModule = pack === undefined ? undefined : builtins.find(module => module.config?.pack === pack);
     if (pack !== undefined && !packModule) throw new Error(`Unknown Pack: ${pack}`);
-    const checks = selection ?? (packModule ? [...defaultChecks, packModule.id] : defaultChecks);
+    const checks = selection ?? (packModule ? [...defaultChecks.filter(id => id === 'docs'), packModule.id] : defaultChecks);
     if (!checks.length) throw new Error(`Choose --checks from: ${availableChecks}`);
     for (const id of checks) {
       const required = capabilities.get(id)!.config?.pack;
@@ -76,7 +77,7 @@ function seed(root: string, options: { pack?: string; checks?: string; dryRun?: 
     const projection = staticProjection(root, packageRoot, config);
     const initial = initialConfiguration(config, fresh, projection.documentPatterns, builtins);
     const effective = fresh ? yamlData(initial, CONFIG_PATH) as Config : config;
-    for (const id of effective.checks) capabilities.get(id)!.config?.validateInit?.(effective);
+    for (const id of effective.checks) capabilities.get(id)!.config?.validateInit?.(effective, root);
     const resources = initialResources(root, config, projection.files, initial);
     const { guidanceFor, rootEntry } = hostGuidance(root, packageRoot, effective);
     guidance = guidanceFor('manual');
@@ -201,7 +202,7 @@ function rootOf(command: Command, git = false, gitContext?: 'inherit'): string {
 const program = new Command().name('repo-seed').description('Initialize and maintain project knowledge').version(packageVersion)
   .option('--project <dir>', 'Project directory', process.cwd()).option('--json', 'Output one JSON result')
   .exitOverride().configureOutput({ writeErr: () => {} })
-  .addHelpText('after', '\n' + startHint.replace('repo-seed init for existing docs', 'init for existing docs')
+  .addHelpText('after', '\n' + startHint
     + (capabilities.has('docs') && capabilities.has('i18n') ? '\nFor bilingual maintenance use init --checks docs,i18n.' : '')
     + '\nAvailable capabilities: ' + availableChecks + '.');
 program.command('init').description('Adopt resources and append root instructions while preserving host content').option('--checks <names>', 'Comma-separated capabilities for first adoption: ' + [...capabilities.keys()].join(',')).option('--pack <name>', 'Starter pack').option('--dry-run', 'Plan without writing').option('--no-agent-entry', 'Deliver resources only; retain manual root integration')

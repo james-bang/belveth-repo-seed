@@ -31,6 +31,7 @@ import { removeFixtureSafely } from './test-fixture-cleanup.ts'
 
 const driver = fileURLToPath(new URL('../../../dist/cli.js', import.meta.url))
 const driverLauncher = fileURLToPath(new URL('../src/merge-translation-pairing-driver.sh', import.meta.url))
+const portableDriverLauncher = fileURLToPath(new URL('../assets/references/i18n/merge-driver.sh', import.meta.url))
 const workspaceRoot = fileURLToPath(new URL('../../..', import.meta.url))
 const tsxLoader = import.meta.resolve('tsx/esm')
 const fixtures: string[] = []
@@ -116,6 +117,26 @@ function startMergeWithFakeNode(
       ...fixture.env,
       PATH: `${fakeBin}${delimiter}${fixture.env.PATH ?? ''}`,
     },
+  })
+}
+
+function startMergeWithPortableDriver(fixture: Fixture, repoSeedScript: string) {
+  const bin = join(fixture.root, 'bin')
+  write(fixture.root, 'bin/repo-seed', repoSeedScript)
+  chmodSync(join(bin, 'repo-seed'), 0o755)
+  write(fixture.root, '.agents/references/i18n/merge-driver.sh', readFileSync(portableDriverLauncher, 'utf8'))
+  writeHostConfig(fixture.root, { i18n: {
+    include: ['docs/**/*.md'], ignore: [], excluded: [],
+  } })
+  git(fixture, [
+    'config',
+    '--local',
+    'merge.dsh-translation-pairing.driver',
+    'sh .agents/references/i18n/merge-driver.sh %O %A %B %P',
+  ])
+  return spawnSync('git', ['-C', fixture.root, 'merge', '--no-edit', 'master'], {
+    encoding: 'utf8',
+    env: { ...fixture.env, PATH: `${bin}${delimiter}${fixture.env.PATH ?? ''}` },
   })
 }
 
@@ -530,6 +551,36 @@ describe('translation pairing merge composition', { timeout: 90_000 }, () => {
     git(fixture, ['merge', '--no-edit', 'master'])
 
     expect(git(fixture, ['diff', '--name-only', '--diff-filter=U'])).toBe('')
+    expectMergedPair(fixture)
+  })
+
+  it('merges a pair through the delivered driver and repo-seed on PATH', () => {
+    const fixture = createFixture()
+    createDivergedPair(fixture)
+
+    const result = startMergeWithPortableDriver(
+      fixture,
+      `#!/bin/sh\nexec ${shellQuote(process.execPath)} ${shellQuote(driver)} "$@"\n`,
+    )
+
+    expect(result.status, result.stderr).toBe(0)
+    expect(git(fixture, ['diff', '--name-only', '--diff-filter=U'])).toBe('')
+    expectMergedPair(fixture)
+  })
+
+  it('leaves Git conflict markers and index stages when the PATH command fails', () => {
+    const fixture = createFixture()
+    createDivergedPair(fixture)
+
+    const result = startMergeWithPortableDriver(fixture, '#!/bin/sh\nexit 72\n')
+
+    expect(result.status, result.stderr).toBe(1)
+    expect(result.stderr).toContain('unable to verify docs/guide.i18n.yaml; leaving it unresolved for review')
+    expect(git(fixture, ['ls-files', '--unmerged', '--', 'docs/guide.i18n.yaml']).split('\n')).toHaveLength(3)
+    expect(readFileSync(join(fixture.root, 'docs/guide.i18n.yaml'), 'utf8')).toContain(
+      '<<<<<<< docs/guide.i18n.yaml:current',
+    )
+    expect(resolveTranslationPairingConflicts(fixture.root)).toEqual(['docs/guide.i18n.yaml'])
     expectMergedPair(fixture)
   })
 

@@ -1,7 +1,7 @@
 import { initialConfiguration } from '../../modules/adoption/src/plan.ts'
 /** Check delivered resources and this repository's shared aliases and generated entry. */
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, lstatSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, lstatSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { parse } from 'yaml'
@@ -52,8 +52,6 @@ try {
   const sample = parse(readFileSync(join(packageRoot, 'modules/adoption/assets/repo-seed-config.yml'), 'utf8'))
   assert.deepEqual(sample, parse(initialConfiguration({ checks: ['docs', 'i18n'] }, true, [], builtins)))
   writeFileSync(join(root, '.agents/repo-seed-config.yml'), initialConfiguration({ checks: ['docs', 'notes', 'i18n'] }, true, [], builtins))
-  mkdirSync(join(root, 'node_modules/@belveth'), { recursive: true })
-  symlinkSync(resolve(import.meta.dirname, '../..'), join(root, 'node_modules/@belveth/repo-seed'), 'dir')
   writeFileSync(join(root, 'AGENTS.md'), '# Host entry\n\nUse the adopted documentation rules.\n')
   for (const result of [checkLinks(root), checkPairing(root), checkTranslationPrompt(root, packageRoot)]) {
     assert.equal(result.status, 'passed', JSON.stringify(result.diagnostics))

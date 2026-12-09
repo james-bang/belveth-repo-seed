@@ -39,7 +39,7 @@ export interface ModuleDefinition {
     defaults?: Record<string, unknown>;
     initialDefaults?(fresh: boolean, documentPatterns: readonly string[]): Record<string, unknown>;
     validate?(root: string, config: HostConfig, readOnly: boolean): void;
-    validateInit?(config: HostConfig): void;
+    validateInit?(config: HostConfig, root: string): void;
   };
   checks?(root: string, config: HostConfig, target?: string, base?: string): {
     applicable: boolean;

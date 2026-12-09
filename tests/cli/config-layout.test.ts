@@ -10,7 +10,7 @@ const cli = resolve(import.meta.dirname, '../../dist/cli.js');
 function host(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'repo-seed-config-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' };
+  const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', DSH_ARCHIVE_BASE_REF: 'HEAD' };
   const write = (path: string, text: string) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), text); };
   const invoke = (project: string, ...args: string[]) => {
     const result = spawnSync(process.execPath, [cli, '--project', project, '--json', ...args], { cwd: tmpdir(), env, encoding: 'utf8' });
@@ -40,7 +40,9 @@ test('an existing configuration requires an explicit checks selection', t => {
 });
 
 test('fresh seed delivers one configuration and preserves all customized sections on repeat', t => {
-  const { root, run } = host(t);
+  const { root, run, git } = host(t);
+  git('init', '--quiet');
+  git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--allow-empty', '--quiet', '-m', 'Baseline');
   const planned = run('init', '--checks', 'docs,wiki,notes,i18n', '--pack', 'codebase-wiki', '--dry-run');
   assert.equal(planned.code, 0);
   assert.equal(planned.result.entries.filter((entry: {path: string}) => entry.path === '.agents/repo-seed-config.yml').length, 1);

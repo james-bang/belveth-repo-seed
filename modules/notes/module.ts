@@ -4,11 +4,15 @@ import { okfReferenceAssets } from '../okf/module.ts';
 import type { HostConfig, ModuleDefinition } from '../module.ts';
 import { noteResources } from './src/resources.ts';
 import { noteChecks } from './src/lint.ts';
-import { sealNotes, type BeforeSeal } from './src/verify-archived-agent-notes.ts';
+import { sealNotes, validateNotesInit, type BeforeSeal } from './src/verify-archived-agent-notes.ts';
 
 export function createNotesModule(prepare?: (config: HostConfig) => BeforeSeal | undefined): ModuleDefinition {
   return {
     id: 'notes',
+    config: {
+      fields: {},
+      validateInit(_config, root) { validateNotesInit(root); },
+    },
     materials: [
       ...writingMaterials,
       { source: 'modules/notes/assets/references/notes', destination: '.agents/references/notes' },

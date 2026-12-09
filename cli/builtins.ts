@@ -17,10 +17,10 @@ export const builtins: ModuleDefinition[] = [
 
 export const capabilities = new Map(builtins.map(definition => [definition.id, definition]));
 if (capabilities.size !== builtins.length) throw new Error('Duplicate capability ID');
-export const defaultChecks = capabilities.has('docs') ? ['docs'] : [];
+export const defaultChecks = ['docs', 'notes'].filter(id => capabilities.has(id));
 
 export function hostGuidance(root: string, packageRoot: string, config: HostConfig) {
-  const command = root === resolve(packageRoot) ? 'node dist/cli.js' : 'npx --no-install repo-seed';
+  const command = root === resolve(packageRoot) ? 'node dist/cli.js' : 'repo-seed';
   const entries = builtins.flatMap(module => config.checks.includes(module.id) && module.entry
     ? [{ id: module.id, ...module.entry(root, packageRoot, config, command) }] : []);
   return initializationGuidance({ root, packageRoot, checks: config.checks, command, entries });

@@ -21,7 +21,9 @@
 
 ## 安装细节
 
-已有 Repo Seed 配置的项目先审阅[配置](#configure-checks)。首次接入只需要现有文档。Wiki、Notes 和双语维护可以之后再[接入](#add-capabilities)。
+默认启用 Docs 和 Notes。Notes 需要一条可信的 Git 提交作为基线。`git init` 只创建仓库，完成首次提交后再运行 `repo-seed init`。只想采用文档检查时运行 `repo-seed init --checks docs`，可以在没有 Git 提交的目录使用。
+
+已有 Repo Seed 配置的项目先审阅[配置](#configure-checks)。需要添加能力时，查看[扩展接入](#add-capabilities)。
 
 也可以用下面这句话请 Agent 帮你预览。
 
@@ -43,7 +45,7 @@ init 输出所选检查、资源数量及根指令动作。dry-run 显示根差�
 #### `docs`
 
 - Follow the [documentation workflow](.agents/skills/seed-maintain-docs/SKILL.md) when editing project documentation.
-- Verify documentation changes with `npx --no-install repo-seed lint`, directly or through the host's documented check.
+- Verify documentation changes with `repo-seed lint`, directly or through the host's documented check.
 
 <!-- repo-seed:module:docs:end -->
 ```
@@ -61,26 +63,26 @@ mkdir -p docs
 printf '# Agent instructions\n\nKeep the project setup guide in docs/setup.md.\n' > AGENTS.md
 printf '# Example project\n\nSee the [setup guide](docs/install.md).\n' > README.md
 printf '# Setup guide\n\nRun the project from its root directory.\n' > docs/setup.md
-npx --no repo-seed init --dry-run
+repo-seed init --checks docs --dry-run
 ```
 
 审阅预览，再初始化示例并运行 lint。检查发现坏链接时退出 `1`。
 
 ```sh
-npx --no repo-seed init
-npx --no repo-seed lint
+repo-seed init --checks docs
+repo-seed lint
 ```
 
 将 `README.md` 中的 `docs/install.md` 改为 `docs/setup.md`。再次检查，命令输出 `passed` 并退出 `0`。
 
 ```sh
-npx --no repo-seed lint
+repo-seed lint
 ```
 
 ```text
 Root instructions: appended (AGENTS.md)
 README.md:3:1 md-links/target: docs/install.md: target does not exist
-passed: 25 files checked
+passed: … files checked
 ```
 
 <a id="capabilities"></a>
@@ -109,11 +111,11 @@ docs:
 
 新宿主采用完整组合时，检查 Notes 前必须已有可信 Git 提交。全新 Git 仓库先建立初始基线，再接入资源；已有项目可以使用现有可信历史。仅运行 `git init` 不会创建 `HEAD`。
 
-尚无 Repo Seed 配置时，`npx --no-install repo-seed init --pack codebase-wiki` 选择 docs 和 wiki。完整组合通过 `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki` 显式选择。单语 Notes 使用 `--checks docs,notes`，双语维护使用 `--checks docs,i18n`，仅 Wiki 使用 `--checks wiki --pack codebase-wiki`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `init --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
+尚无 Repo Seed 配置时，`repo-seed init --pack codebase-wiki` 选择 docs 和 wiki。完整组合通过 `repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki` 显式选择。双语维护使用 `--checks docs,i18n`，仅 Wiki 使用 `--checks wiki --pack codebase-wiki`。扩展已有选择时，先审查并合并[配置](#configure-checks)，用 `init --dry-run` 预览，再交付缺失资源。已有文件和配置保持不变。
 
 init 在根 `AGENTS.md` 中加入两个 Wiki 入口。阅读入口指向 `<content.dir>/OVERVIEW.md`。维护入口指向 `.agents/references/wiki/SCHEMA.md`，继续链接流程与页面模板。手工接入时，用 `repo-seed init --dry-run --no-agent-entry` 预览渲染结果。Wiki 契约的 Root integration 一节说明如何合入。CLI 创建起始概览和日志，知识页面由 Agent 生成。
 
-默认双语范围包含 README 文件和 `docs/`；需要双语维护的活动 Notes 路径应显式加入。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `npx --no-install repo-seed lint`，采用翻译提示词时另运行 `npx --no-install repo-seed i18n check-prompt`。
+默认双语范围包含 README 文件和 `docs/`；需要双语维护的活动 Notes 路径应显式加入。保留宿主语言政策：未采用双语的单语文档明确留在新范围外；采用双语时，补译、审查并点名确认配对。调整范围不能丢弃已有确认或冻结历史义务。在提交采用资源前运行 `repo-seed lint`，采用翻译提示词时另运行 `repo-seed i18n check-prompt`。
 
 ### 安装行为
 
@@ -123,7 +125,14 @@ Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，
 
 共享文档方法交付到 .agents/references 和 .agents/skills 下。仅选定 Notes 时复制 Notes 参考及其归档 Skill；仅选定 i18n 时复制 i18n 参考及其手动 Skill。新宿主材料只在能力被选中时包含其专属说明及链接。选择变化时须显式审查并刷新采用副本；init 保留已有文件。使用下述 resources diff 审阅当前包的投影副本。正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
 
-单独安装在工具目录时，可以通过 `--project` 执行 CLI，但交付的源码链接指向宿主 node_modules/@belveth/repo-seed。需要显式适配并检查这些链接，或按快速接入在宿主内安装。安装、init 和 lint 不注册 Git driver；需要时按[合并驱动流程](modules/i18n/src/merge-setup.zh.md)操作。
+全局安装交付的指引使用仓库内的相对链接。把生成的文件提交后，其他贡献者克隆仓库即可读到指引。需要固定工具版本的项目也可以把工具安装为开发依赖，在 npm 脚本里运行 `repo-seed`。在其他目录运行时可用 `--project` 指定项目。需要 Git 自动合并双语配对记录时，按[合并驱动流程](modules/i18n/assets/references/i18n/merge-setup.zh.md)在该克隆中注册。
+
+### 从 0.1.0 升级
+
+1. 安装 Repo Seed `0.1.1` 或更高版本。在仓库中运行 `repo-seed init --dry-run`，审阅 `AGENTS.md` 带标记区块的差异。把新版指引合入区块，保留项目自己的规则。
+2. 运行 `repo-seed resources diff`，逐个合入采用资料的改动。用命令加文件路径查看单个文件的差异。保留自定义内容和当前模块配置，双语资料成对审阅和确认。
+3. 运行 `repo-seed init` 补齐缺失文件，然后运行 `repo-seed lint`。复核 Git 差异，保留封存记录。
+4. 如果曾注册 0.1.0 的 Git 合并驱动，先[注册新版交付的驱动](modules/i18n/assets/references/i18n/merge-setup.zh.md#section-2)，再移除旧的项目内依赖。改为只用全局安装后，再运行一次 `repo-seed lint`。
 
 <a id="root-instructions"></a>
 
@@ -142,8 +151,8 @@ init 识别一个精确匹配的标记入口，或一个完整匹配的手工片
 比较安装包交付的资料与项目副本。
 
 ```sh
-npx --no-install repo-seed resources diff
-npx --no-install repo-seed resources diff .agents/skills/seed-maintain-docs/SKILL.md
+repo-seed resources diff
+repo-seed resources diff .agents/skills/seed-maintain-docs/SKILL.md
 ```
 
 摘要列出 missing 和 different 资源；--json 包含全部状态及源、目标路径。点名静态资源时显示从宿主到包的统一差异。差异也包含宿主定制，应逐项选择要合入的变化以保留定制。比较只读，字节不同时仍退出 0；路径、配置或读取无效时退出 2，并保留已完成的结果。
@@ -176,7 +185,7 @@ schemas:
 
 保存到 `.agents/repo-seed-config.yml`。没有领域约束时省略 `schemas`。匹配模式针对内容相对路径，不含扩展名；Schema 文件相对项目根。多个匹配 Schema 共同生效。支持单文件内引用，不加载网络或跨文件引用。
 
-项目默认目标为调用目录，祖先配置只用于诊断提示。其他路径相对项目根。`content.dir` 必须解析为项目内且位于工具资源之外的非根子目录。解析到项目根的值（包括 `.` 或 `docs/..`）会退出 2。首次 init 默认选择 docs，`--checks` 以逗号分隔选择 docs、wiki、notes 和 i18n。新 Wiki 选择需要 `--pack codebase-wiki`。已有选择归配置所有，冲突 flags 在写入前失败。lint 必须有配置，可指定项目相对的文件或目录。只运行声明的检查；未知检查、空集合或缺少必需配置均失败。局部配对检查展开完整配对，归档完整性仍全局检查。未选择 Wiki 时无须 content 或 pack。
+项目默认目标为调用目录，祖先配置用于诊断提示。其他路径相对项目根。`content.dir` 必须解析为项目内且位于工具资源之外的非根子目录。解析到项目根的值（包括 `.` 或 `docs/..`）会退出 2。`--checks` 以逗号分隔选择 docs、wiki、notes 和 i18n。新 Wiki 选择需要 `--pack codebase-wiki`。已有选择归配置所有，冲突参数在写入前失败。lint 必须有配置，可指定项目相对的文件或目录。未知检查、空集合或缺少必需配置均失败。局部配对检查展开完整配对，归档完整性仍全局检查。
 
 调用目录缺配置而祖先已有配置时，init 和缺配置诊断会指出已有项目。按提示使用 --project 或回到该目录。显式 --project 目标允许有意建立独立的嵌套项目。
 
@@ -194,7 +203,7 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 根 AGENTS.md 维护任务方法、事实来源与实际检查命令。采用的文档与 Skills 必须指向选定资源。初始化保留资源副本，仅追加首次根指令入口，已有入口不同时须先审阅。这些设置由 Repo Seed 解释，不是所有 Agent 通用的配置标准。
 
-运行 `repo-seed init --dry-run` 审查资源写入，再运行 `repo-seed lint`。选择 i18n 时，使用 `repo-seed i18n check <pair>` 检查点名配对。暂存形式 `repo-seed i18n check --cached <pair>` 从索引读取配置与配对；普通 clone 通过 Git 历史恢复已提交的确认正文。Git driver 注册需要显式执行，遵循[合并驱动流程](modules/i18n/src/merge-setup.zh.md)。仅选择 Wiki 的初始化交付其配置、共享契约与 Pack，不交付 Skills、Notes 或共享文档规则。
+运行 `repo-seed init --dry-run` 审查资源写入，再运行 `repo-seed lint`。选择 i18n 时，使用 `repo-seed i18n check <pair>` 检查点名配对。暂存形式 `repo-seed i18n check --cached <pair>` 从索引读取配置与配对；普通 clone 通过 Git 历史恢复已提交的确认正文。Git driver 注册需要显式执行，遵循[合并驱动流程](modules/i18n/assets/references/i18n/merge-setup.zh.md)。仅选择 Wiki 的初始化交付其配置、共享契约与 Pack，不交付 Skills、Notes 或共享文档规则。
 
 <a id="specialized-operations"></a>
 
@@ -233,7 +242,7 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 任一语言都可先编辑。检查配对，审查并更新对侧，再一起确认两篇文档及其 sidecar。确认将精确的已审正文存入 Git 对象和快照 refs；缺失历史对象属于错误。显式简报要求配对不同步、完整且位于范围内；自动发现也拒绝损坏或不完整的记录。简报读取术语与确认正文，不读取提示词，也不翻译正文。可选 --apply 只写入符合条件的纯代码围栏变化，审查与确认仍是独立步骤。
 
-提示词检查读取两项选定输入，可在无配置时验证默认文件；提供无效配置会失败。检查验证渲染、响应章节及随包样例，不调用模型。[合并设置](modules/i18n/src/merge-setup.zh.md)维护显式 Git 注册、恢复与撤销。配对诊断标识相关源文、译文或 sidecar；语言链接问题保留原始行号，整对比较使用第 1 行。列表模式不输出文档问题，暂存模式保留文件与索引。结构检查不证明翻译忠实。
+提示词检查读取两项选定输入，可在无配置时验证默认文件；提供无效配置会失败。检查验证渲染、响应章节及随包样例，不调用模型。[合并设置](modules/i18n/assets/references/i18n/merge-setup.zh.md)维护显式 Git 注册、恢复与撤销。配对诊断标识相关源文、译文或 sidecar；语言链接问题保留原始行号，整对比较使用第 1 行。列表模式不输出文档问题，暂存模式保留文件与索引。结构检查不证明翻译忠实。
 
 <a id="notes-archives"></a>
 
@@ -279,10 +288,10 @@ pnpm run test:docs
 
 维护者安装工作区依赖后，可通过 `pnpm pack --pack-destination /tmp/belveth-package` 构建安装 tarball。
 
-验证 tarball 时，在测试宿主项目根目录安装：
+全局安装 tarball，再到有 Git 基线的测试仓库中运行 `repo-seed init` 和 `repo-seed lint`。
 
 ```sh
-npm install --save-dev /tmp/belveth-package/belveth-repo-seed-0.1.0.tgz
+npm install -g /tmp/belveth-package/belveth-repo-seed-0.1.1.tgz
 ```
 
 ### 维护本仓库

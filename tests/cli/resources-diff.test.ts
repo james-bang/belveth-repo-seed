@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -9,11 +9,15 @@ import { resourcePatch } from '../../modules/adoption/src/diff.ts';
 import { permissionSkip } from './permissions.ts';
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
-function host(t: TestContext, flags: string[] = []) {
+function host(t: TestContext, flags = ['--checks', 'docs'], withNotes = false) {
   const root = mkdtempSync(join(tmpdir(), 'seed resource diff '));
   t.after(() => rmSync(root, { recursive: true, force: true }));
+  if (withNotes) {
+    execFileSync('git', ['init', '--quiet'], { cwd: root });
+    execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--allow-empty', '--quiet', '-m', 'Baseline'], { cwd: root });
+  }
   const run = (args: string[], json = true) => {
-    const result = spawnSync(process.execPath, [cli, '--project', root, ...(json ? ['--json'] : []), ...args], { cwd: root, encoding: 'utf8' });
+    const result = spawnSync(process.execPath, [cli, '--project', root, ...(json ? ['--json'] : []), ...args], { cwd: root, env: { ...process.env, DSH_ARCHIVE_BASE_REF: 'HEAD' }, encoding: 'utf8' });
     assert.ifError(result.error);
     return { code: result.status, text: result.stdout, result: json ? JSON.parse(result.stdout) : undefined };
   };
@@ -80,7 +84,7 @@ test('capability expansion compares retained projection and newly selected mater
 });
 
 test('static comparison excludes host content and history while identifying custom bilingual inputs', t => {
-  const { root, run, config } = host(t, ['--checks', 'docs,wiki,notes,i18n', '--pack', 'codebase-wiki']);
+  const { root, run, config } = host(t, ['--checks', 'docs,wiki,notes,i18n', '--pack', 'codebase-wiki'], true);
   config(value => { value.i18n.terminology = 'terms/custom.md'; value.i18n.prompt = 'prompts/custom.md'; });
   mkdirSync(join(root, 'terms')); writeFileSync(join(root, 'terms/custom.md'), 'Host vocabulary\n');
   const git = (...args: string[]) => {
@@ -155,7 +159,7 @@ test('resource patches apply exactly for separated hunks, empty files and missin
 });
 
 test('resource comparisons do not prepare missing Notes state', t => {
-  const { root, run } = host(t, ['--checks', 'docs,notes']);
+  const { root, run } = host(t, ['--checks', 'docs,notes'], true);
   const manifest = join(root, '.agents/notes/archived/manifest.json');
   rmSync(manifest);
   assert.equal(run(['resources', 'diff']).code, 0);

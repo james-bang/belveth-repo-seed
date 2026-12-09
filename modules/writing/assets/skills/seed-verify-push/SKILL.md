@@ -26,10 +26,10 @@ git status --short --branch
 git rev-parse --show-toplevel
 ```
 
-2. For an ordinary push, verify the destination base and use the exact local source commit you intend to push, including commits ahead of an existing PR. For a new branch, establish the intended integration base with the host; a PR need not exist. For review of a published PR or a post-publication stack check, fetch and use its verified remote base and head. From the selected worktree root, invoke the installed CLI using the host’s package runner (shown for a local npm installation). In the Repo Seed source checkout, use `node dist/cli.js` as the executable.
+2. For an ordinary push, verify the destination base and use the exact local source commit you intend to push, including commits ahead of an existing PR. For a new branch, establish the intended integration base with the host; a PR need not exist. For review of a published PR or a post-publication stack check, fetch and use its verified remote base and head. Run the installed CLI or the host’s documented check from the selected worktree root. In the Repo Seed source checkout, use `node dist/cli.js` as the executable.
 
 ```sh
-npx --no-install repo-seed change-scope --base <verified-base-ref> --head <verified-head-ref>
+repo-seed change-scope --base <verified-base-ref> --head <verified-head-ref>
 ```
 
 Read the resolved base, head and unique merge-base OIDs. Stop if the command fails. `paths.committed` compares the merge base to the requested head; inspect their blobs for the before and after versions. Staged, unstaged and untracked paths belong to the current checkout (`worktreeHeadSha`), even when reviewing another head. Inspect HEAD versus index, index versus worktree, and untracked worktree bytes respectively. Paths are JSON strings and renames include both names. Re-run after a retarget, merge or stack rewrite and reassess which tests cover the new range.

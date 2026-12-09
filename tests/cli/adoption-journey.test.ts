@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -12,17 +12,19 @@ const cli = resolve(import.meta.dirname, '../../dist/cli.js');
 function host(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'seed journey '));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const run = (args: string[], explicit = true, cwd = root) => {
-    const result = spawnSync(process.execPath, [cli, ...(explicit ? ['--project', cwd] : []), '--json', ...args], { cwd, encoding: 'utf8' });
+  const run = (args: string[], explicit = true, cwd = root, variables: NodeJS.ProcessEnv = { DSH_ARCHIVE_BASE_REF: 'HEAD' }) => {
+    const result = spawnSync(process.execPath, [cli, ...(explicit ? ['--project', cwd] : []), '--json', ...args], { cwd, env: { ...process.env, ...variables }, encoding: 'utf8' });
     assert.ifError(result.error);
     return { code: result.status, result: JSON.parse(result.stdout) };
   };
-  return { root, run };
+  const git = (...args: string[]) => execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', ...args], { cwd: root });
+  return { root, run, git };
 }
 
 test('new hosts adopt only the requested capabilities and dry-run remains read-only', t => {
   const variants = [
-    { args: [], checks: ['docs'] },
+    { args: [], checks: ['docs', 'notes'] },
+    { args: ['--checks', 'docs'], checks: ['docs'] },
     { args: ['--pack', 'codebase-wiki'], checks: ['docs', 'wiki'] },
     { args: ['--checks', 'wiki', '--pack', 'codebase-wiki'], checks: ['wiki'] },
     { args: ['--checks', 'docs,notes'], checks: ['docs', 'notes'] },
@@ -31,10 +33,15 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     { args: ['--checks', 'docs,wiki,notes,i18n', '--pack', 'codebase-wiki'], checks: ['docs', 'wiki', 'notes', 'i18n'] },
   ];
   for (const { args, checks } of variants) {
-    const { root, run } = host(t);
+    const { root, run, git } = host(t);
+    if (checks.includes('notes')) {
+      git('init', '--quiet');
+      git('commit', '--allow-empty', '--quiet', '-m', 'Baseline');
+    }
+    const before = readdirSync(root);
     const preview = run(['init', ...args, '--dry-run']);
     assert.equal(preview.code, 0, JSON.stringify(preview));
-    assert.deepEqual(readdirSync(root), []);
+    assert.deepEqual(readdirSync(root), before);
     const delivered = run(['init', ...args]);
     assert.equal(delivered.code, 0);
     assert.deepEqual(delivered.result.guidance.checks, checks);
@@ -69,19 +76,64 @@ test('new hosts adopt only the requested capabilities and dry-run remains read-o
     }
     assert.equal(run(['init', ...args]).code, 0);
     assert.deepEqual(readFileSync(join(root, '.agents/repo-seed-config.yml')), configuration);
+    if (args.length === 0) {
+      assert.ok(delivered.result.guidance.nextSteps.finish.includes('Run repo-seed lint.'));
+      assert.equal(run(['lint']).code, 0);
+    }
     if (checks.length === 2 && checks.includes('docs') && checks.includes('wiki')) assert.equal(run(['lint', 'AGENTS.md']).code, 0);
   }
+});
+
+test('Notes init checks the worktree and lint baseline before creating resources', t => {
+  const { root, run, git } = host(t);
+  const local = { CI: undefined, DSH_ARCHIVE_BASE_REF: undefined };
+  const assertRejected = (options: string[], expected: RegExp, variables: NodeJS.ProcessEnv, project = root) => {
+    const before = readdirSync(project);
+    const rejected = run(['init', ...options], true, project, variables);
+    assert.equal(rejected.code, 2);
+    assert.match(rejected.result.failures[0].message, expected);
+    assert.match(rejected.result.failures[0].message, /--checks docs/);
+    assert.deepEqual(readdirSync(project), before);
+  };
+  assertRejected([], /Git worktree root/, local);
+  git('init', '--quiet');
+  assertRejected([], /Create the first Git commit/, local);
+  assertRejected(['--dry-run'], /Create the first Git commit/, local);
+  git('commit', '--allow-empty', '--quiet', '-m', 'Baseline');
+  assertRejected([], /DSH_ARCHIVE_BASE_REF/, { ...local, CI: 'true' });
+  assertRejected([], /usable Git baseline.*DSH_ARCHIVE_BASE_REF/, { ...local, DSH_ARCHIVE_BASE_REF: 'missing' });
+  const nested = join(root, 'nested');
+  mkdirSync(nested);
+  assertRejected([], /Git worktree root/, local, nested);
+  assert.equal(run(['init'], true, root, { CI: 'true', DSH_ARCHIVE_BASE_REF: 'HEAD' }).code, 0);
+  assert.equal(run(['lint'], true, root, local).code, 0);
+});
+
+test('Notes init preserves historical archive state on an unborn branch with an explicit baseline', t => {
+  const { root, run, git } = host(t);
+  git('init', '--quiet');
+  git('commit', '--allow-empty', '--quiet', '-m', 'Baseline');
+  assert.equal(run(['init']).code, 0);
+  git('add', '.');
+  git('commit', '--quiet', '-m', 'Adopt Notes');
+  const baseline = git('rev-parse', 'HEAD').toString().trim();
+  git('switch', '--orphan', 'fresh-branch');
+  assert.deepEqual(readdirSync(root), ['.git']);
+  const rejected = run(['init'], true, root, { DSH_ARCHIVE_BASE_REF: baseline });
+  assert.equal(rejected.code, 2);
+  assert.match(rejected.result.failures[0].message, /restore and verify its archive state/);
+  assert.deepEqual(readdirSync(root), ['.git']);
 });
 
 test('handoff previews delivery, preserves root instructions and exposes actual lint coverage', t => {
   const { root, run } = host(t);
   writeFileSync(join(root, 'AGENTS.md'), '# Host instructions\n\nKeep this policy.\n');
   const invokeText = (...args: string[]) => spawnSync(process.execPath, [cli, ...args], { cwd: root, encoding: 'utf8' });
-  const preview = invokeText('init', '--dry-run');
+  const preview = invokeText('init', '--checks', 'docs', '--dry-run');
   assert.equal(preview.status, 0);
   assert.match(preview.stdout, /Preview \(no files written\): 0 created/);
   assert.match(preview.stdout, /After creating resources, next steps/);
-  const steps = run(['init', '--dry-run']).result.guidance.nextSteps;
+  const steps = run(['init', '--checks', 'docs', '--dry-run']).result.guidance.nextSteps;
   const handoff = preview.stdout.split('After creating resources, next steps:\n\n')[1];
   assert.ok(handoff);
   assert.deepEqual(handoff.trimEnd().split('\n'), [
@@ -97,7 +149,7 @@ test('handoff previews delivery, preserves root instructions and exposes actual 
     'passed',
   ]);
   assert.equal(existsSync(join(root, '.agents')), false);
-  const initialized = invokeText('init');
+  const initialized = invokeText('init', '--checks', 'docs');
   assert.equal(initialized.status, 0);
   assert.match(initialized.stdout, /Resource delivery: \d+ created, 0 preserved/);
   assert.match(initialized.stdout, /Root instructions: appended/);
@@ -192,7 +244,7 @@ test('init rejects incomplete enabled Docs configuration before writing', t => {
 
 test('implicit nested init points to the existing project while an explicit nested target is permitted', t => {
   const { root, run } = host(t);
-  assert.equal(run(['init']).code, 0);
+  assert.equal(run(['init', '--checks', 'docs']).code, 0);
   const nested = join(root, 'docs with spaces');
   mkdirSync(nested);
   const missing = run(['lint'], false, nested);
@@ -201,21 +253,21 @@ test('implicit nested init points to the existing project while an explicit nest
   const implicit = run(['init'], false, nested);
   assert.equal(implicit.code, 2);
   assert.deepEqual(readdirSync(nested), []);
-  assert.equal(run(['init'], true, nested).code, 0);
+  assert.equal(run(['init', '--checks', 'docs'], true, nested).code, 0);
   assert.ok(existsSync(join(nested, '.agents/repo-seed-config.yml')));
 });
 
-test('argument-free help leads to docs without requiring any host files', t => {
+test('argument-free help shows the default capabilities without requiring any host files', t => {
   const { root } = host(t);
   const result = spawnSync(process.execPath, [cli], { cwd: root, encoding: 'utf8' });
   assert.equal(result.status, 0);
-  assert.match(result.stdout, /Start with init for existing docs/);
+  assert.match(result.stdout, /Run repo-seed init to enable docs and notes/);
   assert.deepEqual(readdirSync(root), []);
 });
 
 test('an inaccessible ancestor configuration cannot silently create a nested project', { skip: permissionSkip }, t => {
   const { root, run } = host(t);
-  assert.equal(run(['init']).code, 0);
+  assert.equal(run(['init', '--checks', 'docs']).code, 0);
   const nested = join(root, 'child');
   mkdirSync(nested);
   const protectedDirectory = join(root, '.agents');
@@ -225,6 +277,6 @@ test('an inaccessible ancestor configuration cannot silently create a nested pro
     assert.equal(result.code, 2);
     assert.match(JSON.stringify(result.result), /EACCES/);
     assert.deepEqual(readdirSync(nested), []);
-    assert.equal(run(['init'], true, nested).code, 0);
+    assert.equal(run(['init', '--checks', 'docs'], true, nested).code, 0);
   } finally { chmodSync(protectedDirectory, 0o755); }
 });

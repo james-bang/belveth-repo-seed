@@ -168,7 +168,10 @@ test('init and explicit relocation preserve custom inputs, host comments and rec
   const initialized = spawnSync(process.execPath, [resolve(import.meta.dirname, '../../../dist/cli.js'), '--project', root, 'init'], { cwd: tmpdir(), encoding: 'utf8' });
   assert.equal(initialized.status, 0, initialized.stderr);
   assert.deepEqual(readFileSync(configPath), config);
-  assert.equal(readdirSync(join(root, '.agents/references/i18n')).length, 9);
+  assert.deepEqual(
+    readdirSync(join(root, '.agents/references/i18n')).sort(),
+    readdirSync(resolve(import.meta.dirname, '../assets/references/i18n')).sort(),
+  );
   const before = invoke('check-prompt', '--snapshot');
   assert.equal(before.status, 0, before.stderr);
   assert.match(before.stdout, /MIGRATED_CUSTOM_TEMPLATE/);

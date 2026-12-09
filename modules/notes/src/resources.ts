@@ -11,12 +11,14 @@ export function noteResources(root: string): Map<string, Buffer> {
     const notes = projectPath(root, '.agents/notes');
     let existing = existsSync(notes) && readdirSync(notes, { recursive: true }).length > 0;
     if (existsSync(join(root, '.git'))) {
-      const head = spawnSync('git', ['rev-parse', '--verify', '--quiet', 'HEAD'], { cwd: root, encoding: 'utf8' });
-      if (head.error) throw head.error;
-      if (head.status === 0) {
-        const baseline = process.env.DSH_ARCHIVE_BASE_REF ?? 'HEAD';
-        existing ||= runGit(root, ['ls-tree', '-r', '--name-only', baseline, '--', '.agents/notes'], 'reading the Notes baseline').length > 0;
-      } else if (head.status !== 1) throw new Error(head.stderr);
+      let baseline = process.env.DSH_ARCHIVE_BASE_REF;
+      if (baseline === undefined) {
+        const head = spawnSync('git', ['rev-parse', '--verify', '--quiet', 'HEAD'], { cwd: root, encoding: 'utf8' });
+        if (head.error) throw head.error;
+        if (head.status === 0) baseline = 'HEAD';
+        else if (head.status !== 1) throw new Error(head.stderr);
+      }
+      if (baseline !== undefined) existing ||= runGit(root, ['ls-tree', '-r', '--name-only', baseline, '--', '.agents/notes'], 'reading the Notes baseline').length > 0;
     }
     if (existing) throw new Error(`${manifest} is missing from an existing Notes tree; restore and verify its archive state before init`);
   }

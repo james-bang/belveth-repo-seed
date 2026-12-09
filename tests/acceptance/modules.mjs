@@ -87,6 +87,8 @@ export const sample: ModuleDefinition = {
         if (id === 'docs') {
           const notesHost = join(host, 'notes-host');
           mkdirSync(notesHost);
+          run(notesHost, 'git', 'init', '--quiet');
+          run(notesHost, 'git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--allow-empty', '-m', 'Baseline');
           run(host, join(host, 'node_modules/.bin/repo-seed'), '--project', notesHost, 'init', '--checks', 'notes');
           const writing = readFileSync(join(notesHost, '.agents/skills/seed-maintain-docs/SKILL.md'), 'utf8');
           assert.doesNotMatch(writing, /repo-seed docs budgets/);

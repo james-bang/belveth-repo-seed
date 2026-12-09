@@ -12,6 +12,8 @@ A docs-first adopter needs the README, command hints and actual initialization d
 
 ## Decision
 
+The [portable adoption decision](../../../../docs/designs/portable-adoption.md) updates the default selection and link targets for newer builds. The installation paths and first-use defaults below describe 0.1.0.
+
 The README installs a maintainer-provided tarball as a host-local development dependency. Delivered source links resolve through `node_modules/@belveth/repo-seed` in the host, and its lockfile records the dependency tree for repeated installation.
 
 The [README](../../../../README.md) gives the first installation. The installed [guide](../../../../GUIDE.md) includes a reproducible first-use example, configuration and operations.

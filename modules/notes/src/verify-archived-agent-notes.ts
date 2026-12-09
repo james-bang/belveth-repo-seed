@@ -1,6 +1,6 @@
 /** Verify and append-seal the frozen Agent Note archive. */
 
-import { checkResult, type Result } from '../../result.ts'
+import { checkResult, message, type Result } from '../../result.ts'
 import { runGit } from '../../workspace/src/git.ts'
 import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -78,6 +78,30 @@ function readArchiveBaseline(root: string, ref: string): ArchiveManifest {
   }
 }
 
+function requireGitWorktreeRoot(root: string) {
+  if (realpathSync(runGit(root, ['rev-parse', '--show-toplevel'], 'locate Git root').toString().trim()) !== realpathSync(root)) throw new Error('--project must name the Git worktree root')
+}
+
+export function validateNotesInit(root: string): void {
+  const docsOnly = 'For a new project, use --checks docs to adopt documentation only.'
+  try {
+    requireGitWorktreeRoot(root)
+  } catch (cause) {
+    throw new Error(`Notes requires a Git worktree root. Run init from the root of a Git repository. ${docsOnly} ${message(cause)}`, { cause })
+  }
+  const base = process.env.DSH_ARCHIVE_BASE_REF
+  if (process.env.CI && base === undefined) {
+    throw new Error(`Notes requires a trusted Git baseline in CI. Set DSH_ARCHIVE_BASE_REF to a trusted pre-change commit. ${docsOnly}`)
+  }
+  try {
+    readArchiveBaseline(root, base ?? 'HEAD')
+  } catch (cause) {
+    const fix = base === undefined ? 'Create the first Git commit if the repository is new.'
+      : 'Set DSH_ARCHIVE_BASE_REF to a trusted pre-change commit available in this worktree.'
+    throw new Error(`Notes requires a usable Git baseline. ${fix} ${docsOnly} ${message(cause)}`, { cause })
+  }
+}
+
 export function checkArchive(root: string, base?: string): Result {
   return verifyArchive(root, { kind: 'check', base })
 }
@@ -90,7 +114,7 @@ function verifyArchive(root: string, mode: ArchiveMode): Result {
   const manifestPath = resolve(root, archiveDirectory, 'manifest.json')
   const { artifacts, errors } = readArchiveArtifacts(root)
 
-  if (realpathSync(runGit(root, ['rev-parse', '--show-toplevel'], 'locate Git root').toString().trim()) !== realpathSync(root)) throw new Error('--project must name the Git worktree root')
+  requireGitWorktreeRoot(root)
 
   const base = mode.base ?? process.env.DSH_ARCHIVE_BASE_REF
   if (process.env.CI && base === undefined) throw new Error('Notes archive requires an explicit trusted --base commit')

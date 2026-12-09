@@ -1,6 +1,6 @@
 {
   "name": "@belveth/repo-seed",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Repository collaboration rules, Skills, project knowledge scaffolding and maintenance checks",
   "type": "module",
   "license": "GPL-3.0-or-later",
@@ -27,6 +27,9 @@
     "NOTICE",
     "README.md",
     "README.zh.md",
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh.md",
+    "CONTRIBUTING.i18n.yaml",
     "GUIDE.md",
     "GUIDE.zh.md",
     "GUIDE.i18n.yaml",

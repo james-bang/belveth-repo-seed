@@ -35,7 +35,6 @@ i18n:
     - modules/notes/assets/references/notes/**/*.md
     - modules/writing/assets/references/documentation-standard.md
     - modules/i18n/assets/references/i18n/*.md
-    - modules/i18n/src/merge-setup.md
   ignore:
     - .agents/notes/archived/**
     - "**/node_modules/**"

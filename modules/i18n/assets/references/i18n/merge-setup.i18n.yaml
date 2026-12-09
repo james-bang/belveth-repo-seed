@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm modules/i18n/assets/references/i18n/merge-setup.md
+merge-setup.md: 2ec00136a71e421e3b82594565100166bd4c0aea
+merge-setup.zh.md: c55c19bbad883d0c67b07ed191fc5c7e8c64a0dc

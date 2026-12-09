@@ -30,7 +30,7 @@ The active lifecycle tree is the working inventory: browse its lifecycle/class f
 
 ## Classification
 
-Each Agent Note belongs to one path-encoded class from the closed set in [`agent-note-tree.ts`](../../../src/agent-note-tree.ts); the classification gate rejects other folders. Adding a class requires updating the canonical set and this section.
+Each Agent Note belongs to one path-encoded class from the closed set below. Notes checks reject other folders.
 
 | Class | What it covers |
 |---|---|
@@ -49,7 +49,7 @@ Archive an implemented Agent Note when the shipped decision is complete and its 
 
 The archive is path-encoded as `archived/{class}/yyyy-mm-dd-topic-title.md`; `implemented` is deliberately absent because only implemented notes can enter it. Move the primary record and all same-stem attachments together, keep `decision_status: implemented` and add `archive_date: YYYY-MM-DD` to the primary frontmatter. Repair or delete active inbound links. Preserve the text of the primary record apart from its archive date.
 
-Once sealed, every archived file is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. [`verify-archived-agent-notes`](../../../src/verify-archived-agent-notes.ts) enforces the closed class tree, primary records with opaque attachments, new records’ archive metadata, and the append-only SHA-256 manifest against a trusted pre-change commit. Sealed records cannot gain attachments. Frozen history preserves evidence without the factual, translation, and link maintenance cost of active guidance. Continuing ordinary checks or allowing factual refreshes would recreate that burden and blur historical truth; deleting every completed note would erase useful evidence. Search the archive explicitly when investigating history rather than treating it as the active decision inventory.
+Once sealed, every archived file is permanently frozen. Do not edit, translate, reformat, update, move, or delete it, and do not treat it as authority for current behavior. Documentation gates skip archived sources, including their outbound links; active prose may still link into an archived note when it intentionally cites history. Notes archive checks enforce the closed class tree, primary records with opaque attachments, new records’ archive metadata, and the append-only SHA-256 manifest against a trusted pre-change commit. Sealed records cannot gain attachments. Frozen history preserves evidence without the factual, translation, and link maintenance cost of active guidance. Continuing ordinary checks or allowing factual refreshes would recreate that burden and blur historical truth; deleting every completed note would erase useful evidence. Search the archive explicitly when investigating history rather than treating it as the active decision inventory.
 
 <a id="when-to-write-one"></a>
 
@@ -81,7 +81,7 @@ Full Notes exit requires no active records, no current archived artifacts, no cu
 
 ## The file format
 
-An active Agent Note is an OKF Markdown document with YAML frontmatter. [Notes lint](../../../src/verify-agent-note-format.ts) checks its metadata against the lifecycle directory and checks the required body sections.
+An active Agent Note is an OKF Markdown document with YAML frontmatter. `repo-seed lint` checks its metadata against the lifecycle directory and checks the required body sections.
 
 ### Frontmatter
 

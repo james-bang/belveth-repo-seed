@@ -2,8 +2,8 @@ import { parse as parseYaml } from 'yaml';
 import { readHostConfig, writeHostConfig, writeDocsConfig, removeConfigSection } from '../../helpers/config.ts';
 /** Exercise manual i18n scope changes, Git ownership, withdrawal and readoption on adopted hosts. */
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { basename, join } from 'node:path'
 
 import { businessTask, checkpoint, forkHost, hostState, preflight, recordLifecycle, type LifecycleHost } from './lifecycle-host.ts'
 import { disableRule, selectChecks } from './lifecycle-host.ts'
@@ -156,7 +156,7 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   const configBefore = read(host, '.agents/repo-seed-config.yml')
   const routingBefore = read(host, 'AGENTS.md')
   const shared = [...host.stableFiles.keys()].filter(path => path.startsWith('.agents/references/i18n/'))
-  assert.equal(shared.length, 9)
+  assert.deepEqual(shared.map(path => basename(path)).sort(), readdirSync(join(host.seed, 'modules/i18n/assets/references/i18n')).sort())
   for (const path of shared) {
     if (host.stableFiles.has(path)) assert.ok(readFileSync(join(host.root, path)).equals(host.stableFiles.get(path)!))
   }

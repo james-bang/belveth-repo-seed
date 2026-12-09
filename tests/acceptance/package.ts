@@ -10,6 +10,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:pat
 import { readMaterials } from '../../cli/delivery.ts'
 import { anchorCache, findViolations } from '../../modules/docs/src/checks/verify-md-links.ts'
 import { packCli } from './adoption/package-install.ts'
+import { verifyPortableGlobal } from './adoption/portable-global.ts'
 import type { Root } from 'mdast'
 import type { Result } from '../../modules/result.ts'
 import { parse as parseYaml } from 'yaml'
@@ -30,8 +31,8 @@ const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev
 let complete = false
 let tarballSha256 = ''
 const wikiChecks: string[] = []
-function run(label: string, cwd: string, command: string[], expected = 0, diagnostic?: string): string {
-  const result = spawnSync(command[0]!, command.slice(1), { cwd, env, encoding: 'utf8' })
+function run(label: string, cwd: string, command: string[], expected = 0, diagnostic?: string, environment: NodeJS.ProcessEnv = env): string {
+  const result = spawnSync(command[0]!, command.slice(1), { cwd, env: environment, encoding: 'utf8' })
   if (result.error) throw result.error
   const output = result.stdout + result.stderr
   results.push({ label, status: result.status, output })
@@ -120,6 +121,7 @@ try {
   mkdirSync(host); mkdirSync(installer)
   const tarball = packCli(join(directory, 'package'))
   tarballSha256 = createHash('sha256').update(readFileSync(tarball)).digest('hex')
+  verifyPortableGlobal(directory, tarball, env, run)
   run('npm installs tarball without build scripts', installer, ['npm', 'install', '--ignore-scripts', '--no-audit', '--no-fund', tarball])
   const pkg = join(installer, 'node_modules/@belveth/repo-seed')
   const cli = join(pkg, 'dist/cli.js')
@@ -178,9 +180,9 @@ try {
   const originalHostRules = '# Host instructions\n\nPreserve the project rules.\n'
   writeFileSync(join(minimal, 'AGENTS.md'), originalHostRules)
   const minimalRun = (label: string, args: string[], expected = 0, diagnostic?: string) => run(label, minimal, ['npx', '--no-install', 'repo-seed', ...args], expected, diagnostic)
-  minimalRun('quick-start dry run', ['init', '--dry-run'])
+  minimalRun('Docs-only dry run without Git', ['init', '--checks', 'docs', '--dry-run'])
   assert.ok(!existsSync(join(minimal, 'docs')))
-  minimalRun('quick-start seed', ['init'])
+  minimalRun('Docs-only init without Git', ['init', '--checks', 'docs'])
   const docsMaterials = readMaterials(seed, ['docs'])
   for (const skill of ['seed-design-agent-tools', 'seed-review-code']) {
     const path = join('.agents/skills', skill, 'SKILL.md')
@@ -189,7 +191,7 @@ try {
   assert.ok(!existsSync(join(minimal, 'docs')), 'shared rules must leave host docs to the project')
   const hostRules = readFileSync(join(minimal, 'AGENTS.md'), 'utf8')
   assert.ok(hostRules.startsWith(originalHostRules))
-  for (const file of ['README.md', 'README.zh.md', 'GUIDE.md', 'GUIDE.zh.md']) {
+  for (const file of ['GUIDE.md', 'GUIDE.zh.md']) {
     const entry = readFileSync(join(pkg, file), 'utf8').match(/```markdown\n([\s\S]*?)\n```/)?.[1]
     assert.ok(entry && hostRules.includes(entry), `${file} must show the generated docs module section`)
   }
@@ -205,7 +207,7 @@ try {
     const configPath = join(interrupted, '.agents/repo-seed-config.yml')
     const failed = '.agents/skills/seed-design-agent-tools/SKILL.md'
     assert.ok(!existsSync(configPath) && !existsSync(join(interrupted, failed)))
-    const child = spawnSync(process.execPath, ['--require', join(seed, 'tests/acceptance/fixtures/root-entry-interruption.cjs'), cli, '--project', interrupted, '--json', 'init'], {
+    const child = spawnSync(process.execPath, ['--require', join(seed, 'tests/acceptance/fixtures/root-entry-interruption.cjs'), cli, '--project', interrupted, '--json', 'init', '--checks', 'docs'], {
       cwd: interrupted, env: { ...env, SEED_ENTRY_ROOT: interrupted, SEED_ENTRY_PHASE: phase }, encoding: 'utf8',
     })
     if (child.error) throw child.error
@@ -230,7 +232,7 @@ try {
       assert.equal(compared.resources.entries[0].state, 'different')
       rmSync(join(interrupted, failed))
     }
-    run('abandoned lock blocks actual retry', interrupted, [process.execPath, cli, '--project', interrupted, 'init'], 2, 'EEXIST')
+    run('abandoned lock blocks actual retry', interrupted, [process.execPath, cli, '--project', interrupted, 'init', '--checks', 'docs'], 2, 'EEXIST')
     rmSync(lock)
     const operationTemporaries = readdirSync(interrupted).filter(name => !beforeNames.has(name) && /^\.repo-seed-agent-entry\.[\da-f-]{36}\.tmp$/.test(name))
     assert.equal(operationTemporaries.length, phase === 'temporary' || phase === 'published-new' ? 1 : 0)
@@ -239,8 +241,8 @@ try {
       assert.deepEqual(readFileSync(temporary), phase === 'temporary' ? Buffer.from(rootPolicy).subarray(0, 5) : rootBytes)
       rmSync(temporary)
     }
-    run('preview after inspected interruption recovery', interrupted, [process.execPath, cli, '--project', interrupted, 'init', '--dry-run'])
-    const recovered = JSON.parse(run('retry installed init after inspected recovery', interrupted, [process.execPath, cli, '--project', interrupted, '--json', 'init']))
+    run('preview after inspected interruption recovery', interrupted, [process.execPath, cli, '--project', interrupted, 'init', '--checks', 'docs', '--dry-run'])
+    const recovered = JSON.parse(run('retry installed init after inspected recovery', interrupted, [process.execPath, cli, '--project', interrupted, '--json', 'init', '--checks', 'docs']))
     assert.equal(recovered.agentEntry.written, !published)
     assert.deepEqual(parseYaml(readFileSync(configPath, 'utf8')).checks, ['docs'])
     const final = readFileSync(join(interrupted, 'AGENTS.md'))
@@ -356,8 +358,11 @@ try {
   run('different caller Git does not capture target writes', seed, [process.execPath, cli, '--project', worktree, 'i18n', 'confirm', 'README.md'])
   const full = join(directory, 'default host')
   mkdirSync(full)
-  symlinkSync(join(installer, 'node_modules'), join(full, 'node_modules'), 'dir')
   const fullRun = (label: string, args: string[], expected = 0, diagnostic?: string) => run(label, directory, [process.execPath, cli, '--project', full, ...args], expected, diagnostic)
+  run('initialize full host', full, ['git', 'init', '-b', 'main'])
+  run('full host author', full, ['git', 'config', 'user.name', 'CLI acceptance'])
+  run('full host email', full, ['git', 'config', 'user.email', 'cli@example.invalid'])
+  run('establish full host baseline', full, ['git', 'commit', '--allow-empty', '-m', 'baseline'])
   const beforeDry = inventory(full)
   fullRun('default seed dry run', ['init', '--checks', 'docs,wiki,notes,i18n', '--pack', 'codebase-wiki', '--dry-run'])
   assert.deepEqual(inventory(full), beforeDry)
@@ -365,10 +370,6 @@ try {
   assert.match(readFileSync(join(full, 'AGENTS.md'), 'utf8'), /repo-seed:entry:start/)
   const templateNames = new Set(initTemplates.map(path => basename(path)))
   assert.deepEqual(Object.keys(inventory(full)).filter(path => templateNames.has(basename(path))), [], 'init templates must stay in the package')
-  writeFileSync(join(full, '.gitignore'), 'node_modules/\n')
-  run('initialize full host', full, ['git', 'init', '-b', 'main'])
-  run('full host author', full, ['git', 'config', 'user.name', 'CLI acceptance'])
-  run('full host email', full, ['git', 'config', 'user.email', 'cli@example.invalid'])
   run('stage full host', full, ['git', 'add', '.'])
   run('commit full host', full, ['git', 'commit', '-m', 'adopt resources'])
   const initial = inventory(full)

@@ -1,6 +1,6 @@
 # Translation prompt (pipeline asset)
 
-本文件提供完整文档的双向翻译提示词模板。[可执行实现](../../../src/translation-prompt.ts) 提供渲染、请求组装与响应解析 API；`repo-seed i18n check-prompt` 检查两个方向和仓库内示例。它不调用模型服务。日常翻译按 [translation-rules.md](translation-rules.md) 执行。
+本文件提供完整文档的双向翻译提示词模板。运行 `repo-seed i18n check-prompt`，可用本地样例检查两个方向的渲染与响应解析。日常翻译按 [translation-rules.md](translation-rules.md) 执行。
 
 `## 模板正文` 的四反引号文本围栏内是系统消息模板；渲染器替换三个受支持的占位符，因此本文件不参与双语配对（见 [README.md](maintenance.md)）。渲染时把 [terminology.md](terminology.md) 的完整内容填入 `{{terminology}}`，不自动注入其他仓库文件。[style-samples.md](style-samples.md) 用于人工校准语体；模板内 Examples 说明典型错误，不能覆盖源文含义、结构和术语。以下约定是实现的兼容协议；修改模板会改变翻译行为，需经过正常评审和验证。
 

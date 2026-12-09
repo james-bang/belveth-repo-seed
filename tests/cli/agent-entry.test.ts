@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -11,7 +11,7 @@ function host(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'root entry host '));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const run = (...args: string[]) => {
-    const output = spawnSync(process.execPath, [cli, '--project', root, '--json', ...args], { encoding: 'utf8' });
+    const output = spawnSync(process.execPath, [cli, '--project', root, '--json', ...args], { encoding: 'utf8', env: { ...process.env, DSH_ARCHIVE_BASE_REF: 'HEAD' } });
     assert.ifError(output.error);
     return { code: output.status, result: JSON.parse(output.stdout) };
   };
@@ -24,10 +24,10 @@ function host(t: TestContext) {
 
 test('public init previews full root diff, creates root and repeats without changing user files', t => {
   const { root, run, snapshot } = host(t);
-  const preview = run('init', '--dry-run'); assert.equal(preview.code, 0);
+  const preview = run('init', '--checks', 'docs', '--dry-run'); assert.equal(preview.code, 0);
   assert.equal(preview.result.agentEntry.action, 'create'); assert.equal(preview.result.agentEntry.written, false);
   assert.match(preview.result.agentEntry.diff, /\+<!-- repo-seed:entry:start -->/); assert.deepEqual(readdirSync(root), []);
-  const created = run('init'); assert.equal(created.code, 0, JSON.stringify(created));
+  const created = run('init', '--checks', 'docs'); assert.equal(created.code, 0, JSON.stringify(created));
   assert.equal(created.result.agentEntry.written, true);
   assert.ok(!created.result.entries.some((entry: any) => entry.path === 'AGENTS.md'));
   const before = snapshot(); const repeated = run('init');
@@ -42,9 +42,13 @@ test('init delivers decision lookup, default writing rules and archive guidance 
   const archiveProcedure = '.agents/references/notes/archiving.md';
   for (const checks of ['docs', 'docs,notes']) {
     const { root, run } = host(t);
+    const notesSelected = checks === 'docs,notes';
+    if (notesSelected) {
+      execFileSync('git', ['init', '--quiet'], { cwd: root });
+      execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--allow-empty', '--quiet', '-m', 'Baseline'], { cwd: root });
+    }
     const result = run('init', '--checks', checks);
     assert.equal(result.code, 0, JSON.stringify(result));
-    const notesSelected = checks === 'docs,notes';
     const entry = readFileSync(join(root, 'AGENTS.md'), 'utf8');
     assert.match(entry, /^### Enabled modules\n\n<!-- repo-seed:module:docs:start -->\n\n#### `docs`$/m);
     const expectedMarkers = checks.split(',').flatMap(id => [
@@ -74,7 +78,7 @@ test('automatic append retains original BOM, mixed line endings and file permiss
   const { root, run, write } = host(t);
   const original = Buffer.from('\uFEFF# 宿主\r\n\r\n原有政策。\nExtra policy');
   write('AGENTS.md', original); chmodSync(join(root, 'AGENTS.md'), 0o640);
-  const result = run('init'); assert.equal(result.code, 0);
+  const result = run('init', '--checks', 'docs'); assert.equal(result.code, 0);
   assert.equal(result.result.agentEntry.action, 'append');
   assert.deepEqual(readFileSync(join(root, 'AGENTS.md')).subarray(0, original.length), original);
   assert.equal(statSync(join(root, 'AGENTS.md')).mode & 0o777, 0o640);
@@ -82,10 +86,10 @@ test('automatic append retains original BOM, mixed line endings and file permiss
 
 test('matching manual instructions remain unchanged and unclaimed', t => {
   const { root, run, write } = host(t);
-  const preview = run('init', '--dry-run');
+  const preview = run('init', '--checks', 'docs', '--dry-run');
   const original = '# Host\n\nKeep this.\n\n' + preview.result.guidance.rootInstructions.snippet + '\n';
   write('AGENTS.md', original);
-  const result = run('init'); assert.equal(result.code, 0);
+  const result = run('init', '--checks', 'docs'); assert.equal(result.code, 0);
   assert.equal(result.result.agentEntry.action, 'preserve');
   assert.match(result.result.agentEntry.reason, /manual/);
   assert.equal(readFileSync(join(root, 'AGENTS.md'), 'utf8'), original);
@@ -93,7 +97,7 @@ test('matching manual instructions remain unchanged and unclaimed', t => {
 
 test('different root blocks stop before resource repair; explicit opt-out retains the edited root', t => {
   const { root, run, write, snapshot } = host(t);
-  assert.equal(run('init').code, 0);
+  assert.equal(run('init', '--checks', 'docs').code, 0);
   const altered = readFileSync(join(root, 'AGENTS.md'), 'utf8').replace("through the host's documented check.", 'with host approval.');
   write('AGENTS.md', altered);
   const missing = '.agents/skills/seed-design-agent-tools/SKILL.md'; rmSync(join(root, missing));
@@ -111,7 +115,7 @@ test('different root blocks stop before resource repair; explicit opt-out retain
 test('changing the Wiki root or capabilities does not add a second entry', t => {
   for (const wiki of [true, false]) {
     const { root, run, write, snapshot } = host(t);
-    const first = run('init', ...(wiki ? ['--checks', 'wiki', '--pack', 'codebase-wiki'] : []));
+    const first = run('init', '--checks', wiki ? 'wiki' : 'docs', ...(wiki ? ['--pack', 'codebase-wiki'] : []));
     assert.equal(first.code, 0);
     write('AGENTS.md', first.result.guidance.rootInstructions.snippet + '\n');
     write('.agents/repo-seed-config.yml', stringify({ checks: ['wiki'], content: { dir: 'new/knowledge' }, pack: 'codebase-wiki' }));
@@ -131,9 +135,10 @@ test('root companions and active root i18n selection block mutations without exp
       docs: { include: ['AGENTS.md'], ignore: [], budgets: {} },
       i18n: { include: ['AGENTS.md'], ignore: [], excluded: [] },
     }));
-    const before = snapshot(); const result = run('init'); assert.equal(result.code, 2);
+    const options = existingCompanion ? ['--checks', 'docs'] : [];
+    const before = snapshot(); const result = run('init', ...options); assert.equal(result.code, 2);
     assert.match(result.result.agentEntry.reason, /bilingual/); assert.deepEqual(snapshot(), before);
-    assert.equal(run('init', '--no-agent-entry').code, 0);
+    assert.equal(run('init', ...options, '--no-agent-entry').code, 0);
     assert.equal(readFileSync(join(root, 'AGENTS.md'), 'utf8'), '# Host\n\nKeep policy.\n');
     assert.equal(existsSync(join(root, 'wiki')), false); assert.equal(existsSync(join(root, '.agents/notes')), false);
     if (existingCompanion) assert.deepEqual(parse(readFileSync(join(root, '.agents/repo-seed-config.yml'), 'utf8')).checks, ['docs']);
@@ -143,8 +148,8 @@ test('root companions and active root i18n selection block mutations without exp
 test('root symlinks are rejected by default while explicit opt-out does not inspect them', { skip: process.platform === 'win32' }, t => {
   const { root, run } = host(t);
   symlinkSync('/nonexistent-root', join(root, 'AGENTS.md'));
-  assert.equal(run('init').code, 2); assert.equal(existsSync(join(root, '.agents')), false);
-  assert.equal(run('init', '--no-agent-entry').code, 0); assert.ok(statSync(join(root, '.agents')).isDirectory());
+  assert.equal(run('init', '--checks', 'docs').code, 2); assert.equal(existsSync(join(root, '.agents')), false);
+  assert.equal(run('init', '--checks', 'docs', '--no-agent-entry').code, 0); assert.ok(statSync(join(root, '.agents')).isDirectory());
 });
 
 test('manual init explains the missing i18n scope and automatic init reports the same handoff on failure', t => {

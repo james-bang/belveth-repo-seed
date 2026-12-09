@@ -21,7 +21,9 @@ Find setup details, configuration, commands and development instructions. Start 
 
 ## Installation details
 
-If your project already uses Repo Seed, review its [configuration](#configure-checks). You can start with the documents you have and [add Wiki, Notes or bilingual maintenance](#add-capabilities) later.
+The default selection enables Docs and Notes. Notes needs a trusted Git commit as a baseline. After `git init`, make your first commit before running `repo-seed init`. For documentation checks alone, run `repo-seed init --checks docs`. This works in a directory without Git history.
+
+If your project already uses Repo Seed, review its [configuration](#configure-checks). See [adopt more capabilities](#add-capabilities) to extend an existing selection.
 
 To start with an Agent, give it this instruction.
 
@@ -43,7 +45,7 @@ The generated entry lists selected modules under Enabled modules. The example be
 #### `docs`
 
 - Follow the [documentation workflow](.agents/skills/seed-maintain-docs/SKILL.md) when editing project documentation.
-- Verify documentation changes with `npx --no-install repo-seed lint`, directly or through the host's documented check.
+- Verify documentation changes with `repo-seed lint`, directly or through the host's documented check.
 
 <!-- repo-seed:module:docs:end -->
 ```
@@ -61,26 +63,26 @@ mkdir -p docs
 printf '# Agent instructions\n\nKeep the project setup guide in docs/setup.md.\n' > AGENTS.md
 printf '# Example project\n\nSee the [setup guide](docs/install.md).\n' > README.md
 printf '# Setup guide\n\nRun the project from its root directory.\n' > docs/setup.md
-npx --no repo-seed init --dry-run
+repo-seed init --checks docs --dry-run
 ```
 
 Review the preview, then initialize the example and run lint. The link finding exits `1`.
 
 ```sh
-npx --no repo-seed init
-npx --no repo-seed lint
+repo-seed init --checks docs
+repo-seed lint
 ```
 
 Change the link in `README.md` from `docs/install.md` to `docs/setup.md`. Run the check again. It reports `passed` and exits `0`.
 
 ```sh
-npx --no repo-seed lint
+repo-seed lint
 ```
 
 ```text
 Root instructions: appended (AGENTS.md)
 README.md:3:1 md-links/target: docs/install.md: target does not exist
-passed: 25 files checked
+passed: … files checked
 ```
 
 <a id="capabilities"></a>
@@ -109,11 +111,11 @@ Run `repo-seed init --help` to see the capabilities in this installation. The Wi
 
 For a new host adopting the complete combination, ensure a trusted Git commit exists before checking Notes. In a new Git repository, establish an initial baseline before adopting resources; an existing project can use its existing trusted history. `git init` alone does not create `HEAD`.
 
-With no Repo Seed configuration, `npx --no-install repo-seed init --pack codebase-wiki` selects docs and wiki. Select the full combination explicitly with `npx --no-install repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki`. Use `--checks docs,notes` for monolingual Notes, `--checks docs,i18n` for bilingual maintenance, or `--checks wiki --pack codebase-wiki` for Wiki only. To extend an existing selection, review and merge the [configuration](#configure-checks), preview with `init --dry-run`, then init the missing resources. Existing files and configuration remain unchanged.
+With no Repo Seed configuration, `repo-seed init --pack codebase-wiki` selects docs and wiki. Select the full combination explicitly with `repo-seed init --checks docs,wiki,notes,i18n --pack codebase-wiki`. Use `--checks docs,i18n` for bilingual maintenance, or `--checks wiki --pack codebase-wiki` for Wiki only. To extend an existing selection, review and merge the [configuration](#configure-checks), preview with `init --dry-run`, then init the missing resources. Existing files and configuration remain unchanged.
 
 Init adds two Wiki routes to root `AGENTS.md`. The reading route opens `<content.dir>/OVERVIEW.md`. The maintenance route opens `.agents/references/wiki/SCHEMA.md`, which links to the procedures and page templates. For manual integration, preview the rendered snippet with `repo-seed init --dry-run --no-agent-entry`. The Root integration section of the Wiki contract describes what to merge. The CLI seeds the overview and log. The Agent generates the knowledge pages.
 
-The default bilingual scope includes README files and `docs/`; add active Notes paths explicitly when they need bilingual maintenance. Preserve the host's language policy: deliberately leave unadopted monolingual documents outside the new scope, or translate, review and confirm named pairs. Changing scope does not discard existing confirmation or frozen-history obligations. Run `npx --no-install repo-seed lint` and, when adopting translation prompts, `npx --no-install repo-seed i18n check-prompt` before committing the adopted resources.
+The default bilingual scope includes README files and `docs/`; add active Notes paths explicitly when they need bilingual maintenance. Preserve the host's language policy: deliberately leave unadopted monolingual documents outside the new scope, or translate, review and confirm named pairs. Changing scope does not discard existing confirmation or frozen-history obligations. Run `repo-seed lint` and, when adopting translation prompts, `repo-seed i18n check-prompt` before committing the adopted resources.
 
 ### Installation behavior
 
@@ -123,7 +125,14 @@ When adding Docs to an existing configuration, supply `docs.include`, `docs.igno
 
 Shared documentation methods are delivered under .agents/references and .agents/skills. Notes references and its archive Skill are copied only when Notes is selected; i18n references and its manual Skill only when i18n is selected. New host materials contain capability-specific instructions and links only when that capability is selected. When selection changes, review and refresh adopted copies explicitly; init preserves existing files. Use resources diff below to review projected copies from the current package. Bilingual content scope is selected separately. Agents and tools use the exact terminology/template paths selected by i18n.terminology and i18n.prompt, or the delivered defaults when omitted. Explicit files replace defaults without fallback. See [i18n configuration](#i18n-tools).
 
-A separate tools-directory installation can execute the CLI with `--project`, but delivered source links address host node_modules/@belveth/repo-seed. Adapt those links and check them explicitly, or use host-local installation for the quick start. Installation, init and lint do not register Git drivers; use the [merge-driver procedure](modules/i18n/src/merge-setup.md) when needed.
+A global installation delivers guidance with links relative to the project. Commit the generated files so contributors can read the guidance in a clone. To pin the CLI version, install it as a dev dependency and run `repo-seed` in an npm script. Use `--project` to run the CLI from another directory. For automatic merges of bilingual pairing records, follow the [merge-driver setup](modules/i18n/assets/references/i18n/merge-setup.md) in each clone.
+
+### Upgrade from 0.1.0
+
+1. Install Repo Seed `0.1.1` or later. In the repository, run `repo-seed init --dry-run` to review the marked block in `AGENTS.md`. Merge the updated guidance into the block and keep the surrounding host rules.
+2. Run `repo-seed resources diff` to review changed resources. Pass a path after the command to inspect an individual file. Keep local edits and the configured modules. Review and confirm bilingual material as pairs.
+3. Run `repo-seed init` to add missing files, then run `repo-seed lint`. Review the Git diff and keep sealed records intact.
+4. If you registered the 0.1.0 Git merge driver, [register the delivered driver](modules/i18n/assets/references/i18n/merge-setup.md#section-2) before removing the old dev dependency. If you switch to global-only use, run `repo-seed lint` again after removal.
 
 <a id="root-instructions"></a>
 
@@ -142,8 +151,8 @@ On failure, exit 2 retains actual resource entries and agentEntry.written. Resou
 Compare the resources delivered by the installed package with the project copies.
 
 ```sh
-npx --no-install repo-seed resources diff
-npx --no-install repo-seed resources diff .agents/skills/seed-maintain-docs/SKILL.md
+repo-seed resources diff
+repo-seed resources diff .agents/skills/seed-maintain-docs/SKILL.md
 ```
 
 The summary lists missing and different resources; --json includes every status with source and target paths. A named static resource shows a unified host-to-package diff. The diff includes host customizations; select individual changes to preserve them. Comparison is read-only and exits 0 even when bytes differ; invalid paths, configuration or reads exit 2 and retain completed results.
@@ -176,7 +185,7 @@ schemas:
 
 Save this as `.agents/repo-seed-config.yml`. Omit `schemas` when no domain constraint is needed. Patterns match content-relative paths without extensions; Schema files are project-relative. Multiple matching schemas apply together. Schema references within one file work; network and cross-file references are not loaded.
 
-The default project is the invocation directory; ancestor configuration is used only for diagnostics. Other paths are project-relative. `content.dir` must resolve to a non-root subdirectory inside the project, outside tool resources. A value resolving to the project root, including `.` or `docs/..`, fails with exit 2. First init defaults to docs; `--checks` selects a comma-separated set of docs, wiki, notes and i18n. A new Wiki selection requires `--pack codebase-wiki`. Existing selections remain configuration-owned; conflicting flags fail before writes. Lint requires configuration and accepts an optional project-relative file or directory. Only declared checks run; unknown checks, an empty selection or missing required configuration fail. Local pairing checks expand the whole pair; archive integrity remains global. Unselected Wiki checks require neither content nor pack.
+The default project is the invocation directory. Ancestor configuration is used for diagnostics. Other paths are project-relative. `content.dir` must resolve to a non-root subdirectory inside the project, outside tool resources. A path resolving to the project root, including `.` or `docs/..`, exits 2. `--checks` selects a comma-separated set of docs, wiki, notes and i18n. A new Wiki selection requires `--pack codebase-wiki`. Existing selections remain configuration-owned. Conflicting flags fail before writes. Lint requires configuration and accepts an optional project-relative file or directory. Unknown checks, an empty selection or missing required configuration fail. Local pairing checks expand the whole pair. Archive integrity remains global.
 
 When the invocation directory has no configuration but an ancestor does, init and missing-config diagnostics identify the existing project. Use the shown --project command or return to that directory. An explicit --project target permits an intentional independent nested project.
 
@@ -194,7 +203,7 @@ The shared file belongs to foundation. Exiting or readopting i18n changes only i
 
 Root AGENTS.md owns task methods, fact sources and actual check commands. Adopted documentation and Skills must point to the selected resources. Initialization preserves resource copies and appends only a first root instruction entry; existing entries require review when different. These settings are interpreted by Repo Seed, not a universal Agent configuration standard.
 
-Run `repo-seed init --dry-run` to review resource writes, then run `repo-seed lint`. With i18n selected, check the named pairs using `repo-seed i18n check <pair>`. The staged form `repo-seed i18n check --cached <pair>` reads configuration and pairs from the index; ordinary clones recover committed confirmation text through Git history. Git driver registration is explicit and follows the [merge-driver procedure](modules/i18n/src/merge-setup.md). Wiki-only initialization delivers its configuration, shared contract and Pack without Skills, Notes or shared documentation rules.
+Run `repo-seed init --dry-run` to review resource writes, then run `repo-seed lint`. With i18n selected, check the named pairs using `repo-seed i18n check <pair>`. The staged form `repo-seed i18n check --cached <pair>` reads configuration and pairs from the index; ordinary clones recover committed confirmation text through Git history. Git driver registration is explicit and follows the [merge-driver procedure](modules/i18n/assets/references/i18n/merge-setup.md). Wiki-only initialization delivers its configuration, shared contract and Pack without Skills, Notes or shared documentation rules.
 
 <a id="specialized-operations"></a>
 
@@ -233,7 +242,7 @@ The [pairing rules](modules/i18n/assets/references/i18n/maintenance.md) own revi
 
 Either language may lead an edit. Check the pair, review and update its counterpart, then confirm both documents and their sidecar together. Confirmation stores exact reviewed text in Git objects and snapshot refs; missing historical objects are errors. An explicit brief requires an out-of-sync, complete, in-scope pair; discovery also rejects malformed or incomplete records. Briefing reads terminology and confirmed text without reading the prompt or translating prose. Its optional --apply writes only eligible code-fence-only changes; review and confirmation remain separate.
 
-Prompt checks read both selected inputs and can validate defaults without configuration; supplied invalid configuration fails. They validate rendering, response sections and packaged examples without calling a model. [Merge setup](modules/i18n/src/merge-setup.md) owns explicit Git registration, recovery and undo. Pairing diagnostics identify the affected source, translation or sidecar; locale-link findings retain the original line, and pair-wide comparisons use line 1. List mode emits no findings; cached mode preserves files and the index. Structural checks do not establish faithful translation.
+Prompt checks read both selected inputs and can validate defaults without configuration; supplied invalid configuration fails. They validate rendering, response sections and packaged examples without calling a model. [Merge setup](modules/i18n/assets/references/i18n/merge-setup.md) owns explicit Git registration, recovery and undo. Pairing diagnostics identify the affected source, translation or sidecar; locale-link findings retain the original line, and pair-wide comparisons use line 1. List mode emits no findings; cached mode preserves files and the index. Structural checks do not establish faithful translation.
 
 <a id="notes-archives"></a>
 
@@ -279,10 +288,10 @@ The source checkout owns current project architecture under docs/, actual decisi
 
 Maintainers can build an installation tarball with `pnpm pack --pack-destination /tmp/belveth-package` after installing workspace dependencies.
 
-To test the tarball, install it from the root of a test host project:
+Install the tarball globally. Then run `repo-seed init` and `repo-seed lint` in a test repository with a Git baseline.
 
 ```sh
-npm install --save-dev /tmp/belveth-package/belveth-repo-seed-0.1.0.tgz
+npm install -g /tmp/belveth-package/belveth-repo-seed-0.1.1.tgz
 ```
 
 ### Maintain this repository
