@@ -37,6 +37,8 @@ Each topic keeps its report beside the evidence needed to assess that report.
 
 ## Retention and format
 
+This public edition uses a project identity in Git and removes personal contact details, local machine paths and account metadata from the retained evidence. Historical measurements and file digests describe the original runs. To check the files in this edition, run the [repository checks](../../GUIDE.md#checks-and-scope).
+
 Retain formal evidence under `records/<topic>/` when a milestone needs a lasting account of its acceptance, compatibility or preservation guarantees. Routine run outputs stay in ignored .artifacts directories. Select raw evidence that substantiates the report's claims, and preserve its original output and revision identity. Further runs use distinct date or version names instead of overwriting retained evidence.
 
 Each report states the date, exact source baseline, change scope and observable success criteria. Its PDCA account records the actual changes, commands and exit results, independent review findings and their resolution. Distinguish passed, failed and untested checks; name coverage gaps and the effect of preexisting work. Preservation claims identify what was compared and the comparison result. Link raw evidence when readers need it to assess a conclusion.

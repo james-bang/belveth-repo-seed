@@ -22,6 +22,8 @@ Use this entrance to read the source, adaptation and acceptance evidence for Bel
 
 ## Read Git archives
 
+The revision and path in each source-import link identify a file in this edition of the history. See the [evidence policy](../README.md#format) when comparing a public copy with a digest from an earlier run.
+
 Two retained ancestor commits identify different snapshots. Original source, patches and version-specific results remain at `511e68abda0a203c1a57ac2e425d5220eb2a220f`. Ledgers, the completed design collection and the full former navigation remain at `7c3a8c125b84547d216ca7c1a3e8bbc1d30f2e23`. No root migration directory is required.
 
 Historical links point to this entrance. Their ref and path query parameters preserve the exact commit and original repository path; anchor preserves an original fragment when present. The link title supplies a git show command. This is a local Git reading convention, independent of a published web page.
