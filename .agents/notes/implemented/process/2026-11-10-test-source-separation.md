@@ -14,7 +14,7 @@ The package ships its corresponding runtime source, but that source tree also co
 
 [CLI tests](../../../../tests/) own pure domain specs, their i18n cleanup helper and the golden prompt snapshot. Domain directories mirror the implementation owners and import source directly. Vitest discovers specs only in tests; Node command tests keep their existing runner. The package TypeScript configuration continues checking both source and tests. Node domain regressions also live beside their Vitest counterparts: Wiki rules and native configuration under modules/okf/tests and modules/wiki/tests/markdownlint, and terminology resources under foundation/tests/i18n. The Node entry recursively selects only `*.test.ts`; Vitest continues selecting only `*.spec.ts`. Cross-domain CLI, configuration and diagnostic tests live under tests/cli, as owned by the [test-maintenance decision](../testing/2026-11-10-test-maintenance-scope.md). Moving domain cases preserves their test bodies and changes only source or executable lookups.
 
-The package allowlist retains src, dist, assets and the existing documentation and license files. Moving pure tests outside src excludes them without a second exclusion list. Installed-package acceptance rejects test cases, cleanup and golden snapshots in delivered source, compares runtime source and resource bytes, and checks that the installed prompt snapshot matches the repository golden. The root README owns package validation and source-checkout testing guidance; source and test trees have no README pages.
+The package allowlist retains src, dist, assets and the existing documentation and license files. Moving pure tests outside src excludes them without a second exclusion list. Installed-package acceptance rejects test cases, cleanup and golden snapshots in delivered source, compares runtime source and resource bytes, and checks that the installed prompt snapshot matches the repository golden. The [contributing guide](../../../../CONTRIBUTING.md) owns package validation and source-checkout testing guidance; source and test trees have no README pages.
 
 The eight prompt examples remain at modules/i18n/src/examples/translation-prompt with identical bytes. The formal prompt checker and its snapshot output read those installed inputs; they do not read the golden JSON. Source files, the shell merge launcher, templates, notices and host behavior retain their current formats and roles. This move introduces no compatibility wrapper, runtime path fallback or snapshot regeneration.
 
@@ -26,7 +26,7 @@ This partially supersedes the source-colocated domain-test clause in [test and m
 
 **Move every fixture to tests:** removes runtime inputs needed by the installed prompt checker. Consumer evidence, rather than the fixture directory name, determines ownership.
 
-**Ship the test tree to preserve source-document links:** increases the installed payload solely for development navigation. The root README provides package validation and source-checkout testing instructions without shipping test files.
+**Ship the test tree to preserve source-document links:** increases the installed payload solely for development navigation. The [contributing guide](../../../../CONTRIBUTING.md) provides package validation and source-checkout testing instructions without shipping test files.
 
 ## Consequences
 

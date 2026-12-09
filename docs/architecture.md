@@ -86,7 +86,7 @@ Init and `resources diff` share the static projection of selected resources. Ado
 
 Init preflights resource and root-entry plans, serializes cooperating calls, delivers missing files, then publishes the complete root file. It retains existing resource bytes and matching root entries. Root entry differences require review or an explicit opt-out. A failed resource write can leave partial output before root publication. [Root integration](../modules/adoption/src/root-integration.ts)
 
-i18n confirmation writes the pair sidecar and stores reviewed text in the host's Git objects and snapshot refs. Briefing compares the last confirmation with current text. Its explicit apply mode updates eligible code fences, and confirmation remains a separate action. Git driver registration is explicit. [i18n tools](../GUIDE.md#i18n-tools)
+i18n confirmation writes the pair sidecar and stores reviewed text in the host's Git objects and snapshot refs. Briefing compares the last confirmation with current text. Its explicit apply mode updates eligible code fences, and confirmation remains a separate action. Git driver registration is explicit. [i18n tools](guide.md#i18n-tools)
 
 Notes owns the seal command. The CLI supplies an optional i18n check that matches each new candidate's original `implemented/` path against the host's bilingual scope. Notes checks record metadata and verifies new pairs through that check before sealing the same candidate bytes against the trusted baseline. Established archive records keep their existing seals and attachment membership. [Notes command](../modules/notes/module.ts) · [i18n archive check](../cli/commands/notes.ts) · [Notes and i18n independence](../.agents/notes/implemented/architecture/2026-11-12-notes-i18n-independence.md)
 
@@ -94,7 +94,7 @@ Notes owns the seal command. The CLI supplies an optional i18n check that matche
 
 ## This repository's documents
 
-The root is the `@belveth/repo-seed` package. One manifest and one lockfile importer own the build and dependencies. One TypeScript project covers `cli/`, `modules/`, `tests/` and maintenance scripts. The publication allowlist includes runtime source, assets and licenses and excludes project instructions, docs, scripts, tests and actual `.agents/` data. Workspace acceptance checks that an independent checkout discovers one package.
+The root is the `@belveth/repo-seed` package. One manifest and one lockfile importer own the build and dependencies. One TypeScript project covers `cli/`, `modules/`, `tests/` and maintenance scripts. The publication allowlist includes runtime source, assets, the user guide, community documentation and licenses. It excludes project instructions, architecture and engineering records, scripts, tests and actual `.agents/` data. Workspace acceptance checks that an independent checkout discovers one package.
 
 The root `docs/` describes this project. Module assets define what other projects can adopt. Individual entries in `.agents/references/` and `.agents/skills/` link to module sources. Edit shared rules at those physical paths. The Docs and i18n scopes select them once, and cached pairing uses them too. Actual configuration, Notes and frozen archive state belong to the root `.agents/` directory. [Project instructions](../AGENTS.md) · [Shared asset ownership](../.agents/notes/implemented/architecture/2026-11-12-shared-assets-ownership.md)
 

@@ -14,7 +14,7 @@ decision_status: implemented
 
 ## 决定
 
-内容模块使用公共文档方法，宿主代码保留自身语言与验证命令。[最小组合决定](2026-09-18-minimal-capability-adoption.zh.md)部分替代强制双语组合：公共文档和 Guide 可以不采用 i18n。[能力推广决定](2026-09-18-capability-rollout.zh.md)将独立采用扩展至其他普通内容模块和开发方法；Notes 保留 i18n。模块按显式清单接入。[仓库维护工具](../../../../scripts/maintenance/README.zh.md)与[接入样例](../../../../GUIDE.zh.md#acceptance-tests)具有独立源码归属；[来源引入留档](../../../../docs/records/source-import/README.zh.md#archive)保留历史证据。Git 配对驱动显式配置，不由依赖安装自动注册。
+内容模块使用公共文档方法，宿主代码保留自身语言与验证命令。[最小组合决定](2026-09-18-minimal-capability-adoption.zh.md)部分替代强制双语组合：公共文档和 Guide 可以不采用 i18n。[能力推广决定](2026-09-18-capability-rollout.zh.md)将独立采用扩展至其他普通内容模块和开发方法；Notes 保留 i18n。模块按显式清单接入。[仓库维护工具](../../../../scripts/maintenance/README.zh.md)与[接入样例](../../../../CONTRIBUTING.zh.md#acceptance-tests)具有独立源码归属；[来源引入留档](../../../../docs/records/source-import/README.zh.md#archive)保留历史证据。Git 配对驱动显式配置，不由依赖安装自动注册。
 
 ## 考虑过的替代方案
 

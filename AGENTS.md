@@ -44,13 +44,13 @@ Apply these methods within the host's existing policies and selected checks.
 
 ### 代码与文档归属
 
-- CLI 编排归 `cli/`，实现、领域测试与快照归 `modules/` 下各自的模块。CLI 集成与安装宿主测试归 `tests/`。修改工具或测试前，读[项目架构](docs/architecture.zh.md)、[测试入口](GUIDE.zh.md#checks-and-scope)及受影响目录的指令。
+- CLI 编排归 `cli/`，实现、领域测试与快照归 `modules/` 下各自的模块。CLI 集成与安装宿主测试归 `tests/`。修改工具或测试前，读[项目架构](docs/architecture.zh.md)、[测试入口](CONTRIBUTING.zh.md#checks-and-scope)及受影响目录的指令。
 - 项目说明和正式验收记录归 [`docs/`](docs/README.zh.md)，编辑时遵循[目录规则](docs/AGENTS.md)。设计提案与决定理由归 [Agent Notes](.agents/notes/)，按生命周期维护。
 - 对外交付材料归各模块的 `assets/`。`.agents/skills/` 与 `.agents/references/` 通过相对软链接指向这些源文件。编辑共享材料和解析相对链接时，以实际源路径为准。
 
 ### 验证命令
 
-从仓库根目录运行[开发命令](GUIDE.zh.md#start)。
+从仓库根目录运行[开发命令](CONTRIBUTING.zh.md#start)。
 
 - 文档改动运行 `pnpm run test:docs`。
 - 工具改动还运行 `pnpm run lint` 和 `pnpm run test:tools`。

@@ -14,7 +14,7 @@ A retired package name still owns the apparent location of current documentation
 
 Markdown scan scope and document budgets belong to the docs section of .agents/repo-seed-config.yml; bilingual scope belongs to i18n, with independent validation. Root instances configure this repository; [CLI assets](../../../../modules/adoption/assets) remain the single editable source of host templates. Initialization, verification, briefs, staged checks and pairing merge read unified configuration from the selected worktree or index.
 
-The [adoption procedure](../../../../GUIDE.md#configuration-layout) binds current configuration and rules. Initialization preserves existing configuration bytes and reads only the one configuration path without probing old layouts. Wiki-only initialization delivers configuration, the shared contract and Pack without shared documentation materials.
+The [adoption procedure](../../../../docs/guide.md#configuration-layout) binds current configuration and rules. Initialization preserves existing configuration bytes and reads only the one configuration path without probing old layouts. Wiki-only initialization delivers configuration, the shared contract and Pack without shared documentation materials.
 
 Configuration relocation does not change project-relative content paths, document sidecars, Git confirmation objects, snapshot refs, archive formats or frozen Notes. Ordinary clones recover committed confirmation text using the same history. The [source-import closure](../process/2026-11-09-source-import-closure.md) keeps migration ledgers, originals, patches and registered evidence frozen; historical paths remain observations of their recorded versions. Non-frozen historical Markdown receives only necessary navigation repairs.
 

@@ -16,7 +16,7 @@ The [portable adoption decision](2026-12-09-portable-adoption.md) updates the de
 
 The README installs a maintainer-provided tarball as a host-local development dependency. Delivered source links resolve through `node_modules/@belveth/repo-seed` in the host, and its lockfile records the dependency tree for repeated installation.
 
-The [README](../../../../README.md) gives the first installation. The installed [guide](../../../../GUIDE.md) includes a reproducible first-use example, configuration and operations.
+The [README](../../../../README.md) gives the first installation. The installed [guide](../../../../docs/guide.md) includes a reproducible first-use example, configuration and operations.
 
 Fresh init selects docs; the codebase-wiki Pack selects docs and Wiki, and --checks explicitly selects other combinations. Configuration files require an explicit `checks` list. Init preserves valid configuration bytes. When Docs is selected, init validates the effective scan scope and the budget map before delivery. Conflicting flags fail before writes. The invocation directory remains the target; ancestor configuration provides diagnostics and prevents accidental implicit nested initialization. An explicit --project target permits an independent nested project. Argument-free help exits 0.
 

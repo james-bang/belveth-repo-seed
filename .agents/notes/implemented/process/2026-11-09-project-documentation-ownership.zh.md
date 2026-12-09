@@ -16,7 +16,7 @@ decision_status: implemented
 
 [根 docs](../../../../docs/README.zh.md)是实际目录，维护当前项目架构。[CLI 资源](../../../../modules/adoption/assets)继续作为交付规则与模板的可编辑源。[来源引入入口](../../../../docs/records/source-import/README.zh.md)维护分版本 Git 证据；[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护该存储边界。已完成或撤回的计划文档保留在 Git 历史。活动设计提案与决定理由归根 .agents/notes，遵循 [Notes 生命周期规则](../../../../modules/notes/assets/references/notes/README.zh.md)。
 
-包 README 维护命令、配置及诊断语义，docs/architecture.md 维护内部职责。源码与测试目录不设置 README 页面，根指南维护开发命令、测试发现及验收边界。共享规则与 Skills 链接发布包 README，内部导航指向实际源码目录。Git 集成说明及正式检查样例继续跟随消费方。
+包 README 维护命令、配置及诊断语义，docs/architecture.md 维护内部职责。源码与测试目录不设置 README 页面，[贡献指南](../../../../CONTRIBUTING.zh.md)维护开发命令、测试发现及验收边界。共享规则与 Skills 链接发布包 README，内部导航指向实际源码目录。Git 集成说明及正式检查样例继续跟随消费方。
 
 统一配置通过 i18n.terminology 和 i18n.prompt 显式选择术语及模板输入；未覆盖时，Agent 与工具读取 .agents/references/i18n/terminology.md 和 .agents/references/i18n/translation-prompt.md。简报只读选定术语，提示词检查读取二者。选定只读输入允许使用项目内别名，缺失、外部、悬空及循环路径均失败，不改读其他文件。配置与资源写入仍拒绝符号链接。[共享归属决定](../architecture/2026-11-12-shared-assets-ownership.zh.md)维护此范围限制及本地别名；输入选择不改变 seed 目标。仓库独立的交付检查将包资源组装到宿主路径后检查该临时目录。[共享 i18n 资源决定](../architecture/2026-11-11-i18n-resource-ownership.zh.md)维护这些输入/默认路径条款及迁移，本决定继续维护项目与交付归属。
 

@@ -25,7 +25,12 @@ function cli(host, ...args) {
 }
 let complete = false;
 try {
-  for (const file of ['cli', 'modules', 'package.json', 'build.mjs', 'tsconfig.json', 'LICENSE', 'NOTICE', 'README.md', 'README.zh.md', 'GUIDE.md', 'GUIDE.zh.md', 'GUIDE.i18n.yaml', 'assets/repo-seed-first-run.png']) {
+  for (const file of ['cli', 'modules', 'package.json', 'build.mjs', 'tsconfig.json', 'LICENSE', 'NOTICE', 'README.md', 'README.zh.md',
+    'CONTRIBUTING.md', 'CONTRIBUTING.zh.md', 'CONTRIBUTING.i18n.yaml',
+    'docs/guide.md', 'docs/guide.zh.md', 'docs/guide.i18n.yaml',
+    'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.zh.md', 'CODE_OF_CONDUCT.i18n.yaml',
+    'SECURITY.md', 'SECURITY.zh.md', 'SECURITY.i18n.yaml',
+    'ACCESSIBILITY.md', 'ACCESSIBILITY.zh.md', 'ACCESSIBILITY.i18n.yaml', 'assets/repo-seed-first-run.png']) {
     cpSync(join(source, file), join(release, file), { recursive: true });
   }
   symlinkSync(join(source, 'node_modules'), join(release, 'node_modules'));

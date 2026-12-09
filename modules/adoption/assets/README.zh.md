@@ -52,7 +52,7 @@ Read the [bilingual maintenance contract](../../i18n/assets/../../i18n/assets/re
 
 同步更新源文件链接、宿主路径适配与受影响的双语记录。本仓库通过根目录软链接读取 references 和 Skills，直接编辑包内源文件。宿主使用 `resources diff` 审阅交付副本。Notes 入口绑定共享规则，不复制规则正文。宿主实际 Notes 与冻结记录遵循其所属生命周期。
 
-从仓库根运行 `pnpm run test:docs`，检查文档与组装后的资源，包含安装链接、配对及选定的翻译提示词。运行 `pnpm run test:acceptance:package`，核对真实安装包、安装后的资源字节、宿主落点及已有文件保护。修改可执行交付代码时，还须遵循[包验证要求](../../../GUIDE.zh.md#validation)。
+从仓库根运行 `pnpm run test:docs`，检查文档与组装后的资源，包含安装链接、配对及选定的翻译提示词。运行 `pnpm run test:acceptance:package`，核对真实安装包、安装后的资源字节、宿主落点及已有文件保护。修改可执行交付代码时，还须遵循[包验证要求](../../../CONTRIBUTING.zh.md#package-validation)。
 
 ## 开发备注
 

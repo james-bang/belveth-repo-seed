@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm CODE_OF_CONDUCT.md
+CODE_OF_CONDUCT.md: b0d83d4405e9519b2be7b7eefe5490a8e987e98b
+CODE_OF_CONDUCT.zh.md: 75ff1c167b46992c88afd5306bc694f35144c33b

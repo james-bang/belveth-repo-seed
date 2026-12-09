@@ -8,7 +8,7 @@ description: "保留原文的根指令合入、中断恢复及首次文档修复
 
 ## 范围与状态
 
-日期：2026-11-13。批准的起始设计保留在 `fc64ced:docs/designs/2026-11-13-root-agent-entry.md`，交付后的规划细节保留在 8b4a130。第一批为 c36d987（只读规划），第二批为 8b4a130（CLI（命令行界面）集成及发布）。最终批增加安装包中断验收并记录已完成决定，不修改运行代码。[决定](../../../.agents/notes/implemented/architecture/2026-11-13-root-agent-entry.zh.md)维护理由，[CLI 指南](../../../GUIDE.zh.md#root-instructions)维护操作。
+日期：2026-11-13。批准的起始设计保留在 `fc64ced:docs/designs/2026-11-13-root-agent-entry.md`，交付后的规划细节保留在 8b4a130。第一批为 c36d987（只读规划），第二批为 8b4a130（CLI（命令行界面）集成及发布）。最终批增加安装包中断验收并记录已完成决定，不修改运行代码。[决定](../../../.agents/notes/implemented/architecture/2026-11-13-root-agent-entry.zh.md)维护理由，[CLI 指南](../../guide.zh.md#root-instructions)维护操作。
 
 全部八项未筛选检查在运行版本 `8b4a1308832e544b307efcbf638a4eadb819fa6a` 上通过，当时有两个未提交测试文件。[完整运行结构化结果](2026-11-13-checks.json)及[原始检查证据](2026-11-13-check-evidence.tar.gz)保留身份、输出及底层报告。独立审查随后加强了同一安装包测试中的断言，最终安装包运行及 lint 均通过，运行代码与包字节保持不变。证据包区分完整运行报告与较晚的最终安装包报告，保留两版测试源文件，并记录最终测试源哈希。较早的源快照通过精确回退后续断言补丁重建，并非运行开始时抓取。最终文档也通过[单独验证](2026-11-13-final-docs.log)：61 组配对、223 个文件，并包含资源交付校验。
 

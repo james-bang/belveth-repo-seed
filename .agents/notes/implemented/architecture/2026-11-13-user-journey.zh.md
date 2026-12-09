@@ -16,7 +16,7 @@ decision_status: implemented
 
 README 的正式接入流程将维护者提供的 tarball 安装为宿主的开发依赖。交付材料的源码链接通过宿主内的 `node_modules/@belveth/repo-seed` 解析，宿主锁文件记录后续安装使用的依赖树。
 
-[README](../../../../README.zh.md)提供首次安装说明。随包交付的[手册](../../../../GUIDE.zh.md)维护可复现的首次接入示例、配置和命令。
+[README](../../../../README.zh.md)提供首次安装说明。随包交付的[手册](../../../../docs/guide.zh.md)维护可复现的首次接入示例、配置和命令。
 
 首次 init 选择 docs，codebase-wiki Pack 选择 docs 和 Wiki，其他组合由 --checks 显式选择。配置文件必须显式声明 `checks` 列表。init 保留有效配置的原始字节。选择 Docs 时，init 在交付前校验实际生效的扫描范围和预算映射。冲突标志在写入前失败。调用目录仍是目标，祖先配置提供诊断，阻止误建隐式嵌套项目；显式 --project 目标允许独立嵌套项目。空参数帮助退出 0。
 

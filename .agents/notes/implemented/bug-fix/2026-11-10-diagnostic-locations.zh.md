@@ -14,7 +14,7 @@ Wiki 问题报告相对内容根的文件名，公共 Markdown 问题却使用�
 
 公开 Wiki Diagnostic.file 相对选定项目根，包括项目规则、YAML 语法、Frontmatter、正文规则与 Markdownlint。内部规则选择与 Schema 匹配保留相对内容根的名称。Failure.path 与 Failure.base 保留独立的执行失败契约。文本与 JSON 使用同一组诊断。
 
-[Wiki 契约](../../../../GUIDE.zh.md#validation)维护当前行为。Wiki 运行时归属与统一 CLI 记录继续维护结构、宿主选择及失败保留理由；没有记录被完全替代、归档或删除。
+[Wiki 契约](../../../../docs/guide.zh.md#validation)维护当前行为。Wiki 运行时归属与统一 CLI 记录继续维护结构、宿主选择及失败保留理由；没有记录被完全替代、归档或删除。
 
 Notes 格式与配对检查在发现违规的位置创建结构化诊断。Notes 排除围栏示例，但保留原始物理行号；配对检查区分源文、译文与 sidecar，并保留链接语言问题的原始行号。整对比较使用英文源文的第 1 行作为定位锚点。运行失败保持独立，列表模式不输出问题，暂存检查保留索引只读语义。公开漂移提示使用 repo-seed i18n confirm。
 

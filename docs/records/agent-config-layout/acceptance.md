@@ -18,7 +18,7 @@ Success requires one task-oriented collaboration entry, root configuration under
 
 Move four repository settings and three delivered manifests into .agents/config, retaining filenames and independent domain schemas. Add bilingual repository and host collaboration entries and connect root instructions and Pack adoption routes. The CLI creates a missing host entry, preserves existing navigation and requires explicit root-instruction integration. Wiki-local contracts and templates, root .belvethignore, project documentation and engineering records retain their owners.
 
-Update CLI configuration, Markdown scope and budgets, bilingual verification and briefs, cached reads, merge-driver scope and package/resource fixtures together. Seed and lint reject remaining root .belveth layouts without fallback; hosts migrate actual configuration and review conflicts through the [host procedure](../../../GUIDE.md#configuration-layout).
+Update CLI configuration, Markdown scope and budgets, bilingual verification and briefs, cached reads, merge-driver scope and package/resource fixtures together. Seed and lint reject remaining root .belveth layouts without fallback; hosts migrate actual configuration and review conflicts through the [host procedure](../../guide.md#configuration-layout).
 
 ## Check
 

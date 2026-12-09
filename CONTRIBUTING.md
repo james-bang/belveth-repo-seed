@@ -2,6 +2,93 @@
 
 English | [中文](CONTRIBUTING.zh.md)
 
+## Summary
+
+Build Repo Seed from source and choose the checks for your change. For installation, configuration and usage of the published CLI, see the [user guide](docs/guide.md).
+
 - **Report a bug.** Open an issue with the steps to reproduce it, what you expected, and what happened. Include the version or commit if you know it.
-- **Set up your checkout.** Follow the [development guide](GUIDE.md#start) to install dependencies and build the CLI.
-- **Open a pull request.** Run the [checks for your change](GUIDE.md#checks-and-scope). In the pull request, explain what changed and why, and list the checks you ran.
+- **Set up your checkout.** Follow the [development guide](#start) to install dependencies and build the CLI.
+- **Open a pull request.** Run the [checks for your change](#checks-and-scope). In the pull request, explain what changed and why, and list the checks you ran.
+
+Follow the [code of conduct](CODE_OF_CONDUCT.md). Use the [security policy](SECURITY.md) for vulnerability reports and the [accessibility page](ACCESSIBILITY.md) to report barriers.
+
+## Table of Contents
+
+- [Develop the source checkout](#start)
+- [Maintain source documentation](#maintain-documents)
+- [Source checks and scope](#checks-and-scope)
+- [Package validation](#package-validation)
+- [Test ownership and reports](#test-ownership)
+- [Independent adoption acceptance](#acceptance-tests)
+
+<a id="start"></a>
+
+## Develop the source checkout
+
+Use Node.js 24 and the packageManager-pinned pnpm. Install and check from the repository root:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm run test:docs
+```
+
+After building, invoke the source CLI with node dist/cli.js; installed hosts use repo-seed.
+
+The source checkout owns project explanations and architecture under docs/, design proposals and decisions under .agents/notes/ and maintenance tools under scripts/maintenance/. The published package excludes repository-only documentation, Notes, maintenance tools and root AGENTS.md. Root reference and Skill entries link to their owning assets; edit shared material at its physical source. Actual host configuration and frozen Notes retain their own paths.
+
+<a id="maintain-documents"></a>
+
+## Maintain source documentation
+
+Use [the documentation standard](modules/writing/assets/references/documentation-standard.md) and [the bilingual maintenance rules](modules/i18n/assets/references/i18n/maintenance.md) for source documentation. The root .agents/repo-seed-config.yml selects this project's actual checks and source scope; modules/adoption/assets/repo-seed-config.yml is the host default template. Review both languages before confirming changed pairs. Frozen archive content and outbound links remain untouched.
+
+To exercise the installed CLI, see [package validation](#package-validation).
+
+<a id="checks-and-scope"></a>
+
+## Source checks and scope
+
+Run pnpm run lint for all source, test and maintenance types, pnpm run test:tools for Node and domain regressions, and pnpm run test:docs for project documents and delivered resources. The acceptance commands test workspace recovery, actual package installation, Notes and adoption. `pnpm run test:tools` builds the current source before the tests. CI supplies the trusted pre-change DSH_ARCHIVE_BASE_REF; preserve archive ancestors and pairing snapshot refs. Repository-only exit checks remain under scripts/maintenance/.
+
+`pnpm run test:all` runs the repository entry for build, documentation, type checks, tool regressions, workspace recovery, package installation, Notes, adoption and module-variant acceptance and writes logs plus JSON results under `.artifacts/`. Permission tests require non-root Linux; other environments explicitly skip those cases. The complete entry reports `passed`, `failed` or `uncovered` and exits 0, 1 or 2 respectively; a skipped permission case is not full acceptance.
+
+Package maintainers run `pnpm run test:acceptance:notes` for independent installation, lifecycle, forgery and clone checks.
+
+<a id="package-validation"></a>
+
+## Package validation
+
+The package includes runtime source, CLI resources and source notices. Repository tests, their cleanup helper and golden snapshots stay in the development checkout and are excluded from the package. The [translation-prompt examples](modules/i18n/src/examples/translation-prompt) are inputs to the installed prompt checker and remain included.
+
+`pnpm run test:acceptance:package` packs and installs a real tarball in a temporary directory, then checks installed resource bytes and Markdown links, default and nested content roots, file protection, init and lint without workspace dependency links. These checks do not establish Agent reading behavior or factual quality; those require observed reading and maintenance exercises. It requires npm registry access or a populated npm cache; install failures remain failures. `pnpm pack --pack-destination <dir>` creates a distributable package.
+
+### Test an installation tarball manually
+
+Maintainers can build an installation tarball with `pnpm pack --pack-destination /tmp/belveth-package` after installing workspace dependencies.
+
+Install the tarball globally. Then run `repo-seed init` and `repo-seed lint` in a test repository with a Git baseline.
+
+```sh
+npm install -g /tmp/belveth-package/belveth-repo-seed-0.1.1.tgz
+```
+
+<a id="test-ownership"></a>
+
+## Test ownership and reports
+
+Tests, fixtures, permission helpers and golden output belong to the source checkout. Node discovers *.test.ts and Vitest discovers *.spec.ts under tests and modules/*/tests. TypeScript checks source, tests and maintenance tools together. Tests follow module ownership; cross-domain command tests live in tests/cli and acceptance in tests/acceptance. Dependency checks enforce import direction, including files without imports. The i18n cleanup helper serves its test consumers, unlinks aliases before removing fixtures and has no standalone command.
+
+The prompt snapshot test compares complete CLI request/response output against repository-only golden JSON. The eight packaged prompt examples are separate runtime inputs read by the installed checker; preserve their paths and bytes. Packaging acceptance compares installed source/resources and rejects pure test material. Workspace acceptance covers an independent checkout and ordinary-clone recovery.
+
+Reports record start time, source commit, dirty state and exercised scope. Each fixed filename under .artifacts atomically replaces its previous complete report. Suite-owned temporary trees contain packages, materials and hosts; success removes them, while failure preserves them and reports the location, including preparation failures. Permission skips and missing test summaries remain uncovered cases.
+
+<a id="acceptance-tests"></a>
+
+## Independent adoption acceptance
+
+pnpm run test:acceptance:adoption installs the real tarball in new and existing Python repositories, copies selected adapted resources without tool source or node_modules, creates host lockfiles and checks delivered bytes, unselected capabilities, host facts, business commands and Git history. The matrix covers public foundation, i18n, single-language/bilingual Notes, complete combinations and empty Notes. It requires Python 3, Git, Node, pnpm and available registry/store dependencies; it does not exercise retired document bundles.
+
+Each combination keeps normal aggregate and preservation checks. Representative public/full hosts exercise link, wrapping, budget and disabled-checker controls; full hosts also exercise pairing drift. Notes/i18n branches retain their own scope and lifecycle checks. Controls modify and restore the installed bundle and require specific public diagnostics. Narrow Note-format cases remain unit tests. Lifecycle branches record retained bindings, file identities, trusted baselines and Git configuration, including rejection, replacement, retirement, withdrawal, readoption and recovery. Representative final states use ordinary clones and fresh locked installation; exited Python hosts run their own business checks.
+
+The default runs every case. SEED_ADOPTION_CASES selects named focused cases, such as new-i18n,existing-i18n; a filtered report does not establish the full matrix. Results overwrite .artifacts/adoption-acceptance.json and retain stdout, stderr, expected/actual exits, lifecycle identities and before/after state. Expected failures are valid outcomes. Real-host exit prerequisites belong to scripts/maintenance/README.md. Scripted acceptance does not establish Agent reading, translation quality, arbitrary configuration merges, publication or remote CI; semantic review still judges continuing obligations.

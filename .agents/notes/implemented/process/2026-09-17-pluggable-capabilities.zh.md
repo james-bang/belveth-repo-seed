@@ -18,7 +18,7 @@ decision_status: implemented
 
 ## Decision
 
-可复用规则和模板由 [CLI 资源源树](../../../../modules/adoption/assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../GUIDE.zh.md#acceptance-tests)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
+可复用规则和模板由 [CLI 资源源树](../../../../modules/adoption/assets)维护，宿主声明实际采用范围、事实、检查与保留历史。[统一 CLI 决定](../architecture/2026-11-09-unified-knowledge-cli.zh.md)维护固定交付和有限检查选择；[资源验证与退出预检](../../../../scripts/maintenance/README.zh.md)维护完整性及安全退出，[接入验收](../../../../CONTRIBUTING.zh.md#acceptance-tests)维护真实宿主演练。原模块清单只作为迁移证据，不参与运行或交付。
 
 每个可选模块都依赖公共基础。普通内容模块、base-docs 和开发方法没有其他必需能力；Notes 依赖 i18n，并保留双语三件套约定。开发方法绑定真实项目事实及命令，不要求 seed 模板位置。[能力检查](../../../../scripts/maintenance/verify-capabilities.ts)检查唯一归属、已声明依赖闭包、可识别的 TypeScript 与 Markdown 引用及检查交付。foundation 不能依赖上层模块，采用的稳定材料不能依赖迁移记录或未声明的 seed 维护材料。
 

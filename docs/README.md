@@ -19,11 +19,11 @@ Read the current architecture before changing Repo Seed; commands, decision rati
 
 ## Reading path
 
-Start with the [CLI README](../README.md) to install the tool or the [guide](../GUIDE.md) for commands. Read [architecture](architecture.md) for responsibilities, foundation domains and resource ownership. Completed planning documents remain in Git history.
+Start with the [CLI README](../README.md) to install the tool or the [guide](guide.md) for commands. Read [architecture](architecture.md) for responsibilities, foundation domains and resource ownership. Completed planning documents remain in Git history.
 
 Module maintainers can follow the [integration protocol](architecture.md#module-protocol) for registration, delivery and cross-capability commands. The [acceptance record](records/module-protocol/acceptance.md) covers installed hosts and cropped distributions.
 
-Current rationale lives in [Agent Notes](../.agents/notes/). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [guide](../GUIDE.md#start) owns development commands.
+Current rationale lives in [Agent Notes](../.agents/notes/). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [contributing guide](../CONTRIBUTING.md#start) owns development commands.
 
 The [portable adoption decision](../.agents/notes/implemented/architecture/2026-12-09-portable-adoption.md) explains why contributors can read adopted guidance in a fresh clone regardless of where the tool is installed.
 
@@ -41,7 +41,7 @@ The [root integration decision](../.agents/notes/implemented/architecture/2026-1
 |---|---|
 | Repo Seed's current architecture | This directory |
 | Selected engineering acceptance records | [records](records/README.md) |
-| Installed CLI usage and public commands | [Guide](../GUIDE.md) |
+| Installed CLI usage and public commands | [Guide](guide.md) |
 | Rules and templates delivered to other projects | assets |
 | Current decision rationale | Root Agent Notes |
 | Source snapshots and migration evidence | [Migration Git archive](records/source-import/README.md#archive) |

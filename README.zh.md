@@ -27,7 +27,7 @@ repo-seed init
 repo-seed lint
 ```
 
-把生成的文件提交到 Git。其他人克隆仓库后，打开 `AGENTS.md` 就能读到指引。想先看会改什么，运行 `repo-seed init --dry-run`。[接入和升级](GUIDE.zh.md#install-details)
+把生成的文件提交到 Git。其他人克隆仓库后，打开 `AGENTS.md` 就能读到指引。想先看会改什么，运行 `repo-seed init --dry-run`。[接入和升级](docs/guide.zh.md#install-details)
 
 ## 留下第一条决定
 
@@ -47,6 +47,8 @@ repo-seed lint
 
 ## 文档与贡献
 
-[使用手册](GUIDE.zh.md)介绍配置、可追溯到源码的 Wiki，以及双语文档检查。[贡献指南](CONTRIBUTING.zh.md)介绍本地开发、报告缺陷和提交 PR。
+[使用手册](docs/guide.zh.md)介绍配置、可追溯到源码的 Wiki，以及双语文档检查。[贡献指南](CONTRIBUTING.zh.md)介绍本地开发、报告缺陷和提交 PR。
+
+通过[社区行为准则](CODE_OF_CONDUCT.zh.md)、[安全政策](SECURITY.zh.md)和[无障碍说明](ACCESSIBILITY.zh.md)了解社区标准与反馈渠道。
 
 Repo Seed 采用 GPL-3.0-or-later。来源声明列明 OpenKnowledge 和 deepseek-harness 的署名，并保留源自 MIT 项目的许可条款。[许可证](LICENSE) · [来源与署名](NOTICE)

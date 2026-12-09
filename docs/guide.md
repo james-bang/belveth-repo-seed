@@ -1,10 +1,14 @@
+---
+description: "Install and configure Repo Seed and look up commands for Docs, Wiki, Notes and bilingual maintenance."
+---
+
 # Repo Seed guide
 
-English | [中文](GUIDE.zh.md)
+English | [中文](guide.zh.md)
 
 ## Summary
 
-Find setup details, configuration, commands and development instructions. Start with the [quick start](README.md#adopt-modules).
+Install Repo Seed in a host project, configure the capabilities you need, and look up CLI commands and check results. Start with the [quick start](../README.md#adopt-modules) for your first installation.
 
 ## Table of Contents
 
@@ -14,7 +18,6 @@ Find setup details, configuration, commands and development instructions. Start 
 - [Configuration](#configure-checks)
 - [Specialized operations](#specialized-operations)
 - [Results and validation](#validation)
-- [Develop the source checkout](#start)
 - [Source and license](#source-and-limits)
 
 <a id="install-details"></a>
@@ -56,7 +59,7 @@ A successful check reports `passed`; findings name the project-relative file and
 
 ## Reproduce the example
 
-In a new empty directory, run only the [package installation command](README.md#adopt-modules). Then use a POSIX shell to create the example files and preview the changes.
+In a new empty directory, run only the [package installation command](../README.md#adopt-modules). Then use a POSIX shell to create the example files and preview the changes.
 
 ```sh
 mkdir -p docs
@@ -125,7 +128,7 @@ When adding Docs to an existing configuration, supply `docs.include`, `docs.igno
 
 Shared documentation methods are delivered under .agents/references and .agents/skills. Notes references and its archive Skill are copied only when Notes is selected; i18n references and its manual Skill only when i18n is selected. New host materials contain capability-specific instructions and links only when that capability is selected. When selection changes, review and refresh adopted copies explicitly; init preserves existing files. Use resources diff below to review projected copies from the current package. Bilingual content scope is selected separately. Agents and tools use the exact terminology/template paths selected by i18n.terminology and i18n.prompt, or the delivered defaults when omitted. Explicit files replace defaults without fallback. See [i18n configuration](#i18n-tools).
 
-A global installation delivers guidance with links relative to the project. Commit the generated files so contributors can read the guidance in a clone. To pin the CLI version, install it as a dev dependency and run `repo-seed` in an npm script. Use `--project` to run the CLI from another directory. For automatic merges of bilingual pairing records, follow the [merge-driver setup](modules/i18n/assets/references/i18n/merge-setup.md) in each clone.
+A global installation delivers guidance with links relative to the project. Commit the generated files so contributors can read the guidance in a clone. To pin the CLI version, install it as a dev dependency and run `repo-seed` in an npm script. Use `--project` to run the CLI from another directory. For automatic merges of bilingual pairing records, follow the [merge-driver setup](../modules/i18n/assets/references/i18n/merge-setup.md) in each clone.
 
 <a id="upgrade-from-0-1-0"></a>
 
@@ -134,7 +137,7 @@ A global installation delivers guidance with links relative to the project. Comm
 1. Install Repo Seed `0.1.1` or later. In the repository, run `repo-seed init --dry-run` to review the marked block in `AGENTS.md`. Merge the updated guidance into the block and keep the surrounding host rules.
 2. Run `repo-seed resources diff` to review changed resources. Pass a path after the command to inspect an individual file. Keep local edits and the configured modules. Review and confirm bilingual material as pairs.
 3. Run `repo-seed init` to add missing files, then run `repo-seed lint`. Review the Git diff and keep sealed records intact.
-4. If you registered the 0.1.0 Git merge driver, [register the delivered driver](modules/i18n/assets/references/i18n/merge-setup.md#section-2) before removing the old dev dependency. If you switch to global-only use, run `repo-seed lint` again after removal.
+4. If you registered the 0.1.0 Git merge driver, [register the delivered driver](../modules/i18n/assets/references/i18n/merge-setup.md#section-2) before removing the old dev dependency. If you switch to global-only use, run `repo-seed lint` again after removal.
 
 <a id="root-instructions"></a>
 
@@ -167,9 +170,9 @@ The comparison covers selected shared methods, Wiki references in `.agents/refer
 
 ### Maintain packaged resources
 
-The [resource overview](modules/adoption/assets/README.md) describes resource ownership by purpose, host destinations and maintenance checks.
+The [resource overview](../modules/adoption/assets/README.md) describes resource ownership by purpose, host destinations and maintenance checks.
 
-Notes and Wiki share the [OKF contract](modules/okf/assets/references/okf.md), delivered to `.agents/references/okf.md`. The [Wiki references](modules/wiki/assets/references/wiki/SCHEMA.md) own the authoring procedures and page templates. Init delivers them to `.agents/references/wiki/`. The two starter pages in `modules/wiki/assets/pack/` go to `content.dir`. Init creates missing files and preserves existing host files on repeat runs.
+Notes and Wiki share the [OKF contract](../modules/okf/assets/references/okf.md), delivered to `.agents/references/okf.md`. The [Wiki references](../modules/wiki/assets/references/wiki/SCHEMA.md) own the authoring procedures and page templates. Init delivers them to `.agents/references/wiki/`. The two starter pages in `modules/wiki/assets/pack/` go to `content.dir`. Init creates missing files and preserves existing host files on repeat runs.
 
 <a id="configure-checks"></a>
 
@@ -199,13 +202,13 @@ The nearest native Markdownlint data file governs a document. JSON, JSONC, YAML 
 
 ### Shared runtime configuration
 
-The single [.agents/repo-seed-config.yml template](modules/adoption/assets/repo-seed-config.yml) owns defaults. `checks` selects aggregate execution; `docs.include` and `docs.ignore` select Markdown, `docs.budgets` sets word ceilings, and `i18n` owns pairing scope and optional terminology. Add only the sections used by selected capabilities; a selected consumer reports missing required settings. A configuration file requires an explicit `checks` list. Existing complete configuration is preserved byte-for-byte by init. A fresh Wiki init composes the template with its Wiki settings once.
+The single [.agents/repo-seed-config.yml template](../modules/adoption/assets/repo-seed-config.yml) owns defaults. `checks` selects aggregate execution; `docs.include` and `docs.ignore` select Markdown, `docs.budgets` sets word ceilings, and `i18n` owns pairing scope and optional terminology. Add only the sections used by selected capabilities; a selected consumer reports missing required settings. A configuration file requires an explicit `checks` list. Existing complete configuration is preserved byte-for-byte by init. A fresh Wiki init composes the template with its Wiki settings once.
 
 The shared file belongs to foundation. Exiting or readopting i18n changes only its section and check selection, preserving docs and other host settings. Pairing sidecars, snapshot refs, actual Notes and archive manifests remain separate data.
 
 Root AGENTS.md owns task methods, fact sources and actual check commands. Adopted documentation and Skills must point to the selected resources. Initialization preserves resource copies and appends only a first root instruction entry; existing entries require review when different. These settings are interpreted by Repo Seed, not a universal Agent configuration standard.
 
-Run `repo-seed init --dry-run` to review resource writes, then run `repo-seed lint`. With i18n selected, check the named pairs using `repo-seed i18n check <pair>`. The staged form `repo-seed i18n check --cached <pair>` reads configuration and pairs from the index; ordinary clones recover committed confirmation text through Git history. Git driver registration is explicit and follows the [merge-driver procedure](modules/i18n/assets/references/i18n/merge-setup.md). Wiki-only initialization delivers its configuration, shared contract and Pack without Skills, Notes or shared documentation rules.
+Run `repo-seed init --dry-run` to review resource writes, then run `repo-seed lint`. With i18n selected, check the named pairs using `repo-seed i18n check <pair>`. The staged form `repo-seed i18n check --cached <pair>` reads configuration and pairs from the index; ordinary clones recover committed confirmation text through Git history. Git driver registration is explicit and follows the [merge-driver procedure](../modules/i18n/assets/references/i18n/merge-setup.md). Wiki-only initialization delivers its configuration, shared contract and Pack without Skills, Notes or shared documentation rules.
 
 <a id="specialized-operations"></a>
 
@@ -240,21 +243,21 @@ The same docs selection checks direct .agents/skills directories containing agen
 
 ### Bilingual inputs and review
 
-The [pairing rules](modules/i18n/assets/references/i18n/maintenance.md) own review and recovery. i18n.include matches English anchor paths and selects all three pair artifacts. ignore permits existing triplets outside active maintenance; excluded forbids the translation and sidecar. Selected terminology and prompt paths are project-relative, defaulting to .agents/references/i18n/terminology.md and .agents/references/i18n/translation-prompt.md. Explicit files replace defaults without fallback. Read-only inputs may traverse symlinks only inside the project; missing, unreadable, external, dangling and cyclic inputs fail. Configuration loading and resource writes reject symlinks.
+The [pairing rules](../modules/i18n/assets/references/i18n/maintenance.md) own review and recovery. i18n.include matches English anchor paths and selects all three pair artifacts. ignore permits existing triplets outside active maintenance; excluded forbids the translation and sidecar. Selected terminology and prompt paths are project-relative, defaulting to .agents/references/i18n/terminology.md and .agents/references/i18n/translation-prompt.md. Explicit files replace defaults without fallback. Read-only inputs may traverse symlinks only inside the project; missing, unreadable, external, dangling and cyclic inputs fail. Configuration loading and resource writes reject symlinks.
 
 Either language may lead an edit. Check the pair, review and update its counterpart, then confirm both documents and their sidecar together. Confirmation stores exact reviewed text in Git objects and snapshot refs; missing historical objects are errors. An explicit brief requires an out-of-sync, complete, in-scope pair; discovery also rejects malformed or incomplete records. Briefing reads terminology and confirmed text without reading the prompt or translating prose. Its optional --apply writes only eligible code-fence-only changes; review and confirmation remain separate.
 
-Prompt checks read both selected inputs and can validate defaults without configuration; supplied invalid configuration fails. They validate rendering, response sections and packaged examples without calling a model. [Merge setup](modules/i18n/assets/references/i18n/merge-setup.md) owns explicit Git registration, recovery and undo. Pairing diagnostics identify the affected source, translation or sidecar; locale-link findings retain the original line, and pair-wide comparisons use line 1. List mode emits no findings; cached mode preserves files and the index. Structural checks do not establish faithful translation.
+Prompt checks read both selected inputs and can validate defaults without configuration; supplied invalid configuration fails. They validate rendering, response sections and packaged examples without calling a model. [Merge setup](../modules/i18n/assets/references/i18n/merge-setup.md) owns explicit Git registration, recovery and undo. Pairing diagnostics identify the affected source, translation or sidecar; locale-link findings retain the original line, and pair-wide comparisons use line 1. List mode emits no findings; cached mode preserves files and the index. Structural checks do not establish faithful translation.
 
 <a id="notes-archives"></a>
 
 ### Notes and archive baselines
 
-The [Notes rules](modules/notes/assets/references/notes/README.md) define the lifecycle and review process. Notes checks validate directory classification, primary OKF `Decision` metadata and sections, and same-stem attachments. i18n independently validates selected pairs. Findings identify project-relative files and original physical lines, excluding fenced examples from section checks. Archives preserve a primary record and all its attachments as one sealed group. Missing classes need no placeholder directories; checks validate files in every present class and never repair records. Follow the `modules/notes/assets/skills/seed-notes-archive/SKILL.md` before sealing.
+The [Notes rules](../modules/notes/assets/references/notes/README.md) define the lifecycle and review process. Notes checks validate directory classification, primary OKF `Decision` metadata and sections, and same-stem attachments. i18n independently validates selected pairs. Findings identify project-relative files and original physical lines, excluding fenced examples from section checks. Archives preserve a primary record and all its attachments as one sealed group. Missing classes need no placeholder directories; checks validate files in every present class and never repair records. Follow the `modules/notes/assets/skills/seed-notes-archive/SKILL.md` before sealing.
 
 Archive verification selects --base before DSH_ARCHIVE_BASE_REF and defaults to committed HEAD only for local read-only checks. CI and sealing require an explicit trusted pre-change commit. Empty, zero and unreadable baselines fail; a valid commit without a manifest is the empty initial baseline. To detect content and manifest tampering already committed into HEAD, use an earlier trusted baseline. Adoption preserves existing archive and manifest bytes; only a new host starts with an empty manifest. Sealing validates every existing seal before appending new hashes and never overwrites a changed seal.
 
-Frozen paths use historical ignore, retaining inbound-link and seal checks while excluding outgoing links, formatting and translation maintenance. Ordinary pairing confirmation excludes archives. Before sealing a new group, the CLI selects i18n using the original implemented-record path, validates the selected pair and related Note metadata, then writes seals; destination ignores do not bypass preparation. Existing frozen pairs are never revalidated, and sealed groups cannot gain attachments. Withdrawing i18n may retain inactive attachments without a synchronization promise; reentry checks drift before review and confirmation. Package maintainers run pnpm run test:acceptance:notes for independent installation, lifecycle, forgery and clone checks; hosts use their bound checks. Successful checks do not establish semantic quality or untested platform behavior.
+Frozen paths use historical ignore, retaining inbound-link and seal checks while excluding outgoing links, formatting and translation maintenance. Ordinary pairing confirmation excludes archives. Before sealing a new group, the CLI selects i18n using the original implemented-record path, validates the selected pair and related Note metadata, then writes seals; destination ignores do not bypass preparation. Existing frozen pairs are never revalidated, and sealed groups cannot gain attachments. Withdrawing i18n may retain inactive attachments without a synchronization promise; reentry checks drift before review and confirmation. Hosts use their bound checks. Successful checks do not establish semantic quality or untested platform behavior.
 
 <a id="validation"></a>
 
@@ -262,72 +265,10 @@ Frozen paths use historical ignore, retaining inbound-link and seal checks while
 
 Deep source paths are internal implementation details.
 
-The package includes runtime source, CLI resources and source notices. Repository tests, their cleanup helper and golden snapshots stay in the development checkout and are excluded from the package. The [translation-prompt examples](modules/i18n/src/examples/translation-prompt) are inputs to the installed prompt checker and remain included. Run the development commands below from the source workspace.
-
 Exit `0` means completed without findings; `1` means document findings; `2` means configuration or execution failure. Init does not use `1`. Lint is read-only. `--json` emits one object with status, findings, failures and actual execution coverage; diagnostic line/column numbers start at one. A partial run cannot pass.
-
-Run `pnpm run lint` for type checks and `pnpm run test:tools` for rule and CLI tests; test builds the current source first. `pnpm run test:acceptance:package` packs and installs a real tarball in a temporary directory, then checks installed resource bytes and Markdown links, default and nested content roots, file protection, init and lint without workspace dependency links. These checks do not establish Agent reading behavior or factual quality; those require observed reading and maintenance exercises. It requires npm registry access or a populated npm cache; install failures remain failures. `pnpm pack --pack-destination <dir>` creates a distributable package.
-
-`pnpm run test:all` runs the repository entry for build, documentation, type checks, tool regressions, workspace recovery, package installation, Notes, adoption and module-variant acceptance and writes logs plus JSON results under `.artifacts/`. Permission tests require non-root Linux; other environments explicitly skip those cases. The complete entry reports `passed`, `failed` or `uncovered` and exits 0, 1 or 2 respectively; a skipped permission case is not full acceptance.
-
-<a id="start"></a>
-
-## Develop the source checkout
-
-Use Node.js 24 and the packageManager-pinned pnpm. Install and check from the repository root:
-
-```sh
-pnpm install --frozen-lockfile
-pnpm run build
-pnpm run test:docs
-```
-
-After building, invoke the source CLI with node dist/cli.js; installed hosts use repo-seed.
-
-The source checkout owns project explanations and architecture under docs/, design proposals and decisions under .agents/notes/ and maintenance tools under scripts/maintenance/. These repository-only directories and root AGENTS.md are excluded from the published package. Root reference and Skill entries link to their owning assets; edit shared material at its physical source. Actual host configuration and frozen Notes retain their own paths.
-
-<a id="maintain-documents"></a>
-
-Maintainers can build an installation tarball with `pnpm pack --pack-destination /tmp/belveth-package` after installing workspace dependencies.
-
-Install the tarball globally. Then run `repo-seed init` and `repo-seed lint` in a test repository with a Git baseline.
-
-```sh
-npm install -g /tmp/belveth-package/belveth-repo-seed-0.1.1.tgz
-```
-
-### Maintain this repository
-
-Use modules/writing/assets/references/documentation-standard.md and modules/i18n/assets/references/i18n/maintenance.md for source documentation. The root .agents/repo-seed-config.yml selects this project's actual checks and source scope; modules/adoption/assets/repo-seed-config.yml is the host default template. Review both languages before confirming changed pairs. Frozen archive content and outbound links remain untouched.
-
-<a id="checks-and-scope"></a>
-
-### Source checks and scope
-
-Run pnpm run lint for all source, test and maintenance types, pnpm run test:tools for Node and domain regressions, and pnpm run test:docs for project documents and delivered resources. The acceptance commands test workspace recovery, actual package installation, Notes and adoption; pnpm run test:all runs the complete set. CI supplies the trusted pre-change DSH_ARCHIVE_BASE_REF; preserve archive ancestors and pairing snapshot refs. Repository-only exit checks remain under scripts/maintenance/.
-
-<a id="test-ownership"></a>
-
-### Test ownership and reports
-
-Tests, fixtures, permission helpers and golden output belong to the source checkout. Node discovers *.test.ts and Vitest discovers *.spec.ts under tests and modules/*/tests. TypeScript checks source, tests and maintenance tools together. Tests follow module ownership; cross-domain command tests live in tests/cli and acceptance in tests/acceptance. Dependency checks enforce import direction, including files without imports. The i18n cleanup helper serves its test consumers, unlinks aliases before removing fixtures and has no standalone command.
-
-The prompt snapshot test compares complete CLI request/response output against repository-only golden JSON. The eight packaged prompt examples are separate runtime inputs read by the installed checker; preserve their paths and bytes. Packaging acceptance compares installed source/resources and rejects pure test material. Workspace acceptance covers an independent checkout and ordinary-clone recovery.
-
-Reports record start time, source commit, dirty state and exercised scope. Each fixed filename under .artifacts atomically replaces its previous complete report. Suite-owned temporary trees contain packages, materials and hosts; success removes them, while failure preserves them and reports the location, including preparation failures. Permission skips and missing test summaries remain uncovered cases.
-
-<a id="acceptance-tests"></a>
-
-### Independent adoption acceptance
-
-pnpm run test:acceptance:adoption installs the real tarball in new and existing Python repositories, copies selected adapted resources without tool source or node_modules, creates host lockfiles and checks delivered bytes, unselected capabilities, host facts, business commands and Git history. The matrix covers public foundation, i18n, single-language/bilingual Notes, complete combinations and empty Notes. It requires Python 3, Git, Node, pnpm and available registry/store dependencies; it does not exercise retired document bundles.
-
-Each combination keeps normal aggregate and preservation checks. Representative public/full hosts exercise link, wrapping, budget and disabled-checker controls; full hosts also exercise pairing drift. Notes/i18n branches retain their own scope and lifecycle checks. Controls modify and restore the installed bundle and require specific public diagnostics. Narrow Note-format cases remain unit tests. Lifecycle branches record retained bindings, file identities, trusted baselines and Git configuration, including rejection, replacement, retirement, withdrawal, readoption and recovery. Representative final states use ordinary clones and fresh locked installation; exited Python hosts run their own business checks.
-
-The default runs every case. SEED_ADOPTION_CASES selects named focused cases, such as new-i18n,existing-i18n; a filtered report does not establish the full matrix. Results overwrite .artifacts/adoption-acceptance.json and retain stdout, stderr, expected/actual exits, lifecycle identities and before/after state. Expected failures are valid outcomes. Real-host exit prerequisites belong to scripts/maintenance/README.md. Scripted acceptance does not establish Agent reading, translation quality, arbitrary configuration merges, publication or remote CI; semantic review still judges continuing obligations.
 
 <a id="source-and-limits"></a>
 
 ## Source and license
 
-This package adapts Inkeep OpenKnowledge at `d167c0252601810781c408417c65b215ccee846f` under GPL-3.0-or-later. See [NOTICE](NOTICE) and [LICENSE](LICENSE). MIT-derived materials retain their original terms; consolidating the root does not relicense them. DSH-derived tools and resources retain their [complete original MIT licenses and attribution](NOTICE). There is no generic plugin API. The supported toolchain is Node.js 24 or later.
+This package adapts Inkeep OpenKnowledge at `d167c0252601810781c408417c65b215ccee846f` under GPL-3.0-or-later. See [NOTICE](../NOTICE) and [LICENSE](../LICENSE). MIT-derived materials retain their original terms; consolidating the root does not relicense them. DSH-derived tools and resources retain their [complete original MIT licenses and attribution](../NOTICE). There is no generic plugin API. The supported toolchain is Node.js 24 or later.

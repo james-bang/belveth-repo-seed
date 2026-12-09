@@ -12,7 +12,7 @@ Acceptance scripts create packages, materials and hosts in separately owned temp
 
 ## Decision
 
-[Acceptance](../../../../GUIDE.md#test-ownership) owns test-only reporting. Each suite owns one temporary directory containing its package, material copies and hosts. Setup runs within its reporting boundary. Successful runs remove that directory, while failures preserve it and report its location. Report publication uses a complete temporary file and atomic replacement.
+[Acceptance](../../../../CONTRIBUTING.md#test-ownership) owns test-only reporting. Each suite owns one temporary directory containing its package, material copies and hosts. Setup runs within its reporting boundary. Successful runs remove that directory, while failures preserve it and report its location. Report publication uses a complete temporary file and atomic replacement.
 
 Reports retain start/completion times, the source commit, dirty worktree state and actual coverage. A fixed filename represents its last completed run. Commit and dirty status describe provenance without identifying every uncommitted byte. The total runner computes its own result from its subprocesses, continues after failed checks and reports skipped or missing tool summaries as uncovered. Adoption stores stdout and stderr once while preserving separate-stream assertions, expected failures, scenario identities, negative controls and lifecycle state evidence.
 

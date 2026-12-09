@@ -6,8 +6,10 @@ docs:
   include:
     - README.md
     - README.zh.md
-    - GUIDE.md
-    - GUIDE.zh.md
+    - CONTRIBUTING*.md
+    - CODE_OF_CONDUCT*.md
+    - SECURITY*.md
+    - ACCESSIBILITY*.md
     - AGENTS.md
     - docs/**/*.md
     - .agents/notes/**/*.md
@@ -25,7 +27,9 @@ docs:
     modules/writing/assets/references/documentation-standard.md: 1320
 i18n:
   include:
-    - GUIDE.md
+    - CODE_OF_CONDUCT.md
+    - SECURITY.md
+    - ACCESSIBILITY.md
     - "**/[Rr][Ee][Aa][Dd][Mm][Ee].md"
     - "[Bb][Rr][Aa][Nn][Dd]_[Gg][Uu][Ii][Dd][Ee][Ll][Ii][Nn][Ee][Ss].md"
     - "[Cc][Oo][Nn][Tt][Rr][Ii][Bb][Uu][Tt][Ii][Nn][Gg].md"

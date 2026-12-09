@@ -61,7 +61,12 @@ try {
   assert.ok(!existsSync(join(seed, 'migration')), 'source checkout must retire the root migration directory')
   mkdirSync(root)
   for (const name of ['docs', '.agents', '.github', 'modules', 'cli', 'tests', 'scripts']) cpSync(join(seed, name), join(root, name), { recursive: true, verbatimSymlinks: true, filter: source => !['node_modules', '.artifacts', 'dist', 'materials'].includes(source.split('/').at(-1)!) })
-  for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml', 'GUIDE.md', 'GUIDE.zh.md', 'GUIDE.i18n.yaml', 'CONTRIBUTING.md', 'CONTRIBUTING.zh.md', 'CONTRIBUTING.i18n.yaml', 'assets/repo-seed-first-run.png', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.gitignore', 'build.mjs', 'tsconfig.json', 'vitest.config.ts']) cpSync(join(seed, name), join(root, name))
+  for (const name of ['AGENTS.md', 'README.md', 'README.zh.md', 'README.i18n.yaml',
+    'CONTRIBUTING.md', 'CONTRIBUTING.zh.md', 'CONTRIBUTING.i18n.yaml',
+    'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.zh.md', 'CODE_OF_CONDUCT.i18n.yaml',
+    'SECURITY.md', 'SECURITY.zh.md', 'SECURITY.i18n.yaml',
+    'ACCESSIBILITY.md', 'ACCESSIBILITY.zh.md', 'ACCESSIBILITY.i18n.yaml',
+    'assets/repo-seed-first-run.png', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.gitignore', 'build.mjs', 'tsconfig.json', 'vitest.config.ts']) cpSync(join(seed, name), join(root, name))
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
   const projects = JSON.parse(run('independent checkout discovers one root package', 'pnpm', ['-r', 'list', '--depth', '-1', '--json']))
   assert.deepEqual(projects.map((pkg: { name: string; path: string }) => [pkg.name, pkg.path]), [['@belveth/repo-seed', root]])

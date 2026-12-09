@@ -1,10 +1,14 @@
+---
+description: "查阅 Repo Seed 的安装、配置和命令，以及 Docs、Wiki、Notes 和双语维护的使用方法。"
+---
+
 # Repo Seed 使用手册
 
-[English](GUIDE.md) | 中文
+[English](guide.md) | 中文
 
 ## 摘要
 
-查看接入细节、配置、专项命令与开发说明。从[快速试用](README.zh.md#adopt-modules)开始。
+在项目中安装 Repo Seed，配置所需能力，并查阅 CLI（命令行界面）的命令和检查结果。首次安装请从[快速试用](../README.zh.md#adopt-modules)开始。
 
 ## 目录
 
@@ -14,7 +18,6 @@
 - [配置](#configure-checks)
 - [专项操作](#specialized-operations)
 - [结果与验证](#validation)
-- [开发源码检出](#start)
 - [来源与许可](#source-and-limits)
 
 <a id="install-details"></a>
@@ -56,7 +59,7 @@ init 输出所选检查、资源数量及根指令动作。dry-run 显示根差�
 
 ## 复现实测示例
 
-新建一个空目录，先只执行[安装命令](README.zh.md#adopt-modules)。然后用 POSIX shell 创建示例文件并预览。
+新建一个空目录，先只执行[安装命令](../README.zh.md#adopt-modules)。然后用 POSIX shell 创建示例文件并预览。
 
 ```sh
 mkdir -p docs
@@ -125,7 +128,7 @@ Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，
 
 共享文档方法交付到 .agents/references 和 .agents/skills 下。仅选定 Notes 时复制 Notes 参考及其归档 Skill；仅选定 i18n 时复制 i18n 参考及其手动 Skill。新宿主材料只在能力被选中时包含其专属说明及链接。选择变化时须显式审查并刷新采用副本；init 保留已有文件。使用下述 resources diff 审阅当前包的投影副本。正文的双语范围另行选择。Agent 与工具使用 i18n.terminology 和 i18n.prompt 选定的精确术语/模板路径；未指定时读取交付默认值。显式文件替代默认输入，不回退。详见 [i18n 配置](#i18n-tools)。
 
-全局安装交付的指引使用仓库内的相对链接。把生成的文件提交后，其他贡献者克隆仓库即可读到指引。需要固定工具版本的项目也可以把工具安装为开发依赖，在 npm 脚本里运行 `repo-seed`。在其他目录运行时可用 `--project` 指定项目。需要 Git 自动合并双语配对记录时，按[合并驱动流程](modules/i18n/assets/references/i18n/merge-setup.zh.md)在该克隆中注册。
+全局安装交付的指引使用仓库内的相对链接。把生成的文件提交后，其他贡献者克隆仓库即可读到指引。需要固定工具版本的项目也可以把工具安装为开发依赖，在 npm 脚本里运行 `repo-seed`。在其他目录运行时可用 `--project` 指定项目。需要 Git 自动合并双语配对记录时，按[合并驱动流程](../modules/i18n/assets/references/i18n/merge-setup.zh.md)在该克隆中注册。
 
 <a id="upgrade-from-0-1-0"></a>
 
@@ -134,7 +137,7 @@ Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，
 1. 安装 Repo Seed `0.1.1` 或更高版本。在仓库中运行 `repo-seed init --dry-run`，审阅 `AGENTS.md` 带标记区块的差异。把新版指引合入区块，保留项目自己的规则。
 2. 运行 `repo-seed resources diff`，逐个合入采用资料的改动。用命令加文件路径查看单个文件的差异。保留自定义内容和当前模块配置，双语资料成对审阅和确认。
 3. 运行 `repo-seed init` 补齐缺失文件，然后运行 `repo-seed lint`。复核 Git 差异，保留封存记录。
-4. 如果曾注册 0.1.0 的 Git 合并驱动，先[注册新版交付的驱动](modules/i18n/assets/references/i18n/merge-setup.zh.md#section-2)，再移除旧的项目内依赖。改为只用全局安装后，再运行一次 `repo-seed lint`。
+4. 如果曾注册 0.1.0 的 Git 合并驱动，先[注册新版交付的驱动](../modules/i18n/assets/references/i18n/merge-setup.zh.md#section-2)，再移除旧的项目内依赖。改为只用全局安装后，再运行一次 `repo-seed lint`。
 
 <a id="root-instructions"></a>
 
@@ -167,9 +170,9 @@ missing 资源先预览 init，再创建缺失文件。different 资源由人审
 
 ### 维护包内资源
 
-[资源入口](modules/adoption/assets/README.zh.md)说明 按用途划分的资源归属、宿主交付位置及维护检查。
+[资源入口](../modules/adoption/assets/README.zh.md)说明 按用途划分的资源归属、宿主交付位置及维护检查。
 
-Notes 和 Wiki 共用 [OKF 规范](modules/okf/assets/references/okf.md)，交付到 `.agents/references/okf.md`。[Wiki 参考资料](modules/wiki/assets/references/wiki/SCHEMA.md)维护编写流程与页面模板，init 将其交付到 `.agents/references/wiki/`。`modules/wiki/assets/pack/` 下的两份起始页面进入 `content.dir`。init 创建缺失文件，重复运行时保留宿主已有文件。
+Notes 和 Wiki 共用 [OKF 规范](../modules/okf/assets/references/okf.md)，交付到 `.agents/references/okf.md`。[Wiki 参考资料](../modules/wiki/assets/references/wiki/SCHEMA.md)维护编写流程与页面模板，init 将其交付到 `.agents/references/wiki/`。`modules/wiki/assets/pack/` 下的两份起始页面进入 `content.dir`。init 创建缺失文件，重复运行时保留宿主已有文件。
 
 <a id="configure-checks"></a>
 
@@ -199,13 +202,13 @@ Wiki 检查执行 OKF、匹配的项目 Schema 与 Markdown 格式检查。项�
 
 ### 共享运行配置
 
-唯一的 [.agents/repo-seed-config.yml 模板](modules/adoption/assets/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。配置文件必须显式声明 `checks` 列表。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
+唯一的 [.agents/repo-seed-config.yml 模板](../modules/adoption/assets/repo-seed-config.yml)维护默认值。`checks` 选择聚合执行；`docs.include` 与 `docs.ignore` 选择 Markdown，`docs.budgets` 设置字数限额，`i18n` 维护配对范围与可选术语路径。只增加选定能力使用的分区，消费方会报告缺失的必需设置。配置文件必须显式声明 `checks` 列表。init 原字节保留已有完整配置；新建 Wiki 时只组合一次模板与 Wiki 设置。
 
 共享文件归 foundation。退出或重新采用 i18n 只修改其分区与检查选择，保留 docs 和其他宿主设置。配对 sidecar、snapshot refs、实际 Notes 及封存清单继续作为独立数据。
 
 根 AGENTS.md 维护任务方法、事实来源与实际检查命令。采用的文档与 Skills 必须指向选定资源。初始化保留资源副本，仅追加首次根指令入口，已有入口不同时须先审阅。这些设置由 Repo Seed 解释，不是所有 Agent 通用的配置标准。
 
-运行 `repo-seed init --dry-run` 审查资源写入，再运行 `repo-seed lint`。选择 i18n 时，使用 `repo-seed i18n check <pair>` 检查点名配对。暂存形式 `repo-seed i18n check --cached <pair>` 从索引读取配置与配对；普通 clone 通过 Git 历史恢复已提交的确认正文。Git driver 注册需要显式执行，遵循[合并驱动流程](modules/i18n/assets/references/i18n/merge-setup.zh.md)。仅选择 Wiki 的初始化交付其配置、共享契约与 Pack，不交付 Skills、Notes 或共享文档规则。
+运行 `repo-seed init --dry-run` 审查资源写入，再运行 `repo-seed lint`。选择 i18n 时，使用 `repo-seed i18n check <pair>` 检查点名配对。暂存形式 `repo-seed i18n check --cached <pair>` 从索引读取配置与配对；普通 clone 通过 Git 历史恢复已提交的确认正文。Git driver 注册需要显式执行，遵循[合并驱动流程](../modules/i18n/assets/references/i18n/merge-setup.zh.md)。仅选择 Wiki 的初始化交付其配置、共享契约与 Pack，不交付 Skills、Notes 或共享文档规则。
 
 <a id="specialized-operations"></a>
 
@@ -240,21 +243,21 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 ### 双语输入与审查
 
-[配对规则](modules/i18n/assets/references/i18n/maintenance.zh.md)维护审查与恢复。i18n.include 匹配英文锚定路径，并选定配对的三个文件。ignore 允许已有三件套退出活动维护；excluded 禁止译文和 sidecar。选定的术语与提示词路径相对项目根，默认值为 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md。显式文件替代默认值，不回退。只读输入只允许遍历项目内的符号链接；缺失、不可读、外部、悬空及循环输入均失败。配置加载与资源写入拒绝符号链接。
+[配对规则](../modules/i18n/assets/references/i18n/maintenance.zh.md)维护审查与恢复。i18n.include 匹配英文锚定路径，并选定配对的三个文件。ignore 允许已有三件套退出活动维护；excluded 禁止译文和 sidecar。选定的术语与提示词路径相对项目根，默认值为 .agents/references/i18n/terminology.md 与 .agents/references/i18n/translation-prompt.md。显式文件替代默认值，不回退。只读输入只允许遍历项目内的符号链接；缺失、不可读、外部、悬空及循环输入均失败。配置加载与资源写入拒绝符号链接。
 
 任一语言都可先编辑。检查配对，审查并更新对侧，再一起确认两篇文档及其 sidecar。确认将精确的已审正文存入 Git 对象和快照 refs；缺失历史对象属于错误。显式简报要求配对不同步、完整且位于范围内；自动发现也拒绝损坏或不完整的记录。简报读取术语与确认正文，不读取提示词，也不翻译正文。可选 --apply 只写入符合条件的纯代码围栏变化，审查与确认仍是独立步骤。
 
-提示词检查读取两项选定输入，可在无配置时验证默认文件；提供无效配置会失败。检查验证渲染、响应章节及随包样例，不调用模型。[合并设置](modules/i18n/assets/references/i18n/merge-setup.zh.md)维护显式 Git 注册、恢复与撤销。配对诊断标识相关源文、译文或 sidecar；语言链接问题保留原始行号，整对比较使用第 1 行。列表模式不输出文档问题，暂存模式保留文件与索引。结构检查不证明翻译忠实。
+提示词检查读取两项选定输入，可在无配置时验证默认文件；提供无效配置会失败。检查验证渲染、响应章节及随包样例，不调用模型。[合并设置](../modules/i18n/assets/references/i18n/merge-setup.zh.md)维护显式 Git 注册、恢复与撤销。配对诊断标识相关源文、译文或 sidecar；语言链接问题保留原始行号，整对比较使用第 1 行。列表模式不输出文档问题，暂存模式保留文件与索引。结构检查不证明翻译忠实。
 
 <a id="notes-archives"></a>
 
 ### Notes 与归档基线
 
-[Notes 规则](modules/notes/assets/references/notes/README.zh.md)定义生命周期与审查流程。Notes 检查验证目录分类、主记录的 OKF `Decision` 元数据与章节，以及同名前缀附件。i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循`modules/notes/assets/skills/seed-notes-archive/SKILL.md`。
+[Notes 规则](../modules/notes/assets/references/notes/README.zh.md)定义生命周期与审查流程。Notes 检查验证目录分类、主记录的 OKF `Decision` 元数据与章节，以及同名前缀附件。i18n 独立检查选定配对。问题标识项目相对文件与原始物理行，章节检查排除围栏样例。归档把主记录与全部附件作为一组封存。缺失分类无须占位目录，检查会校验每个已存在分类中的文件，不修复记录。封存前遵循`modules/notes/assets/skills/seed-notes-archive/SKILL.md`。
 
 归档验证优先选择 --base，其次为 DSH_ARCHIVE_BASE_REF，仅在本地只读检查时默认使用已提交 HEAD。CI 与封存必须指定可信的变更前提交。空值、零值及不可读基线会失败；不含清单的有效提交代表初始空基线。若正文与清单篡改已提交进 HEAD，需使用更早的可信基线才能识别。接入保留已有归档与清单字节，仅新宿主从空清单开始。封存先校验每个已有封存，再追加新哈希，不覆盖变化的封存。
 
-冻结路径采用历史 ignore，保留入站链接与封存校验，排除出站链接、格式与翻译维护。普通配对确认排除归档。封存新记录组前，CLI 按原 implemented 记录路径选择 i18n，检查选定配对和相关 Note 元数据，再写入封存；目标 ignore 不能绕过准备检查。已有冻结配对不重新检查，封存组不能再补附件。退出 i18n 可以保留停更附件，不承诺同步；重新启用时先检查漂移，再审阅确认。包维护者运行 pnpm run test:acceptance:notes，验证独立安装、生命周期、伪造及 clone；宿主使用自身绑定的检查。检查通过不证明语义质量或未测平台行为。
+冻结路径采用历史 ignore，保留入站链接与封存校验，排除出站链接、格式与翻译维护。普通配对确认排除归档。封存新记录组前，CLI 按原 implemented 记录路径选择 i18n，检查选定配对和相关 Note 元数据，再写入封存；目标 ignore 不能绕过准备检查。已有冻结配对不重新检查，封存组不能再补附件。退出 i18n 可以保留停更附件，不承诺同步；重新启用时先检查漂移，再审阅确认。宿主使用自身绑定的检查。检查通过不证明语义质量或未测平台行为。
 
 <a id="validation"></a>
 
@@ -262,72 +265,10 @@ docs 检查从 docs.include 与 docs.ignore 读取相对仓库根的 glob；两�
 
 源码深层路径属于内部实现细节。
 
-包内保留运行源码、CLI 资源和来源声明。仓库测试、其清理辅助脚本与预期快照归开发检出，不随包交付。[翻译提示词样例](modules/i18n/src/examples/translation-prompt)是安装后提示词检查的输入，继续随包保留。以下开发命令从源码工作区运行。
-
 退出 `0` 表示完成且无问题，`1` 表示文档问题，`2` 表示配置或执行失败；init 不使用 `1`。lint 只读。`--json` 输出单个对象，包含状态、诊断、失败和实际执行范围；诊断行列从一开始。部分完成不能通过。
-
-运行 `pnpm run lint` 做类型检查，运行 `pnpm run test:tools` 做规则与 CLI 测试；test 先构建当前源码。`pnpm run test:acceptance:package` 在临时目录打包并安装真实 tarball，再验证安装资源字节与 Markdown 链接、默认和嵌套内容根、文件保护、init 和 lint，不链接工作区依赖。这些检查不证明 Agent 阅读行为或事实质量；它们需要观察实际阅读与维护演练。它需要访问 npm registry 或已有 npm 缓存；安装失败仍报告失败。`pnpm pack --pack-destination <dir>` 生成可分发安装包。
-
-`pnpm run test:all` 转到仓库总入口，串联构建、文档、类型检查、工具回归、整仓恢复、包安装、Notes、接入与模块裁剪验收，将日志和 JSON 结果写入 `.artifacts/`。权限测试要求非 root Linux，其他环境显式跳过相关用例。完整入口区分 `passed`、`failed` 和 `uncovered`，分别退出 0、1、2；权限用例跳过不算完整验收通过。
-
-<a id="start"></a>
-
-## 开发源码检出
-
-使用 Node.js 24 及 packageManager 固定的 pnpm，从仓库根安装并检查：
-
-```sh
-pnpm install --frozen-lockfile
-pnpm run build
-pnpm run test:docs
-```
-
-构建后使用 node dist/cli.js 调用源码 CLI，安装宿主使用 repo-seed。
-
-源码检出在 docs/ 维护项目说明与架构，在 .agents/notes/ 维护设计提案与决定，在 scripts/maintenance/ 维护工具。这些仓库专用目录及根 AGENTS.md 均排除发布。根 references 和 Skills 下的各项链接到所属资产，直接编辑实际共享源。宿主实际配置和冻结 Notes 保留自身路径。
-
-<a id="maintain-documents"></a>
-
-维护者安装工作区依赖后，可通过 `pnpm pack --pack-destination /tmp/belveth-package` 构建安装 tarball。
-
-全局安装 tarball，再到有 Git 基线的测试仓库中运行 `repo-seed init` 和 `repo-seed lint`。
-
-```sh
-npm install -g /tmp/belveth-package/belveth-repo-seed-0.1.1.tgz
-```
-
-### 维护本仓库
-
-源码文档遵循 modules/writing/assets/references/documentation-standard.md 及 modules/i18n/assets/references/i18n/maintenance.md。根 .agents/repo-seed-config.yml 选择本项目实际检查和源范围，modules/adoption/assets/repo-seed-config.yml 是宿主默认模板。确认改动配对前审查两种语言。冻结归档正文及出站链接保持不变。
-
-<a id="checks-and-scope"></a>
-
-### 源码检查与范围
-
-pnpm run lint 检查全部源码、测试及维护类型，pnpm run test:tools 运行 Node 与领域回归，pnpm run test:docs 检查项目文档及交付资源。验收命令检查工作区恢复、真实包安装、Notes 和接入，pnpm run test:all 运行完整集合。CI 提供可信变更前 DSH_ARCHIVE_BASE_REF；保留归档祖先及配对快照 refs。仓库专用退出检查仍归 scripts/maintenance/。
-
-<a id="test-ownership"></a>
-
-### 测试归属与报告
-
-测试、样例、权限辅助文件及 golden 输出归源码检出。Node 在 tests 和 modules/*/tests 中发现 *.test.ts，Vitest 在相同目录中发现 *.spec.ts，TypeScript 同时检查源码、测试及维护工具。测试按模块归属组织，跨领域命令测试归 tests/cli，验收归 tests/acceptance。依赖检查约束导入方向，包括没有导入的文件。i18n 清理辅助文件服务其测试消费方，移除样例前先解除别名，没有独立命令。
-
-提示词快照测试将完整 CLI 请求/响应输出与仅留仓库的 golden JSON 比较。随包交付的八份提示词样例是另一组运行输入，由安装后的检查器读取；其路径与字节须保留。打包验收对照安装后的源码/资源，拒绝纯测试材料。整仓验收覆盖独立检出与普通 clone 恢复。
-
-报告记录开始时间、源码提交、工作区脏状态和实际演练范围。.artifacts 下每个固定文件名以原子方式替换其上一份完整报告。验收自有临时树包含包、材料与宿主，成功时移除，失败时保留并报告位置，包括准备阶段失败。权限跳过与缺少测试汇总仍属于未覆盖。
-
-<a id="acceptance-tests"></a>
-
-### 独立接入验收
-
-pnpm run test:acceptance:adoption 在新建和已有 Python 仓库中安装真实 tarball，复制选定且已适配的资源，不复制工具源码或 node_modules，创建宿主锁文件，核验交付字节、未选择能力、宿主事实、业务命令及 Git 历史。矩阵覆盖公共基础、i18n、单语/双语 Notes、完整组合及空 Notes。需要 Python 3、Git、Node、pnpm 及软件源/store 中可用的依赖，不演练已退役文档套件。
-
-每种组合保留正常聚合与保护检查。代表性的 public/full 宿主演练链接、换行、预算及禁用检查器负例，full 宿主另测配对漂移。Notes/i18n 分支保留自身范围与生命周期检查。负对照修改并恢复安装后的 bundle，要求指定的公开诊断。窄范围 Note 格式案例仍归单元测试。生命周期分支记录保留绑定、文件身份、可信基线与 Git 配置，覆盖拒绝、替换、退役、退出、重新采用及恢复。代表性的最终状态使用普通 clone 与冻结安装；退出能力的 Python 宿主运行自身业务检查。
-
-默认运行全部用例。SEED_ADOPTION_CASES 选择点名的定向用例，例如 new-i18n,existing-i18n；过滤后的报告不代表完整矩阵。结果覆盖 .artifacts/adoption-acceptance.json，保留 stdout、stderr、预期/实际退出码、生命周期身份及前后状态。预期失败属于有效结果。真实宿主退出前提归 scripts/maintenance/README.md。脚本化验收不证明 Agent 读取、翻译质量、任意配置合并、发布或远端 CI，语义审查仍需判断持续义务。
 
 <a id="source-and-limits"></a>
 
 ## 来源与许可
 
-本包基于 Inkeep OpenKnowledge 的 `d167c0252601810781c408417c65b215ccee846f` 适配，采用 GPL-3.0-or-later。参见 [NOTICE](NOTICE) 与 [LICENSE](LICENSE)。MIT 来源材料保留原许可条款，根目录收拢不重授其许可。DSH 工具和资源保留[完整 MIT 原许可及来源署名](NOTICE)。不提供通用插件 API。支持的工具链为 Node.js 24 或更新版本。
+本包基于 Inkeep OpenKnowledge 的 `d167c0252601810781c408417c65b215ccee846f` 适配，采用 GPL-3.0-or-later。参见 [NOTICE](../NOTICE) 与 [LICENSE](../LICENSE)。MIT 来源材料保留原许可条款，根目录收拢不重授其许可。DSH 工具和资源保留[完整 MIT 原许可及来源署名](../NOTICE)。不提供通用插件 API。支持的工具链为 Node.js 24 或更新版本。

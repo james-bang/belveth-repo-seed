@@ -69,7 +69,7 @@ This directory owns the history entrance and retirement evidence. The [historica
 
 ## Preservation and new imports
 
-Source licenses, NOTICE and attribution remain delivered obligations. The current toolchain is Node.js 24 or later; historical experiments do not create an old-version support commitment. [Notes archive verification](../../../GUIDE.md#notes-archives) retains its trusted baseline and permanent frozen-history protection.
+Source licenses, NOTICE and attribution remain delivered obligations. The current toolchain is Node.js 24 or later; historical experiments do not create an old-version support commitment. [Notes archive verification](../../guide.md#notes-archives) retains its trusted baseline and permanent frozen-history protection.
 
 New formal evidence follows [engineering record rules](../README.md); routine output stays in ignored .artifacts directories. A deliberate new upstream import records source version, license, adaptation and actual acceptance separately, without refreshing old ledgers or recreating the root migration directory.
 
