@@ -12,7 +12,7 @@ decision_status: implemented
 
 ## 决定
 
-[可移植接入决定](../../../../docs/designs/portable-adoption.zh.md)更新了后续版本的默认模块和指引链接。下文的安装路径和首次默认值描述 0.1.0。
+[可移植接入决定](2026-12-09-portable-adoption.zh.md)更新了后续版本的默认模块和指引链接。下文的安装路径和首次默认值描述 0.1.0。
 
 README 的正式接入流程将维护者提供的 tarball 安装为宿主的开发依赖。交付材料的源码链接通过宿主内的 `node_modules/@belveth/repo-seed` 解析，宿主锁文件记录后续安装使用的依赖树。
 

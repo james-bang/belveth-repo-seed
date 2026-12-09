@@ -1,7 +1,7 @@
 import { initialConfiguration } from '../../modules/adoption/src/plan.ts'
 /** Check delivered resources and this repository's shared aliases and generated entry. */
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, lstatSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, lstatSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { parse } from 'yaml'
@@ -16,6 +16,7 @@ import { requireConfiguration } from '../../modules/workspace/src/config.ts'
 
 const packageRoot = resolve(import.meta.dirname, '../..')
 const repository = packageRoot
+assert.ok(!existsSync(join(repository, 'docs/designs')), 'Design proposals and decisions belong in .agents/notes, not docs/designs')
 for (const path of ['.agents', '.agents/notes']) {
   assert.ok(lstatSync(join(repository, path)).isDirectory(), `${path} must remain a real host directory`)
 }

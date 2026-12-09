@@ -127,6 +127,8 @@ Repo Seed 是 BelVeth 品牌下的产品，通过 `@belveth/repo-seed` 安装，
 
 全局安装交付的指引使用仓库内的相对链接。把生成的文件提交后，其他贡献者克隆仓库即可读到指引。需要固定工具版本的项目也可以把工具安装为开发依赖，在 npm 脚本里运行 `repo-seed`。在其他目录运行时可用 `--project` 指定项目。需要 Git 自动合并双语配对记录时，按[合并驱动流程](modules/i18n/assets/references/i18n/merge-setup.zh.md)在该克隆中注册。
 
+<a id="upgrade-from-0-1-0"></a>
+
 ### 从 0.1.0 升级
 
 1. 安装 Repo Seed `0.1.1` 或更高版本。在仓库中运行 `repo-seed init --dry-run`，审阅 `AGENTS.md` 带标记区块的差异。把新版指引合入区块，保留项目自己的规则。
@@ -282,7 +284,7 @@ pnpm run test:docs
 
 构建后使用 node dist/cli.js 调用源码 CLI，安装宿主使用 repo-seed。
 
-源码检出在 docs/ 维护项目架构与设计，在 .agents/notes/ 维护实际决定，在 scripts/maintenance/ 维护工具。这些仓库专用目录及根 AGENTS.md 均排除发布。根 references 和 Skills 下的各项链接到所属资产，直接编辑实际共享源。宿主实际配置和冻结 Notes 保留自身路径。
+源码检出在 docs/ 维护项目说明与架构，在 .agents/notes/ 维护设计提案与决定，在 scripts/maintenance/ 维护工具。这些仓库专用目录及根 AGENTS.md 均排除发布。根 references 和 Skills 下的各项链接到所属资产，直接编辑实际共享源。宿主实际配置和冻结 Notes 保留自身路径。
 
 <a id="maintain-documents"></a>
 

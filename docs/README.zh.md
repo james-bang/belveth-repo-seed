@@ -25,7 +25,7 @@ description: "理解 Repo Seed 当前架构，查找命令、决定与工程证�
 
 当前理由归入 [Agent Notes](../.agents/notes/)。[来源引入历史](records/source-import/README.zh.md)保留来源引入和分版本证据。[手册](../GUIDE.zh.md#start)维护开发命令。
 
-[可移植接入设计](designs/portable-adoption.zh.md)说明全局安装，以及接入指引如何随仓库一起克隆。
+[可移植接入决定](../.agents/notes/implemented/architecture/2026-12-09-portable-adoption.zh.md)说明为什么新克隆中的接入指引不依赖工具的安装位置。
 
 通过[工程验收记录](records/README.zh.md)查找仓库改动需要长期保留的证据及其验证边界。
 

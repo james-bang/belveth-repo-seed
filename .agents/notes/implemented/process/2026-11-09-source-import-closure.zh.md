@@ -18,7 +18,7 @@ DSH 与 CLI/OpenKnowledge 的来源引入维护截止于仓库提交 `75d41bdd9e
 
 收束时建立工作区原文、补丁和登记参考文件的哈希校验，拒绝缺失或变化的字节，不刷新证据。退役决定将该工作区存储与检查改为固定 Git 查阅。账本和输入同时修改仍由 Git diff 与审查保护。当前源码演进无需刷新追溯；来源许可、NOTICE 与署名继续随交付保留。
 
-日常文档聚合检查当前文档和交付资源。完整自检保留资源和 Notes 检查，历史证据通过 Git 留档读取。维护代码归 scripts/maintenance。[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护 docs/records/source-import 文档入口及账本、已完成设计的 Git 留档归属。当前项目文档与产品设计继续归 docs。
+日常文档聚合检查当前文档和交付资源。完整自检保留资源和 Notes 检查，历史证据通过 Git 留档读取。维护代码归 scripts/maintenance。[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护 docs/records/source-import 文档入口及账本、已完成设计的 Git 留档归属。当前项目文档归 docs，设计提案与决定理由的归属遵循[项目文档决定](2026-11-09-project-documentation-ownership.zh.md)。
 
 本地上游参考检出归根 externals，由父仓库 Git 忽略，并排除在本项目双语范围之外。各检出保留自己的 Git 历史与来源声明。这些工作参考不改变已采用实现，也不替代固定的引入证据。
 

@@ -25,7 +25,7 @@ Module maintainers can follow the [integration protocol](architecture.md#module-
 
 Current rationale lives in [Agent Notes](../.agents/notes/). [Source-import history](records/source-import/README.md) preserves source imports and version-specific evidence. The [guide](../GUIDE.md#start) owns development commands.
 
-The [portable adoption design](designs/portable-adoption.md) explains global installation and how adopted guidance follows the repository into a clone.
+The [portable adoption decision](../.agents/notes/implemented/architecture/2026-12-09-portable-adoption.md) explains why contributors can read adopted guidance in a fresh clone regardless of where the tool is installed.
 
 Use [engineering acceptance records](records/README.md) for retained evidence about repository changes and their verification limits.
 

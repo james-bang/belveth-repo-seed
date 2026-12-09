@@ -127,6 +127,8 @@ Shared documentation methods are delivered under .agents/references and .agents/
 
 A global installation delivers guidance with links relative to the project. Commit the generated files so contributors can read the guidance in a clone. To pin the CLI version, install it as a dev dependency and run `repo-seed` in an npm script. Use `--project` to run the CLI from another directory. For automatic merges of bilingual pairing records, follow the [merge-driver setup](modules/i18n/assets/references/i18n/merge-setup.md) in each clone.
 
+<a id="upgrade-from-0-1-0"></a>
+
 ### Upgrade from 0.1.0
 
 1. Install Repo Seed `0.1.1` or later. In the repository, run `repo-seed init --dry-run` to review the marked block in `AGENTS.md`. Merge the updated guidance into the block and keep the surrounding host rules.
@@ -282,7 +284,7 @@ pnpm run test:docs
 
 After building, invoke the source CLI with node dist/cli.js; installed hosts use repo-seed.
 
-The source checkout owns current project architecture under docs/, actual decisions under .agents/notes/ and maintenance tools under scripts/maintenance/. These repository-only directories and root AGENTS.md are excluded from the published package. Root reference and Skill entries link to their owning assets; edit shared material at its physical source. Actual host configuration and frozen Notes retain their own paths.
+The source checkout owns project explanations and architecture under docs/, design proposals and decisions under .agents/notes/ and maintenance tools under scripts/maintenance/. These repository-only directories and root AGENTS.md are excluded from the published package. Root reference and Skill entries link to their owning assets; edit shared material at its physical source. Actual host configuration and frozen Notes retain their own paths.
 
 <a id="maintain-documents"></a>
 
