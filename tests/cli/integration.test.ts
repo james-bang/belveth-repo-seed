@@ -11,6 +11,7 @@ import { readMaterials } from '../../cli/delivery.ts';
 import { parseMarkdown, visitMarkdown } from '../../modules/formats/src/markdown.ts';
 
 const cli = resolve(import.meta.dirname, '../../dist/cli.js');
+const hostEnv = { ...process.env, DSH_ARCHIVE_BASE_REF: 'HEAD' };
 
 for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
   test(`host lint needs only selected capability references: ${capabilities.join(', ') || 'docs'}`, t => {
@@ -35,7 +36,7 @@ for (const capabilities of [[], ['notes'], ['i18n'], ['notes', 'i18n']]) {
       for (const path of [`references/${capability}`, `skills/${skill}`]) rmSync(join(tool, 'modules', capability, 'assets', path), { recursive: true });
     }
     const run = (...args: string[]) => {
-      const result = spawnSync(process.execPath, [join(tool, 'dist/cli.js'), '--project', root, '--json', ...args], { encoding: 'utf8' });
+      const result = spawnSync(process.execPath, [join(tool, 'dist/cli.js'), '--project', root, '--json', ...args], { env: hostEnv, encoding: 'utf8' });
       assert.ifError(result.error);
       return { code: result.status, result: JSON.parse(result.stdout) };
     };
@@ -115,7 +116,7 @@ for (const [selected, unselected, skill] of [
     symlinkSync(resolve(import.meta.dirname, '../../node_modules'), join(tool, 'node_modules'), 'dir');
     writeHostConfig(root, { checks: [selected], ...(selected === 'i18n' ? { i18n: parse(readFileSync(join(tool, 'modules/adoption/assets/repo-seed-config.yml'), 'utf8')).i18n } : {}) });
     const run = (...args: string[]) => {
-      const result = spawnSync(process.execPath, [join(tool, 'dist/cli.js'), '--project', root, '--json', 'init', ...args], { encoding: 'utf8' });
+      const result = spawnSync(process.execPath, [join(tool, 'dist/cli.js'), '--project', root, '--json', 'init', ...args], { env: hostEnv, encoding: 'utf8' });
       assert.ifError(result.error);
       return { code: result.status, result: JSON.parse(result.stdout) };
     };
@@ -180,7 +181,7 @@ function host(t: { after: (fn: () => void) => void }) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const write = (path: string, body: string) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), body); };
   const run = (...args: string[]) => {
-    const result = spawnSync(process.execPath, [cli, '--project', root, '--json', ...args], { encoding: 'utf8' });
+    const result = spawnSync(process.execPath, [cli, '--project', root, '--json', ...args], { env: hostEnv, encoding: 'utf8' });
     assert.ifError(result.error);
     return { code: result.status, result: JSON.parse(result.stdout) };
   };
