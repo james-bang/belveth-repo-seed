@@ -8,11 +8,11 @@ English | [中文](2026-12-09-project-documentation-taxonomy.zh.md)
 
 ## Problem
 
-A command guide mixed lookup, a runnable example and version-specific upgrade actions. The architecture also carried module-interface details. Adding DSH directory names without assigning those facts would create duplicate owners, while copying DSH product material would describe consumers Repo Seed does not have.
+A command guide mixed lookup, a runnable example and version-specific upgrade actions. The former architecture overview also carried module-interface details. Adding DSH directory names without assigning those facts would create duplicate owners, while copying DSH product material would describe consumers Repo Seed does not have.
 
 ## Decision
 
-Project docs use user, cookbook, core-guidelines, defensive-patterns, subsystems, persistence-changes, postmortem and upgrade-guide categories. The [documentation map](../../../../docs/README.md#ownership) and [directory instructions](../../../../docs/AGENTS.md) assign their subjects. The user guide keeps its anchors and links the extracted recipe and upgrade steps. Architecture retains composition and flow; subsystem pages own interface and persisted-state references.
+Project docs use user, cookbook, core-guidelines, defensive-patterns, subsystems, persistence-changes, postmortem and upgrade-guide categories. The [documentation map](../../../../docs/README.md#ownership) and [directory instructions](../../../../docs/AGENTS.md) assign their subjects. The user guide keeps its anchors and links the extracted recipe and upgrade steps. Subsystem pages own interface and persisted-state references. The CLI and module sources own composition and flow. Project docs omit a separate architecture overview to avoid duplicating those facts.
 
 The classification comparison uses DSH revision `da0d9842537f4ce472691d53ad9467eaa5a0b0a8` under its MIT terms. [Upstream placement rules](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/AGENTS.md) supply the reference, and [NOTICE](../../../../NOTICE) retains attribution. The pages describe Repo Seed's sources and existing methods. They do not import Cordis, Session schemas, DSH release machinery or a documentation website.
 
@@ -28,7 +28,7 @@ This refines the layout in [project documentation ownership](2026-11-09-project-
 
 **Copy the DSH directories and their contents:** would import product contracts, runtime assumptions and maintenance tools absent from Repo Seed. Adapt the roles and link existing shared rules instead.
 
-**Add only directory indexes pointing to the old flat pages:** preserves all mixed ownership in the guide and architecture. Move coherent existing sections and keep their entry anchors.
+**Add only directory indexes pointing to the old flat pages:** would have preserved mixed ownership in the guide and the former architecture overview. The taxonomy moved coherent sections and kept their entry anchors.
 
 **Restore the retired host bundles:** changes delivery and host adoption beyond the requested project documentation. The project directory structure is sufficient for this task.
 
@@ -40,4 +40,4 @@ Readers can choose a document by task and depth. Moving pages requires atomic li
 
 ## Verification
 
-Verification covers documentation, types, tools, installed public documentation, and independent workspace and clone recovery. The recipe command blocks run unchanged: preview leaves resources unwritten, the broken link exits 1, and the repaired check exits 0. Preservation comparisons retain the original command fences, migration steps, module diagram, frozen Notes and license bytes. Historical reports are verified through their cited Git objects. Mechanical pairing checks do not establish translation meaning; both language versions receive editorial review.
+Verification of the original taxonomy covered documentation, types, tools, installed public documentation, and independent workspace and clone recovery. The recipe command blocks run unchanged: preview leaves resources unwritten, the broken link exits 1, and the repaired check exits 0. Preservation comparisons retain the original command fences, migration steps, module diagram, frozen Notes and license bytes. Historical reports are verified through their cited Git objects. Mechanical pairing checks do not establish translation meaning; both language versions receive editorial review.

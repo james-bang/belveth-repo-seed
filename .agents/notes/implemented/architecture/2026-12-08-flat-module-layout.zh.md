@@ -12,7 +12,7 @@ decision_status: implemented
 
 ## 决定
 
-在 `modules/` 下平铺 Formats、Workspace、OKF、Writing、Adoption、Docs、Wiki、Notes 和 i18n。公共模块协议及结果类型归该目录根层。CLI 通过静态导入组装单一发行包，宿主用 `checks` 选择 Docs、Wiki、Notes 和 i18n。各能力拥有实现与配置默认值。Docs 维护检查和预算命令，Wiki 维护 Markdownlint 适配器，i18n 维护双语配对，Notes 维护记录检查与封存。[源码归属](../../../../docs/architecture.zh.md#foundation)
+在 `modules/` 下平铺 Formats、Workspace、OKF、Writing、Adoption、Docs、Wiki、Notes 和 i18n。公共模块协议及结果类型归该目录根层。CLI 通过静态导入组装单一发行包，宿主用 `checks` 选择 Docs、Wiki、Notes 和 i18n。各能力拥有实现与配置默认值。Docs 维护检查和预算命令，Wiki 维护 Markdownlint 适配器，i18n 维护双语配对，Notes 维护记录检查与封存。
 
 Formats 维护纯解析和渲染，包括配对记录。Workspace 负责读取宿主及访问 Git。Docs、Notes 和 i18n 声明同一组 Writing 资源树，Wiki 和 Notes 声明同一份 OKF 参考。Adoption 按来源与落点合并重复投影，按能力处理条件，适配链接并计算最终交付字节的哈希。指向包内配置示例的链接，映射到根据模块默认值生成的宿主配置。
 

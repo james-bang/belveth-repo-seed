@@ -35,7 +35,7 @@ pnpm run test:docs
 
 构建后使用 node dist/cli.js 调用源码 CLI，安装宿主使用 repo-seed。
 
-源码检出在 docs/ 维护项目说明与架构，在 .agents/notes/ 维护设计提案与决定，在 scripts/maintenance/ 维护工具。发布包不包含仓库专用文档、Notes、维护工具及根 AGENTS.md。根 references 和 Skills 下的各项链接到所属资产，直接编辑实际共享源。宿主实际配置和冻结 Notes 保留自身路径。
+源码检出在 docs/ 维护项目说明，在 .agents/notes/ 维护设计提案与决定，在 scripts/maintenance/ 维护工具。发布包不包含仓库专用文档、Notes、维护工具及根 AGENTS.md。根 references 和 Skills 下的各项链接到所属资产，直接编辑实际共享源。宿主实际配置和冻结 Notes 保留自身路径。
 
 <a id="maintain-documents"></a>
 

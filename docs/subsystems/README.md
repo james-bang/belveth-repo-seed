@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Look up a subsystem's responsibilities, interfaces and retained state here. Read the [architecture](../architecture.md) first for composition and operation flow. Exact TypeScript fields stay with their source definitions.
+Look up a subsystem's responsibilities, interfaces and retained state here. Exact TypeScript fields stay with their source definitions.
 
 ## Table of Contents
 

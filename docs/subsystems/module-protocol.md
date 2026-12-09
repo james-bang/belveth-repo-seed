@@ -8,7 +8,7 @@ English | [中文](module-protocol.zh.md)
 
 ## Summary
 
-Use a module definition to contribute configuration, resources, checks and CLI commands. Each module owns its initialization guidance. For composition and execution flow, read the [architecture](../architecture.md).
+Use a module definition to contribute configuration, resources, checks and CLI commands. Each module owns its initialization guidance.
 
 ## Table of Contents
 

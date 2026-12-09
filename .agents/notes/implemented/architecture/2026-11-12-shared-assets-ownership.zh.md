@@ -14,7 +14,7 @@ decision_status: implemented
 
 当前源码归属见[平铺模块布局](2026-12-08-flat-module-layout.zh.md)。
 
-[项目架构](../../../../docs/architecture.zh.md)按引用和 Skill 的职责划分源模块，由 Adoption 维护 repo-seed-config.yml 示例。Notes 格式、分类、已实现记录维护及归档规则归 references/notes，可执行检查仍归 modules/notes/src。该模块只为新宿主创建简短读取入口及初始归档状态；当前树或可信基线已有记录而状态缺失时，在写入资源前失败。 CLI 用同一静态投影完成首次交付及资源比较。仅初始化要求模块准备宿主状态。模块未贡献根入口时，保留已有根文件或缺席状态。
+各模块维护自己负责的参考材料和 Skill。Adoption 维护 repo-seed-config.yml 示例。Notes 格式、分类、已实现记录维护及归档规则归 references/notes，可执行检查仍归 modules/notes/src。该模块只为新宿主创建简短读取入口及初始归档状态；当前树或可信基线已有记录而状态缺失时，在写入资源前失败。 CLI 用同一静态投影完成首次交付及资源比较。仅初始化要求模块准备宿主状态。模块未贡献根入口时，保留已有根文件或缺席状态。
 
 根 .agents/references 与 .agents/skills 下的各项分别链接所属模块。实际配置、Notes 及冻结归档保留实文件与宿主归属。核对位置相关链接及配对元数据后，原有 38 个共享文件没有实质定制。宿主获得普通资源副本，可用 `resources diff` 审阅定制。
 

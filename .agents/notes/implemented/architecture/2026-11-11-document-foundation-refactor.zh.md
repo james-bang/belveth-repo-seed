@@ -12,7 +12,7 @@ decision_status: implemented
 
 ## 决定
 
-[项目架构](../../../../docs/architecture.zh.md)定义同包内的 foundation 与产品模块。foundation 维护 Markdown、YAML、Schema、OKF、i18n、配置化文档检查、Skills 元数据、配置加载、资源交付、仓库访问及诊断。Wiki 和 Notes 归 `modules/wiki/` 与 `modules/notes/`，保留自身领域规则。宿主配置提供实际范围和政策值，合入 `.agents/repo-seed-config.yml` 的既有根字段及 `docs`、`i18n` 分区；共享文件归 foundation，各能力校验自身分区，接入/退出保留其他分区。
+Repo Seed 将 foundation 与产品模块组合在同一个包内。foundation 维护 Markdown、YAML、Schema、OKF、i18n、配置化文档检查、Skills 元数据、配置加载、资源交付、仓库访问及诊断。Wiki 和 Notes 归 `modules/wiki/` 与 `modules/notes/`，保留自身领域规则。宿主配置提供实际范围和政策值，合入 `.agents/repo-seed-config.yml` 的既有根字段及 `docs`、`i18n` 分区；共享文件归 foundation，各能力校验自身分区，接入/退出保留其他分区。
 
 配置化 i18n 入口直接通过基础层加载输入，不再单设 operations 转发。CLI 解析参数、提供包路径、组合选定普通函数并呈现结果。基础执行器独立执行调用方提供的函数，不导入模块。模块专有资源计划保留自身归属，通用文件适配与初始化归基础层。普通函数足以表达依赖，无须插件注册、服务容器或通用工具目录。导入能力不自动执行检查，也不写文件、Git refs 或配置。普通检查保留宿主正文、索引、refs 和 Git 配置；显式 init、confirm、apply、merge、seal 保留各自约定写入范围及可信归档基线。
 

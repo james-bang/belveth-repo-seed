@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Use these rules when extending Repo Seed. Keep product policy with its module, let the CLI compose operations, and preserve the host's control over adopted files. The [architecture](../architecture.md) describes the current components; these rules guide changes to them.
+Use these rules when extending Repo Seed. Keep product policy with its module, let the CLI compose operations, and preserve the host's control over adopted files.
 
 ## Table of Contents
 

@@ -12,7 +12,7 @@ An unpublished product with no users carries upgrade guides, retired-configurati
 
 ## Decision
 
-Current behavior belongs to the package README, project architecture, source, delivered rules and active decisions. Completed design files and the obsolete MVP/plugin proposals are removed from the working tree. Their original texts remain at af8e917. The proposals are withdrawn; their unimplemented Wiki content/index and plugin acceptance are not declared complete or carried as product promises. The [unified CLI decision](../architecture/2026-11-09-unified-knowledge-cli.md) retains the rationale for ordinary composition without a plugin framework.
+Current behavior belongs to the package README, source, delivered rules and active decisions. Completed design files and the obsolete MVP/plugin proposals are removed from the working tree. Their original texts remain at af8e917. The proposals are withdrawn; their unimplemented Wiki content/index and plugin acceptance are not declared complete or carried as product promises. The [unified CLI decision](../architecture/2026-11-09-unified-knowledge-cli.md) retains the rationale for ordinary composition without a plugin framework.
 
 Only .agents/repo-seed-config.yml is read. Old .belveth and split-manifest probes, their migration diagnostics and old-layout relocation exercises are removed. Current YAML validation, unmerged-index rejection, host file preservation, pairing recovery and frozen-history protections remain. The configuration declares `checks` explicitly. Init selects defaults only when it creates a configuration. Existing code repositories can adopt Repo Seed for the first time; that capability is separate from upgrading an earlier product version.
 
@@ -24,7 +24,7 @@ This partially refines the [root-package](../architecture/2026-11-12-single-root
 
 **Keep old-version upgrade instructions and configuration probes:** has no recipient before release and adds paths, diagnostics and test fixtures unrelated to current input.
 
-**Keep completed plans beside current architecture:** preserves direct access but creates competing descriptions after implementation. Git retains the original plans; current architecture and active decisions own behavior and rationale.
+**Keep completed plans beside current architecture:** preserves direct access but creates competing descriptions after implementation. Git retains the original plans; source, current guides and active decisions own behavior and rationale.
 
 ## Consequences
 

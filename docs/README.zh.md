@@ -1,5 +1,5 @@
 ---
-description: "查找 Repo Seed 的用户任务、架构、子系统参考和决定。"
+description: "查找 Repo Seed 的用户任务、设计规范、子系统参考和决定。"
 ---
 
 # Repo Seed 项目文档
@@ -8,7 +8,7 @@ description: "查找 Repo Seed 的用户任务、架构、子系统参考和决�
 
 ## 摘要
 
-修改 Repo Seed 前，先找到对应的用户任务、架构、接口参考和决定。本目录描述 Repo Seed 自身。供其他项目采用的规则与模板在 [CLI（命令行界面）资源](../modules/adoption/assets/README.zh.md)维护。
+修改 Repo Seed 前，先找到对应的用户任务、设计规则、接口参考和决定。本目录描述 Repo Seed 自身。供其他项目采用的规则与模板在 [CLI（命令行界面）资源](../modules/adoption/assets/README.zh.md)维护。
 
 ## 目录
 
@@ -21,7 +21,7 @@ description: "查找 Repo Seed 的用户任务、架构、子系统参考和决�
 
 从 [CLI README](../README.zh.md)查看安装方法，从[用户手册](user/README.zh.md)查命令，或通过[操作指南](cookbook/README.zh.md)完成有明确结果的任务。
 
-[架构](architecture.zh.md)说明组成与操作流程。模块维护者通过[接入协议](subsystems/module-protocol.zh.md)查阅注册、资源及跨模块命令。
+模块维护者通过[接入协议](subsystems/module-protocol.zh.md)查阅注册、资源及跨模块命令。
 
 当前理由归入 [Agent Notes](../.agents/notes/)。[来源引入收束决定](../.agents/notes/implemented/process/2026-11-09-source-import-closure.zh.md)保留历史提交与原始路径。[贡献指南](../CONTRIBUTING.zh.md#start)维护开发与验证命令。
 
@@ -39,7 +39,6 @@ description: "查找 Repo Seed 的用户任务、架构、子系统参考和决�
 | 格式变化与兼容证据 | [persistence-changes](persistence-changes/README.zh.md) |
 | 升级时用户必须执行的操作 | [upgrade-guide](upgrade-guide/README.zh.md) |
 | 问题、原因与预防措施 | [postmortem](postmortem/README.zh.md) |
-| Repo Seed 当前组成与操作流程 | [architecture](architecture.zh.md) |
 | 交付给其他项目的规则与模板 | assets |
 | 当前决定理由 | 根 Agent Notes |
 

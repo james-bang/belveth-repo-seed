@@ -12,7 +12,7 @@ A one-product repository maintains two package manifests, a workspace self-depen
 
 ## Decision
 
-The repository root is the @belveth/repo-seed package, following the [project architecture](../../../../docs/architecture.md). One manifest, lockfile importer and TypeScript project own product code, tests and maintenance. Root checks run without workspace recursion. pnpm-workspace.yaml retains only the esbuild installation policy. Shared references and Skills use root aliases into assets; configuration, actual Notes and frozen history retain their existing paths as real files or directories. The package excludes root project instructions and private material.
+The repository root is the @belveth/repo-seed package. One manifest, lockfile importer and TypeScript project own product code, tests and maintenance. Root checks run without workspace recursion. pnpm-workspace.yaml retains only the esbuild installation policy. Shared references and Skills use root aliases into assets; configuration, actual Notes and frozen history retain their existing paths as real files or directories. The package excludes root project instructions and private material.
 
 The running package’s manifest supplies the version reported by both `repo-seed --version` and `repo-seed resources diff`. Package acceptance builds and installs a tarball with a changed version in a temporary directory, then checks both commands against that version. [Package acceptance](../../../../tests/acceptance/package.ts)
 

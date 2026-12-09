@@ -226,14 +226,14 @@ try {
     write(sharedGuide, original(sharedGuide) + '\nUnconfirmed shared guidance.\n')
     cli('shared source pairing drift is rejected', ['i18n', 'check', sharedGuide], 1, 'out-of-sync')
   })
-  const architecture = 'docs/architecture.md'
-  mutate(architecture, () => {
-    write(architecture, original(architecture) + '\n[Broken](missing-architecture.md)\n')
-    pnpm('current architecture links scanned', 'test:docs', [], 1, 'missing-architecture.md')
+  const projectDocumentation = 'docs/README.md'
+  mutate(projectDocumentation, () => {
+    write(projectDocumentation, original(projectDocumentation) + '\n[Broken](missing-project-doc.md)\n')
+    pnpm('current project documentation links scanned', 'test:docs', [], 1, 'missing-project-doc.md')
   })
-  mutate(architecture, () => {
-    write(architecture, original(architecture) + '\nAn architecture paragraph\nsplit across lines.\n')
-    pnpm('current architecture paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
+  mutate(projectDocumentation, () => {
+    write(projectDocumentation, original(projectDocumentation) + '\nA project documentation paragraph\nsplit across lines.\n')
+    pnpm('current project documentation paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
   })
   mutate('docs/acceptance/workflow.zh.md', () => {
     write('docs/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')

@@ -14,9 +14,9 @@ decision_status: implemented
 
 ## 决定
 
-[根 docs](../../../../docs/README.zh.md)是实际目录，维护当前项目架构。[CLI 资源](../../../../modules/adoption/assets)继续作为交付规则与模板的可编辑源。固定版本保留来源引入证据；[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护该存储边界。已完成或撤回的计划文档保留在 Git 历史。活动设计提案与决定理由归根 .agents/notes，遵循 [Notes 生命周期规则](../../../../modules/notes/assets/references/notes/README.zh.md)。
+[根 docs](../../../../docs/README.zh.md)是实际目录，维护本项目的文档。[CLI 资源](../../../../modules/adoption/assets)继续作为交付规则与模板的可编辑源。固定版本保留来源引入证据；[来源历史决定](2026-11-10-source-import-documentation-home.zh.md)维护该存储边界。已完成或撤回的计划文档保留在 Git 历史。活动设计提案与决定理由归根 .agents/notes，遵循 [Notes 生命周期规则](../../../../modules/notes/assets/references/notes/README.zh.md)。
 
-包 README 维护快速安装，[用户手册](../../../../docs/user/README.zh.md)维护命令、配置及诊断语义。docs/architecture.md 维护组成和流程，详细接口归[子系统参考](../../../../docs/subsystems/README.zh.md)。[文档分类决定](2026-12-09-project-documentation-taxonomy.zh.md)维护当前页面布局。源码与测试目录不设置 README 页面，[贡献指南](../../../../CONTRIBUTING.zh.md)维护开发命令、测试发现及验收边界。共享规则与 Skills 链接发布包 README，内部导航指向实际源码目录。Git 集成说明及正式检查样例继续跟随消费方。
+包 README 维护快速安装，[用户手册](../../../../docs/user/README.zh.md)维护命令、配置及诊断语义。详细接口归[子系统参考](../../../../docs/subsystems/README.zh.md)。[文档分类决定](2026-12-09-project-documentation-taxonomy.zh.md)维护当前页面布局。源码与测试目录不设置 README 页面，[贡献指南](../../../../CONTRIBUTING.zh.md)维护开发命令、测试发现及验收边界。共享规则与 Skills 链接发布包 README，内部导航指向实际源码目录。Git 集成说明及正式检查样例继续跟随消费方。
 
 统一配置通过 i18n.terminology 和 i18n.prompt 显式选择术语及模板输入；未覆盖时，Agent 与工具读取 .agents/references/i18n/terminology.md 和 .agents/references/i18n/translation-prompt.md。简报只读选定术语，提示词检查读取二者。选定只读输入允许使用项目内别名，缺失、外部、悬空及循环路径均失败，不改读其他文件。配置与资源写入仍拒绝符号链接。[共享归属决定](../architecture/2026-11-12-shared-assets-ownership.zh.md)维护此范围限制及本地别名；输入选择不改变 seed 目标。仓库独立的交付检查将包资源组装到宿主路径后检查该临时目录。[共享 i18n 资源决定](../architecture/2026-11-11-i18n-resource-ownership.zh.md)维护这些输入/默认路径条款及迁移，本决定继续维护项目与交付归属。
 
@@ -28,7 +28,7 @@ decision_status: implemented
 
 ## 曾考虑的替代方案
 
-**为每个源码组保留 README：**可以就近阅读，却重复包命令及当前架构。统一的发布命令指南与既有架构页保留这些职责，无须源码目录索引。
+**为每个源码组保留 README：**可以就近阅读，却重复包命令及当前架构。当时由统一发布的命令指南和架构页维护这些内容，无须源码目录索引。
 
 **把全部交付规则复制到项目 docs：**继续保留归属歧义，并重复维护正文。
 

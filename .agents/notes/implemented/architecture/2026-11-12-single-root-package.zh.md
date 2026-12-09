@@ -12,7 +12,7 @@ decision_status: implemented
 
 ## 决定
 
-仓库根目录就是 @belveth/repo-seed 包，遵循[项目架构](../../../../docs/architecture.zh.md)。唯一清单、锁文件 importer 和 TypeScript 项目维护产品代码、测试与维护工具。根检查不经工作区递归。pnpm-workspace.yaml 仅保留 esbuild 安装政策。共享参考材料和 Skills 通过根别名指向 assets；配置、实际 Notes 和冻结历史保留原路径及实体文件或目录归属。包排除根项目指令及私有材料。
+仓库根目录就是 @belveth/repo-seed 包。唯一清单、锁文件 importer 和 TypeScript 项目维护产品代码、测试与维护工具。根检查不经工作区递归。pnpm-workspace.yaml 仅保留 esbuild 安装政策。共享参考材料和 Skills 通过根别名指向 assets；配置、实际 Notes 和冻结历史保留原路径及实体文件或目录归属。包排除根项目指令及私有材料。
 
 运行包的清单为 `repo-seed --version` 和 `repo-seed resources diff` 提供同一个版本号。打包验收在临时目录修改版本后构建并安装 tarball，再核对两条命令报告的版本。[打包验收](../../../../tests/acceptance/package.ts)
 

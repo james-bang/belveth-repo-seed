@@ -14,7 +14,7 @@ decision_status: implemented
 
 当前源码归属见[平铺模块布局](2026-12-08-flat-module-layout.zh.md)。
 
-[项目架构](../../../../docs/architecture.zh.md#foundation)维护源码职责和依赖概览，包 README 维护安装、命令及检查。[项目架构](../../../../docs/architecture.zh.md#foundation)将 formats、OKF、i18n 和配置化检查作为能力，将 workspace 与 adoption 作为支撑。公共结果保持为小型交换约定。静态[内置清单](../../../../cli/builtins.ts)绑定能力标识、配置字段及只读检查，按宿主选择的顺序调用普通函数。
+包 README 维护安装、命令及检查。模块布局将 formats、OKF、i18n 和配置化检查作为能力，将 workspace 与 adoption 作为支撑。公共结果保持为小型交换约定。静态[内置清单](../../../../cli/builtins.ts)绑定能力标识、配置字段及只读检查，按宿主选择的顺序调用普通函数。
 
 Formats 拥有通用语法、Frontmatter 边界及原文位置、链接、文档 ID 与调用方提供的 JSON Schema 校验。OKF 保留字段 Schema 及专属 remark 管线。格式原生诊断保留零基 range，result 拥有一基公开诊断。Markdownlint 配置发现和执行归 Wiki，避免 formats/workspace 循环。下层文档政策参考继续拥有自身规则和历史入站引用，checks 入口通过链接导航而不复制政策。
 

@@ -14,7 +14,7 @@ Small technical directories alongside larger capabilities obscure shared respons
 
 Current source ownership follows the [flat module layout](2026-12-08-flat-module-layout.md).
 
-The [project architecture](../../../../docs/architecture.md#foundation) owns the source responsibility map and dependency overview; the package README owns installation, commands and checks. The [project architecture](../../../../docs/architecture.md#foundation) assigns formats, OKF, i18n and configured checks as capabilities, with workspace and adoption as support. Common results remain a small exchange contract. A static [built-in list](../../../../cli/builtins.ts) binds capability IDs, configuration fields and read-only checks. Ordinary functions execute their contributions in the selected order.
+The package README owns installation, commands and checks. The module layout treats formats, OKF, i18n and configured checks as capabilities, with workspace and adoption as support. Common results remain a small exchange contract. A static [built-in list](../../../../cli/builtins.ts) binds capability IDs, configuration fields and read-only checks. Ordinary functions execute their contributions in the selected order.
 
 Formats owns generic syntax, Frontmatter boundaries and source positions, links, document IDs and caller-supplied JSON Schema validation. OKF retains its field schemas and remark pipeline. Format-native diagnostics retain their zero-based ranges; result owns one-based public diagnostics. Markdownlint configuration discovery and execution belong to Wiki, avoiding a formats/workspace cycle. The lower document-policy reference retains its own rules and historical inbound links; the checks entry links to it without duplicating policy.
 

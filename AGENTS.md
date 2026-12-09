@@ -44,7 +44,7 @@ Apply these methods within the host's existing policies and selected checks.
 
 ### 代码与文档归属
 
-- CLI 编排归 `cli/`，实现、领域测试与快照归 `modules/` 下各自的模块。CLI 集成与安装宿主测试归 `tests/`。修改工具或测试前，读[项目架构](docs/architecture.zh.md)、[设计规范](docs/core-guidelines/README.zh.md)、[测试入口](CONTRIBUTING.zh.md#checks-and-scope)及受影响目录的指令；审查时按[缺陷防范规则](docs/defensive-patterns/README.zh.md)检查受影响对象。
+- CLI 编排归 `cli/`，实现、领域测试与快照归 `modules/` 下各自的模块。CLI 集成与安装宿主测试归 `tests/`。修改工具或测试前，读[设计规范](docs/core-guidelines/README.zh.md)、[测试入口](CONTRIBUTING.zh.md#checks-and-scope)及受影响目录的指令；审查时按[缺陷防范规则](docs/defensive-patterns/README.zh.md)检查受影响对象。
 - 项目说明归 [`docs/`](docs/README.zh.md)，编辑时遵循[目录规则](docs/AGENTS.md)。设计提案与决定理由归 [Agent Notes](.agents/notes/)，按生命周期维护。验证日志放在忽略的 `.artifacts/`，需要长期保留的验证结论随所属决定或 PR 记录。
 - 对外交付材料归各模块的 `assets/`。`.agents/skills/` 与 `.agents/references/` 通过相对软链接指向这些源文件。编辑共享材料和解析相对链接时，以实际源路径为准。
 

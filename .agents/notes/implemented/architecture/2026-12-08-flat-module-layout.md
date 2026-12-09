@@ -12,7 +12,7 @@ The former Foundation directory combined shared operations, application delivery
 
 ## Decision
 
-Put Formats, Workspace, OKF, Writing, Adoption, Docs, Wiki, Notes and i18n under `modules/`. Common module and result types sit at its root. The CLI uses static imports to compose one package, and host `checks` selects Docs, Wiki, Notes and i18n. Each capability owns its implementation and configuration defaults. Docs owns its checks and budget command, Wiki owns its Markdownlint adapter, i18n owns bilingual maintenance, and Notes owns record checks and sealing. [Source ownership](../../../../docs/architecture.md#foundation)
+Put Formats, Workspace, OKF, Writing, Adoption, Docs, Wiki, Notes and i18n under `modules/`. Common module and result types sit at its root. The CLI uses static imports to compose one package, and host `checks` selects Docs, Wiki, Notes and i18n. Each capability owns its implementation and configuration defaults. Docs owns its checks and budget command, Wiki owns its Markdownlint adapter, i18n owns bilingual maintenance, and Notes owns record checks and sealing.
 
 Formats owns pure parsing and rendering, including pairing records. Workspace owns host reads and Git access. Docs, Notes and i18n declare the same Writing trees, and Wiki and Notes declare the same OKF reference. Adoption deduplicates shared projections by source and destination, applies capability conditions, adapts links and hashes the final delivered bytes. It maps package sample configuration links to the host configuration it generates from module defaults.
 

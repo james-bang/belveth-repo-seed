@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-12-08-flat-module-layout.md
-2026-12-08-flat-module-layout.md: b8b052e8acc82abdcb0b70d036dd2cd3bd139aa7
-2026-12-08-flat-module-layout.zh.md: 04f4c7145e1403444e4052bf159c1021e7093b3f
+2026-12-08-flat-module-layout.md: fc26c73123250bdf3dd20d5e31314625d01e3424
+2026-12-08-flat-module-layout.zh.md: 7f18d84f7d52864fc9805e27b55d5bcf6958b095

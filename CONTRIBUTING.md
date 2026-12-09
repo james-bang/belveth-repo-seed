@@ -35,7 +35,7 @@ pnpm run test:docs
 
 After building, invoke the source CLI with node dist/cli.js; installed hosts use repo-seed.
 
-The source checkout owns project explanations and architecture under docs/, design proposals and decisions under .agents/notes/ and maintenance tools under scripts/maintenance/. The published package excludes repository-only documentation, Notes, maintenance tools and root AGENTS.md. Root reference and Skill entries link to their owning assets; edit shared material at its physical source. Actual host configuration and frozen Notes retain their own paths.
+The source checkout owns project explanations under docs/, design proposals and decisions under .agents/notes/ and maintenance tools under scripts/maintenance/. The published package excludes repository-only documentation, Notes, maintenance tools and root AGENTS.md. Root reference and Skill entries link to their owning assets; edit shared material at its physical source. Actual host configuration and frozen Notes retain their own paths.
 
 <a id="maintain-documents"></a>
 
