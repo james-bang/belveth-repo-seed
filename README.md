@@ -85,4 +85,6 @@ To try documentation checks alone, omit `--checks docs,notes` from both init com
 
 The [development guide](GUIDE.md#start) covers building the CLI and running the tests. The [user guide](GUIDE.md) covers configuration, commands and recovery.
 
+See the [contributing guide](CONTRIBUTING.md) to report a bug or open a pull request.
+
 The CLI package is licensed under GPL-3.0-or-later. It incorporates work from Inkeep OpenKnowledge and deepseek-harness. The MIT-derived materials retain their original notices. [License](LICENSE) · [Sources and attribution](NOTICE)

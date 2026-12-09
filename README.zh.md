@@ -85,4 +85,6 @@ npx --no-install repo-seed lint
 
 [开发指南](GUIDE.zh.md#start)说明如何构建 CLI（命令行界面）和运行测试。[使用手册](GUIDE.zh.md)介绍配置、命令和故障恢复。
 
+报告问题或提交 PR，请看[贡献指南](CONTRIBUTING.zh.md)。
+
 CLI 软件包采用 GPL-3.0-or-later，包含源自 Inkeep OpenKnowledge 和 deepseek-harness 的工作。源自 MIT 项目的材料保留原许可声明。[许可证](LICENSE) · [来源与署名](NOTICE)
