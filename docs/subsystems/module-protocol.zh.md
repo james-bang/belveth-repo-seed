@@ -38,7 +38,7 @@ flowchart LR
 
 贡献 `entry` 的模块在各自目录的 `assets/init.md` 维护根指令和初始化任务。顶层 `markdown` 围栏提供指令，顶层 `text` 围栏提供任务。模块为 `{{name}}` 占位符提供值。模板提供回退值时，使用 `{{name|default}}`。Init 渲染通用模板，按注册顺序在 Enabled modules 下列出已选模块，并用模块 ID 标记各节。Init 在规划合入时比较完整的生成入口。[通用初始化模板](../../modules/adoption/assets/init/common.md) · [模板归属决定](../../.agents/notes/implemented/architecture/2026-12-08-init-guidance-templates.zh.md)
 
-运行代码与资源随同一个包交付。宿主维护采用的副本。Wiki 编写参考交付到 `.agents/references/wiki/`。配置的 `content.dir` 保存概览、日志和知识正文。[宿主接入](../../README.zh.md) · [模块验收](../../tests/acceptance/modules.mjs)
+运行代码与资源随同一个包交付。宿主维护采用的副本。Wiki 编写参考交付到 `.agents/references/wiki/`。配置的 `content.dir` 保存概览、日志和知识正文。[宿主接入](../../README.zh.md) · [模块验收](../../tests/acceptance/modules.ts)
 
 ## 开发备注
 

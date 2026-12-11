@@ -28,4 +28,4 @@ CLI 为 Notes 提供可选的 i18n 检查，用于新的归档候选。检查按
 
 ## 后果
 
-每项能力的源码、资源和测试归同一个模块。安装包与模块验收覆盖选定能力，以及移除 Docs 或 i18n 的构建。Notes 验收覆盖归档流程。[安装包验收](../../../../tests/acceptance/package.ts) · [模块验收](../../../../tests/acceptance/modules.mjs) · [Notes 验收](../../../../tests/acceptance/adoption/notes-acceptance.ts)
+每项能力的源码、资源和测试归同一个模块。安装包与模块验收覆盖选定能力，以及移除 Docs 或 i18n 的构建。Notes 验收覆盖归档流程。[安装包验收](../../../../tests/acceptance/package.ts) · [模块验收](../../../../tests/acceptance/modules.ts) · [Notes 验收](../../../../tests/acceptance/adoption/notes-acceptance.ts)

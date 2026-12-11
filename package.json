@@ -54,7 +54,7 @@
     "lint": "tsc --noEmit",
     "test": "pnpm run build && node --import tsx --test --test-reporter=tap \"tests/**/*.test.ts\" \"modules/*/tests/**/*.test.ts\" && pnpm run test:domains",
     "prepack": "pnpm run build",
-    "test:all": "node tests/acceptance/all.mjs",
+    "test:all": "node tests/acceptance/all.ts",
     "test:domains": "vitest run",
     "test:acceptance:adoption": "tsx tests/acceptance/adoption/acceptance.ts",
     "test:acceptance:notes": "tsx tests/acceptance/adoption/notes-acceptance.ts && LEGACY_NOTES_LANGUAGE=en tsx tests/acceptance/adoption/notes-acceptance.ts",
@@ -64,7 +64,7 @@
     "test:docs": "node dist/cli.js lint && pnpm run verify-resources",
     "verify-resources": "tsx scripts/maintenance/verify-resources.ts",
     "check:exit": "tsx scripts/maintenance/verify-capabilities.ts",
-    "test:acceptance:modules": "node tests/acceptance/modules.mjs"
+    "test:acceptance:modules": "node tests/acceptance/modules.ts"
   },
   "dependencies": {
     "ajv": "^8.18.0",

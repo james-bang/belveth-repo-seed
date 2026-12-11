@@ -4,14 +4,15 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import type { Result } from '../../modules/result.ts';
 
 const source = resolve(import.meta.dirname, '../..');
 const work = mkdtempSync(join(tmpdir(), 'seed-modules-'));
 const release = join(work, 'release');
 mkdirSync(release);
 const hostEnv = { ...process.env, DSH_ARCHIVE_BASE_REF: 'HEAD' };
-const run = (cwd, program, ...args) => execFileSync(program, args, { cwd, env: hostEnv, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-function install(name) {
+const run = (cwd: string, program: string, ...args: string[]) => execFileSync(program, args, { cwd, env: hostEnv, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+function install(name: string) {
   const host = join(work, name), archive = join(host, 'package');
   mkdirSync(archive, { recursive: true });
   run(release, 'pnpm', 'pack', '--pack-destination', archive);
@@ -20,7 +21,7 @@ function install(name) {
   run(host, 'npm', 'install', '--ignore-scripts', '--no-audit', '--no-fund', tarball);
   return host;
 }
-function cli(host, ...args) {
+function cli(host: string, ...args: string[]): Result {
   return JSON.parse(run(host, join(host, 'node_modules/.bin/repo-seed'), '--project', host, '--json', ...args));
 }
 let complete = false;
@@ -57,14 +58,14 @@ export const sample: ModuleDefinition = {
 `);
   writeFileSync(registration, "import { sample } from '../modules/sample/module.ts';\n" + original.replace('= [\n', '= [\n  sample,\n'));
   const added = install('added');
-  assert.equal(cli(added, 'init', '--checks', 'sample').agentEntry.action, 'skip');
+  assert.equal(cli(added, 'init', '--checks', 'sample').agentEntry?.action, 'skip');
   assert.equal(existsSync(join(added, 'AGENTS.md')), false);
   assert.match(run(added, join(added, 'node_modules/.bin/repo-seed'), 'init', '--help'), /sample/);
-  assert.deepEqual(cli(added, 'resources', 'diff').resources.entries.map(entry => [entry.path, entry.state]), [['rules/sample.txt', 'same']]);
-  assert.ok(cli(added, 'lint').ran.includes('sample'));
+  assert.deepEqual(cli(added, 'resources', 'diff').resources?.entries.map(entry => [entry.path, entry.state]), [['rules/sample.txt', 'same']]);
+  assert.ok(cli(added, 'lint').ran?.includes('sample'));
   writeFileSync(join(added, 'rules/sample.txt'), 'edited');
-  assert.equal(cli(added, 'resources', 'diff').resources.entries[0].state, 'different');
-  assert.throws(() => cli(added, 'lint'), err => err.status === 1);
+  assert.equal(cli(added, 'resources', 'diff').resources?.entries[0]?.state, 'different');
+  assert.throws(() => cli(added, 'lint'), { status: 1 });
   rmSync(sample, { recursive: true });
   const variants = [
     { id: 'notes', directory: 'notes', binding: 'createNotesModule(prepareNotesI18n)' },
@@ -95,7 +96,8 @@ export const sample: ModuleDefinition = {
         cli(host, 'init', '--pack', 'codebase-wiki');
         assert.ok(existsSync(join(host, '.agents/references/wiki/SCHEMA.md')));
         assert.deepEqual(readdirSync(join(host, 'wiki')).sort(), ['OVERVIEW.md', 'log.md']);
-        assert.ok(cli(host, 'lint').ran.length > 1);
+        const { ran } = cli(host, 'lint');
+        assert.ok(ran && ran.length > 1);
         if (id === 'docs') {
           const notesHost = join(host, 'notes-host');
           mkdirSync(notesHost);
@@ -109,7 +111,7 @@ export const sample: ModuleDefinition = {
         mkdirSync(join(host, '.agents'));
         cpSync(join(installed, 'modules/adoption/assets/repo-seed-config.yml'), join(host, '.agents/repo-seed-config.yml'));
         cli(host, 'init', '--checks', 'docs,i18n');
-        assert.ok(cli(host, 'lint').ran.includes('translation-pairing'));
+        assert.ok(cli(host, 'lint').ran?.includes('translation-pairing'));
         assert.equal(cli(host, 'i18n', 'check-prompt').status, 'passed');
       } else {
         run(host, 'git', 'init', '--quiet');

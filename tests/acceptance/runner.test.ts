@@ -16,7 +16,7 @@ for (const [mode, expectedExit, expectedStatus] of [
       const bin = join(root, 'bin')
       mkdirSync(entry, { recursive: true })
       mkdirSync(bin)
-      for (const name of ['all.mjs', 'report.ts']) copyFileSync(join(import.meta.dirname, name), join(entry, name))
+      for (const name of ['all.ts', 'report.ts']) copyFileSync(join(import.meta.dirname, name), join(entry, name))
       for (const args of [['init', '-q'], ['-c', 'user.name=Acceptance', '-c', 'user.email=acceptance@invalid', 'commit', '--allow-empty', '-qm', 'baseline']]) {
         const git = spawnSync('git', args, { cwd: root, encoding: 'utf8' })
         assert.equal(git.status, 0, git.stderr)
@@ -25,7 +25,7 @@ for (const [mode, expectedExit, expectedStatus] of [
 if (process.argv[3] === 'test:tools' && process.env.SEED_RUNNER_MODE !== 'missing-summary') console.log('# skipped ' + (process.env.SEED_RUNNER_MODE === 'skipped' ? 1 : 0));
 if (process.argv[3] === 'lint' && process.env.SEED_RUNNER_MODE === 'failed') process.exitCode = 1;
 `, { mode: 0o755 })
-      const result = spawnSync(process.execPath, [join(entry, 'all.mjs')], {
+      const result = spawnSync(process.execPath, [join(entry, 'all.ts')], {
         cwd: tmpdir(), encoding: 'utf8', env: { ...process.env, PATH: bin + delimiter + process.env.PATH, SEED_RUNNER_MODE: mode },
       })
       if (result.error) throw result.error
