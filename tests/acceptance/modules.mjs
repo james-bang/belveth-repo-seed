@@ -66,24 +66,29 @@ export const sample: ModuleDefinition = {
   assert.equal(cli(added, 'resources', 'diff').resources.entries[0].state, 'different');
   assert.throws(() => cli(added, 'lint'), err => err.status === 1);
   rmSync(sample, { recursive: true });
-  for (const [index, id] of ['notes', 'wiki', 'docs', 'i18n'].entries()) {
-    const moduleDir = join(release, 'modules', id);
-    const parked = join(work, id);
+  const variants = [
+    { id: 'notes', directory: 'notes', binding: 'createNotesModule(prepareNotesI18n)' },
+    { id: 'wiki', directory: 'wiki', binding: 'wikiModule' },
+    { id: 'docs', directory: 'doc-conventions', binding: 'docConventionsModule' },
+    { id: 'i18n', directory: 'i18n', binding: 'i18nModule' },
+  ];
+  for (const [index, { id, directory, binding }] of variants.entries()) {
+    const moduleDir = join(release, 'modules', directory);
+    const parked = join(work, directory);
     const bridge = join(release, 'cli/commands/notes.ts');
     const usesBridge = id === 'notes' || id === 'i18n';
     renameSync(moduleDir, parked);
     if (usesBridge) renameSync(bridge, join(work, 'notes-bridge.ts'));
     try {
       let registry = original.split('\n').filter(line =>
-        !line.includes(`../modules/${id}/module.ts`) && line.trim() !== id + 'Module,').join('\n');
+        !line.includes(`../modules/${directory}/module.ts`) && line.trim() !== `${binding},`).join('\n');
       if (usesBridge) registry = registry.replace(/^import .* from '\.\/commands\/notes\.ts';\n/m, '');
-      if (id === 'notes') registry = registry.replace('  createNotesModule(prepareNotesI18n),\n', '');
       if (id === 'i18n') registry = registry.replace('createNotesModule(prepareNotesI18n)', 'createNotesModule()');
       writeFileSync(registration, registry);
 
       const host = install(`variant-${index}`);
       const installed = join(host, 'node_modules/@belveth/repo-seed');
-      assert.equal(existsSync(join(installed, 'modules', id)), false);
+      assert.equal(existsSync(join(installed, 'modules', directory)), false);
       const help = run(host, join(host, 'node_modules/.bin/repo-seed'), '--help');
       assert.doesNotMatch(help, new RegExp(`\\b${id}\\b`, 'i'));
       if (id === 'notes' || id === 'docs') {

@@ -8,7 +8,7 @@ import { cpSync, existsSync, lstatSync, realpathSync, mkdirSync, mkdtempSync, re
 import { tmpdir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { readMaterials } from '../../cli/delivery.ts'
-import { anchorCache, findViolations } from '../../modules/docs/src/checks/verify-md-links.ts'
+import { anchorCache, findViolations } from '../../modules/doc-conventions/src/checks/verify-md-links.ts'
 import { packCli } from './adoption/package-install.ts'
 import { verifyPortableGlobal } from './adoption/portable-global.ts'
 import type { Root } from 'mdast'
@@ -143,17 +143,17 @@ try {
   }
   run('npm-installed executable entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), '--help'], 0, 'lint')
   run('npm-installed init entry works', installer, [join(installer, 'node_modules/.bin/repo-seed'), 'init', '--help'], 0, '--dry-run')
-  const moduleIds = ['docs', 'wiki', 'notes', 'i18n']
-  const moduleAssets = moduleIds.map(id => `modules/${id}/assets`)
+  const moduleDirectories = ['doc-conventions', 'wiki', 'notes', 'i18n']
+  const moduleAssets = moduleDirectories.map(moduleDirectory => `modules/${moduleDirectory}/assets`)
   for (const path of ['cli', 'modules', ...moduleAssets]) {
     const packagedSource = inventory(join(pkg, path))
     assert.ok(Object.keys(packagedSource).every(file => !/\.(spec|test)\.ts$/.test(file)), 'test-only file in ' + path)
     const source = Object.fromEntries(Object.entries(inventory(join(seed, path))).filter(([file]) => !file.split('/').includes('tests')));
     assert.deepEqual(packagedSource, source, 'packaged source: ' + path)
   }
-  for (const id of moduleIds) {
-    assert.deepEqual(readFileSync(join(pkg, 'modules', id, 'module.ts')), readFileSync(join(seed, 'modules', id, 'module.ts')))
-    assert.ok(!existsSync(join(pkg, 'modules', id, 'tests')))
+  for (const moduleDirectory of moduleDirectories) {
+    assert.deepEqual(readFileSync(join(pkg, 'modules', moduleDirectory, 'module.ts')), readFileSync(join(seed, 'modules', moduleDirectory, 'module.ts')))
+    assert.ok(!existsSync(join(pkg, 'modules', moduleDirectory, 'tests')))
   }
   const initTemplates = ['modules/adoption/assets/init/common.md', ...moduleAssets.map(path => `${path}/init.md`)]
   for (const template of initTemplates) assert.ok(existsSync(join(pkg, template)), `Missing packaged template: ${template}`)

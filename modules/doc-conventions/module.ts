@@ -6,7 +6,7 @@ import { parseMarkdownScope } from './src/checks/markdown-scope.ts';
 import { checkBudgets, parseDocBudgets } from './src/checks/verify-doc-budgets.ts';
 import type { ModuleDefinition } from '../module.ts';
 
-export const docsModule: ModuleDefinition = {
+export const docConventionsModule: ModuleDefinition = {
   id: 'docs',
   materials: writingMaterials,
   config: {
@@ -32,7 +32,7 @@ export const docsModule: ModuleDefinition = {
       .action((options, command) => context.output(checkBudgets(context.rootOf(command), options.list)));
   },
   entry(_root, packageRoot, _config, command) {
-    return readModuleInit(packageRoot, this.id, { command });
+    return readModuleInit(packageRoot, 'doc-conventions', { command });
   },
   checks: (root, _config, target) => documentChecks(root, target),
 };

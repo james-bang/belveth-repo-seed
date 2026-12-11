@@ -19,7 +19,7 @@ const scopeInventory = `
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { relative } from 'node:path';
-import { markdownFiles } from '${new URL('../../../modules/docs/src/checks/markdown-scope.ts', import.meta.url).href}';
+import { markdownFiles } from '${new URL('../../../modules/doc-conventions/src/checks/markdown-scope.ts', import.meta.url).href}';
 import { requireConfiguration } from '${new URL('../../../modules/workspace/src/config.ts', import.meta.url).href}';
 import { isTranslationScopeFile, isTranslationPairingManifestExcluded, pairAnchorOfArgument, parseTranslationPairingManifest } from '${new URL('../../../modules/i18n/src/translation-pairing.ts', import.meta.url).href}';
 const manifest = parseTranslationPairingManifest(requireConfiguration(process.cwd()).i18n);

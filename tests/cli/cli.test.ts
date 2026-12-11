@@ -444,7 +444,7 @@ test('content roots cannot enter directories excluded from knowledge lint', () =
 test('a public contract write failure reports its path and the next seed retries', async () => {
   const isolated = host(); symlinkSync(resolve('node_modules'), join(isolated, 'node_modules'), 'dir');
   for (const module of ['adoption', 'okf', 'writing']) cpSync(resolve('modules', module, 'assets'), join(isolated, 'modules', module, 'assets'), { recursive: true });
-  cpSync(resolve('modules/docs/assets'), join(isolated, 'modules/docs/assets'), { recursive: true });
+  cpSync(resolve('modules/doc-conventions/assets'), join(isolated, 'modules/doc-conventions/assets'), { recursive: true });
   mkdirSync(join(isolated, 'modules/wiki'), { recursive: true });
   cpSync(resolve('modules/wiki/assets'), join(isolated, 'modules/wiki/assets'), { recursive: true });
   const cli = join(isolated, 'dist/cli.mjs');

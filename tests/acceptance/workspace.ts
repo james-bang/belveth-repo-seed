@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { markdownFiles } from '../../modules/docs/src/checks/markdown-scope.ts'
+import { markdownFiles } from '../../modules/doc-conventions/src/checks/markdown-scope.ts'
 import { parseMarkdown, visitMarkdown } from '../../modules/formats/src/markdown.ts'
 
 const seed = resolve(import.meta.dirname, '../..')

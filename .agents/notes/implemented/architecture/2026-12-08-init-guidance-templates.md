@@ -12,7 +12,7 @@ Editing init guidance requires finding text across the CLI registry, module code
 
 ## Decision
 
-Each selected module supplies root instructions and an init task from `modules/<id>/assets/init.md`. The module provides its configured values to the shared renderer. Adoption owns the common root introduction and handoff steps. The registry determines the order. The generator uses each registered ID for the module heading and the paired comments that mark its source boundaries. The [root integration decision](2026-11-13-root-agent-entry.md) governs how the CLI handles the whole rendered entry.
+Each selected module supplies root instructions and an init task from `assets/init.md` within its module directory. The module provides its configured values to the shared renderer. Adoption owns the common root introduction and handoff steps. The registry determines the order. The generator uses each registered ID for the module heading and the paired comments that mark its source boundaries. The [root integration decision](2026-11-13-root-agent-entry.md) governs how the CLI handles the whole rendered entry.
 
 Each nonblank line in a module’s text fence provides a handoff step. Adoption places the selected modules between shared preparation and final verification. The terminal output and JSON read the same groups.
 

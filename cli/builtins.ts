@@ -2,14 +2,14 @@ import { resolve } from 'node:path';
 import { initializationGuidance } from '../modules/adoption/src/guidance.ts';
 
 import type { HostConfig, ModuleDefinition } from '../modules/module.ts';
-import { docsModule } from '../modules/docs/module.ts';
+import { docConventionsModule } from '../modules/doc-conventions/module.ts';
 import { i18nModule } from '../modules/i18n/module.ts';
 import { createNotesModule } from '../modules/notes/module.ts';
 import { prepareNotesI18n } from './commands/notes.ts';
 import { wikiModule } from '../modules/wiki/module.ts';
 
 export const builtins: ModuleDefinition[] = [
-  docsModule,
+  docConventionsModule,
   wikiModule,
   createNotesModule(prepareNotesI18n),
   i18nModule,

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, delimiter, dirname, join } from 'node:path';
-import { anchorCache, findViolations } from '../../../modules/docs/src/checks/verify-md-links.ts';
+import { anchorCache, findViolations } from '../../../modules/doc-conventions/src/checks/verify-md-links.ts';
 import { parseMarkdown, visitMarkdown } from '../../../modules/formats/src/markdown.ts';
 import type { Result } from '../../../modules/result.ts';
 
