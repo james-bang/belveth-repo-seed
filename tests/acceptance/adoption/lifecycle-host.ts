@@ -2,7 +2,7 @@ import { writeHostConfig } from '../../helpers/config.ts';
 /** Lifecycle exercises reuse adopted Git checkpoints; no host installation or removal API is delivered. */
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { appendFileSync, existsSync, readFileSync, readdirSync, readlinkSync, symlinkSync } from 'node:fs'
+import { appendFileSync, constants, cpSync, existsSync, readFileSync, readdirSync, readlinkSync, symlinkSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 export const installedCli = 'node_modules/.bin/repo-seed'
@@ -39,16 +39,19 @@ export function checkpoint(host: LifecycleHost, label: string): string {
   return host.run(host.root, `${label}: baseline`, ['git', 'rev-parse', 'HEAD']).trim()
 }
 
-export function forkHost(host: LifecycleHost, scenario: string, cleanInstall = false): LifecycleHost {
+export function forkHost(host: LifecycleHost, scenario: string, dependencies?: 'copy' | true): LifecycleHost {
   const root = join(dirname(host.root), `${host.name}-${scenario}`)
   host.run(host.root, `${scenario}: independent checkpoint clone`, ['git', 'clone', '--no-local', host.root, root])
   host.run(root, `${scenario}: fixture identity`, ['git', 'config', 'user.name', 'Seed acceptance'])
   host.run(root, `${scenario}: fixture email`, ['git', 'config', 'user.email', 'seed@example.invalid'])
   appendFileSync(join(root, '.git/info/exclude'), '\n/.host-private\n')
   host.write(root, '.host-private/input.json', '[7, -2]\n')
-  if (cleanInstall) {
+  if (dependencies === true) {
     assert.ok(!existsSync(join(root, 'node_modules')))
     if (existsSync(join(root, 'pnpm-lock.yaml'))) host.run(root, `${scenario}: clean locked dependency installation`, ['pnpm', 'install', '--offline', '--frozen-lockfile'])
+  } else if (dependencies === 'copy') {
+    // The parallel lifecycle branches temporarily replace files in their installed packages.
+    cpSync(join(host.root, 'node_modules'), join(root, 'node_modules'), { recursive: true, verbatimSymlinks: true, mode: constants.COPYFILE_FICLONE })
   } else if (existsSync(join(host.root, 'node_modules'))) {
     // A trailing-slash .gitignore entry does not ignore this fixture's directory symlink.
     appendFileSync(join(root, '.git/info/exclude'), '\n/node_modules\n')
@@ -86,7 +89,7 @@ function snapshot(host: LifecycleHost, retained: string[]): LifecycleSnapshot {
 
 export function preflight(host: LifecycleHost, retain: string[], base: string, expected = 0, diagnostic?: string): void {
   const before = hostState(host)
-  host.run(host.seed, 'read-only exit preflight', [process.execPath, '--import', 'tsx', 'scripts/maintenance/verify-capabilities.ts', '--host', host.root, '--retain', retain.join(','), '--base', base], expected, diagnostic)
+  host.run(host.seed, 'read-only exit preflight', [process.execPath, 'scripts/maintenance/verify-capabilities.ts', '--host', host.root, '--retain', retain.join(','), '--base', base], expected, diagnostic)
   assert.equal(hostState(host), before, 'exit preflight wrote host files, index, refs or config')
 }
 

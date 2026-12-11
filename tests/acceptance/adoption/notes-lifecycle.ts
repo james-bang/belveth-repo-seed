@@ -71,7 +71,7 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string, ru
   const sharedTreeDiagnostic = checker === 'verify-agent-note-classification' ? 'note-format/invalid' : undefined
   try {
     host.write(host.root, sourcePath, disableRule(source, checker))
-    const emptyOutput = host.run(host.root, `${checker}: empty checker negative control`, command, bypassStatus, sharedTreeDiagnostic)
+    const emptyOutput = host.check(host.root, `${checker}: empty checker negative control`, bypassStatus, sharedTreeDiagnostic)
     assert.ok(!emptyOutput.includes(diagnostic), `${checker}: empty checker negative control retained the required diagnostic`)
     host.markNegativeControl()
     host.write(host.root, sourcePath, source)
@@ -81,7 +81,7 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string, ru
       pkg.scripts['test:docs'] = 'repo-seed lint'
       host.write(host.root, 'package.json', JSON.stringify(pkg, null, 2) + '\n')
     } else selectChecks(host, checks.filter(check => check !== removed))
-    const removedOutput = host.run(host.root, `${checker}: removed aggregate check negative control`, command, 0)
+    const removedOutput = host.check(host.root, `${checker}: removed aggregate check negative control`)
     assert.ok(!removedOutput.includes(diagnostic), `${checker}: removed aggregate check negative control retained the required diagnostic`)
     host.markNegativeControl()
     host.write(host.root, '.agents/repo-seed-config.yml', configBytes)
@@ -127,8 +127,8 @@ export function verifyMonolingualNotes(host: LifecycleHost): void {
 }
 
 /** Explicit scope withdrawal retains inactive attachments; reentry must detect and review drift. */
-function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
-  const host = forkHost(adopted, active ? 'notes-i18n-exit' : 'history-i18n-exit')
+export function verifyNotesI18nExit(adopted: LifecycleHost, active = true): void {
+  const host = active ? forkHost(adopted, 'notes-i18n-exit', 'copy') : forkHost(adopted, 'history-i18n-exit')
   const scope = '.agents/repo-seed-config.yml'
   const stems = ['proposed', 'implemented', 'rejected'].flatMap(lifecycle => globSync(`.agents/notes/${lifecycle}/**/*.md`, { cwd: host.root }))
     .filter(path => !path.endsWith('.zh.md') && !path.endsWith('/AGENTS.md')).map(path => path.slice(0, -3))
@@ -250,8 +250,8 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
 }
 
 /** Stop creating Notes while retaining the real maintained records and all frozen obligations. */
-export function verifyNotesLifecycle(adopted: LifecycleHost): void {
-  const host = forkHost(adopted, 'notes-maintained')
+export function verifyMaintainedNotes(adopted: LifecycleHost): void {
+  const host = forkHost(adopted, 'notes-maintained', 'copy')
   const retain = ['foundation', ...host.selected]
   const baseline = checkpoint(host, 'Notes maintained lifecycle starting point')
   preflight(host, ['foundation', 'notes'], baseline)
@@ -276,6 +276,7 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
   host.run(host.root, 'review external decision owner and surviving Notes guarantees', ['git', 'diff', baseline, '--', 'AGENTS.md', owner, partial + '.md', partial + '.zh.md'])
   const maintained = checkpoint(host, 'stop new Notes and maintain surviving guarantees')
   const retainedRecordBytes = new Map([partial, rejected, archived].flatMap(stem => suffixes.map(suffix => [stem + suffix, read(host, stem + suffix)] as const)))
+  const maintainedState = hostState(host)
 
   for (const section of ['docs', 'i18n']) {
     const original = read(host, '.agents/repo-seed-config.yml')
@@ -289,7 +290,7 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
       assert.equal(hostState(host), before)
       preflight(host, ['foundation', 'i18n'], maintained, 1, partial + '.md')
       host.write(host.root, '.agents/repo-seed-config.yml', original)
-      coverage(host)
+      assert.equal(hostState(host), maintainedState, `${section} ${hide}: scope restoration changed host state`)
     }
   }
   for (const survivor of suffixes) {
@@ -316,7 +317,7 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
     } finally {
       host.write(host.root, item.path, original)
     }
-    host.check(host.root, `${item.checker}: restored aggregate`)
+    assert.equal(hostState(host), maintainedState, `${item.checker}: fixture restoration changed host state`)
   }
   const pairBeforeFormat = suffixes.map(suffix => read(host, partial + suffix))
   host.write(host.root, partial + '.md', pairBeforeFormat[0].replace('## Alternatives considered', '## Other choices'))
@@ -331,7 +332,6 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
   // Format also walks the tree; its later failure cannot substitute for the classification CLI's own diagnostic.
   protection(host, 'verify-agent-note-classification', 'note-classification/invalid: structure: unknown/ — unknown lifecycle folder', 'note-classification/invalid')
   rmSync(join(host.root, invalidClass), { recursive: true })
-  host.check(host.root, 'classification protection restored')
 
   const frozenBody = read(host, archived + '.md')
   host.write(host.root, archived + '.md', frozenBody + '\nUnauthorized frozen edit.\n')
@@ -348,14 +348,11 @@ export function verifyNotesLifecycle(adopted: LifecycleHost): void {
   clean.check(clean.root, 'clean installed Notes retained aggregate')
   businessTask(clean, 'clean installed Notes maintenance')
   recordLifecycle(clean, 'clean installed Notes retained maintenance', retain, maintained)
-
-  verifyNotesI18nExit(adopted, true)
-  verifyHistoryOnly(adopted)
 }
 
 /** Begin before active compatibility records existed, then archive only a completed local exercise. */
-function verifyHistoryOnly(adopted: LifecycleHost): void {
-  const host = forkHost(adopted, 'notes-history-only')
+export function verifyHistoryOnly(adopted: LifecycleHost): void {
+  const host = forkHost(adopted, 'notes-history-only', 'copy')
   const start = host.run(host.root, 'locate actual first adoption checkpoint', ['git', 'log', '--format=%H', '--fixed-strings', '--grep=adopt stable documentation capabilities']).trim()
   assert.match(start, /^[0-9a-f]{40}$/)
   host.run(host.root, 'branch before creation of valuable active Notes', ['git', 'checkout', '-b', 'history-only', start])

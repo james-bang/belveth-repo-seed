@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, delimiter, dirname, join } from 'node:path';
+import { parentPort, workerData } from 'node:worker_threads';
 import { anchorCache, findViolations } from '../../../modules/doc-conventions/src/checks/verify-md-links.ts';
 import { parseMarkdown, visitMarkdown } from '../../../modules/formats/src/markdown.ts';
 import type { Result } from '../../../modules/result.ts';
+import { packageCommandRunner, type PackageCommandResult } from '../package-command.ts';
 
-type Run = (label: string, cwd: string, command: string[], expected?: number, diagnostic?: string, env?: NodeJS.ProcessEnv) => string;
-
-export function verifyPortableGlobal(directory: string, tarball: string, env: NodeJS.ProcessEnv, run: Run): void {
-  const npmInstall = ['npm', 'install', '--ignore-scripts', '--no-audit', '--no-fund'];
+function verifyPortableGlobal(directory: string, tarball: string, env: NodeJS.ProcessEnv, run: ReturnType<typeof packageCommandRunner>): void {
+  const npmInstall = ['npm', 'install', '--ignore-scripts', '--no-audit', '--no-fund'] as const;
   function installGlobal(prefix: string) {
     run(`install packed CLI globally in ${basename(prefix)}`, directory, [...npmInstall, '--global', '--prefix', prefix, tarball]);
     const bin = process.platform === 'win32' ? prefix : join(prefix, 'bin');
@@ -168,4 +168,12 @@ The project continues to support the endpoint.
   upgrade('check the merged bilingual record from the Git index', ['i18n', 'check', '--cached', 'README.md']);
   assert.match(read('README.md'), /next release\.[\s\S]+support team\./);
   assert.match(read('README.zh.md'), /下一次发布[\s\S]+支持团队/);
+}
+
+const { directory, tarball, env }: { directory: string; tarball: string; env: NodeJS.ProcessEnv } = workerData;
+const results: PackageCommandResult[] = [];
+try {
+  verifyPortableGlobal(directory, tarball, env, packageCommandRunner(env, results));
+} finally {
+  parentPort!.postMessage(results);
 }

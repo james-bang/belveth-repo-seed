@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
+import { fork, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { chmodSync, cpSync, existsSync, globSync, linkSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -9,14 +9,15 @@ import { materialFixture } from './package-install.ts'
 import { verifyContentLifecycle } from './content-lifecycle.ts'
 import { verifyI18nLifecycle } from './i18n-lifecycle.ts'
 import { disableRule, installedCli, lifecycleResults, type LifecycleHost } from './lifecycle-host.ts'
-import { verifyEmptyNotesExit, verifyMonolingualNotes, verifyNotesLifecycle } from './notes-lifecycle.ts'
-import { adoptionCases, type AdoptionCase } from './cases.ts'
+import { verifyEmptyNotesExit, verifyHistoryOnly, verifyMaintainedNotes, verifyMonolingualNotes, verifyNotesI18nExit } from './notes-lifecycle.ts'
+import { adoptionCases, notesLanes, type AdoptionCase, type NotesLane } from './cases.ts'
 
 const seed = resolve(import.meta.dirname, '../../..')
 const results: { label: string; command: string[]; cwd: string; expected: number; status: number | null; stdout: string; stderr: string; input?: string; negativeControlCaught?: boolean }[] = []
 const stableDeliveries: { host: string; files: number; projectConfiguration: string[]; identities: Record<string, string> }[] = []
 const env = { ...process.env, DSH_ARCHIVE_BASE_REF: 'HEAD', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' }
 let exercised = false
+const notesLaneSeconds: Partial<Record<NotesLane, number>> = {}
 function run(root: string, label: string, command: string[], expected = 0, diagnostic?: string, input?: string) {
   const result = spawnSync(command[0], command.slice(1), { cwd: root, env, encoding: 'utf8', input, maxBuffer: 8 * 1024 * 1024 })
   if (result.error) throw result.error
@@ -57,10 +58,54 @@ export type CaseReport = {
   stableDeliveries: typeof stableDeliveries
   lifecycleResults: typeof lifecycleResults
   results: typeof results
+  notesLaneSeconds: typeof notesLaneSeconds
 }
 export type CaseMessage = { kind: 'installed' } | { kind: 'report'; report: CaseReport }
 
-function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball: string, installOption: string, exerciseDefect: boolean, onInstalled: () => void) {
+type NotesCheckpoint = Pick<LifecycleHost, 'root' | 'name' | 'selected' | 'stableFiles'>
+
+function lifecycleHostFor(checkpoint: NotesCheckpoint): LifecycleHost {
+  return {
+    ...checkpoint, seed, run, write, check,
+    markNegativeControl: () => { results.at(-1)!.negativeControlCaught = true },
+    lastResult: () => results.at(-1)!,
+  }
+}
+
+async function verifyNotesLanes(checkpoint: NotesCheckpoint): Promise<void> {
+  const outcomes = await Promise.all(notesLanes.map(lane => new Promise<{
+    report?: CaseReport; failure?: Error
+  }>(resolve => {
+    const started = performance.now()
+    const worker = fork(new URL(import.meta.url), ['--notes-lane', lane], {
+      execArgv: [], serialization: 'advanced',
+    })
+    let report: CaseReport | undefined
+    let error: Error | undefined
+    worker.on('message', (message: CaseMessage) => {
+      if (message.kind === 'report') report = message.report
+    })
+    worker.once('error', failure => { error = failure })
+    worker.once('close', (code, signal) => {
+      notesLaneSeconds[lane] = Math.round(performance.now() - started) / 1000
+      const failure = error ?? (code !== 0 || !report
+        ? new Error(`${checkpoint.name} Notes ${lane} failed (exit ${code}, signal ${signal})`)
+        : undefined)
+      resolve({ report, failure })
+    })
+    worker.send(checkpoint)
+  })))
+  for (const { report } of outcomes) {
+    if (report) {
+      lifecycleResults.push(...report.lifecycleResults)
+      results.push(...report.results)
+    }
+  }
+  const failures = outcomes.flatMap(({ failure }) => failure ? [failure] : [])
+  if (failures.length) throw new AggregateError(failures, `${checkpoint.name} Notes verification failed`)
+}
+
+async function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball: string, installOption: string, exerciseDefect: boolean, onInstalled: () => void) {
   const { id, name, adoptionPath } = adoptionCase
   const plan = JSON.parse(readFileSync(join(seed, 'tests/acceptance/adoption/fixtures/materials.json'), 'utf8')) as {
     foundation: { files: string[] }
@@ -195,7 +240,8 @@ function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball: stri
   run(root, 'preserved host lint command', ['pnpm', 'run', 'lint'])
   run(root, 'installed tool invocation', ['pnpm', 'run', 'docs:lint'])
 
-  const lifecycleHost: LifecycleHost = { seed, root, name: `${adoptionPath}-${name}`, selected: [...selected], stableFiles, run, write, check, markNegativeControl: () => { results.at(-1)!.negativeControlCaught = true }, lastResult: () => results.at(-1)! }
+  const checkpoint: NotesCheckpoint = { root, name: id, selected: [...selected], stableFiles }
+  const lifecycleHost = lifecycleHostFor(checkpoint)
   if (name === 'notes-empty') {
     for (const [path, bytes] of stableFiles) assert.ok(readFileSync(join(root, path)).equals(bytes))
     stableDeliveries.push({ host: `${adoptionPath}-${name}`, files: stableFiles.size, projectConfiguration: [...projectConfiguration], identities: Object.fromEntries([...stableFiles].map(([path, content]) => [path, createHash('sha256').update(content).digest('hex')])) })
@@ -486,21 +532,32 @@ function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball: stri
   assert.equal(run(root, 'no untracked or staged host residue', ['git', 'status', '--porcelain']), '')
   if (name === 'public' || name === 'full') verifyContentLifecycle(lifecycleHost)
   if (name === 'i18n') verifyI18nLifecycle(lifecycleHost)
-  if (name === 'notes') verifyNotesLifecycle(lifecycleHost)
+  if (name === 'notes') await verifyNotesLanes(checkpoint)
   if (name === 'notes-mono') verifyMonolingualNotes(lifecycleHost)
 }
 
 const [id, temporary, tarball, installOption, defectOption] = process.argv.slice(2)
-const adoptionCase = adoptionCases.find(entry => entry.id === id)
-assert.ok(adoptionCase, `Unknown adoption case: ${id}`)
 function send(message: CaseMessage): void {
   process.send!(message)
 }
 try {
-  verifyCase(adoptionCase, temporary, tarball, installOption, defectOption === 'exercise', () => send({ kind: 'installed' }))
+  if (id === '--notes-lane') {
+    const lane = temporary as NotesLane
+    const checks = {
+      maintained: verifyMaintainedNotes,
+      exit: verifyNotesI18nExit,
+      history: verifyHistoryOnly,
+    } satisfies Record<NotesLane, (host: LifecycleHost) => void>
+    const checkpoint = await new Promise<NotesCheckpoint>(resolve => process.once('message', resolve))
+    checks[lane](lifecycleHostFor(checkpoint))
+  } else {
+    const adoptionCase = adoptionCases.find(entry => entry.id === id)
+    assert.ok(adoptionCase, `Unknown adoption case: ${id}`)
+    await verifyCase(adoptionCase, temporary, tarball, installOption, defectOption === 'exercise', () => send({ kind: 'installed' }))
+  }
 } catch (error) {
   console.error(error)
   process.exitCode = 1
 } finally {
-  send({ kind: 'report', report: { exercised, stableDeliveries, lifecycleResults, results } })
+  send({ kind: 'report', report: { exercised, stableDeliveries, lifecycleResults, results, notesLaneSeconds } })
 }

@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { availableParallelism, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { adoptionCaseIds } from './adoption/cases.ts';
@@ -31,10 +31,9 @@ const scratch = mkdtempSync(join(tmpdir(), 'seed-checks-'));
 const toolsReport = join(scratch, 'tools.json');
 const adoptionReport = join(scratch, 'adoption.json');
 const environment = { ...process.env };
-for (const name of ['SEED_TOOL_TEST_REPORT', 'SEED_ADOPTION_REPORT_PATH', 'SEED_ACCEPTANCE_PREBUILT', 'SEED_ACCEPTANCE_TARBALL']) {
+for (const name of ['SEED_TOOL_TEST_REPORT', 'SEED_TOOL_TEST_CONCURRENCY', 'SEED_ADOPTION_REPORT_PATH', 'SEED_ACCEPTANCE_PREBUILT', 'SEED_ACCEPTANCE_TARBALL']) {
   delete environment[name];
 }
-
 type Check = typeof full[number];
 type Status = 'passed' | 'failed' | 'uncovered';
 type TestCount = { tests?: number; skipped?: number; todo?: number };
@@ -121,6 +120,7 @@ try {
     if (name === 'test:tools') {
       env.SEED_ACCEPTANCE_PREBUILT = '1';
       env.SEED_TOOL_TEST_REPORT = toolsReport;
+      if (!group) env.SEED_TOOL_TEST_CONCURRENCY = String(Math.max(1, Math.floor(availableParallelism() / 3)));
     }
     if (name === 'test:acceptance:adoption') env.SEED_ADOPTION_REPORT_PATH = adoptionReport;
     if (tarball && fromSharedPack.has(name)) env.SEED_ACCEPTANCE_TARBALL = tarball;

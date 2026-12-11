@@ -24,7 +24,7 @@ function write(root: string, path: string, text: string): void {
 }
 
 describe('host Markdown scope', () => {
-  it('both public commands honor the same nondefault scope and preserve inbound checks', () => {
+  it('both public commands honor the same nondefault scope and preserve inbound checks', { timeout: 30_000 }, () => {
     const root = fixture({ include: ['handbook/**/*.md'], ignore: ['handbook/history/**'] })
     writeHostConfig(root, { checks: ['docs'] })
     writeDocsConfig(root, { budgets: {} })

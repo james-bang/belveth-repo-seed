@@ -6,19 +6,20 @@ import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { basename, dirname, join, resolve } from 'node:path'
+import { basename, delimiter, dirname, join, resolve } from 'node:path'
 import { packCli, materialFixture } from './package-install.ts'
 import { gitBlobHash } from '../../../modules/workspace/src/git.ts'
 
 const seed = resolve(import.meta.dirname, '../../..')
 const source = reportContext(seed)
 const bilingual = process.env.LEGACY_NOTES_LANGUAGE !== 'en'
+const docsScript = bilingual ? 'repo-seed lint && repo-seed i18n check-prompt' : 'repo-seed lint'
 const workspace = mkdtempSync(join(tmpdir(), 'seed-notes-acceptance-'))
 let root = join(workspace, 'origin')
 const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_DEFAULT_HASH: 'sha1', DSH_ARCHIVE_BASE_REF: 'HEAD' }
 const results: { name: string; command: string; cwd: string; expectedExit: number; actualExit: number | null; output: string }[] = []
-function run(name: string, exe: string, args: string[], expectedExit = 0, contains?: string): string {
-  const result = spawnSync(exe, args, { cwd: root, env, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+function run(name: string, exe: string, args: string[], expectedExit = 0, contains?: string, environment: NodeJS.ProcessEnv = env): string {
+  const result = spawnSync(exe, args, { cwd: root, env: environment, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
   if (result.error) throw result.error
   const output = result.stdout + result.stderr
   results.push({ name, command: [exe, ...args].join(' '), cwd: root, expectedExit, actualExit: result.status, output })
@@ -27,7 +28,10 @@ function run(name: string, exe: string, args: string[], expectedExit = 0, contai
   console.log(`PASS ${name}`)
   return output
 }
-const command = (name: string, cmd: string, args: string[] = [], code = 0, contains?: string): string => run(name, 'pnpm', ['run', cmd, ...args], code, contains)
+function aggregate(name: string, code = 0, contains?: string): string {
+  const PATH = [join(root, 'node_modules/.bin'), process.env.PATH].join(delimiter)
+  return run(name, 'sh', ['-c', docsScript], code, contains, { ...env, PATH })
+}
 const cli = (name: string, args: string[], code = 0, contains?: string): string => run(name, join(root, 'node_modules/.bin/repo-seed'), args, code, contains)
 const read = (path: string): string => readFileSync(join(root, path), 'utf8')
 function write(path: string, body: string): void {
@@ -79,7 +83,7 @@ try {
   write(archiveManifest, '{"version":1,"files":{}}\n')
   writeDocsConfig(root, { include: ['README.md', 'AGENTS.md', 'docs/**/*.md', 'scripts/**/*.md', '.agents/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'] })
   if (bilingual) writeHostConfig(root, { i18n: { include: ['.agents/notes/proposed/**/*.md', '.agents/notes/implemented/**/*.md', '.agents/notes/rejected/**/*.md'], ignore: ['.agents/notes/archived/**/*.md'], excluded: ['.agents/notes/AGENTS.md', '.agents/notes/implemented/AGENTS.md'] } })
-  toolPackage.scripts['test:docs'] = 'repo-seed lint' + (bilingual ? ' && repo-seed i18n check-prompt' : '')
+  toolPackage.scripts['test:docs'] = docsScript
   writeHostConfig(root, { checks: ['docs', 'notes', ...(bilingual ? ['i18n'] : [])] })
   if (!bilingual) removeConfigSection(root, 'i18n')
   write('package.json', JSON.stringify(toolPackage, null, 2) + '\n')
@@ -99,7 +103,7 @@ try {
     assert.ok(!existsSync(join(root, 'scripts/i18n')))
     assert.ok(!existsSync(join(root, 'docs/i18n')))
   }
-  command('fresh clone aggregate', 'test:docs')
+  run('fresh clone aggregate', 'pnpm', ['run', 'test:docs'])
   cli('empty archive append is valid', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF])
   rmSync(join(root, archiveManifest))
   const noManifest = commit('before archive adoption')
@@ -121,13 +125,13 @@ try {
     cli('new proposal missing record rejected', ['i18n', 'check', proposed + '.md'], 1)
     cli('confirm proposal', ['i18n', 'confirm', proposed + '.md'])
   }
-  command('proposal aggregate', 'test:docs')
+  aggregate('proposal aggregate')
   mutate(proposed + '.md', () => {
     write(proposed + '.md', read(proposed + '.md').replace('repeatable choice.', 'repeatable choice with review.'))
     if (bilingual) {
       cli('one-sided note drift rejected', ['i18n', 'check', proposed + '.md'], 1)
       cli('recover confirmed note', ['i18n', 'brief', proposed + '.md'], 0, 'repeatable choice.')
-    } else command('English-only proposal maintenance accepted', 'test:docs')
+    } else aggregate('English-only proposal maintenance accepted')
   })
   mutate(proposed + '.md', () => {
     write(proposed + '.md', read(proposed + '.md').replace('decision_status: proposed', 'decision_status: implemented'))
@@ -147,11 +151,11 @@ try {
   for (const folder of ['docs/rfc', 'docs/rfcs']) rmSync(join(root, folder), { recursive: true })
   mutate(proposed + '.md', () => {
     write(proposed + '.md', read(proposed + '.md') + '\n[Broken](missing.md)\n')
-    command('active note links scanned', 'test:docs', [], 1, 'missing.md')
+    aggregate('active note links scanned', 1, 'missing.md')
   })
   mutate(proposed + '.md', () => {
     write(proposed + '.md', read(proposed + '.md') + '\nHard wrapped\nparagraph.\n')
-    command('active note paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
+    aggregate('active note paragraphs scanned', 1, 'hard-wrapped')
   })
   move(proposed, archived)
   cli('proposal cannot be archived', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF], 1, 'decision_status')
@@ -165,7 +169,7 @@ try {
   if (bilingual) cli('confirm rejected proposal', ['i18n', 'confirm', rejected + '.md'])
   cli('rejected proposal valid', ['lint'])
   for (const suffix of suffixes) rmSync(join(root, rejected + suffix))
-  command(bilingual ? 'obsolete rejected triplet removed' : 'obsolete rejected English note removed', 'test:docs')
+  aggregate(bilingual ? 'obsolete rejected triplet removed' : 'obsolete rejected English note removed')
   move(proposed, implemented)
   for (const suffix of bodies) {
     let body = read(implemented + suffix).replace('decision_status: proposed', 'decision_status: implemented')
@@ -175,7 +179,7 @@ try {
     write(implemented + suffix, body)
   }
   if (bilingual) cli('confirm implemented decision', ['i18n', 'confirm', implemented + '.md'])
-  command('implemented aggregate', 'test:docs')
+  aggregate('implemented aggregate')
   commit('implemented fixture')
   // This link becomes historical; only archive metadata changes after this point.
   for (const suffix of bodies) write(implemented + suffix, read(implemented + suffix) + '\n[Historical](historical-target.md)\n\nHistorical prose\nwith a hard wrap.\n')
@@ -188,7 +192,7 @@ try {
   if (bilingual) mechanicalRecord(archived)
   cli('unsealed archive rejected', ['lint'], 1, 'not sealed')
   cli(bilingual ? 'seal complete triplet' : 'seal English-only lifecycle archive', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF])
-  command('frozen outgoing links and wrap skipped', 'test:docs')
+  aggregate('frozen outgoing links and wrap skipped')
   const sealed = commit('sealed fixture')
   const guide = '.agents/references/notes/README.md'
   mutate(guide, () => {
@@ -220,7 +224,7 @@ try {
     writeHostConfig(root, { i18n: { ...config.i18n, ignore: [...config.i18n.ignore, monolingualArchive.replace('/archived/', '/implemented/') + '.md'] } })
   }
   cli(bilingual ? 'seal English-only archive beside frozen bilingual history' : 'append English-only archive', ['notes', 'seal', '--base', env.DSH_ARCHIVE_BASE_REF])
-  command(bilingual ? 'mixed archive aggregate' : 'English-only archives aggregate', 'test:docs')
+  aggregate(bilingual ? 'mixed archive aggregate' : 'English-only archives aggregate')
   const mixedManifest = read(archiveManifest)
   const incompleteArchive = archived.replace('fixture', 'incomplete')
   for (const parts of [['.md', '.zh.md'], ['.md', '.i18n.yaml'], ['.zh.md', '.i18n.yaml'], ['.zh.md'], ['.i18n.yaml']]) {
@@ -256,7 +260,7 @@ try {
     cli('trusted base catches committed bilingual downgrade', ['lint'], 1, 'sealed manifest entry is missing')
     for (const [suffix, content] of cleanArtifacts) write(archived + suffix, content)
     write(archiveManifest, cleanManifest)
-    command('restored mixed archives against trusted baseline', 'test:docs')
+    aggregate('restored mixed archives against trusted baseline')
     commit('restored frozen translations')
     env.DSH_ARCHIVE_BASE_REF = 'HEAD'
   }
@@ -275,7 +279,7 @@ try {
   cli('push-before catches multi-commit forgery', ['lint'], 1, 'sealed manifest hash changed')
   for (const [suffix, content] of cleanArtifacts) write(archived + suffix, content)
   write(archiveManifest, cleanManifest)
-  command('restored aggregate against trusted baseline', 'test:docs')
+  aggregate('restored aggregate against trusted baseline')
   if (!bilingual) console.log('PASS English-only Notes lifecycle acceptance completed')
   complete = true
 } finally {

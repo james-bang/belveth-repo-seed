@@ -18,6 +18,7 @@ const temporary = mkdtempSync(join(tmpdir(), 'seed-adoption-'))
 const requestedCases = process.env.SEED_ADOPTION_CASES?.split(',')
 const selectedCases = adoptionCases.filter(entry => !requestedCases || requestedCases.includes(entry.id))
 const defectCase = selectedCases.find(entry => entry.name !== 'notes-empty')
+const casePriority = ['notes', 'i18n', 'full', 'notes-mono', 'notes-empty', 'public']
 const outcomes = new Map<string, CaseOutcome>()
 let complete = false
 let manifestHash: string | null = null
@@ -26,7 +27,7 @@ function startCase(id: string, tarball: string, cold: boolean) {
   const started = performance.now()
   const child = fork(new URL('./adoption-case.ts', import.meta.url), [
     id, temporary, tarball, cold ? '--prefer-offline' : '--offline', id === defectCase?.id ? 'exercise' : 'skip',
-  ], { execArgv: ['--import', 'tsx'] })
+  ], { execArgv: [] })
   let report: CaseReport | undefined
   let startError: Error | undefined
   const installed = new Promise<boolean>(resolve => {
@@ -52,7 +53,7 @@ try {
   const planSource = readFileSync(join(seed, 'tests/acceptance/adoption/fixtures/materials.json'))
   manifestHash = createHash('sha256').update(planSource).digest('hex')
   const tarball = packCli(join(temporary, 'package'))
-  const [first, ...pending] = selectedCases
+  const [first, ...pending] = selectedCases.toSorted((left, right) => casePriority.indexOf(left.name) - casePriority.indexOf(right.name))
   assert.ok(first, 'no adoption cases selected')
   const initial = startCase(first.id, tarball, true)
   const initialDone = initial.done.then(outcome => { outcomes.set(first.id, outcome) })
@@ -63,7 +64,7 @@ try {
         outcomes.set(entry.id, outcome)
       }
     }
-    const parallelism = Math.min(4, availableParallelism(), selectedCases.length)
+    const parallelism = Math.min(6, availableParallelism(), selectedCases.length)
     await Promise.all([
       initialDone.then(drain),
       ...Array.from({ length: parallelism - 1 }, drain),
@@ -84,6 +85,10 @@ try {
     caseSeconds: Object.fromEntries(selectedCases.flatMap(({ id }) => {
       const outcome = outcomes.get(id)
       return outcome ? [[id, outcome.seconds]] : []
+    })),
+    notesLaneSeconds: Object.fromEntries(selectedCases.filter(entry => entry.name === 'notes').flatMap(({ id }) => {
+      const report = outcomes.get(id)?.report
+      return report ? [[id, report.notesLaneSeconds]] : []
     })),
     stableDeliveries: reports.flatMap(report => report.stableDeliveries),
     lifecycleResults: reports.flatMap(report => report.lifecycleResults),

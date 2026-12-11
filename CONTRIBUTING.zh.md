@@ -93,4 +93,4 @@ pnpm run test:acceptance:adoption 在新建和已有 Python 仓库中安装真�
 
 每种组合保留正常聚合与保护检查。代表性的 public/full 宿主演练链接、换行、预算及禁用检查器负例，full 宿主另测配对漂移。Notes/i18n 分支保留自身范围与生命周期检查。负对照修改并恢复安装后的 bundle，要求指定的公开诊断。窄范围 Note 格式案例仍归单元测试。生命周期分支记录保留绑定、文件身份、可信基线与 Git 配置，覆盖拒绝、替换、退役、退出、重新采用及恢复。代表性的最终状态使用普通 clone 与冻结安装；退出能力的 Python 宿主运行自身业务检查。
 
-默认运行全部用例。缓存为空时，首个宿主可以下载依赖，随后独立宿主并行运行。SEED_ADOPTION_CASES 选择点名的定向用例，例如 new-i18n,existing-i18n。过滤后的报告覆盖选定用例。结果覆盖 .artifacts/adoption-acceptance.json，保留 stdout、stderr、预期/实际退出码、生命周期身份及前后状态。预期失败属于有效结果。真实宿主退出前提归 scripts/maintenance/README.md。脚本化验收不证明 Agent 读取、翻译质量、任意配置合并、发布或远端 CI，语义审查仍需判断持续义务。
+默认运行全部用例。缓存为空时，首个宿主可以下载依赖，随后独立宿主并行运行。每个双语 Notes 用例分别从已接入的宿主克隆副本，验证维护、退出双语和历史保护。SEED_ADOPTION_CASES 选择点名的定向用例，例如 new-i18n,existing-i18n。过滤后的报告覆盖选定用例。结果覆盖 .artifacts/adoption-acceptance.json，保留 stdout、stderr、预期/实际退出码、生命周期身份及前后状态。预期失败属于有效结果。真实宿主退出前提归 scripts/maintenance/README.md。脚本化验收不证明 Agent 读取、翻译质量、任意配置合并、发布或远端 CI，语义审查仍需判断持续义务。

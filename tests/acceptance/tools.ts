@@ -12,10 +12,12 @@ if (process.env.SEED_ACCEPTANCE_PREBUILT !== '1') {
 
 const scratch = mkdtempSync(join(tmpdir(), 'seed-tool-tests-'));
 const reportPath = process.env.SEED_TOOL_TEST_REPORT;
+const concurrency = process.env.SEED_TOOL_TEST_CONCURRENCY;
 const vitestReport = join(scratch, 'vitest.json');
 try {
   const node = spawnSync(process.execPath, [
     '--import', 'tsx', '--test', '--test-reporter=tap',
+    ...(concurrency ? [`--test-concurrency=${concurrency}`] : []),
     'tests/**/*.test.ts', 'modules/*/tests/**/*.test.ts',
   ], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
   if (node.error) throw node.error;
@@ -30,6 +32,7 @@ try {
   } else {
     const vitest = spawnSync('pnpm', [
       'run', 'test:domains', '--reporter=default', '--reporter=json', `--outputFile=${vitestReport}`,
+      ...(concurrency ? [`--maxWorkers=${concurrency}`] : []),
     ], { stdio: 'inherit', env: { ...process.env, DSH_SNAPSHOT: '' } });
     if (vitest.error) throw vitest.error;
     process.exitCode = vitest.status ?? 1;

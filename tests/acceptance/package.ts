@@ -8,10 +8,11 @@ import { cpSync, existsSync, lstatSync, realpathSync, mkdirSync, mkdtempSync, re
 import { tmpdir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { Worker } from 'node:worker_threads'
 import { readMaterials } from '../../cli/delivery.ts'
 import { anchorCache, findViolations } from '../../modules/doc-conventions/src/checks/verify-md-links.ts'
 import { packCli } from './adoption/package-install.ts'
-import { verifyPortableGlobal } from './adoption/portable-global.ts'
+import { packageCommandRunner, type PackageCommandResult } from './package-command.ts'
 import type { Root } from 'mdast'
 import type { Result } from '../../modules/result.ts'
 import { parse as parseYaml } from 'yaml'
@@ -27,20 +28,13 @@ const source = reportContext(seed)
 const directory = mkdtempSync(join(tmpdir(), 'bv-install-'))
 const host = join(directory, 'host with spaces')
 const installer = join(directory, 'tools')
-const results: { label: string; status: number | null; output: string; signal?: NodeJS.Signals | null }[] = []
+const results: PackageCommandResult[] = []
 const env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', DSH_ARCHIVE_BASE_REF: 'HEAD' }
+const run = packageCommandRunner(env, results)
+let portable: Promise<Error | undefined> | undefined
 let complete = false
 let tarballSha256 = ''
 const wikiChecks: string[] = []
-function run(label: string, cwd: string, command: string[], expected = 0, diagnostic?: string, environment: NodeJS.ProcessEnv = env): string {
-  const result = spawnSync(command[0]!, command.slice(1), { cwd, env: environment, encoding: 'utf8' })
-  if (result.error) throw result.error
-  const output = result.stdout + result.stderr
-  results.push({ label, status: result.status, output })
-  assert.equal(result.status, expected, `${label}: ${output}`)
-  if (diagnostic) assert.ok(output.includes(diagnostic), `${label}: ${output}`)
-  return result.stdout
-}
 function write(path: string, content: string): void {
   mkdirSync(dirname(join(host, path)), { recursive: true })
   writeFileSync(join(host, path), content)
@@ -122,7 +116,13 @@ try {
   mkdirSync(host); mkdirSync(installer)
   const tarball = packCli(join(directory, 'package'))
   tarballSha256 = createHash('sha256').update(readFileSync(tarball)).digest('hex')
-  verifyPortableGlobal(directory, tarball, env, run)
+  const worker = new Worker(new URL('./adoption/portable-global.ts', import.meta.url), { workerData: { directory, tarball, env } })
+  portable = new Promise<Error | undefined>(done => {
+    let failure: Error | undefined
+    worker.on('message', (commands: PackageCommandResult[]) => results.unshift(...commands))
+    worker.on('error', error => { failure = error })
+    worker.on('exit', code => done(code === 0 ? undefined : failure ?? new Error(`Portable global acceptance exited with status ${code}`)))
+  })
   run('npm installs tarball without build scripts', installer, ['npm', 'install', '--ignore-scripts', '--no-audit', '--no-fund', tarball])
   const pkg = join(installer, 'node_modules/@belveth/repo-seed')
   const cli = join(pkg, 'dist/cli.js')
@@ -191,8 +191,9 @@ try {
   writeFileSync(join(minimal, 'README.md'), existingReadme)
   const originalHostRules = '# Host instructions\n\nPreserve the project rules.\n'
   writeFileSync(join(minimal, 'AGENTS.md'), originalHostRules)
-  const minimalRun = (label: string, args: string[], expected = 0, diagnostic?: string) => run(label, minimal, ['npx', '--no-install', 'repo-seed', ...args], expected, diagnostic)
-  minimalRun('Docs-only dry run without Git', ['init', '--checks', 'docs', '--dry-run'])
+  const minimalBin = join(minimal, 'node_modules/.bin/repo-seed')
+  const minimalRun = (label: string, args: string[], expected = 0, diagnostic?: string) => run(label, minimal, [minimalBin, ...args], expected, diagnostic)
+  run('Docs-only dry run without Git', minimal, ['npx', '--no-install', 'repo-seed', 'init', '--checks', 'docs', '--dry-run'])
   assert.ok(!existsSync(join(minimal, 'docs')))
   minimalRun('Docs-only init without Git', ['init', '--checks', 'docs'])
   const docsMaterials = readMaterials(seed, ['docs'])
@@ -590,8 +591,11 @@ try {
     wikiChecks.push('literal, normalized and absolute project-root content.dir values fail without writes')
   }
   assert.deepEqual(inventory(pkg), before, 'runtime modified the installed package')
+  const portableFailure = await portable
+  if (portableFailure) throw portableFailure
   complete = true
 } finally {
+  await portable
   writeReport(join(seed, '.artifacts/package-acceptance.json'), { ...source, complete, status: complete ? 'passed' : 'failed', at: new Date().toISOString(), node: process.version, platform: process.platform, tarballSha256, directory, wikiChecks, results })
   if (complete) rmSync(directory, { recursive: true })
   else console.error(`Failed package fixture retained: ${directory}`)

@@ -13,3 +13,5 @@ export const adoptionCases = variants.flatMap(variant =>
   })))
 export type AdoptionCase = (typeof adoptionCases)[number]
 export const adoptionCaseIds = adoptionCases.map(entry => entry.id)
+export const notesLanes = ['maintained', 'exit', 'history'] as const
+export type NotesLane = (typeof notesLanes)[number]
