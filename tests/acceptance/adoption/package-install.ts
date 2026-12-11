@@ -1,12 +1,18 @@
 import { execFileSync } from 'node:child_process'
-import { readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { copyFileSync, readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
+import { basename, dirname, join, resolve } from 'node:path'
 import { initialResources, staticProjection } from '../../../cli/delivery.ts'
 import { builtins } from '../../../cli/builtins.ts'
 import { initialConfiguration } from '../../../modules/adoption/src/plan.ts'
 
 export function packCli(directory: string): string {
   mkdirSync(directory, { recursive: true })
+  const shared = process.env.SEED_ACCEPTANCE_TARBALL
+  if (shared) {
+    const tarball = join(directory, basename(shared))
+    copyFileSync(shared, tarball)
+    return tarball
+  }
   execFileSync('pnpm', ['pack', '--pack-destination', directory], { cwd: resolve(import.meta.dirname, '../../..'), stdio: 'pipe' })
   const files = readdirSync(directory).filter(file => file.endsWith('.tgz'))
   if (files.length !== 1) throw new Error(`expected one CLI tarball in ${directory}`)

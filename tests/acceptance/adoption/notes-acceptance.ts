@@ -28,7 +28,7 @@ function run(name: string, exe: string, args: string[], expectedExit = 0, contai
   return output
 }
 const command = (name: string, cmd: string, args: string[] = [], code = 0, contains?: string): string => run(name, 'pnpm', ['run', cmd, ...args], code, contains)
-const cli = (name: string, args: string[], code = 0, contains?: string): string => run(name, 'pnpm', ['exec', 'repo-seed', ...args], code, contains)
+const cli = (name: string, args: string[], code = 0, contains?: string): string => run(name, join(root, 'node_modules/.bin/repo-seed'), args, code, contains)
 const read = (path: string): string => readFileSync(join(root, path), 'utf8')
 function write(path: string, body: string): void {
   mkdirSync(dirname(join(root, path)), { recursive: true })
@@ -83,7 +83,7 @@ try {
   writeHostConfig(root, { checks: ['docs', 'notes', ...(bilingual ? ['i18n'] : [])] })
   if (!bilingual) removeConfigSection(root, 'i18n')
   write('package.json', JSON.stringify(toolPackage, null, 2) + '\n')
-  run('install packed legacy', 'pnpm', ['install', '--offline'])
+  run('install packed legacy', 'pnpm', ['install', '--prefer-offline'])
   run('initialize own Git database', 'git', ['init', '--quiet', '--initial-branch=main'])
   run('set author', 'git', ['config', 'user.name', 'Notes acceptance'])
   run('set email', 'git', ['config', 'user.email', 'notes@example.invalid'])

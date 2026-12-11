@@ -80,8 +80,6 @@ try {
   run('commit recovery baseline', 'git', ['commit', '--quiet', '-m', 'Independent seed baseline'])
   baselineRevision = run('identify independent baseline', 'git', ['rev-parse', 'HEAD']).trim()
   pnpm('baseline public aggregate', 'test:docs')
-  pnpm('independent tool typecheck', 'lint')
-  pnpm('independent CLI regression tests', 'test:tools')
 
   const en = '# Recovery example\n\nEnglish | [中文](workflow.zh.md)\n\n## Behavior\n\nEither language can lead an update.\n'
   const zh = '# 恢复示例\n\n[English](workflow.md) | 中文\n\n## 行为\n\n任一语言都可以先修改。\n'
@@ -156,7 +154,6 @@ try {
   } finally {
     rmSync(join(root, 'scripts/maintenance/typecheck-acceptance.ts'))
   }
-  pnpm('restored maintenance and CLI types pass', 'lint')
   run('set clone author', 'git', ['config', 'user.name', 'Seed acceptance'])
   run('set clone email', 'git', ['config', 'user.email', 'seed-acceptance@example.invalid'])
   cli('fresh clone source pair is recoverable', ['i18n', 'check', '--cached', 'docs/acceptance/workflow.md'])
@@ -183,22 +180,22 @@ try {
   write('docs/acceptance/workflow.md', en3)
   cli('confirm Chinese-led update', ['i18n', 'confirm', 'docs/acceptance/workflow.zh.md'])
 
-  mutate('docs/acceptance/workflow.md', () => {
-    write('docs/acceptance/workflow.md', en3 + '\n[Broken](missing.md)\n')
-    pnpm('broken link rejected by aggregate', 'test:docs', [], 1, 'missing.md')
-  })
-  mutate('docs/acceptance/workflow.md', () => {
-    write('docs/acceptance/workflow.md', en3 + '\nA paragraph split\nacross physical lines.\n')
-    pnpm('hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
-  })
-  mutate('scripts/maintenance/README.md', () => {
-    write('scripts/maintenance/README.md', original('scripts/maintenance/README.md') + '\n[Broken](missing-script-doc.md)\n')
-    pnpm('nested script README broken link rejected by aggregate', 'test:docs', [], 1, 'missing-script-doc.md')
-  })
-  mutate('scripts/maintenance/README.md', () => {
-    write('scripts/maintenance/README.md', original('scripts/maintenance/README.md') + '\nA script paragraph split\nacross physical lines.\n')
-    pnpm('nested script README hard wrap rejected by aggregate', 'test:docs', [], 1, 'hard-wrapped')
-  })
+  const markdownProbes = ['docs/acceptance/workflow.md', 'scripts/maintenance/README.md', 'docs/README.md']
+    .map(path => ({ path, before: original(path) }))
+  try {
+    for (const { path, before } of markdownProbes) {
+      write(path, before + '\n[Broken](missing-acceptance-link.md)\n\nA hard-wrapped acceptance\nparagraph.\n')
+    }
+    const output = pnpm('aggregate rejects broken links and hard wraps across documentation paths', 'test:docs', [], 1)
+    const lines = output.split('\n')
+    for (const { path } of markdownProbes) {
+      const findings = lines.filter(line => line.startsWith(path + ':'))
+      assert.ok(findings.some(line => line.includes(' md-links/target: missing-acceptance-link.md:')), output)
+      assert.ok(findings.some(line => line.includes(' md-wrap/hard-wrap:')), output)
+    }
+  } finally {
+    for (const { path, before } of markdownProbes) write(path, before)
+  }
   mutate('AGENTS.md', () => {
     const before = original('AGENTS.md')
     const block = /<!-- repo-seed:entry:start -->[\s\S]*?<!-- repo-seed:entry:end -->\n/
@@ -225,15 +222,6 @@ try {
   mutate(sharedGuide, () => {
     write(sharedGuide, original(sharedGuide) + '\nUnconfirmed shared guidance.\n')
     cli('shared source pairing drift is rejected', ['i18n', 'check', sharedGuide], 1, 'out-of-sync')
-  })
-  const projectDocumentation = 'docs/README.md'
-  mutate(projectDocumentation, () => {
-    write(projectDocumentation, original(projectDocumentation) + '\n[Broken](missing-project-doc.md)\n')
-    pnpm('current project documentation links scanned', 'test:docs', [], 1, 'missing-project-doc.md')
-  })
-  mutate(projectDocumentation, () => {
-    write(projectDocumentation, original(projectDocumentation) + '\nA project documentation paragraph\nsplit across lines.\n')
-    pnpm('current project documentation paragraphs scanned', 'test:docs', [], 1, 'hard-wrapped')
   })
   mutate('docs/acceptance/workflow.zh.md', () => {
     write('docs/acceptance/workflow.zh.md', zh3 + '\n### 多余章节\n')

@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
 import { businessTask, checkpoint, forkHost, hostState, preflight, recordLifecycle, type LifecycleHost } from './lifecycle-host.ts'
-import { disableRule, selectChecks } from './lifecycle-host.ts'
+import { disableRule, installedCli, selectChecks } from './lifecycle-host.ts'
 
 const guide = 'docs/examples/report.md'
 const guideZh = 'docs/examples/report.zh.md'
@@ -22,7 +22,7 @@ function read(host: LifecycleHost, path: string): string {
 }
 
 function confirm(host: LifecycleHost, path: string, label: string): void {
-  host.run(host.root, label, ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', path])
+  host.run(host.root, label, [installedCli, 'i18n', 'confirm', path])
 }
 
 function rejected(host: LifecycleHost, label: string, command: string[], expected: number, diagnostic: string): void {
@@ -54,15 +54,15 @@ function scopedLifecycle(original: LifecycleHost): void {
   const manifest = readHostConfig(host.root).i18n
   manifest.ignore.push(reference, referenceZh)
   writeHostConfig(host.root, { i18n: manifest })
-  rejected(host, 'scope contraction exposes non-equivalent language targets', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide], 1, 'link target')
+  rejected(host, 'scope contraction exposes non-equivalent language targets', [installedCli, 'i18n', 'check', guide], 1, 'link target')
   host.write(host.root, guideZh, read(host, guideZh).replace('reference.zh.md?view=cli#overview', 'reference.md?view=cli#overview'))
   host.write(host.root, 'AGENTS.md', read(host, 'AGENTS.md') + '\nReport maintainers own both retained reference language resources. The English [reference](docs/examples/reference.md?view=cli#overview) is authoritative. Its sidecar preserves the last bilingual confirmation and does not attest to later independent edits. Active document pairs keep following the configured i18n scope.\n')
   confirm(host, guide, 'confirm shared authoritative target with query and fragment preserved')
   for (const path of [guide, guideZh]) assert.ok(read(host, path).includes('reference.md?view=cli#overview'))
   host.check(host.root, 'contracted scope retains public and active bilingual checks')
   for (const [path, content] of retainedReference) assert.equal(read(host, path), content)
-  rejected(host, 'outside-scope confirmation is rejected', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', reference], 2, 'not an in-scope pair')
-  rejected(host, 'outside-scope brief is rejected', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', reference], 2, 'not an in-scope documentation pair')
+  rejected(host, 'outside-scope confirmation is rejected', [installedCli, 'i18n', 'confirm', reference], 2, 'not an in-scope pair')
+  rejected(host, 'outside-scope brief is rejected', [installedCli, 'i18n', 'brief', reference], 2, 'not an in-scope documentation pair')
   host.write(host.root, reference, read(host, reference) + '\n[Invalid reference](missing-scope-target.md)\n')
   rejected(host, 'withdrawn reference remains under public link checks', ['pnpm', 'run', 'test:docs'], 1, 'missing-scope-target.md')
   host.write(host.root, reference, retainedReference.get(reference)!)
@@ -70,7 +70,7 @@ function scopedLifecycle(original: LifecycleHost): void {
   host.write(host.root, guide, activeEnglish.replace('For report CLI users:', 'For local report CLI users:'))
   assert.notEqual(read(host, guide), activeEnglish)
   rejected(host, 'contracted aggregate rejects active one-sided edits', ['pnpm', 'run', 'test:docs'], 1, 'out of sync')
-  rejected(host, 'contracted active scope still rejects one-sided edits', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide], 1, 'out of sync')
+  rejected(host, 'contracted active scope still rejects one-sided edits', [installedCli, 'i18n', 'check', guide], 1, 'out of sync')
   const checker = 'node_modules/@belveth/repo-seed/dist/cli.js'
   const checkerSource = read(host, checker)
   const originalConfig = read(host, '.agents/repo-seed-config.yml')
@@ -80,14 +80,15 @@ function scopedLifecycle(original: LifecycleHost): void {
       selectChecks(host, ['docs'])
     }
     const before = hostState(host)
-    assert.throws(() => host.check(host.root, `contracted scope detects disabled pairing ${disabling}`, 1, 'out of sync'), error => error instanceof assert.AssertionError && error.actual === 0 && error.expected === 1)
+    const output = host.check(host.root, `contracted scope detects disabled pairing ${disabling}`)
+    assert.ok(!output.includes('out of sync'), `disabled pairing ${disabling} retained the original diagnostic`)
     host.markNegativeControl()
     assert.equal(hostState(host), before)
     host.write(host.root, checker, checkerSource)
     host.write(host.root, '.agents/repo-seed-config.yml', originalConfig)
   }
   rejected(host, 'restored contracted aggregate rejects the same active drift', ['pnpm', 'run', 'test:docs'], 1, 'out of sync')
-  host.run(host.root, 'contracted scope brief recovers its confirmed baseline', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', guide], 0, 'For report CLI users:')
+  host.run(host.root, 'contracted scope brief recovers its confirmed baseline', [installedCli, 'i18n', 'brief', guide], 0, 'For report CLI users:')
   host.write(host.root, guide, activeEnglish)
   host.write(host.root, '.gitattributes', '*.py text eol=lf\ndocs/examples/*.i18n.yaml merge=dsh-translation-pairing\ndocs/examples/reference.i18n.yaml merge=union\n')
   host.run(host.root, 'register explicitly scoped pairing driver', ['git', 'config', '--local', driverKey, driver])
@@ -236,8 +237,8 @@ function completeLifecycle(original: LifecycleHost, registration: 'unregistered'
   assert.deepEqual(readHostConfig(host.root).docs, retainedDocs)
   host.write(host.root, 'AGENTS.md', routingBefore)
   for (const path of shared) if (host.stableFiles.has(path)) assert.ok(readFileSync(join(host.root, path)).equals(host.stableFiles.get(path)!))
-  rejected(host, 'readoption detects retained one-sided changes before confirmation', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', guide], 1, 'out of sync')
-  host.run(host.root, 'readoption brief exposes last confirmed English baseline', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', guide], 0, 'For report CLI users:')
+  rejected(host, 'readoption detects retained one-sided changes before confirmation', [installedCli, 'i18n', 'check', guide], 1, 'out of sync')
+  host.run(host.root, 'readoption brief exposes last confirmed English baseline', [installedCli, 'i18n', 'brief', guide], 0, 'For report CLI users:')
   assert.equal(read(host, guideMeta), record, 'readoption must not bulk-rehash unreviewed pairs')
   assert.equal(read(host, guideZh), confirmedChinese)
   host.write(host.root, guideZh, confirmedChinese.replace('面向报表 CLI 用户：', '面向本地报表 CLI 用户：'))

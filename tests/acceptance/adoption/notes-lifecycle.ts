@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, globSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
-import { disableRule, selectChecks, businessTask, checkpoint, forkHost, hostState, preflight, recordLifecycle, type LifecycleHost } from './lifecycle-host.ts'
+import { disableRule, installedCli, selectChecks, businessTask, checkpoint, forkHost, hostState, preflight, recordLifecycle, type LifecycleHost } from './lifecycle-host.ts'
 
 const suffixes = ['.md', '.zh.md', '.i18n.yaml']
 const manifestPath = '.agents/notes/archived/manifest.json'
@@ -38,7 +38,7 @@ function read(host: LifecycleHost, path: string): string {
 }
 
 function confirm(host: LifecycleHost, stem: string): void {
-  host.run(host.root, 'confirm reviewed active Notes pair', ['pnpm', 'exec', 'repo-seed', 'i18n', 'confirm', stem + '.md'])
+  host.run(host.root, 'confirm reviewed active Notes pair', [installedCli, 'i18n', 'confirm', stem + '.md'])
 }
 
 function coverage(host: LifecycleHost, expected = 0, diagnostic?: string): void {
@@ -72,7 +72,7 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string, ru
   try {
     host.write(host.root, sourcePath, disableRule(source, checker))
     const emptyOutput = host.run(host.root, `${checker}: empty checker negative control`, command, bypassStatus, sharedTreeDiagnostic)
-    assert.throws(() => assert.ok(emptyOutput.includes(diagnostic), `${checker}: empty checker negative control erased the required diagnostic`), /negative control/)
+    assert.ok(!emptyOutput.includes(diagnostic), `${checker}: empty checker negative control retained the required diagnostic`)
     host.markNegativeControl()
     host.write(host.root, sourcePath, source)
     const removed = checker.includes('agent-note') ? 'notes' : checker.includes('translation') ? 'i18n' : 'docs'
@@ -82,12 +82,12 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string, ru
       host.write(host.root, 'package.json', JSON.stringify(pkg, null, 2) + '\n')
     } else selectChecks(host, checks.filter(check => check !== removed))
     const removedOutput = host.run(host.root, `${checker}: removed aggregate check negative control`, command, 0)
-    assert.throws(() => assert.ok(removedOutput.includes(diagnostic), `${checker}: removed aggregate check negative control erased the required diagnostic`), /negative control/)
+    assert.ok(!removedOutput.includes(diagnostic), `${checker}: removed aggregate check negative control retained the required diagnostic`)
     host.markNegativeControl()
     host.write(host.root, '.agents/repo-seed-config.yml', configBytes)
     host.write(host.root, 'package.json', packageBytes)
     const entry = checker === 'verify-translation-prompt' ? ['i18n', 'check-prompt'] : ['lint']
-    const restored = ['pnpm', 'exec', 'repo-seed', ...entry, '--json']
+    const restored = [installedCli, ...entry, '--json']
     const before = hostState(host)
     const result = JSON.parse(host.run(host.root, `${checker}: restored public selection identifies violation`, restored, 1))
     assert.ok(result.diagnostics.some((item: { source: string; code: string }) => `${item.source}/${item.code}` === rule), `${checker}: restored public entry omitted ${rule}`)
@@ -110,7 +110,7 @@ export function verifyMonolingualNotes(host: LifecycleHost): void {
   host.write(host.root, partial + '.md', maintained.replace('## Alternatives considered', '## Other choices'))
   protection(host, 'verify-agent-note-format', 'missing `## Alternatives considered`', 'note-format/missing-section')
   host.write(host.root, partial + '.md', maintained.replace('decision_status: implemented', 'decision_status: proposed'))
-  rejectWithoutWrites(host, 'English-only status mismatch rejected', ['pnpm', 'exec', 'repo-seed', 'lint'], 'decision_status')
+  rejectWithoutWrites(host, 'English-only status mismatch rejected', [installedCli, 'lint'], 'decision_status')
   host.write(host.root, partial + '.md', maintained + '\n[Missing evidence](missing.md)\n')
   rejectWithoutWrites(host, 'English-only active links still checked', ['pnpm', 'run', 'test:docs'], 'missing.md')
   host.write(host.root, partial + '.md', maintained)
@@ -144,7 +144,7 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
     const original = new Map(suffixes.map(suffix => [suffix, read(host, partial + suffix)]))
     for (const absent of [['.zh.md'], ['.i18n.yaml'], ['.zh.md', '.i18n.yaml']]) {
       for (const suffix of absent) rmSync(join(host.root, partial + suffix))
-      rejectWithoutWrites(host, 'selected bilingual Notes cannot downgrade by deleting artifacts', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', partial + '.md'], absent.length === 2 ? 'in-scope documentation must merge bilingual' : 'incomplete pair — missing')
+      rejectWithoutWrites(host, 'selected bilingual Notes cannot downgrade by deleting artifacts', [installedCli, 'i18n', 'check', partial + '.md'], absent.length === 2 ? 'in-scope documentation must merge bilingual' : 'incomplete pair — missing')
       for (const suffix of absent) host.write(host.root, partial + suffix, original.get(suffix)!)
     }
   }
@@ -230,10 +230,10 @@ function verifyNotesI18nExit(adopted: LifecycleHost, active: boolean): void {
   for (const stem of stems) for (const suffix of ['.zh.md', '.i18n.yaml']) assert.equal(read(host, stem + suffix), originalNotes.get(stem + suffix), 'withdrawal must retain inactive attachment bytes')
   const counterpart = read(host, partial + '.zh.md')
   rmSync(join(host.root, partial + '.zh.md'))
-  rejectWithoutWrites(host, 'readoption requires missing Notes translations', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', partial + '.md'], 'incomplete pair')
+  rejectWithoutWrites(host, 'readoption requires missing Notes translations', [installedCli, 'i18n', 'check', partial + '.md'], 'incomplete pair')
   host.write(host.root, partial + '.zh.md', counterpart)
-  rejectWithoutWrites(host, 'old confirmation cannot certify English maintenance', ['pnpm', 'exec', 'repo-seed', 'i18n', 'check', partial + '.md'], 'out of sync')
-  host.run(host.root, 'readoption recovers confirmed English for comparison', ['pnpm', 'exec', 'repo-seed', 'i18n', 'brief', partial + '.md'], 0, 'Reject booleans and preserve count/total output.')
+  rejectWithoutWrites(host, 'old confirmation cannot certify English maintenance', [installedCli, 'i18n', 'check', partial + '.md'], 'out of sync')
+  host.run(host.root, 'readoption recovers confirmed English for comparison', [installedCli, 'i18n', 'brief', partial + '.md'], 0, 'Reject booleans and preserve count/total output.')
   host.write(host.root, partial + '.zh.md', read(host, partial + '.zh.md').replace('拒绝布尔值并保留 count/total 输出。', '拒绝布尔值、保留 count/total 输出并验证空输入。'))
   for (const stem of stems) confirm(host, stem)
   coverage(host)
@@ -376,7 +376,7 @@ function verifyHistoryOnly(adopted: LifecycleHost): void {
     assert.equal(read(host, frozen + suffix).replace('archive_date: 2026-09-20\n', ''), beforeArchive.get(suffix))
   }
   recordPair(host, frozen)
-  host.run(host.root, 'seal eligible completed exercise', ['pnpm', 'exec', 'repo-seed', 'notes', 'seal', '--base', "HEAD"])
+  host.run(host.root, 'seal eligible completed exercise', [installedCli, 'notes', 'seal', '--base', "HEAD"])
   host.write(host.root, 'AGENTS.md', read(host, 'AGENTS.md').replace(/^Notes is adopted.*$/m,
     'New Notes are disabled. [Engineering decisions](engineering/decisions.md) own new decisions. Only frozen Notes history remains; preserve all Notes materials, historical ignores, inbound links, seals and the trusted pre-change baseline. Run every declared documentation check.'))
   renameSync(join(host.root, 'engineering/historical-target.md'), join(host.root, 'engineering/completed-setup.md'))
@@ -398,7 +398,7 @@ function verifyHistoryOnly(adopted: LifecycleHost): void {
   const moved = frozen.replace('/process/', '/testing/')
   mkdirSync(dirname(join(host.root, moved)), { recursive: true })
   for (const suffix of suffixes) renameSync(join(host.root, frozen + suffix), join(host.root, moved + suffix))
-  rejectWithoutWrites(host, 'history-only frozen move rejected by seal checker', ['pnpm', 'exec', 'repo-seed', 'lint'], 'sealed artifact is missing')
+  rejectWithoutWrites(host, 'history-only frozen move rejected by seal checker', [installedCli, 'lint'], 'sealed artifact is missing')
   for (const suffix of suffixes) renameSync(join(host.root, moved + suffix), join(host.root, frozen + suffix))
   host.check(host.root, 'history-only frozen fragments and paths restored')
   const readme = read(host, 'README.md')

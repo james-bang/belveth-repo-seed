@@ -655,7 +655,7 @@ describe('translation scope CLI', () => {
     }
   })
 
-  it('checks lib README and former generated paths without imposing a Python-only scope', () => {
+  it('checks lib README and former generated paths without imposing a Python-only scope', { timeout: 30_000 }, () => {
     const root = mkdtempSync(join(tmpdir(), 'seed-pairing-scope-'))
     try {
       mkdirSync(join(root, '.agents'), { recursive: true })

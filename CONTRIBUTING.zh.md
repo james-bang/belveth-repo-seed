@@ -51,7 +51,9 @@ pnpm run test:docs
 
 pnpm run lint 检查全部源码、测试及维护类型，pnpm run test:tools 运行 Node 与领域回归，pnpm run test:docs 检查项目文档及交付资源。验收命令检查工作区恢复、真实包安装、Notes 和接入。`pnpm run test:tools` 会先构建当前源码。CI 提供可信变更前 DSH_ARCHIVE_BASE_REF；保留归档祖先及配对快照 refs。仓库专用退出检查仍归 scripts/maintenance/。
 
-`pnpm run test:all` 转到仓库总入口，串联构建、文档、类型检查、工具回归、整仓恢复、包安装、Notes、接入与模块裁剪验收，将日志和 JSON 结果写入 `.artifacts/`。权限测试要求非 root Linux，其他环境显式跳过相关用例。完整入口区分 `passed`、`failed` 和 `uncovered`，分别退出 0、1、2；权限用例跳过不算完整验收通过。
+`pnpm run test:all` 构建一次 CLI，再并行运行独立检查。包安装、Notes 和接入验收共用打包后的 CLI。整仓和模块裁剪验收分别在各自副本中构建，验证恢复及已安装模块组合的变化。各项耗时、日志和 JSON 结果写入 `.artifacts/`。入口区分 `passed`、`failed` 和 `uncovered`，分别退出 0、1、2。测试跳过或接入仅运行部分用例时，全量结果记为 `uncovered`。权限测试要求非 root Linux。
+
+PR 仅修改符合分流条件的项目文档和配对记录时，CI 运行文档检查组。在本地运行 `node tests/acceptance/all.ts --group docs` 可构建 CLI 并验证该组。超出此范围的改动和推送到 `main` 的改动运行全部检查组。
 
 包维护者运行 `pnpm run test:acceptance:notes`，验证独立安装、生命周期、伪造及 clone。
 
@@ -91,4 +93,4 @@ pnpm run test:acceptance:adoption 在新建和已有 Python 仓库中安装真�
 
 每种组合保留正常聚合与保护检查。代表性的 public/full 宿主演练链接、换行、预算及禁用检查器负例，full 宿主另测配对漂移。Notes/i18n 分支保留自身范围与生命周期检查。负对照修改并恢复安装后的 bundle，要求指定的公开诊断。窄范围 Note 格式案例仍归单元测试。生命周期分支记录保留绑定、文件身份、可信基线与 Git 配置，覆盖拒绝、替换、退役、退出、重新采用及恢复。代表性的最终状态使用普通 clone 与冻结安装；退出能力的 Python 宿主运行自身业务检查。
 
-默认运行全部用例。SEED_ADOPTION_CASES 选择点名的定向用例，例如 new-i18n,existing-i18n；过滤后的报告不代表完整矩阵。结果覆盖 .artifacts/adoption-acceptance.json，保留 stdout、stderr、预期/实际退出码、生命周期身份及前后状态。预期失败属于有效结果。真实宿主退出前提归 scripts/maintenance/README.md。脚本化验收不证明 Agent 读取、翻译质量、任意配置合并、发布或远端 CI，语义审查仍需判断持续义务。
+默认运行全部用例。缓存为空时，首个宿主可以下载依赖，随后独立宿主并行运行。SEED_ADOPTION_CASES 选择点名的定向用例，例如 new-i18n,existing-i18n。过滤后的报告覆盖选定用例。结果覆盖 .artifacts/adoption-acceptance.json，保留 stdout、stderr、预期/实际退出码、生命周期身份及前后状态。预期失败属于有效结果。真实宿主退出前提归 scripts/maintenance/README.md。脚本化验收不证明 Agent 读取、翻译质量、任意配置合并、发布或远端 CI，语义审查仍需判断持续义务。

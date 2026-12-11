@@ -5,19 +5,94 @@ on:
     branches: [main]
 permissions:
   contents: read
+env:
+  DSH_ARCHIVE_BASE_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
 jobs:
-  docs:
+  scope:
     runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.scope.outputs.groups }}
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - name: Test the change selector
+        run: node --test .github/ci-scope.test.mjs
+      - name: Select validation groups
+        id: scope
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$(node .github/ci-scope.mjs "$DSH_ARCHIVE_BASE_REF")" == docs ]]; then
+            echo 'groups=["docs"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'groups=["core","workspace","notes","adoption","package","modules"]' >> "$GITHUB_OUTPUT"
+          fi
+
+  checks:
+    needs: scope
+    runs-on: ubuntu-latest
+    env:
+      CHECK_GROUP: ${{ matrix.group }}
+    outputs:
+      docs: ${{ steps.completion.outputs.docs }}
+      core: ${{ steps.completion.outputs.core }}
+      workspace: ${{ steps.completion.outputs.workspace }}
+      notes: ${{ steps.completion.outputs.notes }}
+      adoption: ${{ steps.completion.outputs.adoption }}
+      package: ${{ steps.completion.outputs.package }}
+      modules: ${{ steps.completion.outputs.modules }}
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.scope.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run test:all
+      - name: Run ${{ matrix.group }} validation
+        run: node tests/acceptance/all.ts --group "$CHECK_GROUP"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: validation-${{ matrix.group }}
+          path: |
+            .artifacts/*.json
+            .artifacts/*.log
+          include-hidden-files: true
+          if-no-files-found: ignore
+      - name: Record completion
+        id: completion
+        run: echo "$CHECK_GROUP=success" >> "$GITHUB_OUTPUT"
+
+  docs:
+    needs: [scope, checks]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all selected checks
         env:
-          DSH_ARCHIVE_BASE_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          CHECKS_RESULT: ${{ needs.checks.result }}
+          EXPECTED_GROUPS: ${{ needs.scope.outputs.groups }}
+          CHECK_OUTPUTS: ${{ toJSON(needs.checks.outputs) }}
+        run: |
+          echo "Change selection: $SCOPE_RESULT"
+          echo "Selected checks: $CHECKS_RESULT"
+          test "$SCOPE_RESULT" = success
+          test "$CHECKS_RESULT" = success
+          node --input-type=module <<'NODE'
+          const expected = JSON.parse(process.env.EXPECTED_GROUPS);
+          const outputs = JSON.parse(process.env.CHECK_OUTPUTS);
+          const missing = expected.filter(group => outputs[group] !== 'success');
+          if (missing.length) {
+            console.error(`Validation did not complete: ${missing.join(', ')}`);
+            process.exitCode = 1;
+          }
+          NODE

@@ -52,7 +52,7 @@
   "scripts": {
     "build": "node build.ts",
     "lint": "tsc --noEmit",
-    "test": "pnpm run build && node --import tsx --test --test-reporter=tap \"tests/**/*.test.ts\" \"modules/*/tests/**/*.test.ts\" && pnpm run test:domains",
+    "test": "node tests/acceptance/tools.ts",
     "prepack": "pnpm run build",
     "test:all": "node tests/acceptance/all.ts",
     "test:domains": "vitest run",

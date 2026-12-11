@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto'
 import { appendFileSync, existsSync, readFileSync, readdirSync, readlinkSync, symlinkSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
+export const installedCli = 'node_modules/.bin/repo-seed'
+
 export interface LifecycleHost {
   seed: string
   root: string
