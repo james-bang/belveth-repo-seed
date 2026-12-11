@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto'
 import { cpSync, existsSync, lstatSync, realpathSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { readMaterials } from '../../cli/delivery.ts'
 import { anchorCache, findViolations } from '../../modules/doc-conventions/src/checks/verify-md-links.ts'
 import { packCli } from './adoption/package-install.ts'
@@ -218,7 +219,7 @@ try {
     const configPath = join(interrupted, '.agents/repo-seed-config.yml')
     const failed = '.agents/skills/seed-design-agent-tools/SKILL.md'
     assert.ok(!existsSync(configPath) && !existsSync(join(interrupted, failed)))
-    const child = spawnSync(process.execPath, ['--require', join(seed, 'tests/acceptance/fixtures/root-entry-interruption.cjs'), cli, '--project', interrupted, '--json', 'init', '--checks', 'docs'], {
+    const child = spawnSync(process.execPath, ['--import', pathToFileURL(join(seed, 'tests/acceptance/fixtures/root-entry-interruption.ts')).href, cli, '--project', interrupted, '--json', 'init', '--checks', 'docs'], {
       cwd: interrupted, env: { ...env, SEED_ENTRY_ROOT: interrupted, SEED_ENTRY_PHASE: phase }, encoding: 'utf8',
     })
     if (child.error) throw child.error

@@ -1,11 +1,11 @@
-const fs = require('node:fs');
-const { join, sep } = require('node:path');
-const { syncBuiltinESMExports } = require('node:module');
+import fs from 'node:fs';
+import { join, sep } from 'node:path';
+import { syncBuiltinESMExports } from 'node:module';
 
-const root = process.env.SEED_ENTRY_ROOT;
+const root = process.env.SEED_ENTRY_ROOT!;
 const phase = process.env.SEED_ENTRY_PHASE;
 const write = fs.writeFileSync, open = fs.openSync, rename = fs.renameSync, link = fs.linkSync;
-let temporaryDescriptor;
+let temporaryDescriptor: number | undefined;
 fs.openSync = (path, ...args) => {
   const descriptor = open(path, ...args);
   if (typeof path === 'string' && path.startsWith(root + sep + '.repo-seed-agent-entry.') && path.endsWith('.tmp')) temporaryDescriptor = descriptor;
@@ -16,7 +16,8 @@ fs.writeFileSync = (file, bytes, ...args) => {
   const resource = phase === 'resource' && file === join(root, '.agents/skills/seed-design-agent-tools/SKILL.md');
   const temporary = phase === 'temporary' && typeof file === 'number' && file === temporaryDescriptor;
   if (config || resource || temporary) {
-    write(file, Buffer.from(bytes).subarray(0, 5), ...args);
+    const byteView = typeof bytes === 'string' ? Buffer.from(bytes) : Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    write(file, byteView.subarray(0, 5), ...args);
     process.kill(process.pid, 'SIGKILL');
   }
   return write(file, bytes, ...args);
