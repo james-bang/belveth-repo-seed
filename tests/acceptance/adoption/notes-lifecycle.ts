@@ -52,16 +52,17 @@ function recordPair(host: LifecycleHost, stem: string): void {
   }).join(''))
 }
 
-function rejectWithoutWrites(host: LifecycleHost, label: string, command: string[], diagnostic: string): void {
+function rejectWithoutWrites(host: LifecycleHost, label: string, command: string[] | 'test:docs', diagnostic: string): string {
   const before = hostState(host)
-  host.run(host.root, label, command, 1, diagnostic)
+  if (command === 'test:docs') host.check(host.root, label, 1, diagnostic)
+  else host.run(host.root, label, command, 1, diagnostic)
   assert.equal(hostState(host), before, `${label} wrote the rejected host`)
+  return before
 }
 
 /** Prove aggregate wiring with both bypasses, then require the restored public diagnostic. */
 function protection(host: LifecycleHost, checker: string, diagnostic: string, rule: string): void {
-  const command = ['pnpm', 'run', 'test:docs']
-  rejectWithoutWrites(host, `${checker}: aggregate rejects isolated violation`, command, diagnostic)
+  const before = rejectWithoutWrites(host, `${checker}: aggregate rejects isolated violation`, 'test:docs', diagnostic)
   const packageBytes = read(host, 'package.json')
   const configBytes = read(host, '.agents/repo-seed-config.yml')
   const checks = readHostConfig(host.root).checks as string[]
@@ -88,7 +89,6 @@ function protection(host: LifecycleHost, checker: string, diagnostic: string, ru
     host.write(host.root, 'package.json', packageBytes)
     const entry = checker === 'verify-translation-prompt' ? ['i18n', 'check-prompt'] : ['lint']
     const restored = [installedCli, ...entry, '--json']
-    const before = hostState(host)
     const result = JSON.parse(host.run(host.root, `${checker}: restored public selection identifies violation`, restored, 1))
     assert.ok(result.diagnostics.some((item: { source: string; code: string }) => `${item.source}/${item.code}` === rule), `${checker}: restored public entry omitted ${rule}`)
     assert.equal(hostState(host), before, `${checker}: restored check wrote host state`)
@@ -112,7 +112,7 @@ export function verifyMonolingualNotes(host: LifecycleHost): void {
   host.write(host.root, partial + '.md', maintained.replace('decision_status: implemented', 'decision_status: proposed'))
   rejectWithoutWrites(host, 'English-only status mismatch rejected', [installedCli, 'lint'], 'decision_status')
   host.write(host.root, partial + '.md', maintained + '\n[Missing evidence](missing.md)\n')
-  rejectWithoutWrites(host, 'English-only active links still checked', ['pnpm', 'run', 'test:docs'], 'missing.md')
+  rejectWithoutWrites(host, 'English-only active links still checked', 'test:docs', 'missing.md')
   host.write(host.root, partial + '.md', maintained)
   host.check(host.root, 'English-only Notes protections restored')
   const baseline = checkpoint(host, 'English-only maintenance with independent Notes tools')
@@ -172,7 +172,7 @@ export function verifyNotesI18nExit(adopted: LifecycleHost, active = true): void
     host.check(host.root, 'Notes with inactive attachments coexist with remaining bilingual document consumers')
     const methods = read(host, 'engineering/methods.md')
     host.write(host.root, 'engineering/methods.md', methods + '\nUnconfirmed change outside Notes.\n')
-    rejectWithoutWrites(host, 'Notes-only scope exit retains other pairing checks', ['pnpm', 'run', 'test:docs'], 'out of sync')
+    rejectWithoutWrites(host, 'Notes-only scope exit retains other pairing checks', 'test:docs', 'out of sync')
     host.write(host.root, 'engineering/methods.md', methods)
     checkpoint(host, 'Notes-only bilingual scope exit with other consumers retained')
     recordLifecycle(host, 'Notes-only scope exit retains other bilingual consumers', ['foundation', 'notes', 'i18n'], baseline)
@@ -390,7 +390,7 @@ export function verifyHistoryOnly(adopted: LifecycleHost): void {
   protection(host, 'verify-archived-agent-notes', 'sealed content hash changed', 'note-archive/invalid')
   host.write(host.root, frozen + '.md', sealedBytes.get('.md')!)
   rmSync(join(host.root, frozen + '.zh.md'))
-  rejectWithoutWrites(host, 'history-only missing frozen fragment rejected', ['pnpm', 'run', 'test:docs'], 'sealed artifact is missing')
+  rejectWithoutWrites(host, 'history-only missing frozen fragment rejected', 'test:docs', 'sealed artifact is missing')
   host.write(host.root, frozen + '.zh.md', sealedBytes.get('.zh.md')!)
   const moved = frozen.replace('/process/', '/testing/')
   mkdirSync(dirname(join(host.root, moved)), { recursive: true })
@@ -476,7 +476,7 @@ export function verifyEmptyNotesExit(adopted: LifecycleHost): void {
       confirm(host, 'engineering/reference')
       const before = read(host, 'engineering/reference.md')
       host.write(host.root, 'engineering/reference.md', before + '\nReview input errors.\n')
-      rejectWithoutWrites(host, 'i18n remains active for an independent consumer after empty Notes exit', ['pnpm', 'run', 'test:docs'], 'out of sync')
+      rejectWithoutWrites(host, 'i18n remains active for an independent consumer after empty Notes exit', 'test:docs', 'out of sync')
       host.write(host.root, 'engineering/reference.md', before)
     }
     for (const [path, bytes] of preserved) assert.equal(read(host, path), bytes)

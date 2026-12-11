@@ -1,6 +1,6 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { availableParallelism, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { writeReport } from './report.ts';
 
@@ -12,38 +12,51 @@ if (process.env.SEED_ACCEPTANCE_PREBUILT !== '1') {
 
 const scratch = mkdtempSync(join(tmpdir(), 'seed-tool-tests-'));
 const reportPath = process.env.SEED_TOOL_TEST_REPORT;
-const concurrency = process.env.SEED_TOOL_TEST_CONCURRENCY;
+const concurrency = Number(process.env.SEED_TOOL_TEST_CONCURRENCY ?? availableParallelism());
+const vitestWorkers = Math.max(1, Math.floor(concurrency / 3));
+const nodeWorkers = Math.max(1, concurrency - vitestWorkers);
 const vitestReport = join(scratch, 'vitest.json');
-try {
-  const node = spawnSync(process.execPath, [
-    '--import', 'tsx', '--test', '--test-reporter=tap',
-    ...(concurrency ? [`--test-concurrency=${concurrency}`] : []),
-    'tests/**/*.test.ts', 'modules/*/tests/**/*.test.ts',
-  ], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
-  if (node.error) throw node.error;
-  process.stdout.write(node.stdout);
-  process.stderr.write(node.stderr);
-  const nodeTests = Number(node.stdout.match(/^# tests (\d+)$/m)?.[1] ?? NaN);
-  const nodeSkipped = Number(node.stdout.match(/^# skipped (\d+)$/m)?.[1] ?? NaN);
-  const nodeTodo = Number(node.stdout.match(/^# todo (\d+)$/m)?.[1] ?? NaN);
 
-  if (node.status !== 0) {
-    process.exitCode = node.status ?? 1;
-  } else {
-    const vitest = spawnSync('pnpm', [
-      'run', 'test:domains', '--reporter=default', '--reporter=json', `--outputFile=${vitestReport}`,
-      ...(concurrency ? [`--maxWorkers=${concurrency}`] : []),
-    ], { stdio: 'inherit', env: { ...process.env, DSH_SNAPSHOT: '' } });
-    if (vitest.error) throw vitest.error;
-    process.exitCode = vitest.status ?? 1;
-    if (reportPath && vitest.status === 0) {
-      const report: { numTotalTests?: number; numPendingTests?: number; numTodoTests?: number } =
-        JSON.parse(readFileSync(vitestReport, 'utf8'));
-      writeReport(reportPath, {
-        node: { tests: nodeTests, skipped: nodeSkipped, todo: nodeTodo },
-        vitest: { tests: report.numTotalTests, skipped: report.numPendingTests, todo: report.numTodoTests },
-      });
-    }
+function waitForExit(child: ChildProcess) {
+  return new Promise<{ code: number; error?: Error }>(done => {
+    let error: Error | undefined;
+    child.once('error', failure => { error = failure; });
+    child.once('close', code => done({ code: code ?? 1, error }));
+  });
+}
+
+function runDomains() {
+  return waitForExit(spawn('pnpm', [
+    'run', 'test:domains', '--reporter=default', '--reporter=json',
+    `--outputFile=${vitestReport}`, `--maxWorkers=${vitestWorkers}`,
+  ], { stdio: 'inherit', env: { ...process.env, DSH_SNAPSHOT: '' } }));
+}
+try {
+  const node = spawn(process.execPath, [
+    '--test', '--test-reporter=tap', `--test-concurrency=${nodeWorkers}`,
+    'tests/**/*.test.ts', 'modules/*/tests/**/*.test.ts',
+  ], { stdio: ['ignore', 'pipe', 'inherit'] });
+  let tap = '';
+  node.stdout.setEncoding('utf8').on('data', chunk => { tap += chunk; });
+  const nodeExit = waitForExit(node);
+  const vitestExit = concurrency > 1 ? runDomains() : undefined;
+  const nodeResult = await nodeExit;
+  const vitest = await (vitestExit ?? (nodeResult.code === 0 ? runDomains() : undefined));
+  if (nodeResult.error) throw nodeResult.error;
+  if (vitest?.error) throw vitest.error;
+  process.stdout.write(tap);
+  process.exitCode = nodeResult.code || vitest?.code || 0;
+  if (reportPath && nodeResult.code === 0 && vitest?.code === 0) {
+    const report: { numTotalTests?: number; numPendingTests?: number; numTodoTests?: number } =
+      JSON.parse(readFileSync(vitestReport, 'utf8'));
+    writeReport(reportPath, {
+      node: {
+        tests: Number(tap.match(/^# tests (\d+)$/m)?.[1] ?? NaN),
+        skipped: Number(tap.match(/^# skipped (\d+)$/m)?.[1] ?? NaN),
+        todo: Number(tap.match(/^# todo (\d+)$/m)?.[1] ?? NaN),
+      },
+      vitest: { tests: report.numTotalTests, skipped: report.numPendingTests, todo: report.numTodoTests },
+    });
   }
 } finally {
   rmSync(scratch, { recursive: true, force: true });

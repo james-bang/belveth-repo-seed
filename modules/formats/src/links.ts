@@ -73,9 +73,10 @@ export function githubSlug(heading: string): string {
  * @returns the set of valid fragments for links into this document.
  */
 export function documentAnchors(source: string): Set<string> {
+  const tree = parseMarkdown(source)
   const anchors = new Set<string>()
   const occurrences = new Map<string, number>()
-  for (const heading of markdownHeadingLines(source)) {
+  for (const heading of markdownHeadingLines(tree)) {
     const base = githubSlug(heading.text)
     let result = base
     let bump = occurrences.get(base) ?? 0
@@ -86,7 +87,7 @@ export function documentAnchors(source: string): Set<string> {
     occurrences.set(base, bump)
     anchors.add(result)
   }
-  visitMarkdown(parseMarkdown(source), (node: Nodes): void => {
+  visitMarkdown(tree, (node: Nodes): void => {
     if (node.type !== 'html') return
     const html = node.value.replace(/<!--[\s\S]*?-->/g, '')
     for (const match of html.matchAll(/<a id="([^"]+)"/g)) anchors.add(match[1] ?? '')

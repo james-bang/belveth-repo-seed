@@ -133,9 +133,9 @@ function renderedText(node: Nodes): string {
 }
 
 /** Return every parsed Markdown heading's rendered text. */
-export function markdownHeadingLines(source: string): MarkdownHeadingLine[] {
+export function markdownHeadingLines(tree: Root): MarkdownHeadingLine[] {
   const headings: MarkdownHeadingLine[] = []
-  visitMarkdown(parseMarkdown(source), (node) => {
+  visitMarkdown(tree, (node) => {
     if (node.type !== 'heading') return
     headings.push({
       text: renderedText(node),

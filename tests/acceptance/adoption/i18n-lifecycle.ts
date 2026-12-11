@@ -25,9 +25,10 @@ function confirm(host: LifecycleHost, path: string, label: string): void {
   host.run(host.root, label, [installedCli, 'i18n', 'confirm', path])
 }
 
-function rejected(host: LifecycleHost, label: string, command: string[], expected: number, diagnostic: string): void {
+function rejected(host: LifecycleHost, label: string, command: string[] | 'test:docs', expected: number, diagnostic: string): void {
   const before = hostState(host)
-  host.run(host.root, label, command, expected, diagnostic)
+  if (command === 'test:docs') host.check(host.root, label, expected, diagnostic)
+  else host.run(host.root, label, command, expected, diagnostic)
   assert.equal(hostState(host), before, `${label} changed host state`)
 }
 
@@ -64,12 +65,12 @@ function scopedLifecycle(original: LifecycleHost): void {
   rejected(host, 'outside-scope confirmation is rejected', [installedCli, 'i18n', 'confirm', reference], 2, 'not an in-scope pair')
   rejected(host, 'outside-scope brief is rejected', [installedCli, 'i18n', 'brief', reference], 2, 'not an in-scope documentation pair')
   host.write(host.root, reference, read(host, reference) + '\n[Invalid reference](missing-scope-target.md)\n')
-  rejected(host, 'withdrawn reference remains under public link checks', ['pnpm', 'run', 'test:docs'], 1, 'missing-scope-target.md')
+  rejected(host, 'withdrawn reference remains under public link checks', 'test:docs', 1, 'missing-scope-target.md')
   host.write(host.root, reference, retainedReference.get(reference)!)
   const activeEnglish = read(host, guide)
   host.write(host.root, guide, activeEnglish.replace('For report CLI users:', 'For local report CLI users:'))
   assert.notEqual(read(host, guide), activeEnglish)
-  rejected(host, 'contracted aggregate rejects active one-sided edits', ['pnpm', 'run', 'test:docs'], 1, 'out of sync')
+  rejected(host, 'contracted aggregate rejects active one-sided edits', 'test:docs', 1, 'out of sync')
   rejected(host, 'contracted active scope still rejects one-sided edits', [installedCli, 'i18n', 'check', guide], 1, 'out of sync')
   const checker = 'node_modules/@belveth/repo-seed/dist/cli.js'
   const checkerSource = read(host, checker)
@@ -87,7 +88,7 @@ function scopedLifecycle(original: LifecycleHost): void {
     host.write(host.root, checker, checkerSource)
     host.write(host.root, '.agents/repo-seed-config.yml', originalConfig)
   }
-  rejected(host, 'restored contracted aggregate rejects the same active drift', ['pnpm', 'run', 'test:docs'], 1, 'out of sync')
+  rejected(host, 'restored contracted aggregate rejects the same active drift', 'test:docs', 1, 'out of sync')
   host.run(host.root, 'contracted scope brief recovers its confirmed baseline', [installedCli, 'i18n', 'brief', guide], 0, 'For report CLI users:')
   host.write(host.root, guide, activeEnglish)
   host.write(host.root, '.gitattributes', '*.py text eol=lf\ndocs/examples/*.i18n.yaml merge=dsh-translation-pairing\ndocs/examples/reference.i18n.yaml merge=union\n')

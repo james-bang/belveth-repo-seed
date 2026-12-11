@@ -1,11 +1,11 @@
 import { parseFrontmatterData } from './frontmatter.ts';
-import Ajv, { type ValidateFunction } from 'ajv';
-import Ajv2019 from 'ajv/dist/2019.js';
-import Ajv2020 from 'ajv/dist/2020.js';
+import { createRequire } from 'node:module';
+import type { ValidateFunction } from 'ajv';
 import type AjvCore from 'ajv/dist/core.js';
-import addFormats from 'ajv-formats';
 import { compileAppliesTo } from './document-id.ts';
 import type { FrontmatterScope, LintDiagnostic, LintPluginId } from './diagnostics.ts';
+
+const require = createRequire(import.meta.url);
 
 export interface LoadedFrontmatterSchema {
   file: string;
@@ -86,20 +86,27 @@ function getAjv(dialect: FrontmatterSchemaDialect): AjvCore {
   const options = { allErrors: true, strict: false };
   let created: AjvCore;
   switch (dialect) {
-    case '2020-12':
+    case '2020-12': {
+      const { default: Ajv2020 }: typeof import('ajv/dist/2020.js') = require('ajv/dist/2020.js');
       created = new Ajv2020(options);
       break;
-    case '2019-09':
+    }
+    case '2019-09': {
+      const { default: Ajv2019 }: typeof import('ajv/dist/2019.js') = require('ajv/dist/2019.js');
       created = new Ajv2019(options);
       break;
+    }
     case 'draft-06':
-    case 'draft-07':
+    case 'draft-07': {
+      const { default: Ajv }: typeof import('ajv') = require('ajv');
       created = new Ajv(options);
       break;
+    }
     default:
       return assertNeverDialect(dialect);
   }
-  (addFormats as (ajv: AjvCore) => void)(created);
+  const { default: addFormats }: typeof import('ajv-formats') = require('ajv-formats');
+  addFormats(created);
   ajvByDialect.set(dialect, created);
   return created;
 }

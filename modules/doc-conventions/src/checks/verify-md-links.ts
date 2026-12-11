@@ -88,8 +88,7 @@ export function findViolations(
   return out
 }
 
-export function checkLinks(root: string, selected?: string[]): Result {
-  const files = markdownFiles(root).filter(file => !selected || selected.includes(relative(root, file.abs)))
+export function checkLinks(root: string, files = markdownFiles(root)): Result {
   const anchorsOf = anchorCache()
   const violations = files.flatMap(file => findViolations(file.abs, anchorsOf, root))
   const result = checkResult('md-links', files.map(file => relative(root, file.abs)))

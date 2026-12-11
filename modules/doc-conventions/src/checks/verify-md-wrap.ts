@@ -56,8 +56,7 @@ function findViolations(root: string, absPath: string): Violation[] {
   return out
 }
 
-export function checkWrap(root: string, selected?: string[]): Result {
-  const files = markdownFiles(root).filter(file => !selected || selected.includes(relative(root, file.abs)))
+export function checkWrap(root: string, files = markdownFiles(root)): Result {
   const violations = files.flatMap(file => findViolations(root, file.abs))
   const result = checkResult('md-wrap', files.map(file => relative(root, file.abs)))
   result.diagnostics = violations.map(v => ({ file: v.file, line: v.line, column: 1, source: 'md-wrap', code: 'hard-wrap', severity: 'error', message: `hard-wrapped paragraph; write one physical line per prose paragraph: ${v.text.slice(0, 80)}` }))

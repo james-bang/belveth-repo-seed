@@ -1,15 +1,19 @@
-import { applyFixes, type Configuration, type FixInfo, type LintError } from 'markdownlint';
-import { lint } from 'markdownlint/sync';
+import { createRequire } from 'node:module';
+import type { Configuration, FixInfo, LintError } from 'markdownlint';
 import type { LintDiagnostic, LintTextEdit } from '../../../formats/src/diagnostics.ts';
 
 const STRING_ID = 'doc';
+const require = createRequire(import.meta.url);
 
 export function fixMarkdownText(text: string, config: Configuration): string {
+  const { applyFixes }: typeof import('markdownlint') = require('markdownlint');
+  const { lint }: typeof import('markdownlint/sync') = require('markdownlint/sync');
   const results = lint({ strings: { [STRING_ID]: text }, config });
   return applyFixes(text, results[STRING_ID] ?? []);
 }
 
 export function runMarkdownlint(text: string, config: Configuration): LintDiagnostic[] {
+  const { lint }: typeof import('markdownlint/sync') = require('markdownlint/sync');
   const results = lint({ strings: { [STRING_ID]: text }, config });
   const errors = results[STRING_ID] ?? [];
   const lines = text.split('\n');

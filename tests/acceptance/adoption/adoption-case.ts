@@ -262,7 +262,7 @@ async function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball
     run(root, 'guide invalid-input diagnostic', ['python3', 'report.py'], 2, 'expected a JSON list of integers', '[true]')
     run(root, 'guide recovery command', ['python3', 'report.py'], 0, '"count": 0', '[]')
     if (bilingual) run(root, 'confirm new in-scope guide', [installedCli, 'i18n', 'confirm', guide])
-    check(root, `${name} new guide aggregate`)
+    run(root, `${name} new guide lint`, [installedCli, 'lint'])
     run(root, 'stage project guide', ['git', 'add', '.'])
     run(root, 'commit recoverable guide', ['git', 'commit', '-m', 'document the Python report command'])
     const before = readFileSync(join(root, guide), 'utf8')
@@ -275,7 +275,7 @@ async function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball
       run(root, 'brief uses scoped recoverable baseline', [installedCli, 'i18n', 'brief', guide], 0, 'total 4.')
       write(root, guideZh, beforeZh.replace('[2, -1, 3]', '[2, -1, 4]').replace('总和为 4。', '总和为 5。'))
       run(root, 'confirm maintained in-scope guide', [installedCli, 'i18n', 'confirm', guide])
-      check(root, 'maintained scoped bilingual aggregate')
+      run(root, 'maintained scoped bilingual lint', [installedCli, 'lint'])
       const oldEnglish = beforeRecord.match(/^report\.md: ([a-f0-9]+)$/m)![1]
       const oldChinese = beforeRecord.match(/^report\.zh\.md: ([a-f0-9]+)$/m)![1]
       write(root, guide, run(root, 'recover scoped English blob', ['git', 'cat-file', 'blob', oldEnglish]))
@@ -320,7 +320,7 @@ async function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball
       assert.ok(!existsSync(join(root, guideZh)))
       assert.ok(!existsSync(join(root, guideMeta)))
     }
-    check(root, `${name} updated guide aggregate`)
+    run(root, `${name} updated guide lint`, [installedCli, 'lint'])
     const currentGuide = readFileSync(join(root, guide), 'utf8')
     write(root, guide, currentGuide + '\n[Broken](missing-guide-target.md)\n')
     check(root, 'adopted Guide directory broken link rejected', 1, 'missing-guide-target.md')
@@ -368,7 +368,7 @@ async function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball
       pair(root, 'engineering/methods.md', en, zh)
       run(root, 'confirm method exercise record', [installedCli, 'i18n', 'confirm', 'engineering/methods.md'])
     } else write(root, 'engineering/methods.md', en)
-    check(root, 'method exercise documentation')
+    run(root, 'method exercise documentation', [installedCli, 'lint'])
   }
   if (selected.has('notes')) {
     const noteFiles = bilingual ? ['.md', '.zh.md', '.i18n.yaml'] : ['.md']
@@ -381,7 +381,7 @@ async function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball
     if (bilingual) pair(root, proposed + '.md', noteEnglish, noteChinese)
     else write(root, proposed + '.md', noteEnglish)
     if (bilingual) run(root, 'confirm proposed note', [installedCli, 'i18n', 'confirm', proposed + '.md'])
-    check(root, 'proposed note aggregate')
+    run(root, 'proposed note lint', [installedCli, 'lint'])
     if (bilingual) {
       write(root, proposed + '.zh.md', readFileSync(join(root, proposed + '.zh.md'), 'utf8').replace('样例需要可重复的检查。', '本地样例需要可重复的检查。'))
       run(root, 'Chinese-first Note edit requires counterpart synchronization', [installedCli, 'i18n', 'check', proposed + '.md'], 1, 'out of sync')
@@ -398,7 +398,7 @@ async function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball
         .replace('This is an exercise, not product history.', 'The isolated Python tests pass; no remote service is covered.').replace('这是演练，不是产品历史。', '隔离 Python 测试通过，未覆盖远端服务。'))
     }
     if (bilingual) run(root, 'confirm implemented note', [installedCli, 'i18n', 'confirm', implemented + '.md'])
-    check(root, 'implemented note aggregate')
+    run(root, 'implemented note lint', [installedCli, 'lint'])
     const partial = implemented.replace('local-checks', 'input-compatibility')
     for (const suffix of noteBodies) {
       const body = readFileSync(join(root, implemented + suffix), 'utf8').replaceAll('2026-09-16-local-checks', '2026-09-16-input-compatibility')
@@ -429,7 +429,7 @@ async function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball
       .replace('保留此拒绝提案：将 bool 当作 int 接受仍是容易重犯的兼容错误，布尔值拒绝测试证明它。', '删除此重复记录：当前本地检查归属保留完整理由及备选方案，本副本没有独立防误价值。'))
     if (bilingual) run(root, 'confirm obsolete duplicate rejection', [installedCli, 'i18n', 'confirm', obsolete + '.md'])
     for (const suffix of noteFiles) rmSync(join(root, obsolete + suffix))
-    check(root, 'partial supersession and rejected retention/deletion')
+    run(root, 'partial supersession and rejected retention/deletion', [installedCli, 'lint'])
     run(root, 'stage implemented note', ['git', 'add', '.'])
     run(root, 'commit implemented note', ['git', 'commit', '-m', 'record isolated local test decision'])
     mkdirSync(dirname(join(root, archived)), { recursive: true })
@@ -442,7 +442,7 @@ async function verifyCase(adoptionCase: AdoptionCase, temporary: string, tarball
       return `${basename}${suffix}: ${hash}\n`
     }).join(''))
     run(root, 'seal archived note', [installedCli, 'notes', 'seal', '--base', "HEAD"])
-    check(root, 'archived note aggregate')
+    run(root, 'archived note lint', [installedCli, 'lint'])
     run(root, 'stage sealed archive', ['git', 'add', '.'])
     run(root, 'commit sealed archive', ['git', 'commit', '-m', 'archive completed fixture decision'])
     const frozen = readFileSync(join(root, archived + '.md'), 'utf8')

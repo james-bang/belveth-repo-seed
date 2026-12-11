@@ -10,14 +10,15 @@ import { checkPackageReadmes } from './package-readmes.ts';
 import { requireConfiguration } from '../../../workspace/src/config.ts';
 
 export function documentChecks(root: string, target?: string) {
-  const files = markdownFiles(root).map(file => relative(root, file.abs)).filter(file => !target || inside(target, resolve(root, file)));
+  const scope = markdownFiles(root).filter(file => !target || inside(target, file.abs));
+  const files = scope.map(file => relative(root, file.abs));
   const { packageReadmes, upgradeGuides } = requireConfiguration(root).docs as { packageReadmes?: unknown; upgradeGuides?: unknown };
   if (target && !files.length) {
     const registered = [...Object.keys(packageReadmes ?? {}), ...(Array.isArray(upgradeGuides) ? upgradeGuides : [])];
     if (!registered.some(file => typeof file === 'string' && inside(target, resolve(root, file)))) return { applicable: false, operations: [] };
   }
   return { applicable: true, operations: [
-    () => checkLinks(root, files), () => checkWrap(root, files),
+    () => checkLinks(root, scope), () => checkWrap(root, scope),
     () => checkBudgets(root, false, target ? files : undefined),
     ...(packageReadmes === undefined ? [] : [() => checkPackageReadmes(root, packageReadmes, files, target)]),
     ...(upgradeGuides === undefined ? [] : [() => checkUpgradeGuides(root, upgradeGuides, files, target)]),
