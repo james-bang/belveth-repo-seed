@@ -46,11 +46,11 @@
     "ACCESSIBILITY.md",
     "ACCESSIBILITY.zh.md",
     "ACCESSIBILITY.i18n.yaml",
-    "build.mjs",
+    "build.ts",
     "tsconfig.json"
   ],
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.ts",
     "lint": "tsc --noEmit",
     "test": "pnpm run build && node --import tsx --test --test-reporter=tap \"tests/**/*.test.ts\" \"modules/*/tests/**/*.test.ts\" && pnpm run test:domains",
     "prepack": "pnpm run build",

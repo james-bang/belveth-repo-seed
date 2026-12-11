@@ -181,7 +181,7 @@ try {
   cpSync(pkg, release, { recursive: true, filter: path => path !== join(pkg, 'node_modules') })
   symlinkSync(join(seed, 'node_modules'), join(release, 'node_modules'), 'junction')
   put(release, 'package.json', JSON.stringify({ ...manifest, version: bumpedVersion }))
-  run('rebuild after version bump', release, [process.execPath, 'build.mjs'])
+  run('rebuild after version bump', release, [process.execPath, 'build.ts'])
   const [{ filename }] = JSON.parse(run('pack rebuilt release', release, ['npm', 'pack', '--json', '--ignore-scripts', '--pack-destination', directory]))
   const minimal = join(directory, 'existing documents')
   put(minimal, 'package.json', JSON.stringify({ name: 'existing-documents', version: manifest.version }))

@@ -66,7 +66,7 @@ try {
     'CODE_OF_CONDUCT.md', 'CODE_OF_CONDUCT.zh.md', 'CODE_OF_CONDUCT.i18n.yaml',
     'SECURITY.md', 'SECURITY.zh.md', 'SECURITY.i18n.yaml',
     'ACCESSIBILITY.md', 'ACCESSIBILITY.zh.md', 'ACCESSIBILITY.i18n.yaml',
-    'assets/repo-seed-first-run.png', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.gitignore', 'build.mjs', 'tsconfig.json', 'vitest.config.ts']) cpSync(join(seed, name), join(root, name))
+    'assets/repo-seed-first-run.png', 'LICENSE', 'NOTICE', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.gitignore', 'build.ts', 'tsconfig.json', 'vitest.config.ts']) cpSync(join(seed, name), join(root, name))
   run('install independent workspace', 'pnpm', ['install', '--frozen-lockfile'])
   const projects = JSON.parse(run('independent checkout discovers one root package', 'pnpm', ['-r', 'list', '--depth', '-1', '--json']))
   assert.deepEqual(projects.map((pkg: { name: string; path: string }) => [pkg.name, pkg.path]), [['@belveth/repo-seed', root]])

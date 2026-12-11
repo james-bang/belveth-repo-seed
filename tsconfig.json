@@ -16,6 +16,7 @@
     "cli/**/*.ts",
     "tests/**/*.ts",
     "scripts/**/*.ts",
-    "vitest.config.ts"
+    "vitest.config.ts",
+    "build.ts"
   ]
 }

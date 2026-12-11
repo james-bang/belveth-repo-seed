@@ -25,7 +25,7 @@ function cli(host, ...args) {
 }
 let complete = false;
 try {
-  for (const file of ['cli', 'modules', 'package.json', 'build.mjs', 'tsconfig.json', 'LICENSE', 'NOTICE', 'README.md', 'README.zh.md',
+  for (const file of ['cli', 'modules', 'package.json', 'build.ts', 'tsconfig.json', 'LICENSE', 'NOTICE', 'README.md', 'README.zh.md',
     'CONTRIBUTING.md', 'CONTRIBUTING.zh.md', 'CONTRIBUTING.i18n.yaml',
     'docs/user/README.md', 'docs/user/README.zh.md', 'docs/user/README.i18n.yaml',
     'docs/cookbook/adopt-docs.md', 'docs/cookbook/adopt-docs.zh.md', 'docs/cookbook/adopt-docs.i18n.yaml',
