@@ -8,7 +8,7 @@ function snapshot(root: string) {
   const git = (...args: string[]) => execFileSync('git', args, {
     cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
   })
-  paths.set('.git/HEAD', git('rev-parse', 'HEAD'))
+  paths.set('.git/HEAD', git('rev-parse', 'HEAD', '--symbolic-full-name', 'HEAD'))
   paths.set('.git/index', git('ls-files', '-v', '--stage', '-z'))
 
   function visit(dir: string) {

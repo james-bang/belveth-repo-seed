@@ -63,7 +63,7 @@ Use trusted local tarballs only. These trials run installed code in temporary Gi
 node tests/acceptance/compare-agent.ts "$BASE" "$CANDIDATE"
 ```
 
-The [comparison](../../tests/acceptance/compare-agent.ts) assigns two pairs by default. An optional final integer selects two through six pairs. Each pair starts with the same broken document. The order alternates between versions. The first task repairs a setup link. Reserve the receiving procedure for a check after tuning. Four pairs cover both orders for each task. Each session has four minutes. Count retries against the agreed budget and preserve the first results.
+The [comparison](../../tests/acceptance/compare-agent.ts) assigns two pairs by default. An optional final integer selects two through six pairs. Each pair starts with the same broken document. The order alternates between versions. Tune separately on a setup link in a disposable project. Freeze the change before running this command. Every run includes both the setup link and the receiving procedure. Four pairs cover both orders for each task. Each session has four minutes. Count retries against the agreed budget and preserve the first results.
 
 Read `.artifacts/agent-comparison.json` and the per-run report under `.artifacts/sessions/`. Each trial checks the allowed file and exact repair, external lint and standalone lint calls inside the session. The first call must report the missing target and exit 1. The last must pass. Inspect the individual results even when the candidate passes. A missing session leaves coverage incomplete. An unexpected edit stops the comparison.
 

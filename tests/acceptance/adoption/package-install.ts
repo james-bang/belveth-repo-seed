@@ -13,7 +13,7 @@ export function packCli(directory: string): string {
     copyFileSync(shared, tarball)
     return tarball
   }
-  execFileSync('pnpm', ['pack', '--pack-destination', directory], { cwd: resolve(import.meta.dirname, '../../..'), stdio: 'pipe' })
+  execFileSync('pnpm', ['pack', '--pack-destination', directory], { cwd: resolve(import.meta.dirname, '../../..'), stdio: ['ignore', 'pipe', 'pipe'] })
   const files = readdirSync(directory).filter(file => file.endsWith('.tgz'))
   if (files.length !== 1) throw new Error(`expected one CLI tarball in ${directory}`)
   return join(directory, files[0]!)

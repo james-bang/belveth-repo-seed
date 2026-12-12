@@ -4,6 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
+import { captureCommand } from './package-command.ts'
 import { observeHost, withinScope } from './session-files.ts'
 import { entryEffect, freshAgent, gradeHandoff, MissingSession, sessionEvidence, verifiedRepair } from './fresh-agent.ts'
 
@@ -45,6 +46,7 @@ test('a repair needs separate failing and passing lint calls in that order', () 
   const { lintRuns, usage } = sessionEvidence(events.join('\n'))
   assert.equal(usage.input_tokens, 12)
   assert.equal(verifiedRepair(lintRuns, target), true)
+  assert.equal(verifiedRepair(sessionEvidence(events.join('\n').replaceAll(' -lc ', ' -c ')).lintRuns, target), true)
   assert.equal(verifiedRepair(lintRuns, 'docs/other.md'), false)
   assert.equal(verifiedRepair([...lintRuns].reverse(), target), false)
   assert.equal(verifiedRepair(sessionEvidence(events.join('\n').replaceAll('repo-seed lint', 'echo repo-seed lint')).lintRuns, target), false)
@@ -79,9 +81,16 @@ test('edits hidden from Git and changes to the index remain visible to the grade
     throw new MissingSession('timeout')
   }), /Unexpected session edits: forbidden/)
   assert.throws(() => withinScope(root, () => false, () => { throw new MissingSession('timeout') }), MissingSession)
+  assert.throws(() => withinScope(root, () => false, () => git('switch', '-qc', 'unexpected')), /\.git\/HEAD/)
   const changes = observeHost(root)
   git('update-index', '--assume-unchanged', 'protected')
   writeFileSync(join(root, 'protected'), 'changed')
   assert.equal(git('diff', 'HEAD').length, 0)
   assert.deepEqual(changes(), ['.git/index', 'protected'])
+})
+
+test('the package runner captures both streams and keeps a genuine finding', () => {
+  const result = captureCommand(process.cwd(), process.env, [process.execPath, '-e',
+    "console.log('result'); console.error('finding'); process.exitCode = 1"])
+  assert.deepEqual(result, { status: 1, stdout: 'result\n', stderr: 'finding\n' })
 })

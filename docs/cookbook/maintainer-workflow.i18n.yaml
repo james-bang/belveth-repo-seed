@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   repo-seed i18n confirm docs/cookbook/maintainer-workflow.md
-maintainer-workflow.md: 3d8e1b64445bf406a3a4055c426d5cd08b3f2aed
-maintainer-workflow.zh.md: fac9cdf9e4cbbda5fd5446a7d031c80d7769b3d7
+maintainer-workflow.md: b8a4c880985df8340cc7117e335d4b9b32a432b5
+maintainer-workflow.zh.md: 8e0c741c9c40fde1e2a489498d54c0b6045dbd96

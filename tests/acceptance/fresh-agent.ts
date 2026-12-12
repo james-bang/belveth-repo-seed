@@ -52,7 +52,7 @@ export function sessionEvidence(events: string) {
   const items = rows.filter(row => row.type === 'item.completed').map(row => row.item)
   const commands = items.filter(item => item.type === 'command_execution')
   const lintRuns: LintRun[] = commands
-    .filter(item => /^(?:repo-seed lint|(?:\S+\/)?(?:ba|z)?sh -lc (['"])repo-seed lint\1)$/.test(item.command))
+    .filter(item => /^(?:repo-seed lint|(?:\S+\/)?(?:ba|z)?sh -l?c (['"])repo-seed lint\1)$/.test(item.command))
     .map(item => ({ exitCode: item.exit_code, output: item.aggregated_output }))
   return {
     id,

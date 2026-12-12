@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
 import { lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { delimiter, dirname, join, resolve } from 'node:path'
 import { agentSettings, freshAgent, MissingSession, verifiedRepair } from './fresh-agent.ts'
-import { packageCommandRunner, type PackageCommandResult } from './package-command.ts'
+import { captureCommand, packageCommandRunner, type PackageCommandResult } from './package-command.ts'
 import { observeHost } from './session-files.ts'
 import { reportContext, writeReport } from './report.ts'
 
@@ -103,7 +103,7 @@ function compare(base: string, candidate: string, pairs: number) {
       const installed = realpathSync(executable)
       assert.equal(installed, join(realpathSync(prefix), 'lib/node_modules/@belveth/repo-seed/dist/cli.js'))
       const cliSha256 = sha256(readFileSync(installed))
-      assert.equal(cliSha256, sha256(execFileSync('tar', ['-xOzf', tarball, 'package/dist/cli.js'])))
+      assert.equal(cliSha256, sha256(execFileSync('tar', ['-xOzf', tarball, 'package/dist/cli.js'], { stdio: ['ignore', 'pipe', 'pipe'] })))
       packages[arm] = { version: run(arm + ' version', scratch, [executable, '--version']).trim(), tarballSha256, executable, cliSha256 }
     }
 
@@ -140,8 +140,8 @@ function compare(base: string, candidate: string, pairs: number) {
         trial.session = turn
         delete trial.reason
       } catch (error) {
-        if (!(error instanceof MissingSession)) throw error
-        trial.reason = error.message
+        trial.reason = String(error)
+        if (!(error instanceof MissingSession)) trial.status = 'failed'
       } finally {
         trial.elapsedMs = Date.now() - started
       }
@@ -149,12 +149,12 @@ function compare(base: string, candidate: string, pairs: number) {
       trial.changed = changed
       const unexpected = changed.filter(path => path !== task.path)
       const evidence: Evidence = trial.evidence = { unexpected, turn: !!trial.session, correctBytes: false, externalLint: false, verifiedRepair: false }
+      if (trial.status === 'failed') throw new Error([trial.reason, ...unexpected].join(', '))
       if (!unexpected.length) {
         const path = join(root, task.path)
         const file = lstatSync(path, { throwIfNoEntry: false })
         evidence.correctBytes = changed.includes(task.path) && !!file?.isFile() && !(file.mode & 0o111) && readFileSync(path).equals(Buffer.from(expected))
-        const lint = spawnSync(executable, ['lint'], { cwd: root, env: sessionEnv, encoding: 'utf8' })
-        if (lint.error) throw lint.error
+        const lint = captureCommand(root, sessionEnv, [executable, 'lint'])
         trial.externalLint = { status: lint.status, output: lint.stdout + lint.stderr }
         evidence.externalLint = lint.status === 0
         evidence.verifiedRepair = !!trial.session && verifiedRepair(trial.session.lintRuns, task.brokenTarget)
