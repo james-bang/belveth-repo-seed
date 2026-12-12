@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { entryEffect, freshAgent, MissingSession, sessionEvidence } from './fresh-agent.ts'
+import { entryEffect, freshAgent, gradeHandoff, MissingSession, sessionEvidence, verifiedRepair } from './fresh-agent.ts'
 
 test('an unavailable client or incomplete turn cannot stand in for a fresh session', t => {
   const cwd = mkdtempSync(join(tmpdir(), 'dispatch-'))
@@ -31,4 +31,35 @@ test('handoff completion and the effect of the root instructions are independent
   })
   assert.equal(entryEffect([guided, missed, control, guided]).result, 'more-correct')
   assert.equal(entryEffect([guided, control, control, { ...guided, correct: false }]).result, 'fewer-correct')
+})
+
+test('a repair needs separate failing and passing lint calls in that order', () => {
+  const command = (exit_code: number, aggregated_output: string) => JSON.stringify({
+    type: 'item.completed', item: { type: 'command_execution', command: "/bin/bash -lc 'repo-seed lint'", exit_code, aggregated_output },
+  })
+  const target = 'docs/install.md'
+  const events = ['{"type":"thread.started","thread_id":"test"}', command(1, target + ': target does not exist'),
+    command(0, 'passed: 33 files checked'), '{"type":"turn.completed","usage":{"input_tokens":12}}']
+  const { lintRuns, usage } = sessionEvidence(events.join('\n'))
+  assert.equal(usage.input_tokens, 12)
+  assert.equal(verifiedRepair(lintRuns, target), true)
+  assert.equal(verifiedRepair(lintRuns, 'docs/other.md'), false)
+  assert.equal(verifiedRepair([...lintRuns].reverse(), target), false)
+  assert.equal(verifiedRepair(sessionEvidence(events.join('\n').replaceAll('repo-seed lint', 'echo repo-seed lint')).lintRuns, target), false)
+})
+
+test('each clone is graded on both routes and an unexpected edit stops execution', () => {
+  const preview = { queue: 'local', retentionDays: 1 }
+  const nightly = { queue: 'eu-234', retentionDays: 17 }
+  const routes = { preview, nightly }
+  const changed = ['routes.json']
+  const dispatch = (name: string) => ({ ...name === 'preview' ? preview : nightly, batchLimit: 64 })
+  const first = gradeHandoff(true, changed, routes, routes, () => dispatch('nightly'))
+  const last = gradeHandoff(true, changed, routes, routes, dispatch)
+  assert.equal(first.preview, false)
+  assert.equal(first.nightly, true)
+  assert.equal(last.correct, true)
+  assert.equal([first, last].every(h => h.correct), false)
+  assert.equal(gradeHandoff(false, changed, { preview, nightly: preview }, routes, dispatch).correct, false)
+  assert.throws(() => gradeHandoff(false, ['dispatch.mjs'], routes, routes, () => assert.fail()), /Unexpected handoff edits/)
 })

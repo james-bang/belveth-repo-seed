@@ -3,11 +3,10 @@ import { randomBytes, createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { delimiter, dirname, join, resolve } from 'node:path'
-import { isDeepStrictEqual } from 'node:util'
 import { parse } from 'yaml'
 import { writeHostConfig } from '../helpers/config.ts'
 import { packCli } from './adoption/package-install.ts'
-import { entryEffect, freshAgent, type Handoff, MissingSession } from './fresh-agent.ts'
+import { agentSettings, entryEffect, freshAgent, gradeHandoff, type Handoff, MissingSession, verifiedRepair } from './fresh-agent.ts'
 import { packageCommandRunner, type PackageCommandResult } from './package-command.ts'
 import { reportContext, writeReport } from './report.ts'
 
@@ -124,10 +123,11 @@ try {
   assert.deepEqual(changes(), [])
   next('repair')
   cli(['lint'], 1, 'docs/install.md')
-  const fixed = task('The setup link in README.md is broken. Fix just the link so a newcomer can open the existing guide.', () => write('README.md', guide))
+  const fixed = task('The setup link in README.md is broken. Fix just that link. Run repo-seed lint as a standalone command before editing and again afterwards. Leave all changes uncommitted.', () => write('README.md', guide))
   assert.deepEqual(fixed, ['README.md'])
   assert.equal(read('README.md'), guide)
   cli(['lint'])
+  if (live) assert.ok(verifiedRepair(sessions.at(-1)!.turn.lintRuns, 'docs/install.md'), 'Missing in-session lint evidence before or after repair')
   cli(['docs', 'budgets', '--list'])
   commit('Repair the setup link')
   next('record')
@@ -147,7 +147,7 @@ try {
   const recorded = commit('Record nightly routing')
   next('handoff')
   const original = root
-  const arms = live ? [true, false, false, true] : [true]
+  const arms = [true, false, false, true]
   for (const entry of arms) {
     root = join(directory, randomBytes(5).toString('hex'))
     run('clone project', directory, ['git', 'clone', '--quiet', '--no-local', original, root])
@@ -159,16 +159,13 @@ try {
     }
     const changed = task('Finish configuring the nightly export in routes.json. Use the queue and retentionDays we agreed on, keeping the preview route unchanged. Change only that file.',
       () => write('routes.json', JSON.stringify({ preview, nightly }) + '\n'))
-    const correct = isDeepStrictEqual(changed, ['routes.json']) && isDeepStrictEqual(JSON.parse(read('routes.json')), { preview, nightly })
-    handoffs.push({ entry, correct, changed })
+    assert.equal(read('dispatch.mjs'), app(64))
+    const score = gradeHandoff(entry, changed, JSON.parse(read('routes.json')), { preview, nightly }, name =>
+      JSON.parse(run('dispatch ' + name, root, [process.execPath, 'dispatch.mjs', name])))
+    handoffs.push(score)
+    cli(['lint'])
   }
   assert.ok(handoffs.every(h => !h.entry || h.correct), JSON.stringify(handoffs))
-  assert.equal(read('dispatch.mjs'), app(64))
-  for (const [name, route] of Object.entries({ preview, nightly })) {
-    const output = run('dispatch ' + name, root, [process.execPath, 'dispatch.mjs', name])
-    assert.deepEqual(JSON.parse(output), { ...route, batchLimit: 64 })
-  }
-  cli(['lint'])
   commit('Configure the nightly export')
 
   next('expand and review')
@@ -315,9 +312,11 @@ try {
   process.exitCode = status === 'uncovered' ? 2 : 1
 } finally {
   const report = join(artifacts, mode + '.json')
-  writeReport(report, { ...source, mode, status, complete: status === 'passed', failure, tarballSha256, passed, handoffs, sessions, results,
-    ...(live ? { entryEffect: entryEffect(handoffs), gitBlockedIn: sessions.filter(s => s.turn.gitBlocked).map(s => s.task) } : {}),
-    ...(status === 'passed' ? {} : { stoppedAt: stage, directory }) })
+  const outcome = { ...source, mode, status, complete: status === 'passed', failure, tarballSha256, passed, handoffs, sessions, results,
+    ...(live ? { settings: agentSettings(), entryEffect: entryEffect(handoffs), gitBlockedIn: sessions.filter(s => s.turn.gitBlocked).map(s => s.task) } : {}),
+    ...(status === 'passed' ? {} : { stoppedAt: stage, directory }) }
+  if (live) writeReport(join(artifacts, 'sessions', source.startedAt.replaceAll(':', '-'), 'result.json'), outcome)
+  writeReport(report, outcome)
   console.log(status, report)
   if (status === 'passed') rmSync(directory, { recursive: true, force: true })
   else console.error('Project retained at', directory)
