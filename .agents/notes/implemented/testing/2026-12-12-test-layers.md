@@ -18,6 +18,8 @@ The [new project](../../../../tests/acceptance/journeys.ts) follows the same bus
 
 The handoff comparison changes the current root instructions. Both groups keep the same decision and can inspect Git history. Removing the decision would make the task unanswerable. A correct result in both groups counts as successful handoff with no observed gain from the entry on this task.
 
+Each clone runs both routes. A successful handoff requires the expected configuration and outputs. The [maintainer workflow](../process/2026-12-12-ai-native-sdlc.md) also distinguishes a verified repair inside a session from a correct result checked only by the runner.
+
 ## Alternatives considered
 
 **Use one mandatory run for everything.** Credentials, quota and model variability would affect every source change. Keep the scripted journey in CI and run the live workflow explicitly.

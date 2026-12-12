@@ -42,6 +42,8 @@ Apply these methods within the host's existing policies and selected checks.
 
 ## 本仓库政策
 
+跨会话接手、验证 agent 行为、评审或准备发布时，按[维护者流程](docs/cookbook/maintainer-workflow.zh.md)选择证据和恢复步骤。
+
 ### 代码与文档归属
 
 - CLI 编排归 `cli/`，实现、领域测试与快照归 `modules/` 下各自的模块。CLI 集成与安装宿主测试归 `tests/`。修改工具或测试前，读[设计规范](docs/core-guidelines/README.zh.md)、[测试入口](CONTRIBUTING.zh.md#checks-and-scope)及受影响目录的指令；审查时按[缺陷防范规则](docs/defensive-patterns/README.zh.md)检查受影响对象。

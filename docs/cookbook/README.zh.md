@@ -20,6 +20,8 @@ description: "完成一项具体的 Repo Seed 任务并验证结果。"
 
 从[接入文档检查](adopt-docs.zh.md)开始，在可丢弃的项目中预览初始化、定位错误链接并验证修复。
 
+[交付一次 Repo Seed 改动](maintainer-workflow.zh.md)介绍本仓的任务交接、agent（智能体）试验、评审与发布恢复。
+
 ## 开发备注
 
 无。

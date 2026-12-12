@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record: the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   repo-seed i18n confirm .agents/notes/implemented/process/2026-12-12-ai-native-sdlc.md
+2026-12-12-ai-native-sdlc.md: d31fcfe329b2f4220ac78b4d1a9e3fe3c1a85c8a
+2026-12-12-ai-native-sdlc.zh.md: 35b8a8d7d01ad4471c6ae6ab998917c2140af284
