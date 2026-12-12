@@ -38,7 +38,7 @@ for (const [mode, expectedExit, expectedStatus] of [
       const bin = join(root, 'bin')
       mkdirSync(join(entry, 'adoption'), { recursive: true })
       mkdirSync(bin)
-      for (const name of ['all.ts', 'report.ts', 'adoption/cases.ts']) copyFileSync(join(import.meta.dirname, name), join(entry, name))
+      for (const name of ['all.ts', 'groups.ts', 'report.ts', 'adoption/cases.ts']) copyFileSync(join(import.meta.dirname, name), join(entry, name))
       for (const args of [['init', '-q'], ['-c', 'user.name=Acceptance', '-c', 'user.email=acceptance@invalid', 'commit', '--allow-empty', '-qm', 'baseline']]) {
         const git = spawnSync('git', args, { cwd: root, encoding: 'utf8' })
         assert.equal(git.status, 0, git.stderr)
@@ -74,7 +74,7 @@ if (check === 'lint' && mode === 'failed') process.exitCode = 1;
       const sharedPack = !group || group === 'acceptance' || group === 'package'
       const result = spawnSync(process.execPath, [join(entry, 'all.ts'), ...(group ? ['--group', group] : [])], {
         cwd: tmpdir(), encoding: 'utf8',
-        env: { ...process.env, PATH: bin + delimiter + process.env.PATH, SEED_RUNNER_MODE: mode, SEED_RUNNER_SHARED_PACK: sharedPack ? '1' : '0' },
+        env: { ...process.env, DSH_ARCHIVE_BASE_REF: 'HEAD', PATH: bin + delimiter + process.env.PATH, SEED_RUNNER_MODE: mode, SEED_RUNNER_SHARED_PACK: sharedPack ? '1' : '0' },
       })
       if (result.error) throw result.error
       assert.equal(result.status, expectedExit, result.stdout + result.stderr)
@@ -84,6 +84,8 @@ if (check === 'lint' && mode === 'failed') process.exitCode = 1;
       assert.match(report.commit, /^[0-9a-f]{40}$/)
       assert.equal(report.dirty, true)
       assert.ok(report.startedAt <= report.at)
+      assert.equal(report.base, report.commit)
+      if (sharedPack) assert.match(report.tarballSha256, /^[a-f0-9]{64}$/)
       assert.deepEqual(report.checks.map((check: { name: string }) => check.name), expectedChecks)
       const invoked = [...result.stdout.matchAll(/^Running (.+)$/gm)].map(match => match[1])
       assert.deepEqual(invoked.toSorted(), [...expectedChecks, ...(sharedPack ? ['pack'] : [])].toSorted())

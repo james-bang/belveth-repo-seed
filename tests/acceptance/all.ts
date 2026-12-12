@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
@@ -6,27 +7,8 @@ import { isDeepStrictEqual } from 'node:util';
 import { adoptionCaseIds } from './adoption/cases.ts';
 import { reportContext, writeArtifact, writeReport } from './report.ts';
 
-const acceptanceGroups = {
-  workspace: ['test:acceptance:workspace'],
-  notes: ['test:acceptance:notes'],
-  adoption: ['test:acceptance:adoption'],
-  package: ['test:acceptance:package', 'test:journeys'],
-  modules: ['test:acceptance:modules'],
-} as const;
-const sharedPackChecks = [...acceptanceGroups.notes, ...acceptanceGroups.adoption, ...acceptanceGroups.package] as const;
-const acceptanceChecks = [...acceptanceGroups.workspace, ...sharedPackChecks, ...acceptanceGroups.modules] as const;
-const sourceChecks = ['test:module', 'test:integration'] as const;
-const docsChecks = ['build', 'test:docs'] as const;
-const staticChecks = [...docsChecks, 'lint'] as const;
-const groups = {
-  docs: docsChecks,
-  static: staticChecks,
-  core: [...staticChecks, ...sourceChecks],
-  acceptance: ['build', ...acceptanceChecks],
-  ...acceptanceGroups,
-  package: ['build', ...acceptanceGroups.package],
-} as const;
-const full = [...groups.core, ...acceptanceChecks];
+import { full, groups, sharedPackChecks, sourceChecks } from './groups.ts';
+
 const [flag, value, ...rest] = process.argv.slice(2);
 if (rest.length || (flag !== undefined && (flag !== '--group' || !value || !Object.hasOwn(groups, value)))) {
   throw new Error(`Usage: node tests/acceptance/all.ts [--group <${Object.keys(groups).join('|')}>]`);
@@ -121,6 +103,7 @@ try {
     if (!packFailed) tarball = join(scratch, tarballs[0]!);
   }
 
+  const tarballSha256 = tarball && createHash('sha256').update(readFileSync(tarball)).digest('hex');
   const sourceBudget = Math.max(1, Math.floor(availableParallelism() / (group ? 1 : 3)));
   const sourceWorkers = Math.max(1, Math.floor(sourceBudget / sourceChecks.length));
   let previousSource: Promise<Result> | undefined;
@@ -147,7 +130,7 @@ try {
 
   const status = packFailed || results.some(c => c.status === 'failed') ? 'failed'
     : results.some(c => c.status === 'uncovered') ? 'uncovered' : 'passed';
-  const report = { ...source, group: group ?? 'all', status, at: new Date().toISOString(), node: process.version, platform: process.platform, checks: results };
+  const report = { ...source, tarballSha256, group: group ?? 'all', status, at: new Date().toISOString(), node: process.version, platform: process.platform, checks: results };
   writeReport(join(artifacts, group ? `acceptance-${group}.json` : 'acceptance.json'), report);
   console.log(JSON.stringify(report, null, 2));
   process.exitCode = status === 'failed' ? 1 : status === 'uncovered' ? 2 : 0;

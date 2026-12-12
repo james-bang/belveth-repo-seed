@@ -4,11 +4,17 @@ import { mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
 /** Capture the source state before an acceptance run starts. */
-export function reportContext(root: string) {
+export function reportContext(root: string, env = process.env) {
+  const github = env.GITHUB_ACTIONS === 'true'
+  const commitId = (ref: string) => execFileSync('git', ['-C', root, 'rev-parse', '--verify', '--end-of-options', `${ref}^{commit}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
   return {
     startedAt: new Date().toISOString(),
-    commit: execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-    dirty: execFileSync('git', ['-C', root, 'status', '--porcelain=v1', '--untracked-files=normal'], { encoding: 'utf8' }).length > 0,
+    commit: commitId('HEAD'),
+    dirty: execFileSync('git', ['-C', root, 'status', '--porcelain=v1', '--untracked-files=normal'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).length > 0,
+    base: env.DSH_ARCHIVE_BASE_REF ? commitId(env.DSH_ARCHIVE_BASE_REF) : null,
+    prHead: github && env.GITHUB_EVENT_NAME === 'pull_request' ? env.SEED_PR_HEAD_SHA || null : null,
+    runId: github ? env.GITHUB_RUN_ID || null : null,
+    runAttempt: github ? env.GITHUB_RUN_ATTEMPT || null : null,
   }
 }
 
