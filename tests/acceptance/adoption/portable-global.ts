@@ -151,6 +151,17 @@ The project continues to support the endpoint.
 
   run('stage the reviewed upgrade for merge testing', legacy, ['git', 'add', '.']);
   run('commit the reviewed upgrade', legacy, ['git', 'commit', '-m', 'portable adoption']);
+  const reviewed = read(skill);
+  write(skill, reviewed + '\n[Broken link](missing-release-file.md)\n');
+  write('operator.txt', 'Pending host edit\n');
+  run('detect a damaged adopted skill', legacy, ['repo-seed', 'lint'], 1, 'missing-release-file.md', movedEnv);
+  upgrade('preview recovery without replacing the customized skill', ['init', '--dry-run']);
+  assert.match(upgrade('inspect resource drift', ['resources', 'diff', skill]), /missing-release-file.md/);
+  run('restore only the damaged path from the reviewed host revision', legacy, ['git', 'restore', '--source=HEAD', '--', skill]);
+  assert.equal(read(skill), reviewed);
+  assert.equal(read('operator.txt'), 'Pending host edit\n');
+  assert.deepEqual(preserved.map(read), original);
+  upgrade('verify the recovered host', ['lint']);
   run('branch to change the API policy', legacy, ['git', 'switch', '-c', 'api-policy']);
   write('README.md', read('README.md').replace('Keep the endpoint while clients use it.', 'Keep the endpoint through the next release.'));
   write('README.zh.md', read('README.zh.md').replace('客户还在使用时，保留这个接口。', '在下一次发布时继续保留这个接口。'));
