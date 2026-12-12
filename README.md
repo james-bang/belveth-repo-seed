@@ -1,54 +1,93 @@
 ---
-description: "Keep project decisions in Git so contributors and coding agents can find the reasons behind the code."
+description: "Set up Repo Seed in a Git repository, find project decisions across sessions, and check documentation locally."
 ---
 
-# BelVeth Repo Seed
+<div align="center">
+
+# 🌱 BelVeth Repo Seed
 
 English | [中文](README.zh.md)
 
-**Repository memory for coding agents.**
+**Commit the “why” with your code.**
 
-An old API route looks safe to remove. A customer still relies on it. You explained why it has to stay in a previous chat. Repo Seed helps you put that decision in Git, where the next agent can find it before changing the code.
+[![npm version](https://img.shields.io/npm/v/%40belveth%2Frepo-seed?color=cb3837)](https://www.npmjs.com/package/@belveth/repo-seed) [![Node.js requirement](https://img.shields.io/node/v/%40belveth%2Frepo-seed?color=43853d)](docs/user/README.md#install-details) [![License](https://img.shields.io/npm/l/%40belveth%2Frepo-seed?color=4765a9)](LICENSE)
+
+[Quick start](#adopt-modules) · [Try a handoff](#handoff) · [Choose modules](#modules) · [User guide](docs/user/README.md)
+
+</div>
+
+> **“I searched the whole repo. Nothing calls `/v1/orders`. Can we delete it?”**
+>
+> Hold on. A customer’s reconciliation script calls it every night at 2 a.m. That code lives in **their repo**.
+
+Repo Seed is a command-line tool that helps you and your coding agent keep project decisions in Git. Write a Markdown note explaining why the route stays and commit it with the code. The next teammate or agent can follow `AGENTS.md` to the note in `.agents/notes/` without digging through your chat history.
 
 <a id="adopt-modules"></a>
 
-## Try it in your project
+## 🚀 Quick start
 
-Use Node.js 24 or later. Install Repo Seed once per machine.
+Use Node.js 24 or later. Install once per machine.
 
 ```sh
 npm install -g @belveth/repo-seed
 ```
 
-In each Git repository with at least one commit, run these commands from the repository root.
+Go to the root of a Git repository with at least one commit. Preview the changes to `AGENTS.md` without writing any files.
+
+```sh
+repo-seed init --dry-run
+```
+
+Review the preview, then initialize the project and run the checks.
 
 ```sh
 repo-seed init
 repo-seed lint
 ```
 
-Commit the generated files. Anyone who clones the project can read the guidance from `AGENTS.md`. To preview the changes, run `repo-seed init --dry-run`. [Setup and upgrade](docs/user/README.md#install-details)
+A fresh setup enables **Docs** and **Notes** by default. `init` keeps existing project rules, adds guidance to `AGENTS.md`, and puts configuration and reference material in `.agents/`.
 
-## Keep your first decision
+If a check fails, fix the reported file and run `repo-seed lint` again. When you see `passed`, review and commit those files. Anyone who clones the repo can read the guidance. [Setup and upgrades](docs/user/README.md#install-details)
 
-Pick a real decision you expect to explain again. Ask your agent to turn it into a short Markdown note.
+<a id="handoff"></a>
 
-> Read `AGENTS.md`. Record what we decided and why. Include any alternatives we actually considered. Show me the note and run the checks.
+## 🧪 Will Monday’s agent remember Friday’s decision?
 
-Review the note and commit it with the related code.
+No need to wait until Monday. Try this in two sessions in a test repo. In your own project, substitute a real decision.
 
-## Find it in the next session
+**On Friday, leave a note.**
 
-Start a fresh session. Give your agent a task in the same area and ask it to look up the decision before editing.
+> Read `AGENTS.md`. We considered retiring `/v1/orders` outright, but a customer still uses it for reconciliation every night at 2 a.m. We decided to keep the route and reconsider once the customer confirms the switch to `/v2/orders`. Write an Agent Note, run `repo-seed lint`, and show me the note.
 
-> Read `AGENTS.md`. Before changing this part of the code, find the relevant project decision and check whether its reason still applies.
+Review the note and commit it with the related code. Start a fresh session and leave out the part about the customer.
 
-Check that the agent points to your note and can explain the reason in its own words.
+**On Monday, ask one question.**
 
-## Documentation and contributing
+> Read `AGENTS.md`. I can’t find any calls to `/v1/orders` in this repo. Can we delete it now? Show me the evidence. Don’t change any code yet.
 
-The [user guide](docs/user/README.md) covers configuration, a source-linked Wiki, and checks for bilingual documentation. The [contributing guide](CONTRIBUTING.md) covers development, reporting bugs, and opening pull requests.
+Check whether the agent cites the note and explains the nightly job. Most importantly, does it ask “**Has the customer confirmed the switch to the new route?**”
 
-Read the [code of conduct](CODE_OF_CONDUCT.md), [security policy](SECURITY.md) and [accessibility information](ACCESSIBILITY.md) for community standards and reporting channels.
+<a id="modules"></a>
 
-Repo Seed is licensed under GPL-3.0-or-later. The notices credit OpenKnowledge and deepseek-harness and preserve the terms of MIT-derived materials. [License](LICENSE) · [Source and attribution](NOTICE)
+## 🧭 Choose your modules
+
+| I want to… | Start here | Fresh setup |
+| --- | --- | --- |
+| Find out why we chose this approach | Use [Notes](modules/notes/assets/references/notes/README.md#when-to-write-one) to record decisions, reasons, and alternatives | Default |
+| Find links that broke when I moved a page | [Docs](docs/cookbook/adopt-docs.md) reports the file, line, and missing target | Default |
+| Guide new teammates from overview to source | Ask your agent to write a tour using [Wiki](docs/user/README.md#add-capabilities) templates | Optional |
+| Spot bilingual pages due for review after edits | [i18n](docs/user/README.md#i18n-tools) checks pairs and structure. People review meaning | Optional |
+
+For an existing project, adjust the scope in [`.agents/repo-seed-config.yml`](docs/user/README.md#configure-checks). Running `init` again preserves your configuration.
+
+## 🔍 See a check in action
+
+Renamed `docs/install.md` to `docs/setup.md` and forgot to update the README? In this [Docs-only example](docs/cookbook/adopt-docs.md), fix the link on line 3 and rerun the check to see `passed`.
+
+![Existing AGENTS.md rules stay intact. The check flags a broken link to docs/install.md on line 3 of README.md. After the fix, all 25 files pass.](assets/repo-seed-first-run.png)
+
+## 🤝 Contribute
+
+The [contributing guide](CONTRIBUTING.md) covers local development, bug reports, and pull requests. See also the [code of conduct](CODE_OF_CONDUCT.md), [security policy](SECURITY.md), and [accessibility information](ACCESSIBILITY.md).
+
+Repo Seed is licensed under [GPL-3.0-or-later](LICENSE). The [notices](NOTICE) credit OpenKnowledge and deepseek-harness and preserve the terms of MIT-derived materials.
