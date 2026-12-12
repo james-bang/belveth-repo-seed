@@ -84,7 +84,7 @@ PR 仅修改符合分流条件的项目文档和配对记录时，CI 运行文�
 全局安装 tarball，再到有 Git 基线的测试仓库中运行 `repo-seed init` 和 `repo-seed lint`。
 
 ```sh
-npm install -g /tmp/belveth-package/belveth-repo-seed-0.1.1.tgz
+npm install -g /tmp/belveth-package/belveth-repo-seed-0.1.2.tgz
 ```
 
 <a id="test-ownership"></a>

@@ -84,7 +84,7 @@ Maintainers can build an installation tarball with `pnpm pack --pack-destination
 Install the tarball globally. Then run `repo-seed init` and `repo-seed lint` in a test repository with a Git baseline.
 
 ```sh
-npm install -g /tmp/belveth-package/belveth-repo-seed-0.1.1.tgz
+npm install -g /tmp/belveth-package/belveth-repo-seed-0.1.2.tgz
 ```
 
 <a id="test-ownership"></a>
