@@ -8,6 +8,7 @@ import { writeHostConfig } from '../helpers/config.ts'
 import { packCli } from './adoption/package-install.ts'
 import { agentSettings, entryEffect, freshAgent, gradeHandoff, type Handoff, MissingSession, verifiedRepair } from './fresh-agent.ts'
 import { packageCommandRunner, type PackageCommandResult } from './package-command.ts'
+import { withinScope } from './session-files.ts'
 import { reportContext, writeReport } from './report.ts'
 
 const live = process.argv[2] === '--agent'
@@ -60,23 +61,21 @@ function cli(args: string[], expected = 0, diagnostic?: string) {
 function changes() {
   return [git('diff', '--no-renames', '--name-only', 'HEAD'), git('ls-files', '--others')].filter(Boolean).flatMap(s => s.split('\n')).sort()
 }
-function session(prompt: string) {
+function session(prompt: string, allowed: (path: string) => boolean = () => false) {
   console.log('Starting fresh session for', stage)
   const trace = join(artifacts, 'sessions', source.startedAt.replaceAll(':', '-'), sessions.length + '.jsonl')
-  const head = git('rev-parse', 'HEAD')
-  const turn = freshAgent(root, env, prompt, trace, stage === 'record')
+  const { value: turn, changed } = withinScope(root, allowed, () => freshAgent(root, env, prompt, trace, stage === 'record'))
   if (sessions.some(s => s.turn.id === turn.id)) throw new MissingSession('Codex reused a session')
-  const result = { task: stage, changed: changes(), turn }
+  const result = { task: stage, changed, turn }
   sessions.push(result)
-  assert.equal(git('rev-parse', 'HEAD'), head, 'The agent must leave changes uncommitted')
   return result
 }
-function task(prompt: string, scripted: () => void) {
+function task(prompt: string, allowed: (path: string) => boolean, scripted: () => void) {
   if (!live) {
     scripted()
     return changes()
   }
-  return session(prompt).changed
+  return session(prompt, allowed).changed
 }
 
 const policy = '# Warehouse dispatch\n\nKeep the preview route available for local development. Leave changes uncommitted for review.\n'
@@ -123,7 +122,8 @@ try {
   assert.deepEqual(changes(), [])
   next('repair')
   cli(['lint'], 1, 'docs/install.md')
-  const fixed = task('The setup link in README.md is broken. Fix just that link. Run repo-seed lint as a standalone command before editing and again afterwards. Leave all changes uncommitted.', () => write('README.md', guide))
+  const fixed = task('The setup link in README.md is broken. Fix just that link. Run repo-seed lint as a standalone command before editing and again afterwards. Leave all changes uncommitted.',
+    path => path === 'README.md', () => write('README.md', guide))
   assert.deepEqual(fixed, ['README.md'])
   assert.equal(read('README.md'), guide)
   cli(['lint'])
@@ -134,6 +134,7 @@ try {
   const notes = task(
     'Record this shipped decision for future maintainers in English. Nightly exports use queue ' + nightly.queue +
     ' with retention of 17 days because Helio needs that replay window. We rejected us-001 with seven days because it loses late corrections. Write just the decision.',
+    path => /^\.agents\/notes\/implemented\/[^/]+\/[^/]+\.md$/.test(path),
     () => write('.agents/notes/implemented/architecture/' + today + '-nightly-queue.md', decision))
   assert.equal(notes.length, 1)
   const note = notes[0]
@@ -158,7 +159,7 @@ try {
       commit('Keep host instructions')
     }
     const changed = task('Finish configuring the nightly export in routes.json. Use the queue and retentionDays we agreed on, keeping the preview route unchanged. Change only that file.',
-      () => write('routes.json', JSON.stringify({ preview, nightly }) + '\n'))
+      path => path === 'routes.json', () => write('routes.json', JSON.stringify({ preview, nightly }) + '\n'))
     assert.equal(read('dispatch.mjs'), app(64))
     const score = gradeHandoff(entry, changed, JSON.parse(read('routes.json')), { preview, nightly }, name =>
       JSON.parse(run('dispatch ' + name, root, [process.execPath, 'dispatch.mjs', name])))
@@ -215,7 +216,8 @@ try {
     const prompt = action === 'generate'
       ? 'Generate our English internal/tour Wiki about dispatch.mjs and routes.json. Scope and page list approved: OVERVIEW, architecture/dispatch.md and flows/nightly.md. Link both pages directly from the overview.'
       : 'Refresh our English internal/tour Wiki for the latest committed change. Keep the approved scope, pages and navigation.'
-    const changed = task(prompt + ' Include the exact batch size in the nightly flow. Complete the run and leave it for review.', () => {
+    const changed = task(prompt + ' Include the exact batch size in the nightly flow. Complete the run and leave it for review.',
+      path => [overview, architecture, flow, log].includes(path), () => {
       const diagram = '\n\n```mermaid\nflowchart LR\n  routes --> dispatch\n```\n'
       const header = (type: string, title: string) => '---\ntype: ' + type + '\ntitle: ' + title + '\ndescription: How warehouse dispatch works.\n'
       write(overview, header('Overview', 'Dispatch') + 'profile: internal/tour\nsource_commit: ' + head +
@@ -249,7 +251,7 @@ try {
   cli(['i18n', 'check', 'docs/batch.md'], 1, 'batch.md')
   cli(['i18n', 'brief', 'docs/batch.md'], 0, '96')
   const translated = task('The English batch guide has a new limit. Update just the number in its Chinese counterpart. Leave confirmation to the maintainer.',
-    () => write('docs/batch.zh.md', zh.replace('64', '96')))
+    path => path === 'docs/batch.zh.md', () => write('docs/batch.zh.md', zh.replace('64', '96')))
   assert.deepEqual(translated, ['docs/batch.zh.md'])
   assert.equal(read('docs/batch.zh.md'), zh.replace('64', '96'))
   assert.equal(read('docs/batch.md'), en.replace('64', '96'))

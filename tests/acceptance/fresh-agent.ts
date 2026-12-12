@@ -31,7 +31,7 @@ type LintRun = { exitCode: number | null; output: string }
 
 export function verifiedRepair(runs: LintRun[], brokenTarget: string) {
   const last = runs.at(-1)
-  return runs[0]?.exitCode === 1 && runs[0].output.includes(brokenTarget)
+  return runs[0]?.exitCode === 1 && runs[0].output.includes('md-links/target: ' + brokenTarget + ':')
     && last?.exitCode === 0 && /^passed: \d+ files checked$/m.test(last.output)
 }
 
@@ -81,7 +81,7 @@ export function freshAgent(cwd: string, env: NodeJS.ProcessEnv, prompt: string, 
     cwd, env: sessionEnv, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 240_000, maxBuffer: 32 * 1024 * 1024,
   })
   writeArtifact(trace, result.stdout ?? '')
-  if (result.status !== 0) {
+  if (result.error || result.status !== 0) {
     throw new MissingSession(result.error?.message ?? (result.stderr + result.stdout).slice(-1200))
   }
   return { ...sessionEvidence(result.stdout), prompt, trace, elapsedMs: Date.now() - started }

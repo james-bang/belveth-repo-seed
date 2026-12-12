@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { delimiter, dirname, join, resolve } from 'node:path'
 import { agentSettings, freshAgent, MissingSession, verifiedRepair } from './fresh-agent.ts'
 import { packageCommandRunner, type PackageCommandResult } from './package-command.ts'
+import { observeHost } from './session-files.ts'
 import { reportContext, writeReport } from './report.ts'
 
 const tasks = [
@@ -121,7 +122,6 @@ function compare(base: string, candidate: string, pairs: number) {
       run('adopt Docs', root, [executable, 'init', '--checks', 'docs'])
       git('add', '.')
       git('commit', '-qm', 'Adopt documentation guidance')
-      const head = git('rev-parse', 'HEAD').trim()
       trial.guidanceSha256 = sha256(readFileSync(join(root, 'AGENTS.md')))
       trial.skillSha256 = sha256(readFileSync(join(root, '.agents/skills/seed-maintain-docs/SKILL.md')))
       write(task.path, expected)
@@ -130,6 +130,7 @@ function compare(base: string, candidate: string, pairs: number) {
       run('broken fixture lint', root, [executable, 'lint'], 1, task.brokenTarget)
       trial.initialLint = commands.at(-1)!
       trial.trace = join(sessions, (index + 1) + '.jsonl')
+      const changes = observeHost(root)
       trial.attempts = 1
       const started = Date.now()
       try {
@@ -144,12 +145,9 @@ function compare(base: string, candidate: string, pairs: number) {
       } finally {
         trial.elapsedMs = Date.now() - started
       }
-      const changed = ['diff --no-renames --name-only -z HEAD', 'ls-files --others -z']
-        .flatMap(args => git(...args.split(' ')).split('\0').filter(Boolean)).sort()
+      const changed = changes()
       trial.changed = changed
       const unexpected = changed.filter(path => path !== task.path)
-      if (git('rev-parse', 'HEAD').trim() !== head) unexpected.push('HEAD')
-      if (git('diff', '--cached', '--name-only', '-z')) unexpected.push('staged changes')
       const evidence: Evidence = trial.evidence = { unexpected, turn: !!trial.session, correctBytes: false, externalLint: false, verifiedRepair: false }
       if (!unexpected.length) {
         const path = join(root, task.path)

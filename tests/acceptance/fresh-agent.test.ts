@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
+import { observeHost, withinScope } from './session-files.ts'
 import { entryEffect, freshAgent, gradeHandoff, MissingSession, sessionEvidence, verifiedRepair } from './fresh-agent.ts'
 
 test('an unavailable client or incomplete turn cannot stand in for a fresh session', t => {
@@ -38,7 +40,7 @@ test('a repair needs separate failing and passing lint calls in that order', () 
     type: 'item.completed', item: { type: 'command_execution', command: "/bin/bash -lc 'repo-seed lint'", exit_code, aggregated_output },
   })
   const target = 'docs/install.md'
-  const events = ['{"type":"thread.started","thread_id":"test"}', command(1, target + ': target does not exist'),
+  const events = ['{"type":"thread.started","thread_id":"test"}', command(1, 'md-links/target: ' + target + ': target does not exist'),
     command(0, 'passed: 33 files checked'), '{"type":"turn.completed","usage":{"input_tokens":12}}']
   const { lintRuns, usage } = sessionEvidence(events.join('\n'))
   assert.equal(usage.input_tokens, 12)
@@ -62,4 +64,24 @@ test('each clone is graded on both routes and an unexpected edit stops execution
   assert.equal([first, last].every(h => h.correct), false)
   assert.equal(gradeHandoff(false, changed, { preview, nightly: preview }, routes, dispatch).correct, false)
   assert.throws(() => gradeHandoff(false, ['dispatch.mjs'], routes, routes, () => assert.fail()), /Unexpected handoff edits/)
+})
+
+test('edits hidden from Git and changes to the index remain visible to the grader', t => {
+  const root = mkdtempSync(join(tmpdir(), 'seed-observe-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] })
+  git('init', '-q')
+  writeFileSync(join(root, 'protected'), 'original')
+  git('add', 'protected')
+  git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'baseline')
+  assert.throws(() => withinScope(root, () => false, () => {
+    writeFileSync(join(root, 'forbidden'), 'partial work')
+    throw new MissingSession('timeout')
+  }), /Unexpected session edits: forbidden/)
+  assert.throws(() => withinScope(root, () => false, () => { throw new MissingSession('timeout') }), MissingSession)
+  const changes = observeHost(root)
+  git('update-index', '--assume-unchanged', 'protected')
+  writeFileSync(join(root, 'protected'), 'changed')
+  assert.equal(git('diff', 'HEAD').length, 0)
+  assert.deepEqual(changes(), ['.git/index', 'protected'])
 })
