@@ -8,11 +8,13 @@ description: "Set up Repo Seed in a Git repository, find project decisions acros
 
 English | [中文](README.zh.md)
 
+[![npm version](https://img.shields.io/npm/v/%40belveth%2Frepo-seed?color=d74027)](https://www.npmjs.com/package/@belveth/repo-seed) [![Node.js requirement](https://img.shields.io/node/v/%40belveth%2Frepo-seed?color=147870)](docs/user/README.md#install-details) [![License](https://img.shields.io/npm/l/%40belveth%2Frepo-seed?color=12435d)](LICENSE)
+
+![A sprouting seed in a red scarf crosses a valley on a thread connecting two open books.](assets/repo-seed-first-run.png)
+
 **Commit the “why” with your code.**
 
-[![npm version](https://img.shields.io/npm/v/%40belveth%2Frepo-seed?color=cb3837)](https://www.npmjs.com/package/@belveth/repo-seed) [![Node.js requirement](https://img.shields.io/node/v/%40belveth%2Frepo-seed?color=43853d)](docs/user/README.md#install-details) [![License](https://img.shields.io/npm/l/%40belveth%2Frepo-seed?color=4765a9)](LICENSE)
-
-[Quick start](#adopt-modules) · [Try a handoff](#handoff) · [Choose modules](#modules) · [User guide](docs/user/README.md)
+[Quick start](#adopt-modules) · [Handoff](#handoff) · [Modules](#modules) · [User guide](docs/user/README.md)
 
 </div>
 
@@ -71,20 +73,25 @@ Check whether the agent cites the note and explains the nightly job. Most import
 
 ## 🧭 Choose your modules
 
-| I want to… | Start here | Fresh setup |
-| --- | --- | --- |
-| Find out why we chose this approach | Use [Notes](modules/notes/assets/references/notes/README.md#when-to-write-one) to record decisions, reasons, and alternatives | Default |
-| Find links that broke when I moved a page | [Docs](docs/cookbook/adopt-docs.md) reports the file, line, and missing target | Default |
-| Guide new teammates from overview to source | Ask your agent to write a tour using [Wiki](docs/user/README.md#add-capabilities) templates | Optional |
-| Spot bilingual pages due for review after edits | [i18n](docs/user/README.md#i18n-tools) checks pairs and structure. People review meaning | Optional |
+| I want to… | Module |
+| --- | --- |
+| Record a decision, its rationale, and the alternatives | [Notes](modules/notes/assets/references/notes/README.md#when-to-write-one) |
+| Find broken links by file and line number | [Docs](docs/cookbook/adopt-docs.md) |
+| Have my agent write a tour that links to the source | [Wiki](docs/user/README.md#add-capabilities) |
+| Check bilingual pairs and structure before reviewing the translation | [i18n](docs/user/README.md#i18n-tools) |
 
-For an existing project, adjust the scope in [`.agents/repo-seed-config.yml`](docs/user/README.md#configure-checks). Running `init` again preserves your configuration.
+Wiki and i18n are optional. For an existing project, adjust the scope in [`.agents/repo-seed-config.yml`](docs/user/README.md#configure-checks). Running `init` again preserves your configuration.
 
-## 🔍 See a check in action
+## 🔍 Fix a link in one line
 
-Renamed `docs/install.md` to `docs/setup.md` and forgot to update the README? In this [Docs-only example](docs/cookbook/adopt-docs.md), fix the link on line 3 and rerun the check to see `passed`.
+In this [Docs-only example](docs/cookbook/adopt-docs.md), the setup guide has a new name, but the README still links to the old one. `repo-seed lint` points to `README.md:3:1`.
 
-![Existing AGENTS.md rules stay intact. The check flags a broken link to docs/install.md on line 3 of README.md. After the fix, all 25 files pass.](assets/repo-seed-first-run.png)
+```diff
+-See the [setup guide](docs/install.md).
++See the [setup guide](docs/setup.md).
+```
+
+Run `repo-seed lint` again and you’ll see **`passed: 25 files checked`**.
 
 ## 🤝 Contribute
 

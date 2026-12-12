@@ -8,11 +8,13 @@ description: "在 Git 仓库中安装 Repo Seed，跨会话查找项目决定，
 
 [English](README.md) | 中文
 
+[![npm 版本](https://img.shields.io/npm/v/%40belveth%2Frepo-seed?color=d74027)](https://www.npmjs.com/package/@belveth/repo-seed) [![Node.js 版本要求](https://img.shields.io/node/v/%40belveth%2Frepo-seed?color=147870)](docs/user/README.zh.md#install-details) [![许可证](https://img.shields.io/npm/l/%40belveth%2Frepo-seed?color=12435d)](LICENSE)
+
+![一颗发芽的种子系着红围巾，踩着连接两本书的红线走过山谷。](assets/repo-seed-first-run.png)
+
 **把「为什么」也提交到 Git。**
 
-[![npm 版本](https://img.shields.io/npm/v/%40belveth%2Frepo-seed?color=cb3837)](https://www.npmjs.com/package/@belveth/repo-seed) [![Node.js 版本要求](https://img.shields.io/node/v/%40belveth%2Frepo-seed?color=43853d)](docs/user/README.zh.md#install-details) [![许可证](https://img.shields.io/npm/l/%40belveth%2Frepo-seed?color=4765a9)](LICENSE)
-
-[快速开始](#adopt-modules) · [试试跨会话交接](#handoff) · [按需选择模块](#modules) · [使用手册](docs/user/README.zh.md)
+[快速开始](#adopt-modules) · [会话交接](#handoff) · [模块选择](#modules) · [使用手册](docs/user/README.zh.md)
 
 </div>
 
@@ -20,13 +22,13 @@ description: "在 Git 仓库中安装 Repo Seed，跨会话查找项目决定，
 >
 > 先别删。每天凌晨 2 点，客户的对账脚本都会调用它。那段代码在**客户的仓库**里。
 
-Repo Seed 是一款命令行工具，帮你和 coding agent（编程智能体）把项目决定留在 Git 里。把保留接口的理由写成 Markdown，随代码一起提交。下次换人或换会话，照着 `AGENTS.md` 的指引就能在 `.agents/notes/` 找到答案，不用翻聊天记录。
+Repo Seed 是一款命令行工具，帮你和 coding agent（编程智能体）把项目决定留在 Git 里。把保留接口的理由写成 Markdown，随代码一起提交。下次换人或换会话，按 `AGENTS.md` 的指引查 `.agents/notes/`，不用翻聊天记录。
 
 <a id="adopt-modules"></a>
 
 ## 🚀 快速开始
 
-准备好 Node.js 24 或更高版本。每台电脑安装一次。
+需要 Node.js 24+。每台电脑安装一次 Repo Seed。
 
 ```sh
 npm install -g @belveth/repo-seed
@@ -51,7 +53,7 @@ repo-seed lint
 
 <a id="handoff"></a>
 
-## 🧪 周五做的决定，周一还记得吗？
+## 🧪 周五的决定，周一还记得吗？
 
 不用真等到周一。在测试仓库里开两次会话就能试。用自己的项目时，把下面的例子换成一项真实决定。
 
@@ -71,20 +73,25 @@ repo-seed lint
 
 ## 🧭 按需选择模块
 
-| 我想…… | 从这里开始 | 首次接入 |
-| --- | --- | --- |
-| 弄清当初为什么选了这个方案 | 用 [Notes](modules/notes/assets/references/notes/README.zh.md#when-to-write-one) 记下决定、理由和备选方案 | 默认启用 |
-| 找出移动文档后失效的链接 | [Docs](docs/cookbook/adopt-docs.zh.md) 报出文件、行号和失效目标 | 默认启用 |
-| 带新同事从项目概览读到源码 | 让 agent 用 [Wiki](docs/user/README.zh.md#add-capabilities) 模板编写导览 | 可选 |
-| 找出改动后待核对的双语文档 | [i18n](docs/user/README.zh.md#i18n-tools) 检查配对和结构，译文含义由人核对 | 可选 |
+| 我想…… | 模块 |
+| --- | --- |
+| 记下决定、理由和备选方案 | [Notes](modules/notes/assets/references/notes/README.zh.md#when-to-write-one) |
+| 按文件和行号定位坏链接 | [Docs](docs/cookbook/adopt-docs.zh.md) |
+| 让 agent 编写能追溯到源码的导览 | [Wiki](docs/user/README.zh.md#add-capabilities) |
+| 先检查双语配对和结构，再核对译文含义 | [i18n](docs/user/README.zh.md#i18n-tools) |
 
-已有项目可以在 [`.agents/repo-seed-config.yml`](docs/user/README.zh.md#configure-checks) 中调整检查范围。再次运行 `init` 会保留已有配置。
+Wiki 和 i18n 可按需启用。已有项目可以在 [`.agents/repo-seed-config.yml`](docs/user/README.zh.md#configure-checks) 中调整检查范围。再次运行 `init` 会保留已有配置。
 
-## 🔍 看看检查能发现什么
+## 🔍 一条坏链接，改一行就好
 
-把安装指南从 `docs/install.md` 改名为 `docs/setup.md`，却忘了更新 README？下面是[只启用 Docs 的示例](docs/cookbook/adopt-docs.zh.md)。修好第 3 行的链接，再跑一次就能看到 `passed`。
+在这个[只启用 Docs 的示例](docs/cookbook/adopt-docs.zh.md)里，安装指南改了名，README 还指向旧文件。`repo-seed lint` 把问题定位到 `README.md:3:1`。
 
-![原有 AGENTS.md 规则保留。修复前，检查在 README.md 第 3 行发现失效的 docs/install.md 链接。修复后，25 个文件通过检查。](assets/repo-seed-first-run.png)
+```diff
+-See the [setup guide](docs/install.md).
++See the [setup guide](docs/setup.md).
+```
+
+再运行一次 `repo-seed lint`，就能看到 **`passed: 25 files checked`**。
 
 ## 🤝 参与项目
 
