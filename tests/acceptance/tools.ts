@@ -4,6 +4,17 @@ import { availableParallelism, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { writeReport } from './report.ts';
 
+const scopes = {
+  module: { nodeGlob: 'modules/*/tests/**/*.test.ts', vitestTree: 'modules' },
+  integration: { nodeGlob: 'tests/**/*.test.ts', vitestTree: 'tests' },
+} as const;
+const [scope, ...rest] = process.argv.slice(2);
+if (rest.length || (scope !== undefined && !Object.hasOwn(scopes, scope))) {
+  throw new Error('Usage: node tests/acceptance/tools.ts [module|integration]');
+}
+const selected = scope ? scopes[scope as keyof typeof scopes] : undefined;
+const nodeGlobs = (selected ? [selected] : Object.values(scopes)).map(scope => scope.nodeGlob);
+
 if (process.env.SEED_ACCEPTANCE_PREBUILT !== '1') {
   const build = spawnSync('pnpm', ['run', 'build'], { stdio: 'inherit' });
   if (build.error) throw build.error;
@@ -28,13 +39,14 @@ function waitForExit(child: ChildProcess) {
 function runDomains() {
   return waitForExit(spawn('pnpm', [
     'run', 'test:domains', '--reporter=default', '--reporter=json',
+    ...(selected ? [`--exclude=!(${selected.vitestTree})/**`] : []),
     `--outputFile=${vitestReport}`, `--maxWorkers=${vitestWorkers}`,
   ], { stdio: 'inherit', env: { ...process.env, DSH_SNAPSHOT: '' } }));
 }
 try {
   const node = spawn(process.execPath, [
     '--test', '--test-reporter=tap', `--test-concurrency=${nodeWorkers}`,
-    'tests/**/*.test.ts', 'modules/*/tests/**/*.test.ts',
+    ...nodeGlobs,
   ], { stdio: ['ignore', 'pipe', 'inherit'] });
   let tap = '';
   node.stdout.setEncoding('utf8').on('data', chunk => { tap += chunk; });

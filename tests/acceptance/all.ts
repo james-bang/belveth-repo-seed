@@ -6,35 +6,44 @@ import { isDeepStrictEqual } from 'node:util';
 import { adoptionCaseIds } from './adoption/cases.ts';
 import { reportContext, writeArtifact, writeReport } from './report.ts';
 
-const groups = {
-  docs: ['build', 'test:docs'],
-  core: ['build', 'test:docs', 'lint', 'test:tools'],
+const acceptanceGroups = {
   workspace: ['test:acceptance:workspace'],
   notes: ['test:acceptance:notes'],
   adoption: ['test:acceptance:adoption'],
-  package: ['test:acceptance:package'],
+  package: ['test:acceptance:package', 'test:journeys'],
   modules: ['test:acceptance:modules'],
 } as const;
-const full = [
-  ...groups.core, ...groups.workspace, ...groups.notes, ...groups.adoption, ...groups.package, ...groups.modules,
-];
+const sharedPackChecks = [...acceptanceGroups.notes, ...acceptanceGroups.adoption, ...acceptanceGroups.package] as const;
+const acceptanceChecks = [...acceptanceGroups.workspace, ...sharedPackChecks, ...acceptanceGroups.modules] as const;
+const sourceChecks = ['test:module', 'test:integration'] as const;
+const docsChecks = ['build', 'test:docs'] as const;
+const staticChecks = [...docsChecks, 'lint'] as const;
+const groups = {
+  docs: docsChecks,
+  static: staticChecks,
+  core: [...staticChecks, ...sourceChecks],
+  acceptance: ['build', ...acceptanceChecks],
+  ...acceptanceGroups,
+  package: ['build', ...acceptanceGroups.package],
+} as const;
+const full = [...groups.core, ...acceptanceChecks];
 const [flag, value, ...rest] = process.argv.slice(2);
 if (rest.length || (flag !== undefined && (flag !== '--group' || !value || !Object.hasOwn(groups, value)))) {
   throw new Error(`Usage: node tests/acceptance/all.ts [--group <${Object.keys(groups).join('|')}>]`);
 }
 const group = value as keyof typeof groups | undefined;
 const names = group ? groups[group] : full;
+type Check = typeof full[number];
 const root = resolve(import.meta.dirname, '../..');
 const artifacts = join(root, '.artifacts');
 const source = reportContext(root);
 const scratch = mkdtempSync(join(tmpdir(), 'seed-checks-'));
-const toolsReport = join(scratch, 'tools.json');
+const sourceReports = new Map<Check, string>(sourceChecks.map(name => [name, join(scratch, name.replace(':', '-') + '.json')]));
 const adoptionReport = join(scratch, 'adoption.json');
 const environment = { ...process.env };
 for (const name of ['SEED_TOOL_TEST_REPORT', 'SEED_TOOL_TEST_CONCURRENCY', 'SEED_ADOPTION_REPORT_PATH', 'SEED_ACCEPTANCE_PREBUILT', 'SEED_ACCEPTANCE_TARBALL']) {
   delete environment[name];
 }
-type Check = typeof full[number];
 type Status = 'passed' | 'failed' | 'uncovered';
 type TestCount = { tests?: number; skipped?: number; todo?: number };
 type Result = { name: Check; status: Status; exitCode: number | null; skipped: number | null; seconds: number };
@@ -67,9 +76,10 @@ async function check(name: Check, env = environment): Promise<Result> {
   const runResult = await run(name, ['run', name], env);
   let skipped: number | null = 0;
   let covered = true;
-  if (runResult.exitCode === 0 && name === 'test:tools') {
+  const sourceReport = sourceReports.get(name);
+  if (runResult.exitCode === 0 && sourceReport) {
     const report: { node?: TestCount; vitest?: TestCount } =
-      existsSync(toolsReport) ? JSON.parse(readFileSync(toolsReport, 'utf8')) : {};
+      existsSync(sourceReport) ? JSON.parse(readFileSync(sourceReport, 'utf8')) : {};
     const counts = [report.node, report.vitest];
     if (counts.every(count => count && Number.isSafeInteger(count.tests) && count.tests! > 0
       && Number.isSafeInteger(count.skipped) && count.skipped! >= 0
@@ -103,27 +113,35 @@ try {
   const built = results.every(check => check.status === 'passed');
   let packFailed = !built;
   let tarball: string | undefined;
-  if (!group && built) {
+  const fromSharedPack = new Set<Check>(sharedPackChecks);
+  if (built && checks.filter(name => fromSharedPack.has(name)).length > 1) {
     const pack = await run('pack', ['pack', '--config.ignore-scripts=true', '--pack-destination', scratch]);
     const tarballs = readdirSync(scratch).filter(file => file.endsWith('.tgz'));
     packFailed = pack.exitCode !== 0 || tarballs.length !== 1;
     if (!packFailed) tarball = join(scratch, tarballs[0]!);
   }
 
-  const fromSharedPack = new Set<Check>([...groups.notes, ...groups.adoption, ...groups.package]);
+  const sourceBudget = Math.max(1, Math.floor(availableParallelism() / (group ? 1 : 3)));
+  const sourceWorkers = Math.max(1, Math.floor(sourceBudget / sourceChecks.length));
+  let previousSource: Promise<Result> | undefined;
   const remaining = checks.filter(name => name !== 'build');
   results.push(...await Promise.all(remaining.map(name => {
-    if (((name === 'test:docs' || name === 'test:tools') && !built) || (fromSharedPack.has(name) && packFailed)) {
+    const sourceReport = sourceReports.get(name);
+    if (((name === 'test:docs' || sourceReport) && !built) || (fromSharedPack.has(name) && packFailed)) {
       return { name, status: 'uncovered', exitCode: null, skipped: null, seconds: 0 } as const;
     }
     const env = { ...environment };
-    if (name === 'test:tools') {
+    if (sourceReport) {
       env.SEED_ACCEPTANCE_PREBUILT = '1';
-      env.SEED_TOOL_TEST_REPORT = toolsReport;
-      if (!group) env.SEED_TOOL_TEST_CONCURRENCY = String(Math.max(1, Math.floor(availableParallelism() / 3)));
+      env.SEED_TOOL_TEST_REPORT = sourceReport;
+      env.SEED_TOOL_TEST_CONCURRENCY = String(sourceWorkers);
     }
     if (name === 'test:acceptance:adoption') env.SEED_ADOPTION_REPORT_PATH = adoptionReport;
     if (tarball && fromSharedPack.has(name)) env.SEED_ACCEPTANCE_TARBALL = tarball;
+    if (sourceReport && sourceBudget === 1) {
+      previousSource = previousSource ? previousSource.then(() => check(name, env)) : check(name, env);
+      return previousSource;
+    }
     return check(name, env);
   })));
 
