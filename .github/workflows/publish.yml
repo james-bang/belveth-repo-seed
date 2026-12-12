@@ -64,7 +64,10 @@ jobs:
           console.log(`Main checks passed for ${GITHUB_SHA}: ${run.html_url}`);
           NODE
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run test:all
+      - name: Run static checks, module tests and integration tests
+        run: node tests/acceptance/all.ts --group core
+      - name: Run installation and project acceptance tests
+        run: node tests/acceptance/all.ts --group acceptance
       - name: Match the release tarball to package acceptance
         id: pack
         run: |
