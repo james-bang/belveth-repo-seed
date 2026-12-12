@@ -56,7 +56,8 @@ Apply these methods within the host's existing policies and selected checks.
 - 工具改动还运行 `pnpm run lint` 和 `pnpm run test:tools`。
 - 工作区验收运行 `pnpm run test:acceptance:workspace`。
 - Notes 生命周期验收运行 `pnpm run test:acceptance:notes`。
-- 完整自检运行 `pnpm run test:all`。
+- 完整的确定性自检运行 `pnpm run test:all`，包含新项目旅程。
+- 验证真实会话能否使用交付指引时，按[新项目与全新 agent 会话](CONTRIBUTING.zh.md#fresh-agent)单独运行 `pnpm run test:agent`，会消耗模型额度。
 
 ### 按任务选用 Skill
 

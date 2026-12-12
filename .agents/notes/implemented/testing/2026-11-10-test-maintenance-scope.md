@@ -28,6 +28,8 @@ Narrow date and historical-marker assertions use [Note format unit tests](../../
 
 Root-package `test:all` uses one repository-owned runner, including build, docs, types, tools, workspace, Notes, adoption and package checks. Per-check logs and `passed`/`failed`/`uncovered` reporting remain. Independent checks run in parallel and consume a shared tarball where they exercise the same release. The adoption parent combines reports from independent hosts in matrix order. The three bilingual Notes branches start from the same committed host. Each branch has its own checkout and dependency tree so an injected checker failure cannot change another branch’s installed CLI. A missing report, a skipped test in either runner, or a partial adoption matrix leaves the full result uncovered and exits 2. Failures exit 1. Isolated subprocess tests verify those reporting states without overwriting the real run report. This partially supersedes installation entrances and total-check orchestration in [test and maintenance layout](../process/2026-11-09-test-and-maintenance-layout.md), retaining its independent scenario and preservation rationale.
 
+The [test layers](2026-12-12-test-layers.md) group the two source runners by ownership and add an installed project journey. The live agent run remains separate.
+
 The [source/test placement decision](../process/2026-11-10-test-source-separation.md) continues to own repository-only tests and delivered runtime examples. Its independent placement and preservation rationale remains active. No Note is fully superseded, archived or deleted.
 
 ## Alternatives considered

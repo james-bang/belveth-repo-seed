@@ -19,6 +19,7 @@
 - [源码检查与范围](#checks-and-scope)
 - [安装包验证](#package-validation)
 - [测试归属与报告](#test-ownership)
+- [新项目与全新 agent 会话](#fresh-agent)
 - [独立接入验收](#acceptance-tests)
 
 <a id="start"></a>
@@ -49,9 +50,20 @@ pnpm run test:docs
 
 ## 源码检查与范围
 
-pnpm run lint 检查全部源码、测试及维护类型，pnpm run test:tools 运行 Node 与领域回归，pnpm run test:docs 检查项目文档及交付资源。验收命令检查工作区恢复、真实包安装、Notes 和接入。`pnpm run test:tools` 会先构建当前源码。CI 提供可信变更前 DSH_ARCHIVE_BASE_REF；保留归档祖先及配对快照 refs。仓库专用退出检查仍归 scripts/maintenance/。
+按改动可能影响的行为选择检查。在源码检出中运行下列命令。
 
-`pnpm run test:all` 构建一次 CLI，再并行运行独立检查。包安装、Notes 和接入验收共用打包后的 CLI。整仓和模块裁剪验收分别在各自副本中构建，验证恢复及已安装模块组合的变化。各项耗时、日志和 JSON 结果写入 `.artifacts/`。入口区分 `passed`、`failed` 和 `uncovered`，分别退出 0、1、2。测试跳过或接入仅运行部分用例时，全量结果记为 `uncovered`。权限测试要求非 root Linux。
+| 改动对象 | 命令 | 检查范围 |
+|---|---|---|
+| 类型、文档或交付指引 | `pnpm run test:static` | 构建、文档检查、资源检查和 TypeScript 类型检查 |
+| 模块规则或 golden 输出 | `pnpm run test:module` | `modules/*/tests/` 下的 Node 和 Vitest 测试 |
+| CLI 行为、模块接线或维护工具 | `pnpm run test:integration` | `tests/` 下的 Node 和 Vitest 测试，含测试运行器 |
+| 安装、配置或历史 | `pnpm run test:acceptance` | 安装包、工作区、模块组合、接入、Notes 和新项目 |
+| 跨命令的用户旅程 | `pnpm run test:journeys` | 脚本在同一个新项目中修改文件并调用已安装的 CLI |
+| 新 agent（智能体）能否用交付指引完成任务 | `pnpm run test:agent` | [在全新 Codex 会话里执行同一项目的任务](#fresh-agent) |
+
+`pnpm run test:tools` 构建一次并运行两组源码测试。`pnpm run test:domains` 只在两棵目录树中运行 Vitest。CI 提供可信的改动前基线 `DSH_ARCHIVE_BASE_REF`。保留归档祖先和配对快照 refs。仓库专用退出检查仍归 `scripts/maintenance/`。
+
+`pnpm run test:all` 构建一次 CLI，并行运行确定性检查，不调用模型。包安装、Notes、接入和新项目验收共用打包后的 CLI。整仓和模块裁剪验收分别在各自副本中构建，验证恢复及已安装模块组合的变化。各项耗时、日志和 JSON 结果写入 `.artifacts/`。入口区分 `passed`、`failed` 和 `uncovered`，分别退出 0、1、2。测试跳过或接入仅运行部分用例时，全量结果记为 `uncovered`。权限测试要求非 root Linux。
 
 PR 仅修改符合分流条件的项目文档和配对记录时，CI 运行文档检查组。在本地运行 `node tests/acceptance/all.ts --group docs` 可构建 CLI 并验证该组。超出此范围的改动和推送到 `main` 的改动运行全部检查组。
 
@@ -84,6 +96,20 @@ npm install -g /tmp/belveth-package/belveth-repo-seed-0.1.1.tgz
 提示词快照测试将完整 CLI 请求/响应输出与仅留仓库的 golden JSON 比较。随包交付的八份提示词样例是另一组运行输入，由安装后的检查器读取；其路径与字节须保留。打包验收对照安装后的源码/资源，拒绝纯测试材料。整仓验收覆盖独立检出与普通 clone 恢复。
 
 报告记录开始时间、源码提交、工作区脏状态和实际演练范围。.artifacts 下每个固定文件名以原子方式替换其上一份完整报告。验收自有临时树包含包、材料与宿主，成功时移除，失败时保留并报告位置，包括准备阶段失败。权限跳过与缺少测试汇总仍属于未覆盖。
+
+<a id="fresh-agent"></a>
+
+## 新项目与全新 agent 会话
+
+在 Linux 上运行 `pnpm run test:journeys`，需要 Git、npm 和已缓存或可下载的依赖。运行器把当前源码打出的包安装到临时目录，新建一个仓库发货项目。它预览接入、保留宿主规则、修复安装指引的断链并记录路由决定。新克隆必须按这条决定配置夜间导出，同时保留预览路由。运行器会实际执行两条路由。
+
+项目随后增加 Wiki 和双语维护，保留定制的 skill。验收检查 Wiki 导航、源码依据和批量上限变化后的刷新，发现翻译漂移，确认审阅过的配对，封存退役决定，并在新克隆里拒绝篡改。已发布版本的升级路径由 `pnpm run test:acceptance:package` 验证。退出与重新采用见[接入矩阵](#acceptance-tests)。
+
+修改提示词、任务入口或交接指引时，单独运行 `pnpm run test:agent`。使用 Linux、npm 和已登录的 Codex CLI。客户端需能访问模型，并支持 `exec --ephemeral` 和 `--ignore-user-config`。运行会消耗模型额度。每项任务都使用关闭记忆的全新会话。Codex 只读预览 Docs 接入、修复链接、写决定并配置导出。它还会审阅定制的 skill、编写和刷新 Wiki、更新中文数字，并查找只在 Wiki 里出现的联系方式。运行器负责安装、提交、确认配对、封存和独立复核。请将会话日志保留在本地。
+
+对照 `.artifacts/journeys.json` 和 `.artifacts/agent.json`。失败时查看停在哪一步，并检查保留的项目。会话不可用或未完成时，运行结果为未覆盖。即使文件已通过运行器复核，也要查看 `gitBlockedIn` 中的 Git 权限问题和 `sessions` 中的会话命令失败情况。只有实际调用模型的结果能说明 agent 的表现。
+
+交接时两个克隆保留生成的根指引，另两个移除该指引。四个克隆使用相同的任务、代码和决定。在 `entryEffect` 中查看两组答对的次数，在 `handoffs` 中核对每次结果和改动路径。结果持平表示在这项任务上未观察到优势。仍需结合上下文审阅决定理由、Wiki 事实和翻译。这几次试跑无法证明普遍效果或人类用户的使用体验。
 
 <a id="acceptance-tests"></a>
 

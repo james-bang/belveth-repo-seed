@@ -19,6 +19,7 @@ Follow the [code of conduct](CODE_OF_CONDUCT.md). Use the [security policy](SECU
 - [Source checks and scope](#checks-and-scope)
 - [Package validation](#package-validation)
 - [Test ownership and reports](#test-ownership)
+- [New project and fresh agent sessions](#fresh-agent)
 - [Independent adoption acceptance](#acceptance-tests)
 
 <a id="start"></a>
@@ -49,9 +50,20 @@ To exercise the installed CLI, see [package validation](#package-validation).
 
 ## Source checks and scope
 
-Run pnpm run lint for all source, test and maintenance types, pnpm run test:tools for Node and domain regressions, and pnpm run test:docs for project documents and delivered resources. The acceptance commands test workspace recovery, actual package installation, Notes and adoption. `pnpm run test:tools` builds the current source before the tests. CI supplies the trusted pre-change DSH_ARCHIVE_BASE_REF; preserve archive ancestors and pairing snapshot refs. Repository-only exit checks remain under scripts/maintenance/.
+Choose a check by the behavior at risk. Run the commands in the source checkout.
 
-`pnpm run test:all` builds the CLI once and runs the independent checks in parallel. It shares the packaged CLI across the installation, Notes and adoption suites. The workspace and module-variant suites build their own copies to test recovery and changes to the set of installed modules. The runner writes per-check timing, logs and JSON results under `.artifacts/`. It reports `passed`, `failed` or `uncovered` and exits 0, 1 or 2 respectively. Skipped tests or partial adoption leave the full run uncovered. Permission tests require non-root Linux.
+| What you changed | Command | What it checks |
+|---|---|---|
+| Types, documents or delivered instructions | `pnpm run test:static` | Build, document lint, resource checks and TypeScript |
+| A module rule or golden output | `pnpm run test:module` | Node and Vitest under `modules/*/tests/` |
+| CLI behavior, module wiring or maintenance tools | `pnpm run test:integration` | Node and Vitest under `tests/`, including the runners |
+| Installation, configuration or history | `pnpm run test:acceptance` | Package, workspace, module variants, adoption, Notes and the new project |
+| A user journey across commands | `pnpm run test:journeys` | One new project with scripted edits and the installed CLI |
+| What a new agent can do with the delivered guidance | `pnpm run test:agent` | The [same project tasks in fresh Codex sessions](#fresh-agent) |
+
+`pnpm run test:tools` builds once and runs both source test groups. `pnpm run test:domains` runs Vitest alone across both trees. CI supplies the trusted pre-change `DSH_ARCHIVE_BASE_REF`. Preserve archive ancestors and pairing snapshot refs. Repository-only exit checks remain under `scripts/maintenance/`.
+
+`pnpm run test:all` builds the CLI once and runs deterministic checks in parallel without calling a model. The installation, Notes, adoption and new project suites share the packaged CLI. The workspace and module-variant suites build their own copies to test recovery and changes to the set of installed modules. The runner writes per-check timing, logs and JSON results under `.artifacts/`. It reports `passed`, `failed` or `uncovered` and exits 0, 1 or 2 respectively. Skipped tests or partial adoption leave the full run uncovered. Permission tests require non-root Linux.
 
 CI runs the documentation group for pull requests that change only eligible project documents and pairing records. Run `node tests/acceptance/all.ts --group docs` locally to build the CLI and run that group. Changes outside that scope and pushes to `main` run the full set of validation groups.
 
@@ -84,6 +96,20 @@ Tests, fixtures, permission helpers and golden output belong to the source check
 The prompt snapshot test compares complete CLI request/response output against repository-only golden JSON. The eight packaged prompt examples are separate runtime inputs read by the installed checker; preserve their paths and bytes. Packaging acceptance compares installed source/resources and rejects pure test material. Workspace acceptance covers an independent checkout and ordinary-clone recovery.
 
 Reports record start time, source commit, dirty state and exercised scope. Each fixed filename under .artifacts atomically replaces its previous complete report. Suite-owned temporary trees contain packages, materials and hosts; success removes them, while failure preserves them and reports the location, including preparation failures. Permission skips and missing test summaries remain uncovered cases.
+
+<a id="fresh-agent"></a>
+
+## New project and fresh agent sessions
+
+Run `pnpm run test:journeys` on Linux with Git, npm and cached or downloadable dependencies. The runner installs the checkout's tarball under a temporary prefix and creates a warehouse dispatch project. It previews adoption, keeps the host rules, repairs a broken setup link and records a routing decision. A new clone must use that decision for nightly exports without changing the preview route. The runner executes both routes.
+
+The project adds Wiki and bilingual maintenance while retaining a customized skill. The walkthrough checks Wiki navigation, source evidence and refresh after a batch limit change. It detects translation drift, confirms the reviewed pair, seals a retired decision and rejects tampering in a new clone. For the published upgrade path, run `pnpm run test:acceptance:package`. For removal and re-adoption, run the [adoption matrix](#acceptance-tests).
+
+Run `pnpm run test:agent` separately when changing prompts, task routing or handoff instructions. Use Linux, npm and a signed-in Codex CLI with model access, `exec --ephemeral` and `--ignore-user-config`. The run consumes model quota. Each task starts a new session with memory disabled. Codex previews Docs without writing, repairs the link, records the decision and configures the export. It reviews a customized skill, writes and refreshes the Wiki, updates the Chinese number and looks up a contact listed only in the Wiki. The runner owns installation, commits, pair confirmation, sealing and independent checks. Keep local session logs private.
+
+Compare `.artifacts/journeys.json` with `.artifacts/agent.json`. Check the failed stage and retained project on failure. An unavailable or incomplete session leaves the run uncovered. Check `gitBlockedIn` for Git permission failures and `sessions` for commands that failed inside Codex even when the runner verified the files. Only the live run measures agent behavior.
+
+For handoff, two clones keep the generated root instructions and two omit them. All receive the same task, code and decision. Read `entryEffect` for the counts and `handoffs` for each result and its changed paths. Ties show no observed advantage on this task. Review the decision rationale, Wiki claims and translation in context. Neither a passing run nor these few trials establish general effectiveness or usability for people.
 
 <a id="acceptance-tests"></a>
 
