@@ -1,6 +1,5 @@
-import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { runGit } from '../../workspace/src/git.ts';
+import { runGit, spawnGit } from '../../workspace/src/git.ts';
 import { existsSync, readdirSync } from 'node:fs';
 import { projectPath } from '../../workspace/src/paths.ts';
 
@@ -13,10 +12,10 @@ export function noteResources(root: string): Map<string, Buffer> {
     if (existsSync(join(root, '.git'))) {
       let baseline = process.env.DSH_ARCHIVE_BASE_REF;
       if (baseline === undefined) {
-        const head = spawnSync('git', ['rev-parse', '--verify', '--quiet', 'HEAD'], { cwd: root, encoding: 'utf8' });
+        const head = spawnGit(['-C', root, 'rev-parse', '--verify', '--quiet', 'HEAD']);
         if (head.error) throw head.error;
         if (head.status === 0) baseline = 'HEAD';
-        else if (head.status !== 1) throw new Error(head.stderr);
+        else if (head.status !== 1) throw new Error(head.stderr.toString());
       }
       if (baseline !== undefined) existing ||= runGit(root, ['ls-tree', '-r', '--name-only', baseline, '--', '.agents/notes'], 'reading the Notes baseline').length > 0;
     }

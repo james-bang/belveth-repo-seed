@@ -12,7 +12,7 @@ import { runChecks } from './checks.ts';
 
 import { packagePath } from './package-path.ts';
 import { Command, CommanderError } from 'commander';
-import { spawnSync } from 'node:child_process';
+import { spawnGit } from '../modules/workspace/src/git.ts';
 import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { commandArgument, inside, projectRoot, projectPath } from '../modules/workspace/src/paths.ts';
@@ -179,23 +179,23 @@ function rootOf(command: Command, git = false, gitContext?: 'inherit'): string {
     'GIT_PREFIX', 'GIT_IMPLICIT_WORK_TREE'];
   if (gitContext !== 'inherit' && (git || repositoryContext.some(key => process.env[key] !== undefined))) {
     const index = process.env.GIT_INDEX_FILE;
-    const local = spawnSync('git', ['rev-parse', '--local-env-vars'], { encoding: 'utf8' });
+    const local = spawnGit(['rev-parse', '--local-env-vars']);
     if (local.error) throw local.error;
-    if (local.status !== 0) throw new Error(local.stderr.trim());
-    for (const key of local.stdout.trim().split('\n')) delete process.env[key];
+    if (local.status !== 0) throw new Error(local.stderr.toString().trim());
+    for (const key of local.stdout.toString().trim().split('\n')) delete process.env[key];
     if (index !== undefined) {
-      const directory = spawnSync('git', ['-C', root, 'rev-parse', '--absolute-git-dir'], { encoding: 'utf8' });
+      const directory = spawnGit(['-C', root, 'rev-parse', '--absolute-git-dir']);
       if (directory.error) throw directory.error;
-      if (directory.status === 0 && inside(directory.stdout.trim(), resolve(root, index))) {
+      if (directory.status === 0 && inside(directory.stdout.toString().trim(), resolve(root, index))) {
         process.env.GIT_INDEX_FILE = index;
       }
     }
   }
   if (git) {
-    const result = spawnSync('git', ['-C', root, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' });
+    const result = spawnGit(['-C', root, 'rev-parse', '--show-toplevel']);
     if (result.error) throw result.error;
-    if (result.status !== 0) throw new Error(result.stderr.trim());
-    if (realpathSync(result.stdout.trim()) !== root) throw new Error('--project must name the Git worktree root');
+    if (result.status !== 0) throw new Error(result.stderr.toString().trim());
+    if (realpathSync(result.stdout.toString().trim()) !== root) throw new Error('--project must name the Git worktree root');
   }
   return root;
 }

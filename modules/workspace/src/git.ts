@@ -1,4 +1,7 @@
 import { spawnSync } from 'node:child_process';
+import { closeSync, mkdtempSync, openSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 
 /** Full SHA-1 Git blob hash (the 40-hex format used by pairing records). */
@@ -9,10 +12,28 @@ export function gitBlobHash(content: Buffer): string {
   return hash.digest('hex')
 }
 
-/** Maximum buffered stdout or stderr for repository-owned Git subprocesses. */
-export const GIT_COMMAND_MAX_BUFFER = 1 << 26
+export function spawnGit(args: string[], options: { env?: NodeJS.ProcessEnv; input?: Buffer } = {}) {
+  const run = (stdin: 'ignore' | number) => spawnSync('git', args, {
+    env: options.env,
+    stdio: [stdin, 'pipe', 'pipe'],
+    maxBuffer: 1 << 26,
+  })
+  if (options.input === undefined) return run('ignore')
 
-
+  const directory = mkdtempSync(join(tmpdir(), 'repo-seed-git-'))
+  try {
+    const path = join(directory, 'stdin')
+    writeFileSync(path, options.input, { mode: 0o600 })
+    const fd = openSync(path, 'r')
+    try {
+      return run(fd)
+    } finally {
+      closeSync(fd)
+    }
+  } finally {
+    rmSync(directory, { recursive: true })
+  }
+}
 
 /**
  * Run one Git subprocess and return its exact stdout bytes.
@@ -25,10 +46,7 @@ export const GIT_COMMAND_MAX_BUFFER = 1 << 26
  * @throws Error when Git cannot start or exits unsuccessfully.
  */
 export function runGit(root: string, args: string[], operation: string, input?: Buffer): Buffer {
-  const result = spawnSync('git', ['-C', root, ...args], {
-    input,
-    maxBuffer: GIT_COMMAND_MAX_BUFFER,
-  })
+  const result = spawnGit(['-C', root, ...args], { input })
   if (result.error) {
     throw new Error(`${operation} failed: ${result.error.message}`, { cause: result.error })
   }

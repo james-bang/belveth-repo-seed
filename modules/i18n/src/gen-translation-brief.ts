@@ -15,7 +15,7 @@ import { checkResult, type Result } from '../../result.ts'
  * consuming workflow is `.agents/skills/seed-translate-docs/SKILL.md`.
  */
 
-import { spawnSync } from 'node:child_process'
+import { spawnGit } from '../../workspace/src/git.ts'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
@@ -60,12 +60,12 @@ function isExcluded(file: string): boolean {
 }
 
 function git(args: string[], allowedExitCodes: number[] = [0]): string {
-  const result = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8', maxBuffer: 1 << 26 })
+  const result = spawnGit(['-C', root, ...args])
   if (result.error) throw result.error
   if (!allowedExitCodes.includes(result.status ?? -1)) {
     throw new Error(`git ${args.join(' ')} failed: ${result.stderr}`)
   }
-  return result.stdout
+  return result.stdout.toString()
 }
 
 function blobText(hash: string): string {
