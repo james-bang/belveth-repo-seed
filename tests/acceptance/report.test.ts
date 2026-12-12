@@ -20,11 +20,14 @@ test('report publication replaces complete JSON and removes failed temporary wri
 })
 
 for (const [entry, report, workspace] of [
+  ['journeys.ts', 'journeys.json', 'directory'],
   ['package.ts', 'package-acceptance.json', 'directory'],
   ['adoption/acceptance.ts', 'adoption-acceptance.json', 'temporary'],
   ['adoption/notes-acceptance.ts', 'notes-acceptance.json', 'workspace'],
 ] as const) {
-  for (const mode of entry === 'package.ts' ? ['pack'] : entry === 'adoption/acceptance.ts' ? ['pack', 'materials', 'manifest'] : ['pack', 'materials']) {
+  const modes = entry === 'adoption/acceptance.ts' ? ['pack', 'materials', 'manifest']
+    : entry.startsWith('adoption/') ? ['pack', 'materials'] : ['pack']
+  for (const mode of modes) {
     test(entry + ' retains ' + mode + ' initialization failure and its report', t => {
       const root = mkdtempSync(join(tmpdir(), 'seed-initialization-'))
       t.after(() => rmSync(root, { recursive: true, force: true }))

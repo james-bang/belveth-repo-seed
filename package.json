@@ -55,6 +55,8 @@
     "test": "node tests/acceptance/tools.ts",
     "prepack": "pnpm run build",
     "test:all": "node tests/acceptance/all.ts",
+    "test:journeys": "node tests/acceptance/journeys.ts",
+    "test:agent": "node tests/acceptance/journeys.ts --agent",
     "test:domains": "vitest run",
     "test:acceptance:adoption": "node tests/acceptance/adoption/acceptance.ts",
     "test:acceptance:notes": "node tests/acceptance/adoption/notes-languages.ts",
