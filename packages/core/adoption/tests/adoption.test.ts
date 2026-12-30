@@ -1,0 +1,148 @@
+import { describe, expect, it } from 'vitest';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import {
+  applyAdoptionPlan,
+  planAdoption,
+  probeHost,
+  readHostLockfile,
+  readHostProfile,
+  runDoctor,
+  type SeedPackage,
+} from '../src/index.ts';
+
+function makeFixturePackage(managedBody: string, slotBody: string, starterBody: string): SeedPackage {
+  return {
+    id: 'instructions/root',
+    title: 'Root instructions',
+    summary: 'Test package',
+    default: true,
+    upstreamSyncedSha: 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc',
+    render: () => [
+      { zone: 'managed', path: '.agents/skills/seed-demo/SKILL.md', content: managedBody },
+      { zone: 'slotted', path: 'AGENTS.md', markerId: 'entry', content: slotBody },
+      { zone: 'host-owned', path: '.agents/local/rules.md', content: starterBody },
+    ],
+  };
+}
+
+describe('@belveth/seed-core-adoption', () => {
+  it('probes a Python CLI repo with existing docs/adr without inventing node commands', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-probe-py-'));
+    try {
+      mkdirSync(join(dir, 'docs/adr'), { recursive: true });
+      mkdirSync(join(dir, 'tests'), { recursive: true });
+      writeFileSync(
+        join(dir, 'pyproject.toml'),
+        '[project]\nname = "demo"\n[project.scripts]\ndemo = "demo:main"\n[tool.ruff]\n[tool.pytest.ini_options]\n',
+      );
+
+      const profile = probeHost(dir, { bundles: ['default'], packages: ['instructions/root'] });
+      expect(profile.host.stack).toEqual(['python']);
+      expect(profile.host.topology).toBe('single-package');
+      expect(profile.host.app_kind).toEqual(['cli']);
+      expect(profile.host.commands.lint).toEqual({ status: 'configured', cmd: 'ruff check .' });
+      expect(profile.host.commands.test_unit).toEqual({ status: 'configured', cmd: 'pytest' });
+      expect(profile.host.commands.verify_entry.status).toBe('unconfigured');
+      expect(profile.host.existing_homes.decisions).toBe('docs/adr');
+      expect(profile.options.notes_mode).toBe('existing-adr');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('fast-forwards managed skills and updates slots on upgrade while preserving host prose and host-owned rules', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-upgrade-'));
+    try {
+      writeFileSync(join(dir, 'AGENTS.md'), '# Host Rules\n\nNever drop production tables.\n');
+      const profile = probeHost(dir, { bundles: ['default'], packages: ['instructions/root'] });
+
+      const v1 = makeFixturePackage('# Skill v1\n', 'Slot v1', '# Starter v1\n');
+      const initPlan = planAdoption({
+        repoRoot: dir,
+        seedVersion: '2.0.0-alpha.0',
+        profile,
+        packages: [v1],
+        mode: 'init',
+      });
+      applyAdoptionPlan(dir, initPlan);
+
+      // Host customizes its host-owned local rules
+      writeFileSync(join(dir, '.agents/local/rules.md'), '# Host Custom Rules\n- Always verify exit code.\n');
+
+      // Upstream updates managed skill, slot block, and starter template
+      const v2 = makeFixturePackage('# Skill v2\n', 'Slot v2', '# Starter v2\n');
+      const loadedProfile = readHostProfile(dir)!;
+      const loadedLock = readHostLockfile(dir)!;
+
+      const upgradePlan = planAdoption({
+        repoRoot: dir,
+        seedVersion: '2.0.0-alpha.1',
+        profile: loadedProfile,
+        lockfile: loadedLock,
+        packages: [v2],
+        mode: 'upgrade',
+        advise: true,
+      });
+
+      expect(upgradePlan.hasConflicts).toBe(false);
+      expect(upgradePlan.operations).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ action: 'update', path: '.agents/skills/seed-demo/SKILL.md' }),
+          expect.objectContaining({ action: 'update-slot', path: 'AGENTS.md' }),
+          expect.objectContaining({ action: 'preserve', path: '.agents/local/rules.md' }),
+          expect.objectContaining({ action: 'advisory', path: '.agents/local/rules.md' }),
+        ]),
+      );
+
+      applyAdoptionPlan(dir, upgradePlan);
+      expect(readFileSync(join(dir, '.agents/skills/seed-demo/SKILL.md'), 'utf8')).toBe('# Skill v2\n');
+      expect(readFileSync(join(dir, '.agents/local/rules.md'), 'utf8')).toContain('Always verify exit code.');
+      const agentsMd = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
+      expect(agentsMd).toContain('Never drop production tables.');
+      expect(agentsMd).toContain('Slot v2');
+      expect(agentsMd).not.toContain('Slot v1');
+
+      // Doctor passes with only unconfigured command warnings (no errors)
+      const doctor = runDoctor(dir, loadedProfile, readHostLockfile(dir));
+      expect(doctor.ok).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('flags a conflict instead of clobbering when a host edits a managed skill directly', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-conflict-'));
+    try {
+      const profile = probeHost(dir, { bundles: ['default'], packages: ['instructions/root'] });
+      const v1 = makeFixturePackage('# Skill v1\n', 'Slot v1', '# Starter v1\n');
+      applyAdoptionPlan(
+        dir,
+        planAdoption({ repoRoot: dir, seedVersion: '2.0.0-alpha.0', profile, packages: [v1], mode: 'init' }),
+      );
+
+      // Host directly edits managed skill
+      writeFileSync(join(dir, '.agents/skills/seed-demo/SKILL.md'), '# Host hacked skill\n');
+
+      const v2 = makeFixturePackage('# Skill v2\n', 'Slot v1', '# Starter v1\n');
+      const upgradePlan = planAdoption({
+        repoRoot: dir,
+        seedVersion: '2.0.0-alpha.1',
+        profile: readHostProfile(dir)!,
+        lockfile: readHostLockfile(dir)!,
+        packages: [v2],
+        mode: 'upgrade',
+      });
+
+      expect(upgradePlan.hasConflicts).toBe(true);
+      expect(upgradePlan.operations).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ action: 'conflict', path: '.agents/skills/seed-demo/SKILL.md' }),
+        ]),
+      );
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

@@ -11,6 +11,7 @@ BelVeth Repo Seed v2 packages the portable repository harness from DeepSeek Harn
 
 ## Commands
 
+- Build CLI (`dist/cli.js`): `pnpm run build`
 - Typecheck: `pnpm run typecheck`
 - Tests: `pnpm run test`
 - Validate upstream watchlist: `pnpm run verify:watchlist`

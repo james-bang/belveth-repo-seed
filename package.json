@@ -11,7 +11,11 @@
   "engines": {
     "node": ">=24"
   },
+  "bin": {
+    "repo-seed": "dist/cli.js"
+  },
   "scripts": {
+    "build": "esbuild packages/core/cli/src/index.ts --bundle --platform=node --format=esm --target=node24 --packages=external --banner:js=\"#!/usr/bin/env node\" --outfile=dist/cli.js && chmod +x dist/cli.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "sync:dsh": "tsx scripts/sync-dsh.ts",
