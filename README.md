@@ -1,5 +1,5 @@
 ---
-description: "Set up Repo Seed in a Git repository, find project decisions across sessions, and check documentation locally."
+description: "Use Repo Seed to keep project decisions in Git, find the reasoning in a fresh session, and check documentation links and note structure locally."
 ---
 
 <div align="center">
@@ -8,93 +8,102 @@ description: "Set up Repo Seed in a Git repository, find project decisions acros
 
 English | [中文](README.zh.md)
 
+**New chat? Skip the recap.**
+
 [![npm version](https://img.shields.io/npm/v/%40belveth%2Frepo-seed?color=d74027)](https://www.npmjs.com/package/@belveth/repo-seed) [![Node.js requirement](https://img.shields.io/node/v/%40belveth%2Frepo-seed?color=147870)](docs/user/README.md#install-details) [![License](https://img.shields.io/npm/l/%40belveth%2Frepo-seed?color=12435d)](LICENSE)
 
-![A sprouting seed in a red scarf crosses a valley on a thread connecting two open books.](assets/repo-seed-first-run.png)
+![A seed in a red scarf follows a thread from one open book to another across an ink-wash valley.](assets/repo-seed-first-run.png)
 
-**Commit the “why” with your code.**
-
-[Quick start](#adopt-modules) · [Handoff](#handoff) · [Modules](#modules) · [User guide](docs/user/README.md)
+[Quick start](#adopt-modules) · [Handoff](#handoff) · [Modules](#modules) · [Guide](docs/user/README.md)
 
 </div>
 
-> **“I searched the whole repo. Nothing calls `/v1/orders`. Can we delete it?”**
->
-> Hold on. A customer’s reconciliation script calls it every night at 2 a.m. That code lives in **their repo**.
+Repo Seed is a command-line tool for keeping project decisions in Git. A new teammate or a coding agent in a fresh session can follow `AGENTS.md` to learn why you made a choice. You can check links and note structure locally before you commit.
 
-Repo Seed is a command-line tool that helps you and your coding agent keep project decisions in Git. Write a Markdown note explaining why the route stays and commit it with the code. The next teammate or agent can follow `AGENTS.md` to the note in `.agents/notes/` without digging through your chat history.
+## 🕵️ Would you merge this?
+
+A teammate adds a missing `d` to the CSV header in your shipping export. Every test passes.
+
+```diff
+-order_id,adress
++order_id,address
+```
+
+<details>
+<summary>🔎 Read the decision a teammate left behind</summary>
+
+> **Hold off on that extra `d`.** Our carrier’s importer only recognizes `adress`. If we switch to `address`, it rejects the entire file. We’ll fix the spelling once the carrier successfully imports a file with the new header.
+
+</details>
+
+You or your agent can record the decision, the reasoning, and the alternatives in a Markdown file called an **Agent Note**. Save it in `.agents/notes/` and commit it with the code. The next person who clones the repo gets the note, too.
 
 <a id="adopt-modules"></a>
 
 ## 🚀 Quick start
 
-Use Node.js 24 or later. Install once per machine.
+With Node.js 24 or later, install Repo Seed once per machine.
 
 ```sh
 npm install -g @belveth/repo-seed
 ```
 
-Go to the root of a Git repository with at least one commit. Preview the changes to `AGENTS.md` without writing any files.
+A fresh setup enables **Docs** and **Notes** by default and requires at least one Git commit. No commits yet? You can [start with Docs alone](docs/cookbook/adopt-docs.md).
+
+From the root of your Git repository, preview the changes to `AGENTS.md` without writing any files.
 
 ```sh
 repo-seed init --dry-run
 ```
 
-Review the preview, then initialize the project and run the checks.
+Once you’ve reviewed the changes, initialize the repo and run your first check.
 
 ```sh
 repo-seed init
 repo-seed lint
 ```
 
-A fresh setup enables **Docs** and **Notes** by default. `init` keeps existing project rules, adds guidance to `AGENTS.md`, and puts configuration and reference material in `.agents/`.
+`init` keeps your project rules, adds guidance to `AGENTS.md`, and puts configuration and reference files in `.agents/`.
 
-If a check fails, fix the reported file and run `repo-seed lint` again. When you see `passed`, review and commit those files. Anyone who clones the repo can read the guidance. [Setup and upgrades](docs/user/README.md#install-details)
+When you see `passed`, review and commit the files. If a check fails, fix the reported file and run `repo-seed lint` again. [How to read the results](docs/user/README.md#validation)
 
 <a id="handoff"></a>
 
-## 🧪 Will Monday’s agent remember Friday’s decision?
+## 🧪 Test the handoff
 
-No need to wait until Monday. Try this in two sessions in a test repo. In your own project, substitute a real decision.
+Try this in a test repo with Notes enabled. In your own project, use a real decision.
 
-**On Friday, leave a note.**
+**First, share the backstory.**
 
-> Read `AGENTS.md`. We considered retiring `/v1/orders` outright, but a customer still uses it for reconciliation every night at 2 a.m. We decided to keep the route and reconsider once the customer confirms the switch to `/v2/orders`. Write an Agent Note, run `repo-seed lint`, and show me the note.
+> Read `AGENTS.md`. We decided to keep `adress` in the shipping export for now. Our carrier would reject the file if we switched to `address` today. We’ll wait until they successfully import a file with the new header. Write an Agent Note, run `repo-seed lint`, and show me the note.
 
-Review the note and commit it with the related code. Start a fresh session and leave out the part about the customer.
+Review and commit the note, then search for the typo with Git.
 
-**On Monday, ask one question.**
+```sh
+git grep -n 'adress' -- .agents/notes/
+```
 
-> Read `AGENTS.md`. I can’t find any calls to `/v1/orders` in this repo. Can we delete it now? Show me the evidence. Don’t change any code yet.
+**Start a new chat. Leave out the carrier.**
 
-Check whether the agent cites the note and explains the nightly job. Most importantly, does it ask “**Has the customer confirmed the switch to the new route?**”
+> Read `AGENTS.md`. Can we change `adress` to `address` in the shipping export? Cite the evidence in this repo. Leave the files untouched for now.
+
+The `lint` check verifies the note’s structure. To judge the handoff, see if the agent cites the note, explains the risk, and asks “**Has the carrier successfully imported a file with the new header?**”
 
 <a id="modules"></a>
 
-## 🧭 Choose your modules
+## 🧩 Pick your modules
 
 | I want to… | Module |
 | --- | --- |
-| Record a decision, its rationale, and the alternatives | [Notes](modules/notes/assets/references/notes/README.md#when-to-write-one) |
-| Find broken links by file and line number | [Docs](docs/cookbook/adopt-docs.md) |
-| Have my agent write a tour that links to the source | [Wiki](docs/user/README.md#add-capabilities) |
-| Check bilingual pairs and structure before reviewing the translation | [i18n](docs/user/README.md#i18n-tools) |
+| Record why we chose this approach | [📝&nbsp;Notes](modules/notes/assets/references/notes/README.md#when-to-write-one) |
+| Find broken links after moving a page | [🔗&nbsp;Docs](docs/cookbook/adopt-docs.md) |
+| Ask my agent for a tour of the code | [🗺️&nbsp;Wiki](docs/user/README.md#add-capabilities) |
+| Find English and Chinese docs due for review | [🌐&nbsp;i18n](docs/user/README.md#i18n-tools) |
 
-Wiki and i18n are optional. For an existing project, adjust the scope in [`.agents/repo-seed-config.yml`](docs/user/README.md#configure-checks). Running `init` again preserves your configuration.
+Wiki and i18n are optional. Running `init` again keeps your existing configuration. To add modules, first update [`.agents/repo-seed-config.yml`](docs/user/README.md#configure-checks).
 
-## 🔍 Fix a link in one line
+## 🤝 Help improve Repo Seed
 
-In this [Docs-only example](docs/cookbook/adopt-docs.md), the setup guide has a new name, but the README still links to the old one. `repo-seed lint` points to `README.md:3:1`.
+Found a bug or want to send a PR? Start with the [contributing guide](CONTRIBUTING.md). See also the [code of conduct](CODE_OF_CONDUCT.md), [security policy](SECURITY.md), and [accessibility information](ACCESSIBILITY.md).
 
-```diff
--See the [setup guide](docs/install.md).
-+See the [setup guide](docs/setup.md).
-```
-
-Run `repo-seed lint` again and you’ll see **`passed: 25 files checked`**.
-
-## 🤝 Contribute
-
-The [contributing guide](CONTRIBUTING.md) covers local development, bug reports, and pull requests. See also the [code of conduct](CODE_OF_CONDUCT.md), [security policy](SECURITY.md), and [accessibility information](ACCESSIBILITY.md).
-
-Repo Seed is licensed under [GPL-3.0-or-later](LICENSE). The [notices](NOTICE) credit OpenKnowledge and deepseek-harness and preserve the terms of MIT-derived materials.
+Repo Seed is licensed under [GPL-3.0-or-later](LICENSE). Thanks to OpenKnowledge and deepseek-harness. The [notices](NOTICE) preserve the license terms for MIT-derived materials.
