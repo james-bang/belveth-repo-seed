@@ -44,6 +44,7 @@ export interface CheckContext {
   readonly profile: HostProfile;
   readonly targetPath?: string;
   readonly baseCommit?: string;
+  readonly cached?: boolean;
 }
 
 export interface SeedCheck {
@@ -65,6 +66,7 @@ export interface HookContribution {
   readonly name: string;
   readonly command: string;
   readonly glob?: string;
+  readonly alwaysRun?: boolean;
   readonly description: string;
 }
 

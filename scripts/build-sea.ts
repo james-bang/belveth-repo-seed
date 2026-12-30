@@ -1,6 +1,7 @@
-import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
+import { build } from 'esbuild';
 
 const REPO_ROOT = resolve(import.meta.dirname, '..');
 const DIST_DIR = resolve(REPO_ROOT, 'dist');
@@ -23,27 +24,19 @@ function runChecked(cmd: string, args: readonly string[], label: string): void {
   }
 }
 
-function main(): void {
+async function main(): Promise<void> {
   mkdirSync(DIST_DIR, { recursive: true });
 
-  // 1. Bundle all runtime dependencies into a single CommonJS file for Node SEA.
-  const esbuildBin = resolve(
-    REPO_ROOT,
-    'node_modules/.bin',
-    process.platform === 'win32' ? 'esbuild.cmd' : 'esbuild',
-  );
-  runChecked(
-    esbuildBin,
-    [
-      'packages/core/cli/src/bin.ts',
-      '--bundle',
-      '--platform=node',
-      '--format=cjs',
-      '--target=node24',
-      `--outfile=${SEA_BUNDLE}`,
-    ],
-    'esbuild SEA bundle',
-  );
+  // 1. Bundle all runtime dependencies into a single CommonJS file via esbuild JS API
+  //    (avoids spawning .cmd wrappers on Windows).
+  await build({
+    entryPoints: [resolve(REPO_ROOT, 'packages/core/cli/src/bin.ts')],
+    bundle: true,
+    platform: 'node',
+    format: 'cjs',
+    target: 'node24',
+    outfile: SEA_BUNDLE,
+  });
 
   // 2. Build standalone executable via Node's built-in --build-sea (Node >= 25.5 / 26).
   const seaConfig = {
@@ -64,6 +57,10 @@ function main(): void {
   if (process.platform !== 'win32') {
     chmodSync(BINARY_PATH, 0o755);
   }
+  // macOS Apple Silicon requires ad-hoc signing before executing a SEA binary.
+  if (process.platform === 'darwin') {
+    runChecked('codesign', ['--sign', '-', BINARY_PATH], 'codesign ad-hoc');
+  }
 
   // 3. Smoke-verify the standalone binary directly (zero Node invocation wrapper).
   const smoke = spawnSync(BINARY_PATH, ['--version'], {
@@ -83,4 +80,7 @@ function main(): void {
   );
 }
 
-main();
+void main().catch((error: unknown) => {
+  process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+  process.exitCode = 1;
+});

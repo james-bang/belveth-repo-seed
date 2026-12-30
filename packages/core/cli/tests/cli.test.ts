@@ -328,7 +328,7 @@ describe('@belveth/seed-core-cli end-to-end (built dist/cli.js)', () => {
     }
   });
 
-  it('dogfoods monorepo/workspace and release/packaging checks on belveth-repo-seed itself', () => {
+  it('dogfoods monorepo/workspace, release/packaging, and full repo-seed init + lint on belveth-repo-seed itself', () => {
     const profile = probeHost(REPO_ROOT, {
       bundles: ['default', 'monorepo', 'oss-release'],
       packages: ['monorepo/workspace', 'release/packaging'],
@@ -337,5 +337,32 @@ describe('@belveth/seed-core-cli end-to-end (built dist/cli.js)', () => {
     expect(checkDocOwnership({ repoRoot: REPO_ROOT, profile }).status).toBe('passed');
     expect(checkPackageLicenses({ repoRoot: REPO_ROOT, profile }).status).toBe('passed');
     expect(checkPackedManifest({ repoRoot: REPO_ROOT, profile }).status).toBe('passed');
+
+    // Run real init + lint against a clean working-tree copy of belveth-repo-seed itself -> 0 findings
+    const copyDir = mkdtempSync(join(tmpdir(), 'seed-self-dogfood-'));
+    try {
+      const tracked = runGit(REPO_ROOT, ['ls-files', '-z'], 'list tracked files')
+        .toString('utf8')
+        .split('\0')
+        .filter(Boolean);
+      for (const rel of tracked) {
+        const src = join(REPO_ROOT, rel);
+        if (!existsSync(src)) continue;
+        const stat = lstatSync(src);
+        if (stat.isSymbolicLink() || !stat.isFile()) continue;
+        const dst = join(copyDir, rel);
+        mkdirSync(dirname(dst), { recursive: true });
+        writeFileSync(dst, readFileSync(src));
+      }
+
+      const initRes = runBuiltCli(['init'], copyDir);
+      expect(initRes.status).toBe(0);
+      const lintRes = runBuiltCli(['lint', '--json'], copyDir);
+      expect(lintRes.status).toBe(0);
+      const lintJson = JSON.parse(lintRes.stdout) as { status: string };
+      expect(lintJson.status).toBe('passed');
+    } finally {
+      rmSync(copyDir, { recursive: true, force: true });
+    }
   });
 });

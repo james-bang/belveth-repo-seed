@@ -7,7 +7,7 @@ import {
   type SeedCheckResult,
   type SeedPackage,
 } from '../../../core/adoption/src/index.ts';
-import { runGit } from '../../../util/git/src/index.ts';
+import { cleanGitEnv, runGit, spawnGit } from '../../../util/git/src/index.ts';
 export {
   isDocsOnlyChangeScope,
   runUnifiedGates,
@@ -58,14 +58,15 @@ export function computeChangeScope(repoRoot: string, baseRef: string, headRef = 
     .toString('utf8')
     .trim();
 
+  // Use --no-renames so renames (e.g. `git mv main.js README.md`) report BOTH old and new paths.
   const committed = splitNullPaths(
-    runGit(repoRoot, ['diff', '--name-only', '-z', mergeBase, headSha], 'list committed paths'),
+    runGit(repoRoot, ['diff', '--no-renames', '--name-only', '-z', mergeBase, headSha], 'list committed paths'),
   );
   const staged = splitNullPaths(
-    runGit(repoRoot, ['diff', '--cached', '--name-only', '-z'], 'list staged paths'),
+    runGit(repoRoot, ['diff', '--no-renames', '--cached', '--name-only', '-z'], 'list staged paths'),
   );
   const unstaged = splitNullPaths(
-    runGit(repoRoot, ['diff', '--name-only', '-z'], 'list unstaged paths'),
+    runGit(repoRoot, ['diff', '--no-renames', '--name-only', '-z'], 'list unstaged paths'),
   );
   const untracked = splitNullPaths(
     runGit(repoRoot, ['ls-files', '--others', '--exclude-standard', '-z'], 'list untracked paths'),
@@ -83,6 +84,32 @@ export function computeChangeScope(repoRoot: string, baseRef: string, headRef = 
     unstaged,
     untracked,
   };
+}
+
+/**
+ * Resolve a best-effort pre-push base ref when `--auto-base` is requested:
+ * prefers tracking upstream (`@{upstream}`), then `origin/<defaultBranch>`,
+ * then `<defaultBranch>` (when distinct from HEAD), then `HEAD~1`.
+ */
+export function resolveAutoBaseRef(repoRoot: string, defaultBranch: string): string | undefined {
+  const env = cleanGitEnv(repoRoot);
+  const headRes = spawnGit(['-C', repoRoot, 'rev-parse', '--verify', 'HEAD^{commit}'], { env });
+  if (headRes.error || headRes.status !== 0) return undefined;
+  const headSha = headRes.stdout.toString('utf8').trim();
+
+  const resolveCommit = (ref: string): string | undefined => {
+    const res = spawnGit(['-C', repoRoot, 'rev-parse', '--verify', `${ref}^{commit}`], { env });
+    if (res.error || res.status !== 0) return undefined;
+    return res.stdout.toString('utf8').trim();
+  };
+
+  for (const candidate of ['@{upstream}', `origin/${defaultBranch}`, defaultBranch, 'HEAD~1']) {
+    const sha = resolveCommit(candidate);
+    if (sha && sha !== headSha) {
+      return candidate;
+    }
+  }
+  return undefined;
 }
 
 /** Run all checks registered by active packages and aggregate diagnostics. */
@@ -200,15 +227,22 @@ export const verificationGatesPackage: SeedPackage = {
       id: 'gates-fast-pre-push',
       stage: 'pre-push',
       name: 'repo-seed fast gates',
-      command: 'repo-seed gates --mode fast',
-      description: 'Run Repo Seed harness checks and fast host gates before pushing',
+      alwaysRun: true,
+      command: 'repo-seed gates --mode fast --auto-base',
+      description: 'Run Repo Seed harness checks and fast host gates against outgoing commits before pushing',
     },
   ],
   ciSteps: [
     {
       id: 'repo-seed-gates-ci',
       name: 'Run Repo Seed CI gates',
-      run: 'repo-seed gates --mode ci --base "${BASE_SHA:-HEAD~1}"',
+      run: [
+        'if [ -n "${BASE_SHA:-}" ] && [ "${BASE_SHA}" != "0000000000000000000000000000000000000000" ]; then',
+        '  repo-seed gates --mode ci --base "${BASE_SHA}"',
+        'else',
+        '  repo-seed gates --mode ci',
+        'fi',
+      ].join('\n'),
       description: 'Run all built-in Repo Seed checks and configured host commands in CI',
     },
   ],

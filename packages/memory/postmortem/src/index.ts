@@ -56,10 +56,30 @@ export function checkPostmortemStructure(ctx: CheckContext): SeedCheckResult {
     .filter((f) => f !== 'README.md' && !f.endsWith('/README.md') && f !== 'AGENTS.md' && !f.endsWith('/AGENTS.md'))
     .sort();
 
+function stripFencedCode(markdown: string): string {
+  const lines = markdown.split(/\r?\n/);
+  let fence: string | undefined;
+  const kept: string[] = [];
+  for (const line of lines) {
+    const trimmed = line.trimStart();
+    if (!fence) {
+      const m = /^(`{3,}|~{3,})/.exec(trimmed);
+      if (m) {
+        fence = m[1]![0]!.repeat(m[1]!.length);
+        continue;
+      }
+      kept.push(line);
+    } else if (trimmed.startsWith(fence)) {
+      fence = undefined;
+    }
+  }
+  return kept.join('\n');
+}
+
   const diagnostics: CheckDiagnostic[] = [];
   for (const rel of files) {
     const repoRel = `${baseRel}/${rel}`;
-    const content = readFileSync(resolve(ctx.repoRoot, repoRel), 'utf8');
+    const content = stripFencedCode(readFileSync(resolve(ctx.repoRoot, repoRel), 'utf8'));
     if (!/^##\s+Root Cause\b/im.test(content)) {
       diagnostics.push({
         file: repoRel,

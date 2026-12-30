@@ -171,12 +171,25 @@ async function main(): Promise<void> {
     return;
   }
 
-  const shimDir = mkdtempSync(join(tmpdir(), 'seed-eval-bin-'));
-  symlinkSync(DEFAULT_DIST_CLI, join(shimDir, 'repo-seed'));
-  const pathSep = process.platform === 'win32' ? ';' : ':';
-  const augmentedPath = `${shimDir}${pathSep}${process.env.PATH ?? ''}`;
+  let shimDir: string | undefined;
+  let augmentedPath = process.env.PATH ?? '';
 
   try {
+    if (opts.agentCmd) {
+      shimDir = mkdtempSync(join(tmpdir(), 'seed-eval-bin-'));
+      if (process.platform === 'win32') {
+        writeFileSync(
+          join(shimDir, 'repo-seed.cmd'),
+          `@echo off\r\n"${process.execPath}" "${DEFAULT_DIST_CLI}" %*\r\n`,
+          'utf8',
+        );
+      } else {
+        symlinkSync(DEFAULT_DIST_CLI, join(shimDir, 'repo-seed'));
+      }
+      const pathSep = process.platform === 'win32' ? ';' : ':';
+      augmentedPath = `${shimDir}${pathSep}${augmentedPath}`;
+    }
+
     const report = await runAbComparison({
       scenario,
       execute: (repoDir, prompt) => {
@@ -202,7 +215,9 @@ async function main(): Promise<void> {
       process.stdout.write(`Scenario: ${report.scenarioId}\n${fmt(report.baseline)}\n${fmt(report.adopted)}\n`);
     }
   } finally {
-    rmSync(shimDir, { recursive: true, force: true });
+    if (shimDir) {
+      rmSync(shimDir, { recursive: true, force: true });
+    }
   }
 }
 

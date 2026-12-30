@@ -48,7 +48,7 @@ describe('@belveth/seed-release-packaging', () => {
 
       writeFileSync(
         join(dir, 'package.json'),
-        JSON.stringify({ name: 'cli', license: 'MIT', bin: { cli: 'dist/cli.js' }, files: ['dist/cli.js', 'README.md'] }),
+        JSON.stringify({ name: 'cli', license: 'MIT', bin: { cli: 'dist/cli.js' }, files: ['dist/**/*.js', 'README.md'] }),
       );
       expect(checkPackedManifest({ repoRoot: dir, profile }).status).toBe('passed');
     } finally {

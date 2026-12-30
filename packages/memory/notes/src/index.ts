@@ -142,7 +142,19 @@ export function checkAgentNoteClassification(ctx: CheckContext): SeedCheckResult
       });
     }
 
-    const parsed = parseFrontmatter(readFileSync(resolve(ctx.repoRoot, repoRel), 'utf8'));
+    let parsed: ReturnType<typeof parseFrontmatter>;
+    try {
+      parsed = parseFrontmatter(readFileSync(resolve(ctx.repoRoot, repoRel), 'utf8'));
+    } catch (error) {
+      diagnostics.push({
+        file: repoRel,
+        line: 1,
+        column: 1,
+        code: 'notes/invalid-frontmatter',
+        message: `Malformed YAML frontmatter: ${error instanceof Error ? error.message : String(error)}`,
+      });
+      continue;
+    }
     if (!parsed.data) {
       diagnostics.push({
         file: repoRel,
@@ -376,6 +388,7 @@ export function checkAgentNoteFormat(ctx: CheckContext): SeedCheckResult {
 
     const hasAlternatives = headingSet.has('## Alternatives considered');
     const grandfatherEntry = proseLines.find((entry) => entry.text.trim() === GRANDFATHER_COMMENT);
+    const datePrefix = /^(\d{4}-\d{2}-\d{2})-/.exec(parts[2] ?? '')?.[1];
     if (hasAlternatives && grandfatherEntry) {
       diagnostics.push({
         file: repoRel,
@@ -391,6 +404,14 @@ export function checkAgentNoteFormat(ctx: CheckContext): SeedCheckResult {
         column: 1,
         code: 'notes/missing-alternatives',
         message: 'Active note must include "## Alternatives considered" (or pre-format grandfather comment)',
+      });
+    } else if (grandfatherEntry && datePrefix && datePrefix >= '2026-07-05') {
+      diagnostics.push({
+        file: repoRel,
+        line: grandfatherEntry.line,
+        column: 1,
+        code: 'notes/expired-grandfather-comment',
+        message: `The pre-format grandfather comment is only valid for Agent Notes dated before 2026-07-05 (got ${datePrefix})`,
       });
     }
 
@@ -451,17 +472,17 @@ export const memoryNotesPackage: SeedPackage = {
       id: 'archived-agent-notes-pre-commit',
       stage: 'pre-commit',
       name: 'archived agent notes',
-      glob: '.agents/notes/archived/**',
+      alwaysRun: true,
       command: 'repo-seed lint',
-      description: 'Block mutations to frozen archived Agent Notes before commit',
+      description: 'Block edits and deletions of frozen archived Agent Notes before commit',
     },
     {
       id: 'archived-agent-notes-pre-merge',
       stage: 'pre-merge-commit',
       name: 'archived agent notes',
-      glob: '.agents/notes/archived/**',
+      alwaysRun: true,
       command: 'repo-seed lint',
-      description: 'Block mutations to frozen archived Agent Notes during merge commits',
+      description: 'Block edits and deletions of frozen archived Agent Notes during merge commits',
     },
   ],
 };

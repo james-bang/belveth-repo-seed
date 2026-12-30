@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { probeHost, type HostProfile } from '../../../core/adoption/src/index.ts';
 import { runGit } from '../../../util/git/src/index.ts';
-import { computeChangeScope, isDocsOnlyChangeScope, runUnifiedGates } from '../src/index.ts';
+import { computeChangeScope, isDocsOnlyChangeScope, resolveAutoBaseRef, runUnifiedGates } from '../src/index.ts';
 
 describe('@belveth/seed-verification-gates', () => {
   it('separates committed, staged, unstaged, and untracked paths accurately', () => {
@@ -121,6 +121,40 @@ describe('@belveth/seed-verification-gates', () => {
       expect(failedRun.steps.find((s) => s.id === 'host:lint')?.exitCode).toBe(1);
       // failFast stopped before test_unit
       expect(failedRun.steps.find((s) => s.id === 'host:test_unit')).toBeUndefined();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps old path on git mv source->README.md, treats docs/code.ts as non-doc, and resolves auto-base', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-gates-mv-'));
+    try {
+      runGit(dir, ['init', '-b', 'main'], 'git init');
+      writeFileSync(join(dir, 'main.js'), 'export const x = 1;\n');
+      runGit(dir, ['add', '-A'], 'git add');
+      runGit(dir, ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-m', 'init'], 'commit');
+
+      // git mv main.js README.md must still include main.js so fast mode does NOT skip tests
+      runGit(dir, ['mv', 'main.js', 'README.md'], 'git mv');
+      const scope = computeChangeScope(dir, 'HEAD', 'HEAD');
+      expect(scope.staged).toContain('main.js');
+      expect(scope.staged).toContain('README.md');
+      expect(isDocsOnlyChangeScope(scope)).toBe(false);
+
+      // docs/code.ts must NOT be classified as docs-only
+      expect(
+        isDocsOnlyChangeScope({
+          ...scope,
+          committed: [],
+          staged: ['docs/code.ts'],
+          unstaged: [],
+          untracked: [],
+        }),
+      ).toBe(false);
+
+      // Commit on main -> resolveAutoBaseRef falls back to HEAD~1 so pre-push inspects outgoing commit
+      runGit(dir, ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-m', 'rename'], 'commit rename');
+      expect(resolveAutoBaseRef(dir, 'main')).toBe('HEAD~1');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

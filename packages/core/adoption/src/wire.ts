@@ -26,6 +26,7 @@ export interface PlanWiringInput {
   readonly repoRoot: string;
   readonly profile: HostProfile;
   readonly packages: readonly SeedPackage[];
+  readonly seedVersion: string;
   readonly hooks?: HookProviderOption;
   readonly ci?: CiProviderOption;
   readonly force?: boolean;
@@ -128,7 +129,7 @@ function renderLefthookBody(hooks: readonly HookContribution[]): string {
     doc[stage] = {
       jobs: stageHooks.map((h) => ({
         name: h.name,
-        ...(h.glob ? { glob: h.glob } : {}),
+        ...(!h.alwaysRun && h.glob ? { glob: h.glob } : {}),
         run: h.command,
       })),
     };
@@ -136,13 +137,55 @@ function renderLefthookBody(hooks: readonly HookContribution[]): string {
   return stringifyYaml(doc, { lineWidth: 120 });
 }
 
-function globToPreCommitRegex(glob: string): string {
-  if (glob === '.agents/notes/archived/**') return '^\\.agents/notes/archived/';
-  const escaped = glob
-    .replace(/[.+^${}()|[\]\\]/g, '\\$&')
-    .replace(/\*\*/g, '.*')
-    .replace(/\*/g, '[^/]*');
-  return `^${escaped}$`;
+function escapeRegexLiteral(ch: string): string {
+  return /[.+^$()|[\]\\]/.test(ch) ? `\\${ch}` : ch;
+}
+
+/**
+ * Convert a POSIX glob (including `**`, `*`, `?`, and `{a,b}` brace groups)
+ * into a Python/pre-commit compatible regex in a single pass.
+ * Basename-only globs (no `/`) match files at any directory depth.
+ */
+export function globToPreCommitRegex(glob: string): string {
+  let out = '';
+  let i = 0;
+  while (i < glob.length) {
+    const ch = glob[i]!;
+    if (ch === '*') {
+      if (glob[i + 1] === '*') {
+        if (glob[i + 2] === '/') {
+          out += '(?:.*/)?';
+          i += 3;
+        } else {
+          out += '.*';
+          i += 2;
+        }
+      } else {
+        out += '[^/]*';
+        i += 1;
+      }
+      continue;
+    }
+    if (ch === '?') {
+      out += '[^/]';
+      i += 1;
+      continue;
+    }
+    if (ch === '{') {
+      const close = glob.indexOf('}', i + 1);
+      if (close !== -1) {
+        const inner = glob.slice(i + 1, close);
+        const parts = inner.split(',').map((part) => [...part].map(escapeRegexLiteral).join(''));
+        out += `(?:${parts.join('|')})`;
+        i = close + 1;
+        continue;
+      }
+    }
+    out += escapeRegexLiteral(ch);
+    i += 1;
+  }
+
+  return glob.includes('/') ? `^${out}$` : `(?:^|/)${out}$`;
 }
 
 function mapHookToPreCommitEntry(hook: HookContribution): Record<string, unknown> {
@@ -158,7 +201,7 @@ function mapHookToPreCommitEntry(hook: HookContribution): Record<string, unknown
     language: 'system',
     pass_filenames: false,
     stages: [stageMap[hook.stage]],
-    ...(hook.glob ? { files: globToPreCommitRegex(hook.glob) } : {}),
+    ...(hook.alwaysRun ? { always_run: true } : hook.glob ? { files: globToPreCommitRegex(hook.glob) } : {}),
   };
 }
 
@@ -174,7 +217,11 @@ function renderPreCommitBody(hooks: readonly HookContribution[]): string {
   return stringifyYaml(doc, { lineWidth: 120 });
 }
 
-function renderGithubWorkflowBody(profile: HostProfile, ciSteps: readonly CiStepContribution[]): string {
+function renderGithubWorkflowBody(
+  profile: HostProfile,
+  ciSteps: readonly CiStepContribution[],
+  seedVersion: string,
+): string {
   const defaultBranch = profile.host.default_branch;
   const steps: Array<Record<string, unknown>> = [
     {
@@ -212,14 +259,14 @@ function renderGithubWorkflowBody(profile: HostProfile, ciSteps: readonly CiStep
 
   steps.push({
     name: 'Install Repo Seed CLI',
-    run: 'npm install --global @belveth/repo-seed',
+    run: `npm install --global @belveth/repo-seed@${seedVersion}`,
   });
 
   for (const step of ciSteps) {
     steps.push({
       name: step.name,
       env: {
-        BASE_SHA: `\${{ github.event.pull_request.base.sha || github.event.before || 'origin/${defaultBranch}' }}`,
+        BASE_SHA: '${{ github.event.pull_request.base.sha || github.event.before || \'\' }}',
       },
       run: step.run,
     });
@@ -339,7 +386,24 @@ function planExistingLefthookExtension(repoRoot: string): WireFileOp {
   };
 }
 
-function planExistingPreCommitMerge(repoRoot: string, hooks: readonly HookContribution[]): WireFileOp {
+function stableJson(value: unknown): string {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(',')}]`;
+  const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b));
+  return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${stableJson(v)}`).join(',')}}`;
+}
+
+/**
+ * Merge Repo Seed hooks into an existing host `.pre-commit-config.yaml` strictly in place
+ * so host YAML anchors, aliases, comments, and custom hook IDs are preserved verbatim.
+ * Reports a conflict instead of overwriting if an existing entry with the same Repo Seed ID
+ * differs from the generated definition (unless `force` is passed).
+ */
+function planExistingPreCommitMerge(
+  repoRoot: string,
+  hooks: readonly HookContribution[],
+  force: boolean,
+): WireFileOp {
   const relPath = '.pre-commit-config.yaml';
   const full = assertInsideRepo(repoRoot, relPath);
   const existing = readFileSync(full, 'utf8');
@@ -380,9 +444,8 @@ function planExistingPreCommitMerge(repoRoot: string, hooks: readonly HookContri
   }
 
   const desiredHooks = hooks.map(mapHookToPreCommitEntry);
-  const desiredJson = JSON.stringify(desiredHooks);
 
-  let localRepoMap: ReturnType<typeof doc.createNode> | undefined;
+  let localRepoMap: unknown;
   for (const item of reposNode.items) {
     if (isMap(item) && item.get('repo') === 'local') {
       localRepoMap = item;
@@ -399,22 +462,44 @@ function planExistingPreCommitMerge(repoRoot: string, hooks: readonly HookContri
         reason: 'Existing local repo entry in .pre-commit-config.yaml has non-list "hooks"',
       };
     }
-    const existingHooks = (existingHooksNode.toJSON() as Array<Record<string, unknown>>) ?? [];
-    const currentSeedHooks = existingHooks.filter(
-      (h) => typeof h.id === 'string' && h.id.startsWith('repo-seed-'),
-    );
-    if (JSON.stringify(currentSeedHooks) === desiredJson) {
+
+    let changed = false;
+    for (const desired of desiredHooks) {
+      const desiredId = String(desired.id);
+      const existingIdx = existingHooksNode.items.findIndex(
+        (item) => isMap(item) && item.get('id') === desiredId,
+      );
+      if (existingIdx === -1) {
+        existingHooksNode.add(doc.createNode(desired));
+        changed = true;
+      } else {
+        const existingNode = existingHooksNode.items[existingIdx];
+        const existingObj = isMap(existingNode) ? existingNode.toJSON() : undefined;
+        if (stableJson(existingObj) === stableJson(desired)) {
+          continue;
+        }
+        if (!force) {
+          return {
+            action: 'conflict',
+            path: relPath,
+            reason: `Hook "${desiredId}" in .pre-commit-config.yaml differs from Repo Seed definition (resolve manually or pass --force)`,
+          };
+        }
+        existingHooksNode.items[existingIdx] = doc.createNode(desired);
+        changed = true;
+      }
+    }
+
+    if (!changed) {
       return { action: 'preserve', path: relPath, reason: 'Repo Seed hooks already up to date in .pre-commit-config.yaml' };
     }
-    const preservedHostHooks = existingHooks.filter(
-      (h) => !(typeof h.id === 'string' && h.id.startsWith('repo-seed-')),
-    );
-    localRepoMap.set('hooks', [...preservedHostHooks, ...desiredHooks]);
   } else {
-    reposNode.add({
-      repo: 'local',
-      hooks: desiredHooks,
-    });
+    reposNode.add(
+      doc.createNode({
+        repo: 'local',
+        hooks: desiredHooks,
+      }),
+    );
   }
 
   const updated = doc.toString();
@@ -449,15 +534,15 @@ export function planWiring(input: PlanWiringInput): WirePlan {
   } else if (hookProvider === 'pre-commit' && hooks.length > 0) {
     const preCommitPath = assertInsideRepo(input.repoRoot, '.pre-commit-config.yaml');
     const body = renderPreCommitBody(hooks);
-    if (existsSync(preCommitPath) && !inspectManagedYaml(readFileSync(preCommitPath, 'utf8')).managed && !force) {
-      operations.push(planExistingPreCommitMerge(input.repoRoot, hooks));
+    if (existsSync(preCommitPath) && !inspectManagedYaml(readFileSync(preCommitPath, 'utf8')).managed) {
+      operations.push(planExistingPreCommitMerge(input.repoRoot, hooks, force));
     } else {
       operations.push(planManagedYamlFile(input.repoRoot, '.pre-commit-config.yaml', body, force));
     }
   }
 
   if (ciProvider === 'github' && ciSteps.length > 0) {
-    const workflowBody = renderGithubWorkflowBody(input.profile, ciSteps);
+    const workflowBody = renderGithubWorkflowBody(input.profile, ciSteps, input.seedVersion);
     operations.push(planManagedYamlFile(input.repoRoot, GITHUB_WORKFLOW_PATH, workflowBody, force));
   }
 

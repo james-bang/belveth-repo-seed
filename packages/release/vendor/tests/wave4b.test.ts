@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { probeHost } from '../../../core/adoption/src/index.ts';
+import { runGit } from '../../../util/git/src/index.ts';
 import { checkTranslationPairing } from '../../../docs/i18n/src/index.ts';
 import { checkMermaidBlocks } from '../../../docs/site/src/index.ts';
 import { checkRescopeVendor } from '../../../release/vendor/src/index.ts';
@@ -23,19 +24,32 @@ describe('Wave 4b optional packages', () => {
       );
 
       writeFileSync(join(dir, 'docs/guide.md'), '# Guide\n');
+      writeFileSync(join(dir, 'docs/guide.i18n.yaml'), '{}\n');
+      expect(checkTranslationPairing({ repoRoot: dir, profile }).diagnostics[0]?.code).toBe('i18n/empty-sidecar');
+
       writeFileSync(join(dir, 'docs/guide.i18n.yaml'), '/:\n  en: abcdef0123456789\n  zh: abcdef0123456789\n');
       expect(checkTranslationPairing({ repoRoot: dir, profile }).status).toBe('passed');
+
+      // --cached must catch staged .zh.md when .md is only untracked on disk
+      runGit(dir, ['init', '-b', 'main'], 'git init');
+      runGit(dir, ['add', 'docs/guide.zh.md'], 'stage zh only');
+      const cachedBad = checkTranslationPairing({ repoRoot: dir, profile, cached: true });
+      expect(cachedBad.status).toBe('findings');
+      expect(cachedBad.diagnostics[0]?.code).toBe('i18n/orphan-translation');
+
+      runGit(dir, ['add', 'docs/guide.md', 'docs/guide.i18n.yaml'], 'stage pair');
+      expect(checkTranslationPairing({ repoRoot: dir, profile, cached: true }).status).toBe('passed');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
   });
 
-  it('validates Mermaid diagram headers and catches malformed or unclosed blocks', () => {
+  it('validates Mermaid diagram headers across backtick and tilde fences', () => {
     const dir = mkdtempSync(join(tmpdir(), 'seed-site-'));
     try {
       writeFileSync(
         join(dir, 'README.md'),
-        '# Site\n\n```mermaid\nbogusDiagram\n  A --> B\n```\n',
+        '# Site\n\n~~~mermaid\nbogusDiagram\n  A --> B\n~~~\n',
       );
       const profile = probeHost(dir, { bundles: [], packages: ['docs/site'] });
       const bad = checkMermaidBlocks({ repoRoot: dir, profile });

@@ -67,19 +67,21 @@ export function checkMermaidBlocks(ctx: CheckContext): SeedCheckResult {
     filesChecked += 1;
 
     const lines = readFileSync(abs, 'utf8').split(/\r?\n/);
-    let inMermaid = false;
+    let fenceClose: string | undefined;
     let startLine = 0;
     let blockLines: string[] = [];
 
     for (let i = 0; i < lines.length; i += 1) {
       const line = lines[i] ?? '';
-      if (!inMermaid) {
-        if (/^```mermaid\s*$/i.test(line.trim())) {
-          inMermaid = true;
+      const trimmed = line.trim();
+      if (!fenceClose) {
+        const openMatch = /^(`{3,}|~{3,})mermaid\s*$/i.exec(trimmed);
+        if (openMatch) {
+          fenceClose = openMatch[1]![0]!.repeat(openMatch[1]!.length);
           startLine = i + 1;
           blockLines = [];
         }
-      } else if (/^```\s*$/.test(line.trim())) {
+      } else if (trimmed === fenceClose || (trimmed.startsWith(fenceClose) && trimmed.replaceAll(fenceClose[0]!, '').length === 0)) {
         const meaningful = blockLines
           .map((l) => l.trim())
           .filter((l) => l.length > 0 && !l.startsWith('%%'));
@@ -112,19 +114,19 @@ export function checkMermaidBlocks(ctx: CheckContext): SeedCheckResult {
             });
           }
         }
-        inMermaid = false;
+        fenceClose = undefined;
       } else {
         blockLines.push(line);
       }
     }
 
-    if (inMermaid) {
+    if (fenceClose) {
       diagnostics.push({
         file: rel,
         line: startLine,
         column: 1,
         code: 'docs-site/unclosed-mermaid',
-        message: 'Unclosed ```mermaid code block',
+        message: `Unclosed ${fenceClose}mermaid code block`,
       });
     }
   }

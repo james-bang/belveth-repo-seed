@@ -13,7 +13,7 @@ describe('@belveth/seed-ui-client-ux', () => {
       const cssFile = join(dir, 'public/styles.css');
       writeFileSync(
         cssFile,
-        ':root { --accent: #0055ff !important; }\n.toolbar { min-width: 900px; display: flex; }\n',
+        ':root { --accent: #0055ff !important; }\n.toolbar { min-width: 900px; max-width: 100%; display: flex; }\n',
       );
       const profile = probeHost(dir, { bundles: ['web'], packages: ['ui/client-ux'] });
 
@@ -22,6 +22,11 @@ describe('@belveth/seed-ui-client-ux', () => {
       expect(bad.diagnostics.map((d) => d.code)).toEqual(
         expect.arrayContaining(['ui/token-important', 'ui/mobile-min-width-overflow']),
       );
+
+      // Scoped targetPath check on a clean sibling CSS file passes cleanly
+      writeFileSync(join(dir, 'public/clean.css'), '.ok { display: flex; }\n');
+      expect(checkCssSelectors({ repoRoot: dir, profile, targetPath: 'public/clean.css' }).status).toBe('passed');
+      expect(checkCssSelectors({ repoRoot: dir, profile, targetPath: 'public/missing.css' }).status).toBe('findings');
 
       writeFileSync(
         cssFile,

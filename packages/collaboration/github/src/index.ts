@@ -104,8 +104,8 @@ export const collaborationGithubPackage: SeedPackage = {
   summary: 'Evidence-based PR template, seed-pr-description, seed-merging-stacked-prs, and local GitHub workflow rules.',
   default: false,
   upstreamSyncedSha: SYNCED_SHA,
-  render(_ctx: RenderContext): readonly SeedArtifact[] {
-    return [
+  render(ctx: RenderContext): readonly SeedArtifact[] {
+    const artifacts: SeedArtifact[] = [
       {
         zone: 'managed',
         path: '.agents/skills/seed-pr-description/SKILL.md',
@@ -118,15 +118,18 @@ export const collaborationGithubPackage: SeedPackage = {
       },
       {
         zone: 'host-owned',
-        path: '.github/pull_request_template.md',
-        content: PR_TEMPLATE_STARTER,
-      },
-      {
-        zone: 'host-owned',
         path: '.agents/local/github-workflow.md',
         content: GITHUB_WORKFLOW_LOCAL,
       },
     ];
+    if (!existsSync(resolve(ctx.repoRoot, '.github/PULL_REQUEST_TEMPLATE.md'))) {
+      artifacts.push({
+        zone: 'host-owned',
+        path: '.github/pull_request_template.md',
+        content: PR_TEMPLATE_STARTER,
+      });
+    }
+    return artifacts;
   },
   checks: [{ id: 'pr-template', run: checkPrTemplate }],
 };

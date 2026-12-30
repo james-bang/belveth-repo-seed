@@ -1,5 +1,5 @@
 import { globSync, lstatSync, readFileSync } from 'node:fs';
-import { resolve, sep } from 'node:path';
+import { relative, resolve, sep } from 'node:path';
 import type {
   CheckContext,
   CheckDiagnostic,
@@ -37,7 +37,7 @@ description: "Audit and fix responsive layouts across mobile (375px), tablet, an
 Ensure layouts remain usable with zero unintended horizontal overflow across mobile (\`<= 480px\`, test at \`375px\`), tablet, and desktop viewports.
 
 ## Checklist
-1. Never apply uncapped \`min-width\` greater than \`480px\` to mobile-applicable selectors; either scope wide \`min-width\` inside \`@media (min-width: ...)\` or pair with \`max-width: 100%\`.
+1. Never apply a fixed \`min-width\` greater than \`480px\` to mobile-applicable selectors (in CSS, \`min-width\` overrides \`max-width\`); scope wide \`min-width\` inside \`@media (min-width: ...)\` or use \`width: min(900px, 100%)\`.
 2. Allow toolbars and action rows to wrap (\`flex-wrap: wrap\`) on narrow viewports so primary actions never clip off-screen.
 3. Verify \`document.documentElement.scrollWidth <= window.innerWidth\` at \`375px\` width on the real running app.
 4. Run \`repo-seed lint\` to execute the built-in \`css-selectors\` layout guard.
@@ -104,12 +104,65 @@ function lineNumberAt(text: string, index: number): number {
  * - `!important` inside CSS custom property (`--*`) declarations
  */
 export function checkCssSelectors(ctx: CheckContext): SeedCheckResult {
-  const files = globSync(['**/*.css'], {
-    cwd: ctx.repoRoot,
-    exclude: [...CSS_EXCLUDES, ...ctx.profile.checks.docs_ignore],
-  })
-    .map((m) => m.split(sep).join('/'))
-    .sort();
+  let files: string[];
+  if (ctx.targetPath) {
+    const absTarget = resolve(ctx.repoRoot, ctx.targetPath);
+    const relToRoot = relative(ctx.repoRoot, absTarget).split(sep).join('/');
+    if (relToRoot === '..' || relToRoot.startsWith('../')) {
+      return {
+        checkId: 'css-selectors',
+        status: 'findings',
+        filesChecked: 0,
+        diagnostics: [
+          {
+            file: ctx.targetPath,
+            line: 1,
+            column: 1,
+            code: 'css-selectors/outside-repo',
+            message: `Requested lint scope escapes repository root: ${ctx.targetPath}`,
+          },
+        ],
+      };
+    }
+    const stat = lstatSync(absTarget, { throwIfNoEntry: false });
+    if (!stat) {
+      return {
+        checkId: 'css-selectors',
+        status: 'findings',
+        filesChecked: 0,
+        diagnostics: [
+          {
+            file: ctx.targetPath,
+            line: 1,
+            column: 1,
+            code: 'css-selectors/missing-target',
+            message: `Requested lint path does not exist: ${ctx.targetPath}`,
+          },
+        ],
+      };
+    }
+    if (stat.isFile()) {
+      files = relToRoot.endsWith('.css') ? [relToRoot] : [];
+    } else {
+      const prefix = relToRoot === '' || relToRoot === '.' ? '' : relToRoot;
+      files = globSync(['**/*.css'], {
+        cwd: absTarget,
+        exclude: [...CSS_EXCLUDES, ...ctx.profile.checks.docs_ignore],
+      })
+        .map((m) => {
+          const normalized = m.split(sep).join('/');
+          return prefix ? `${prefix}/${normalized}` : normalized;
+        })
+        .sort();
+    }
+  } else {
+    files = globSync(['**/*.css'], {
+      cwd: ctx.repoRoot,
+      exclude: [...CSS_EXCLUDES, ...ctx.profile.checks.docs_ignore],
+    })
+      .map((m) => m.split(sep).join('/'))
+      .sort();
+  }
 
   if (files.length === 0) {
     return {
@@ -165,18 +218,19 @@ export function checkCssSelectors(ctx: CheckContext): SeedCheckResult {
         } else if (prelude.startsWith('@')) {
           walk(body, baseOffset + open + 1, appliesToMobile);
         } else if (appliesToMobile) {
-          const capped = /\bmax-width\s*:\s*(?:100%|100vw|min\()/i.test(body);
+          // In CSS, min-width overrides max-width, so a mobile-applicable fixed min-width > 480px
+          // always overflows narrow viewports unless scoped inside @media (min-width: ...).
           const minWRe = /\bmin-width\s*:\s*(\d+)px\b/gi;
           let m: RegExpExecArray | null;
           while ((m = minWRe.exec(body)) !== null) {
             const px = Number(m[1]);
-            if (px > 480 && !capped) {
+            if (px > 480) {
               diagnostics.push({
                 file: rel,
                 line: lineNumberAt(clean, baseOffset + open + 1 + m.index),
                 column: 1,
                 code: 'ui/mobile-min-width-overflow',
-                message: `Mobile-applicable selector "${prelude}" sets uncapped min-width: ${String(px)}px (> 480px); scope inside @media (min-width: ...) or pair with max-width: 100%`,
+                message: `Mobile-applicable selector "${prelude}" sets min-width: ${String(px)}px (> 480px); scope inside @media (min-width: ...) or use min(${String(px)}px, 100%)`,
               });
             }
           }

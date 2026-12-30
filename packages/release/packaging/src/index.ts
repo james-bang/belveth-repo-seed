@@ -1,5 +1,6 @@
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
+import picomatch from 'picomatch';
 import type {
   CheckContext,
   CheckDiagnostic,
@@ -57,10 +58,25 @@ Host-owned release verification guide. Repo Seed never overwrites this file on u
 4. Add an upgrade guide under \`docs/upgrade-guide/\` for any breaking change.
 `;
 
-/**
- * Verify upgrade guides under `docs/upgrade-guide/` carry valid frontmatter and migration sections
- * (DSH `verify-upgrade-guides.ts` equivalent).
- */
+function stripFencedCode(markdown: string): string {
+  const lines = markdown.split(/\r?\n/);
+  let fence: string | undefined;
+  const kept: string[] = [];
+  for (const line of lines) {
+    const trimmed = line.trimStart();
+    if (!fence) {
+      const m = /^(`{3,}|~{3,})/.exec(trimmed);
+      if (m) {
+        fence = m[1]![0]!.repeat(m[1]!.length);
+        continue;
+      }
+      kept.push(line);
+    } else if (trimmed.startsWith(fence)) {
+      fence = undefined;
+    }
+  }
+  return kept.join('\n');
+}
 export function checkUpgradeGuides(ctx: CheckContext): SeedCheckResult {
   const dir = resolve(ctx.repoRoot, 'docs/upgrade-guide');
   if (!existsSync(dir)) {
@@ -114,7 +130,7 @@ export function checkUpgradeGuides(ctx: CheckContext): SeedCheckResult {
         message: 'Upgrade guide must declare a non-empty "description" string',
       });
     }
-    if (!/^##\s+(?:Migration|Breaking changes)\b/im.test(parsed.body)) {
+    if (!/^##\s+(?:Migration|Breaking changes)\b/im.test(stripFencedCode(parsed.body))) {
       diagnostics.push({
         file: repoRel,
         line: 1,
@@ -216,7 +232,8 @@ export function checkPackedManifest(ctx: CheckContext): SeedCheckResult {
       const normalizedBin = rawBin.replace(/^\.\//, '');
       const covered = filesList.some((entry) => {
         const norm = entry.replace(/^\.\//, '').replace(/\/$/, '');
-        return normalizedBin === norm || normalizedBin.startsWith(`${norm}/`);
+        if (normalizedBin === norm || normalizedBin.startsWith(`${norm}/`)) return true;
+        return picomatch(norm, { dot: true })(normalizedBin);
       });
       if (!covered) {
         diagnostics.push({

@@ -47,6 +47,7 @@ export interface RunUnifiedGatesOptions {
 }
 
 const MAX_OUTPUT_CHARS = 4000;
+const HOST_CMD_MAX_BUFFER = 16 * 1024 * 1024;
 
 function trimOutput(stdout: string, stderr: string): string | undefined {
   const combined = [stdout.trim(), stderr.trim()].filter(Boolean).join('\n');
@@ -58,8 +59,10 @@ function trimOutput(stdout: string, stderr: string): string | undefined {
 function isDocOrHarnessPath(relPath: string): boolean {
   return (
     relPath.endsWith('.md') ||
-    relPath.startsWith('docs/') ||
-    relPath.startsWith('.agents/') ||
+    relPath.endsWith('.mdx') ||
+    relPath.endsWith('.i18n.yaml') ||
+    relPath === '.agents/repo-seed.yml' ||
+    relPath === '.agents/repo-seed.lock.json' ||
     relPath === 'CLAUDE.md' ||
     relPath === '.claude/skills'
   );
@@ -123,6 +126,7 @@ function runHostCommandStep(
     cwd: options.repoRoot,
     shell: true,
     encoding: 'utf8',
+    maxBuffer: HOST_CMD_MAX_BUFFER,
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   const durationMs = Date.now() - started;

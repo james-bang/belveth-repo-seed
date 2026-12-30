@@ -73,4 +73,6 @@ Repo Seed 是把 DeepSeek Harness（DSH）经过验证的仓库工程体系去�
 1. **切片 1–3（基础骨架与默认组合）**：极简 MIT 脚手架、`scripts/dsh-watchlist.yaml` + `scripts/sync-dsh.ts`、`core/{cli,adoption}`、`util/{git,markdown}`、`bundle/default`（6 个默认能力包）与 `test-support/evals`。
 2. **Wave 1（默认闭环补硬）**：补齐 `doc-refs`、`doc-standard-tests`、`agent-note-format` 检查，新增 `repo-seed gates` 统一门禁编排（`fast`/`ci`/`full`）与 `repo-seed wire` 非破坏式 Hook（`lefthook`/`pre-commit`）及 GitHub Actions 接线，并完成真实 Codex Fresh-Agent A/B 实测。
 3. **Wave 2–4（全量 18 能力包 + 4 组合包）**：实现全部 12 个按需包（`monorepo/workspace`、`collaboration/github`、`release/packaging`、`ui/client-ux`、`verification/snapshots`、`memory/postmortem`、`engineering/agent-tools`、`engineering/persistence`、`verification/benchmarks`、`docs/i18n`、`docs/site`、`release/vendor`）与 3 个叠加组合包（`bundle/monorepo`、`bundle/web`、`bundle/oss-release`），全量翻新 `dsh-watchlist.yaml` 状态并完成本仓 dogfooding。
-4. **Wave 5（单文件原生二进制与发布流水线）**：新增 `scripts/build-sea.ts`（`pnpm run build:binary` 基于 Node `--build-sea` 产出零依赖单文件可执行程序）与 `.github/workflows/{ci,release}.yml` 多平台发布工作流。
+4. **Wave 5（单文件原生二进制与发布流水线）**：新增 `scripts/build-sea.ts`（`pnpm run build:binary` 基于 esbuild JS API + Node `--build-sea` 产出零依赖单文件可执行程序，含 macOS ad-hoc 签名）与 `.github/workflows/{ci,release}.yml` 多平台发布工作流。
+
+> 说明：`scripts/dsh-watchlist.yaml` 追踪 DSH 上游的 108 个检查 ID（含 20 个 `skip` 和 88 个 `track`），用于持续同步分流；其中跨语言通用项以 22 个内建检查编译进 `repo-seed lint`，其余语言/构建/平台专属检查通过 `repo-seed gates` 委托给宿主原生工具链或各包内的规则配方执行。

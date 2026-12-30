@@ -21,6 +21,7 @@ import {
 } from '../../adoption/src/index.ts';
 import {
   computeChangeScope,
+  resolveAutoBaseRef,
   runGateChecks,
   runUnifiedGates,
   type GateMode,
@@ -297,7 +298,8 @@ export function buildCli(): Command {
     .description('Run built-in repository harness checks for active packages')
     .argument('[path]', 'Optional project-relative file or directory scope')
     .option('--base <commit>', 'Trusted pre-change Git commit for archived note verification')
-    .action((targetPath: string | undefined, opts: { base?: string }, cmd: Command) => {
+    .option('--cached', 'Inspect staged Git index entries where supported (e.g. translation-pairing)', false)
+    .action((targetPath: string | undefined, opts: { base?: string; cached?: boolean }, cmd: Command) => {
       const globals = cmd.optsWithGlobals<{ project: string; json?: boolean }>();
       const root = resolveProjectRoot(globals.project);
       const profile = readHostProfile(root);
@@ -308,7 +310,10 @@ export function buildCli(): Command {
 
       const enabled = new Set(profile.packages);
       const checks = ALL_PACKAGES.filter((p) => enabled.has(p.id)).flatMap((p) => p.checks ?? []);
-      const summary = runGateChecks({ repoRoot: root, profile, targetPath, baseCommit: opts.base }, checks);
+      const summary = runGateChecks(
+        { repoRoot: root, profile, targetPath, baseCommit: opts.base, cached: Boolean(opts.cached) },
+        checks,
+      );
 
       if (summary.status === 'findings') process.exitCode = 1;
       if (globals.json) {
@@ -356,12 +361,13 @@ export function buildCli(): Command {
     .description('Orchestrate built-in harness checks together with host lint, test, and real-entry commands')
     .option('--mode <mode>', 'Gate execution mode: fast, ci, or full', 'fast')
     .option('--base <ref>', 'Verified Git base ref for change-scope filtering and archived-note checks')
+    .option('--auto-base', 'Auto-resolve pre-push base ref (@{upstream} -> origin/<default> -> <default> -> HEAD~1)', false)
     .option('--path <path>', 'Optional project-relative scope passed to built-in checks')
     .option('--dry-run', 'Show planned gate steps without executing host commands', false)
     .option('--fail-fast', 'Stop on the first failing gate step', false)
     .action(
       (
-        opts: { mode: string; base?: string; path?: string; dryRun?: boolean; failFast?: boolean },
+        opts: { mode: string; base?: string; autoBase?: boolean; path?: string; dryRun?: boolean; failFast?: boolean },
         cmd: Command,
       ) => {
         const globals = cmd.optsWithGlobals<{ project: string; json?: boolean }>();
@@ -377,6 +383,9 @@ export function buildCli(): Command {
         }
         const mode: GateMode = opts.mode;
 
+        const resolvedBase =
+          opts.base ?? (opts.autoBase ? resolveAutoBaseRef(root, profile.host.default_branch) : undefined);
+
         const enabled = new Set(profile.packages);
         const checks = ALL_PACKAGES.filter((p) => enabled.has(p.id)).flatMap((p) => p.checks ?? []);
         const report = runUnifiedGates({
@@ -384,7 +393,7 @@ export function buildCli(): Command {
           profile,
           checks,
           mode,
-          baseRef: opts.base,
+          baseRef: resolvedBase,
           targetPath: opts.path,
           dryRun: Boolean(opts.dryRun),
           failFast: Boolean(opts.failFast),
@@ -439,6 +448,7 @@ export function buildCli(): Command {
           repoRoot: root,
           profile,
           packages: ALL_PACKAGES,
+          seedVersion: SEED_VERSION,
           hooks: hookProvider,
           ci: ciProvider,
           force: Boolean(opts.force),

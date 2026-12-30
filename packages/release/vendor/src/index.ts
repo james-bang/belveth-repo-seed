@@ -66,7 +66,9 @@ export function checkRescopeVendor(ctx: CheckContext): SeedCheckResult {
   } else {
     const docText = readFileSync(resolve(ctx.repoRoot, docRel), 'utf8');
     for (const entry of subdirs) {
-      if (!docText.includes(entry)) {
+      const escaped = entry.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const entryRe = new RegExp(`(?:^|[^A-Za-z0-9._-])${escaped}(?=$|[^A-Za-z0-9._-])`);
+      if (!entryRe.test(docText)) {
         diagnostics.push({
           file: docRel,
           line: 1,

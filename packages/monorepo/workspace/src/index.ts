@@ -125,6 +125,26 @@ function listSubdirs(absDir: string): string[] {
     .sort();
 }
 
+function escapeRegex(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+const ALLOWED_GROUP_FILES = new Set(['README.md', 'README.zh.md', 'README.i18n.yaml']);
+
+function listUnexpectedGroupFiles(absDir: string): string[] {
+  if (!existsSync(absDir)) return [];
+  return readdirSync(absDir)
+    .filter((name) => !name.startsWith('.') && name !== 'node_modules')
+    .filter((name) => {
+      try {
+        return statSync(join(absDir, name)).isFile() && !ALLOWED_GROUP_FILES.has(name);
+      } catch {
+        return false;
+      }
+    })
+    .sort();
+}
+
 /**
  * Enforce two-level `packages/<group>/<pkg>/` pure-container structure
  * (DSH `verify-package-paths.ts` / `packages/AGENTS.md` equivalent).
@@ -160,13 +180,17 @@ export function checkPackagePaths(ctx: CheckContext): SeedCheckResult {
       });
     }
 
-    if (existsSync(join(groupAbs, 'package.json')) || existsSync(join(groupAbs, 'src'))) {
+    const unexpectedFiles = listUnexpectedGroupFiles(groupAbs);
+    if (existsSync(join(groupAbs, 'src')) || unexpectedFiles.length > 0) {
       diagnostics.push({
         file: groupRel,
         line: 1,
         column: 1,
         code: 'workspace/group-not-pure-container',
-        message: `${groupRel}/ must be a pure container (move package.json and src/ to ${groupRel}/<pkg>/)`,
+        message: `${groupRel}/ must be a pure container with only README.md (found ${[
+          ...(existsSync(join(groupAbs, 'src')) ? ['src/'] : []),
+          ...unexpectedFiles,
+        ].join(', ')})`,
       });
     }
 
@@ -233,11 +257,9 @@ export function checkDocOwnership(ctx: CheckContext): SeedCheckResult {
   const indexText = readFileSync(indexAbs, 'utf8');
   const groups = listSubdirs(packagesRoot);
   for (const group of groups) {
-    const groupMentioned =
-      indexText.includes(`\`${group}/\``) ||
-      indexText.includes(`(${group}/`) ||
-      indexText.includes(`packages/${group}`);
-    if (!groupMentioned) {
+    const esc = escapeRegex(group);
+    const groupRe = new RegExp(`(?:\`${esc}/\`|\\(${esc}/|(?:^|[^A-Za-z0-9_-])packages/${esc}(?=/|$|[^A-Za-z0-9_-]))`);
+    if (!groupRe.test(indexText)) {
       diagnostics.push({
         file: 'packages/README.md',
         line: 1,
@@ -257,8 +279,8 @@ export function checkDocOwnership(ctx: CheckContext): SeedCheckResult {
 }
 
 /**
- * Verify every subsystem document under `docs/subsystems/` is linked from `docs/subsystems/README.md`
- * (DSH `verify-subsystem-pages.ts` equivalent; skipped when host has no `docs/subsystems/`).
+ * Verify every subsystem document under a host's `docs/subsystems/` directory is linked
+ * from its subsystem README index (DSH `verify-subsystem-pages.ts` equivalent; skipped when absent).
  */
 export function checkSubsystemPages(ctx: CheckContext): SeedCheckResult {
   const subDir = resolve(ctx.repoRoot, 'docs/subsystems');
@@ -290,7 +312,8 @@ export function checkSubsystemPages(ctx: CheckContext): SeedCheckResult {
   } else {
     const indexText = readFileSync(indexAbs, 'utf8');
     for (const page of pages) {
-      if (!indexText.includes(page)) {
+      const pageRe = new RegExp(`(?:^|[^A-Za-z0-9._/-])${escapeRegex(page)}(?=$|[)#\\s\`"'])`);
+      if (!pageRe.test(indexText)) {
         diagnostics.push({
           file: 'docs/subsystems/README.md',
           line: 1,
@@ -333,6 +356,7 @@ export function checkPackageLicenses(ctx: CheckContext): SeedCheckResult {
   }
 
   let rootLicense: string | undefined;
+  const diagnostics: CheckDiagnostic[] = [];
   const rootPkgAbs = resolve(ctx.repoRoot, 'package.json');
   if (existsSync(rootPkgAbs)) {
     try {
@@ -340,12 +364,17 @@ export function checkPackageLicenses(ctx: CheckContext): SeedCheckResult {
       if (typeof parsed.license === 'string' && parsed.license.trim()) {
         rootLicense = parsed.license.trim();
       }
-    } catch {
-      // Ignore malformed root package.json here.
+    } catch (error) {
+      diagnostics.push({
+        file: 'package.json',
+        line: 1,
+        column: 1,
+        code: 'workspace/invalid-root-manifest',
+        message: `Invalid root package.json: ${error instanceof Error ? error.message : String(error)}`,
+      });
     }
   }
 
-  const diagnostics: CheckDiagnostic[] = [];
   for (const rel of manifests) {
     try {
       const parsed = JSON.parse(readFileSync(resolve(ctx.repoRoot, rel), 'utf8')) as { license?: unknown };

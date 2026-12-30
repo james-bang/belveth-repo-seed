@@ -145,6 +145,7 @@ const SOURCE_CODE_EXCLUDES = [
   '**/vendor/**',
   '**/tests/**',
   '**/__tests__/**',
+  '**/test-support/**',
   '**/*.test.*',
   '**/*.spec.*',
   '**/*.d.ts',
@@ -153,6 +154,123 @@ const SOURCE_CODE_EXCLUDES = [
 const DOC_REF_RE = /(?:^|[\s"'`(])((?:docs|\.agents\/notes)\/[A-Za-z0-9._/-]+\.md)(?=$|[\s"'`),.:;?#])/g;
 
 const REDUNDANT_DOC_METADATA_KEYS = ['name', 'audience', 'tags', 'i18n'] as const;
+
+/**
+ * Extract comment-only spans per 1-based line from multi-language source files
+ * (`//`, `/* ... *\/`, `#`) so template strings and runtime diagnostics targeting
+ * other repositories do not produce false positives in `doc-refs`.
+ */
+function extractSourceCommentSegments(
+  source: string,
+  relFile: string,
+): Array<{ readonly line: number; readonly columnOffset: number; readonly text: string }> {
+  const isHashCommentLang = relFile.endsWith('.py') || relFile.endsWith('.sh');
+  const lines = source.split(/\r?\n/);
+  const segments: Array<{ readonly line: number; readonly columnOffset: number; readonly text: string }> = [];
+  let inBlockComment = false;
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i] ?? '';
+    const lineNo = i + 1;
+
+    if (isHashCommentLang) {
+      const hashIdx = line.indexOf('#');
+      if (hashIdx !== -1) {
+        // Skip # inside quoted strings on the same line (simple balanced-quote scan).
+        let inSingle = false;
+        let inDouble = false;
+        let escaped = false;
+        for (let c = 0; c < line.length; c += 1) {
+          const ch = line[c]!;
+          if (escaped) {
+            escaped = false;
+            continue;
+          }
+          if (ch === '\\' && (inSingle || inDouble)) {
+            escaped = true;
+            continue;
+          }
+          if (ch === "'" && !inDouble) inSingle = !inSingle;
+          else if (ch === '"' && !inSingle) inDouble = !inDouble;
+          else if (ch === '#' && !inSingle && !inDouble) {
+            segments.push({ line: lineNo, columnOffset: c, text: line.slice(c) });
+            break;
+          }
+        }
+      }
+      continue;
+    }
+
+    let c = 0;
+    let inSingle = false;
+    let inDouble = false;
+    let inTemplate = false;
+    let escaped = false;
+
+    while (c < line.length) {
+      if (inBlockComment) {
+        const endIdx = line.indexOf('*/', c);
+        if (endIdx === -1) {
+          segments.push({ line: lineNo, columnOffset: c, text: line.slice(c) });
+          break;
+        }
+        segments.push({ line: lineNo, columnOffset: c, text: line.slice(c, endIdx + 2) });
+        inBlockComment = false;
+        c = endIdx + 2;
+        continue;
+      }
+
+      const ch = line[c]!;
+      const next = line[c + 1];
+      if (escaped) {
+        escaped = false;
+        c += 1;
+        continue;
+      }
+      if ((inSingle || inDouble || inTemplate) && ch === '\\') {
+        escaped = true;
+        c += 1;
+        continue;
+      }
+      if (!inDouble && !inTemplate && ch === "'") {
+        inSingle = !inSingle;
+        c += 1;
+        continue;
+      }
+      if (!inSingle && !inTemplate && ch === '"') {
+        inDouble = !inDouble;
+        c += 1;
+        continue;
+      }
+      if (!inSingle && !inDouble && ch === '`') {
+        inTemplate = !inTemplate;
+        c += 1;
+        continue;
+      }
+      if (!inSingle && !inDouble && !inTemplate) {
+        if (ch === '/' && next === '/') {
+          segments.push({ line: lineNo, columnOffset: c, text: line.slice(c) });
+          break;
+        }
+        if (ch === '/' && next === '*') {
+          inBlockComment = true;
+          const endIdx = line.indexOf('*/', c + 2);
+          if (endIdx === -1) {
+            segments.push({ line: lineNo, columnOffset: c, text: line.slice(c) });
+            break;
+          }
+          segments.push({ line: lineNo, columnOffset: c, text: line.slice(c, endIdx + 2) });
+          inBlockComment = false;
+          c = endIdx + 2;
+          continue;
+        }
+      }
+      c += 1;
+    }
+  }
+
+  return segments;
+}
 
 function resolveScopedFiles(
   ctx: CheckContext,
@@ -165,6 +283,7 @@ function resolveScopedFiles(
   },
 ): { readonly ok: true; readonly files: string[] } | { readonly ok: false; readonly result: SeedCheckResult } {
   const ignoreMatch = picomatch([...ctx.profile.checks.docs_ignore], { dot: true });
+  const extraExcludeMatch = picomatch([...options.extraExcludes], { dot: true });
 
   if (ctx.targetPath) {
     const absTarget = resolve(ctx.repoRoot, ctx.targetPath);
@@ -209,7 +328,10 @@ function resolveScopedFiles(
       };
     }
     if (stat.isFile()) {
-      const match = options.filePredicate(relToRoot) && !ignoreMatch(relToRoot) ? [relToRoot] : [];
+      const match =
+        options.filePredicate(relToRoot) && !ignoreMatch(relToRoot) && !extraExcludeMatch(relToRoot)
+          ? [relToRoot]
+          : [];
       return { ok: true, files: match };
     }
     const prefix = relToRoot === '' || relToRoot === '.' ? '' : relToRoot;
@@ -221,7 +343,7 @@ function resolveScopedFiles(
         const normalized = m.split(sep).join('/');
         return prefix ? `${prefix}/${normalized}` : normalized;
       })
-      .filter((p) => options.filePredicate(p) && !ignoreMatch(p));
+      .filter((p) => options.filePredicate(p) && !ignoreMatch(p) && !extraExcludeMatch(p));
     return { ok: true, files: [...new Set(files)].sort() };
   }
 
@@ -230,7 +352,7 @@ function resolveScopedFiles(
     exclude: [...ctx.profile.checks.docs_ignore, ...options.extraExcludes],
   })
     .map((m) => m.split(sep).join('/'))
-    .filter((p) => options.filePredicate(p) && !ignoreMatch(p));
+    .filter((p) => options.filePredicate(p) && !ignoreMatch(p) && !extraExcludeMatch(p));
   return { ok: true, files: [...new Set(files)].sort() };
 }
 
@@ -308,25 +430,24 @@ export function checkDocRefs(ctx: CheckContext): SeedCheckResult {
     if (!stat || stat.isSymbolicLink() || !stat.isFile()) continue;
     filesChecked += 1;
 
-    const lines = readFileSync(full, 'utf8').split(/\r?\n/);
-    for (let i = 0; i < lines.length; i += 1) {
-      const line = lines[i] ?? '';
+    const segments = extractSourceCommentSegments(readFileSync(full, 'utf8'), relFile);
+    for (const seg of segments) {
       DOC_REF_RE.lastIndex = 0;
       let match: RegExpExecArray | null;
-      while ((match = DOC_REF_RE.exec(line)) !== null) {
+      while ((match = DOC_REF_RE.exec(seg.text)) !== null) {
         const refPath = match[1];
         if (!refPath) continue;
         if (refPath.includes('..')) continue;
         const matchOffset = match[0].indexOf(refPath);
-        const col = match.index + Math.max(0, matchOffset) + 1;
+        const col = seg.columnOffset + match.index + Math.max(0, matchOffset) + 1;
         const targetAbs = resolve(ctx.repoRoot, refPath);
         if (!existsSync(targetAbs)) {
           diagnostics.push({
             file: relFile,
-            line: i + 1,
+            line: seg.line,
             column: col,
             code: 'doc-refs/broken',
-            message: `Broken documentation reference in source: ${refPath} does not exist`,
+            message: `Broken documentation reference in source comment: ${refPath} does not exist`,
           });
         }
       }
