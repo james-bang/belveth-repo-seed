@@ -16,13 +16,13 @@ packages:
     summary: One Home per Fact docs ownership, writing/prose/CoT skills, optional public-content check, link and standard checks.
   - id: docs/i18n
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: Bilingual pairing rules, translation prompt, and seed-translate-docs.
   - id: docs/site
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: Generated documentation catalogs, docs website projection, and deployment workflows.
   - id: memory/notes
     default: true
@@ -31,8 +31,8 @@ packages:
     summary: Agent Notes lifecycle (or existing ADR interop), sealing, and archive verification.
   - id: memory/postmortem
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: Postmortem template and bug-to-regression-rule feedback loop.
   - id: engineering/guidelines
     default: true
@@ -46,13 +46,13 @@ packages:
     summary: Evidence-based review, simplification, performance guidance, and review-to-rule maintenance.
   - id: engineering/agent-tools
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: Agent tool and skill design guidance (seed-agent-experience) and prompt guidelines.
   - id: engineering/persistence
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: Persistence schema evolution templates and catalog/change/release checks.
   - id: verification/gates
     default: true
@@ -61,38 +61,38 @@ packages:
     summary: Testing policy, change-scope, run-gates orchestration, hooks adapter, seed-pre-push-checks, and seed-ci-test-reliability.
   - id: verification/snapshots
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: Replay snapshot guidelines, workspace.expected guards, session and web snapshots.
   - id: verification/benchmarks
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: User-path performance benchmark budgets and machine baselines.
   - id: monorepo/workspace
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: Package group layout, 4 package README templates, subsystem pages, ownership and workspace constraints.
   - id: ui/client-ux
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: Client UI/UX guidelines, responsive checks, browser recording, and client checks.
   - id: collaboration/github
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: GitHub PR/Issue templates, stacked PRs, CI workflow aggregation, and review workbench.
   - id: release/packaging
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: Upgrade guides, packed-install verification, release workflows, and desktop/platform packaging.
   - id: release/vendor
     default: false
-    status: planned
-    synced_sha: null
+    status: implemented
+    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
     summary: Vendored upstream source tracking, notices generation, and rescope verification.
 
 # 18 AGENTS.md instructions (excluding snapshots/session/* test fixtures)

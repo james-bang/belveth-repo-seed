@@ -144,6 +144,54 @@ function renderRootSlot(ctx: RenderContext): string {
       );
     }
   }
+  if (enabledPackages.has('memory/postmortem')) {
+    if (profile.host.existing_homes.postmortem) {
+      lines.push(
+        `- Postmortems: record root cause & regression guards in [${profile.host.existing_homes.postmortem}](${profile.host.existing_homes.postmortem})`,
+      );
+    } else {
+      lines.push('- Postmortems: record root cause & regression guards in [docs/postmortem](docs/postmortem/README.md)');
+    }
+  }
+  if (enabledPackages.has('monorepo/workspace')) {
+    lines.push('- Monorepo workspace rules: [.agents/local/workspace-rules.md](.agents/local/workspace-rules.md)');
+  }
+  if (enabledPackages.has('ui/client-ux')) {
+    lines.push(
+      '- Client UI/UX: [seed-client-ui-ux](.agents/skills/seed-client-ui-ux/SKILL.md) · [seed-responsive-ui](.agents/skills/seed-responsive-ui/SKILL.md) · [seed-record-browser-gif](.agents/skills/seed-record-browser-gif/SKILL.md)',
+    );
+  }
+  if (enabledPackages.has('collaboration/github')) {
+    lines.push(
+      '- GitHub PRs: [seed-pr-description](.agents/skills/seed-pr-description/SKILL.md) · [seed-merging-stacked-prs](.agents/skills/seed-merging-stacked-prs/SKILL.md)',
+    );
+  }
+  if (enabledPackages.has('release/packaging')) {
+    lines.push(
+      '- Release & upgrade guides: [seed-create-upgrade-guide](.agents/skills/seed-create-upgrade-guide/SKILL.md) · Checklist: [.agents/local/release-checklist.md](.agents/local/release-checklist.md)',
+    );
+  }
+  if (enabledPackages.has('docs/i18n')) {
+    lines.push('- Bilingual docs: [seed-translate-docs](.agents/skills/seed-translate-docs/SKILL.md)');
+  }
+  if (enabledPackages.has('engineering/agent-tools')) {
+    lines.push('- Agent tool & prompt design: [seed-agent-experience](.agents/skills/seed-agent-experience/SKILL.md)');
+  }
+  if (enabledPackages.has('engineering/persistence')) {
+    lines.push('- Persistence schema evolution: [.agents/local/persistence-rules.md](.agents/local/persistence-rules.md)');
+  }
+  if (enabledPackages.has('verification/snapshots')) {
+    lines.push('- Snapshot replay rules: [.agents/local/snapshots-rules.md](.agents/local/snapshots-rules.md)');
+  }
+  if (enabledPackages.has('verification/benchmarks')) {
+    lines.push('- Performance benchmarks: [.agents/local/benchmarks-rules.md](.agents/local/benchmarks-rules.md)');
+  }
+  if (enabledPackages.has('docs/site')) {
+    lines.push('- Docs website & catalogs: [.agents/local/docs-site-rules.md](.agents/local/docs-site-rules.md)');
+  }
+  if (enabledPackages.has('release/vendor')) {
+    lines.push('- Vendored sources: [.agents/local/vendor-rules.md](.agents/local/vendor-rules.md)');
+  }
 
   lines.push(
     '',

@@ -175,10 +175,14 @@ export function buildCli(): Command {
       }
 
       const baseProfile = existingProfile ?? probeHost(root, selection);
-      const profile = opts.publicContent
-        ? { ...baseProfile, options: { ...baseProfile.options, public_content: true } }
-        : baseProfile;
-      const writesConfig = !existingProfile || Boolean(opts.publicContent);
+      const mergedOptions = {
+        ...baseProfile.options,
+        ...selection.options,
+        ...(opts.publicContent ? { public_content: true } : {}),
+      };
+      const profile = { ...baseProfile, options: mergedOptions };
+      const writesConfig =
+        !existingProfile || Boolean(opts.publicContent) || Object.keys(selection.options).length > 0;
 
       const plan = planAdoption({
         repoRoot: root,
@@ -226,6 +230,7 @@ export function buildCli(): Command {
         ...existingProfile,
         bundles: [...new Set([...existingProfile.bundles, ...added.bundles])],
         packages: [...new Set([...existingProfile.packages, ...added.packages])],
+        options: { ...existingProfile.options, ...added.options },
       };
 
       const plan = planAdoption({

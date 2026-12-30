@@ -4,7 +4,13 @@ import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, sy
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ALL_PACKAGES } from '../../../bundle/default/src/index.ts';
+import { ALL_BUNDLES, ALL_PACKAGES } from '../../../bundle/default/src/index.ts';
+import {
+  checkDocOwnership,
+  checkPackageLicenses,
+  checkPackagePaths,
+} from '../../../monorepo/workspace/src/index.ts';
+import { checkPackedManifest } from '../../../release/packaging/src/index.ts';
 import { probeHost } from '../../adoption/src/index.ts';
 import { runGit } from '../../../util/git/src/index.ts';
 import { parseFrontmatter } from '../../../util/markdown/src/index.ts';
@@ -270,5 +276,66 @@ describe('@belveth/seed-core-cli end-to-end (built dist/cli.js)', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it('installs all 4 bundles and all 18 capability packages cleanly with zero broken links and all 19 skills valid', () => {
+    expect(ALL_PACKAGES).toHaveLength(18);
+    expect(ALL_BUNDLES).toHaveLength(4);
+    const dir = mkdtempSync(join(tmpdir(), 'seed-e2e-all18-'));
+    try {
+      runGit(dir, ['init', '-b', 'main'], 'git init');
+      writeFileSync(
+        join(dir, 'package.json'),
+        JSON.stringify({ name: 'all-bundles', license: 'MIT', files: ['dist/cli.js'], bin: { app: 'dist/cli.js' } }),
+      );
+      writeFileSync(join(dir, 'README.md'), '# All 18 packages\n');
+      runGit(dir, ['add', '-A'], 'git add');
+      runGit(dir, ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-m', 'init'], 'commit');
+
+      const initRes = runBuiltCli(
+        [
+          'init',
+          '--bundle',
+          'default,monorepo,web,oss-release',
+          '--packages',
+          'memory/postmortem,docs/i18n,docs/site,engineering/agent-tools,engineering/persistence,verification/benchmarks,release/vendor',
+        ],
+        dir,
+      );
+      expect(initRes.status).toBe(0);
+
+      // Verify oss-release enabled public_content -> seed-public-content-check installed
+      expect(existsSync(join(dir, '.agents/skills/seed-public-content-check/SKILL.md'))).toBe(true);
+      expect(existsSync(join(dir, '.agents/skills/seed-agent-experience/references/tool-design.md'))).toBe(true);
+      expect(existsSync(join(dir, '.github/pull_request_template.md'))).toBe(true);
+
+      // All built-in checks across all 18 packages pass with 0 findings
+      const lintRes = runBuiltCli(['lint', '--json'], dir);
+      expect(lintRes.status).toBe(0);
+      const lintJson = JSON.parse(lintRes.stdout) as { status: string; results: Array<{ checkId: string }> };
+      expect(lintJson.status).toBe('passed');
+      expect(lintJson.results.length).toBeGreaterThanOrEqual(15);
+
+      // Wire hooks & CI aggregates contributions across memory/notes, verification/gates, docs/i18n, release/vendor
+      const wireRes = runBuiltCli(['wire'], dir);
+      expect(wireRes.status).toBe(0);
+      const lefthookText = readFileSync(join(dir, 'lefthook.yml'), 'utf8');
+      expect(lefthookText).toContain('translation pairing');
+      expect(lefthookText).toContain('vendor manifest guard');
+      expect(lefthookText).toContain('repo-seed fast gates');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('dogfoods monorepo/workspace and release/packaging checks on belveth-repo-seed itself', () => {
+    const profile = probeHost(REPO_ROOT, {
+      bundles: ['default', 'monorepo', 'oss-release'],
+      packages: ['monorepo/workspace', 'release/packaging'],
+    });
+    expect(checkPackagePaths({ repoRoot: REPO_ROOT, profile }).status).toBe('passed');
+    expect(checkDocOwnership({ repoRoot: REPO_ROOT, profile }).status).toBe('passed');
+    expect(checkPackageLicenses({ repoRoot: REPO_ROOT, profile }).status).toBe('passed');
+    expect(checkPackedManifest({ repoRoot: REPO_ROOT, profile }).status).toBe('passed');
   });
 });

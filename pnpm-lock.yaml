@@ -51,13 +51,29 @@ importers:
 
   packages/bundle/default: {}
 
+  packages/bundle/monorepo: {}
+
+  packages/bundle/oss-release: {}
+
+  packages/bundle/web: {}
+
+  packages/collaboration/github: {}
+
   packages/core/adoption: {}
 
   packages/core/cli: {}
 
   packages/docs/conventions: {}
 
+  packages/docs/i18n: {}
+
+  packages/docs/site: {}
+
+  packages/engineering/agent-tools: {}
+
   packages/engineering/guidelines: {}
+
+  packages/engineering/persistence: {}
 
   packages/engineering/review: {}
 
@@ -65,13 +81,27 @@ importers:
 
   packages/memory/notes: {}
 
+  packages/memory/postmortem: {}
+
+  packages/monorepo/workspace: {}
+
+  packages/release/packaging: {}
+
+  packages/release/vendor: {}
+
   packages/test-support/evals: {}
+
+  packages/ui/client-ux: {}
 
   packages/util/git: {}
 
   packages/util/markdown: {}
 
+  packages/verification/benchmarks: {}
+
   packages/verification/gates: {}
+
+  packages/verification/snapshots: {}
 
 packages:
 
