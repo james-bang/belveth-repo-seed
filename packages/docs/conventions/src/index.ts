@@ -175,7 +175,7 @@ export function checkMarkdownLinks(ctx: CheckContext): SeedCheckResult {
       candidates = relToRoot.endsWith('.md') && !ignoreMatch(relToRoot) ? [relToRoot] : [];
     } else {
       const prefix = relToRoot === '' || relToRoot === '.' ? '' : relToRoot;
-      candidates = globSync(['**/*.md'], {
+      candidates = globSync(['**/*.md', '.*/**/*.md'], {
         cwd: absTarget,
         exclude: [...ctx.profile.checks.docs_ignore, '**/node_modules/**', '**/.git/**'],
       })

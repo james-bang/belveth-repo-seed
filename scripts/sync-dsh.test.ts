@@ -42,7 +42,7 @@ describe('scripts/dsh-watchlist.yaml', () => {
     expect(watchlist.templates).toHaveLength(8);
     expect(watchlist.hooks).toHaveLength(3);
     expect(watchlist.gate_modes).toHaveLength(24);
-    expect(watchlist.check_ids).toHaveLength(106);
+    expect(watchlist.check_ids).toHaveLength(108);
     expect(watchlist.workflows).toHaveLength(48);
 
     const trackedSkills = watchlist.skills.filter((s) => s.disposition === 'track');
@@ -189,17 +189,28 @@ describe.runIf(existsSync(join(LOCAL_DSH_DIR, '.git')))('live verification again
     );
   });
 
-  it('rejects fabricated check_id or gate_mode in verifyWatchlistAgainstDsh', () => {
+  it('rejects mode names substituted as check_ids, missing check_ids, and missing hook stages', () => {
     const watchlist = loadWatchlist(WATCHLIST_PATH);
-    const tampered = {
+
+    // Substituting mode name `ci-primary` for real check ID `typed-errors` must fail
+    const modeAsId = {
       ...watchlist,
-      check_ids: [
-        ...watchlist.check_ids,
-        { id: 'nonexistent-fake-check-xyz', source: 'scripts/run-gates.ts' as const, disposition: 'skip' as const, reason: 'fake' },
-      ],
+      check_ids: watchlist.check_ids.map((c) =>
+        c.id === 'typed-errors' ? { ...c, id: 'ci-primary' } : c,
+      ),
     };
-    const res = verifyWatchlistAgainstDsh(LOCAL_DSH_DIR, tampered);
-    expect(res.ok).toBe(false);
-    expect(res.issues.some((i) => i.includes('nonexistent-fake-check-xyz'))).toBe(true);
+    const modeRes = verifyWatchlistAgainstDsh(LOCAL_DSH_DIR, modeAsId);
+    expect(modeRes.ok).toBe(false);
+    expect(modeRes.issues.some((i) => i.includes('ci-primary'))).toBe(true);
+    expect(modeRes.issues.some((i) => i.includes('typed-errors'))).toBe(true);
+
+    // Dropping pre-push hook must fail bidirectional lefthook check
+    const missingHook = {
+      ...watchlist,
+      hooks: watchlist.hooks.filter((h) => h.stage !== 'pre-push'),
+    };
+    const hookRes = verifyWatchlistAgainstDsh(LOCAL_DSH_DIR, missingHook);
+    expect(hookRes.ok).toBe(false);
+    expect(hookRes.issues.some((i) => i.includes('pre-push'))).toBe(true);
   });
 });

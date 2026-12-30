@@ -178,6 +178,13 @@ describe('@belveth/seed-core-cli end-to-end (built dist/cli.js)', () => {
       expect(initRes.status).toBe(0);
       const lintRes = runBuiltCli(['lint'], dir);
       expect(lintRes.status).toBe(0);
+
+      // lint . must also scan dot-directories like .agents/skills/ even without a root README.md
+      const skillPath = join(dir, '.agents/skills/seed-doc-writing/SKILL.md');
+      writeFileSync(skillPath, `${readFileSync(skillPath, 'utf8')}\nBroken [gone](gone.md).\n`);
+      const dotLint = runBuiltCli(['lint', '.'], dir);
+      expect(dotLint.status).toBe(1);
+      expect(dotLint.stdout).toContain('markdown-links/broken');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

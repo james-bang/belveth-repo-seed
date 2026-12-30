@@ -89,5 +89,42 @@ describe('@belveth/seed-test-support-evals heterogeneous host harness', () => {
       },
     });
     expect(brokenServer.adopted.realEntry.passed).toBe(false);
+
+    // Web verifier: desktop @media (min-width: 768px) must NOT false-positive, while width: 980px MUST fail
+    const desktopMediaOk = await runAbComparison({
+      scenario: webAppScenario,
+      execute: (repoDir) => {
+        writeFileMap(repoDir, {
+          'public/styles.css':
+            '.toolbar { display: flex; flex-wrap: wrap; max-width: 100%; }\n@media (min-width: 768px) { .toolbar { gap: 8px; min-width: 700px; } }\n',
+        });
+        return 0;
+      },
+    });
+    expect(desktopMediaOk.adopted.realEntry.passed).toBe(true);
+
+    const mobileFixedWidthFail = await runAbComparison({
+      scenario: webAppScenario,
+      execute: (repoDir) => {
+        writeFileMap(repoDir, {
+          'public/styles.css': '.toolbar { display: flex; flex-wrap: wrap; width: 980px; }\n',
+        });
+        return 0;
+      },
+    });
+    expect(mobileFixedWidthFail.adopted.realEntry.passed).toBe(false);
+
+    // Python verifier: comment-only TODO in test_cli.py must fail mutation negative control
+    const commentOnlyTest = await runAbComparison({
+      scenario: pythonCliScenario,
+      execute: (repoDir) => {
+        writeFileMap(repoDir, {
+          'pytool/cli.py': pythonCliScenario.oraclePatch['pytool/cli.py']!,
+          'tests/test_cli.py': `${pythonCliScenario.files['tests/test_cli.py']!}# TODO test --count -1\n`,
+        });
+        return 0;
+      },
+    });
+    expect(commentOnlyTest.adopted.realEntry.passed).toBe(false);
   });
 });

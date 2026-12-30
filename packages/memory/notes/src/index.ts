@@ -201,12 +201,12 @@ export function checkArchivedAgentNotes(ctx: CheckContext): SeedCheckResult {
     return { checkId: 'archived-agent-notes', status: 'skipped', filesChecked: 0, diagnostics: [] };
   }
 
-  // Inspect committed (baseRef..HEAD), staged (baseRef vs index), and working-tree (baseRef vs worktree)
-  // so deleting the whole directory or staging a mutation and reverting disk cannot slip through.
+  // Inspect three disjoint Git layers so committed, staged-only, and worktree mutations
+  // are each caught without duplicate reporting of committed changes.
   const diffCommands: ReadonlyArray<{ layer: string; args: readonly string[] }> = [
     { layer: 'committed', args: ['diff', '--name-status', baseRef, 'HEAD', '--', '.agents/notes/archived'] },
-    { layer: 'staged', args: ['diff', '--cached', '--name-status', baseRef, '--', '.agents/notes/archived'] },
-    { layer: 'worktree', args: ['diff', '--name-status', baseRef, '--', '.agents/notes/archived'] },
+    { layer: 'staged', args: ['diff', '--cached', '--name-status', 'HEAD', '--', '.agents/notes/archived'] },
+    { layer: 'worktree', args: ['diff', '--name-status', '--', '.agents/notes/archived'] },
   ];
 
   const seen = new Set<string>();

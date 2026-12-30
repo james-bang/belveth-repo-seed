@@ -210,6 +210,62 @@ describe('@belveth/seed-core-adoption', () => {
     }
   });
 
+  it('refuses to overwrite local edits inside a slot on init/add or when lockfile is missing, and blocks removing both markers', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-slot-guard-'));
+    try {
+      const profile = probeHost(dir, { bundles: ['default'], packages: ['instructions/root'] });
+      const v1 = makeFixturePackage('# Skill v1\n', 'Slot v1', '# Starter v1\n');
+      applyAdoptionPlan(
+        dir,
+        planAdoption({ repoRoot: dir, seedVersion: '2.0.0-alpha.0', profile, packages: [v1], mode: 'init' }),
+      );
+
+      // Edit inside slot before end marker
+      const edited = readFileSync(join(dir, 'AGENTS.md'), 'utf8').replace(
+        '<!-- repo-seed:entry:end -->',
+        'HOST local rule\n<!-- repo-seed:entry:end -->',
+      );
+      writeFileSync(join(dir, 'AGENTS.md'), edited);
+
+      // Re-running init/add with updated slot content must conflict rather than deleting HOST local rule
+      const v2 = makeFixturePackage('# Skill v1\n', 'Slot v2', '# Starter v1\n');
+      const addPlan = planAdoption({
+        repoRoot: dir,
+        seedVersion: '2.0.0-alpha.0',
+        profile: readHostProfile(dir)!,
+        lockfile: readHostLockfile(dir),
+        packages: [v2],
+        mode: 'init',
+      });
+      expect(addPlan.hasConflicts).toBe(true);
+
+      // Missing lockfile must also conflict on upgrade instead of clobbering
+      const lostLockPlan = planAdoption({
+        repoRoot: dir,
+        seedVersion: '2.0.0-alpha.1',
+        profile: readHostProfile(dir)!,
+        lockfile: undefined,
+        packages: [v2],
+        mode: 'upgrade',
+      });
+      expect(lostLockPlan.hasConflicts).toBe(true);
+
+      // Removing BOTH markers then upgrading must conflict instead of appending a second block
+      writeFileSync(join(dir, 'AGENTS.md'), '# AGENTS.md\n\nCustom rules only.\n');
+      const removedBoth = planAdoption({
+        repoRoot: dir,
+        seedVersion: '2.0.0-alpha.1',
+        profile: readHostProfile(dir)!,
+        lockfile: readHostLockfile(dir),
+        packages: [v2],
+        mode: 'upgrade',
+      });
+      expect(removedBoth.hasConflicts).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('rejects unknown package IDs before modifying lockfile and keeps host YAML comments during upgrade', () => {
     const dir = mkdtempSync(join(tmpdir(), 'seed-unknown-pkg-'));
     try {

@@ -272,24 +272,36 @@ export function planAdoption(options: {
             if (prev) nextArtifacts.push(prev);
             continue;
           }
-          if (
-            mode === 'upgrade' &&
-            inspected.kind === 'valid' &&
-            prev &&
-            sha256(inspected.innerContent) !== prev.base_sha256 &&
-            inspected.innerContent !== normalizedInner
-          ) {
+          if (inspected.kind === 'absent' && mode === 'upgrade' && prev) {
             operations.push({
               action: 'conflict',
               path: artifact.path,
               zone: 'slotted',
               packageId: pkg.id,
               markerId: artifact.markerId,
-              reason: `Slotted section (${artifact.markerId}) was edited locally; move host rules outside the markers before upgrading`,
+              reason: `Slot markers (${artifact.markerId}) were removed from ${artifact.path}; refusing to append duplicate block`,
               baseSha256: prev.base_sha256,
             });
             nextArtifacts.push(prev);
             continue;
+          }
+          if (inspected.kind === 'valid' && inspected.innerContent !== normalizedInner) {
+            const matchesTrustedBaseline = prev !== undefined && sha256(inspected.innerContent) === prev.base_sha256;
+            if (!matchesTrustedBaseline) {
+              operations.push({
+                action: 'conflict',
+                path: artifact.path,
+                zone: 'slotted',
+                packageId: pkg.id,
+                markerId: artifact.markerId,
+                reason: prev
+                  ? `Slotted section (${artifact.markerId}) was edited locally; move host rules outside the markers before updating`
+                  : `Slotted section (${artifact.markerId}) has no lockfile baseline; refusing to overwrite existing slot content`,
+                baseSha256: prev?.base_sha256 ?? blockHash,
+              });
+              if (prev) nextArtifacts.push(prev);
+              continue;
+            }
           }
         }
 

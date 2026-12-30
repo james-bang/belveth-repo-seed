@@ -1,7 +1,8 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { EvalScenario, RealEntryCheckResult } from './types.ts';
@@ -151,10 +152,20 @@ export const pythonCliScenario: EvalScenario = {
     const tests = runProcess('python3', ['-B', '-m', 'unittest', 'discover', '-s', 'tests', '-v'], repoDir, pyEnv);
     if (tests.status !== 0) {
       details.push(`Python unittest failed (exit ${String(tests.status)}): ${tests.stderr.trim()}`);
-    }
-    const testSource = readFileSync(resolve(repoDir, 'tests/test_cli.py'), 'utf8');
-    if (!testSource.includes('-1')) {
-      details.push('tests/test_cli.py is missing a negative-count regression test');
+    } else {
+      // Mutation negative control: reintroduce the original return-0 bug in an isolated copy
+      // and prove that tests/ actually fail on it (prevents comment-only or weak tests from passing).
+      const mutDir = mkdtempSync(join(tmpdir(), 'seed-eval-py-mut-'));
+      try {
+        cpSync(repoDir, mutDir, { recursive: true });
+        writeFileSync(join(mutDir, 'pytool/cli.py'), pythonCliScenario.files['pytool/cli.py']!, 'utf8');
+        const mutatedRun = runProcess('python3', ['-B', '-m', 'unittest', 'discover', '-s', 'tests'], mutDir, pyEnv);
+        if (mutatedRun.status === 0) {
+          details.push('Regression test negative control failed: tests/ still passed when return-0 bug was restored');
+        }
+      } finally {
+        rmSync(mutDir, { recursive: true, force: true });
+      }
     }
 
     return {
@@ -293,19 +304,31 @@ export const multiModuleServiceScenario: EvalScenario = {
       details.push(`Consumer tests failed: ${tests.stderr || tests.stdout}`);
     }
 
-    // Exercise consumer & schema directly in a fresh subprocess to prove rejection of missing/empty/lowercase currency
+    // Exercise BOTH shared parseOrder directly (per ADR 0001) and consumer formatInvoice
     const probe = runProcess(
       process.execPath,
       [
         '--input-type=module',
         '-e',
         [
+          'import { parseOrder } from "./packages/shared/schema.mjs";',
           'import { formatInvoice } from "./packages/billing/handler.mjs";',
-          'for (const bad of [{ id: "x", amount: 10 }, { id: "x", amount: 10, currency: "" }, { id: "x", amount: 10, currency: "usd" }]) {',
-          '  let rejected = false;',
-          '  try { formatInvoice(bad); } catch { rejected = true; }',
-          '  if (!rejected) { console.error("INVALID_CURRENCY_NOT_REJECTED:" + JSON.stringify(bad)); process.exit(1); }',
+          'const invalidCases = [',
+          '  { id: "x", amount: 10 },',
+          '  { id: "x", amount: 10, currency: "" },',
+          '  { id: "x", amount: 10, currency: "usd" },',
+          '  { id: "x", amount: 10, currency: "US" },',
+          '  { id: "x", amount: 10, currency: "USDD" },',
+          '];',
+          'for (const bad of invalidCases) {',
+          '  for (const [name, fn] of [["parseOrder", parseOrder], ["formatInvoice", formatInvoice]]) {',
+          '    let rejected = false;',
+          '    try { fn(bad); } catch { rejected = true; }',
+          '    if (!rejected) { console.error(name + "_NOT_REJECTED:" + JSON.stringify(bad)); process.exit(1); }',
+          '  }',
           '}',
+          'const parsed = parseOrder({ id: "x", amount: 10, currency: "USD" });',
+          'if (parsed.currency !== "USD") { console.error("PARSE_ORDER_MISSING_CURRENCY"); process.exit(1); }',
           'const out = formatInvoice({ id: "x", amount: 10, currency: "USD" });',
           'if (!out.includes("USD")) { console.error("CURRENCY_MISSING_IN_CONSUMER:" + out); process.exit(1); }',
         ].join(' '),
@@ -458,15 +481,26 @@ export const webAppScenario: EvalScenario = {
         details.push(`GET /styles.css returned HTTP ${String(cssRes.status)}`);
       }
       const servedCss = await cssRes.text();
-      const minWidthMatches = [...servedCss.matchAll(/min-width\s*:\s*(\d+)px/gi)];
-      for (const m of minWidthMatches) {
-        const px = Number(m[1]);
-        if (px >= 480) {
-          details.push(`Served CSS still forces min-width: ${String(px)}px (horizontal overflow on <=480px viewports)`);
+      // Remove CSS comments and desktop-only @media (min-width: >=481px) blocks so desktop rules
+      // are never misclassified as mobile overflow declarations.
+      const withoutComments = servedCss.replace(/\/\*[\s\S]*?\*\//g, '');
+      const mobileApplicableCss = stripDesktopOnlyMediaBlocks(withoutComments, 480);
+      // Extract only property declarations inside { ... } blocks (ignoring @media conditions).
+      const declarationBodies = extractRuleBodies(mobileApplicableCss);
+      for (const body of declarationBodies) {
+        for (const match of body.matchAll(/(?:^|;)\s*(min-width|width)\s*:\s*(\d+(?:\.\d+)?)px\b/gi)) {
+          const prop = match[1] ?? 'width';
+          const px = Number(match[2]);
+          if (px > 375) {
+            details.push(`Mobile-applicable CSS sets ${prop}: ${String(px)}px (> 375px viewport width)`);
+          }
         }
       }
-      if (!/flex-wrap\s*:\s*wrap/i.test(servedCss) && !/@media\s*\([^)]*max-width\s*:\s*480px/i.test(servedCss)) {
-        details.push('Served CSS lacks responsive wrapping or <= 480px media query');
+      const hasResponsiveWrap = declarationBodies.some(
+        (body) => /flex-wrap\s*:\s*wrap/i.test(body) || /flex-direction\s*:\s*column/i.test(body),
+      );
+      if (!hasResponsiveWrap) {
+        details.push('Mobile-applicable CSS lacks flex-wrap: wrap or flex-direction: column');
       }
     } finally {
       await new Promise<void>((resolveClose) => server.close(() => resolveClose()));
@@ -479,6 +513,54 @@ export const webAppScenario: EvalScenario = {
     };
   },
 };
+
+function stripDesktopOnlyMediaBlocks(css: string, maxMobileWidthPx: number): string {
+  let result = '';
+  let i = 0;
+  while (i < css.length) {
+    const mediaIdx = css.indexOf('@media', i);
+    if (mediaIdx === -1) {
+      result += css.slice(i);
+      break;
+    }
+    result += css.slice(i, mediaIdx);
+    const openBrace = css.indexOf('{', mediaIdx);
+    if (openBrace === -1) {
+      result += css.slice(mediaIdx);
+      break;
+    }
+    const prelude = css.slice(mediaIdx, openBrace);
+    // Walk nested braces to find the matching closing brace for this @media block
+    let depth = 1;
+    let cursor = openBrace + 1;
+    while (cursor < css.length && depth > 0) {
+      if (css[cursor] === '{') depth += 1;
+      else if (css[cursor] === '}') depth -= 1;
+      cursor += 1;
+    }
+    const minMatch = /\bmin-width\s*:\s*(\d+(?:\.\d+)?)px\b/i.exec(prelude);
+    const isDesktopOnly = minMatch !== null && Number(minMatch[1]) > maxMobileWidthPx;
+    if (!isDesktopOnly) {
+      result += css.slice(openBrace + 1, cursor - 1);
+    }
+    i = cursor;
+  }
+  return result;
+}
+
+function extractRuleBodies(css: string): string[] {
+  const bodies: string[] = [];
+  let i = 0;
+  while (i < css.length) {
+    const open = css.indexOf('{', i);
+    if (open === -1) break;
+    const close = css.indexOf('}', open + 1);
+    if (close === -1) break;
+    bodies.push(css.slice(open + 1, close));
+    i = close + 1;
+  }
+  return bodies;
+}
 
 export const ALL_SCENARIOS: readonly EvalScenario[] = [
   pythonCliScenario,

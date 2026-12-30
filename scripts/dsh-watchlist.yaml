@@ -602,7 +602,7 @@ check_ids:
     disposition: track
     package: engineering/persistence
 
-  # verification/gates (6)
+  # verification/gates (7, including env-gated cli-lazy-search-startup-smoke)
   - id: test
     source: scripts/run-gates.ts
     disposition: track
@@ -619,6 +619,11 @@ check_ids:
     source: scripts/run-gates.ts
     disposition: track
     package: verification/gates
+  - id: cli-lazy-search-startup-smoke
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+    note: Conditional CLI startup smoke gate in scripts/run-gates.ts.
   - id: coverage
     source: scripts/run-gates.ts
     disposition: track
@@ -628,7 +633,7 @@ check_ids:
     disposition: track
     package: verification/gates
 
-  # verification/snapshots (2)
+  # verification/snapshots (3, including DSH_CI_PLAYWRIGHT_INSTALL env-gated playwright-install)
   - id: snapshot
     source: scripts/run-gates.ts
     disposition: track
@@ -637,6 +642,11 @@ check_ids:
     source: scripts/run-gates.ts
     disposition: track
     package: verification/snapshots
+  - id: playwright-install
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/snapshots
+    note: Env-gated browser installation step when DSH_CI_PLAYWRIGHT_INSTALL=browsers.
 
   # verification/benchmarks (1)
   - id: bench
@@ -1117,6 +1127,21 @@ supplementary_routes:
   - pattern: scripts/doc-standard.spec.ts
     disposition: track
     package: docs/conventions
+  - pattern: scripts/verify-md-links.*
+    disposition: track
+    package: docs/conventions
+  - pattern: scripts/verify-type-equiv.*
+    disposition: track
+    package: docs/site
+  - pattern: scripts/verify-compiler-parity.*
+    disposition: track
+    package: engineering/guidelines
+  - pattern: scripts/verify-npm-install-layout.*
+    disposition: track
+    package: release/packaging
+  - pattern: scripts/verify-ssh-helper-artifact.*
+    disposition: skip
+    reason: DSH SSH helper executable artifact check.
   - pattern: docs/i18n/**
     disposition: track
     package: docs/i18n

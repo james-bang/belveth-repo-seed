@@ -298,18 +298,28 @@ export function verifyWatchlistAgainstDsh(dshDir: string, watchlist: DshWatchlis
     if (!treePaths.has(declared)) issues.push(`Declared workflow missing at baseline: ${declared}`);
   }
 
-  // Verify hooks against lefthook.yml and gate_modes / check_ids against scripts/run-gates.ts
+  // Verify hooks bidirectionally against lefthook.yml
   const lefthookText = readGitBlobIfExists(dshDir, watchlist.baseline_sha, 'lefthook.yml');
   if (!lefthookText) {
     issues.push('Missing lefthook.yml at baseline');
   } else {
     const parsedLefthook: unknown = parseYaml(lefthookText);
-    const topKeys =
+    const actualStages =
       parsedLefthook !== null && typeof parsedLefthook === 'object' && !Array.isArray(parsedLefthook)
-        ? new Set(Object.keys(parsedLefthook as Record<string, unknown>))
+        ? new Set(
+            Object.entries(parsedLefthook as Record<string, unknown>)
+              .filter(([key, val]) => key.startsWith('pre-') && val !== null && typeof val === 'object')
+              .map(([key]) => key),
+          )
         : new Set<string>();
+    const declaredStages = new Set<string>(watchlist.hooks.map((h) => h.stage));
+    for (const actual of actualStages) {
+      if (!declaredStages.has(actual)) {
+        issues.push(`Uncataloged hook stage in lefthook.yml at baseline: ${actual}`);
+      }
+    }
     for (const hook of watchlist.hooks) {
-      if (!topKeys.has(hook.stage)) {
+      if (!actualStages.has(hook.stage)) {
         issues.push(`Declared hook stage missing from lefthook.yml at baseline: ${hook.stage}`);
       }
     }
@@ -343,9 +353,25 @@ export function verifyWatchlistAgainstDsh(dshDir: string, watchlist: DshWatchlis
   if (!runGatesText) {
     issues.push('Missing scripts/run-gates.ts at baseline');
   } else {
+    // Extract real gate IDs from gate constructors in scripts/run-gates.ts (not mode names like ci-primary).
+    const actualCheckIds = new Set<string>();
+    for (const m of runGatesText.matchAll(
+      /(?:pnpmScript|pnpmExec|ciBuildGate|gate|docGate|scriptGate)\(\s*['"]([a-z0-9:_-]+)['"]/g,
+    )) {
+      if (m[1]) actualCheckIds.add(m[1]);
+    }
+    for (const m of runGatesText.matchAll(/\bid:\s*['"]([a-z0-9:_-]+)['"]/g)) {
+      if (m[1]) actualCheckIds.add(m[1]);
+    }
+    const declaredCheckIds = new Set(watchlist.check_ids.map((c) => c.id));
+    for (const actual of actualCheckIds) {
+      if (!declaredCheckIds.has(actual)) {
+        issues.push(`Uncataloged check_id in scripts/run-gates.ts at baseline: ${actual}`);
+      }
+    }
     for (const check of watchlist.check_ids) {
-      if (!runGatesText.includes(`'${check.id}'`) && !runGatesText.includes(`"${check.id}"`)) {
-        issues.push(`Declared check_id not found in scripts/run-gates.ts at baseline: ${check.id}`);
+      if (!actualCheckIds.has(check.id)) {
+        issues.push(`Declared check_id not found as a gate in scripts/run-gates.ts at baseline: ${check.id}`);
       }
     }
   }
