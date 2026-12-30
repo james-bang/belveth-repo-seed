@@ -176,5 +176,30 @@ describe.runIf(existsSync(join(LOCAL_DSH_DIR, '.git')))('live verification again
         }),
       ]),
     );
+
+    // scripts/verify-typed-errors.ts routes to engineering/guidelines via check_id:typed-errors
+    const guidelinesChanges = report.routedByPackage['engineering/guidelines'] ?? [];
+    expect(guidelinesChanges).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          path: 'scripts/verify-typed-errors.ts',
+          matchedRule: 'check_id:typed-errors',
+        }),
+      ]),
+    );
+  });
+
+  it('rejects fabricated check_id or gate_mode in verifyWatchlistAgainstDsh', () => {
+    const watchlist = loadWatchlist(WATCHLIST_PATH);
+    const tampered = {
+      ...watchlist,
+      check_ids: [
+        ...watchlist.check_ids,
+        { id: 'nonexistent-fake-check-xyz', source: 'scripts/run-gates.ts' as const, disposition: 'skip' as const, reason: 'fake' },
+      ],
+    };
+    const res = verifyWatchlistAgainstDsh(LOCAL_DSH_DIR, tampered);
+    expect(res.ok).toBe(false);
+    expect(res.issues.some((i) => i.includes('nonexistent-fake-check-xyz'))).toBe(true);
   });
 });

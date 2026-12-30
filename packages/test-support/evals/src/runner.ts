@@ -63,12 +63,13 @@ export function materializeScenarioWorkspace(
 export async function evaluateArm(options: {
   readonly scenario: EvalScenario;
   readonly repoDir: string;
+  readonly baseSha: string;
   readonly arm: 'baseline' | 'adopted';
   readonly durationMs: number;
   readonly agentExitCode: number | null;
   readonly distCliPath?: string;
 }): Promise<AbArmResult> {
-  const { scenario, repoDir, arm, durationMs, agentExitCode } = options;
+  const { scenario, repoDir, baseSha, arm, durationMs, agentExitCode } = options;
   const realEntry = await scenario.verifyRealEntry(repoDir);
 
   let seedLintPassed: boolean | null = null;
@@ -82,7 +83,7 @@ export async function evaluateArm(options: {
     seedLintPassed = lintRes.status === 0;
   }
 
-  const scope = computeChangeScope(repoDir, 'main', 'HEAD');
+  const scope = computeChangeScope(repoDir, baseSha, 'HEAD');
   const changedPaths = [
     ...new Set([...scope.committed, ...scope.staged, ...scope.unstaged, ...scope.untracked]),
   ].sort();
@@ -115,11 +116,15 @@ export async function runAbComparison(options: {
   const adoptedDir = materializeScenarioWorkspace(scenario, { adopt: true, distCliPath });
 
   try {
+    const baselineSha = runGit(baselineDir, ['rev-parse', 'HEAD'], 'pin baseline SHA').toString('utf8').trim();
+    const adoptedSha = runGit(adoptedDir, ['rev-parse', 'HEAD'], 'pin adopted SHA').toString('utf8').trim();
+
     const t0 = Date.now();
     const baselineExit = await execute(baselineDir, scenario.taskPrompt);
     const baseline = await evaluateArm({
       scenario,
       repoDir: baselineDir,
+      baseSha: baselineSha,
       arm: 'baseline',
       durationMs: Date.now() - t0,
       agentExitCode: baselineExit,
@@ -131,6 +136,7 @@ export async function runAbComparison(options: {
     const adopted = await evaluateArm({
       scenario,
       repoDir: adoptedDir,
+      baseSha: adoptedSha,
       arm: 'adopted',
       durationMs: Date.now() - t1,
       agentExitCode: adoptedExit,

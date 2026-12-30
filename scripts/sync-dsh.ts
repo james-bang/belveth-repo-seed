@@ -185,6 +185,17 @@ function buildRouteMatchers(watchlist: DshWatchlist): RouteMatcher[] {
     });
   }
 
+  // Route scripts/verify-<check_id>.* and scripts/gen-<check_id>.* directly from declared check_ids
+  for (const item of watchlist.check_ids) {
+    const prefixes = [`scripts/verify-${item.id}.`, `scripts/gen-${item.id}.`];
+    matchers.push({
+      disposition: item.disposition,
+      ownerPackage: item.disposition === 'track' ? item.package : undefined,
+      label: `check_id:${item.id}`,
+      test: (p) => prefixes.some((prefix) => p.startsWith(prefix)),
+    });
+  }
+
   // lefthook.yml is tracked by the pre-commit hook owner (verification/gates)
   const hookOwner = watchlist.hooks.find((h) => h.disposition === 'track');
   if (hookOwner && hookOwner.disposition === 'track') {
@@ -285,6 +296,58 @@ export function verifyWatchlistAgainstDsh(dshDir: string, watchlist: DshWatchlis
   }
   for (const declared of declaredWorkflows) {
     if (!treePaths.has(declared)) issues.push(`Declared workflow missing at baseline: ${declared}`);
+  }
+
+  // Verify hooks against lefthook.yml and gate_modes / check_ids against scripts/run-gates.ts
+  const lefthookText = readGitBlobIfExists(dshDir, watchlist.baseline_sha, 'lefthook.yml');
+  if (!lefthookText) {
+    issues.push('Missing lefthook.yml at baseline');
+  } else {
+    const parsedLefthook: unknown = parseYaml(lefthookText);
+    const topKeys =
+      parsedLefthook !== null && typeof parsedLefthook === 'object' && !Array.isArray(parsedLefthook)
+        ? new Set(Object.keys(parsedLefthook as Record<string, unknown>))
+        : new Set<string>();
+    for (const hook of watchlist.hooks) {
+      if (!topKeys.has(hook.stage)) {
+        issues.push(`Declared hook stage missing from lefthook.yml at baseline: ${hook.stage}`);
+      }
+    }
+  }
+
+  const rootPkgText = readGitBlobIfExists(dshDir, watchlist.baseline_sha, 'package.json');
+  const runGatesText = readGitBlobIfExists(dshDir, watchlist.baseline_sha, 'scripts/run-gates.ts');
+  if (!rootPkgText) {
+    issues.push('Missing package.json at baseline');
+  } else {
+    const parsedPkg = JSON.parse(rootPkgText) as { scripts?: Record<string, string> };
+    const scripts = parsedPkg.scripts ?? {};
+    const actualGateScripts = new Set(
+      Object.entries(scripts)
+        .filter(([, cmd]) => cmd.includes('scripts/run-gates.ts'))
+        .map(([name]) => name),
+    );
+    const declaredGateModes = new Set(watchlist.gate_modes.map((m) => m.mode));
+    for (const actual of actualGateScripts) {
+      if (!declaredGateModes.has(actual)) {
+        issues.push(`Uncataloged run-gates script in package.json at baseline: ${actual}`);
+      }
+    }
+    for (const mode of watchlist.gate_modes) {
+      if (!actualGateScripts.has(mode.mode)) {
+        issues.push(`Declared gate_mode not found as a run-gates script in package.json at baseline: ${mode.mode}`);
+      }
+    }
+  }
+
+  if (!runGatesText) {
+    issues.push('Missing scripts/run-gates.ts at baseline');
+  } else {
+    for (const check of watchlist.check_ids) {
+      if (!runGatesText.includes(`'${check.id}'`) && !runGatesText.includes(`"${check.id}"`)) {
+        issues.push(`Declared check_id not found in scripts/run-gates.ts at baseline: ${check.id}`);
+      }
+    }
   }
 
   return {

@@ -145,4 +145,110 @@ describe('@belveth/seed-core-adoption', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it('never promotes host-owned pre-existing files or edited skills into lockfile baselines on init/add', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-no-promote-'));
+    try {
+      mkdirSync(join(dir, '.agents/skills/seed-demo'), { recursive: true });
+      writeFileSync(join(dir, '.agents/skills/seed-demo/SKILL.md'), '# Host pre-existing skill\n');
+      const profile = probeHost(dir, { bundles: ['default'], packages: ['instructions/root'] });
+      const v1 = makeFixturePackage('# Skill v1\n', 'Slot v1', '# Starter v1\n');
+
+      applyAdoptionPlan(
+        dir,
+        planAdoption({ repoRoot: dir, seedVersion: '2.0.0-alpha.0', profile, packages: [v1], mode: 'init' }),
+      );
+
+      // Immediate upgrade must report conflict and refuse to clobber host's pre-existing file
+      const upg = planAdoption({
+        repoRoot: dir,
+        seedVersion: '2.0.0-alpha.0',
+        profile: readHostProfile(dir)!,
+        lockfile: readHostLockfile(dir),
+        packages: [v1],
+        mode: 'upgrade',
+      });
+      expect(upg.hasConflicts).toBe(true);
+      expect(readFileSync(join(dir, '.agents/skills/seed-demo/SKILL.md'), 'utf8')).toBe('# Host pre-existing skill\n');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('detects corrupted slot markers and local edits inside slots without deleting host rules', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-slot-corrupt-'));
+    try {
+      writeFileSync(join(dir, 'AGENTS.md'), '# Host Intro\n\nKeep this rule.\n');
+      const profile = probeHost(dir, { bundles: ['default'], packages: ['instructions/root'] });
+      const v1 = makeFixturePackage('# Skill v1\n', 'Slot v1', '# Starter v1\n');
+      applyAdoptionPlan(
+        dir,
+        planAdoption({ repoRoot: dir, seedVersion: '2.0.0-alpha.0', profile, packages: [v1], mode: 'init' }),
+      );
+
+      // Remove closing marker while keeping handwritten rules after start marker
+      const broken = readFileSync(join(dir, 'AGENTS.md'), 'utf8').replace('<!-- repo-seed:entry:end -->', '\nHandwritten rule below.\n');
+      writeFileSync(join(dir, 'AGENTS.md'), broken);
+
+      const doctor = runDoctor(dir, readHostProfile(dir)!, readHostLockfile(dir));
+      expect(doctor.ok).toBe(false);
+      expect(doctor.issues.some((i) => i.code === 'MALFORMED_SLOT_MARKERS')).toBe(true);
+
+      const v2 = makeFixturePackage('# Skill v1\n', 'Slot v2', '# Starter v1\n');
+      const upg = planAdoption({
+        repoRoot: dir,
+        seedVersion: '2.0.0-alpha.1',
+        profile: readHostProfile(dir)!,
+        lockfile: readHostLockfile(dir),
+        packages: [v2],
+        mode: 'upgrade',
+      });
+      expect(upg.hasConflicts).toBe(true);
+      expect(upg.operations.some((op) => op.action === 'conflict' && op.path === 'AGENTS.md')).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects unknown package IDs before modifying lockfile and keeps host YAML comments during upgrade', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-unknown-pkg-'));
+    try {
+      const profile = probeHost(dir, { bundles: ['default'], packages: ['instructions/root'] });
+      const v1 = makeFixturePackage('# Skill v1\n', 'Slot v1', '# Starter v1\n');
+      applyAdoptionPlan(
+        dir,
+        planAdoption({ repoRoot: dir, seedVersion: '2.0.0-alpha.0', profile, packages: [v1], mode: 'init' }),
+      );
+
+      // Add a comment to .agents/repo-seed.yml
+      const cfgPath = join(dir, '.agents/repo-seed.yml');
+      writeFileSync(cfgPath, `# Host comment\n${readFileSync(cfgPath, 'utf8')}`);
+
+      const v2 = makeFixturePackage('# Skill v2\n', 'Slot v1', '# Starter v1\n');
+      const upg = planAdoption({
+        repoRoot: dir,
+        seedVersion: '2.0.0-alpha.1',
+        profile: readHostProfile(dir)!,
+        lockfile: readHostLockfile(dir),
+        packages: [v2],
+        mode: 'upgrade',
+      });
+      applyAdoptionPlan(dir, upg, { dryRun: false, writeConfig: false });
+      expect(readFileSync(cfgPath, 'utf8')).toContain('# Host comment');
+
+      // Unknown package ID must throw instead of silently dropping lock entries
+      expect(() =>
+        planAdoption({
+          repoRoot: dir,
+          seedVersion: '2.0.0-alpha.1',
+          profile: { ...readHostProfile(dir)!, packages: ['docs/typo'] },
+          lockfile: readHostLockfile(dir),
+          packages: [v2],
+          mode: 'upgrade',
+        }),
+      ).toThrow(/Unknown package ID/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

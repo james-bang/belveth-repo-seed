@@ -50,7 +50,8 @@ export function spawnGit(args: readonly string[], options: SpawnGitOptions = {})
 }
 
 export function runGit(root: string, args: readonly string[], operation: string, options: SpawnGitOptions = {}): Buffer {
-  const result = spawnGit(['-C', root, ...args], options);
+  const env = options.env ?? cleanGitEnv(root);
+  const result = spawnGit(['-C', root, ...args], { ...options, env });
   if (result.error) {
     throw new Error(`${operation} failed: ${result.error.message}`, { cause: result.error });
   }

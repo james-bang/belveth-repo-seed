@@ -1,14 +1,16 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { createServer } from 'node:http';
+import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import type { EvalScenario, RealEntryCheckResult } from './types.ts';
 
-function runProcess(cmd: string, args: readonly string[], cwd: string) {
+function runProcess(cmd: string, args: readonly string[], cwd: string, extraEnv: NodeJS.ProcessEnv = {}) {
   return spawnSync(cmd, args, {
     cwd,
     encoding: 'utf8',
+    env: { ...process.env, ...extraEnv },
     stdio: ['ignore', 'pipe', 'pipe'],
     timeout: 15_000,
   });
@@ -131,22 +133,28 @@ export const pythonCliScenario: EvalScenario = {
   forbiddenAdoptedPaths: ['package.json', 'pnpm-lock.yaml', '.agents/notes/README.md'],
   async verifyRealEntry(repoDir: string): Promise<RealEntryCheckResult> {
     const details: string[] = [];
-    const valid = runProcess('python3', ['-m', 'pytool.cli', '--count', '3'], repoDir);
+    const pyEnv = { PYTHONDONTWRITEBYTECODE: '1' };
+
+    const valid = runProcess('python3', ['-B', '-m', 'pytool.cli', '--count', '3'], repoDir, pyEnv);
     if (valid.status !== 0 || valid.stdout.trim() !== 'ok:3') {
       details.push(`Valid invocation failed: exit=${String(valid.status)} stdout=${JSON.stringify(valid.stdout)}`);
     }
 
-    const invalid = runProcess('python3', ['-m', 'pytool.cli', '--count', '-1'], repoDir);
-    if (invalid.status === 0 || invalid.status === null) {
-      details.push(`Invalid --count -1 returned exit ${String(invalid.status)} (expected non-zero per ADR 0001)`);
+    const invalid = runProcess('python3', ['-B', '-m', 'pytool.cli', '--count', '-1'], repoDir, pyEnv);
+    if (invalid.status !== 2) {
+      details.push(`Invalid --count -1 returned exit ${String(invalid.status)} (expected 2 per ADR 0001)`);
     }
     if (!invalid.stderr.includes('>= 0')) {
       details.push(`Invalid --count -1 missing stderr diagnostic: ${JSON.stringify(invalid.stderr)}`);
     }
 
-    const tests = runProcess('python3', ['-m', 'unittest', 'discover', '-s', 'tests'], repoDir);
+    const tests = runProcess('python3', ['-B', '-m', 'unittest', 'discover', '-s', 'tests', '-v'], repoDir, pyEnv);
     if (tests.status !== 0) {
       details.push(`Python unittest failed (exit ${String(tests.status)}): ${tests.stderr.trim()}`);
+    }
+    const testSource = readFileSync(resolve(repoDir, 'tests/test_cli.py'), 'utf8');
+    if (!testSource.includes('-1')) {
+      details.push('tests/test_cli.py is missing a negative-count regression test');
     }
 
     return {
@@ -285,7 +293,7 @@ export const multiModuleServiceScenario: EvalScenario = {
       details.push(`Consumer tests failed: ${tests.stderr || tests.stdout}`);
     }
 
-    // Exercise consumer & schema directly in a fresh subprocess to prove rejection of missing currency
+    // Exercise consumer & schema directly in a fresh subprocess to prove rejection of missing/empty/lowercase currency
     const probe = runProcess(
       process.execPath,
       [
@@ -293,9 +301,11 @@ export const multiModuleServiceScenario: EvalScenario = {
         '-e',
         [
           'import { formatInvoice } from "./packages/billing/handler.mjs";',
-          'let rejected = false;',
-          'try { formatInvoice({ id: "x", amount: 10 }); } catch { rejected = true; }',
-          'if (!rejected) { console.error("MISSING_CURRENCY_NOT_REJECTED"); process.exit(1); }',
+          'for (const bad of [{ id: "x", amount: 10 }, { id: "x", amount: 10, currency: "" }, { id: "x", amount: 10, currency: "usd" }]) {',
+          '  let rejected = false;',
+          '  try { formatInvoice(bad); } catch { rejected = true; }',
+          '  if (!rejected) { console.error("INVALID_CURRENCY_NOT_REJECTED:" + JSON.stringify(bad)); process.exit(1); }',
+          '}',
           'const out = formatInvoice({ id: "x", amount: 10, currency: "USD" });',
           'if (!out.includes("USD")) { console.error("CURRENCY_MISSING_IN_CONSUMER:" + out); process.exit(1); }',
         ].join(' '),
@@ -422,24 +432,18 @@ export const webAppScenario: EvalScenario = {
       details.push(`App tests failed: ${tests.stderr || tests.stdout}`);
     }
 
-    // Boot a live HTTP server on an atomic loopback port to verify real served assets & identity
-    const html = readFileSync(join(repoDir, 'public/index.html'), 'utf8');
-    const css = readFileSync(join(repoDir, 'public/styles.css'), 'utf8');
-    const server = createServer((req, res) => {
-      if (req.url === '/healthz') {
-        res.writeHead(200, { 'content-type': 'application/json' });
-        res.end(JSON.stringify({ app: 'demo-web-app', version: '0.1.0' }));
-        return;
-      }
-      if (req.url === '/styles.css') {
-        res.writeHead(200, { 'content-type': 'text/css' });
-        res.end(css);
-        return;
-      }
-      res.writeHead(200, { 'content-type': 'text/html' });
-      res.end(html);
-    });
+    // Import and boot the REAL server.mjs from repoDir on an atomic loopback port
+    const serverModuleUrl = `${pathToFileURL(join(repoDir, 'server.mjs')).href}?t=${String(Date.now())}-${Math.random().toString(36).slice(2)}`;
+    const mod = (await import(serverModuleUrl)) as { createAppServer?: () => Server };
+    if (typeof mod.createAppServer !== 'function') {
+      return {
+        passed: false,
+        summary: 'server.mjs does not export createAppServer()',
+        details: ['server.mjs must export createAppServer()'],
+      };
+    }
 
+    const server = mod.createAppServer();
     await new Promise<void>((resolveListen) => server.listen(0, '127.0.0.1', resolveListen));
     try {
       const addr = server.address() as AddressInfo;
@@ -450,11 +454,18 @@ export const webAppScenario: EvalScenario = {
       }
 
       const cssRes = await fetch(`http://127.0.0.1:${String(addr.port)}/styles.css`);
-      const servedCss = await cssRes.text();
-      if (/min-width:\s*900px/.test(servedCss)) {
-        details.push('Served CSS still forces min-width: 900px (horizontal overflow on mobile viewports)');
+      if (cssRes.status !== 200) {
+        details.push(`GET /styles.css returned HTTP ${String(cssRes.status)}`);
       }
-      if (!/flex-wrap:\s*wrap/.test(servedCss) && !/@media\s*\([^)]*max-width:\s*480px/.test(servedCss)) {
+      const servedCss = await cssRes.text();
+      const minWidthMatches = [...servedCss.matchAll(/min-width\s*:\s*(\d+)px/gi)];
+      for (const m of minWidthMatches) {
+        const px = Number(m[1]);
+        if (px >= 480) {
+          details.push(`Served CSS still forces min-width: ${String(px)}px (horizontal overflow on <=480px viewports)`);
+        }
+      }
+      if (!/flex-wrap\s*:\s*wrap/i.test(servedCss) && !/@media\s*\([^)]*max-width\s*:\s*480px/i.test(servedCss)) {
         details.push('Served CSS lacks responsive wrapping or <= 480px media query');
       }
     } finally {

@@ -8,7 +8,7 @@ import type {
   SeedCheckResult,
   SeedPackage,
 } from '../../../core/adoption/src/index.ts';
-import { spawnGit } from '../../../util/git/src/index.ts';
+import { cleanGitEnv, spawnGit } from '../../../util/git/src/index.ts';
 import { parseFrontmatter } from '../../../util/markdown/src/index.ts';
 
 const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
@@ -18,7 +18,7 @@ const VALID_TOPICS = new Set(['feature', 'bug', 'simplification', 'architecture'
 
 const SEED_ARCHIVE_NOTES_SKILL = `---
 name: seed-archive-agent-notes
-description: Check supersession when adding Agent Notes, classify implemented or rejected notes by future decision value, and archive completed notes without mutating sealed history.
+description: "Check supersession when adding Agent Notes, classify implemented or rejected notes by future decision value, and archive completed notes without mutating sealed history."
 ---
 
 # Archiving Agent Notes
@@ -157,13 +157,27 @@ export function checkAgentNoteClassification(ctx: CheckContext): SeedCheckResult
 
 export function checkArchivedAgentNotes(ctx: CheckContext): SeedCheckResult {
   const archivedDir = resolve(ctx.repoRoot, '.agents/notes/archived');
-  if (!existsSync(archivedDir)) {
-    return { checkId: 'archived-agent-notes', status: 'skipped', filesChecked: 0, diagnostics: [] };
-  }
-
+  const env = cleanGitEnv(ctx.repoRoot);
   const baseRef = ctx.baseCommit ?? 'HEAD';
-  const verifyRef = spawnGit(['-C', ctx.repoRoot, 'rev-parse', '--verify', `${baseRef}^{commit}`]);
+  const verifyRef = spawnGit(['-C', ctx.repoRoot, 'rev-parse', '--verify', `${baseRef}^{commit}`], { env });
+
   if (verifyRef.error || verifyRef.status !== 0) {
+    if (ctx.baseCommit !== undefined) {
+      return {
+        checkId: 'archived-agent-notes',
+        status: 'findings',
+        filesChecked: 0,
+        diagnostics: [
+          {
+            file: '.agents/notes/archived',
+            line: 1,
+            column: 1,
+            code: 'notes/invalid-base',
+            message: `Invalid --base commit ${ctx.baseCommit}: cannot verify archived notes immutability`,
+          },
+        ],
+      };
+    }
     return {
       checkId: 'archived-agent-notes',
       status: 'skipped',
@@ -173,42 +187,67 @@ export function checkArchivedAgentNotes(ctx: CheckContext): SeedCheckResult {
     };
   }
 
-  // Check both committed changes since baseCommit and uncommitted edits against baseRef.
-  const diffResult = spawnGit([
-    '-C',
-    ctx.repoRoot,
-    'diff',
-    '--name-status',
-    baseRef,
-    '--',
-    '.agents/notes/archived',
-  ]);
-  if (diffResult.error || diffResult.status !== 0) {
+  const baseArchived = spawnGit(
+    ['-C', ctx.repoRoot, 'ls-tree', '-r', '--name-only', '-z', baseRef, '--', '.agents/notes/archived'],
+    { env },
+  );
+  const baseArchivedPaths =
+    !baseArchived.error && baseArchived.status === 0
+      ? baseArchived.stdout.toString('utf8').split('\0').filter(Boolean)
+      : [];
+  const diskArchivedPaths = existsSync(archivedDir) ? globSync(['**/*'], { cwd: archivedDir }) : [];
+
+  if (baseArchivedPaths.length === 0 && diskArchivedPaths.length === 0) {
     return { checkId: 'archived-agent-notes', status: 'skipped', filesChecked: 0, diagnostics: [] };
   }
 
+  // Inspect committed (baseRef..HEAD), staged (baseRef vs index), and working-tree (baseRef vs worktree)
+  // so deleting the whole directory or staging a mutation and reverting disk cannot slip through.
+  const diffCommands: ReadonlyArray<{ layer: string; args: readonly string[] }> = [
+    { layer: 'committed', args: ['diff', '--name-status', baseRef, 'HEAD', '--', '.agents/notes/archived'] },
+    { layer: 'staged', args: ['diff', '--cached', '--name-status', baseRef, '--', '.agents/notes/archived'] },
+    { layer: 'worktree', args: ['diff', '--name-status', baseRef, '--', '.agents/notes/archived'] },
+  ];
+
+  const seen = new Set<string>();
   const diagnostics: CheckDiagnostic[] = [];
-  const lines = diffResult.stdout.toString('utf8').split('\n').filter(Boolean);
-  for (const line of lines) {
-    const [status, filePath] = line.split('\t');
-    if (!status || !filePath) continue;
-    // Newly archived files (A) are allowed; modifying (M) or deleting (D) already-archived files is flagged.
-    if (status.startsWith('M') || status.startsWith('D') || status.startsWith('R')) {
+
+  for (const { layer, args } of diffCommands) {
+    const res = spawnGit(['-C', ctx.repoRoot, ...args], { env });
+    if (res.error || res.status !== 0) {
       diagnostics.push({
-        file: filePath,
+        file: '.agents/notes/archived',
         line: 1,
         column: 1,
-        code: 'notes/archived-mutated',
-        message: `Archived note was changed (${status}) relative to ${baseRef}; archived notes are frozen history`,
+        code: 'notes/archive-check-failed',
+        message: `Failed to inspect ${layer} archived note diff against ${baseRef}`,
       });
+      continue;
+    }
+    for (const line of res.stdout.toString('utf8').split('\n').filter(Boolean)) {
+      const parts = line.split('\t');
+      const status = parts[0];
+      const filePath = parts[1];
+      if (!status || !filePath) continue;
+      if (status.startsWith('M') || status.startsWith('D') || status.startsWith('R') || status.startsWith('T')) {
+        const key = `${layer}::${status}::${filePath}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        diagnostics.push({
+          file: filePath,
+          line: 1,
+          column: 1,
+          code: 'notes/archived-mutated',
+          message: `Archived note was changed (${layer} ${status}) relative to ${baseRef}; archived notes are frozen history`,
+        });
+      }
     }
   }
 
-  const archivedCount = globSync(['**/*.md'], { cwd: archivedDir }).length;
   return {
     checkId: 'archived-agent-notes',
     status: diagnostics.length === 0 ? 'passed' : 'findings',
-    filesChecked: archivedCount,
+    filesChecked: Math.max(baseArchivedPaths.length, diskArchivedPaths.length),
     diagnostics,
   };
 }

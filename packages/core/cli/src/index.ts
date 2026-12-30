@@ -1,10 +1,10 @@
 import { existsSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { Command, CommanderError } from 'commander';
 import { ALL_BUNDLES, ALL_PACKAGES, resolvePackageSelection } from '../../../bundle/default/src/index.ts';
 import {
   CONFIG_PATH,
+  LOCKFILE_PATH,
   applyAdoptionPlan,
   planAdoption,
   probeHost,
@@ -18,6 +18,8 @@ import { computeChangeScope, runGateChecks, type GateRunSummary } from '../../..
 
 export const SEED_VERSION = '2.0.0-alpha.0';
 
+const KNOWN_PACKAGE_IDS = new Set(ALL_PACKAGES.map((p) => p.id));
+
 function resolveProjectRoot(dirOption: string): string {
   const full = resolve(dirOption);
   if (!existsSync(full)) {
@@ -26,14 +28,34 @@ function resolveProjectRoot(dirOption: string): string {
   return realpathSync(full);
 }
 
-function formatPlanText(plan: AdoptionPlan, dryRun: boolean): string {
+function assertKnownProfilePackages(packages: readonly string[]): void {
+  const unknown = packages.filter((id) => !KNOWN_PACKAGE_IDS.has(id));
+  if (unknown.length > 0) {
+    throw new Error(
+      `Unknown package ID(s) in ${CONFIG_PATH}: ${unknown.join(', ')}. Available: ${[...KNOWN_PACKAGE_IDS].join(', ')}`,
+    );
+  }
+}
+
+function sameStringSet(a: readonly string[], b: readonly string[]): boolean {
+  const sa = new Set(a);
+  const sb = new Set(b);
+  if (sa.size !== sb.size) return false;
+  for (const item of sa) {
+    if (!sb.has(item)) return false;
+  }
+  return true;
+}
+
+function formatPlanText(plan: AdoptionPlan, options: { dryRun: boolean; writesConfig: boolean }): string {
   const counts = new Map<string, number>();
   for (const op of plan.operations) {
     counts.set(op.action, (counts.get(op.action) ?? 0) + 1);
   }
   const lines: string[] = [
-    `${dryRun ? '[dry-run] ' : ''}repo-seed ${plan.mode}: bundles=[${plan.profile.bundles.join(', ')}] packages=[${plan.profile.packages.join(', ')}]`,
+    `${options.dryRun ? '[dry-run] ' : ''}repo-seed ${plan.mode}: bundles=[${plan.profile.bundles.join(', ')}] packages=[${plan.profile.packages.join(', ')}]`,
     `Summary: create=${String(counts.get('create') ?? 0)} update=${String(counts.get('update') ?? 0)} update-slot=${String(counts.get('update-slot') ?? 0)} symlink=${String(counts.get('symlink') ?? 0)} preserve=${String(counts.get('preserve') ?? 0)} conflict=${String(counts.get('conflict') ?? 0)}`,
+    `Metadata: ${options.writesConfig ? `${CONFIG_PATH} (write), ` : `${CONFIG_PATH} (untouched), `}${LOCKFILE_PATH} (sync)`,
   ];
 
   for (const op of plan.operations) {
@@ -91,15 +113,26 @@ export function buildCli(): Command {
       const existingProfile = readHostProfile(root);
       const existingLock = readHostLockfile(root);
 
+      const explicitSelection = opts.bundle !== undefined || opts.packages !== undefined;
       const selection = resolvePackageSelection({
         bundles: opts.bundle ? opts.bundle.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
         packages: opts.packages ? opts.packages.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
       });
 
+      if (existingProfile) {
+        assertKnownProfilePackages(existingProfile.packages);
+        if (explicitSelection && !sameStringSet(existingProfile.packages, selection.packages)) {
+          throw new Error(
+            `${CONFIG_PATH} already exists with packages [${existingProfile.packages.join(', ')}]. Use "repo-seed add <target>" to add bundles or packages, or edit ${CONFIG_PATH} directly.`,
+          );
+        }
+      }
+
       const baseProfile = existingProfile ?? probeHost(root, selection);
       const profile = opts.publicContent
         ? { ...baseProfile, options: { ...baseProfile.options, public_content: true } }
         : baseProfile;
+      const writesConfig = !existingProfile || Boolean(opts.publicContent);
 
       const plan = planAdoption({
         repoRoot: root,
@@ -109,12 +142,16 @@ export function buildCli(): Command {
         packages: ALL_PACKAGES,
         mode: 'init',
       });
-      applyAdoptionPlan(root, plan, Boolean(opts.dryRun));
+      if (!plan.hasConflicts) {
+        applyAdoptionPlan(root, plan, { dryRun: Boolean(opts.dryRun), writeConfig: writesConfig });
+      } else {
+        process.exitCode = 1;
+      }
 
       if (globals.json) {
-        process.stdout.write(`${JSON.stringify({ dryRun: Boolean(opts.dryRun), plan }, null, 2)}\n`);
+        process.stdout.write(`${JSON.stringify({ dryRun: Boolean(opts.dryRun), writesConfig, plan }, null, 2)}\n`);
       } else {
-        process.stdout.write(`${formatPlanText(plan, Boolean(opts.dryRun))}\n`);
+        process.stdout.write(`${formatPlanText(plan, { dryRun: Boolean(opts.dryRun), writesConfig })}\n`);
       }
     });
 
@@ -130,6 +167,7 @@ export function buildCli(): Command {
       if (!existingProfile) {
         throw new Error(`No ${CONFIG_PATH} found. Run repo-seed init first.`);
       }
+      assertKnownProfilePackages(existingProfile.packages);
       const existingLock = readHostLockfile(root);
 
       const bundleCandidate = target.replace(/^bundle\//, '');
@@ -152,12 +190,16 @@ export function buildCli(): Command {
         packages: ALL_PACKAGES,
         mode: 'init',
       });
-      applyAdoptionPlan(root, plan, Boolean(opts.dryRun));
+      if (!plan.hasConflicts) {
+        applyAdoptionPlan(root, plan, { dryRun: Boolean(opts.dryRun), writeConfig: true });
+      } else {
+        process.exitCode = 1;
+      }
 
       if (globals.json) {
-        process.stdout.write(`${JSON.stringify({ dryRun: Boolean(opts.dryRun), plan }, null, 2)}\n`);
+        process.stdout.write(`${JSON.stringify({ dryRun: Boolean(opts.dryRun), writesConfig: true, plan }, null, 2)}\n`);
       } else {
-        process.stdout.write(`${formatPlanText(plan, Boolean(opts.dryRun))}\n`);
+        process.stdout.write(`${formatPlanText(plan, { dryRun: Boolean(opts.dryRun), writesConfig: true })}\n`);
       }
     });
 
@@ -173,6 +215,7 @@ export function buildCli(): Command {
       if (!profile) {
         throw new Error(`No ${CONFIG_PATH} found. Run repo-seed init first.`);
       }
+      assertKnownProfilePackages(profile.packages);
       const lockfile = readHostLockfile(root);
 
       const plan = planAdoption({
@@ -186,15 +229,15 @@ export function buildCli(): Command {
       });
 
       if (!plan.hasConflicts) {
-        applyAdoptionPlan(root, plan, Boolean(opts.dryRun));
+        applyAdoptionPlan(root, plan, { dryRun: Boolean(opts.dryRun), writeConfig: false });
       } else {
         process.exitCode = 1;
       }
 
       if (globals.json) {
-        process.stdout.write(`${JSON.stringify({ dryRun: Boolean(opts.dryRun), plan }, null, 2)}\n`);
+        process.stdout.write(`${JSON.stringify({ dryRun: Boolean(opts.dryRun), writesConfig: false, plan }, null, 2)}\n`);
       } else {
-        process.stdout.write(`${formatPlanText(plan, Boolean(opts.dryRun))}\n`);
+        process.stdout.write(`${formatPlanText(plan, { dryRun: Boolean(opts.dryRun), writesConfig: false })}\n`);
       }
     });
 
@@ -210,6 +253,7 @@ export function buildCli(): Command {
       if (!profile) {
         throw new Error(`No ${CONFIG_PATH} found. Run repo-seed init first.`);
       }
+      assertKnownProfilePackages(profile.packages);
 
       const enabled = new Set(profile.packages);
       const checks = ALL_PACKAGES.filter((p) => enabled.has(p.id)).flatMap((p) => p.checks ?? []);
@@ -246,7 +290,7 @@ export function buildCli(): Command {
         throw new Error(`No ${CONFIG_PATH} found. Run repo-seed init first.`);
       }
       const lockfile = readHostLockfile(root);
-      const report = runDoctor(root, profile, lockfile);
+      const report = runDoctor(root, profile, lockfile, KNOWN_PACKAGE_IDS);
 
       if (!report.ok) process.exitCode = 1;
       if (globals.json) {
@@ -282,9 +326,4 @@ export function runCli(argv: readonly string[] = process.argv): void {
     }
     process.exitCode = 2;
   }
-}
-
-const invokedPath = process.argv[1] ? resolve(process.argv[1]) : '';
-if (invokedPath === resolve(fileURLToPath(import.meta.url)) || invokedPath.endsWith('/dist/cli.js')) {
-  runCli(process.argv);
 }

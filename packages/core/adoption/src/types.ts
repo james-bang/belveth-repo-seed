@@ -80,7 +80,7 @@ export type PlannedFileOp =
   | { readonly action: 'update'; readonly path: string; readonly zone: 'managed'; readonly packageId: string; readonly content: string; readonly baseSha256: string }
   | { readonly action: 'update-slot'; readonly path: string; readonly zone: 'slotted'; readonly packageId: string; readonly markerId: string; readonly content: string; readonly baseSha256: string }
   | { readonly action: 'preserve'; readonly path: string; readonly zone: OwnershipZone; readonly packageId: string; readonly reason: string; readonly markerId?: string; readonly baseSha256: string }
-  | { readonly action: 'conflict'; readonly path: string; readonly zone: 'managed'; readonly packageId: string; readonly reason: string; readonly baseSha256: string }
+  | { readonly action: 'conflict'; readonly path: string; readonly zone: 'managed' | 'slotted'; readonly packageId: string; readonly reason: string; readonly markerId?: string; readonly baseSha256: string }
   | { readonly action: 'symlink'; readonly path: string; readonly target: string; readonly packageId: string }
   | { readonly action: 'advisory'; readonly path: string; readonly packageId: string; readonly message: string };
 

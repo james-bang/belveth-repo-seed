@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { spawnGit } from '../../../util/git/src/index.ts';
+import { cleanGitEnv, spawnGit } from '../../../util/git/src/index.ts';
 import { HostProfileSchema, type CommandBinding, type HostProfile } from './schema.ts';
 
 function hasFile(root: string, rel: string): boolean {
@@ -18,12 +18,13 @@ function readTextIfExists(root: string, rel: string): string | undefined {
 }
 
 function detectDefaultBranch(root: string): string {
-  const sym = spawnGit(['-C', root, 'symbolic-ref', '--short', 'HEAD']);
+  const env = cleanGitEnv(root);
+  const sym = spawnGit(['-C', root, 'symbolic-ref', '--short', 'HEAD'], { env });
   if (!sym.error && sym.status === 0) {
     const branch = sym.stdout.toString('utf8').trim();
     if (branch === 'main' || branch === 'master') return branch;
   }
-  const refs = spawnGit(['-C', root, 'branch', '--list', 'main', 'master']);
+  const refs = spawnGit(['-C', root, 'branch', '--list', 'main', 'master'], { env });
   if (!refs.error && refs.status === 0) {
     const names = refs.stdout
       .toString('utf8')

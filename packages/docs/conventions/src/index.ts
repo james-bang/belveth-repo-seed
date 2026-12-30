@@ -15,7 +15,7 @@ const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
 
 const SEED_DOC_WRITING_SKILL = `---
 name: seed-doc-writing
-description: Create, revise, or audit repository Markdown documentation using One Home per Fact ownership, audience-first structure, and executed-operation fact checking.
+description: "Create, revise, or audit repository Markdown documentation using One Home per Fact ownership, audience-first structure, and executed-operation fact checking."
 ---
 
 # Documentation Writing
@@ -40,7 +40,7 @@ Keep every durable fact in one authoritative home and link to it from everywhere
 
 const SEED_PROSE_STANDARD_SKILL = `---
 name: seed-prose-standard
-description: Write, review, or trim technical prose across Markdown, comments, docstrings, prompts, diagnostics, and visible strings while preserving every contractual proposition.
+description: "Write, review, or trim technical prose across Markdown, comments, docstrings, prompts, diagnostics, and visible strings while preserving every contractual proposition."
 ---
 
 # Prose Standard
@@ -70,7 +70,7 @@ A shorter word count that drops a precondition or failure mode is a regression, 
 
 const SEED_TRIM_COT_LEAKAGE_SKILL = `---
 name: seed-trim-cot-leakage
-description: Audit and remove authoring-session chain-of-thought leakage (dead draft citations, change narration, review choreography, reviewer justifications) from docs, comments, and notes.
+description: "Audit and remove authoring-session chain-of-thought leakage (dead draft citations, change narration, review choreography, reviewer justifications) from docs, comments, and notes."
 ---
 
 # Trimming Chain-of-Thought Leakage
@@ -102,7 +102,7 @@ If no, restate every surviving factual clause from the repository's current vant
 
 const SEED_PUBLIC_CONTENT_CHECK_SKILL = `---
 name: seed-public-content-check
-description: Audit public-facing docs, examples, recordings, commit messages, and visible statements for factual accuracy and unintended disclosure before committing or publishing.
+description: "Audit public-facing docs, examples, recordings, commit messages, and visible statements for factual accuracy and unintended disclosure before committing or publishing."
 ---
 
 # Checking Public Content
@@ -137,20 +137,52 @@ export function checkMarkdownLinks(ctx: CheckContext): SeedCheckResult {
   let candidates: string[];
   if (ctx.targetPath) {
     const absTarget = resolve(ctx.repoRoot, ctx.targetPath);
+    const relToRoot = relative(ctx.repoRoot, absTarget).split(sep).join('/');
+    if (relToRoot === '..' || relToRoot.startsWith('../')) {
+      return {
+        checkId: 'markdown-links',
+        status: 'findings',
+        filesChecked: 0,
+        diagnostics: [
+          {
+            file: ctx.targetPath,
+            line: 1,
+            column: 1,
+            code: 'markdown-links/outside-repo',
+            message: `Requested lint scope escapes repository root: ${ctx.targetPath}`,
+          },
+        ],
+      };
+    }
     const stat = lstatSync(absTarget, { throwIfNoEntry: false });
     if (!stat) {
-      return { checkId: 'markdown-links', status: 'skipped', filesChecked: 0, diagnostics: [] };
+      return {
+        checkId: 'markdown-links',
+        status: 'findings',
+        filesChecked: 0,
+        diagnostics: [
+          {
+            file: ctx.targetPath,
+            line: 1,
+            column: 1,
+            code: 'markdown-links/missing-target',
+            message: `Requested lint path does not exist: ${ctx.targetPath}`,
+          },
+        ],
+      };
     }
     if (stat.isFile()) {
-      const rel = relative(ctx.repoRoot, absTarget).split(sep).join('/');
-      candidates = rel.endsWith('.md') && !ignoreMatch(rel) ? [rel] : [];
+      candidates = relToRoot.endsWith('.md') && !ignoreMatch(relToRoot) ? [relToRoot] : [];
     } else {
-      const prefix = relative(ctx.repoRoot, absTarget).split(sep).join('/');
+      const prefix = relToRoot === '' || relToRoot === '.' ? '' : relToRoot;
       candidates = globSync(['**/*.md'], {
         cwd: absTarget,
-        exclude: ['**/node_modules/**', '**/.git/**'],
+        exclude: [...ctx.profile.checks.docs_ignore, '**/node_modules/**', '**/.git/**'],
       })
-        .map((m) => `${prefix}/${m.split(sep).join('/')}`)
+        .map((m) => {
+          const normalized = m.split(sep).join('/');
+          return prefix ? `${prefix}/${normalized}` : normalized;
+        })
         .filter((p) => !ignoreMatch(p));
     }
   } else {

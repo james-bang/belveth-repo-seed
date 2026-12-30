@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ALL_PACKAGES } from '../../../bundle/default/src/index.ts';
+import { probeHost } from '../../adoption/src/index.ts';
 import { runGit } from '../../../util/git/src/index.ts';
+import { parseFrontmatter } from '../../../util/markdown/src/index.ts';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
 const DIST_CLI = resolve(REPO_ROOT, 'dist/cli.js');
@@ -101,8 +104,112 @@ describe('@belveth/seed-core-cli end-to-end (built dist/cli.js)', () => {
       const passLint = runBuiltCli(['lint'], dir);
       expect(passLint.status).toBe(0);
       expect(passLint.stdout).toContain('passed:');
+
+      // lint . must scan files (not 0 files) and catch broken links
+      writeFileSync(join(dir, 'README.md'), '# rscli\n\nBroken [guide](docs/missing.md).\n');
+      const dotLint = runBuiltCli(['lint', '.'], dir);
+      expect(dotLint.status).toBe(1);
+      expect(dotLint.stdout).toContain('README.md:3:8 markdown-links/broken');
     } finally {
       rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('runs cleanly when invoked through an npm-style .bin symlink', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-e2e-bin-'));
+    try {
+      const binDir = join(dir, 'node_modules/.bin');
+      mkdirSync(binDir, { recursive: true });
+      const binLink = join(binDir, 'repo-seed');
+      symlinkSync(DIST_CLI, binLink);
+
+      const ver = spawnSync(binLink, ['--version'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      expect(ver.status).toBe(0);
+      expect(ver.stdout.trim()).toMatch(/^\d+\.\d+\.\d+/);
+
+      const workDir = join(dir, 'app');
+      mkdirSync(workDir, { recursive: true });
+      const initRes = spawnSync(binLink, ['init', '--packages', 'instructions/root'], {
+        cwd: workDir,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+      expect(initRes.status).toBe(0);
+      expect(existsSync(join(workDir, 'AGENTS.md'))).toBe(true);
+      // Single instructions/root install must NOT leave a dangling .claude/skills symlink
+      expect(lstatSync(join(workDir, '.claude/skills'), { throwIfNoEntry: false })).toBeUndefined();
+      const docRes = spawnSync(binLink, ['doctor'], { cwd: workDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      expect(docRes.status).toBe(0);
+
+      // Repeated init with conflicting --packages must fail loudly (exit 2)
+      const dupInit = spawnSync(binLink, ['init', '--packages', 'docs/conventions'], {
+        cwd: workDir,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+      expect(dupInit.status).toBe(2);
+      expect(dupInit.stderr).toContain('repo-seed add');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('renders valid YAML frontmatter for every skill and zero broken links on partial package subsets', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-e2e-subset-'));
+    try {
+      // Check every rendered SKILL.md parses cleanly with parseFrontmatter
+      const fullProfile = probeHost(dir, {
+        bundles: ['default'],
+        packages: ALL_PACKAGES.map((p) => p.id),
+      });
+      const enabledAll = new Set(fullProfile.packages);
+      for (const pkg of ALL_PACKAGES) {
+        for (const artifact of pkg.render({ repoRoot: dir, profile: fullProfile, enabledPackages: enabledAll })) {
+          if (artifact.path.endsWith('/SKILL.md')) {
+            const parsed = parseFrontmatter(artifact.content);
+            expect(typeof parsed.data?.name).toBe('string');
+            expect(typeof parsed.data?.description).toBe('string');
+          }
+        }
+      }
+
+      // Partial subset: engineering/review + docs/conventions only must pass markdown-links cleanly
+      const initRes = runBuiltCli(['init', '--packages', 'docs/conventions,engineering/review'], dir);
+      expect(initRes.status).toBe(0);
+      const lintRes = runBuiltCli(['lint'], dir);
+      expect(lintRes.status).toBe(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('ignores inherited GIT_DIR and GIT_WORK_TREE from another repo in change-scope', () => {
+    const repoA = mkdtempSync(join(tmpdir(), 'seed-git-a-'));
+    const repoB = mkdtempSync(join(tmpdir(), 'seed-git-b-'));
+    try {
+      for (const [dir, name] of [[repoA, 'a.txt'], [repoB, 'b.txt']] as const) {
+        runGit(dir, ['init', '-b', 'main'], 'git init');
+        writeFileSync(join(dir, name), `${name}\n`);
+        runGit(dir, ['add', '-A'], 'git add');
+        runGit(dir, ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-m', name], 'commit');
+      }
+      const shaB = runGit(repoB, ['rev-parse', 'HEAD'], 'head B').toString('utf8').trim();
+      const res = spawnSync(process.execPath, [DIST_CLI, 'change-scope', '--base', 'HEAD'], {
+        cwd: repoB,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          GIT_DIR: join(repoA, '.git'),
+          GIT_WORK_TREE: repoA,
+        },
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+      expect(res.status).toBe(0);
+      const parsed = JSON.parse(res.stdout) as { headSha: string };
+      expect(parsed.headSha).toBe(shaB);
+    } finally {
+      rmSync(repoA, { recursive: true, force: true });
+      rmSync(repoB, { recursive: true, force: true });
     }
   });
 });

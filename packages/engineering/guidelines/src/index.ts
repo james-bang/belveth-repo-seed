@@ -4,7 +4,7 @@ const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
 
 const SEED_ERROR_HANDLING_SKILL = `---
 name: seed-error-handling
-description: Apply error-handling principles when designing or reviewing failures, typed error codes, empty catches, retries, background work, and user-visible error reports.
+description: "Apply error-handling principles when designing or reviewing failures, typed error codes, empty catches, retries, background work, and user-visible error reports."
 ---
 
 # Error Handling

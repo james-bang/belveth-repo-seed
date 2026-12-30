@@ -1,7 +1,7 @@
 # BelVeth Repo Seed v2 设计与 DSH 1:1 包映射
 
-**状态**：v2 主线定稿（旧版冻结于 `legacy/v0.1` 分支，提交 `207897c`）  
-**上游基线**：`deepseek-ai/deepseek-harness` 提交 `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`（`dsh-v0.4.0-rc.1`）  
+**状态**：v2 主线定稿（旧版冻结于 `legacy/v0.1` 分支，提交 `207897c`）
+**上游基线**：`deepseek-ai/deepseek-harness` 提交 `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`（`dsh-v0.4.0-rc.1`）
 **许可**：纯 MIT（移除 v0.1 中的 OpenKnowledge `okf` / `wiki` 及 GPL 代码，保留 DSH MIT 来源署名于 [NOTICE](../../NOTICE)）
 
 ## 1. 产品定义

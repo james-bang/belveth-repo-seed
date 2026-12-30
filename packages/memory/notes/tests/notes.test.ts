@@ -50,6 +50,25 @@ describe('@belveth/seed-memory-notes', () => {
       const mutated = checkArchivedAgentNotes({ repoRoot: dir, profile });
       expect(mutated.status).toBe('findings');
       expect(mutated.diagnostics[0]?.code).toBe('notes/archived-mutated');
+
+      // Stage mutation then restore working tree -> staged diff must still fail
+      runGit(dir, ['add', '.agents/notes/archived/process/2026-01-01-old.md'], 'stage mutation');
+      writeFileSync(archived, '# Old archived note\n');
+      const stagedOnly = checkArchivedAgentNotes({ repoRoot: dir, profile });
+      expect(stagedOnly.status).toBe('findings');
+      expect(stagedOnly.diagnostics.some((d) => d.message.includes('staged'))).toBe(true);
+
+      // Delete entire archived directory -> must fail instead of skipping
+      runGit(dir, ['reset', '--hard', 'HEAD'], 'reset');
+      rmSync(join(dir, '.agents/notes/archived'), { recursive: true, force: true });
+      const deletedDir = checkArchivedAgentNotes({ repoRoot: dir, profile });
+      expect(deletedDir.status).toBe('findings');
+      expect(deletedDir.diagnostics[0]?.code).toBe('notes/archived-mutated');
+
+      // Explicit invalid --base must fail instead of skipping
+      const badBase = checkArchivedAgentNotes({ repoRoot: dir, profile, baseCommit: 'nonexistent-ref' });
+      expect(badBase.status).toBe('findings');
+      expect(badBase.diagnostics[0]?.code).toBe('notes/invalid-base');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

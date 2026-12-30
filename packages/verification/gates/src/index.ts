@@ -90,7 +90,7 @@ export function runGateChecks(ctx: CheckContext, checks: readonly SeedCheck[]): 
 
 const SEED_PRE_PUSH_CHECKS_SKILL = `---
 name: seed-pre-push-checks
-description: Select and run the smallest relevant local tests and real-entry checks before pushing or claiming verification passed, grounded in verified Git change scope.
+description: "Select and run the smallest relevant local tests and real-entry checks before pushing or claiming verification passed, grounded in verified Git change scope."
 ---
 
 # Pre-Push Verification Selection
@@ -120,7 +120,7 @@ Run relevant local evidence once before pushing or claiming a fix works. Read ho
 
 const SEED_CI_TEST_RELIABILITY_SKILL = `---
 name: seed-ci-test-reliability
-description: Design and review tests and fixtures so they stay deterministic under CI concurrency, shared host resources, clocks, process-global state, subprocesses, and async teardown.
+description: "Design and review tests and fixtures so they stay deterministic under CI concurrency, shared host resources, clocks, process-global state, subprocesses, and async teardown."
 ---
 
 # Reliable CI Tests

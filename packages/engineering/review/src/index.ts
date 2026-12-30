@@ -2,9 +2,33 @@ import type { RenderContext, SeedArtifact, SeedPackage } from '../../../core/ado
 
 const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
 
-const SEED_CODE_REVIEW_SKILL = `---
+function renderCodeReviewSkill(enabledPackages: ReadonlySet<string>): string {
+  const ruleLinks: string[] = [
+    '- Root `AGENTS.md` and any local `AGENTS.md` in touched directories.',
+  ];
+  if (enabledPackages.has('engineering/guidelines')) {
+    ruleLinks.push('- Host guidelines: [.agents/local/guidelines.md](../../local/guidelines.md).');
+  }
+  ruleLinks.push('- Host review rules & learned findings: [.agents/local/review-rules.md](../../local/review-rules.md).');
+  ruleLinks.push('- Relevant active decisions (`.agents/notes/` or host ADR directory).');
+
+  const skillLinks: string[] = [];
+  if (enabledPackages.has('engineering/guidelines')) {
+    skillLinks.push('[seed-error-handling](../seed-error-handling/SKILL.md)');
+  }
+  if (enabledPackages.has('verification/gates')) {
+    skillLinks.push('[seed-ci-test-reliability](../seed-ci-test-reliability/SKILL.md)');
+  }
+  if (enabledPackages.has('docs/conventions')) {
+    skillLinks.push('[seed-prose-standard](../seed-prose-standard/SKILL.md)');
+  }
+  if (skillLinks.length > 0) {
+    ruleLinks.push(`- Specialized skills when relevant: ${skillLinks.join(', ')}.`);
+  }
+
+  return `---
 name: seed-code-review
-description: Evidence-based code review workflow: verify exact base and head, inspect change scope, read owning rules and host review rules before judging the diff, trace callers and failure paths, and report substantiated findings.
+description: "Evidence-based code review workflow: verify exact base and head, inspect change scope, read owning rules and host review rules before judging the diff, trace callers and failure paths, and report substantiated findings."
 ---
 
 # Evidence-Based Code Review
@@ -21,11 +45,7 @@ description: Evidence-based code review workflow: verify exact base and head, in
 
 Map changed paths to their owning rules first (judging from memory lets violations slip through):
 
-- Root \`AGENTS.md\` and any local \`AGENTS.md\` in touched directories.
-- Host guidelines: [.agents/local/guidelines.md](../../local/guidelines.md).
-- Host review rules & learned findings: [.agents/local/review-rules.md](../../local/review-rules.md).
-- Relevant active decisions (\`.agents/notes/\` or host ADR directory).
-- Specialized skills when relevant: [seed-error-handling](../seed-error-handling/SKILL.md), [seed-ci-test-reliability](../seed-ci-test-reliability/SKILL.md), [seed-prose-standard](../seed-prose-standard/SKILL.md).
+${ruleLinks.join('\n')}
 
 ## 3. Core review checks
 
@@ -40,10 +60,11 @@ Map changed paths to their owning rules first (judging from memory lets violatio
 
 State **defect, exact location, impact, and evidence**. Separate blockers from suggestions, omit checks already enforced by a green automated gate, and explicitly disclose anything you could not verify.
 `;
+}
 
 const SEED_FIND_SIMPLIFICATIONS_SKILL = `---
 name: seed-find-simplifications
-description: Find evidence-backed simplifications that remove maintained obligations (dead code, redundant abstractions, speculative options, or duplicated state) with caller proof; separate survey from implementation.
+description: "Find evidence-backed simplifications that remove maintained obligations (dead code, redundant abstractions, speculative options, or duplicated state) with caller proof; separate survey from implementation."
 ---
 
 # Finding Simplifications
@@ -70,7 +91,7 @@ Verify every accepted deletion with focused tests and check for superseded decis
 
 const SEED_SPEED_UP_PERF_SKILL = `---
 name: seed-speed-up-perf
-description: Turn performance investigations into reproducible user-path measurements, explicit measurement cards, isolated single-factor fixes, negative controls, and behavior-preserving verification.
+description: "Turn performance investigations into reproducible user-path measurements, explicit measurement cards, isolated single-factor fixes, negative controls, and behavior-preserving verification."
 ---
 
 # Evidence-Based Performance Optimization
@@ -119,12 +140,12 @@ export const engineeringReviewPackage: SeedPackage = {
   summary: 'seed-code-review, seed-find-simplifications, seed-speed-up-perf, review-to-rule maintenance guide, and host-owned review-rules slot.',
   default: true,
   upstreamSyncedSha: SYNCED_SHA,
-  render(_ctx: RenderContext): readonly SeedArtifact[] {
+  render(ctx: RenderContext): readonly SeedArtifact[] {
     return [
       {
         zone: 'managed',
         path: '.agents/skills/seed-code-review/SKILL.md',
-        content: SEED_CODE_REVIEW_SKILL,
+        content: renderCodeReviewSkill(ctx.enabledPackages),
         localExtension: '.agents/local/review-rules.md',
       },
       {

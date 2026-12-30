@@ -14,10 +14,17 @@
   "bin": {
     "repo-seed": "dist/cli.js"
   },
+  "files": [
+    "dist/cli.js",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
   "scripts": {
-    "build": "esbuild packages/core/cli/src/index.ts --bundle --platform=node --format=esm --target=node24 --packages=external --banner:js=\"#!/usr/bin/env node\" --outfile=dist/cli.js && chmod +x dist/cli.js",
+    "build": "esbuild packages/core/cli/src/bin.ts --bundle --platform=node --format=esm --target=node24 --packages=external --banner:js=\"#!/usr/bin/env node\" --outfile=dist/cli.js && chmod +x dist/cli.js",
+    "prepack": "pnpm run build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "pnpm run build && vitest run",
     "sync:dsh": "tsx scripts/sync-dsh.ts",
     "verify:watchlist": "tsx scripts/sync-dsh.ts --check-watchlist",
     "eval:ab": "tsx packages/test-support/evals/src/runner.ts"
