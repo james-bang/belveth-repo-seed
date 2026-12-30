@@ -57,6 +57,24 @@ export interface RenderContext {
   readonly enabledPackages: ReadonlySet<string>;
 }
 
+export type HookStage = 'pre-commit' | 'pre-merge-commit' | 'pre-push';
+
+export interface HookContribution {
+  readonly id: string;
+  readonly stage: HookStage;
+  readonly name: string;
+  readonly command: string;
+  readonly glob?: string;
+  readonly description: string;
+}
+
+export interface CiStepContribution {
+  readonly id: string;
+  readonly name: string;
+  readonly run: string;
+  readonly description: string;
+}
+
 export interface SeedPackage {
   readonly id: string;
   readonly title: string;
@@ -65,6 +83,8 @@ export interface SeedPackage {
   readonly upstreamSyncedSha: string;
   readonly render: (ctx: RenderContext) => readonly SeedArtifact[];
   readonly checks?: readonly SeedCheck[];
+  readonly hooks?: readonly HookContribution[];
+  readonly ciSteps?: readonly CiStepContribution[];
 }
 
 export interface SeedBundle {

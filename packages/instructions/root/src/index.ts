@@ -147,7 +147,7 @@ function renderRootSlot(ctx: RenderContext): string {
 
   lines.push(
     '',
-    'Run `repo-seed lint` to verify documentation links, budgets, and note rules; run `repo-seed doctor` to check unconfigured slots.',
+    'Run `repo-seed gates --mode fast` (or `repo-seed lint`) to verify documentation links, budgets, note rules, and host checks; run `repo-seed doctor` to check unconfigured slots.',
   );
 
   return lines.join('\n');

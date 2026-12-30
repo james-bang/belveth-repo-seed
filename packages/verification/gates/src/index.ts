@@ -8,6 +8,15 @@ import {
   type SeedPackage,
 } from '../../../core/adoption/src/index.ts';
 import { runGit } from '../../../util/git/src/index.ts';
+export {
+  isDocsOnlyChangeScope,
+  runUnifiedGates,
+  type GateMode,
+  type GateStepResult,
+  type GateStepStatus,
+  type GatesRunReport,
+  type RunUnifiedGatesOptions,
+} from './gates-runner.ts';
 
 const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
 
@@ -108,7 +117,7 @@ Run relevant local evidence once before pushing or claiming a fix works. Read ho
 
 - **Behavior changes**: run the owning unit/integration test AND verify through the real user-facing entry command (CLI, service endpoint, or rendered page). Confirm the regression test fails when the bug is reintroduced.
 - **Shared interfaces or contracts**: trace direct consumers and run their owning tests.
-- **Documentation or notes**: run \`repo-seed lint\` and verify any new commands/examples by running them.
+- **Documentation or notes**: run \`repo-seed lint\` (or \`repo-seed gates --mode fast --base <verified-base-ref>\`) and verify any new commands/examples by running them.
 - **Async, concurrency, or resource-owning tests**: apply [seed-ci-test-reliability](../seed-ci-test-reliability/SKILL.md) first.
 
 ## 3. Handle failures and report honestly
@@ -186,4 +195,21 @@ export const verificationGatesPackage: SeedPackage = {
       },
     ];
   },
+  hooks: [
+    {
+      id: 'gates-fast-pre-push',
+      stage: 'pre-push',
+      name: 'repo-seed fast gates',
+      command: 'repo-seed gates --mode fast',
+      description: 'Run Repo Seed harness checks and fast host gates before pushing',
+    },
+  ],
+  ciSteps: [
+    {
+      id: 'repo-seed-gates-ci',
+      name: 'Run Repo Seed CI gates',
+      run: 'repo-seed gates --mode ci --base "${BASE_SHA:-HEAD~1}"',
+      description: 'Run all built-in Repo Seed checks and configured host commands in CI',
+    },
+  ],
 };

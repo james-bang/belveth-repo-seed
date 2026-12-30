@@ -4,7 +4,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { probeHost } from '../../../core/adoption/src/index.ts';
 import { runGit } from '../../../util/git/src/index.ts';
-import { checkAgentNoteClassification, checkArchivedAgentNotes, memoryNotesPackage } from '../src/index.ts';
+import {
+  checkAgentNoteClassification,
+  checkAgentNoteFormat,
+  checkArchivedAgentNotes,
+  memoryNotesPackage,
+} from '../src/index.ts';
 
 describe('@belveth/seed-memory-notes', () => {
   it('validates active note path/frontmatter and catches status mismatch', () => {
@@ -69,6 +74,69 @@ describe('@belveth/seed-memory-notes', () => {
       const badBase = checkArchivedAgentNotes({ repoRoot: dir, profile, baseCommit: 'nonexistent-ref' });
       expect(badBase.status).toBe('findings');
       expect(badBase.diagnostics[0]?.code).toBe('notes/invalid-base');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('enforces lifecycle headings, banned proposal headings, and alternatives in agent-note-format', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-notes-fmt-'));
+    try {
+      mkdirSync(join(dir, '.agents/notes/implemented/architecture'), { recursive: true });
+      const notePath = join(dir, '.agents/notes/implemented/architecture/2026-12-30-sample.md');
+      writeFileSync(
+        notePath,
+        [
+          '---',
+          'type: Decision',
+          'title: "Sample"',
+          'decision_status: implemented',
+          '---',
+          '',
+          '## Proposal',
+          'Still proposal-era.',
+          'XXX: legacy ADR/Agent Note body format',
+          '',
+          '```md',
+          '## Decision',
+          '```',
+          '',
+        ].join('\n'),
+      );
+      const profile = probeHost(dir, { bundles: ['default'], packages: ['memory/notes'] });
+      const bad = checkAgentNoteFormat({ repoRoot: dir, profile });
+      expect(bad.status).toBe('findings');
+      const codes = bad.diagnostics.map((d) => d.code);
+      expect(codes).toContain('notes/first-heading-problem');
+      expect(codes).toContain('notes/missing-section');
+      expect(codes).toContain('notes/banned-implemented-heading');
+      expect(codes).toContain('notes/missing-alternatives');
+      expect(codes).toContain('notes/retired-legacy-marker');
+
+      writeFileSync(
+        notePath,
+        [
+          '---',
+          'type: Decision',
+          'title: "Sample"',
+          'decision_status: implemented',
+          '---',
+          '',
+          '## Problem',
+          'Need a clear contract.',
+          '',
+          '## Decision',
+          'Enforce lifecycle headings.',
+          '',
+          '## Alternatives considered',
+          'Manual review only.',
+          '',
+          '## Consequences',
+          'Fails fast in CI.',
+          '',
+        ].join('\n'),
+      );
+      expect(checkAgentNoteFormat({ repoRoot: dir, profile }).status).toBe('passed');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

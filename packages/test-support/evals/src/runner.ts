@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -171,29 +171,38 @@ async function main(): Promise<void> {
     return;
   }
 
-  const report = await runAbComparison({
-    scenario,
-    execute: (repoDir, prompt) => {
-      if (opts.oracle) {
-        writeFileMap(repoDir, scenario.oraclePatch);
-        return 0;
-      }
-      const res = spawnSync(opts.agentCmd!, {
-        cwd: repoDir,
-        shell: true,
-        env: { ...process.env, SEED_EVAL_PROMPT: prompt },
-        stdio: 'inherit',
-      });
-      return res.status;
-    },
-  });
+  const shimDir = mkdtempSync(join(tmpdir(), 'seed-eval-bin-'));
+  symlinkSync(DEFAULT_DIST_CLI, join(shimDir, 'repo-seed'));
+  const pathSep = process.platform === 'win32' ? ';' : ':';
+  const augmentedPath = `${shimDir}${pathSep}${process.env.PATH ?? ''}`;
 
-  if (opts.json) {
-    process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
-  } else {
-    const fmt = (arm: AbArmResult) =>
-      `[${arm.arm}] realEntry=${arm.realEntry.passed ? 'PASS' : 'FAIL'} (${arm.realEntry.summary}) | seedLint=${String(arm.seedLintPassed)} | changed=${String(arm.changedPaths.length)} | outOfScope=${String(arm.outOfScopePaths.length)} | ${String(arm.durationMs)}ms`;
-    process.stdout.write(`Scenario: ${report.scenarioId}\n${fmt(report.baseline)}\n${fmt(report.adopted)}\n`);
+  try {
+    const report = await runAbComparison({
+      scenario,
+      execute: (repoDir, prompt) => {
+        if (opts.oracle) {
+          writeFileMap(repoDir, scenario.oraclePatch);
+          return 0;
+        }
+        const res = spawnSync(opts.agentCmd!, {
+          cwd: repoDir,
+          shell: true,
+          env: { ...process.env, PATH: augmentedPath, SEED_EVAL_PROMPT: prompt },
+          stdio: 'inherit',
+        });
+        return res.status;
+      },
+    });
+
+    if (opts.json) {
+      process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    } else {
+      const fmt = (arm: AbArmResult) =>
+        `[${arm.arm}] realEntry=${arm.realEntry.passed ? 'PASS' : 'FAIL'} (${arm.realEntry.summary}) | seedLint=${String(arm.seedLintPassed)} | changed=${String(arm.changedPaths.length)} | outOfScope=${String(arm.outOfScopePaths.length)} | ${String(arm.durationMs)}ms`;
+      process.stdout.write(`Scenario: ${report.scenarioId}\n${fmt(report.baseline)}\n${fmt(report.adopted)}\n`);
+    }
+  } finally {
+    rmSync(shimDir, { recursive: true, force: true });
   }
 }
 

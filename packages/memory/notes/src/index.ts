@@ -69,11 +69,35 @@ decision_status: implemented # proposed | implemented | rejected
 
 ## Required sections
 
-- \`## Problem\`
-- \`## Decision\` (or \`## Proposal\` while proposed)
-- \`## Alternatives considered\`
-- \`## Consequences\`
+- First H2 must be \`## Problem\`
+- \`proposed\`: \`## Proposal\`, \`## Acceptance criteria\`, \`## Risks\`, \`## Alternatives considered\`
+- \`implemented\`: \`## Decision\`, \`## Alternatives considered\`, \`## Consequences\` (no proposal-era headings such as \`## Proposal\` or \`## Plan\`)
+- \`rejected\`: \`## Proposal\`, \`## Alternatives considered\`
 `;
+
+const GRANDFATHER_COMMENT = '<!-- agent-note-format: alternatives-not-recorded (pre-format Agent Note) -->';
+const LEGACY_MARKERS = [
+  'XXX: legacy ADR/RFC body format',
+  'XXX: legacy ADR/Agent Note body format',
+] as const;
+const BANNED_IMPLEMENTED_HEADING_RE = /^## (?:Proposal\b|Plan\b|Migration plan\b|Acceptance criteria\b)/i;
+
+const REQUIRED_HEADINGS_BY_STATUS: Readonly<Record<string, readonly string[]>> = {
+  proposed: ['## Proposal', '## Acceptance criteria', '## Risks'],
+  implemented: ['## Decision', '## Consequences'],
+  rejected: ['## Proposal'],
+};
+
+function listActiveNoteFiles(notesRoot: string): string[] {
+  return globSync(['**/*.md'], { cwd: notesRoot })
+    .map((m) => m.split(sep).join('/'))
+    .filter((rel) => {
+      if (rel === 'README.md' || rel.endsWith('/AGENTS.md') || rel === 'AGENTS.md') return false;
+      if (rel.startsWith('archived/')) return false;
+      return true;
+    })
+    .sort();
+}
 
 export function checkAgentNoteClassification(ctx: CheckContext): SeedCheckResult {
   const notesRoot = resolve(ctx.repoRoot, '.agents/notes');
@@ -88,14 +112,7 @@ export function checkAgentNoteClassification(ctx: CheckContext): SeedCheckResult
   }
 
   const diagnostics: CheckDiagnostic[] = [];
-  const files = globSync(['**/*.md'], { cwd: notesRoot })
-    .map((m) => m.split(sep).join('/'))
-    .filter((rel) => {
-      if (rel === 'README.md' || rel.endsWith('/AGENTS.md') || rel === 'AGENTS.md') return false;
-      if (rel.startsWith('archived/')) return false;
-      return true;
-    })
-    .sort();
+  const files = listActiveNoteFiles(notesRoot);
 
   for (const rel of files) {
     const repoRel = `.agents/notes/${rel}`;
@@ -252,10 +269,158 @@ export function checkArchivedAgentNotes(ctx: CheckContext): SeedCheckResult {
   };
 }
 
+/**
+ * Verify active Agent Note structure and lifecycle-specific headings
+ * (DSH `scripts/verify-agent-note-format.ts` equivalent).
+ */
+export function checkAgentNoteFormat(ctx: CheckContext): SeedCheckResult {
+  const notesRoot = resolve(ctx.repoRoot, '.agents/notes');
+  if (ctx.profile.options.notes_mode === 'existing-adr' || !existsSync(notesRoot)) {
+    return {
+      checkId: 'agent-note-format',
+      status: 'skipped',
+      filesChecked: 0,
+      diagnostics: [],
+      summary: 'Using existing host ADR home or no .agents/notes directory present',
+    };
+  }
+
+  const diagnostics: CheckDiagnostic[] = [];
+  const files = listActiveNoteFiles(notesRoot);
+
+  for (const rel of files) {
+    const repoRel = `.agents/notes/${rel}`;
+    const parts = rel.split('/');
+    const statusDir = parts[0];
+    if (parts.length !== 3 || !statusDir || !VALID_STATUSES.has(statusDir)) {
+      continue;
+    }
+
+    const raw = readFileSync(resolve(ctx.repoRoot, repoRel), 'utf8');
+    let parsed: ReturnType<typeof parseFrontmatter>;
+    try {
+      parsed = parseFrontmatter(raw);
+    } catch {
+      continue;
+    }
+
+    if (parsed.data) {
+      if (typeof parsed.data.title !== 'string' || parsed.data.title.trim().length === 0) {
+        diagnostics.push({
+          file: repoRel,
+          line: 1,
+          column: 1,
+          code: 'notes/missing-title',
+          message: 'Active note frontmatter must declare a non-empty title string',
+        });
+      }
+    }
+
+    const bodyOffset = raw.slice(0, raw.length - parsed.body.length).split(/\r?\n/).length - 1;
+    const bodyLines = parsed.body.split(/\r?\n/);
+
+    // Strip fenced code blocks so example headings do not count as document structure.
+    let inFence = false;
+    const proseLines: Array<{ readonly line: number; readonly text: string }> = [];
+    for (let i = 0; i < bodyLines.length; i += 1) {
+      const text = bodyLines[i] ?? '';
+      if (/^\s*(?:```|~~~)/.test(text)) {
+        inFence = !inFence;
+        continue;
+      }
+      if (!inFence) {
+        proseLines.push({ line: bodyOffset + i + 1, text });
+      }
+    }
+
+    const h2s = proseLines
+      .filter((entry) => entry.text.startsWith('## '))
+      .map((entry) => ({ line: entry.line, heading: entry.text.trimEnd() }));
+
+    if (h2s[0]?.heading !== '## Problem') {
+      diagnostics.push({
+        file: repoRel,
+        line: h2s[0]?.line ?? 1,
+        column: 1,
+        code: 'notes/first-heading-problem',
+        message: `First H2 section must be "## Problem" (found ${JSON.stringify(h2s[0]?.heading ?? '<none>')})`,
+      });
+    }
+
+    const headingSet = new Set(h2s.map((h) => h.heading));
+    for (const required of REQUIRED_HEADINGS_BY_STATUS[statusDir] ?? []) {
+      if (!headingSet.has(required)) {
+        diagnostics.push({
+          file: repoRel,
+          line: 1,
+          column: 1,
+          code: 'notes/missing-section',
+          message: `${statusDir} note is missing required section "${required}"`,
+        });
+      }
+    }
+
+    if (statusDir === 'implemented') {
+      for (const h2 of h2s) {
+        if (BANNED_IMPLEMENTED_HEADING_RE.test(h2.heading)) {
+          diagnostics.push({
+            file: repoRel,
+            line: h2.line,
+            column: 1,
+            code: 'notes/banned-implemented-heading',
+            message: `"${h2.heading}" is a proposal-era heading and is not allowed in implemented notes`,
+          });
+        }
+      }
+    }
+
+    const hasAlternatives = headingSet.has('## Alternatives considered');
+    const grandfatherEntry = proseLines.find((entry) => entry.text.trim() === GRANDFATHER_COMMENT);
+    if (hasAlternatives && grandfatherEntry) {
+      diagnostics.push({
+        file: repoRel,
+        line: grandfatherEntry.line,
+        column: 1,
+        code: 'notes/redundant-grandfather-comment',
+        message: 'Note contains both "## Alternatives considered" and the pre-format grandfather comment',
+      });
+    } else if (!hasAlternatives && !grandfatherEntry) {
+      diagnostics.push({
+        file: repoRel,
+        line: 1,
+        column: 1,
+        code: 'notes/missing-alternatives',
+        message: 'Active note must include "## Alternatives considered" (or pre-format grandfather comment)',
+      });
+    }
+
+    for (const entry of proseLines) {
+      for (const marker of LEGACY_MARKERS) {
+        if (entry.text.includes(marker)) {
+          diagnostics.push({
+            file: repoRel,
+            line: entry.line,
+            column: 1,
+            code: 'notes/retired-legacy-marker',
+            message: `Active note carries retired legacy debt marker "${marker}"`,
+          });
+        }
+      }
+    }
+  }
+
+  return {
+    checkId: 'agent-note-format',
+    status: diagnostics.length === 0 ? 'passed' : 'findings',
+    filesChecked: files.length,
+    diagnostics,
+  };
+}
+
 export const memoryNotesPackage: SeedPackage = {
   id: 'memory/notes',
   title: 'Agent Notes & ADR interop',
-  summary: 'Decision lifecycle rules, seed-archive-agent-notes, classification and frozen-archive verification (reuses existing host ADR dir when present).',
+  summary: 'Decision lifecycle rules, seed-archive-agent-notes, classification, format, and frozen-archive verification (reuses existing host ADR dir when present).',
   default: true,
   upstreamSyncedSha: SYNCED_SHA,
   render(ctx: RenderContext): readonly SeedArtifact[] {
@@ -278,6 +443,25 @@ export const memoryNotesPackage: SeedPackage = {
   },
   checks: [
     { id: 'agent-note-classification', run: checkAgentNoteClassification },
+    { id: 'agent-note-format', run: checkAgentNoteFormat },
     { id: 'archived-agent-notes', run: checkArchivedAgentNotes },
+  ],
+  hooks: [
+    {
+      id: 'archived-agent-notes-pre-commit',
+      stage: 'pre-commit',
+      name: 'archived agent notes',
+      glob: '.agents/notes/archived/**',
+      command: 'repo-seed lint',
+      description: 'Block mutations to frozen archived Agent Notes before commit',
+    },
+    {
+      id: 'archived-agent-notes-pre-merge',
+      stage: 'pre-merge-commit',
+      name: 'archived agent notes',
+      glob: '.agents/notes/archived/**',
+      command: 'repo-seed lint',
+      description: 'Block mutations to frozen archived Agent Notes during merge commits',
+    },
   ],
 };

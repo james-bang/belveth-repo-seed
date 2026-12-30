@@ -26,8 +26,8 @@ Repo Seed 是把 DeepSeek Harness（DSH）经过验证的仓库工程体系去�
 
 | 包路径 | 职责 |
 |---|---|
-| `packages/core/cli` | CLI 命令编排（`init` / `add` / `upgrade` / `lint` / `change-scope` / `doctor`） |
-| `packages/core/adoption` | 宿主只读探测、配置与 lockfile、托管区/槽位区/宿主自有区三区无冲突升级 |
+| `packages/core/cli` | CLI 命令编排（`init` / `add` / `upgrade` / `lint` / `gates` / `wire` / `change-scope` / `doctor`） |
+| `packages/core/adoption` | 宿主只读探测、配置与 lockfile、托管区/槽位区/宿主自有区三区无冲突升级、Hook 与 CI 非破坏接线（`wire`） |
 | `packages/util/git` | 沙箱安全 Git 执行封装（`adoption` 与 `gates` 共用，关闭无输入 stdin、私有 FD 传字节） |
 | `packages/util/markdown` | 统一 `mdast` 解析与中英文兼容篇幅计数（`instructions` 与 `docs` 共用） |
 | `packages/test-support/evals` | 异构宿主夹具（Python CLI、多模块服务、Web 应用）与 Fresh-Agent A/B 对照运行器 |
@@ -68,8 +68,9 @@ Repo Seed 是把 DeepSeek Harness（DSH）经过验证的仓库工程体系去�
 
 `memory/postmortem`、`docs/i18n`、`docs/site`、`engineering/agent-tools`、`engineering/persistence`、`verification/benchmarks`、`release/vendor` 均按需独立启用。
 
-## 4. v2.0 实施切片
+## 4. v2.0 实施切片与 Wave 1 补强
 
-1. **切片 1（当前）**：极简 MIT 脚手架 + `packages/util/git` + `scripts/dsh-watchlist.yaml`（完整登记全部 230 条 DSH 设施的精确归属与排除理由）+ `scripts/sync-dsh.ts`（支持改名追踪、Markdown 外链正文追踪与单元分流报告），并在本地 DSH `fcc0ad46 -> a27af8b272` 上实跑验证。
+1. **切片 1**：极简 MIT 脚手架 + `packages/util/git` + `scripts/dsh-watchlist.yaml`（完整登记全部 230 条 DSH 设施的精确归属与排除理由）+ `scripts/sync-dsh.ts`（支持改名追踪、Markdown 外链正文追踪与单元分流报告），并在本地 DSH `fcc0ad46 -> a27af8b272` 上实跑验证。
 2. **切片 2**：实现 `packages/core/adoption`、`packages/core/cli`、`packages/util/markdown` 与 `bundle/default` 下的 6 个核心能力包，交付 `init` / `add` / `upgrade` / `lint` / `change-scope` / `doctor`。
 3. **切片 3**：落地 `packages/test-support/evals`，在单包 Python CLI、多模块服务与 Web 应用三类样本仓库上跑 Fresh-Agent 接入前后对照验证。
+4. **Wave 1（默认闭环补硬）**：补齐默认包剩余 3 项内建检查（`doc-refs`、`doc-standard-tests`、`agent-note-format`），新增 `repo-seed gates` 统一门禁编排（支持 `fast`/`ci`/`full` 与变更范围分流）以及 `repo-seed wire` 非破坏式 Hook（`lefthook` / `pre-commit`）与 GitHub Actions CI 接线。

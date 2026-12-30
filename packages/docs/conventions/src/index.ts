@@ -9,7 +9,7 @@ import type {
   SeedCheckResult,
   SeedPackage,
 } from '../../../core/adoption/src/index.ts';
-import { extractLocalLinks } from '../../../util/markdown/src/index.ts';
+import { extractLocalLinks, parseFrontmatter } from '../../../util/markdown/src/index.ts';
 
 const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
 
@@ -130,74 +130,123 @@ Repo Seed never overwrites this file on upgrade.
 - Add project-specific terms, forbidden phrases, or generated paths to exclude from manual prose edits.
 `;
 
-export function checkMarkdownLinks(ctx: CheckContext): SeedCheckResult {
-  const diagnostics: CheckDiagnostic[] = [];
+const SOURCE_CODE_GLOBS = [
+  '**/*.{ts,tsx,mts,cts,js,mjs,cjs,py,rs,go,c,cc,cpp,h,hpp,sh}',
+] as const;
+
+const SOURCE_CODE_EXCLUDES = [
+  '**/node_modules/**',
+  '**/.git/**',
+  '**/dist/**',
+  '**/build/**',
+  '**/target/**',
+  '**/.venv/**',
+  '**/__pycache__/**',
+  '**/vendor/**',
+  '**/tests/**',
+  '**/__tests__/**',
+  '**/*.test.*',
+  '**/*.spec.*',
+  '**/*.d.ts',
+] as const;
+
+const DOC_REF_RE = /(?:^|[\s"'`(])((?:docs|\.agents\/notes)\/[A-Za-z0-9._/-]+\.md)(?=$|[\s"'`),.:;?#])/g;
+
+const REDUNDANT_DOC_METADATA_KEYS = ['name', 'audience', 'tags', 'i18n'] as const;
+
+function resolveScopedFiles(
+  ctx: CheckContext,
+  checkId: string,
+  options: {
+    readonly defaultGlobs: readonly string[];
+    readonly targetDirGlobs: readonly string[];
+    readonly extraExcludes: readonly string[];
+    readonly filePredicate: (relPath: string) => boolean;
+  },
+): { readonly ok: true; readonly files: string[] } | { readonly ok: false; readonly result: SeedCheckResult } {
   const ignoreMatch = picomatch([...ctx.profile.checks.docs_ignore], { dot: true });
 
-  let candidates: string[];
   if (ctx.targetPath) {
     const absTarget = resolve(ctx.repoRoot, ctx.targetPath);
     const relToRoot = relative(ctx.repoRoot, absTarget).split(sep).join('/');
     if (relToRoot === '..' || relToRoot.startsWith('../')) {
       return {
-        checkId: 'markdown-links',
-        status: 'findings',
-        filesChecked: 0,
-        diagnostics: [
-          {
-            file: ctx.targetPath,
-            line: 1,
-            column: 1,
-            code: 'markdown-links/outside-repo',
-            message: `Requested lint scope escapes repository root: ${ctx.targetPath}`,
-          },
-        ],
+        ok: false,
+        result: {
+          checkId,
+          status: 'findings',
+          filesChecked: 0,
+          diagnostics: [
+            {
+              file: ctx.targetPath,
+              line: 1,
+              column: 1,
+              code: `${checkId}/outside-repo`,
+              message: `Requested lint scope escapes repository root: ${ctx.targetPath}`,
+            },
+          ],
+        },
       };
     }
     const stat = lstatSync(absTarget, { throwIfNoEntry: false });
     if (!stat) {
       return {
-        checkId: 'markdown-links',
-        status: 'findings',
-        filesChecked: 0,
-        diagnostics: [
-          {
-            file: ctx.targetPath,
-            line: 1,
-            column: 1,
-            code: 'markdown-links/missing-target',
-            message: `Requested lint path does not exist: ${ctx.targetPath}`,
-          },
-        ],
+        ok: false,
+        result: {
+          checkId,
+          status: 'findings',
+          filesChecked: 0,
+          diagnostics: [
+            {
+              file: ctx.targetPath,
+              line: 1,
+              column: 1,
+              code: `${checkId}/missing-target`,
+              message: `Requested lint path does not exist: ${ctx.targetPath}`,
+            },
+          ],
+        },
       };
     }
     if (stat.isFile()) {
-      candidates = relToRoot.endsWith('.md') && !ignoreMatch(relToRoot) ? [relToRoot] : [];
-    } else {
-      const prefix = relToRoot === '' || relToRoot === '.' ? '' : relToRoot;
-      candidates = globSync(['**/*.md', '.*/**/*.md'], {
-        cwd: absTarget,
-        exclude: [...ctx.profile.checks.docs_ignore, '**/node_modules/**', '**/.git/**'],
-      })
-        .map((m) => {
-          const normalized = m.split(sep).join('/');
-          return prefix ? `${prefix}/${normalized}` : normalized;
-        })
-        .filter((p) => !ignoreMatch(p));
+      const match = options.filePredicate(relToRoot) && !ignoreMatch(relToRoot) ? [relToRoot] : [];
+      return { ok: true, files: match };
     }
-  } else {
-    candidates = globSync([...ctx.profile.checks.docs_include], {
-      cwd: ctx.repoRoot,
-      exclude: [...ctx.profile.checks.docs_ignore, '**/.git/**'],
+    const prefix = relToRoot === '' || relToRoot === '.' ? '' : relToRoot;
+    const files = globSync([...options.targetDirGlobs], {
+      cwd: absTarget,
+      exclude: [...ctx.profile.checks.docs_ignore, ...options.extraExcludes],
     })
-      .map((m) => m.split(sep).join('/'))
-      .filter((p) => p.endsWith('.md') && !ignoreMatch(p));
+      .map((m) => {
+        const normalized = m.split(sep).join('/');
+        return prefix ? `${prefix}/${normalized}` : normalized;
+      })
+      .filter((p) => options.filePredicate(p) && !ignoreMatch(p));
+    return { ok: true, files: [...new Set(files)].sort() };
   }
 
-  const uniqueFiles = [...new Set(candidates)].sort();
+  const files = globSync([...options.defaultGlobs], {
+    cwd: ctx.repoRoot,
+    exclude: [...ctx.profile.checks.docs_ignore, ...options.extraExcludes],
+  })
+    .map((m) => m.split(sep).join('/'))
+    .filter((p) => options.filePredicate(p) && !ignoreMatch(p));
+  return { ok: true, files: [...new Set(files)].sort() };
+}
+
+export function checkMarkdownLinks(ctx: CheckContext): SeedCheckResult {
+  const scoped = resolveScopedFiles(ctx, 'markdown-links', {
+    defaultGlobs: ctx.profile.checks.docs_include,
+    targetDirGlobs: ['**/*.md', '.*/**/*.md'],
+    extraExcludes: ['**/node_modules/**', '**/.git/**'],
+    filePredicate: (p) => p.endsWith('.md'),
+  });
+  if (!scoped.ok) return scoped.result;
+
+  const diagnostics: CheckDiagnostic[] = [];
   let filesChecked = 0;
 
-  for (const relFile of uniqueFiles) {
+  for (const relFile of scoped.files) {
     const full = resolve(ctx.repoRoot, relFile);
     const stat = lstatSync(full, { throwIfNoEntry: false });
     if (!stat || stat.isSymbolicLink() || !stat.isFile()) continue;
@@ -236,10 +285,181 @@ export function checkMarkdownLinks(ctx: CheckContext): SeedCheckResult {
   };
 }
 
+/**
+ * Verify root-relative documentation paths (`docs/*.md` and `.agents/notes/*.md`)
+ * referenced from repo-authored source files (DSH `scripts/verify-doc-refs.ts` equivalent).
+ */
+export function checkDocRefs(ctx: CheckContext): SeedCheckResult {
+  const isSource = picomatch([...SOURCE_CODE_GLOBS], { dot: false });
+  const scoped = resolveScopedFiles(ctx, 'doc-refs', {
+    defaultGlobs: SOURCE_CODE_GLOBS,
+    targetDirGlobs: SOURCE_CODE_GLOBS,
+    extraExcludes: SOURCE_CODE_EXCLUDES,
+    filePredicate: (p) => isSource(p) && !p.endsWith('.d.ts') && !p.startsWith('vendor/'),
+  });
+  if (!scoped.ok) return scoped.result;
+
+  const diagnostics: CheckDiagnostic[] = [];
+  let filesChecked = 0;
+
+  for (const relFile of scoped.files) {
+    const full = resolve(ctx.repoRoot, relFile);
+    const stat = lstatSync(full, { throwIfNoEntry: false });
+    if (!stat || stat.isSymbolicLink() || !stat.isFile()) continue;
+    filesChecked += 1;
+
+    const lines = readFileSync(full, 'utf8').split(/\r?\n/);
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i] ?? '';
+      DOC_REF_RE.lastIndex = 0;
+      let match: RegExpExecArray | null;
+      while ((match = DOC_REF_RE.exec(line)) !== null) {
+        const refPath = match[1];
+        if (!refPath) continue;
+        if (refPath.includes('..')) continue;
+        const matchOffset = match[0].indexOf(refPath);
+        const col = match.index + Math.max(0, matchOffset) + 1;
+        const targetAbs = resolve(ctx.repoRoot, refPath);
+        if (!existsSync(targetAbs)) {
+          diagnostics.push({
+            file: relFile,
+            line: i + 1,
+            column: col,
+            code: 'doc-refs/broken',
+            message: `Broken documentation reference in source: ${refPath} does not exist`,
+          });
+        }
+      }
+    }
+  }
+
+  return {
+    checkId: 'doc-refs',
+    status: diagnostics.length === 0 ? 'passed' : 'findings',
+    filesChecked,
+    diagnostics,
+  };
+}
+
+/**
+ * Verify portable documentation standard invariants (DSH `doc-standard-tests` equivalent):
+ * 1. Every `.agents/skills/<dir>/SKILL.md` declares valid YAML frontmatter with matching `name` and non-empty `description`.
+ * 2. Any document in scope declaring `kind:` frontmatter must also declare a non-empty `description:` and avoid
+ *    redundant unmanaged metadata fields (`name`, `audience`, `tags`, `i18n`).
+ */
+export function checkDocStandardTests(ctx: CheckContext): SeedCheckResult {
+  const scoped = resolveScopedFiles(ctx, 'doc-standard-tests', {
+    defaultGlobs: [...ctx.profile.checks.docs_include, '.agents/skills/*/SKILL.md'],
+    targetDirGlobs: ['**/*.md', '.*/**/*.md'],
+    extraExcludes: ['**/node_modules/**', '**/.git/**'],
+    filePredicate: (p) => p.endsWith('.md'),
+  });
+  if (!scoped.ok) return scoped.result;
+
+  const diagnostics: CheckDiagnostic[] = [];
+  let filesChecked = 0;
+
+  for (const relFile of scoped.files) {
+    const full = resolve(ctx.repoRoot, relFile);
+    const stat = lstatSync(full, { throwIfNoEntry: false });
+    if (!stat || stat.isSymbolicLink() || !stat.isFile()) continue;
+    filesChecked += 1;
+
+    const content = readFileSync(full, 'utf8');
+    const skillMatch = /^\.agents\/skills\/([^/]+)\/SKILL\.md$/.exec(relFile);
+
+    let parsed: ReturnType<typeof parseFrontmatter>;
+    try {
+      parsed = parseFrontmatter(content);
+    } catch (error) {
+      diagnostics.push({
+        file: relFile,
+        line: 1,
+        column: 1,
+        code: 'doc-standard/invalid-frontmatter',
+        message: `Malformed YAML frontmatter: ${error instanceof Error ? error.message : String(error)}`,
+      });
+      continue;
+    }
+
+    if (skillMatch) {
+      const expectedName = skillMatch[1];
+      if (!parsed.data) {
+        diagnostics.push({
+          file: relFile,
+          line: 1,
+          column: 1,
+          code: 'doc-standard/skill-missing-frontmatter',
+          message: 'Skill file must declare YAML frontmatter with name and description',
+        });
+        continue;
+      }
+      if (parsed.data.name !== expectedName) {
+        diagnostics.push({
+          file: relFile,
+          line: 1,
+          column: 1,
+          code: 'doc-standard/skill-name-mismatch',
+          message: `Skill frontmatter name (${String(parsed.data.name)}) must match directory (${expectedName})`,
+        });
+      }
+      if (typeof parsed.data.description !== 'string' || parsed.data.description.trim().length === 0) {
+        diagnostics.push({
+          file: relFile,
+          line: 1,
+          column: 1,
+          code: 'doc-standard/skill-missing-description',
+          message: 'Skill frontmatter must declare a non-empty description string',
+        });
+      }
+      continue;
+    }
+
+    if (parsed.data && 'kind' in parsed.data) {
+      if (typeof parsed.data.kind !== 'string' || parsed.data.kind.trim().length === 0) {
+        diagnostics.push({
+          file: relFile,
+          line: 1,
+          column: 1,
+          code: 'doc-standard/invalid-kind',
+          message: 'Frontmatter kind must be a non-empty string',
+        });
+      }
+      if (typeof parsed.data.description !== 'string' || parsed.data.description.trim().length === 0) {
+        diagnostics.push({
+          file: relFile,
+          line: 1,
+          column: 1,
+          code: 'doc-standard/missing-description',
+          message: 'Document declaring kind must also declare a non-empty description string',
+        });
+      }
+      for (const redundant of REDUNDANT_DOC_METADATA_KEYS) {
+        if (redundant in parsed.data) {
+          diagnostics.push({
+            file: relFile,
+            line: 1,
+            column: 1,
+            code: 'doc-standard/redundant-metadata',
+            message: `Frontmatter key "${redundant}" is redundant or has no governed consumer`,
+          });
+        }
+      }
+    }
+  }
+
+  return {
+    checkId: 'doc-standard-tests',
+    status: diagnostics.length === 0 ? 'passed' : 'findings',
+    filesChecked,
+    diagnostics,
+  };
+}
+
 export const docsConventionsPackage: SeedPackage = {
   id: 'docs/conventions',
   title: 'Documentation conventions & link checks',
-  summary: 'One Home per Fact docs skills (seed-doc-writing, seed-prose-standard, seed-trim-cot-leakage), optional seed-public-content-check, and markdown-links verifier.',
+  summary: 'One Home per Fact docs skills (seed-doc-writing, seed-prose-standard, seed-trim-cot-leakage), optional seed-public-content-check, and markdown-links/doc-refs/doc-standard-tests verifiers.',
   default: true,
   upstreamSyncedSha: SYNCED_SHA,
   render(ctx: RenderContext): readonly SeedArtifact[] {
@@ -278,5 +498,9 @@ export const docsConventionsPackage: SeedPackage = {
 
     return artifacts;
   },
-  checks: [{ id: 'markdown-links', run: checkMarkdownLinks }],
+  checks: [
+    { id: 'markdown-links', run: checkMarkdownLinks },
+    { id: 'doc-refs', run: checkDocRefs },
+    { id: 'doc-standard-tests', run: checkDocStandardTests },
+  ],
 };

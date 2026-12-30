@@ -6,15 +6,27 @@ import {
   CONFIG_PATH,
   LOCKFILE_PATH,
   applyAdoptionPlan,
+  applyWirePlan,
   planAdoption,
+  planWiring,
   probeHost,
   readHostLockfile,
   readHostProfile,
   runDoctor,
   type AdoptionPlan,
+  type CiProviderOption,
   type DoctorReport,
+  type HookProviderOption,
+  type WirePlan,
 } from '../../adoption/src/index.ts';
-import { computeChangeScope, runGateChecks, type GateRunSummary } from '../../../verification/gates/src/index.ts';
+import {
+  computeChangeScope,
+  runGateChecks,
+  runUnifiedGates,
+  type GateMode,
+  type GateRunSummary,
+  type GatesRunReport,
+} from '../../../verification/gates/src/index.ts';
 
 export const SEED_VERSION = '2.0.0-alpha.0';
 
@@ -88,6 +100,40 @@ function formatDoctorText(report: DoctorReport): string {
   if (report.issues.length === 0) return 'doctor: ok (no issues found)';
   const lines = report.issues.map((i) => `[${i.severity}] ${i.code}${i.path ? ` (${i.path})` : ''}: ${i.message}`);
   lines.push(report.ok ? 'doctor: ok (warnings only)' : 'doctor: failed');
+  return lines.join('\n');
+}
+
+function formatGatesText(report: GatesRunReport): string {
+  const lines: string[] = [
+    `${report.dryRun ? '[dry-run] ' : ''}repo-seed gates (${report.mode})${report.docsOnlyScope ? ' [docs-only scope]' : ''}`,
+  ];
+  for (const step of report.steps) {
+    const cmdInfo = step.command ? ` (${step.command})` : '';
+    const reasonInfo = step.reason ? ` — ${step.reason}` : '';
+    lines.push(`  [${step.status}] ${step.id}${cmdInfo} (${String(step.durationMs)}ms)${reasonInfo}`);
+    for (const d of step.diagnostics ?? []) {
+      lines.push(`    ${d.file}:${String(d.line)}:${String(d.column)} ${d.code}: ${d.message}`);
+    }
+    if (step.status === 'failed' && step.output) {
+      for (const outLine of step.output.split('\n').slice(0, 12)) {
+        lines.push(`    | ${outLine}`);
+      }
+    }
+  }
+  lines.push(`gates: ${report.status}`);
+  return lines.join('\n');
+}
+
+function formatWireText(plan: WirePlan, dryRun: boolean): string {
+  const lines: string[] = [
+    `${dryRun ? '[dry-run] ' : ''}repo-seed wire: hooks=${plan.hookProvider} ci=${plan.ciProvider}`,
+  ];
+  for (const op of plan.operations) {
+    lines.push(`  [${op.action}] ${op.path}: ${op.reason}`);
+  }
+  if (plan.operations.length === 0) {
+    lines.push('  (no wiring operations)');
+  }
   return lines.join('\n');
 }
 
@@ -299,6 +345,113 @@ export function buildCli(): Command {
         process.stdout.write(`${formatDoctorText(report)}\n`);
       }
     });
+
+  program
+    .command('gates')
+    .description('Orchestrate built-in harness checks together with host lint, test, and real-entry commands')
+    .option('--mode <mode>', 'Gate execution mode: fast, ci, or full', 'fast')
+    .option('--base <ref>', 'Verified Git base ref for change-scope filtering and archived-note checks')
+    .option('--path <path>', 'Optional project-relative scope passed to built-in checks')
+    .option('--dry-run', 'Show planned gate steps without executing host commands', false)
+    .option('--fail-fast', 'Stop on the first failing gate step', false)
+    .action(
+      (
+        opts: { mode: string; base?: string; path?: string; dryRun?: boolean; failFast?: boolean },
+        cmd: Command,
+      ) => {
+        const globals = cmd.optsWithGlobals<{ project: string; json?: boolean }>();
+        const root = resolveProjectRoot(globals.project);
+        const profile = readHostProfile(root);
+        if (!profile) {
+          throw new Error(`No ${CONFIG_PATH} found. Run repo-seed init first.`);
+        }
+        assertKnownProfilePackages(profile.packages);
+
+        if (opts.mode !== 'fast' && opts.mode !== 'ci' && opts.mode !== 'full') {
+          throw new Error(`Invalid --mode "${opts.mode}". Expected fast, ci, or full.`);
+        }
+        const mode: GateMode = opts.mode;
+
+        const enabled = new Set(profile.packages);
+        const checks = ALL_PACKAGES.filter((p) => enabled.has(p.id)).flatMap((p) => p.checks ?? []);
+        const report = runUnifiedGates({
+          repoRoot: root,
+          profile,
+          checks,
+          mode,
+          baseRef: opts.base,
+          targetPath: opts.path,
+          dryRun: Boolean(opts.dryRun),
+          failFast: Boolean(opts.failFast),
+          computeScope: computeChangeScope,
+        });
+
+        if (report.status === 'failed') process.exitCode = 1;
+        if (globals.json) {
+          process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+        } else {
+          process.stdout.write(`${formatGatesText(report)}\n`);
+        }
+      },
+    );
+
+  program
+    .command('wire')
+    .description('Non-destructively wire Git hooks (lefthook / pre-commit) and GitHub Actions CI from active packages')
+    .argument('[target]', 'What to wire: hooks, ci, or all', 'all')
+    .option('--hooks <provider>', 'Hook provider: auto, lefthook, pre-commit, or none', 'auto')
+    .option('--ci <provider>', 'CI provider: github or none', 'github')
+    .option('--dry-run', 'Preview planned hook/CI files without writing', false)
+    .option('--force', 'Overwrite conflicting managed or existing wiring files', false)
+    .action(
+      (
+        target: string,
+        opts: { hooks: string; ci: string; dryRun?: boolean; force?: boolean },
+        cmd: Command,
+      ) => {
+        const globals = cmd.optsWithGlobals<{ project: string; json?: boolean }>();
+        const root = resolveProjectRoot(globals.project);
+        const profile = readHostProfile(root);
+        if (!profile) {
+          throw new Error(`No ${CONFIG_PATH} found. Run repo-seed init first.`);
+        }
+        assertKnownProfilePackages(profile.packages);
+
+        if (target !== 'all' && target !== 'hooks' && target !== 'ci') {
+          throw new Error(`Invalid wire target "${target}". Expected hooks, ci, or all.`);
+        }
+        if (opts.hooks !== 'auto' && opts.hooks !== 'lefthook' && opts.hooks !== 'pre-commit' && opts.hooks !== 'none') {
+          throw new Error(`Invalid --hooks "${opts.hooks}". Expected auto, lefthook, pre-commit, or none.`);
+        }
+        if (opts.ci !== 'github' && opts.ci !== 'none') {
+          throw new Error(`Invalid --ci "${opts.ci}". Expected github or none.`);
+        }
+
+        const hookProvider: HookProviderOption = target === 'ci' ? 'none' : opts.hooks;
+        const ciProvider: CiProviderOption = target === 'hooks' ? 'none' : opts.ci;
+
+        const plan = planWiring({
+          repoRoot: root,
+          profile,
+          packages: ALL_PACKAGES,
+          hooks: hookProvider,
+          ci: ciProvider,
+          force: Boolean(opts.force),
+        });
+
+        if (!plan.hasConflicts) {
+          applyWirePlan(root, plan, { dryRun: Boolean(opts.dryRun) });
+        } else {
+          process.exitCode = 1;
+        }
+
+        if (globals.json) {
+          process.stdout.write(`${JSON.stringify({ dryRun: Boolean(opts.dryRun), plan }, null, 2)}\n`);
+        } else {
+          process.stdout.write(`${formatWireText(plan, Boolean(opts.dryRun))}\n`);
+        }
+      },
+    );
 
   return program;
 }

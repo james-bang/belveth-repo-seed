@@ -219,4 +219,56 @@ describe('@belveth/seed-core-cli end-to-end (built dist/cli.js)', () => {
       rmSync(repoB, { recursive: true, force: true });
     }
   });
+
+  it('runs repo-seed gates and repo-seed wire end-to-end via built dist/cli.js', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'seed-e2e-gates-wire-'));
+    try {
+      runGit(dir, ['init', '-b', 'main'], 'git init');
+      writeFileSync(
+        join(dir, 'package.json'),
+        JSON.stringify({
+          name: 'demo-app',
+          scripts: {
+            lint: 'node -e "process.stdout.write(\'host-lint-pass\')"',
+            test: 'node -e "process.stdout.write(\'host-test-pass\')"',
+          },
+        }),
+      );
+      writeFileSync(join(dir, 'README.md'), '# Demo\n');
+      runGit(dir, ['add', '-A'], 'git add');
+      runGit(dir, ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-m', 'init'], 'commit');
+
+      expect(runBuiltCli(['init'], dir).status).toBe(0);
+      runGit(dir, ['add', '-A'], 'git add adopted');
+      runGit(dir, ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-m', 'adopt'], 'commit adopted');
+
+      // gates --mode full runs built-in checks (7 total in default bundle) + host lint & test
+      const gatesRes = runBuiltCli(['gates', '--mode', 'full', '--json'], dir);
+      expect(gatesRes.status).toBe(0);
+      const gatesJson = JSON.parse(gatesRes.stdout) as {
+        status: string;
+        steps: Array<{ id: string; status: string }>;
+      };
+      expect(gatesJson.status).toBe('passed');
+      expect(gatesJson.steps.some((s) => s.id === 'doc-refs' && s.status === 'passed')).toBe(true);
+      expect(gatesJson.steps.some((s) => s.id === 'doc-standard-tests' && s.status === 'passed')).toBe(true);
+      expect(gatesJson.steps.some((s) => s.id === 'agent-note-format' && s.status === 'passed')).toBe(true);
+      expect(gatesJson.steps.some((s) => s.id === 'host:lint' && s.status === 'passed')).toBe(true);
+      expect(gatesJson.steps.some((s) => s.id === 'host:test_unit' && s.status === 'passed')).toBe(true);
+
+      // wire hooks + ci creates lefthook.yml and .github/workflows/repo-seed.yml
+      const wireRes = runBuiltCli(['wire', '--json'], dir);
+      expect(wireRes.status).toBe(0);
+      expect(existsSync(join(dir, 'lefthook.yml'))).toBe(true);
+      expect(existsSync(join(dir, '.github/workflows/repo-seed.yml'))).toBe(true);
+
+      // Re-running wire is clean and idempotent
+      const wireAgain = runBuiltCli(['wire', '--json'], dir);
+      expect(wireAgain.status).toBe(0);
+      const wireJson = JSON.parse(wireAgain.stdout) as { plan: { operations: Array<{ action: string }> } };
+      expect(wireJson.plan.operations.every((op) => op.action === 'preserve')).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
