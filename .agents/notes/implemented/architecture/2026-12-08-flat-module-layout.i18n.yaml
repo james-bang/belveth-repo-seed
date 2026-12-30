@@ -1,6 +1,0 @@
-# Bilingual-pair consistency record: the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-12-08-flat-module-layout.md
-2026-12-08-flat-module-layout.md: d9f1b9facc881298193e1e57262f996d6fdadc03
-2026-12-08-flat-module-layout.zh.md: 1fee0d1d7e9586c3fb6ee111d9e1fa10ed638e8d

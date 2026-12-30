@@ -1,1 +1,0 @@
-../../modules/okf/assets/references/okf.md

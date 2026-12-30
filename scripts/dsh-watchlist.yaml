@@ -1,0 +1,1221 @@
+schema_version: 1
+upstream_repo: deepseek-ai/deepseek-harness
+baseline_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+follow_markdown_links: true
+
+packages:
+  - id: instructions/root
+    default: true
+    status: planned
+    synced_sha: null
+    summary: Root AGENTS.md entry, client symlinks, and CJK/English doc budgets.
+  - id: docs/conventions
+    default: true
+    status: planned
+    synced_sha: null
+    summary: One Home per Fact docs ownership, writing/prose/CoT skills, optional public-content check, link and standard checks.
+  - id: docs/i18n
+    default: false
+    status: planned
+    synced_sha: null
+    summary: Bilingual pairing rules, translation prompt, and seed-translate-docs.
+  - id: docs/site
+    default: false
+    status: planned
+    synced_sha: null
+    summary: Generated documentation catalogs, docs website projection, and deployment workflows.
+  - id: memory/notes
+    default: true
+    status: planned
+    synced_sha: null
+    summary: Agent Notes lifecycle (or existing ADR interop), sealing, and archive verification.
+  - id: memory/postmortem
+    default: false
+    status: planned
+    synced_sha: null
+    summary: Postmortem template and bug-to-regression-rule feedback loop.
+  - id: engineering/guidelines
+    default: true
+    status: planned
+    synced_sha: null
+    summary: Core guidelines, defensive patterns, external web request rules, seed-error-handling, and static rule recipes.
+  - id: engineering/review
+    default: true
+    status: planned
+    synced_sha: null
+    summary: Evidence-based review, simplification, performance guidance, and review-to-rule maintenance.
+  - id: engineering/agent-tools
+    default: false
+    status: planned
+    synced_sha: null
+    summary: Agent tool and skill design guidance (seed-agent-experience) and prompt guidelines.
+  - id: engineering/persistence
+    default: false
+    status: planned
+    synced_sha: null
+    summary: Persistence schema evolution templates and catalog/change/release checks.
+  - id: verification/gates
+    default: true
+    status: planned
+    synced_sha: null
+    summary: Testing policy, change-scope, run-gates orchestration, hooks adapter, seed-pre-push-checks, and seed-ci-test-reliability.
+  - id: verification/snapshots
+    default: false
+    status: planned
+    synced_sha: null
+    summary: Replay snapshot guidelines, workspace.expected guards, session and web snapshots.
+  - id: verification/benchmarks
+    default: false
+    status: planned
+    synced_sha: null
+    summary: User-path performance benchmark budgets and machine baselines.
+  - id: monorepo/workspace
+    default: false
+    status: planned
+    synced_sha: null
+    summary: Package group layout, 4 package README templates, subsystem pages, ownership and workspace constraints.
+  - id: ui/client-ux
+    default: false
+    status: planned
+    synced_sha: null
+    summary: Client UI/UX guidelines, responsive checks, browser recording, and client checks.
+  - id: collaboration/github
+    default: false
+    status: planned
+    synced_sha: null
+    summary: GitHub PR/Issue templates, stacked PRs, CI workflow aggregation, and review workbench.
+  - id: release/packaging
+    default: false
+    status: planned
+    synced_sha: null
+    summary: Upgrade guides, packed-install verification, release workflows, and desktop/platform packaging.
+  - id: release/vendor
+    default: false
+    status: planned
+    synced_sha: null
+    summary: Vendored upstream source tracking, notices generation, and rescope verification.
+
+# 18 AGENTS.md instructions (excluding snapshots/session/* test fixtures)
+instructions:
+  - path: AGENTS.md
+    disposition: track
+    package: instructions/root
+  - path: docs/AGENTS.md
+    disposition: track
+    package: docs/conventions
+  - path: scripts/AGENTS.md
+    disposition: track
+    package: verification/gates
+  - path: .agents/notes/AGENTS.md
+    disposition: track
+    package: memory/notes
+  - path: .agents/notes/implemented/AGENTS.md
+    disposition: track
+    package: memory/notes
+  - path: .agents/notes/archived/AGENTS.md
+    disposition: track
+    package: memory/notes
+  - path: .github/AGENTS.md
+    disposition: track
+    package: collaboration/github
+  - path: apps/cli/tests/profiles/AGENTS.md
+    disposition: track
+    package: verification/gates
+  - path: benchmarks/AGENTS.md
+    disposition: track
+    package: verification/benchmarks
+  - path: packages/AGENTS.md
+    disposition: track
+    package: monorepo/workspace
+  - path: packages/experimental/AGENTS.md
+    disposition: track
+    package: monorepo/workspace
+  - path: packages/client/AGENTS.md
+    disposition: track
+    package: ui/client-ux
+  - path: packages/web/AGENTS.md
+    disposition: track
+    package: engineering/guidelines
+    note: Governs external HTTP requests with credentials, not frontend UI.
+  - path: snapshots/AGENTS.md
+    disposition: track
+    package: verification/snapshots
+  - path: vendor/AGENTS.md
+    disposition: track
+    package: release/vendor
+  - path: website/AGENTS.md
+    disposition: track
+    package: docs/site
+  - path: native/system/AGENTS.md
+    disposition: skip
+    reason: DSH-specific native system addon build rules.
+  - path: packages/schedule/AGENTS.md
+    disposition: skip
+    reason: DSH-specific scheduled task storage version and execution semantics.
+
+# 23 repository-level skills (keeping exact DSH suffix with seed- prefix)
+skills:
+  - upstream_name: dsh-code-review
+    seed_name: seed-code-review
+    path: .agents/skills/dsh-code-review/SKILL.md
+    disposition: track
+    package: engineering/review
+  - upstream_name: dsh-pre-push-checks
+    seed_name: seed-pre-push-checks
+    path: .agents/skills/dsh-pre-push-checks/SKILL.md
+    disposition: track
+    package: verification/gates
+  - upstream_name: dsh-find-simplifications
+    seed_name: seed-find-simplifications
+    path: .agents/skills/dsh-find-simplifications/SKILL.md
+    disposition: track
+    package: engineering/review
+  - upstream_name: dsh-error-handling
+    seed_name: seed-error-handling
+    path: .agents/skills/dsh-error-handling/SKILL.md
+    disposition: track
+    package: engineering/guidelines
+  - upstream_name: dsh-ci-test-reliability
+    seed_name: seed-ci-test-reliability
+    path: .agents/skills/dsh-ci-test-reliability/SKILL.md
+    disposition: track
+    package: verification/gates
+  - upstream_name: dsh-speed-up-perf
+    seed_name: seed-speed-up-perf
+    path: .agents/skills/dsh-speed-up-perf/SKILL.md
+    disposition: track
+    package: engineering/review
+    note: Discoverable on perf tasks by default; pairs with verification/benchmarks when continuous bench exists.
+  - upstream_name: dsh-doc-writing
+    seed_name: seed-doc-writing
+    path: .agents/skills/dsh-doc-writing/SKILL.md
+    disposition: track
+    package: docs/conventions
+  - upstream_name: dsh-prose-standard
+    seed_name: seed-prose-standard
+    path: .agents/skills/dsh-prose-standard/SKILL.md
+    disposition: track
+    package: docs/conventions
+  - upstream_name: dsh-trim-cot-leakage
+    seed_name: seed-trim-cot-leakage
+    path: .agents/skills/dsh-trim-cot-leakage/SKILL.md
+    disposition: track
+    package: docs/conventions
+  - upstream_name: dsh-archive-agent-notes
+    seed_name: seed-archive-agent-notes
+    path: .agents/skills/dsh-archive-agent-notes/SKILL.md
+    disposition: track
+    package: memory/notes
+  - upstream_name: dsh-pr-description
+    seed_name: seed-pr-description
+    path: .agents/skills/dsh-pr-description/SKILL.md
+    disposition: track
+    package: collaboration/github
+  - upstream_name: dsh-public-content-check
+    seed_name: seed-public-content-check
+    path: .agents/skills/dsh-public-content-check/SKILL.md
+    disposition: track
+    package: docs/conventions
+    note: Opt-in public content check shared by PR review and oss-release bundle.
+  - upstream_name: dsh-create-upgrade-guide
+    seed_name: seed-create-upgrade-guide
+    path: .agents/skills/dsh-create-upgrade-guide/SKILL.md
+    disposition: track
+    package: release/packaging
+  - upstream_name: dsh-translate-docs
+    seed_name: seed-translate-docs
+    path: .agents/skills/dsh-translate-docs/SKILL.md
+    disposition: track
+    package: docs/i18n
+  - upstream_name: dsh-merging-stacked-prs
+    seed_name: seed-merging-stacked-prs
+    path: .agents/skills/dsh-merging-stacked-prs/SKILL.md
+    disposition: track
+    package: collaboration/github
+  - upstream_name: agent-experience
+    seed_name: seed-agent-experience
+    path: .agents/skills/agent-experience/SKILL.md
+    transitive_sources:
+      - packages/preset/agent-preset/skills/dsh-doc/references/tool-design.md
+    disposition: track
+    package: engineering/agent-tools
+  - upstream_name: dsh-client-ui-ux
+    seed_name: seed-client-ui-ux
+    path: .agents/skills/dsh-client-ui-ux/SKILL.md
+    disposition: track
+    package: ui/client-ux
+  - upstream_name: dsh-responsive-ui
+    seed_name: seed-responsive-ui
+    path: .agents/skills/dsh-responsive-ui/SKILL.md
+    disposition: track
+    package: ui/client-ux
+  - upstream_name: record-browser-gif
+    seed_name: seed-record-browser-gif
+    path: .agents/skills/record-browser-gif/SKILL.md
+    disposition: track
+    package: ui/client-ux
+  - upstream_name: cordis-styling-nitpicking
+    path: .agents/skills/cordis-styling-nitpicking/SKILL.md
+    disposition: skip
+    reason: Cordis plugin lifecycle and framework styling specific to DSH.
+  - upstream_name: dsh-session-projection
+    path: .agents/skills/dsh-session-projection/SKILL.md
+    disposition: skip
+    reason: DSH-specific session event and projection API.
+  - upstream_name: dsh-cua-macos-signing
+    path: .agents/skills/dsh-cua-macos-signing/SKILL.md
+    disposition: skip
+    reason: DSH macOS CUA local signing identities and provisioning.
+  - upstream_name: dsh-official-plugin-artwork
+    path: .agents/skills/dsh-official-plugin-artwork/SKILL.md
+    disposition: skip
+    reason: DSH official plugin brand artwork and icon policy.
+
+# 8 writing templates under .agents/skills/dsh-doc-writing/templates/
+templates:
+  - name: package-group
+    path: .agents/skills/dsh-doc-writing/templates/package-group.md
+    disposition: track
+    package: monorepo/workspace
+  - name: package-reference
+    path: .agents/skills/dsh-doc-writing/templates/package-reference.md
+    disposition: track
+    package: monorepo/workspace
+  - name: package-bundle
+    path: .agents/skills/dsh-doc-writing/templates/package-bundle.md
+    disposition: track
+    package: monorepo/workspace
+  - name: package-library
+    path: .agents/skills/dsh-doc-writing/templates/package-library.md
+    disposition: track
+    package: monorepo/workspace
+  - name: persistence-change
+    path: .agents/skills/dsh-doc-writing/templates/persistence-change.md
+    disposition: track
+    package: engineering/persistence
+  - name: persistence-format
+    path: .agents/skills/dsh-doc-writing/templates/persistence-format.md
+    disposition: track
+    package: engineering/persistence
+  - name: persistence-release
+    path: .agents/skills/dsh-doc-writing/templates/persistence-release.md
+    disposition: track
+    package: engineering/persistence
+  - name: upgrade-guide
+    path: .agents/skills/dsh-doc-writing/templates/upgrade-guide.md
+    disposition: track
+    package: release/packaging
+
+# 3 local Git hook stages in lefthook.yml
+hooks:
+  - stage: pre-commit
+    path: lefthook.yml
+    disposition: track
+    package: verification/gates
+    tracked_jobs:
+      - translation-pairing (when docs/i18n enabled)
+      - archived-agent-notes (when memory/notes enabled)
+      - lint (staged)
+      - whitespace (staged)
+      - vendor-manifest-guard (when release/vendor enabled)
+    skipped_jobs:
+      - pi-ai-provider-metadata
+  - stage: pre-merge-commit
+    path: lefthook.yml
+    disposition: track
+    package: verification/gates
+    tracked_jobs:
+      - translation-pairing (when docs/i18n enabled)
+      - archived-agent-notes (when memory/notes enabled)
+  - stage: pre-push
+    path: lefthook.yml
+    disposition: track
+    package: verification/gates
+    tracked_jobs:
+      - typecheck (when host language has static typecheck)
+
+# 24 run-gates modes in scripts/run-gates.ts
+gate_modes:
+  - mode: check:all
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+  - mode: check:ci
+    source: scripts/run-gates.ts
+    disposition: track
+    package: collaboration/github
+  - mode: check:ci:linux-primary
+    source: scripts/run-gates.ts
+    disposition: track
+    package: collaboration/github
+  - mode: check:ci:static
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+  - mode: check:ci:lint:contracts-ready
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+  - mode: check:ci:coverage
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+  - mode: check:ci:coverage-shard
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+  - mode: check:ci:unit
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+  - mode: check:ci:bench
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/benchmarks
+  - mode: check:ci:bench-prebuilt
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/benchmarks
+  - mode: check:ci:snapshot
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/snapshots
+  - mode: check:ci:artifacts
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - mode: check:ci:consumers
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - mode: check:ci:build
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - mode: check:ci:consumers-prebuilt
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - mode: check:ci:web-snapshot-prebuilt
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/snapshots
+  - mode: check:ci:windows-blocking
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - mode: check:ci:windows-complete
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - mode: check:ci:windows-observational-ready
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - mode: check:node-compat
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - mode: test:docs
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/conventions
+  - mode: check:i18n
+    source: scripts/run-gates.ts
+    disposition: track
+    package: ui/client-ux
+    note: Checks product UI locale dictionaries and metadata.
+  - mode: doc-sync
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/conventions
+  - mode: hygiene
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+
+# 106 expanded check IDs from scripts/run-gates.ts (86 tracked + 20 skipped)
+check_ids:
+  # instructions/root (1)
+  - id: doc-budgets
+    source: scripts/run-gates.ts
+    disposition: track
+    package: instructions/root
+
+  # docs/conventions (3)
+  - id: markdown-links
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/conventions
+  - id: doc-refs
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/conventions
+  - id: doc-standard-tests
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/conventions
+
+  # docs/i18n (2)
+  - id: translation-pairing
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/i18n
+  - id: translation-prompt
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/i18n
+
+  # docs/site (13)
+  - id: docs-site-build
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: docs-site-projection
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: windows-site
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: doc-typecheck
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: type-equivalence
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: doc-graphs
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: cli-help
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: mermaid
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: markdown-wrap
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: export-jsdoc
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: tool-catalog
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: config-catalog
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+  - id: plugin-packages
+    source: scripts/run-gates.ts
+    disposition: track
+    package: docs/site
+
+  # memory/notes (3)
+  - id: agent-note-classification
+    source: scripts/run-gates.ts
+    disposition: track
+    package: memory/notes
+  - id: agent-note-format
+    source: scripts/run-gates.ts
+    disposition: track
+    package: memory/notes
+  - id: archived-agent-notes
+    source: scripts/run-gates.ts
+    disposition: track
+    package: memory/notes
+
+  # engineering/guidelines (11)
+  - id: lint
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+  - id: empty-catch
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+  - id: no-new-deprecated-api-uses
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+  - id: typecheck
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+  - id: duplication
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+  - id: no-unknown-casts
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+  - id: no-nested-ternary
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+  - id: no-top-level-await
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+  - id: typed-errors
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+  - id: no-bare-dispatcher
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+    note: Applies only to hosts using a global undici proxy convention.
+  - id: typescript-compiler
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/guidelines
+
+  # engineering/agent-tools (1)
+  - id: skill-invocation-metadata
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/agent-tools
+    note: Measured 0 pairs in DSH baseline because agents/openai.yaml is gitignored; do not count as active coverage.
+
+  # engineering/persistence (3)
+  - id: persistence-catalog
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/persistence
+  - id: persistence-changes
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/persistence
+  - id: persistence-releases
+    source: scripts/run-gates.ts
+    disposition: track
+    package: engineering/persistence
+
+  # verification/gates (6)
+  - id: test
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+  - id: unit
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+  - id: expected-output
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+  - id: built-bin-smoke
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+  - id: coverage
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+  - id: coverage-exempt-heavy
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+
+  # verification/snapshots (2)
+  - id: snapshot
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/snapshots
+  - id: web-snapshot
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/snapshots
+
+  # verification/benchmarks (1)
+  - id: bench
+    source: scripts/run-gates.ts
+    disposition: track
+    package: verification/benchmarks
+
+  # monorepo/workspace (18)
+  - id: doc-ownership
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: package-readme-summaries
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: package-readme-limitations
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: package-readme-model-experience
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: subsystem-pages
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: package-dependencies
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: package-paths
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: package-meta
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: locale-metadata
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: dsh-package-licenses
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+    note: Checks first-party package MIT license fields; reused by release/packaging.
+  - id: constraints
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: runtime-closure
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: application-entrypoints
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: default-product-isolation
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: product-use
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: optional-dependency-imports
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: tsconfig-paths
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+  - id: node-next-types
+    source: scripts/run-gates.ts
+    disposition: track
+    package: monorepo/workspace
+
+  # ui/client-ux (10)
+  - id: build:web
+    source: scripts/run-gates.ts
+    disposition: track
+    package: ui/client-ux
+  - id: client-domain-graph
+    source: scripts/run-gates.ts
+    disposition: track
+    package: ui/client-ux
+  - id: client-package-consumer-types
+    source: scripts/run-gates.ts
+    disposition: track
+    package: ui/client-ux
+  - id: client-packages
+    source: scripts/run-gates.ts
+    disposition: track
+    package: ui/client-ux
+  - id: client-ui-i18n
+    source: scripts/run-gates.ts
+    disposition: track
+    package: ui/client-ux
+  - id: client-route-resolution
+    source: scripts/run-gates.ts
+    disposition: track
+    package: ui/client-ux
+  - id: client-catalog
+    source: scripts/run-gates.ts
+    disposition: track
+    package: ui/client-ux
+  - id: css-selectors
+    source: scripts/run-gates.ts
+    disposition: track
+    package: ui/client-ux
+  - id: theme-attributes
+    source: scripts/run-gates.ts
+    disposition: track
+    package: ui/client-ux
+  - id: locale-dictionaries
+    source: scripts/run-gates.ts
+    disposition: track
+    package: ui/client-ux
+
+  # collaboration/github (3)
+  - id: approval-policy
+    source: scripts/run-gates.ts
+    disposition: track
+    package: collaboration/github
+  - id: issue-management
+    source: scripts/run-gates.ts
+    disposition: track
+    package: collaboration/github
+  - id: stale-pull-requests
+    source: scripts/run-gates.ts
+    disposition: track
+    package: collaboration/github
+
+  # release/packaging (8)
+  - id: upgrade-guides
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - id: build
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - id: publint
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - id: source-compat-smokes
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - id: node-compat
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - id: windows-build
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - id: electron-install
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+  - id: installer-locales
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/packaging
+
+  # release/vendor (1)
+  - id: rescope-vendor
+    source: scripts/run-gates.ts
+    disposition: track
+    package: release/vendor
+
+  # Skipped DSH-only checks (20)
+  - id: cordis-config
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: Cordis framework specific.
+  - id: cordis-root
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: Cordis framework specific.
+  - id: cordis-service-keys
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: Cordis framework specific.
+  - id: cordis-context-isolation
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: Cordis framework specific.
+  - id: cordis-catalog
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: Cordis framework specific.
+  - id: cordis-inspect-catalog
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: Cordis framework specific.
+  - id: config-source-ownership
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: Cordis credential and endpoint source ownership specific to DSH.
+  - id: plugin-entry-exports
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: Cordis plugin export convention specific to DSH.
+  - id: plugin-record-callers
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: DSH experimental plugin session-record caller rule.
+  - id: exec-host-functions
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: DSH host function self-containment rule.
+  - id: official-bundle-catalog
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: DSH official bundle catalog.
+  - id: provider-data
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: pi-ai provider metadata specific to DSH.
+  - id: sdk-preset-patches
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: DSH SDK preset patch contract.
+  - id: session-format-catalog
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: DSH session format catalog.
+  - id: persistence-formats
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: DSH legacy session persistence format history.
+  - id: typert-contracts
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: DSH Typert RPC host type contracts.
+  - id: native-system
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: DSH native system addon build.
+  - id: public-repository-links
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: DSH-specific deprecated repository URL blocklist.
+  - id: repository-references
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: DSH-specific forbidden internal repository references.
+  - id: concrete-terms
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: DSH-specific terminology blocklist.
+
+# 47 GitHub workflows + 1 GitLab CI = 48 exact workflow files (34 tracked + 14 skipped)
+workflows:
+  # collaboration/github (16)
+  - name: ci
+    path: .github/workflows/ci.yml
+    disposition: track
+    package: collaboration/github
+  - name: ci-master
+    path: .github/workflows/ci-master.yml
+    disposition: track
+    package: collaboration/github
+  - name: ci-master-retry
+    path: .github/workflows/ci-master-retry.yml
+    disposition: track
+    package: collaboration/github
+  - name: ci-python
+    path: .github/workflows/ci-python.yml
+    disposition: track
+    package: collaboration/github
+  - name: ci-standby
+    path: .github/workflows/ci-standby.yml
+    disposition: track
+    package: collaboration/github
+  - name: ci-windows
+    path: .github/workflows/ci-windows.yml
+    disposition: track
+    package: collaboration/github
+  - name: pr-check-after-approve
+    path: .github/workflows/pr-check-after-approve.yml
+    disposition: track
+    package: collaboration/github
+  - name: pr-check-on-base-branch
+    path: .github/workflows/pr-check-on-base-branch.yml
+    disposition: track
+    package: collaboration/github
+  - name: pr-check-on-head-branch
+    path: .github/workflows/pr-check-on-head-branch.yml
+    disposition: track
+    package: collaboration/github
+  - name: issue-lifecycle
+    path: .github/workflows/issue-lifecycle.yml
+    disposition: track
+    package: collaboration/github
+  - name: issue-policy
+    path: .github/workflows/issue-policy.yml
+    disposition: track
+    package: collaboration/github
+  - name: stale-pull-requests
+    path: .github/workflows/stale-pull-requests.yml
+    disposition: track
+    package: collaboration/github
+  - name: review-workbench
+    path: .github/workflows/review-workbench.yml
+    disposition: track
+    package: collaboration/github
+  - name: e2e
+    path: .github/workflows/e2e.yml
+    disposition: track
+    package: collaboration/github
+    note: Example workflow pattern for live-API E2E kept separate from PR unit CI.
+  - name: sandbox
+    path: .github/workflows/sandbox.yml
+    disposition: track
+    package: collaboration/github
+  - name: api-map-master
+    path: .github/workflows/api-map-master.yml
+    disposition: track
+    package: docs/site
+
+  # docs/site (2 more)
+  - name: docs-pages
+    path: .github/workflows/docs-pages.yml
+    disposition: track
+    package: docs/site
+  - name: build-preview-cloudflare
+    path: .github/workflows/build-preview-cloudflare.yml
+    disposition: track
+    package: docs/site
+
+  # release/packaging (14)
+  - name: release
+    path: .github/workflows/release.yml
+    disposition: track
+    package: release/packaging
+  - name: release-publish
+    path: .github/workflows/release-publish.yml
+    disposition: track
+    package: release/packaging
+  - name: python-release
+    path: .github/workflows/python-release.yml
+    disposition: track
+    package: release/packaging
+  - name: gitlab-ci
+    path: .gitlab-ci.yml
+    disposition: track
+    package: release/packaging
+    note: Example Python tag release pipeline on GitLab.
+  - name: desktop-package-smoke
+    path: .github/workflows/desktop-package-smoke.yml
+    disposition: track
+    package: release/packaging
+  - name: linux-package
+    path: .github/workflows/linux-package.yml
+    disposition: track
+    package: release/packaging
+  - name: macos-intel-package
+    path: .github/workflows/macos-intel-package.yml
+    disposition: track
+    package: release/packaging
+  - name: macos-package
+    path: .github/workflows/macos-package.yml
+    disposition: track
+    package: release/packaging
+  - name: windows-arm64-package
+    path: .github/workflows/windows-arm64-package.yml
+    disposition: track
+    package: release/packaging
+  - name: windows-package
+    path: .github/workflows/windows-package.yml
+    disposition: track
+    package: release/packaging
+  - name: node-addon-system
+    path: .github/workflows/node-addon-system.yml
+    disposition: track
+    package: release/packaging
+  - name: node-addon-system-release
+    path: .github/workflows/node-addon-system-release.yml
+    disposition: track
+    package: release/packaging
+  - name: plugin-compat
+    path: .github/workflows/plugin-compat.yml
+    disposition: track
+    package: release/packaging
+  - name: plugin-compat-publish
+    path: .github/workflows/plugin-compat-publish.yml
+    disposition: track
+    package: release/packaging
+
+  # release/vendor (2)
+  - name: release-vendor
+    path: .github/workflows/release-vendor.yml
+    disposition: track
+    package: release/vendor
+  - name: release-vendor-publish
+    path: .github/workflows/release-vendor-publish.yml
+    disposition: track
+    package: release/vendor
+
+  # Skipped DSH-only workflows (14)
+  - name: weighted-approval
+    path: .github/workflows/weighted-approval.yml
+    disposition: skip
+    reason: DSH team weighted approval points policy.
+  - name: weighted-approval-machine
+    path: .github/workflows/weighted-approval-machine.yml
+    disposition: skip
+    reason: DSH team weighted approval points policy.
+  - name: weighted-approval-review-event
+    path: .github/workflows/weighted-approval-review-event.yml
+    disposition: skip
+    reason: DSH team weighted approval points policy.
+  - name: cua-helper-package-macos
+    path: .github/workflows/cua-helper-package-macos.yml
+    disposition: skip
+    reason: DSH macOS CUA helper packaging and signing.
+  - name: cua-helper-package-windows
+    path: .github/workflows/cua-helper-package-windows.yml
+    disposition: skip
+    reason: DSH Windows CUA helper packaging.
+  - name: desktop-publish
+    path: .github/workflows/desktop-publish.yml
+    disposition: skip
+    reason: DSH private desktop distribution channels.
+  - name: desktop-rollout
+    path: .github/workflows/desktop-rollout.yml
+    disposition: skip
+    reason: DSH staged desktop rollout automation.
+  - name: dsh-internal-release
+    path: .github/workflows/dsh-internal-release.yml
+    disposition: skip
+    reason: DSH internal-only release pipeline.
+  - name: dsh-linux-arm-runtime
+    path: .github/workflows/dsh-linux-arm-runtime.yml
+    disposition: skip
+    reason: DSH internal Linux ARM runtime builder.
+  - name: build-exe-for-python-sdk
+    path: .github/workflows/build-exe-for-python-sdk.yml
+    disposition: skip
+    reason: DSH Python SDK bundled binary build.
+  - name: build-exe-for-ssh-helper
+    path: .github/workflows/build-exe-for-ssh-helper.yml
+    disposition: skip
+    reason: DSH SSH helper executable build.
+  - name: publish-ssh-helper
+    path: .github/workflows/publish-ssh-helper.yml
+    disposition: skip
+    reason: DSH SSH helper release.
+  - name: pi-ai-provider-e2e
+    path: .github/workflows/pi-ai-provider-e2e.yml
+    disposition: skip
+    reason: DSH pi-ai provider integration E2E.
+  - name: expected-filenames
+    path: .github/workflows/expected-filenames.yml
+    disposition: skip
+    reason: DSH-specific snapshot filename workflow.
+
+# Additional non-CSV harness paths routed to owning packages during upstream diffs
+supplementary_routes:
+  - pattern: scripts/doc-budgets.manifest.json
+    disposition: track
+    package: instructions/root
+  - pattern: scripts/verify-doc-budgets.ts
+    disposition: track
+    package: instructions/root
+  - pattern: docs/development.md
+    disposition: track
+    package: docs/conventions
+  - pattern: scripts/doc-standard.spec.ts
+    disposition: track
+    package: docs/conventions
+  - pattern: docs/i18n/**
+    disposition: track
+    package: docs/i18n
+  - pattern: .agents/notes/README.md
+    disposition: track
+    package: memory/notes
+  - pattern: scripts/verify-agent-note-*.ts
+    disposition: track
+    package: memory/notes
+  - pattern: scripts/verify-archived-agent-notes.ts
+    disposition: track
+    package: memory/notes
+  - pattern: docs/postmortem/**
+    disposition: track
+    package: memory/postmortem
+  - pattern: docs/core-guidelines/**
+    disposition: track
+    package: engineering/guidelines
+  - pattern: docs/defensive-patterns/**
+    disposition: track
+    package: engineering/guidelines
+  - pattern: scripts/verify-empty-catch.*
+    disposition: track
+    package: engineering/guidelines
+  - pattern: docs/cookbook/maintaining-dsh-code-review.md
+    disposition: track
+    package: engineering/review
+  - pattern: docs/testing.md
+    disposition: track
+    package: verification/gates
+  - pattern: scripts/change-scope.ts
+    disposition: track
+    package: verification/gates
+  - pattern: scripts/run-gates.ts
+    disposition: track
+    package: verification/gates
+  - pattern: scripts/run-gates.spec.ts
+    disposition: track
+    package: verification/gates
+  - pattern: packages/README.md
+    disposition: track
+    package: monorepo/workspace
+  - pattern: docs/cookbook/adding-a-package.*
+    disposition: track
+    package: monorepo/workspace
+  - pattern: docs/subsystems/**
+    disposition: track
+    package: monorepo/workspace
+  - pattern: scripts/verify-doc-ownership.ts
+    disposition: track
+    package: monorepo/workspace
+  - pattern: scripts/verify-package-readme-*.ts
+    disposition: track
+    package: monorepo/workspace
+  - pattern: scripts/verify-subsystem-pages.ts
+    disposition: track
+    package: monorepo/workspace
+  - pattern: scripts/verify-dsh-package-licenses.ts
+    disposition: track
+    package: monorepo/workspace
+  - pattern: .github/pull_request_template.md
+    disposition: track
+    package: collaboration/github
+  - pattern: .github/issue-management/**
+    disposition: track
+    package: collaboration/github
+  - pattern: .github/dependabot.yml
+    disposition: track
+    package: collaboration/github
+  - pattern: scripts/ci-workflow.spec.ts
+    disposition: track
+    package: collaboration/github
+  - pattern: scripts/review-workbench/**
+    disposition: track
+    package: collaboration/github
+  - pattern: docs/upgrade-guide/**
+    disposition: track
+    package: release/packaging
+  - pattern: scripts/release/verify-packed-install.ts
+    disposition: track
+    package: release/packaging
+  - pattern: vendor/README.md
+    disposition: track
+    package: release/vendor
+  - pattern: scripts/gen-third-party-notices.spec.ts
+    disposition: track
+    package: release/vendor
+  - pattern: scripts/verify-skill-invocation-metadata.ts
+    disposition: track
+    package: engineering/agent-tools
+  - pattern: .github/review-ownership/**
+    disposition: skip
+    reason: DSH team weighted approval points policy.
+  - pattern: scripts/verify-plugin-entry-exports.ts
+    disposition: skip
+    reason: Cordis plugin export convention specific to DSH.
+  - pattern: scripts/verify-cordis-*.ts
+    disposition: skip
+    reason: Cordis framework specific.
+  - pattern: scripts/upstream-skills-digest.ts
+    disposition: skip
+    reason: DSH internal connector skill digest tool.

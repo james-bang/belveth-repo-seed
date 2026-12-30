@@ -1,6 +1,0 @@
-# Bilingual-pair consistency record: the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm modules/i18n/assets/references/i18n/maintenance.md
-maintenance.md: 162b6f67ea927144785f1dfaf65e8e365d2dcffe
-maintenance.zh.md: 2cb262ce9753d564d58d3fd6a8f5a68f1f07bb49

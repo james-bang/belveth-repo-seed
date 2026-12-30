@@ -1,6 +1,0 @@
-# Bilingual-pair consistency record: the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-11-i18n-resource-ownership.md
-2026-11-11-i18n-resource-ownership.md: 4a4d3525936cf181281050f4a282a4efc79822e2
-2026-11-11-i18n-resource-ownership.zh.md: 4cf8225c924691407c2b1a378c00939e4cef6c22

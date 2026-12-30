@@ -1,16 +1,5 @@
-# Node.js dependencies
 node_modules/
-
-# Local validation and acceptance output
-.artifacts/
-
-# Python host fixture bytecode
-__pycache__/
-*.pyc
-*.pyo
-
-# Built executable
 dist/
-
-# Local upstream reference repositories
-/externals/
+coverage/
+.artifacts/
+externals/

@@ -1,6 +1,0 @@
-# Bilingual-pair consistency record: the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm .agents/notes/implemented/simplification/2026-11-12-prerelease-cleanup.md
-2026-11-12-prerelease-cleanup.md: 6bb425219ad1ee099af9d52a7517cce9d4bd0371
-2026-11-12-prerelease-cleanup.zh.md: 4a1725ff3b51a0445de365db60a9608988020124

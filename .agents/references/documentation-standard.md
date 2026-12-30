@@ -1,1 +1,0 @@
-../../modules/writing/assets/references/documentation-standard.md

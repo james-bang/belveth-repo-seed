@@ -1,6 +1,0 @@
-# Bilingual-pair consistency record: the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm .agents/notes/implemented/architecture/2026-11-11-foundation-domain-boundaries.md
-2026-11-11-foundation-domain-boundaries.md: 5fa241a914e5c110fec0c4c75b231b6714069efe
-2026-11-11-foundation-domain-boundaries.zh.md: cf7cfbd0e0054c1feec6b0f325d9f61330a0496d

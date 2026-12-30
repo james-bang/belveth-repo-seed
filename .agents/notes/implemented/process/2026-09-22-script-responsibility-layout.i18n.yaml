@@ -1,6 +1,0 @@
-# Bilingual-pair consistency record: the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm .agents/notes/implemented/process/2026-09-22-script-responsibility-layout.md
-2026-09-22-script-responsibility-layout.md: 5c212582c23b87886ab2977e420fad8fe759de16
-2026-09-22-script-responsibility-layout.zh.md: a8297750d1b8efeb1622a5686d15b09a27d511ca

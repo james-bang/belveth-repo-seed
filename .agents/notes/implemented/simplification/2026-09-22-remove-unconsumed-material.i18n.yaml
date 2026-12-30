@@ -1,6 +1,0 @@
-# Bilingual-pair consistency record: the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm .agents/notes/implemented/simplification/2026-09-22-remove-unconsumed-material.md
-2026-09-22-remove-unconsumed-material.md: b553d2b06eeef348db91c266af737136162b32cb
-2026-09-22-remove-unconsumed-material.zh.md: 09c19c82a0faa4580393185ec7f155a73e61a98a

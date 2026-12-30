@@ -1,3 +1,5 @@
-# Native transformer installation policy for the single root package.
+packages:
+  - "packages/*/*"
+
 allowBuilds:
   esbuild: true

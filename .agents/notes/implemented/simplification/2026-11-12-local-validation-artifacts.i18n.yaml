@@ -1,6 +1,0 @@
-# Bilingual-pair consistency record: the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
-#   repo-seed i18n confirm .agents/notes/implemented/simplification/2026-11-12-local-validation-artifacts.md
-2026-11-12-local-validation-artifacts.md: 472e32407e2ec0120cec08ecae6b34b9aea7701c
-2026-11-12-local-validation-artifacts.zh.md: ecbffccc524293516ea4d2e4e5d1ab3a47c2b4bb
