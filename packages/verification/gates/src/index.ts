@@ -122,16 +122,12 @@ export function resolveAutoBaseRef(
     if (sha && sha !== headSha) return hookFrom;
   }
 
-  // 2. Branch tracking upstream.
-  const upstreamSha = resolveCommit('@{upstream}');
-  if (upstreamSha && upstreamSha !== headSha) {
-    return '@{upstream}';
-  }
-
   const branchRes = spawnGit(['-C', repoRoot, 'symbolic-ref', '--short', 'HEAD'], { env });
   const currentBranch = !branchRes.error && branchRes.status === 0 ? branchRes.stdout.toString('utf8').trim() : undefined;
 
-  // 3. Remote-tracking refs for currentBranch or defaultBranch across all remotes.
+  // 2. Compare `@{upstream}` and ALL remote-tracking refs for currentBranch / defaultBranch together
+  //    so a narrower upstream (e.g. `origin/main` 1 commit behind) never hides commits missing on
+  //    another push target (e.g. `backup/main` 2 commits behind).
   const remotesRes = spawnGit(['-C', repoRoot, 'for-each-ref', '--format=%(refname:short)', 'refs/remotes'], { env });
   const remoteRefs =
     !remotesRes.error && remotesRes.status === 0
@@ -143,12 +139,21 @@ export function resolveAutoBaseRef(
       : [];
 
   const targetBranchNames = new Set<string>([defaultBranch, ...(currentBranch ? [currentBranch] : [])]);
-  const behindCandidates: Array<{ readonly ref: string; readonly mergeBase: string; readonly distance: number }> = [];
-
+  const candidateRefs: string[] = [];
+  if (resolveCommit('@{upstream}')) {
+    candidateRefs.push('@{upstream}');
+  }
   for (const ref of remoteRefs) {
     const slashIdx = ref.indexOf('/');
     const branchPart = slashIdx === -1 ? ref : ref.slice(slashIdx + 1);
-    if (!targetBranchNames.has(branchPart)) continue;
+    if (targetBranchNames.has(branchPart)) {
+      candidateRefs.push(ref);
+    }
+  }
+
+  const behindCandidates: Array<{ readonly ref: string; readonly mergeBase: string; readonly distance: number }> = [];
+
+  for (const ref of candidateRefs) {
     const sha = resolveCommit(ref);
     if (!sha || sha === headSha) continue;
     const mbRes = spawnGit(['-C', repoRoot, 'merge-base', sha, headSha], { env });
@@ -166,7 +171,7 @@ export function resolveAutoBaseRef(
     return behindCandidates[0]!.ref;
   }
 
-  // 4. Local defaultBranch when working on a feature branch.
+  // 3. Local defaultBranch when working on a feature branch.
   const localDefaultSha = resolveCommit(defaultBranch);
   if (localDefaultSha && localDefaultSha !== headSha) {
     return defaultBranch;

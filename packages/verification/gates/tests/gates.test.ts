@@ -163,8 +163,12 @@ describe('@belveth/seed-verification-gates', () => {
         resolveAutoBaseRef(dir, 'main', { PRE_COMMIT_FROM_REF: '0000000000000000000000000000000000000000' }),
       ).toBeUndefined();
 
-      // Non-origin remote `backup/main` 2 commits behind HEAD is discovered so multi-commit push checks both commits
+      // Non-origin remote `backup/main` 2 commits behind HEAD is discovered even when `main` tracks a closer `origin/main`
+      const renameSha = runGit(dir, ['rev-parse', 'HEAD'], 'rev-parse rename').toString('utf8').trim();
       runGit(dir, ['update-ref', 'refs/remotes/backup/main', baseSha], 'create backup/main ref');
+      runGit(dir, ['update-ref', 'refs/remotes/origin/main', renameSha], 'create origin/main ref');
+      runGit(dir, ['config', 'branch.main.remote', 'origin'], 'set branch remote');
+      runGit(dir, ['config', 'branch.main.merge', 'refs/heads/main'], 'set branch merge');
       writeFileSync(join(dir, 'README.md'), '# docs commit 2\n');
       runGit(dir, ['add', 'README.md'], 'stage docs');
       runGit(dir, ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-m', 'docs'], 'commit docs');
