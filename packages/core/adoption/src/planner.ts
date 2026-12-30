@@ -272,7 +272,7 @@ export function planAdoption(options: {
             if (prev) nextArtifacts.push(prev);
             continue;
           }
-          if (inspected.kind === 'absent' && mode === 'upgrade' && prev) {
+          if (inspected.kind === 'absent' && prev) {
             operations.push({
               action: 'conflict',
               path: artifact.path,
@@ -285,9 +285,10 @@ export function planAdoption(options: {
             nextArtifacts.push(prev);
             continue;
           }
-          if (inspected.kind === 'valid' && inspected.innerContent !== normalizedInner) {
+          if (inspected.kind === 'valid') {
             const matchesTrustedBaseline = prev !== undefined && sha256(inspected.innerContent) === prev.base_sha256;
-            if (!matchesTrustedBaseline) {
+            const missingLockOnUpgrade = mode === 'upgrade' && prev === undefined;
+            if (missingLockOnUpgrade || (inspected.innerContent !== normalizedInner && !matchesTrustedBaseline)) {
               operations.push({
                 action: 'conflict',
                 path: artifact.path,
@@ -296,7 +297,7 @@ export function planAdoption(options: {
                 markerId: artifact.markerId,
                 reason: prev
                   ? `Slotted section (${artifact.markerId}) was edited locally; move host rules outside the markers before updating`
-                  : `Slotted section (${artifact.markerId}) has no lockfile baseline; refusing to overwrite existing slot content`,
+                  : `Slotted section (${artifact.markerId}) has no lockfile baseline; refusing to overwrite or adopt without lockfile`,
                 baseSha256: prev?.base_sha256 ?? blockHash,
               });
               if (prev) nextArtifacts.push(prev);

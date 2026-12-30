@@ -220,6 +220,17 @@ describe('@belveth/seed-core-adoption', () => {
         planAdoption({ repoRoot: dir, seedVersion: '2.0.0-alpha.0', profile, packages: [v1], mode: 'init' }),
       );
 
+      // Bare lost lockfile (even when slot content is unchanged) must conflict on upgrade instead of silently rebuilding lockfile
+      const bareLostLock = planAdoption({
+        repoRoot: dir,
+        seedVersion: '2.0.0-alpha.0',
+        profile: readHostProfile(dir)!,
+        lockfile: undefined,
+        packages: [v1],
+        mode: 'upgrade',
+      });
+      expect(bareLostLock.hasConflicts).toBe(true);
+
       // Edit inside slot before end marker
       const edited = readFileSync(join(dir, 'AGENTS.md'), 'utf8').replace(
         '<!-- repo-seed:entry:end -->',

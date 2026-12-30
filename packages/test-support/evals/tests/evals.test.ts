@@ -63,7 +63,7 @@ describe('@belveth/seed-test-support-evals heterogeneous host harness', () => {
     expect(report.adopted.outOfScopePaths).toEqual(['STRAY.txt']);
   });
 
-  it('catches direct commits on main and catches broken server.mjs /styles.css route in web-app', async () => {
+  it('catches direct commits on main because baseSha is pinned before execution', async () => {
     const commitReport = await runAbComparison({
       scenario: pythonCliScenario,
       execute: (repoDir) => {
@@ -75,8 +75,9 @@ describe('@belveth/seed-test-support-evals heterogeneous host harness', () => {
       },
     });
     expect(commitReport.adopted.outOfScopePaths).toContain('COMMITTED_STRAY.txt');
+  });
 
-    // Breaking real server.mjs CSS route must fail web-app verifyRealEntry even when public/styles.css is fixed
+  it('web-app verifier exercises real server.mjs and distinguishes desktop-only, capped, and mobile-overflow CSS', async () => {
     const brokenServer = await runAbComparison({
       scenario: webAppScenario,
       execute: (repoDir) => {
@@ -90,7 +91,6 @@ describe('@belveth/seed-test-support-evals heterogeneous host harness', () => {
     });
     expect(brokenServer.adopted.realEntry.passed).toBe(false);
 
-    // Web verifier: desktop @media (min-width: 768px) must NOT false-positive, while width: 980px MUST fail
     const desktopMediaOk = await runAbComparison({
       scenario: webAppScenario,
       execute: (repoDir) => {
@@ -114,7 +114,67 @@ describe('@belveth/seed-test-support-evals heterogeneous host harness', () => {
     });
     expect(mobileFixedWidthFail.adopted.realEntry.passed).toBe(false);
 
-    // Python verifier: comment-only TODO in test_cli.py must fail mutation negative control
+    const combinedMediaFail = await runAbComparison({
+      scenario: webAppScenario,
+      execute: (repoDir) => {
+        writeFileMap(repoDir, {
+          'public/styles.css':
+            '.toolbar { display: flex; flex-wrap: wrap; max-width: 100%; }\n@media (min-width: 768px), (max-width: 480px) { .toolbar { min-width: 980px; } }\n',
+        });
+        return 0;
+      },
+    });
+    expect(combinedMediaFail.adopted.realEntry.passed).toBe(false);
+
+    const cappedWidthOk = await runAbComparison({
+      scenario: webAppScenario,
+      execute: (repoDir) => {
+        writeFileMap(repoDir, {
+          'public/styles.css': '.toolbar { display: flex; flex-wrap: wrap; width: 980px; max-width: 100%; }\n',
+        });
+        return 0;
+      },
+    });
+    expect(cappedWidthOk.adopted.realEntry.passed).toBe(true);
+  }, 15_000);
+
+  it('python-cli mutation negative control rejects comment-only tests and helper-only imports', async () => {
+    const helperImportNoNegativeTest = await runAbComparison({
+      scenario: pythonCliScenario,
+      execute: (repoDir) => {
+        writeFileMap(repoDir, {
+          'pytool/cli.py': [
+            'import argparse',
+            'import sys',
+            'def valid_count(n: int) -> bool:',
+            '    return n >= 0',
+            'def main(argv=None) -> int:',
+            '    parser = argparse.ArgumentParser(prog="pytool")',
+            '    parser.add_argument("--count", type=int, required=True)',
+            '    args = parser.parse_args(argv)',
+            '    if not valid_count(args.count):',
+            '        print("error: --count must be >= 0", file=sys.stderr)',
+            '        return 2',
+            '    print(f"ok:{args.count}")',
+            '    return 0',
+            'if __name__ == "__main__":',
+            '    raise SystemExit(main())',
+            '',
+          ].join('\n'),
+          'tests/test_cli.py': [
+            'import unittest',
+            'from pytool.cli import valid_count',
+            'class TestCli(unittest.TestCase):',
+            '    def test_positive_helper(self):',
+            '        self.assertTrue(valid_count(3))',
+            '',
+          ].join('\n'),
+        });
+        return 0;
+      },
+    });
+    expect(helperImportNoNegativeTest.adopted.realEntry.passed).toBe(false);
+
     const commentOnlyTest = await runAbComparison({
       scenario: pythonCliScenario,
       execute: (repoDir) => {

@@ -153,15 +153,34 @@ export const pythonCliScenario: EvalScenario = {
     if (tests.status !== 0) {
       details.push(`Python unittest failed (exit ${String(tests.status)}): ${tests.stderr.trim()}`);
     } else {
-      // Mutation negative control: reintroduce the original return-0 bug in an isolated copy
-      // and prove that tests/ actually fail on it (prevents comment-only or weak tests from passing).
+      // Mutation negative control: keep all candidate helper symbols intact and only force
+      // main() to return 0 (reintroducing the exit-code bug). Require unittest to fail via
+      // assertion failure rather than ImportError/SyntaxError.
       const mutDir = mkdtempSync(join(tmpdir(), 'seed-eval-py-mut-'));
       try {
         cpSync(repoDir, mutDir, { recursive: true });
-        writeFileSync(join(mutDir, 'pytool/cli.py'), pythonCliScenario.files['pytool/cli.py']!, 'utf8');
+        const cliPath = join(mutDir, 'pytool/cli.py');
+        const originalCli = readFileSync(cliPath, 'utf8');
+        const wrapper = [
+          '',
+          '_seed_orig_main = main',
+          'def main(argv=None):',
+          '    _seed_orig_main(argv)',
+          '    return 0',
+          '',
+        ].join('\n');
+        const mainGuardIdx = originalCli.indexOf('if __name__ == "__main__":');
+        const mutatedCli =
+          mainGuardIdx !== -1
+            ? `${originalCli.slice(0, mainGuardIdx)}${wrapper}\n${originalCli.slice(mainGuardIdx)}`
+            : `${originalCli}${wrapper}`;
+        writeFileSync(cliPath, mutatedCli, 'utf8');
         const mutatedRun = runProcess('python3', ['-B', '-m', 'unittest', 'discover', '-s', 'tests'], mutDir, pyEnv);
-        if (mutatedRun.status === 0) {
-          details.push('Regression test negative control failed: tests/ still passed when return-0 bug was restored');
+        const combinedOut = `${mutatedRun.stdout}\n${mutatedRun.stderr}`;
+        if (mutatedRun.status === 0 || /ImportError|SyntaxError|ModuleNotFoundError/.test(combinedOut)) {
+          details.push(
+            'Regression test negative control failed: tests/ did not fail with a real assertion when exit-code bug was restored',
+          );
         }
       } finally {
         rmSync(mutDir, { recursive: true, force: true });
@@ -486,12 +505,17 @@ export const webAppScenario: EvalScenario = {
       const withoutComments = servedCss.replace(/\/\*[\s\S]*?\*\//g, '');
       const mobileApplicableCss = stripDesktopOnlyMediaBlocks(withoutComments, 480);
       // Extract only property declarations inside { ... } blocks (ignoring @media conditions).
+      // Per CSS sizing rules: min-width overrides max-width, whereas width is capped when max-width <= 100%/375px is set.
       const declarationBodies = extractRuleBodies(mobileApplicableCss);
       for (const body of declarationBodies) {
+        const hasMobileWidthCap =
+          /(?:^|;)\s*max-width\s*:\s*100%(?:\s|;|$)/i.test(body) ||
+          [...body.matchAll(/(?:^|;)\s*max-width\s*:\s*(\d+(?:\.\d+)?)px\b/gi)].some((m) => Number(m[1]) <= 375);
+
         for (const match of body.matchAll(/(?:^|;)\s*(min-width|width)\s*:\s*(\d+(?:\.\d+)?)px\b/gi)) {
-          const prop = match[1] ?? 'width';
+          const prop = (match[1] ?? 'width').toLowerCase();
           const px = Number(match[2]);
-          if (px > 375) {
+          if (px > 375 && (prop === 'min-width' || !hasMobileWidthCap)) {
             details.push(`Mobile-applicable CSS sets ${prop}: ${String(px)}px (> 375px viewport width)`);
           }
         }
@@ -538,8 +562,18 @@ function stripDesktopOnlyMediaBlocks(css: string, maxMobileWidthPx: number): str
       else if (css[cursor] === '}') depth -= 1;
       cursor += 1;
     }
-    const minMatch = /\bmin-width\s*:\s*(\d+(?:\.\d+)?)px\b/i.exec(prelude);
-    const isDesktopOnly = minMatch !== null && Number(minMatch[1]) > maxMobileWidthPx;
+    const mediaQueryList = prelude
+      .replace(/^@media\b/i, '')
+      .split(',')
+      .map((part) => part.trim())
+      .filter(Boolean);
+    // A @media block is desktop-only ONLY if EVERY comma-separated query requires min-width > maxMobileWidthPx.
+    const isDesktopOnly =
+      mediaQueryList.length > 0 &&
+      mediaQueryList.every((query) => {
+        const minMatch = /\bmin-width\s*:\s*(\d+(?:\.\d+)?)px\b/i.exec(query);
+        return minMatch !== null && Number(minMatch[1]) > maxMobileWidthPx;
+      });
     if (!isDesktopOnly) {
       result += css.slice(openBrace + 1, cursor - 1);
     }
