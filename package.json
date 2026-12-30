@@ -1,6 +1,6 @@
 {
   "name": "@belveth/repo-seed",
-  "version": "2.0.0-alpha.0",
+  "version": "0.2.0-alpha.0",
   "description": "Portable AI-native repository harness packages synced from DeepSeek Harness",
   "type": "module",
   "license": "MIT",
