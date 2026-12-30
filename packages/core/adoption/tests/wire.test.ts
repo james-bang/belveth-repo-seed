@@ -160,6 +160,36 @@ describe('@belveth/seed-core-adoption wiring', () => {
       const conflictPlan = planWiring({ repoRoot: dir, profile, packages: ALL_PACKAGES, seedVersion: '2.0.0-alpha.0', ci: 'none' });
       expect(conflictPlan.hasConflicts).toBe(true);
       expect(conflictPlan.operations[0]?.action).toBe('conflict');
+
+      // Modified Seed hook placed in a SECOND repo: local block also triggers conflict (never duplicates)
+      writeFileSync(
+        join(dir, '.pre-commit-config.yaml'),
+        [
+          'repos:',
+          '  - repo: local',
+          '    hooks:',
+          '      - id: host-a',
+          '        name: Host A',
+          '        entry: echo a',
+          '        language: system',
+          '  - repo: local',
+          '    hooks:',
+          '      - id: repo-seed-gates-fast-pre-push',
+          '        name: Modified in second local repo',
+          '        entry: repo-seed gates --mode full',
+          '        language: system',
+          '',
+        ].join('\n'),
+      );
+      const secondLocalConflict = planWiring({
+        repoRoot: dir,
+        profile,
+        packages: ALL_PACKAGES,
+        seedVersion: '2.0.0-alpha.0',
+        ci: 'none',
+      });
+      expect(secondLocalConflict.hasConflicts).toBe(true);
+      expect(secondLocalConflict.operations[0]?.action).toBe('conflict');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

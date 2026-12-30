@@ -298,8 +298,9 @@ export function buildCli(): Command {
     .description('Run built-in repository harness checks for active packages')
     .argument('[path]', 'Optional project-relative file or directory scope')
     .option('--base <commit>', 'Trusted pre-change Git commit for archived note verification')
-    .option('--cached', 'Inspect staged Git index entries where supported (e.g. translation-pairing)', false)
-    .action((targetPath: string | undefined, opts: { base?: string; cached?: boolean }, cmd: Command) => {
+    .option('--cached', 'Inspect staged Git index entries where supported (e.g. translation-pairing, rescope-vendor)', false)
+    .option('--check <ids>', 'Comma-separated check IDs to run (defaults to all checks from active packages)')
+    .action((targetPath: string | undefined, opts: { base?: string; cached?: boolean; check?: string }, cmd: Command) => {
       const globals = cmd.optsWithGlobals<{ project: string; json?: boolean }>();
       const root = resolveProjectRoot(globals.project);
       const profile = readHostProfile(root);
@@ -309,7 +310,23 @@ export function buildCli(): Command {
       assertKnownProfilePackages(profile.packages);
 
       const enabled = new Set(profile.packages);
-      const checks = ALL_PACKAGES.filter((p) => enabled.has(p.id)).flatMap((p) => p.checks ?? []);
+      const allActiveChecks = ALL_PACKAGES.filter((p) => enabled.has(p.id)).flatMap((p) => p.checks ?? []);
+      let checks = allActiveChecks;
+      if (opts.check) {
+        const requested = opts.check
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const availableIds = new Set(allActiveChecks.map((c) => c.id));
+        const unknown = requested.filter((id) => !availableIds.has(id));
+        if (unknown.length > 0) {
+          throw new Error(
+            `Unknown or inactive check ID(s): ${unknown.join(', ')}. Active checks: ${[...availableIds].join(', ')}`,
+          );
+        }
+        const wanted = new Set(requested);
+        checks = allActiveChecks.filter((c) => wanted.has(c.id));
+      }
       const summary = runGateChecks(
         { repoRoot: root, profile, targetPath, baseCommit: opts.base, cached: Boolean(opts.cached) },
         checks,

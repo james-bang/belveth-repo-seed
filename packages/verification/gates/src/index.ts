@@ -86,12 +86,24 @@ export function computeChangeScope(repoRoot: string, baseRef: string, headRef = 
   };
 }
 
+const ZERO_SHA = '0000000000000000000000000000000000000000';
+
 /**
- * Resolve a best-effort pre-push base ref when `--auto-base` is requested:
- * prefers tracking upstream (`@{upstream}`), then `origin/<defaultBranch>`,
- * then `<defaultBranch>` (when distinct from HEAD), then `HEAD~1`.
+ * Resolve a trusted pre-push base ref when `--auto-base` is requested:
+ * 1. Explicit hook-supplied `PRE_COMMIT_FROM_REF` (when non-zero and valid commit != HEAD).
+ * 2. Branch tracking upstream (`@{upstream}`).
+ * 3. Remote-tracking refs for the current branch or default branch across configured remotes
+ *    (preferring `origin`, and picking the oldest ancestor among behind remotes so multi-commit pushes
+ *    to non-origin remotes like `backup/main` are never truncated).
+ * 4. Local `<defaultBranch>` when on a separate branch.
+ * Never falls back to `HEAD~1`, because guessing only the last commit hides earlier commits in a
+ * multi-commit push and would falsely treat code+doc pushes as docs-only.
  */
-export function resolveAutoBaseRef(repoRoot: string, defaultBranch: string): string | undefined {
+export function resolveAutoBaseRef(
+  repoRoot: string,
+  defaultBranch: string,
+  envOverrides: Readonly<Record<string, string | undefined>> = process.env,
+): string | undefined {
   const env = cleanGitEnv(repoRoot);
   const headRes = spawnGit(['-C', repoRoot, 'rev-parse', '--verify', 'HEAD^{commit}'], { env });
   if (headRes.error || headRes.status !== 0) return undefined;
@@ -103,12 +115,63 @@ export function resolveAutoBaseRef(repoRoot: string, defaultBranch: string): str
     return res.stdout.toString('utf8').trim();
   };
 
-  for (const candidate of ['@{upstream}', `origin/${defaultBranch}`, defaultBranch, 'HEAD~1']) {
-    const sha = resolveCommit(candidate);
-    if (sha && sha !== headSha) {
-      return candidate;
-    }
+  // 1. Pre-commit supplies exact push range via PRE_COMMIT_FROM_REF.
+  const hookFrom = envOverrides.PRE_COMMIT_FROM_REF?.trim();
+  if (hookFrom && hookFrom !== ZERO_SHA) {
+    const sha = resolveCommit(hookFrom);
+    if (sha && sha !== headSha) return hookFrom;
   }
+
+  // 2. Branch tracking upstream.
+  const upstreamSha = resolveCommit('@{upstream}');
+  if (upstreamSha && upstreamSha !== headSha) {
+    return '@{upstream}';
+  }
+
+  const branchRes = spawnGit(['-C', repoRoot, 'symbolic-ref', '--short', 'HEAD'], { env });
+  const currentBranch = !branchRes.error && branchRes.status === 0 ? branchRes.stdout.toString('utf8').trim() : undefined;
+
+  // 3. Remote-tracking refs for currentBranch or defaultBranch across all remotes.
+  const remotesRes = spawnGit(['-C', repoRoot, 'for-each-ref', '--format=%(refname:short)', 'refs/remotes'], { env });
+  const remoteRefs =
+    !remotesRes.error && remotesRes.status === 0
+      ? remotesRes.stdout
+          .toString('utf8')
+          .split('\n')
+          .map((s) => s.trim())
+          .filter((r) => Boolean(r) && !r.endsWith('/HEAD'))
+      : [];
+
+  const targetBranchNames = new Set<string>([defaultBranch, ...(currentBranch ? [currentBranch] : [])]);
+  const behindCandidates: Array<{ readonly ref: string; readonly mergeBase: string; readonly distance: number }> = [];
+
+  for (const ref of remoteRefs) {
+    const slashIdx = ref.indexOf('/');
+    const branchPart = slashIdx === -1 ? ref : ref.slice(slashIdx + 1);
+    if (!targetBranchNames.has(branchPart)) continue;
+    const sha = resolveCommit(ref);
+    if (!sha || sha === headSha) continue;
+    const mbRes = spawnGit(['-C', repoRoot, 'merge-base', sha, headSha], { env });
+    if (mbRes.error || mbRes.status !== 0) continue;
+    const mergeBase = mbRes.stdout.toString('utf8').trim();
+    if (!mergeBase || mergeBase === headSha) continue;
+    const countRes = spawnGit(['-C', repoRoot, 'rev-list', '--count', `${mergeBase}..${headSha}`], { env });
+    const distance = !countRes.error && countRes.status === 0 ? Number.parseInt(countRes.stdout.toString('utf8').trim(), 10) : 0;
+    behindCandidates.push({ ref, mergeBase, distance: Number.isNaN(distance) ? 0 : distance });
+  }
+
+  if (behindCandidates.length > 0) {
+    // Pick the candidate covering the widest outgoing commit range so earlier commits are never missed.
+    behindCandidates.sort((a, b) => b.distance - a.distance || a.ref.localeCompare(b.ref));
+    return behindCandidates[0]!.ref;
+  }
+
+  // 4. Local defaultBranch when working on a feature branch.
+  const localDefaultSha = resolveCommit(defaultBranch);
+  if (localDefaultSha && localDefaultSha !== headSha) {
+    return defaultBranch;
+  }
+
   return undefined;
 }
 

@@ -473,7 +473,7 @@ export const memoryNotesPackage: SeedPackage = {
       stage: 'pre-commit',
       name: 'archived agent notes',
       alwaysRun: true,
-      command: 'repo-seed lint',
+      command: 'repo-seed lint --check archived-agent-notes',
       description: 'Block edits and deletions of frozen archived Agent Notes before commit',
     },
     {
@@ -481,7 +481,7 @@ export const memoryNotesPackage: SeedPackage = {
       stage: 'pre-merge-commit',
       name: 'archived agent notes',
       alwaysRun: true,
-      command: 'repo-seed lint',
+      command: 'repo-seed lint --check archived-agent-notes',
       description: 'Block edits and deletions of frozen archived Agent Notes during merge commits',
     },
   ],

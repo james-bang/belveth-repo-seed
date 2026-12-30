@@ -152,9 +152,26 @@ describe('@belveth/seed-verification-gates', () => {
         }),
       ).toBe(false);
 
-      // Commit on main -> resolveAutoBaseRef falls back to HEAD~1 so pre-push inspects outgoing commit
+      // Commit on main with no remote -> resolveAutoBaseRef returns undefined (never truncates to HEAD~1)
       runGit(dir, ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-m', 'rename'], 'commit rename');
-      expect(resolveAutoBaseRef(dir, 'main')).toBe('HEAD~1');
+      expect(resolveAutoBaseRef(dir, 'main', {})).toBeUndefined();
+
+      // PRE_COMMIT_FROM_REF takes precedence when valid and non-zero
+      const baseSha = runGit(dir, ['rev-parse', 'HEAD~1'], 'rev-parse base').toString('utf8').trim();
+      expect(resolveAutoBaseRef(dir, 'main', { PRE_COMMIT_FROM_REF: baseSha })).toBe(baseSha);
+      expect(
+        resolveAutoBaseRef(dir, 'main', { PRE_COMMIT_FROM_REF: '0000000000000000000000000000000000000000' }),
+      ).toBeUndefined();
+
+      // Non-origin remote `backup/main` 2 commits behind HEAD is discovered so multi-commit push checks both commits
+      runGit(dir, ['update-ref', 'refs/remotes/backup/main', baseSha], 'create backup/main ref');
+      writeFileSync(join(dir, 'README.md'), '# docs commit 2\n');
+      runGit(dir, ['add', 'README.md'], 'stage docs');
+      runGit(dir, ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-m', 'docs'], 'commit docs');
+      expect(resolveAutoBaseRef(dir, 'main', {})).toBe('backup/main');
+      const multiScope = computeChangeScope(dir, 'backup/main', 'HEAD');
+      expect(multiScope.committed).toContain('main.js');
+      expect(isDocsOnlyChangeScope(multiScope)).toBe(false);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

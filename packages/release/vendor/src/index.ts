@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import type {
   CheckContext,
   CheckDiagnostic,
@@ -8,6 +8,7 @@ import type {
   SeedCheckResult,
   SeedPackage,
 } from '../../../core/adoption/src/index.ts';
+import { cleanGitEnv, spawnGit } from '../../../util/git/src/index.ts';
 
 const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
 
@@ -24,51 +25,119 @@ Host-owned third-party vendoring policy. Repo Seed never overwrites this file on
 /**
  * Verify `vendor/` entries are documented in `vendor/README.md` (or `vendor/AGENTS.md`)
  * and accompanied by root attribution (`NOTICE` or `THIRD_PARTY_NOTICES.md`).
+ * Supports `--cached` to inspect the Git index so unstaged docs/NOTICE cannot satisfy pre-commit.
  */
 export function checkRescopeVendor(ctx: CheckContext): SeedCheckResult {
-  const vendorRoot = resolve(ctx.repoRoot, 'vendor');
-  if (!existsSync(vendorRoot)) {
-    return {
-      checkId: 'rescope-vendor',
-      status: 'skipped',
-      filesChecked: 0,
-      diagnostics: [],
-      summary: 'No vendor/ directory present',
-    };
+  let subdirs: string[];
+  let docRel: string | undefined;
+  let docText: string | undefined;
+  let hasRootNotice: boolean;
+
+  if (ctx.cached) {
+    const env = cleanGitEnv(ctx.repoRoot);
+    const listed = spawnGit(['-C', ctx.repoRoot, 'ls-files', '-z'], { env });
+    if (listed.error || listed.status !== 0) {
+      return {
+        checkId: 'rescope-vendor',
+        status: 'findings',
+        filesChecked: 0,
+        diagnostics: [
+          {
+            file: 'vendor',
+            line: 1,
+            column: 1,
+            code: 'vendor/git-index-unavailable',
+            message: 'Unable to inspect Git index for --cached rescope-vendor check',
+          },
+        ],
+      };
+    }
+    const indexPaths = listed.stdout
+      .toString('utf8')
+      .split('\0')
+      .filter(Boolean)
+      .map((p) => p.split(sep).join('/'));
+    const indexSet = new Set(indexPaths);
+    const vendorPaths = indexPaths.filter((p) => p.startsWith('vendor/'));
+    if (vendorPaths.length === 0) {
+      return {
+        checkId: 'rescope-vendor',
+        status: 'skipped',
+        filesChecked: 0,
+        diagnostics: [],
+        summary: 'No staged vendor/ entries present',
+      };
+    }
+
+    const subdirSet = new Set<string>();
+    for (const vp of vendorPaths) {
+      const rest = vp.slice('vendor/'.length);
+      const slash = rest.indexOf('/');
+      if (slash > 0) {
+        const name = rest.slice(0, slash);
+        if (!name.startsWith('.')) subdirSet.add(name);
+      }
+    }
+    subdirs = [...subdirSet].sort();
+    docRel = indexSet.has('vendor/README.md')
+      ? 'vendor/README.md'
+      : indexSet.has('vendor/AGENTS.md')
+        ? 'vendor/AGENTS.md'
+        : undefined;
+    if (docRel) {
+      const blob = spawnGit(['-C', ctx.repoRoot, 'show', `:${docRel}`], { env });
+      docText = !blob.error && blob.status === 0 ? blob.stdout.toString('utf8') : '';
+    }
+    hasRootNotice = indexSet.has('NOTICE') || indexSet.has('THIRD_PARTY_NOTICES.md');
+  } else {
+    const vendorRoot = resolve(ctx.repoRoot, 'vendor');
+    if (!existsSync(vendorRoot)) {
+      return {
+        checkId: 'rescope-vendor',
+        status: 'skipped',
+        filesChecked: 0,
+        diagnostics: [],
+        summary: 'No vendor/ directory present',
+      };
+    }
+    subdirs = readdirSync(vendorRoot)
+      .filter((name) => !name.startsWith('.'))
+      .filter((name) => {
+        try {
+          return statSync(join(vendorRoot, name)).isDirectory();
+        } catch {
+          return false;
+        }
+      })
+      .sort();
+    docRel = existsSync(join(vendorRoot, 'README.md'))
+      ? 'vendor/README.md'
+      : existsSync(join(vendorRoot, 'AGENTS.md'))
+        ? 'vendor/AGENTS.md'
+        : undefined;
+    if (docRel) {
+      docText = readFileSync(resolve(ctx.repoRoot, docRel), 'utf8');
+    }
+    hasRootNotice =
+      existsSync(resolve(ctx.repoRoot, 'NOTICE')) ||
+      existsSync(resolve(ctx.repoRoot, 'THIRD_PARTY_NOTICES.md'));
   }
 
-  const subdirs = readdirSync(vendorRoot)
-    .filter((name) => !name.startsWith('.'))
-    .filter((name) => {
-      try {
-        return statSync(join(vendorRoot, name)).isDirectory();
-      } catch {
-        return false;
-      }
-    })
-    .sort();
-
   const diagnostics: CheckDiagnostic[] = [];
-  const docRel = existsSync(join(vendorRoot, 'README.md'))
-    ? 'vendor/README.md'
-    : existsSync(join(vendorRoot, 'AGENTS.md'))
-      ? 'vendor/AGENTS.md'
-      : undefined;
-
   if (!docRel) {
     diagnostics.push({
       file: 'vendor/README.md',
       line: 1,
       column: 1,
       code: 'vendor/missing-manifest-doc',
-      message: 'vendor/ directory must include README.md (or AGENTS.md) documenting upstream sources and licenses',
+      message: `vendor/ directory must include ${ctx.cached ? 'staged ' : ''}README.md (or AGENTS.md) documenting upstream sources and licenses`,
     });
   } else {
-    const docText = readFileSync(resolve(ctx.repoRoot, docRel), 'utf8');
+    const text = docText ?? '';
     for (const entry of subdirs) {
       const escaped = entry.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const entryRe = new RegExp(`(?:^|[^A-Za-z0-9._-])${escaped}(?=$|[^A-Za-z0-9._-])`);
-      if (!entryRe.test(docText)) {
+      if (!entryRe.test(text)) {
         diagnostics.push({
           file: docRel,
           line: 1,
@@ -80,17 +149,13 @@ export function checkRescopeVendor(ctx: CheckContext): SeedCheckResult {
     }
   }
 
-  if (
-    subdirs.length > 0 &&
-    !existsSync(resolve(ctx.repoRoot, 'NOTICE')) &&
-    !existsSync(resolve(ctx.repoRoot, 'THIRD_PARTY_NOTICES.md'))
-  ) {
+  if (subdirs.length > 0 && !hasRootNotice) {
     diagnostics.push({
       file: 'NOTICE',
       line: 1,
       column: 1,
       code: 'vendor/missing-notices',
-      message: 'Repositories with vendored sources must maintain root NOTICE or THIRD_PARTY_NOTICES.md',
+      message: `Repositories with vendored sources must maintain ${ctx.cached ? 'staged ' : ''}root NOTICE or THIRD_PARTY_NOTICES.md`,
     });
   }
 
@@ -123,9 +188,9 @@ export const releaseVendorPackage: SeedPackage = {
       id: 'vendor-manifest-pre-commit',
       stage: 'pre-commit',
       name: 'vendor manifest guard',
-      glob: 'vendor/**',
-      command: 'repo-seed lint',
-      description: 'Verify vendor/ entries stay tracked in vendor/README.md and NOTICE',
+      alwaysRun: true,
+      command: 'repo-seed lint --check rescope-vendor --cached',
+      description: 'Verify staged vendor/ entries stay tracked in staged vendor/README.md and NOTICE',
     },
   ],
 };

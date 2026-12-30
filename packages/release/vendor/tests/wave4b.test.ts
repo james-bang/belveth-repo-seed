@@ -82,6 +82,18 @@ describe('Wave 4b optional packages', () => {
       writeFileSync(join(dir, 'vendor/README.md'), '# Vendor\n- `libfoo` (MIT, pinned v1.0.0)\n');
       writeFileSync(join(dir, 'NOTICE'), 'Includes libfoo (MIT).\n');
       expect(checkRescopeVendor({ repoRoot: dir, profile }).status).toBe('passed');
+
+      // --cached must fail when vendor/README.md and NOTICE exist only untracked on disk
+      runGit(dir, ['init', '-b', 'main'], 'git init');
+      runGit(dir, ['add', 'vendor/libfoo/index.js'], 'stage vendor code only');
+      const cachedBad = checkRescopeVendor({ repoRoot: dir, profile, cached: true });
+      expect(cachedBad.status).toBe('findings');
+      expect(cachedBad.diagnostics.map((d) => d.code)).toEqual(
+        expect.arrayContaining(['vendor/missing-manifest-doc', 'vendor/missing-notices']),
+      );
+
+      runGit(dir, ['add', 'vendor/README.md', 'NOTICE'], 'stage manifest and notice');
+      expect(checkRescopeVendor({ repoRoot: dir, profile, cached: true }).status).toBe('passed');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

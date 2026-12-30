@@ -445,35 +445,50 @@ function planExistingPreCommitMerge(
 
   const desiredHooks = hooks.map(mapHookToPreCommitEntry);
 
-  let localRepoMap: unknown;
-  for (const item of reposNode.items) {
-    if (isMap(item) && item.get('repo') === 'local') {
-      localRepoMap = item;
-      break;
-    }
-  }
+  // Collect ALL `repo: local` entries so hooks placed in a second local repo block
+  // are never duplicated or missed during conflict detection.
+  const localRepoMaps = reposNode.items.filter((item) => isMap(item) && item.get('repo') === 'local');
 
-  if (localRepoMap && isMap(localRepoMap)) {
-    const existingHooksNode = localRepoMap.get('hooks', true);
-    if (!isSeq(existingHooksNode)) {
-      return {
-        action: 'conflict',
-        path: relPath,
-        reason: 'Existing local repo entry in .pre-commit-config.yaml has non-list "hooks"',
-      };
+  if (localRepoMaps.length > 0) {
+    const localHookSeqs: Array<ReturnType<typeof doc.createNode>> = [];
+    for (const repoMap of localRepoMaps) {
+      if (!isMap(repoMap)) continue;
+      const hooksNode = repoMap.get('hooks', true);
+      if (!isSeq(hooksNode)) {
+        return {
+          action: 'conflict',
+          path: relPath,
+          reason: 'Existing local repo entry in .pre-commit-config.yaml has non-list "hooks"',
+        };
+      }
+      localHookSeqs.push(hooksNode);
     }
 
+    const primaryHooksSeq = localHookSeqs[0]!;
     let changed = false;
+
     for (const desired of desiredHooks) {
       const desiredId = String(desired.id);
-      const existingIdx = existingHooksNode.items.findIndex(
-        (item) => isMap(item) && item.get('id') === desiredId,
-      );
-      if (existingIdx === -1) {
-        existingHooksNode.add(doc.createNode(desired));
-        changed = true;
-      } else {
-        const existingNode = existingHooksNode.items[existingIdx];
+      let matchedSeq: typeof primaryHooksSeq | undefined;
+      let matchedIdx = -1;
+
+      for (const seq of localHookSeqs) {
+        if (!isSeq(seq)) continue;
+        const idx = seq.items.findIndex((item) => isMap(item) && item.get('id') === desiredId);
+        if (idx !== -1) {
+          matchedSeq = seq;
+          matchedIdx = idx;
+          break;
+        }
+      }
+
+      if (!matchedSeq || matchedIdx === -1) {
+        if (isSeq(primaryHooksSeq)) {
+          primaryHooksSeq.add(doc.createNode(desired));
+          changed = true;
+        }
+      } else if (isSeq(matchedSeq)) {
+        const existingNode = matchedSeq.items[matchedIdx];
         const existingObj = isMap(existingNode) ? existingNode.toJSON() : undefined;
         if (stableJson(existingObj) === stableJson(desired)) {
           continue;
@@ -485,7 +500,7 @@ function planExistingPreCommitMerge(
             reason: `Hook "${desiredId}" in .pre-commit-config.yaml differs from Repo Seed definition (resolve manually or pass --force)`,
           };
         }
-        existingHooksNode.items[existingIdx] = doc.createNode(desired);
+        matchedSeq.items[matchedIdx] = doc.createNode(desired);
         changed = true;
       }
     }
