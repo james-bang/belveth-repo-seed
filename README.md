@@ -91,7 +91,7 @@ Existing repositories keep their own tools and directories: if `docs/adr/` alrea
 
 ## Bundles & Packages
 
-Packages mirror DSH's two-level `packages/<group>/<pkg>/` pure-container structure ([full package index](packages/README.md) · [1:1 DSH mapping](docs/v2/README.md)):
+Packages mirror DSH's two-level `packages/<group>/<pkg>/` pure-container structure ([full package index](packages/README.md) · [1:1 DSH mapping](docs/dsh-mapping.md)):
 
 | Bundle | Activated Packages | Target Repositories |
 |---|---|---|
@@ -130,7 +130,7 @@ Structured after DeepSeek Harness's **One Home per Fact** tier taxonomy ([docs/A
 - [Cookbook](docs/cookbook/README.md) — step-by-step guides for [adopting a repo](docs/cookbook/adopting-a-repo.md) and [syncing DSH upstream](docs/cookbook/syncing-dsh-upstream.md)
 - [Development Guide](docs/development.md) — workspace setup, commands, adding packages, and building native binaries
 - [Testing & Evals](docs/testing.md) — unit/E2E verification and heterogeneous Fresh-Agent A/B evaluation (`eval:ab`)
-- [DSH 1:1 Package Map](docs/v2/README.md) — complete mapping to DeepSeek Harness (`a27af8b272`)
+- [DSH 1:1 Package Map](docs/dsh-mapping.md) — complete mapping to DeepSeek Harness (`a27af8b272`)
 - [AGENTS.md](AGENTS.md) — standing orders for coding agents working in this repository
 
 ## License & Attribution

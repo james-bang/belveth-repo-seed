@@ -17,7 +17,7 @@ Documentation for **BelVeth Repo Seed** follows DeepSeek Harness's **One Home pe
 | Document | What you will find |
 |---|---|
 | [Architecture](architecture.md) | Dual-loop system design, 3-zone adoption engine, unified gate runner, and non-destructive wiring |
-| [DSH 1:1 Package Map](v2/README.md) | 1:1 mapping against DeepSeek Harness (`a27af8b272`) across instructions, skills, templates, hooks, and checks |
+| [DSH 1:1 Package Map](dsh-mapping.md) | 1:1 mapping against DeepSeek Harness (`a27af8b272`) across instructions, skills, templates, hooks, and checks |
 | [Upstream Watchlist](../scripts/dsh-watchlist.yaml) | Machine-verified tracking manifest for DSH upstream diff routing |
 
 ## Contributor & Maintainer Guides

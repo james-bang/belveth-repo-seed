@@ -91,7 +91,7 @@ flowchart LR
 
 ## 组合包与能力包
 
-目录结构严格对齐 DSH 的两层纯容器规范 `packages/<group>/<pkg>/`（[全部包索引](packages/README.md) · [DSH 1:1 映射表](docs/v2/README.md)）：
+目录结构严格对齐 DSH 的两层纯容器规范 `packages/<group>/<pkg>/`（[全部包索引](packages/README.md) · [DSH 1:1 映射表](docs/dsh-mapping.md)）：
 
 | 组合包 | 激活的能力包 | 适用仓库 |
 |---|---|---|
@@ -130,7 +130,7 @@ flowchart LR
 - [操作手册（Cookbook）](docs/cookbook/README.md) — [接入宿主仓库](docs/cookbook/adopting-a-repo.md) 与 [同步 DSH 上游](docs/cookbook/syncing-dsh-upstream.md)
 - [开发指南](docs/development.md) — 本地开发、新增能力包、运行上游同步与构建单文件二进制
 - [测试与评测](docs/testing.md) — 单测/端到端测试体系与异构宿主 Fresh-Agent A/B 对照（`eval:ab`）
-- [DSH 1:1 包映射](docs/v2/README.md) — 与 DeepSeek Harness（`a27af8b272`）的完整逐项映射
+- [DSH 1:1 包映射](docs/dsh-mapping.md) — 与 DeepSeek Harness（`a27af8b272`）的完整逐项映射
 - [AGENTS.md](AGENTS.md) — 本仓 Agent 常驻指令
 
 ## 许可证与署名

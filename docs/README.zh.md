@@ -17,7 +17,7 @@
 | 文档 | 内容说明 |
 |---|---|
 | [系统架构](architecture.md) | 双闭环设计、三区所有权升级引擎、统一门禁编排与非破坏式 Hook/CI 接线 |
-| [DSH 1:1 包映射](v2/README.md) | 与 DeepSeek Harness（`a27af8b272`）指令、Skills、模板、Hook 与检查 ID 的 1:1 映射 |
+| [DSH 1:1 包映射](dsh-mapping.md) | 与 DeepSeek Harness（`a27af8b272`）指令、Skills、模板、Hook 与检查 ID 的 1:1 映射 |
 | [上游追踪清单](../scripts/dsh-watchlist.yaml) | 供 `sync:dsh` 与 `verify:watchlist` 校验的上游精确清单 |
 
 ## 贡献与维护文档

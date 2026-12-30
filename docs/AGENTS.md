@@ -14,7 +14,7 @@ Follow One Home per Fact across all documentation in `belveth-repo-seed`, modele
 | [docs/development.md](development.md) | Contributor setup, adding packages, upstream DSH sync, and native SEA builds | End-user adoption walkthroughs |
 | [docs/testing.md](testing.md) | Unit/E2E verification, self-dogfooding, and Fresh-Agent `eval:ab` evaluation | General coding style guidelines |
 | [docs/cookbook/](cookbook/README.md) | Step-by-step task guides with concrete verification steps | Architecture overviews or reference schemas |
-| [docs/v2/README.md](v2/README.md) | 1:1 mapping from Repo Seed packages to DeepSeek Harness (`a27af8b272`) | Duplicated CLI usage docs |
+| [docs/dsh-mapping.md](dsh-mapping.md) | 1:1 mapping from Repo Seed packages to DeepSeek Harness (`a27af8b272`) | Duplicated CLI usage docs |
 | [packages/README.md](../packages/README.md) & `packages/<group>/README.md` | Workspace package group and sibling package indices | Implementation details owned by source files |
 
 ## Writing Rules

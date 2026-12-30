@@ -1,6 +1,6 @@
 # Packages
 
-BelVeth Repo Seed v2 follows the two-level `packages/<group>/<pkg>/` convention from DeepSeek Harness. Each top-level directory under `packages/` is a pure container with only a `README.md` index; concrete packages live exactly one level below it.
+BelVeth Repo Seed follows the two-level `packages/<group>/<pkg>/` convention from DeepSeek Harness. Each top-level directory under `packages/` is a pure container with only a `README.md` index; concrete packages live exactly one level below it.
 
 ## Structural groups
 
@@ -25,4 +25,4 @@ BelVeth Repo Seed v2 follows the two-level `packages/<group>/<pkg>/` convention 
 | `collaboration/` | `github` | — |
 | `release/` | `packaging`, `vendor` | — |
 
-Full 1:1 mapping against DeepSeek Harness (`a27af8b272`): [docs/v2/README.md](../docs/v2/README.md) and [scripts/dsh-watchlist.yaml](../scripts/dsh-watchlist.yaml).
+Full 1:1 mapping against DeepSeek Harness (`a27af8b272`): [docs/dsh-mapping.md](../docs/dsh-mapping.md) and [scripts/dsh-watchlist.yaml](../scripts/dsh-watchlist.yaml).
