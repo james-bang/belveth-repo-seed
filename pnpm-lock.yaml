@@ -65,6 +65,8 @@ importers:
 
   packages/memory/notes: {}
 
+  packages/test-support/evals: {}
+
   packages/util/git: {}
 
   packages/util/markdown: {}

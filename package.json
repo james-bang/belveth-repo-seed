@@ -19,7 +19,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "sync:dsh": "tsx scripts/sync-dsh.ts",
-    "verify:watchlist": "tsx scripts/sync-dsh.ts --check-watchlist"
+    "verify:watchlist": "tsx scripts/sync-dsh.ts --check-watchlist",
+    "eval:ab": "tsx packages/test-support/evals/src/runner.ts"
   },
   "dependencies": {
     "commander": "^14.0.0",

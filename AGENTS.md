@@ -16,6 +16,7 @@ BelVeth Repo Seed v2 packages the portable repository harness from DeepSeek Harn
 - Tests: `pnpm run test`
 - Validate upstream watchlist: `pnpm run verify:watchlist`
 - Run DSH upstream diff report: `pnpm run sync:dsh --dsh-dir <path-to-dsh> --from <base-sha> --to <target-sha>`
+- Run heterogeneous host A/B eval: `pnpm run eval:ab --scenario <python-cli|multi-module-service|web-app> --oracle` (or `--agent-cmd "<cmd>"`)
 
 ## Rules
 
