@@ -4,7 +4,8 @@
 
 BelVeth Repo Seed v2 packages the portable repository harness from DeepSeek Harness (`deepseek-harness`) into installable capability packages and bundles for arbitrary software repositories.
 
-- Architecture and 1:1 DSH package map: [docs/v2/README.md](docs/v2/README.md)
+- Documentation hub & tier standard: [docs/README.md](docs/README.md) · [docs/AGENTS.md](docs/AGENTS.md)
+- Architecture and 1:1 DSH package map: [docs/architecture.md](docs/architecture.md) · [docs/v2/README.md](docs/v2/README.md)
 - Workspace package index: [packages/README.md](packages/README.md)
 - Upstream tracking manifest: [scripts/dsh-watchlist.yaml](scripts/dsh-watchlist.yaml)
 - Legacy v0.1 snapshot: Git branch `legacy/v0.1`

@@ -341,7 +341,7 @@ describe('@belveth/seed-core-cli end-to-end (built dist/cli.js)', () => {
     // Run real init + lint against a clean working-tree copy of belveth-repo-seed itself -> 0 findings
     const copyDir = mkdtempSync(join(tmpdir(), 'seed-self-dogfood-'));
     try {
-      const tracked = runGit(REPO_ROOT, ['ls-files', '-z'], 'list tracked files')
+      const tracked = runGit(REPO_ROOT, ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], 'list repo files')
         .toString('utf8')
         .split('\0')
         .filter(Boolean);

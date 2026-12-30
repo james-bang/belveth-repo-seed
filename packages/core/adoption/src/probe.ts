@@ -1,5 +1,5 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, globSync, lstatSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, resolve, sep } from 'node:path';
 import { cleanGitEnv, spawnGit } from '../../../util/git/src/index.ts';
 import { HostProfileSchema, type CommandBinding, type HostProfile } from './schema.ts';
 
@@ -51,6 +51,40 @@ function detectSubdirCount(root: string, rel: string): number {
   } catch {
     return 0;
   }
+}
+
+const AGENTS_PROBE_EXCLUDES = [
+  '**/node_modules/**',
+  '**/.git/**',
+  '**/dist/**',
+  '**/build/**',
+  '**/target/**',
+  '**/.venv/**',
+  '**/__pycache__/**',
+  'snapshots/*/**',
+] as const;
+
+function discoverExistingAgentsBudgets(root: string): Array<{
+  readonly path: string;
+  readonly target: number;
+  readonly ceiling: number;
+  readonly unit: 'tokens_approx';
+}> {
+  const paths = new Set<string>(['AGENTS.md']);
+  const matches = globSync(['AGENTS.md', '**/AGENTS.md', '.agents/**/AGENTS.md', '.github/**/AGENTS.md'], {
+    cwd: root,
+    exclude: [...AGENTS_PROBE_EXCLUDES],
+  });
+  for (const match of matches) {
+    const normalized = match.split(sep).join('/');
+    if (normalized.startsWith('snapshots/') && normalized !== 'snapshots/AGENTS.md') continue;
+    const stat = lstatSync(resolve(root, normalized), { throwIfNoEntry: false });
+    if (!stat || stat.isSymbolicLink() || !stat.isFile()) continue;
+    paths.add(normalized);
+  }
+  return [...paths]
+    .sort((a, b) => (a === 'AGENTS.md' ? -1 : b === 'AGENTS.md' ? 1 : a.localeCompare(b)))
+    .map((path) => ({ path, target: 1600, ceiling: 2000, unit: 'tokens_approx' as const }));
 }
 
 function unconfigured(reason: string): CommandBinding {
@@ -216,6 +250,11 @@ export function probeHost(
     options: {
       public_content: false,
       notes_mode: existingAdr ? 'existing-adr' : 'agents-notes',
+    },
+    checks: {
+      docs_include: ['README*.md', 'AGENTS.md', 'docs/**/*.md', '.agents/**/*.md'],
+      docs_ignore: ['.agents/notes/archived/**', '**/node_modules/**'],
+      budgets: discoverExistingAgentsBudgets(repoRoot),
     },
   });
 }
