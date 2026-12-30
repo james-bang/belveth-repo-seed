@@ -167,8 +167,10 @@ describe('@belveth/seed-verification-gates', () => {
       const renameSha = runGit(dir, ['rev-parse', 'HEAD'], 'rev-parse rename').toString('utf8').trim();
       runGit(dir, ['update-ref', 'refs/remotes/backup/main', baseSha], 'create backup/main ref');
       runGit(dir, ['update-ref', 'refs/remotes/origin/main', renameSha], 'create origin/main ref');
+      runGit(dir, ['config', 'remote.origin.fetch', '+refs/heads/*:refs/remotes/origin/*'], 'set origin fetch refspec');
       runGit(dir, ['config', 'branch.main.remote', 'origin'], 'set branch remote');
       runGit(dir, ['config', 'branch.main.merge', 'refs/heads/main'], 'set branch merge');
+      expect(runGit(dir, ['rev-parse', '--verify', '@{upstream}'], 'verify upstream').toString('utf8').trim()).toBe(renameSha);
       writeFileSync(join(dir, 'README.md'), '# docs commit 2\n');
       runGit(dir, ['add', 'README.md'], 'stage docs');
       runGit(dir, ['-c', 'user.name=T', '-c', 'user.email=t@example.com', 'commit', '-m', 'docs'], 'commit docs');
