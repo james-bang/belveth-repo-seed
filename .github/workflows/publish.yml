@@ -95,18 +95,19 @@ jobs:
             gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --generate-notes
           fi
       - name: Verify published npm package in a clean repository
+        timeout-minutes: 20
         run: |
           PKG_VERSION="${GITHUB_REF_NAME#v}"
           SPEC="@belveth/repo-seed@${PKG_VERSION}"
-          for attempt in $(seq 1 12); do
+          for attempt in $(seq 1 30); do
             if npm install -g "${SPEC}" --prefix "${RUNNER_TEMP}/npm-check" --prefer-online --no-audit --no-fund; then
               break
             fi
-            if [ "${attempt}" -eq 12 ]; then
-              echo "Failed to install ${SPEC} after 12 attempts" >&2
+            if [ "${attempt}" -eq 30 ]; then
+              echo "Failed to install ${SPEC} after 30 attempts" >&2
               exit 1
             fi
-            sleep 10
+            sleep 30
           done
           export PATH="${RUNNER_TEMP}/npm-check/bin:${PATH}"
           test "$(repo-seed --version)" = "${PKG_VERSION}"
