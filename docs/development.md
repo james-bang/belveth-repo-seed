@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- **Node.js 24+** (`Node.js 26+` when running `pnpm run build:binary` via `--build-sea`)
+- **Node.js 24+**
 - **pnpm 11+** (`corepack enable` or `npm i -g pnpm`)
 - **Git 2.30+**
 
@@ -17,7 +17,6 @@ pnpm run test
 | Script | What it does |
 |---|---|
 | `pnpm run build` | Bundles `packages/core/cli/src/bin.ts` into `dist/cli.js` (ESM, Node 24 target) |
-| `pnpm run build:binary` | Builds a zero-Node standalone native binary (`dist/repo-seed` / `dist/repo-seed.exe`) via esbuild JS API + `node --build-sea` (with macOS ad-hoc `codesign`) |
 | `pnpm run typecheck` | Runs `tsc --noEmit` across the entire workspace |
 | `pnpm run test` | Builds `dist/cli.js` and runs all Vitest unit and E2E suites |
 | `pnpm run verify:watchlist --dsh-dir <path>` | Bidirectionally verifies `scripts/dsh-watchlist.yaml` against a local DeepSeek Harness checkout |
@@ -43,4 +42,4 @@ pnpm run test
 ## CI & Release Pipelines
 
 - [`.github/workflows/ci.yml`](../.github/workflows/ci.yml): runs frozen install, `typecheck`, `test`, and `pnpm pack --dry-run` on PRs and pushes to `main`.
-- [`.github/workflows/release.yml`](../.github/workflows/release.yml): triggered on `v*` tags; enforces tag-to-`package.json` version parity, builds Linux/macOS/Windows standalone binaries + SHA256 checksums for GitHub Releases, and publishes to npm (`--tag next` for prereleases, default `latest` for stable releases).
+- [`.github/workflows/release.yml`](../.github/workflows/release.yml): triggered on `v*` tags; enforces tag-to-`package.json` version parity, publishes the npm package (`--tag next` for prereleases, default `latest` for stable releases), and creates the GitHub Release notes.

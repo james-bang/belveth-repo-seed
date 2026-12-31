@@ -2,19 +2,10 @@
 
 ## Installation
 
-### From npm (Node.js 24+)
+Requires **Node.js 24+**:
 
 ```sh
 npm install -g @belveth/repo-seed@next
-```
-
-### Standalone Native Binary (No Node.js required on target hosts)
-
-Build from source on Linux, macOS, or Windows (requires Node.js 26+ on the build machine):
-
-```sh
-pnpm run build:binary
-# Produces dist/repo-seed (or dist/repo-seed.exe on Windows)
 ```
 
 ## Global Options

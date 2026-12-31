@@ -24,7 +24,7 @@
 
 | 文档 | 内容说明 |
 |---|---|
-| [开发指南](development.md) | 本地环境搭建、目录规范、新增能力包与单文件原生二进制构建（`build:binary`） |
+| [开发指南](development.md) | 本地环境搭建、目录规范、新增能力包与 npm CI/发包流水线 |
 | [测试与评测体系](testing.md) | 单元/端到端测试、本仓自检与异构宿主 Fresh-Agent A/B 对照（`eval:ab`） |
 | [同步 DSH 上游手册](cookbook/syncing-dsh-upstream.md) | 使用 `sync:dsh` 和 `verify:watchlist` 跟进 DSH 新提交的标准步骤 |
 | [Cookbook 索引](cookbook/README.md) | 全部面向任务的分步操作手册 |

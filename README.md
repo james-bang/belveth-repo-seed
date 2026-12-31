@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 [![Version](https://img.shields.io/badge/version-0.2.0--alpha.0-d74027)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-12435d)](LICENSE)
-[![Runtime](https://img.shields.io/badge/runtime-Node%2024%2B%20%7C%20Native%20Binary-147870)](docs/cli-reference.md)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D24-147870)](docs/cli-reference.md)
 [![DSH Baseline](https://img.shields.io/badge/DSH%20baseline-a27af8b272-2f5d50)](scripts/dsh-watchlist.yaml)
 
 ![A sprouting seed in a red scarf walks a red thread connecting two open books across an ink-wash valley.](assets/repo-seed-first-run.png)
@@ -36,7 +36,7 @@ Fresh coding-agent sessions start blind: they miss past architectural trade-offs
 
 ## Quick Start
 
-Install the CLI once (Node.js 24+ or a standalone native binary via `pnpm run build:binary`):
+Install the CLI once (requires Node.js 24+):
 
 ```sh
 npm install -g @belveth/repo-seed@next
@@ -128,7 +128,7 @@ Structured after DeepSeek Harness's **One Home per Fact** tier taxonomy ([docs/A
 - [Architecture](docs/architecture.md) — dual-loop design, 3-zone adoption engine, and package layering
 - [CLI & Configuration Reference](docs/cli-reference.md) — all commands, flags, exit codes, and `.agents/repo-seed.yml`
 - [Cookbook](docs/cookbook/README.md) — step-by-step guides for [adopting a repo](docs/cookbook/adopting-a-repo.md) and [syncing DSH upstream](docs/cookbook/syncing-dsh-upstream.md)
-- [Development Guide](docs/development.md) — workspace setup, commands, adding packages, and building native binaries
+- [Development Guide](docs/development.md) — workspace setup, commands, adding packages, and release pipelines
 - [Testing & Evals](docs/testing.md) — unit/E2E verification and heterogeneous Fresh-Agent A/B evaluation (`eval:ab`)
 - [DSH 1:1 Package Map](docs/dsh-mapping.md) — complete mapping to DeepSeek Harness (`a27af8b272`)
 - [AGENTS.md](AGENTS.md) — standing orders for coding agents working in this repository

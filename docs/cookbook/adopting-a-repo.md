@@ -5,7 +5,7 @@ This guide walks through adopting BelVeth Repo Seed into an existing software re
 ## Prerequisites
 
 - Your target repository is a Git repository (`git status` works).
-- `repo-seed` CLI is available on `PATH` (via `npm install -g @belveth/repo-seed@next` or a standalone binary built with `pnpm run build:binary`).
+- `repo-seed` CLI is available on `PATH` (via `npm install -g @belveth/repo-seed@next`, requiring Node.js 24+).
 
 ## 1. Preview Before Writing
 

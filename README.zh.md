@@ -8,7 +8,7 @@
 
 [![版本](https://img.shields.io/badge/version-0.2.0--alpha.0-d74027)](package.json)
 [![许可: MIT](https://img.shields.io/badge/license-MIT-12435d)](LICENSE)
-[![运行时](https://img.shields.io/badge/runtime-Node%2024%2B%20%7C%20单文件原生二进制-147870)](docs/cli-reference.md)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D24-147870)](docs/cli-reference.md)
 [![DSH 基线](https://img.shields.io/badge/DSH%20baseline-a27af8b272-2f5d50)](scripts/dsh-watchlist.yaml)
 
 ![水墨山谷里，一颗系着红围巾的嫩芽种子沿着红线，在两本翻开的书卷之间前行。](assets/repo-seed-first-run.png)
@@ -36,7 +36,7 @@
 
 ## 快速开始
 
-安装一次 CLI（需要 Node.js 24+，或通过 `pnpm run build:binary` 构建零 Node 单文件原生二进制）：
+安装一次 CLI（需要 Node.js 24+）：
 
 ```sh
 npm install -g @belveth/repo-seed@next
@@ -128,7 +128,7 @@ flowchart LR
 - [架构设计](docs/architecture.md) — 双闭环设计、三区升级引擎与 18 包分层架构
 - [CLI 与配置参考](docs/cli-reference.md) — 全部命令参数、退出码与 `.agents/repo-seed.yml` 说明
 - [操作手册（Cookbook）](docs/cookbook/README.md) — [接入宿主仓库](docs/cookbook/adopting-a-repo.md) 与 [同步 DSH 上游](docs/cookbook/syncing-dsh-upstream.md)
-- [开发指南](docs/development.md) — 本地开发、新增能力包、运行上游同步与构建单文件二进制
+- [开发指南](docs/development.md) — 本地开发、新增能力包、运行上游同步与发布流水线
 - [测试与评测](docs/testing.md) — 单测/端到端测试体系与异构宿主 Fresh-Agent A/B 对照（`eval:ab`）
 - [DSH 1:1 包映射](docs/dsh-mapping.md) — 与 DeepSeek Harness（`a27af8b272`）的完整逐项映射
 - [AGENTS.md](AGENTS.md) — 本仓 Agent 常驻指令

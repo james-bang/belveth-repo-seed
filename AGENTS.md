@@ -13,7 +13,6 @@ BelVeth Repo Seed packages the portable repository harness from DeepSeek Harness
 ## Commands
 
 - Build CLI (`dist/cli.js`): `pnpm run build`
-- Build standalone native binary (`dist/repo-seed`): `pnpm run build:binary`
 - Typecheck: `pnpm run typecheck`
 - Tests: `pnpm run test`
 - Validate upstream watchlist: `pnpm run verify:watchlist`

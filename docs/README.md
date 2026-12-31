@@ -24,7 +24,7 @@ Documentation for **BelVeth Repo Seed** follows DeepSeek Harness's **One Home pe
 
 | Guide | What you will find |
 |---|---|
-| [Development Guide](development.md) | Local setup, workspace rules, adding a package, and building standalone native binaries (`build:binary`) |
+| [Development Guide](development.md) | Local setup, workspace rules, adding a package, and npm CI/release workflows |
 | [Testing & Fresh-Agent Evals](testing.md) | Unit/E2E tests, self-dogfooding checks, and heterogeneous host A/B evaluations (`eval:ab`) |
 | [Syncing DSH Upstream](cookbook/syncing-dsh-upstream.md) | Step-by-step runbook for reviewing and absorbing a new DeepSeek Harness commit |
 | [Cookbook Index](cookbook/README.md) | All task-oriented how-to guides |
