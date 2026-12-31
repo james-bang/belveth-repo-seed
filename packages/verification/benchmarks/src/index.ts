@@ -9,18 +9,7 @@ import type {
   SeedPackage,
 } from '../../../core/adoption/src/index.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
-
-const BENCHMARKS_LOCAL_STARTER = `# Local Benchmark & Performance Baseline Rules
-
-Host-owned benchmark methodology paired with \`seed-speed-up-perf\`.
-Repo Seed never overwrites this file on upgrade.
-
-## Rules
-1. Measure end-to-end user-path latency/throughput on realistic workloads, never microbenchmarks alone.
-2. Record hardware, runtime version, warmup iterations, sample count, and p50/p95 before claiming a speedup.
-3. Verify the benchmark actually executes the target work and produces valid output (no dead-code elimination or cached no-ops).
-`;
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 /**
  * Verify repositories with a `benchmarks/` suite document how to run and interpret baselines.
@@ -80,13 +69,7 @@ export const verificationBenchmarksPackage: SeedPackage = {
   default: false,
   upstreamSyncedSha: SYNCED_SHA,
   render(_ctx: RenderContext): readonly SeedArtifact[] {
-    return [
-      {
-        zone: 'host-owned',
-        path: '.agents/local/benchmarks-rules.md',
-        content: BENCHMARKS_LOCAL_STARTER,
-      },
-    ];
+    return [];
   },
   checks: [{ id: 'benchmarks-baseline', run: checkBenchmarksBaseline }],
 };

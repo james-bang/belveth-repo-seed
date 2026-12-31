@@ -7,7 +7,6 @@ export type SeedArtifact =
       readonly zone: 'managed';
       readonly path: string;
       readonly content: string;
-      readonly localExtension?: string;
     }
   | {
       readonly zone: 'slotted';

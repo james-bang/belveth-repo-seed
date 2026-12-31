@@ -70,11 +70,19 @@ describe('@belveth/seed-core-cli end-to-end (built dist/cli.js)', () => {
       expect(docJson.ok).toBe(true);
       expect(docJson.issues.some((i) => i.code === 'UNCONFIGURED_COMMAND')).toBe(true);
 
-      // Host customizes local review rules, then runs upgrade -> preserved without conflict
-      writeFileSync(join(dir, '.agents/local/review-rules.md'), '# Host Rules\n- Never return exit 0 on CLI parse error.\n');
+      // No parallel .agents/local/ or .agents/references/ directories are created
+      expect(existsSync(join(dir, '.agents/local'))).toBe(false);
+      expect(existsSync(join(dir, '.agents/references'))).toBe(false);
+      expect(existsSync(join(dir, '.agents/skills/seed-code-review/references/maintaining.md'))).toBe(true);
+
+      // Host customizes standing rules outside the managed slot in AGENTS.md, then runs upgrade -> preserved without conflict
+      writeFileSync(
+        join(dir, 'AGENTS.md'),
+        `${readFileSync(join(dir, 'AGENTS.md'), 'utf8')}\n## Host Rules\n- Never return exit 0 on CLI parse error.\n`,
+      );
       const upgRes = runBuiltCli(['upgrade', '--json'], dir);
       expect(upgRes.status).toBe(0);
-      expect(readFileSync(join(dir, '.agents/local/review-rules.md'), 'utf8')).toContain('Never return exit 0');
+      expect(readFileSync(join(dir, 'AGENTS.md'), 'utf8')).toContain('Never return exit 0');
 
       // change-scope works against main
       const scopeRes = runBuiltCli(['change-scope', '--base', 'main'], dir);

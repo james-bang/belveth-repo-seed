@@ -20,7 +20,7 @@ description: "Translate and synchronize bilingual documentation pairs (.md and .
 
 # Translating Documentation Pairs
 
-Keep bilingual documentation pairs accurate and synchronized without dropping contractual details. Read host terminology in [.agents/local/i18n-rules.md](../../local/i18n-rules.md).
+Keep bilingual documentation pairs accurate and synchronized without dropping contractual details. Read host terminology in root \`AGENTS.md\`, \`docs/AGENTS.md\`, or \`docs/i18n/\` when present.
 
 ## Rules
 1. Keep every translated file paired beside its source file (\`<name>.md\` and \`<name>.zh.md\`).
@@ -30,25 +30,18 @@ Keep bilingual documentation pairs accurate and synchronized without dropping co
 5. Run \`repo-seed lint\` to verify \`translation-pairing\` and \`markdown-links\` after updating any bilingual pair.
 `;
 
-const I18N_LOCAL_STARTER = `# Local Documentation i18n Rules
-
-Host-owned bilingual glossary and pairing rules read by \`seed-translate-docs\`.
-Repo Seed never overwrites this file on upgrade.
-
-## Terminology
-- List domain terms that should stay in English or use a fixed translation across all \`.zh.md\` files.
-`;
-
 const I18N_EXCLUDES = [
   '**/node_modules/**',
   '**/.git/**',
   '.agents/notes/archived/**',
+  'externals/**',
   '**/vendor/**',
 ] as const;
 
 function isExcludedI18nPath(relPath: string): boolean {
   return (
     relPath.startsWith('.agents/notes/archived/') ||
+    relPath.startsWith('externals/') ||
     relPath.startsWith('vendor/') ||
     relPath.includes('/node_modules/') ||
     relPath.startsWith('node_modules/')
@@ -209,12 +202,6 @@ export const docsI18nPackage: SeedPackage = {
         zone: 'managed',
         path: '.agents/skills/seed-translate-docs/SKILL.md',
         content: SEED_TRANSLATE_DOCS_SKILL,
-        localExtension: '.agents/local/i18n-rules.md',
-      },
-      {
-        zone: 'host-owned',
-        path: '.agents/local/i18n-rules.md',
-        content: I18N_LOCAL_STARTER,
       },
     ];
   },

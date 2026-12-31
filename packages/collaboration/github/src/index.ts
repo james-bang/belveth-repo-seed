@@ -9,7 +9,7 @@ import type {
   SeedPackage,
 } from '../../../core/adoption/src/index.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 const SEED_PR_DESCRIPTION_SKILL = `---
 name: seed-pr-description
@@ -55,15 +55,6 @@ const PR_TEMPLATE_STARTER = `## Summary
 - Note breaking changes, migration steps, or any checks intentionally skipped.
 `;
 
-const GITHUB_WORKFLOW_LOCAL = `# Local GitHub Collaboration Rules
-
-Host-owned PR, issue triage, and approval conventions. Repo Seed never overwrites this file on upgrade.
-
-## Conventions
-- Link tracking issues (\`Fixes #...\`) when closing bugs or features.
-- Keep PRs single-purpose; split unrelated refactors into stacked PRs using \`seed-merging-stacked-prs\`.
-`;
-
 export function checkPrTemplate(ctx: CheckContext): SeedCheckResult {
   const candidates = ['.github/pull_request_template.md', '.github/PULL_REQUEST_TEMPLATE.md'];
   const existing = candidates.find((rel) => existsSync(resolve(ctx.repoRoot, rel)));
@@ -101,7 +92,7 @@ export function checkPrTemplate(ctx: CheckContext): SeedCheckResult {
 export const collaborationGithubPackage: SeedPackage = {
   id: 'collaboration/github',
   title: 'GitHub PR, issue & stacked-PR collaboration',
-  summary: 'Evidence-based PR template, seed-pr-description, seed-merging-stacked-prs, and local GitHub workflow rules.',
+  summary: 'Evidence-based PR template, seed-pr-description, and seed-merging-stacked-prs.',
   default: false,
   upstreamSyncedSha: SYNCED_SHA,
   render(ctx: RenderContext): readonly SeedArtifact[] {
@@ -115,11 +106,6 @@ export const collaborationGithubPackage: SeedPackage = {
         zone: 'managed',
         path: '.agents/skills/seed-merging-stacked-prs/SKILL.md',
         content: SEED_MERGING_STACKED_PRS_SKILL,
-      },
-      {
-        zone: 'host-owned',
-        path: '.agents/local/github-workflow.md',
-        content: GITHUB_WORKFLOW_LOCAL,
       },
     ];
     if (!existsSync(resolve(ctx.repoRoot, '.github/PULL_REQUEST_TEMPLATE.md'))) {

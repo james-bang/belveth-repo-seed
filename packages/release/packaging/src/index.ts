@@ -11,7 +11,7 @@ import type {
 } from '../../../core/adoption/src/index.ts';
 import { parseFrontmatter } from '../../../util/markdown/src/index.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 const SEED_CREATE_UPGRADE_GUIDE_SKILL = `---
 name: seed-create-upgrade-guide
@@ -45,17 +45,6 @@ State what changed, which users or integrations are affected, and in which relea
 ## Migration
 1. Exact step or command to update existing code or config.
 2. How to verify the upgrade succeeded.
-`;
-
-const RELEASE_CHECKLIST_LOCAL = `# Local Release & Packaging Checklist
-
-Host-owned release verification guide. Repo Seed never overwrites this file on upgrade.
-
-## Before tagging a release
-1. Run \`repo-seed gates --mode full\`.
-2. Build and pack the distribution artifact (for example \`npm pack --dry-run\`, \`cargo package --list\`, or \`python -m build\`).
-3. Install the packed artifact into a clean isolated directory and execute its real user entrypoint (\`--version\` and a core command).
-4. Add an upgrade guide under \`docs/upgrade-guide/\` for any breaking change.
 `;
 
 function stripFencedCode(markdown: string): string {
@@ -258,7 +247,7 @@ export function checkPackedManifest(ctx: CheckContext): SeedCheckResult {
 export const releasePackagingPackage: SeedPackage = {
   id: 'release/packaging',
   title: 'Upgrade guides, publishable manifests & release verification',
-  summary: 'seed-create-upgrade-guide, upgrade-guide template, release checklist, upgrade-guides and packed-manifest checks.',
+  summary: 'seed-create-upgrade-guide, upgrade-guide template, upgrade-guides and packed-manifest checks.',
   default: false,
   upstreamSyncedSha: SYNCED_SHA,
   render(_ctx: RenderContext): readonly SeedArtifact[] {
@@ -272,11 +261,6 @@ export const releasePackagingPackage: SeedPackage = {
         zone: 'managed',
         path: '.agents/skills/seed-doc-writing/templates/upgrade-guide.md',
         content: UPGRADE_GUIDE_TEMPLATE,
-      },
-      {
-        zone: 'host-owned',
-        path: '.agents/local/release-checklist.md',
-        content: RELEASE_CHECKLIST_LOCAL,
       },
     ];
   },

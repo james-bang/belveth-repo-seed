@@ -12,14 +12,14 @@ import {
 } from '../src/index.ts';
 
 describe('@belveth/seed-memory-notes', () => {
-  it('validates active note path/frontmatter and catches status mismatch', () => {
+  it('validates active note path, bug-fix class, and DSH 3-line header with status matching', () => {
     const dir = mkdtempSync(join(tmpdir(), 'seed-notes-class-'));
     try {
-      mkdirSync(join(dir, '.agents/notes/implemented/architecture'), { recursive: true });
-      const notePath = join(dir, '.agents/notes/implemented/architecture/2026-12-30-sample.md');
+      mkdirSync(join(dir, '.agents/notes/implemented/bug-fix'), { recursive: true });
+      const notePath = join(dir, '.agents/notes/implemented/bug-fix/2026-12-30-sample.md');
       writeFileSync(
         notePath,
-        '---\ntype: Decision\ntitle: "Sample"\ndecision_status: proposed\n---\n\n## Problem\n',
+        '# Agent Note: Sample fix\n\nStatus: proposed\n\n## Problem\n',
       );
       const profile = probeHost(dir, { bundles: ['default'], packages: ['memory/notes'] });
 
@@ -27,10 +27,31 @@ describe('@belveth/seed-memory-notes', () => {
       expect(mismatch.status).toBe('findings');
       expect(mismatch.diagnostics[0]?.code).toBe('notes/status-mismatch');
 
+      // Reject YAML frontmatter in favor of DSH native 3-line header
       writeFileSync(
         notePath,
         '---\ntype: Decision\ntitle: "Sample"\ndecision_status: implemented\n---\n\n## Problem\n',
       );
+      const yamlBad = checkAgentNoteClassification({ repoRoot: dir, profile });
+      expect(yamlBad.status).toBe('findings');
+      expect(yamlBad.diagnostics[0]?.code).toBe('notes/invalid-header');
+
+      // Valid DSH native header passes
+      writeFileSync(
+        notePath,
+        '# Agent Note: Sample fix\n\nStatus: implemented\n\n## Problem\n',
+      );
+      expect(checkAgentNoteClassification({ repoRoot: dir, profile }).status).toBe('passed');
+
+      // Reject rejected note without a reason
+      mkdirSync(join(dir, '.agents/notes/rejected/architecture'), { recursive: true });
+      const rejPath = join(dir, '.agents/notes/rejected/architecture/2026-12-30-no-reason.md');
+      writeFileSync(rejPath, '# Agent Note: Dropped idea\n\nStatus: rejected\n\n## Problem\n');
+      const noReason = checkAgentNoteClassification({ repoRoot: dir, profile });
+      expect(noReason.status).toBe('findings');
+      expect(noReason.diagnostics[0]?.code).toBe('notes/rejected-missing-reason');
+
+      writeFileSync(rejPath, '# Agent Note: Dropped idea\n\nStatus: rejected — Too complex\n\n## Problem\n');
       expect(checkAgentNoteClassification({ repoRoot: dir, profile }).status).toBe('passed');
     } finally {
       rmSync(dir, { recursive: true, force: true });
@@ -87,11 +108,9 @@ describe('@belveth/seed-memory-notes', () => {
       writeFileSync(
         notePath,
         [
-          '---',
-          'type: Decision',
-          'title: "Sample"',
-          'decision_status: implemented',
-          '---',
+          '# Agent Note: Sample',
+          '',
+          'Status: implemented',
           '',
           '## Proposal',
           'Still proposal-era.',
@@ -116,11 +135,9 @@ describe('@belveth/seed-memory-notes', () => {
       writeFileSync(
         notePath,
         [
-          '---',
-          'type: Decision',
-          'title: "Sample"',
-          'decision_status: implemented',
-          '---',
+          '# Agent Note: Sample',
+          '',
+          'Status: implemented',
           '',
           '## Problem',
           'Need a clear contract.',

@@ -11,7 +11,7 @@ import type {
 } from '../../../core/adoption/src/index.ts';
 import { extractLocalLinks, parseFrontmatter } from '../../../util/markdown/src/index.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 const SEED_DOC_WRITING_SKILL = `---
 name: seed-doc-writing
@@ -20,13 +20,22 @@ description: "Create, revise, or audit repository Markdown documentation using O
 
 # Documentation Writing
 
-Keep every durable fact in one authoritative home and link to it from everywhere else. Read host-specific conventions in [.agents/local/docs-conventions.md](../../local/docs-conventions.md) before editing.
+Keep every durable fact in one authoritative home and link to it from everywhere else. Read root \`AGENTS.md\` and \`docs/AGENTS.md\` (when present) before editing.
+
+## Recommended DSH-aligned layout
+
+Grow documentation only as complexity demands — keep small single-package repos in \`README.md\` and \`AGENTS.md\`; split larger repos along three clean tiers:
+
+- **L0 Navigation & policy**: root \`AGENTS.md\` (budgeted), \`README.md\`, \`docs/AGENTS.md\`, \`docs/README.md\`.
+- **L1 Living docs (current behavior only)**: \`docs/architecture.md\` (or \`docs/architecture/\`), \`docs/development.md\`, \`docs/testing.md\`, \`docs/core-guidelines/\`, \`docs/defensive-patterns/\`, \`docs/cookbook/\`.
+- **L2 Lifecycle records (opt-in)**: \`.agents/notes/\` (Agent Notes), \`docs/postmortem/\`, \`docs/subsystems/\`, \`docs/persistence-changes/\`, \`docs/upgrade-guide/\`, \`docs/i18n/\`.
+- **L3 Local directory owners**: \`packages/README.md\` & \`packages/AGENTS.md\`, \`snapshots/README.md\`, \`benchmarks/README.md\`, \`vendor/README.md\`, \`.github/AGENTS.md\`.
 
 ## Workflow
 
 1. Read root \`AGENTS.md\`, any local \`AGENTS.md\`, the target document, and the owning source/tests.
 2. Identify the primary reader and job: quick start, task guide, architecture overview, module reference, decision record, or postmortem.
-3. Place the document beside its nearest owner. For single-package repositories, keep user and contributor facts in \`README.md\` or existing \`docs/\` rather than inventing extra trees.
+3. Place the document beside its nearest owner. Never duplicate a fact across two files — link to the single authoritative home.
 4. State the reader's starting state, expected outcome, likely failures, and recovery path before deep implementation details.
 5. Verify every claimed command, flag, default, and output by actually running it on the current checkout. Delete or qualify anything you could not reproduce.
 6. Run \`repo-seed lint\` to verify local Markdown links and standing doc budgets.
@@ -45,7 +54,7 @@ description: "Write, review, or trim technical prose across Markdown, comments, 
 
 # Prose Standard
 
-Write enough to preserve the contract, then cut narration, repetition, and decoration. Read host terminology and exclusions in [.agents/local/docs-conventions.md](../../local/docs-conventions.md).
+Write enough to preserve the contract, then cut narration, repetition, and decoration. Respect host terminology and exclusions in root \`AGENTS.md\` and \`docs/AGENTS.md\` (when present).
 
 ## Preserve the complete proposition
 
@@ -117,19 +126,6 @@ Apply two questions to every added or changed public statement, identifier, exam
 Inspect tracked files, code comments, test fixtures, screenshots/recordings, commit messages, branch names, and PR metadata before pushing. For user data flows, state what is collected/sent, destination, condition, default, and opt-out in one place. Escalate license attribution, brand marks, security embargo wording, and legal terms to the repository owner.
 `;
 
-const HOST_DOCS_LOCAL_STARTER = `# Local Documentation Conventions
-
-Host-owned extensions read by \`seed-doc-writing\`, \`seed-prose-standard\`, and \`seed-trim-cot-leakage\`.
-Repo Seed never overwrites this file on upgrade.
-
-## Authoritative homes
-- User guide: \`README.md\`
-- Architecture & developer notes: \`docs/\`
-
-## Project terminology & exclusions
-- Add project-specific terms, forbidden phrases, or generated paths to exclude from manual prose edits.
-`;
-
 const SOURCE_CODE_GLOBS = [
   '**/*.{ts,tsx,mts,cts,js,mjs,cjs,py,rs,go,c,cc,cpp,h,hpp,sh}',
 ] as const;
@@ -142,6 +138,7 @@ const SOURCE_CODE_EXCLUDES = [
   '**/target/**',
   '**/.venv/**',
   '**/__pycache__/**',
+  'externals/**',
   '**/vendor/**',
   '**/tests/**',
   '**/__tests__/**',
@@ -589,23 +586,16 @@ export const docsConventionsPackage: SeedPackage = {
         zone: 'managed',
         path: '.agents/skills/seed-doc-writing/SKILL.md',
         content: SEED_DOC_WRITING_SKILL,
-        localExtension: '.agents/local/docs-conventions.md',
       },
       {
         zone: 'managed',
         path: '.agents/skills/seed-prose-standard/SKILL.md',
         content: SEED_PROSE_STANDARD_SKILL,
-        localExtension: '.agents/local/docs-conventions.md',
       },
       {
         zone: 'managed',
         path: '.agents/skills/seed-trim-cot-leakage/SKILL.md',
         content: SEED_TRIM_COT_LEAKAGE_SKILL,
-      },
-      {
-        zone: 'host-owned',
-        path: '.agents/local/docs-conventions.md',
-        content: HOST_DOCS_LOCAL_STARTER,
       },
     ];
 

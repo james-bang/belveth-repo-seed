@@ -42,8 +42,8 @@ describe('scripts/dsh-watchlist.yaml', () => {
     expect(watchlist.templates).toHaveLength(8);
     expect(watchlist.hooks).toHaveLength(3);
     expect(watchlist.gate_modes).toHaveLength(24);
-    expect(watchlist.check_ids).toHaveLength(108);
-    expect(watchlist.workflows).toHaveLength(48);
+    expect(watchlist.check_ids).toHaveLength(109);
+    expect(watchlist.workflows).toHaveLength(50);
 
     const trackedSkills = watchlist.skills.filter((s) => s.disposition === 'track');
     expect(trackedSkills).toHaveLength(19);

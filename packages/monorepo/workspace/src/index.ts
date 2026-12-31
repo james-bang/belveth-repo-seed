@@ -9,20 +9,7 @@ import type {
   SeedPackage,
 } from '../../../core/adoption/src/index.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
-
-const WORKSPACE_RULES_STARTER = `# Local Workspace & Monorepo Rules
-
-Host-owned monorepo conventions. Repo Seed never overwrites this file on upgrade.
-
-## Package layout
-- Keep \`packages/<group>/\` as pure container directories with only \`README.md\`.
-- Place concrete packages strictly at \`packages/<group>/<pkg>/\`.
-- Register every top-level group in \`packages/README.md\`.
-
-## Subsystems
-- For cross-cutting behavior spanning multiple packages, keep one architecture page under \`docs/subsystems/<name>.md\` and link it from \`docs/subsystems/README.md\`.
-`;
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 const PACKAGE_GROUP_TEMPLATE = `---
 kind: package-group
@@ -422,11 +409,6 @@ export const monorepoWorkspacePackage: SeedPackage = {
   upstreamSyncedSha: SYNCED_SHA,
   render(_ctx: RenderContext): readonly SeedArtifact[] {
     return [
-      {
-        zone: 'host-owned',
-        path: '.agents/local/workspace-rules.md',
-        content: WORKSPACE_RULES_STARTER,
-      },
       {
         zone: 'managed',
         path: '.agents/skills/seed-doc-writing/templates/package-group.md',

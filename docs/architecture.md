@@ -5,8 +5,8 @@ BelVeth Repo Seed is built around two closed loops: **continuous upstream sync f
 ```mermaid
 flowchart TB
   subgraph Upstream["Upstream Sync Loop (Maintainers)"]
-    DSH["deepseek-ai/deepseek-harness<br/>baseline a27af8b272"]
-    WL["scripts/dsh-watchlist.yaml<br/>18 instructions · 23 skills · 8 templates<br/>3 hook stages · 24 modes · 108 check IDs · 48 workflows"]
+    DSH["deepseek-ai/deepseek-harness<br/>baseline c66d095128"]
+    WL["scripts/dsh-watchlist.yaml<br/>18 instructions · 23 skills · 8 templates<br/>3 hook stages · 24 modes · 109 check IDs · 50 workflows"]
     SYNC["scripts/sync-dsh.ts<br/>rename + transitive markdown link routing"]
     DSH --> SYNC
     WL <--> SYNC
@@ -28,7 +28,7 @@ flowchart TB
   subgraph Host["Any Host Repository (Python / Rust / Go / TS / C++)"]
     AGENTS["AGENTS.md (Slotted)<br/>+ CLAUDE.md / .claude/skills symlinks"]
     SKILLS[".agents/skills/seed-* (Managed)"]
-    LOCAL[".agents/repo-seed.yml + .agents/local/* (Host-Owned)"]
+    LOCAL[".agents/repo-seed.yml + .agents/notes/ + natural docs/ homes (Host-Owned)"]
     HOOKS["lefthook.yml / .pre-commit-config.yaml<br/>+ .github/workflows/repo-seed.yml"]
   end
 
@@ -55,14 +55,14 @@ Every package implements the `SeedPackage` interface in [`packages/core/adoption
 
 1. **Managed (`managed`)**: Repo Seed owns the full file (Skills under `.agents/skills/seed-*/` and standard templates). `upgrade` refreshes the file only when on-disk content matches the recorded lockfile baseline; any local modification or missing lockfile triggers a conflict and aborts writes.
 2. **Slotted (`slotted`)**: Repo Seed owns only the content inside `<!-- repo-seed:<id>:start -->` / `<!-- repo-seed:<id>:end -->` inside `AGENTS.md`. Host prose outside the markers is preserved verbatim. Tampering inside the markers or breaking marker pairing triggers a conflict.
-3. **Host-Owned (`host-owned`)**: Created once on `init` or `add` with stack-aware starters (`.agents/repo-seed.yml`, `.agents/local/*.md`, `.agents/notes/README.md`, `.github/pull_request_template.md`). Never overwritten on `upgrade`; `upgrade --advise` reports available starter updates without modifying the file.
+3. **Host-Owned (`host-owned`)**: Created once on `init` or `add` (`.agents/repo-seed.yml`, `.agents/notes/README.md`, `docs/postmortem/README.md`, `.github/pull_request_template.md`) or discovered in place via `host.existing_homes` (`docs/AGENTS.md`, `docs/testing.md`, `docs/core-guidelines/`, `docs/defensive-patterns/`, `packages/AGENTS.md`). Never overwritten on `upgrade`; `upgrade --advise` reports available starter updates without modifying the file.
 
 ## 3. Progressive Context Disclosure
 
-Instead of dumping engineering guidelines into a huge root `AGENTS.md`, context loads in three layers:
+Instead of dumping engineering guidelines into a huge root `AGENTS.md` or duplicating rules in parallel folders, context loads in three layers:
 
-1. **Always loaded**: the compact `AGENTS.md` slot (host commands + links to active capabilities) plus 2-line YAML frontmatter (`name` + `description`) discovered via `.claude/skills -> ../.agents/skills`.
-2. **Loaded by task**: coding agents open the relevant `.agents/skills/seed-*/SKILL.md` and its paired `.agents/local/*.md` host extension only when performing review, verification, documentation, or archiving tasks.
+1. **Always loaded**: the compact `AGENTS.md` slot (host commands + dynamic links to active skills and detected natural `docs/` homes) plus 2-line YAML frontmatter (`name` + `description`) discovered via `.claude/skills -> ../.agents/skills`.
+2. **Loaded by task**: coding agents open the relevant `.agents/skills/seed-*/SKILL.md` (with self-contained `references/` and `templates/`) and the repository's natural owning docs (`AGENTS.md`, `docs/`, `packages/`, `snapshots/`, `benchmarks/`, `vendor/`) only when performing review, verification, documentation, or archiving tasks.
 3. **Guarded by budgets**: `doc-budgets` scans every maintained `**/AGENTS.md` in the repository and enforces CJK/English-fair `tokens_approx` ceilings declared in `.agents/repo-seed.yml`.
 
 ## 4. Script Execution & Unified Gates

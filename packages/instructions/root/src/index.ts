@@ -12,7 +12,7 @@ import {
 } from '../../../core/adoption/src/index.ts';
 import { countBudgetUnits } from '../../../util/markdown/src/index.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 const AGENTS_DISCOVERY_EXCLUDES = [
   '**/node_modules/**',
@@ -22,6 +22,8 @@ const AGENTS_DISCOVERY_EXCLUDES = [
   '**/target/**',
   '**/.venv/**',
   '**/__pycache__/**',
+  'externals/**',
+  'vendor/**',
   'snapshots/*/**',
 ] as const;
 
@@ -93,9 +95,20 @@ export function checkDocBudgets(ctx: CheckContext): SeedCheckResult {
   };
 }
 
+function linkIfPresent(repoRoot: string, relPath: string | undefined, label?: string): string | undefined {
+  if (!relPath) return undefined;
+  const normalized = relPath.replace(/\/+$/, '');
+  const full = resolve(repoRoot, normalized);
+  if (!existsSync(full)) return undefined;
+  const readmeCandidate = `${normalized}/README.md`;
+  const target = existsSync(resolve(repoRoot, readmeCandidate)) ? readmeCandidate : normalized;
+  return `[${label ?? normalized}](${target})`;
+}
+
 function renderRootSlot(ctx: RenderContext): string {
-  const { profile, enabledPackages } = ctx;
+  const { repoRoot, profile, enabledPackages } = ctx;
   const cmds = profile.host.commands;
+  const homes = profile.host.existing_homes;
   const lines: string[] = [
     '## Repository Harness (managed by Repo Seed)',
     '',
@@ -107,36 +120,45 @@ function renderRootSlot(ctx: RenderContext): string {
     `- Unit tests: ${formatCommandSlot(cmds.test_unit, 'test_unit')}`,
     `- Real entry verification: ${formatCommandSlot(cmds.verify_entry, 'verify_entry')}`,
     '',
-    '### Workflow skills & rules',
+    '### Workflow skills & owning docs',
   ];
 
   if (enabledPackages.has('engineering/guidelines')) {
+    const extras = [
+      linkIfPresent(repoRoot, homes.guidelines),
+      linkIfPresent(repoRoot, homes.defensive_patterns),
+    ].filter(Boolean);
+    const suffix = extras.length > 0 ? ` · Host docs: ${extras.join(' · ')}` : '';
     lines.push(
-      '- Engineering guidelines & local rules: [.agents/local/guidelines.md](.agents/local/guidelines.md) · Error handling: [seed-error-handling](.agents/skills/seed-error-handling/SKILL.md)',
+      `- Engineering guidelines & error handling: [seed-error-handling](.agents/skills/seed-error-handling/SKILL.md)${suffix}`,
     );
   }
   if (enabledPackages.has('engineering/review')) {
     lines.push(
-      '- Code review & simplification: [seed-code-review](.agents/skills/seed-code-review/SKILL.md) · [seed-find-simplifications](.agents/skills/seed-find-simplifications/SKILL.md) · [seed-speed-up-perf](.agents/skills/seed-speed-up-perf/SKILL.md) · Host rules: [.agents/local/review-rules.md](.agents/local/review-rules.md)',
+      '- Code review & simplification: [seed-code-review](.agents/skills/seed-code-review/SKILL.md) · [seed-find-simplifications](.agents/skills/seed-find-simplifications/SKILL.md) · [seed-speed-up-perf](.agents/skills/seed-speed-up-perf/SKILL.md)',
     );
   }
   if (enabledPackages.has('verification/gates')) {
+    const testingLink = linkIfPresent(repoRoot, homes.testing);
+    const suffix = testingLink ? ` · Host guide: ${testingLink}` : '';
     lines.push(
-      '- Verification & change scope: [seed-pre-push-checks](.agents/skills/seed-pre-push-checks/SKILL.md) · [seed-ci-test-reliability](.agents/skills/seed-ci-test-reliability/SKILL.md) · Host matrix: [.agents/local/verify-matrix.md](.agents/local/verify-matrix.md)',
+      `- Verification & change scope: [seed-pre-push-checks](.agents/skills/seed-pre-push-checks/SKILL.md) · [seed-ci-test-reliability](.agents/skills/seed-ci-test-reliability/SKILL.md)${suffix}`,
     );
   }
   if (enabledPackages.has('docs/conventions')) {
     const publicCheck = profile.options.public_content
       ? ' · [seed-public-content-check](.agents/skills/seed-public-content-check/SKILL.md)'
       : '';
+    const guideLink = linkIfPresent(repoRoot, homes.docs_guide);
+    const suffix = guideLink ? ` · Host guide: ${guideLink}` : '';
     lines.push(
-      `- Documentation & prose: [seed-doc-writing](.agents/skills/seed-doc-writing/SKILL.md) · [seed-prose-standard](.agents/skills/seed-prose-standard/SKILL.md) · [seed-trim-cot-leakage](.agents/skills/seed-trim-cot-leakage/SKILL.md)${publicCheck}`,
+      `- Documentation & prose: [seed-doc-writing](.agents/skills/seed-doc-writing/SKILL.md) · [seed-prose-standard](.agents/skills/seed-prose-standard/SKILL.md) · [seed-trim-cot-leakage](.agents/skills/seed-trim-cot-leakage/SKILL.md)${publicCheck}${suffix}`,
     );
   }
   if (enabledPackages.has('memory/notes')) {
-    if (profile.options.notes_mode === 'existing-adr' && profile.host.existing_homes.decisions) {
+    if (profile.options.notes_mode === 'existing-adr' && homes.decisions) {
       lines.push(
-        `- Architecture & decisions: read active records in [${profile.host.existing_homes.decisions}](${profile.host.existing_homes.decisions}) before non-trivial changes.`,
+        `- Architecture & decisions: read active records in [${homes.decisions}](${homes.decisions}) before non-trivial changes.`,
       );
     } else {
       lines.push(
@@ -145,16 +167,21 @@ function renderRootSlot(ctx: RenderContext): string {
     }
   }
   if (enabledPackages.has('memory/postmortem')) {
-    if (profile.host.existing_homes.postmortem) {
+    if (homes.postmortem) {
       lines.push(
-        `- Postmortems: record root cause & regression guards in [${profile.host.existing_homes.postmortem}](${profile.host.existing_homes.postmortem})`,
+        `- Postmortems: record root cause & regression guards in [${homes.postmortem}](${homes.postmortem})`,
       );
     } else {
       lines.push('- Postmortems: record root cause & regression guards in [docs/postmortem](docs/postmortem/README.md)');
     }
   }
   if (enabledPackages.has('monorepo/workspace')) {
-    lines.push('- Monorepo workspace rules: [.agents/local/workspace-rules.md](.agents/local/workspace-rules.md)');
+    const wsLink = linkIfPresent(repoRoot, homes.workspace);
+    lines.push(
+      wsLink
+        ? `- Monorepo workspace: ${wsLink} (two-level \`packages/<group>/<pkg>/\` layout)`
+        : '- Monorepo workspace: keep `packages/<group>/<pkg>/` two-level layout indexed in `packages/README.md`',
+    );
   }
   if (enabledPackages.has('ui/client-ux')) {
     lines.push(
@@ -168,7 +195,7 @@ function renderRootSlot(ctx: RenderContext): string {
   }
   if (enabledPackages.has('release/packaging')) {
     lines.push(
-      '- Release & upgrade guides: [seed-create-upgrade-guide](.agents/skills/seed-create-upgrade-guide/SKILL.md) · Checklist: [.agents/local/release-checklist.md](.agents/local/release-checklist.md)',
+      '- Release & upgrade guides: [seed-create-upgrade-guide](.agents/skills/seed-create-upgrade-guide/SKILL.md) (records under `docs/upgrade-guide/`)',
     );
   }
   if (enabledPackages.has('docs/i18n')) {
@@ -178,24 +205,24 @@ function renderRootSlot(ctx: RenderContext): string {
     lines.push('- Agent tool & prompt design: [seed-agent-experience](.agents/skills/seed-agent-experience/SKILL.md)');
   }
   if (enabledPackages.has('engineering/persistence')) {
-    lines.push('- Persistence schema evolution: [.agents/local/persistence-rules.md](.agents/local/persistence-rules.md)');
+    lines.push('- Persistence schema evolution: record transitions under `docs/persistence-changes/` (templates in `seed-doc-writing/templates/`)');
   }
   if (enabledPackages.has('verification/snapshots')) {
-    lines.push('- Snapshot replay rules: [.agents/local/snapshots-rules.md](.agents/local/snapshots-rules.md)');
+    lines.push('- Snapshot replay: keep replay/update rules in `snapshots/README.md` (or `snapshots/AGENTS.md`)');
   }
   if (enabledPackages.has('verification/benchmarks')) {
-    lines.push('- Performance benchmarks: [.agents/local/benchmarks-rules.md](.agents/local/benchmarks-rules.md)');
+    lines.push('- Performance benchmarks: keep methodology and baselines in `benchmarks/README.md` (or `benchmarks/AGENTS.md`)');
   }
   if (enabledPackages.has('docs/site')) {
-    lines.push('- Docs website & catalogs: [.agents/local/docs-site-rules.md](.agents/local/docs-site-rules.md)');
+    lines.push('- Docs website & diagrams: validate Mermaid blocks via `repo-seed lint --check mermaid`');
   }
   if (enabledPackages.has('release/vendor')) {
-    lines.push('- Vendored sources: [.agents/local/vendor-rules.md](.agents/local/vendor-rules.md)');
+    lines.push('- Vendored sources: track upstream versions in `vendor/README.md` and root `NOTICE` / `THIRD_PARTY_NOTICES.md`');
   }
 
   lines.push(
     '',
-    'Run `repo-seed gates --mode fast` (or `repo-seed lint`) to verify documentation links, budgets, note rules, and host checks; run `repo-seed doctor` to check unconfigured slots.',
+    'Keep host-specific standing rules in root `AGENTS.md` (outside this slot) or split them into `docs/` (`docs/AGENTS.md`, `docs/testing.md`, `docs/core-guidelines/`, `docs/defensive-patterns/`). Run `repo-seed gates --mode fast` (or `repo-seed lint`) to verify.',
   );
 
   return lines.join('\n');

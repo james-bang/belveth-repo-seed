@@ -1,11 +1,10 @@
-import {
-  formatCommandSlot,
-  type CheckContext,
-  type RenderContext,
-  type SeedArtifact,
-  type SeedCheck,
-  type SeedCheckResult,
-  type SeedPackage,
+import type {
+  CheckContext,
+  RenderContext,
+  SeedArtifact,
+  SeedCheck,
+  SeedCheckResult,
+  SeedPackage,
 } from '../../../core/adoption/src/index.ts';
 import { cleanGitEnv, runGit, spawnGit } from '../../../util/git/src/index.ts';
 export {
@@ -18,7 +17,7 @@ export {
   type RunUnifiedGatesOptions,
 } from './gates-runner.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 export interface ChangeScopeReport {
   readonly schemaVersion: 1;
@@ -199,7 +198,7 @@ description: "Select and run the smallest relevant local tests and real-entry ch
 
 # Pre-Push Verification Selection
 
-Run relevant local evidence once before pushing or claiming a fix works. Read host verification commands in [.agents/local/verify-matrix.md](../../local/verify-matrix.md) and \`AGENTS.md\`.
+Run relevant local evidence once before pushing or claiming a fix works. Read host verification commands in \`AGENTS.md\`, \`.agents/repo-seed.yml\`, and \`docs/testing.md\` (when present).
 
 ## 1. Inspect the outgoing scope
 
@@ -242,51 +241,23 @@ Build tests that remain deterministic under concurrent workers and shared CI hos
 7. **Reject flake-masking fixes**: do not mask deterministic bugs with arbitrary retries, global serialization, weakened assertions, or extra sleeps.
 `;
 
-function renderVerifyMatrixStarter(ctx: RenderContext): string {
-  const cmds = ctx.profile.host.commands;
-  return `# Local Verification Matrix
-
-Host-owned verification guide read by \`seed-pre-push-checks\` and \`seed-ci-test-reliability\`.
-Repo Seed never overwrites this file on upgrade.
-
-## Commands (synced from \`.agents/repo-seed.yml\`)
-
-- Lint / static check: ${formatCommandSlot(cmds.lint, 'lint')}
-- Unit tests: ${formatCommandSlot(cmds.test_unit, 'test_unit')}
-- Real entry verification: ${formatCommandSlot(cmds.verify_entry, 'verify_entry')}
-
-## Real-entry verification & negative control
-
-Document how to run the shipped entrypoint from outside internal mocks and verify one normal case plus one regression case:
-
-1. Normal path: \`<fill in real user command and expected output/exit code>\`
-2. Negative control: \`<describe how to prove the test fails when the bug returns>\`
-`;
-}
-
 export const verificationGatesPackage: SeedPackage = {
   id: 'verification/gates',
   title: 'Change scope, verification selection & test reliability',
-  summary: 'Unique owner of change-scope, gate runner, seed-pre-push-checks, seed-ci-test-reliability, and host verify-matrix slot.',
+  summary: 'Unique owner of change-scope, gate runner, seed-pre-push-checks, and seed-ci-test-reliability.',
   default: true,
   upstreamSyncedSha: SYNCED_SHA,
-  render(ctx: RenderContext): readonly SeedArtifact[] {
+  render(_ctx: RenderContext): readonly SeedArtifact[] {
     return [
       {
         zone: 'managed',
         path: '.agents/skills/seed-pre-push-checks/SKILL.md',
         content: SEED_PRE_PUSH_CHECKS_SKILL,
-        localExtension: '.agents/local/verify-matrix.md',
       },
       {
         zone: 'managed',
         path: '.agents/skills/seed-ci-test-reliability/SKILL.md',
         content: SEED_CI_TEST_RELIABILITY_SKILL,
-      },
-      {
-        zone: 'host-owned',
-        path: '.agents/local/verify-matrix.md',
-        content: renderVerifyMatrixStarter(ctx),
       },
     ];
   },

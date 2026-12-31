@@ -229,7 +229,7 @@ export function planAdoption(options: {
             zone: 'managed',
             packageId: pkg.id,
             reason: prev
-              ? 'Managed file was edited locally; move host rules into .agents/local/ before upgrading'
+              ? 'Managed file was edited locally; move host rules into root AGENTS.md (outside the slot) or docs/ before upgrading'
               : 'File predates Repo Seed adoption and is not tracked in lockfile; refusing to overwrite',
             baseSha256: prev?.base_sha256 ?? renderedHash,
           });
@@ -553,7 +553,7 @@ export function runDoctor(
             severity: 'warning',
             code: 'MANAGED_FILE_MODIFIED',
             path: item.path,
-            message: 'Managed file differs from lockfile baseline; move host overrides into .agents/local/',
+            message: 'Managed file differs from lockfile baseline; move host overrides into root AGENTS.md (outside the slot) or docs/',
           });
         }
       } else if (item.zone === 'slotted' && item.marker_id) {

@@ -9,12 +9,11 @@ import type {
   SeedPackage,
 } from '../../../core/adoption/src/index.ts';
 import { cleanGitEnv, spawnGit } from '../../../util/git/src/index.ts';
-import { parseFrontmatter } from '../../../util/markdown/src/index.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 const VALID_STATUSES = new Set(['proposed', 'implemented', 'rejected']);
-const VALID_TOPICS = new Set(['feature', 'bug', 'simplification', 'architecture', 'process', 'testing']);
+const VALID_TOPICS = new Set(['feature', 'bug-fix', 'simplification', 'architecture', 'process', 'testing']);
 
 const SEED_ARCHIVE_NOTES_SKILL = `---
 name: seed-archive-agent-notes
@@ -50,27 +49,32 @@ Store non-obvious technical decisions, trade-offs, and rejected alternatives tha
 
 ## Layout
 
-- \`.agents/notes/proposed/<topic>/YYYY-MM-DD-<slug>.md\`
-- \`.agents/notes/implemented/<topic>/YYYY-MM-DD-<slug>.md\`
-- \`.agents/notes/rejected/<topic>/YYYY-MM-DD-<slug>.md\`
-- \`.agents/notes/archived/<topic>/YYYY-MM-DD-<slug>.md\` (frozen historical records; never edit)
+- \`.agents/notes/proposed/<class>/YYYY-MM-DD-<slug>.md\`
+- \`.agents/notes/implemented/<class>/YYYY-MM-DD-<slug>.md\`
+- \`.agents/notes/rejected/<class>/YYYY-MM-DD-<slug>.md\`
+- \`.agents/notes/archived/<class>/YYYY-MM-DD-<slug>.md\` (frozen historical records; never edit)
 
-Valid topics: \`feature\`, \`bug\`, \`simplification\`, \`architecture\`, \`process\`, \`testing\`.
+Valid classes: \`feature\`, \`bug-fix\`, \`simplification\`, \`architecture\`, \`process\`, \`testing\`.
 
-## Frontmatter
+## Header (DSH native 3-line format)
 
-\`\`\`yaml
----
-type: Decision
-title: "Short decision title"
-decision_status: implemented # proposed | implemented | rejected
----
+\`\`\`markdown
+# Agent Note: <Short decision title>
+
+Status: implemented
 \`\`\`
+
+Allowed \`Status:\` values (must match the lifecycle folder):
+- \`Status: proposed\`
+- \`Status: implemented\`
+- \`Status: rejected — <one-line reason>\`
+
+Archived notes retain \`Status: implemented\` with \`Archived: YYYY-MM-DD\` directly beneath it.
 
 ## Required sections
 
 - First H2 must be \`## Problem\`
-- \`proposed\`: \`## Proposal\`, \`## Acceptance criteria\`, \`## Risks\`, \`## Alternatives considered\`
+- \`proposed\`: \`## Proposal\`, \`## Alternatives considered\`, \`## Acceptance criteria\`, \`## Risks\`
 - \`implemented\`: \`## Decision\`, \`## Alternatives considered\`, \`## Consequences\` (no proposal-era headings such as \`## Proposal\` or \`## Plan\`)
 - \`rejected\`: \`## Proposal\`, \`## Alternatives considered\`
 `;
@@ -97,6 +101,108 @@ function listActiveNoteFiles(notesRoot: string): string[] {
       return true;
     })
     .sort();
+}
+
+interface ParsedNoteHeader {
+  readonly ok: true;
+  readonly title: string;
+  readonly status: 'proposed' | 'implemented' | 'rejected';
+  readonly bodyStartLine: number;
+}
+
+interface InvalidNoteHeader {
+  readonly ok: false;
+  readonly code: string;
+  readonly line: number;
+  readonly message: string;
+}
+
+/**
+ * Parse the DSH native 3-line Agent Note header:
+ *   Line 1: `# Agent Note: <title>`
+ *   Line 2: blank
+ *   Line 3: `Status: proposed | implemented | rejected — <reason>`
+ *   Line 4: blank (when body follows)
+ */
+function parseAgentNoteHeader(raw: string): ParsedNoteHeader | InvalidNoteHeader {
+  const lines = raw.replace(/^\uFEFF/, '').split(/\r?\n/);
+  const line1 = lines[0] ?? '';
+  const line2 = lines[1] ?? '';
+  const line3 = lines[2] ?? '';
+  const line4 = lines[3];
+
+  if (line1.trim() === '---') {
+    return {
+      ok: false,
+      code: 'notes/invalid-header',
+      line: 1,
+      message: 'Active note must start with "# Agent Note: <title>" followed by "Status: <status>" (do not use YAML frontmatter)',
+    };
+  }
+
+  const titleMatch = /^# Agent Note:\s+(.+?)\s*$/.exec(line1);
+  if (!titleMatch || !titleMatch[1]) {
+    return {
+      ok: false,
+      code: 'notes/invalid-header',
+      line: 1,
+      message: 'Line 1 must be "# Agent Note: <title>"',
+    };
+  }
+
+  if (line2.trim() !== '') {
+    return {
+      ok: false,
+      code: 'notes/invalid-header',
+      line: 2,
+      message: 'Line 2 must be blank between the title and the Status line',
+    };
+  }
+
+  const statusMatch = /^Status:\s+(proposed|implemented|rejected)(?:\s*(?:—|--)\s*(.+?))?\s*$/.exec(line3);
+  if (!statusMatch || !statusMatch[1]) {
+    return {
+      ok: false,
+      code: 'notes/invalid-status',
+      line: 3,
+      message: 'Line 3 must be "Status: proposed", "Status: implemented", or "Status: rejected — <reason>"',
+    };
+  }
+
+  const status = statusMatch[1] as 'proposed' | 'implemented' | 'rejected';
+  const reason = statusMatch[2]?.trim();
+  if (status === 'rejected' && !reason) {
+    return {
+      ok: false,
+      code: 'notes/rejected-missing-reason',
+      line: 3,
+      message: 'Rejected note must state a one-line reason: "Status: rejected — <reason>"',
+    };
+  }
+  if (status !== 'rejected' && reason) {
+    return {
+      ok: false,
+      code: 'notes/invalid-status',
+      line: 3,
+      message: `Status "${status}" must not carry trailing text or dates`,
+    };
+  }
+
+  if (line4 !== undefined && line4.trim() !== '') {
+    return {
+      ok: false,
+      code: 'notes/invalid-header',
+      line: 4,
+      message: 'Leave a blank line after the Status line',
+    };
+  }
+
+  return {
+    ok: true,
+    title: titleMatch[1],
+    status,
+    bodyStartLine: 4,
+  };
 }
 
 export function checkAgentNoteClassification(ctx: CheckContext): SeedCheckResult {
@@ -127,12 +233,12 @@ export function checkAgentNoteClassification(ctx: CheckContext): SeedCheckResult
         line: 1,
         column: 1,
         code: 'notes/invalid-path',
-        message: `Active note must live at .agents/notes/<proposed|implemented|rejected>/<topic>/YYYY-MM-DD-<slug>.md`,
+        message: `Active note must live at .agents/notes/<proposed|implemented|rejected>/<feature|bug-fix|simplification|architecture|process|testing>/YYYY-MM-DD-<slug>.md`,
       });
       continue;
     }
 
-    if (!fileName || !/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(fileName)) {
+    if (!fileName || !/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+(?:\.zh)?\.md$/.test(fileName)) {
       diagnostics.push({
         file: repoRel,
         line: 1,
@@ -142,36 +248,25 @@ export function checkAgentNoteClassification(ctx: CheckContext): SeedCheckResult
       });
     }
 
-    let parsed: ReturnType<typeof parseFrontmatter>;
-    try {
-      parsed = parseFrontmatter(readFileSync(resolve(ctx.repoRoot, repoRel), 'utf8'));
-    } catch (error) {
+    const header = parseAgentNoteHeader(readFileSync(resolve(ctx.repoRoot, repoRel), 'utf8'));
+    if (!header.ok) {
       diagnostics.push({
         file: repoRel,
-        line: 1,
+        line: header.line,
         column: 1,
-        code: 'notes/invalid-frontmatter',
-        message: `Malformed YAML frontmatter: ${error instanceof Error ? error.message : String(error)}`,
+        code: header.code,
+        message: header.message,
       });
       continue;
     }
-    if (!parsed.data) {
+
+    if (header.status !== statusDir) {
       diagnostics.push({
         file: repoRel,
-        line: 1,
-        column: 1,
-        code: 'notes/missing-frontmatter',
-        message: 'Active note must declare YAML frontmatter with type, title, and decision_status',
-      });
-      continue;
-    }
-    if (parsed.data.decision_status !== statusDir) {
-      diagnostics.push({
-        file: repoRel,
-        line: 1,
+        line: 3,
         column: 1,
         code: 'notes/status-mismatch',
-        message: `Frontmatter decision_status (${String(parsed.data.decision_status)}) does not match directory (${statusDir})`,
+        message: `Header Status (${header.status}) does not match directory (${statusDir})`,
       });
     }
   }
@@ -298,7 +393,7 @@ export function checkAgentNoteFormat(ctx: CheckContext): SeedCheckResult {
   }
 
   const diagnostics: CheckDiagnostic[] = [];
-  const files = listActiveNoteFiles(notesRoot);
+  const files = listActiveNoteFiles(notesRoot).filter((rel) => !rel.endsWith('.zh.md'));
 
   for (const rel of files) {
     const repoRel = `.agents/notes/${rel}`;
@@ -309,27 +404,21 @@ export function checkAgentNoteFormat(ctx: CheckContext): SeedCheckResult {
     }
 
     const raw = readFileSync(resolve(ctx.repoRoot, repoRel), 'utf8');
-    let parsed: ReturnType<typeof parseFrontmatter>;
-    try {
-      parsed = parseFrontmatter(raw);
-    } catch {
+    const header = parseAgentNoteHeader(raw);
+    if (!header.ok) {
+      diagnostics.push({
+        file: repoRel,
+        line: header.line,
+        column: 1,
+        code: header.code,
+        message: header.message,
+      });
       continue;
     }
 
-    if (parsed.data) {
-      if (typeof parsed.data.title !== 'string' || parsed.data.title.trim().length === 0) {
-        diagnostics.push({
-          file: repoRel,
-          line: 1,
-          column: 1,
-          code: 'notes/missing-title',
-          message: 'Active note frontmatter must declare a non-empty title string',
-        });
-      }
-    }
-
-    const bodyOffset = raw.slice(0, raw.length - parsed.body.length).split(/\r?\n/).length - 1;
-    const bodyLines = parsed.body.split(/\r?\n/);
+    const allLines = raw.replace(/^\uFEFF/, '').split(/\r?\n/);
+    const bodyOffset = header.bodyStartLine;
+    const bodyLines = allLines.slice(bodyOffset);
 
     // Strip fenced code blocks so example headings do not count as document structure.
     let inFence = false;

@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 [![Version](https://img.shields.io/badge/version-0.2.0--alpha.0-d74027)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-12435d)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D24-147870)](docs/cli-reference.md)
-[![DSH Baseline](https://img.shields.io/badge/DSH%20baseline-a27af8b272-2f5d50)](scripts/dsh-watchlist.yaml)
+[![DSH Baseline](https://img.shields.io/badge/DSH%20baseline-c66d095128-2f5d50)](scripts/dsh-watchlist.yaml)
 
 ![A sprouting seed in a red scarf walks a red thread connecting two open books across an ink-wash valley.](assets/repo-seed-first-run.png)
 
@@ -30,7 +30,7 @@ It solves two problems at once:
 
 Fresh coding-agent sessions start blind: they miss past architectural trade-offs, bloat `AGENTS.md`, skip real-entry verification, or silently overwrite repo conventions. Repo Seed installs a lightweight, mechanically verified harness directly into Git:
 
-- **Progressive context disclosure**: a compact `AGENTS.md` slot routes agents to on-demand Skills (`.agents/skills/seed-*/SKILL.md`) and host-owned local rules (`.agents/local/*.md`), guarded by CJK/English-fair `doc-budgets`.
+- **Progressive context disclosure**: a compact `AGENTS.md` slot routes agents to on-demand Skills (`.agents/skills/seed-*/SKILL.md`) and the repository's own natural docs (`AGENTS.md`, `docs/`, local `README.md`), guarded by CJK/English-fair `doc-budgets`.
 - **Safe, conflict-aware upgrades**: managed skills upgrade cleanly while host-owned rules and your existing `AGENTS.md` prose are never overwritten.
 - **Mechanical enforcement**: 22 built-in checks (`repo-seed lint`), change-scope-aware unified gates (`repo-seed gates`), and non-destructive hook/CI wiring (`repo-seed wire`).
 
@@ -75,17 +75,17 @@ Every file Repo Seed touches belongs to one of **three strict ownership zones**,
 
 ```mermaid
 flowchart LR
-  DSH["DeepSeek Harness<br/>(Upstream a27af8b272)"] -->|sync:dsh + watchlist| Seed["BelVeth Repo Seed<br/>18 Packages · 4 Bundles"]
+  DSH["DeepSeek Harness<br/>(Upstream c66d095128)"] -->|sync:dsh + watchlist| Seed["BelVeth Repo Seed<br/>18 Packages · 4 Bundles"]
   Seed -->|repo-seed init / add / upgrade| M["Managed Zone<br/>.agents/skills/seed-*<br/>Upgraded cleanly; conflict on local edit"]
   Seed -->|slot markers only| S["Slotted Zone<br/>AGENTS.md<br/>Host prose outside slot never touched"]
-  Seed -->|created once| H["Host-Owned Zone<br/>.agents/repo-seed.yml · .agents/local/*<br/>Never overwritten on upgrade"]
+  Seed -->|created once| H["Host-Owned Zone<br/>.agents/repo-seed.yml · .agents/notes/<br/>+ natural docs/ homes (never overwritten)"]
 ```
 
 | Zone | Files | Upgrade Behavior |
 |---|---|---|
 | **Managed** | `.agents/skills/seed-*/SKILL.md`, managed templates | Updated automatically when pristine; blocks with conflict if edited locally |
 | **Slotted** | `<!-- repo-seed:entry:start -->` block in `AGENTS.md` | Refreshes only the compact index slot; host prose outside markers stays untouched |
-| **Host-Owned** | `.agents/repo-seed.yml`, `.agents/local/*.md`, `.agents/notes/` | Created once with stack-aware starters; never overwritten on `upgrade` |
+| **Host-Owned** | `.agents/repo-seed.yml`, `.agents/notes/`, natural `docs/` homes | Created once or discovered in place; never overwritten on `upgrade` |
 
 Existing repositories keep their own tools and directories: if `docs/adr/` already exists, Repo Seed reuses it instead of creating `.agents/notes/`; if `lefthook.yml` or `.pre-commit-config.yaml` already exists, `repo-seed wire` merges non-destructively while preserving host hooks, comments, and YAML anchors.
 
@@ -130,7 +130,7 @@ Structured after DeepSeek Harness's **One Home per Fact** tier taxonomy ([docs/A
 - [Cookbook](docs/cookbook/README.md) — step-by-step guides for [adopting a repo](docs/cookbook/adopting-a-repo.md) and [syncing DSH upstream](docs/cookbook/syncing-dsh-upstream.md)
 - [Development Guide](docs/development.md) — workspace setup, commands, adding packages, and release pipelines
 - [Testing & Evals](docs/testing.md) — unit/E2E verification and heterogeneous Fresh-Agent A/B evaluation (`eval:ab`)
-- [DSH 1:1 Package Map](docs/dsh-mapping.md) — complete mapping to DeepSeek Harness (`a27af8b272`)
+- [DSH 1:1 Package Map](docs/dsh-mapping.md) — complete mapping to DeepSeek Harness (`c66d095128`)
 - [AGENTS.md](AGENTS.md) — standing orders for coding agents working in this repository
 
 ## License & Attribution

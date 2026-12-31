@@ -1,16 +1,14 @@
 import type { RenderContext, SeedArtifact, SeedPackage } from '../../../core/adoption/src/index.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 function renderCodeReviewSkill(enabledPackages: ReadonlySet<string>): string {
   const ruleLinks: string[] = [
     '- Root `AGENTS.md` and any local `AGENTS.md` in touched directories.',
+    '- Host guidelines and defensive patterns (`docs/core-guidelines/`, `docs/defensive-patterns/`, or project rules in `AGENTS.md`).',
+    '- Relevant active decisions (`.agents/notes/` or host ADR directory).',
+    '- Continuous evolution guide: [references/maintaining.md](references/maintaining.md).',
   ];
-  if (enabledPackages.has('engineering/guidelines')) {
-    ruleLinks.push('- Host guidelines: [.agents/local/guidelines.md](../../local/guidelines.md).');
-  }
-  ruleLinks.push('- Host review rules & learned findings: [.agents/local/review-rules.md](../../local/review-rules.md).');
-  ruleLinks.push('- Relevant active decisions (`.agents/notes/` or host ADR directory).');
 
   const skillLinks: string[] = [];
   if (enabledPackages.has('engineering/guidelines')) {
@@ -117,27 +115,17 @@ When a human review comment or a real production bug actually changes the landed
 
 1. **Verify the landed diff**: compare the code at review time against the final merged commit (excluding unrelated base-branch changes) to confirm the comment caused a real change.
 2. **Prefer mechanical enforcement first**: if the mistake can be caught deterministically by the host linter, type system, or a regression test, add the check + a negative-control test that fails on the old mistake.
-3. **Otherwise record a concrete review rule**: add one concise entry to \`.agents/local/review-rules.md\` containing:
+3. **Otherwise record a concrete review rule**: add one concise entry to \`docs/defensive-patterns/\` (or root \`AGENTS.md\` in small repos) containing:
    - Failure mode (what breaks)
    - Trigger condition (when to check it)
    - Concrete good/bad example
 4. **Prune stale rules**: drop personal style preferences, rules already enforced by a passing linter, or entries whose underlying mechanism was deleted.
 `;
 
-const HOST_REVIEW_LOCAL_STARTER = `# Local Code Review Rules
-
-Host-owned review checklist and distilled lessons from accepted PR reviews and postmortems.
-Read by \`seed-code-review\`. Repo Seed never overwrites this file on upgrade.
-See [.agents/references/maintaining-code-review.md](../references/maintaining-code-review.md) for how to evolve this list.
-
-## Project-specific blockers
-- Add domain invariants, security boundaries, or recurring review findings that automated linters cannot check yet.
-`;
-
 export const engineeringReviewPackage: SeedPackage = {
   id: 'engineering/review',
   title: 'Code review, simplification & performance methods',
-  summary: 'seed-code-review, seed-find-simplifications, seed-speed-up-perf, review-to-rule maintenance guide, and host-owned review-rules slot.',
+  summary: 'seed-code-review (with maintaining.md reference), seed-find-simplifications, and seed-speed-up-perf.',
   default: true,
   upstreamSyncedSha: SYNCED_SHA,
   render(ctx: RenderContext): readonly SeedArtifact[] {
@@ -146,7 +134,11 @@ export const engineeringReviewPackage: SeedPackage = {
         zone: 'managed',
         path: '.agents/skills/seed-code-review/SKILL.md',
         content: renderCodeReviewSkill(ctx.enabledPackages),
-        localExtension: '.agents/local/review-rules.md',
+      },
+      {
+        zone: 'managed',
+        path: '.agents/skills/seed-code-review/references/maintaining.md',
+        content: MAINTAINING_CODE_REVIEW_REF,
       },
       {
         zone: 'managed',
@@ -157,16 +149,6 @@ export const engineeringReviewPackage: SeedPackage = {
         zone: 'managed',
         path: '.agents/skills/seed-speed-up-perf/SKILL.md',
         content: SEED_SPEED_UP_PERF_SKILL,
-      },
-      {
-        zone: 'managed',
-        path: '.agents/references/maintaining-code-review.md',
-        content: MAINTAINING_CODE_REVIEW_REF,
-      },
-      {
-        zone: 'host-owned',
-        path: '.agents/local/review-rules.md',
-        content: HOST_REVIEW_LOCAL_STARTER,
       },
     ];
   },

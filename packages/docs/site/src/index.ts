@@ -10,17 +10,7 @@ import type {
   SeedPackage,
 } from '../../../core/adoption/src/index.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
-
-const DOCS_SITE_LOCAL_STARTER = `# Local Documentation Website & Generated Reference Rules
-
-Host-owned docs-site conventions. Repo Seed never overwrites this file on upgrade.
-
-## Rules
-- Keep source documentation in repository Markdown and project it into the docs site build rather than maintaining duplicate copies.
-- Verify generated references (\`cli-help\`, catalogs, API docs) with \`--check\` in CI so checked-in references never drift from code.
-- Validate Mermaid diagrams and site build output before deploying.
-`;
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 const SUPPORTED_MERMAID_HEADERS = [
   'flowchart',
@@ -146,13 +136,7 @@ export const docsSitePackage: SeedPackage = {
   default: false,
   upstreamSyncedSha: SYNCED_SHA,
   render(_ctx: RenderContext): readonly SeedArtifact[] {
-    return [
-      {
-        zone: 'host-owned',
-        path: '.agents/local/docs-site-rules.md',
-        content: DOCS_SITE_LOCAL_STARTER,
-      },
-    ];
+    return [];
   },
   checks: [{ id: 'mermaid', run: checkMermaidBlocks }],
 };

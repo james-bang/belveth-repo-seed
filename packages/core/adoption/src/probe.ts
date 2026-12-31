@@ -61,6 +61,8 @@ const AGENTS_PROBE_EXCLUDES = [
   '**/target/**',
   '**/.venv/**',
   '**/__pycache__/**',
+  'externals/**',
+  'vendor/**',
   'snapshots/*/**',
 ] as const;
 
@@ -210,12 +212,26 @@ export function probeHost(
   const topology: HostProfile['host']['topology'] = isMonorepo ? 'monorepo' : 'single-package';
 
   const existingDocs = hasFile(repoRoot, 'docs') ? 'docs' : undefined;
+  const existingDocsGuide = hasFile(repoRoot, 'docs/AGENTS.md') ? 'docs/AGENTS.md' : undefined;
   const existingAdr = hasFile(repoRoot, 'docs/adr')
     ? 'docs/adr'
     : hasFile(repoRoot, 'adr')
       ? 'adr'
       : undefined;
   const existingPostmortem = hasFile(repoRoot, 'docs/postmortem') ? 'docs/postmortem' : undefined;
+  const existingGuidelines = hasFile(repoRoot, 'docs/core-guidelines')
+    ? 'docs/core-guidelines'
+    : undefined;
+  const existingDefensivePatterns = hasFile(repoRoot, 'docs/defensive-patterns')
+    ? 'docs/defensive-patterns'
+    : undefined;
+  const existingTesting = hasFile(repoRoot, 'docs/testing.md') ? 'docs/testing.md' : undefined;
+  const existingDevelopment = hasFile(repoRoot, 'docs/development.md') ? 'docs/development.md' : undefined;
+  const existingWorkspace = hasFile(repoRoot, 'packages/AGENTS.md')
+    ? 'packages/AGENTS.md'
+    : hasFile(repoRoot, 'packages/README.md')
+      ? 'packages/README.md'
+      : undefined;
   const hooks: HostProfile['host']['existing_homes']['hooks'] = hasFile(repoRoot, 'lefthook.yml')
     ? 'lefthook'
     : hasFile(repoRoot, '.pre-commit-config.yaml')
@@ -240,8 +256,14 @@ export function probeHost(
       },
       existing_homes: {
         docs: existingDocs,
+        docs_guide: existingDocsGuide,
         decisions: existingAdr,
         postmortem: existingPostmortem,
+        guidelines: existingGuidelines,
+        defensive_patterns: existingDefensivePatterns,
+        testing: existingTesting,
+        development: existingDevelopment,
+        workspace: existingWorkspace,
         hooks,
       },
     },
@@ -253,7 +275,7 @@ export function probeHost(
     },
     checks: {
       docs_include: ['README*.md', 'AGENTS.md', 'docs/**/*.md', '.agents/**/*.md'],
-      docs_ignore: ['.agents/notes/archived/**', '**/node_modules/**'],
+      docs_ignore: ['.agents/notes/archived/**', '**/node_modules/**', 'externals/**', 'vendor/**'],
       budgets: discoverExistingAgentsBudgets(repoRoot),
     },
   });

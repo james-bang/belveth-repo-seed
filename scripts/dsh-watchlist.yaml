@@ -1,18 +1,18 @@
 schema_version: 1
 upstream_repo: deepseek-ai/deepseek-harness
-baseline_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+baseline_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
 follow_markdown_links: true
 
 packages:
   - id: instructions/root
     default: true
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: Root AGENTS.md entry, client symlinks, and CJK/English doc budgets.
   - id: docs/conventions
     default: true
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: One Home per Fact docs ownership, writing/prose/CoT skills, optional public-content check, link and standard checks.
   - id: docs/i18n
     default: false
@@ -22,12 +22,12 @@ packages:
   - id: docs/site
     default: false
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: Generated documentation catalogs, docs website projection, and deployment workflows.
   - id: memory/notes
     default: true
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: Agent Notes lifecycle (or existing ADR interop), sealing, and archive verification.
   - id: memory/postmortem
     default: false
@@ -37,12 +37,12 @@ packages:
   - id: engineering/guidelines
     default: true
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: Core guidelines, defensive patterns, external web request rules, seed-error-handling, and static rule recipes.
   - id: engineering/review
     default: true
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: Evidence-based review, simplification, performance guidance, and review-to-rule maintenance.
   - id: engineering/agent-tools
     default: false
@@ -57,7 +57,7 @@ packages:
   - id: verification/gates
     default: true
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: Testing policy, change-scope, run-gates orchestration, hooks adapter, seed-pre-push-checks, and seed-ci-test-reliability.
   - id: verification/snapshots
     default: false
@@ -67,32 +67,32 @@ packages:
   - id: verification/benchmarks
     default: false
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: User-path performance benchmark budgets and machine baselines.
   - id: monorepo/workspace
     default: false
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: Package group layout, 4 package README templates, subsystem pages, ownership and workspace constraints.
   - id: ui/client-ux
     default: false
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: Client UI/UX guidelines, responsive checks, browser recording, and client checks.
   - id: collaboration/github
     default: false
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: GitHub PR/Issue templates, stacked PRs, CI workflow aggregation, and review workbench.
   - id: release/packaging
     default: false
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: Upgrade guides, packed-install verification, release workflows, and desktop/platform packaging.
   - id: release/vendor
     default: false
     status: implemented
-    synced_sha: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+    synced_sha: c66d0951286d8351e85186dc50d660ae2703ba4c
     summary: Vendored upstream source tracking, notices generation, and rescope verification.
 
 # 18 AGENTS.md instructions (excluding snapshots/session/* test fixtures)
@@ -906,6 +906,10 @@ check_ids:
     source: scripts/run-gates.ts
     disposition: skip
     reason: DSH-specific terminology blocklist.
+  - id: fiber-state
+    source: scripts/run-gates.ts
+    disposition: skip
+    reason: Cordis FiberState getter convention specific to DSH.
 
 # 47 GitHub workflows + 1 GitLab CI = 48 exact workflow files (34 tracked + 14 skipped)
 workflows:
@@ -995,6 +999,11 @@ workflows:
     path: .github/workflows/release-publish.yml
     disposition: track
     package: release/packaging
+  - name: npm-dist-tag
+    path: .github/workflows/npm-dist-tag.yml
+    disposition: track
+    package: release/packaging
+    note: Portable manual workflow_dispatch pattern for moving npm dist-tags (latest/next/alpha).
   - name: python-release
     path: .github/workflows/python-release.yml
     disposition: track
@@ -1112,6 +1121,10 @@ workflows:
     path: .github/workflows/expected-filenames.yml
     disposition: skip
     reason: DSH-specific snapshot filename workflow.
+  - name: session-upgrades
+    path: .github/workflows/session-upgrades.yml
+    disposition: skip
+    reason: DSH session format upgrade report workflow.
 
 # Additional non-CSV harness paths routed to owning packages during upstream diffs
 supplementary_routes:
@@ -1241,6 +1254,9 @@ supplementary_routes:
   - pattern: scripts/verify-cordis-*.ts
     disposition: skip
     reason: Cordis framework specific.
+  - pattern: scripts/verify-fiber-state.*
+    disposition: skip
+    reason: Cordis FiberState getter convention specific to DSH.
   - pattern: scripts/upstream-skills-digest.ts
     disposition: skip
     reason: DSH internal connector skill digest tool.

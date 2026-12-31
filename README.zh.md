@@ -9,7 +9,7 @@
 [![版本](https://img.shields.io/badge/version-0.2.0--alpha.0-d74027)](package.json)
 [![许可: MIT](https://img.shields.io/badge/license-MIT-12435d)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D24-147870)](docs/cli-reference.md)
-[![DSH 基线](https://img.shields.io/badge/DSH%20baseline-a27af8b272-2f5d50)](scripts/dsh-watchlist.yaml)
+[![DSH 基线](https://img.shields.io/badge/DSH%20baseline-c66d095128-2f5d50)](scripts/dsh-watchlist.yaml)
 
 ![水墨山谷里，一颗系着红围巾的嫩芽种子沿着红线，在两本翻开的书卷之间前行。](assets/repo-seed-first-run.png)
 
@@ -30,7 +30,7 @@
 
 每一次新开的 Agent 会话都从零开始：容易忘掉历史架构取舍、把 `AGENTS.md` 写胖成万字长文、改完代码只跑 mock 不验真实入口，或者直接覆盖团队原有规范。Repo Seed 把工程经验沉淀为可发现、可执行、可升级的仓库设施：
 
-- **上下文渐进式披露**：根 `AGENTS.md` 只保留极短命令与目录索引槽位，按任务按需加载 `.agents/skills/seed-*/SKILL.md` 与 `.agents/local/*.md`，并由中英文兼容的 `doc-budgets` 守门。
+- **上下文渐进式披露**：根 `AGENTS.md` 只保留极短命令与目录索引槽位，按任务按需加载 `.agents/skills/seed-*/SKILL.md` 与仓库自然文档主家（`AGENTS.md`、`docs/`、各目录 `README.md`），并由中英文兼容的 `doc-budgets` 守门。
 - **三区无冲突升级**：托管 Skills 可随上游安全升级，宿主手写规则与 `AGENTS.md` 槽外正文永远不会被覆盖。
 - **机械化自动约束**：内建 22 项跨栈检查（`repo-seed lint`）、按变更范围编排宿主测试的统一门禁（`repo-seed gates`）以及非破坏式 Hook/CI 接线（`repo-seed wire`）。
 
@@ -75,17 +75,17 @@ Repo Seed 写入宿主的每个文件严格归属 **三个所有权分区**，�
 
 ```mermaid
 flowchart LR
-  DSH["DeepSeek Harness<br/>上游基线 a27af8b272"] -->|sync:dsh + watchlist| Seed["BelVeth Repo Seed<br/>18 能力包 · 4 组合包"]
+  DSH["DeepSeek Harness<br/>上游基线 c66d095128"] -->|sync:dsh + watchlist| Seed["BelVeth Repo Seed<br/>18 能力包 · 4 组合包"]
   Seed -->|init / add / upgrade| M["Managed 托管区<br/>.agents/skills/seed-*<br/>未改动自动升级，改动则报冲突"]
   Seed -->|仅更新标记槽内| S["Slotted 槽位区<br/>AGENTS.md<br/>宿主原有正文永远不动"]
-  Seed -->|仅首次生成| H["Host-Owned 宿主自有区<br/>.agents/repo-seed.yml · .agents/local/*<br/>升级永不覆盖"]
+  Seed -->|仅首次生成| H["Host-Owned 宿主自有区<br/>.agents/repo-seed.yml · .agents/notes/<br/>+ 宿主自然 docs/ 主家（永不覆盖）"]
 ```
 
 | 分区 | 包含文件 | 升级策略 |
 |---|---|---|
 | **Managed（托管区）** | `.agents/skills/seed-*/SKILL.md`、标准写作模板 | 本地未改动时自动升级；若被手动修改则报 `conflict` 停下，绝不静默覆盖 |
 | **Slotted（槽位区）** | `AGENTS.md` 中的 `<!-- repo-seed:entry:start -->` 标记块 | 仅刷新标记块内的索引槽；槽位外宿主手写内容原样保留 |
-| **Host-Owned（宿主自有区）** | `.agents/repo-seed.yml`、`.agents/local/*.md`、`.agents/notes/` | 首次初始化按宿主技术栈生成起始模板，`upgrade` 永不覆盖 |
+| **Host-Owned（宿主自有区）** | `.agents/repo-seed.yml`、`.agents/notes/`、宿主自然 `docs/` 主家 | 首次初始化生成或就地探测绑定，`upgrade` 永不覆盖 |
 
 复用宿主已有设施：若仓库已有 `docs/adr/`，自动复用而不再新建 `.agents/notes/`；若已有 `lefthook.yml` 或 `.pre-commit-config.yaml`，`repo-seed wire` 原地无损合并，保留宿主钩子、注释和 YAML 锚点。
 
@@ -130,7 +130,7 @@ flowchart LR
 - [操作手册（Cookbook）](docs/cookbook/README.md) — [接入宿主仓库](docs/cookbook/adopting-a-repo.md) 与 [同步 DSH 上游](docs/cookbook/syncing-dsh-upstream.md)
 - [开发指南](docs/development.md) — 本地开发、新增能力包、运行上游同步与发布流水线
 - [测试与评测](docs/testing.md) — 单测/端到端测试体系与异构宿主 Fresh-Agent A/B 对照（`eval:ab`）
-- [DSH 1:1 包映射](docs/dsh-mapping.md) — 与 DeepSeek Harness（`a27af8b272`）的完整逐项映射
+- [DSH 1:1 包映射](docs/dsh-mapping.md) — 与 DeepSeek Harness（`c66d095128`）的完整逐项映射
 - [AGENTS.md](AGENTS.md) — 本仓 Agent 常驻指令
 
 ## 许可证与署名

@@ -18,7 +18,7 @@ repo-seed init --dry-run
 Inspect the planned operations:
 - `AGENTS.md` uses `[create]` or `[update-slot]` (host prose outside markers is untouched).
 - Managed skills land under `.agents/skills/seed-*/`.
-- Host-owned starters land under `.agents/repo-seed.yml` and `.agents/local/`.
+- Host-owned configuration lands in `.agents/repo-seed.yml` and `.agents/notes/README.md`; Repo Seed never creates parallel `.agents/local/` rule copies and instead links directly to your repository's existing `AGENTS.md` and `docs/`.
 - Existing `docs/adr/` directories are automatically reused instead of creating `.agents/notes/`.
 
 ## 2. Initialize & Configure Real Entry Verification
@@ -86,4 +86,4 @@ repo-seed upgrade --dry-run --advise
 repo-seed upgrade
 ```
 
-Managed skills and the `AGENTS.md` slot refresh automatically while your `.agents/repo-seed.yml`, `.agents/local/*.md`, and prose outside the `AGENTS.md` slot remain untouched.
+Managed skills and the `AGENTS.md` slot refresh automatically while your `.agents/repo-seed.yml`, `.agents/notes/`, `docs/`, and prose outside the `AGENTS.md` slot remain untouched.

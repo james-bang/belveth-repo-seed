@@ -59,15 +59,6 @@ State the latest released format version and the tagged writer source path.
 Enumerate every persistence-change record included in this release.
 `;
 
-const PERSISTENCE_LOCAL_STARTER = `# Local Persistence & Schema Evolution Rules
-
-Host-owned storage compatibility rules. Repo Seed never overwrites this file on upgrade.
-
-## Rules
-- Never mutate a released persisted format in place without bumping the format version and adding a \`docs/persistence-changes/\` transition record.
-- Keep golden fixtures for every still-supported historical format version.
-`;
-
 /**
  * Verify persistence change, historical format, and release records under `docs/persistence-changes/`
  * carry the expected `kind` and non-empty `description` frontmatter.
@@ -162,11 +153,6 @@ export const engineeringPersistencePackage: SeedPackage = {
         zone: 'managed',
         path: '.agents/skills/seed-doc-writing/templates/persistence-release.md',
         content: PERSISTENCE_RELEASE_TEMPLATE,
-      },
-      {
-        zone: 'host-owned',
-        path: '.agents/local/persistence-rules.md',
-        content: PERSISTENCE_LOCAL_STARTER,
       },
     ];
   },

@@ -9,22 +9,23 @@ import type {
   SeedPackage,
 } from '../../../core/adoption/src/index.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 const SEED_CLIENT_UI_UX_SKILL = `---
 name: seed-client-ui-ux
-description: "Design, implement, and review web or desktop client UI changes with real browser verification, accessible semantics, theme token discipline, and zero visual regressions."
+description: "Design, implement, and review web or desktop client UI changes with real browser verification, accessible semantics, theme token discipline, scoped style recalculation, and zero visual regressions."
 ---
 
 # Client UI & UX Discipline
 
-Verify every visible change in a real running app or browser, never by inspecting static source alone. Read host rules in [.agents/local/client-ux-rules.md](../../local/client-ux-rules.md).
+Verify every visible change in a real running app or browser, never by inspecting static source alone. Read root/local \`AGENTS.md\` (such as \`packages/client/AGENTS.md\`) and \`docs/web-styling.md\` when present.
 
 ## Rules
 1. **Verify against the real rendered app**: confirm route identity (\`/healthz\` or target DOM marker), zero console/runtime errors, and live interaction states.
 2. **Use design tokens**: reference semantic CSS custom properties instead of scattering hardcoded colors or magic z-index values.
-3. **Preserve accessibility**: keep interactive controls keyboard-reachable, visible focus rings intact, and semantic landmarks/labels accurate.
-4. **Keep layout changes scoped**: verify both desktop and narrow mobile viewports using \`seed-responsive-ui\`.
+3. **Limit style recalculation to what the interaction changes** (DSH F.2): mark state directly on the styled element via explicit classes or \`data-*\` / \`aria-*\` attributes instead of broad ancestor \`:has(...)\`, unkeyed sibling combinators, or wide inherited custom properties. Use \`gap\` for uniform spacing, explicit relation attributes for neighbor-dependent spacing, and \`@property { inherits: false }\` where non-inheriting custom properties avoid subtree restyles.
+4. **Preserve accessibility**: keep interactive controls keyboard-reachable, visible focus rings intact, and semantic landmarks/labels accurate.
+5. **Keep layout changes scoped**: verify both desktop and narrow mobile viewports using \`seed-responsive-ui\`.
 `;
 
 const SEED_RESPONSIVE_UI_SKILL = `---
@@ -58,21 +59,12 @@ Capture concise visual evidence of interactive UI behavior before requesting rev
 3. If the repository is public, audit every frame and caption with \`seed-public-content-check\` before attaching or committing.
 `;
 
-const CLIENT_UX_LOCAL_STARTER = `# Local Client UI/UX Rules
-
-Host-owned frontend guidelines read by \`seed-client-ui-ux\` and \`seed-responsive-ui\`.
-Repo Seed never overwrites this file on upgrade.
-
-## Viewports & theme tokens
-- Mobile breakpoint: \`<= 480px\` (verify at \`375px\` width with zero horizontal overflow)
-- Document project CSS token names, theme attributes, and real dev-server verification URL here.
-`;
-
 const CSS_EXCLUDES = [
   '**/node_modules/**',
   '**/.git/**',
   '**/dist/**',
   '**/build/**',
+  'externals/**',
   '**/vendor/**',
 ] as const;
 
@@ -253,7 +245,7 @@ export function checkCssSelectors(ctx: CheckContext): SeedCheckResult {
 export const uiClientUxPackage: SeedPackage = {
   id: 'ui/client-ux',
   title: 'Client UI/UX, responsive checks & browser recording',
-  summary: 'seed-client-ui-ux, seed-responsive-ui, seed-record-browser-gif, local client rules, and css-selectors check.',
+  summary: 'seed-client-ui-ux, seed-responsive-ui, seed-record-browser-gif, and css-selectors check.',
   default: false,
   upstreamSyncedSha: SYNCED_SHA,
   render(_ctx: RenderContext): readonly SeedArtifact[] {
@@ -262,23 +254,16 @@ export const uiClientUxPackage: SeedPackage = {
         zone: 'managed',
         path: '.agents/skills/seed-client-ui-ux/SKILL.md',
         content: SEED_CLIENT_UI_UX_SKILL,
-        localExtension: '.agents/local/client-ux-rules.md',
       },
       {
         zone: 'managed',
         path: '.agents/skills/seed-responsive-ui/SKILL.md',
         content: SEED_RESPONSIVE_UI_SKILL,
-        localExtension: '.agents/local/client-ux-rules.md',
       },
       {
         zone: 'managed',
         path: '.agents/skills/seed-record-browser-gif/SKILL.md',
         content: SEED_RECORD_BROWSER_GIF_SKILL,
-      },
-      {
-        zone: 'host-owned',
-        path: '.agents/local/client-ux-rules.md',
-        content: CLIENT_UX_LOCAL_STARTER,
       },
     ];
   },

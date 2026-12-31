@@ -10,17 +10,7 @@ import type {
 } from '../../../core/adoption/src/index.ts';
 import { cleanGitEnv, spawnGit } from '../../../util/git/src/index.ts';
 
-const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
-
-const VENDOR_LOCAL_STARTER = `# Local Vendored Source Rules
-
-Host-owned third-party vendoring policy. Repo Seed never overwrites this file on upgrade.
-
-## Rules
-1. Document every vendored directory under \`vendor/<name>/\` in \`vendor/README.md\` with upstream repository URL, pinned commit/tag, license, and local patch summary.
-2. Keep third-party attribution synchronized in root \`NOTICE\` (or \`THIRD_PARTY_NOTICES.md\`).
-3. Never run prose rewrites or style-only formatting sweeps inside \`vendor/\`.
-`;
+const SYNCED_SHA = 'c66d0951286d8351e85186dc50d660ae2703ba4c';
 
 /**
  * Verify `vendor/` entries are documented in `vendor/README.md` (or `vendor/AGENTS.md`)
@@ -170,17 +160,11 @@ export function checkRescopeVendor(ctx: CheckContext): SeedCheckResult {
 export const releaseVendorPackage: SeedPackage = {
   id: 'release/vendor',
   title: 'Vendored upstream source tracking & notices',
-  summary: 'Vendored source rules, rescope-vendor verifier, and pre-commit vendor manifest guard hook.',
+  summary: 'rescope-vendor verifier and pre-commit vendor manifest guard hook (natural home: vendor/README.md + NOTICE).',
   default: false,
   upstreamSyncedSha: SYNCED_SHA,
   render(_ctx: RenderContext): readonly SeedArtifact[] {
-    return [
-      {
-        zone: 'host-owned',
-        path: '.agents/local/vendor-rules.md',
-        content: VENDOR_LOCAL_STARTER,
-      },
-    ];
+    return [];
   },
   checks: [{ id: 'rescope-vendor', run: checkRescopeVendor }],
   hooks: [

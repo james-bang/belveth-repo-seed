@@ -47,8 +47,14 @@ export const HostProfileSchema = z.object({
     }),
     existing_homes: z.object({
       docs: z.string().min(1).optional(),
+      docs_guide: z.string().min(1).optional(),
       decisions: z.string().min(1).optional(),
       postmortem: z.string().min(1).optional(),
+      guidelines: z.string().min(1).optional(),
+      defensive_patterns: z.string().min(1).optional(),
+      testing: z.string().min(1).optional(),
+      development: z.string().min(1).optional(),
+      workspace: z.string().min(1).optional(),
       hooks: z.enum(['pre-commit', 'lefthook', 'husky', 'none']).default('none'),
     }),
   }),
@@ -60,13 +66,18 @@ export const HostProfileSchema = z.object({
   }).default({ public_content: false, notes_mode: 'agents-notes' }),
   checks: z.object({
     docs_include: z.array(z.string()).default(['README*.md', 'AGENTS.md', 'docs/**/*.md', '.agents/**/*.md']),
-    docs_ignore: z.array(z.string()).default(['.agents/notes/archived/**', '**/node_modules/**']),
+    docs_ignore: z.array(z.string()).default([
+      '.agents/notes/archived/**',
+      '**/node_modules/**',
+      'externals/**',
+      'vendor/**',
+    ]),
     budgets: z.array(BudgetRuleSchema).default([
       { path: 'AGENTS.md', target: 1600, ceiling: 2000, unit: 'tokens_approx' },
     ]),
   }).default({
     docs_include: ['README*.md', 'AGENTS.md', 'docs/**/*.md', '.agents/**/*.md'],
-    docs_ignore: ['.agents/notes/archived/**', '**/node_modules/**'],
+    docs_ignore: ['.agents/notes/archived/**', '**/node_modules/**', 'externals/**', 'vendor/**'],
     budgets: [{ path: 'AGENTS.md', target: 1600, ceiling: 2000, unit: 'tokens_approx' }],
   }),
 });

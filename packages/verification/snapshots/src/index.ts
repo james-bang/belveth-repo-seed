@@ -11,16 +11,6 @@ import type {
 
 const SYNCED_SHA = 'a27af8b2726eccfcbdbffc1c79b5100248bb81bc';
 
-const SNAPSHOTS_LOCAL_STARTER = `# Local Snapshot Replay Rules
-
-Host-owned snapshot testing guidelines. Repo Seed never overwrites this file on upgrade.
-
-## Rules
-1. Keep expected outputs (\`workspace.expected/\` or golden fixtures) under explicit review; never blindly regenerate snapshots to silence a failing test.
-2. Document the exact replay command and update command for this repository here.
-3. Keep temporary diff/actual outputs (\`*.actual\`, \`*.tmp\`) out of committed snapshot directories.
-`;
-
 /**
  * Guard snapshot directories against undocumented fixtures and stray `.actual` / `.tmp` artifacts
  * (portable invariant derived from DSH `snapshots/AGENTS.md` and `workspace.expected/` rules).
@@ -79,13 +69,7 @@ export const verificationSnapshotsPackage: SeedPackage = {
   default: false,
   upstreamSyncedSha: SYNCED_SHA,
   render(_ctx: RenderContext): readonly SeedArtifact[] {
-    return [
-      {
-        zone: 'host-owned',
-        path: '.agents/local/snapshots-rules.md',
-        content: SNAPSHOTS_LOCAL_STARTER,
-      },
-    ];
+    return [];
   },
   checks: [{ id: 'snapshot-guard', run: checkSnapshotGuard }],
 };

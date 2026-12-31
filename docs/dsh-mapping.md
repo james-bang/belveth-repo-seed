@@ -1,6 +1,6 @@
 # DeepSeek Harness 1:1 包映射
 
-- **上游基线**：`deepseek-ai/deepseek-harness` 提交 `a27af8b2726eccfcbdbffc1c79b5100248bb81bc`（`dsh-v0.4.0-rc.1`）
+- **上游基线**：`deepseek-ai/deepseek-harness` 提交 `c66d0951286d8351e85186dc50d660ae2703ba4c`（由 `a27af8b272` / `dsh-v0.4.0-rc.1` 演进同步）
 - **精确追踪清单**：[`scripts/dsh-watchlist.yaml`](../scripts/dsh-watchlist.yaml)（由 `pnpm run verify:watchlist` 与 `pnpm run sync:dsh` 双向校验）
 - **许可与署名**：纯 [MIT](../LICENSE)，保留 DeepSeek Harness MIT 来源署名于 [NOTICE](../NOTICE)
 

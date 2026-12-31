@@ -247,9 +247,16 @@ function isCandidateHarnessPath(relPath: string): boolean {
   return false;
 }
 
-export function verifyWatchlistAgainstDsh(dshDir: string, watchlist: DshWatchlist): WatchlistVerificationReport {
+export function verifyWatchlistAgainstDsh(
+  dshDir: string,
+  watchlist: DshWatchlist,
+  targetRef?: string,
+): WatchlistVerificationReport {
   const issues: string[] = [];
-  const treePaths = listGitTreePaths(dshDir, watchlist.baseline_sha);
+  const checkRef = targetRef
+    ? runGit(dshDir, ['rev-parse', '--verify', `${targetRef}^{commit}`], `resolve ${targetRef}`).toString('utf8').trim()
+    : watchlist.baseline_sha;
+  const treePaths = listGitTreePaths(dshDir, checkRef);
 
   const declaredInstructions = new Set(watchlist.instructions.map((e) => e.path));
   const actualInstructions = [...treePaths].filter(
@@ -299,7 +306,7 @@ export function verifyWatchlistAgainstDsh(dshDir: string, watchlist: DshWatchlis
   }
 
   // Verify hooks bidirectionally against lefthook.yml
-  const lefthookText = readGitBlobIfExists(dshDir, watchlist.baseline_sha, 'lefthook.yml');
+  const lefthookText = readGitBlobIfExists(dshDir, checkRef, 'lefthook.yml');
   if (!lefthookText) {
     issues.push('Missing lefthook.yml at baseline');
   } else {
@@ -325,8 +332,8 @@ export function verifyWatchlistAgainstDsh(dshDir: string, watchlist: DshWatchlis
     }
   }
 
-  const rootPkgText = readGitBlobIfExists(dshDir, watchlist.baseline_sha, 'package.json');
-  const runGatesText = readGitBlobIfExists(dshDir, watchlist.baseline_sha, 'scripts/run-gates.ts');
+  const rootPkgText = readGitBlobIfExists(dshDir, checkRef, 'package.json');
+  const runGatesText = readGitBlobIfExists(dshDir, checkRef, 'scripts/run-gates.ts');
   if (!rootPkgText) {
     issues.push('Missing package.json at baseline');
   } else {
@@ -378,7 +385,7 @@ export function verifyWatchlistAgainstDsh(dshDir: string, watchlist: DshWatchlis
 
   return {
     ok: issues.length === 0,
-    baselineSha: watchlist.baseline_sha,
+    baselineSha: checkRef,
     counts: {
       packages: watchlist.packages.length,
       instructions: watchlist.instructions.length,
@@ -567,6 +574,7 @@ function main(): void {
     .option('--watchlist <path>', 'Path to dsh-watchlist.yaml', defaultWatchlist)
     .option('--dsh-dir <dir>', 'Path to a local deepseek-harness Git checkout')
     .option('--check-watchlist', 'Validate watchlist schema (and live DSH completeness when --dsh-dir is provided)')
+    .option('--ref <ref>', 'Git ref/commit in --dsh-dir to validate against (defaults to watchlist baseline_sha)')
     .option('--from <ref>', 'Base DSH commit or ref')
     .option('--to <ref>', 'Target DSH commit or ref', 'HEAD')
     .option('--json', 'Emit machine-readable JSON');
@@ -576,6 +584,7 @@ function main(): void {
     watchlist: string;
     dshDir?: string;
     checkWatchlist?: boolean;
+    ref?: string;
     from?: string;
     to: string;
     json?: boolean;
@@ -604,7 +613,7 @@ function main(): void {
       return;
     }
 
-    const report = verifyWatchlistAgainstDsh(resolve(opts.dshDir), watchlist);
+    const report = verifyWatchlistAgainstDsh(resolve(opts.dshDir), watchlist, opts.ref);
     if (opts.json) {
       process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
     } else if (report.ok) {
