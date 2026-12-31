@@ -1,0 +1,121 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - name: Verify release tag matches package.json version
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          EXPECTED_TAG="v${PKG_VERSION}"
+          if [ "${GITHUB_REF_NAME}" != "${EXPECTED_TAG}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version (${EXPECTED_TAG})" >&2
+            exit 1
+          fi
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm run test
+      - name: Pack verified tarball
+        run: |
+          mkdir -p "${RUNNER_TEMP}/release"
+          pnpm pack --pack-destination "${RUNNER_TEMP}/release"
+          ls -la "${RUNNER_TEMP}/release"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/release/*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-package
+      - name: Publish to npm via OIDC Trusted Publishing
+        run: |
+          PKG_VERSION="${GITHUB_REF_NAME#v}"
+          TARBALL="./belveth-repo-seed-${PKG_VERSION}.tgz"
+          test -f "${TARBALL}"
+          if [[ "${PKG_VERSION}" == *-* ]]; then
+            npm publish "${TARBALL}" --access public --ignore-scripts --tag next
+          else
+            npm publish "${TARBALL}" --access public --ignore-scripts
+          fi
+
+  post-publish:
+    needs: [verify, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          PKG_VERSION="${GITHUB_REF_NAME#v}"
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            echo "GitHub Release ${GITHUB_REF_NAME} already exists."
+          elif [[ "${PKG_VERSION}" == *-* ]]; then
+            gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --prerelease --generate-notes
+          else
+            gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --generate-notes
+          fi
+      - name: Verify published npm package in a clean repository
+        run: |
+          PKG_VERSION="${GITHUB_REF_NAME#v}"
+          SPEC="@belveth/repo-seed@${PKG_VERSION}"
+          for attempt in $(seq 1 12); do
+            if npm install -g "${SPEC}" --prefix "${RUNNER_TEMP}/npm-check" --prefer-online --no-audit --no-fund; then
+              break
+            fi
+            if [ "${attempt}" -eq 12 ]; then
+              echo "Failed to install ${SPEC} after 12 attempts" >&2
+              exit 1
+            fi
+            sleep 10
+          done
+          export PATH="${RUNNER_TEMP}/npm-check/bin:${PATH}"
+          test "$(repo-seed --version)" = "${PKG_VERSION}"
+          mkdir -p "${RUNNER_TEMP}/smoke-repo"
+          cd "${RUNNER_TEMP}/smoke-repo"
+          git init -q -b main
+          printf '# Smoke Repo\n' > README.md
+          git -c user.name="Release Check" -c user.email="release@example.invalid" add -A
+          git -c user.name="Release Check" -c user.email="release@example.invalid" commit -qm "init"
+          repo-seed init
+          repo-seed lint
+          test ! -e node_modules

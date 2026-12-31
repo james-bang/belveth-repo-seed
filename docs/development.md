@@ -42,4 +42,4 @@ pnpm run test
 ## CI & Release Pipelines
 
 - [`.github/workflows/ci.yml`](../.github/workflows/ci.yml): runs frozen install, `typecheck`, `test`, and `pnpm pack --dry-run` on PRs and pushes to `main`.
-- [`.github/workflows/release.yml`](../.github/workflows/release.yml): triggered on `v*` tags; enforces tag-to-`package.json` version parity, publishes the npm package (`--tag next` for prereleases, default `latest` for stable releases), and creates the GitHub Release notes.
+- [`.github/workflows/publish.yml`](../.github/workflows/publish.yml): triggered on `v*` tags; enforces tag-to-`package.json` version parity, publishes the packed npm tarball via OIDC Trusted Publishing (`environment: npm`, `--tag next` for prereleases, default `latest` for stable releases), creates the GitHub Release, and smoke-tests the published package from npm.
