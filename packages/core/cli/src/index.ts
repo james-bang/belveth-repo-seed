@@ -29,7 +29,7 @@ import {
   type GatesRunReport,
 } from '../../../verification/gates/src/index.ts';
 
-export const SEED_VERSION = '0.2.0-alpha.0';
+export const SEED_VERSION = '0.2.0-alpha.1';
 
 const KNOWN_PACKAGE_IDS = new Set(ALL_PACKAGES.map((p) => p.id));
 

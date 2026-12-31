@@ -14,7 +14,7 @@ Every command accepts:
 
 - `--project <dir>` — target repository directory (default: current working directory)
 - `--json` — emit machine-readable JSON output
-- `-V, --version` — print CLI version (`0.2.0-alpha.0`)
+- `-V, --version` — print CLI version (`0.2.0-alpha.1`)
 
 ## Exit Codes
 
